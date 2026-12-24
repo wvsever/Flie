@@ -5,6 +5,7 @@ import {
   inject,
   input,
   signal,
+  type OnDestroy,
   type OnInit,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
@@ -13,6 +14,9 @@ import type { Assignment, PurchaseList, WorkOrder } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { PageKey } from '../i18n/messages';
+import { AccountCache } from '../offline/account-cache';
+import { Outbox, type OutboxAction } from '../offline/outbox';
+import { refusalError } from '../offline/refusal';
 import { formatMoment } from '../shared/crew-messages';
 import { deliveriesOn } from '../shared/purchases';
 import {
@@ -40,6 +44,37 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
   'diary-window': 'diary.error.window',
 };
 
+/** Days a note can still be written for, today included, as the server allows. */
+const WRITABLE_DAYS = 7;
+
+/** What the phone keeps of a site's diary: the notes of the last days, never anyone's hours. */
+interface KeptDiary {
+  readonly siteLabel: string;
+  readonly canWrite: boolean;
+  readonly temperatureList: boolean;
+  readonly entries: Readonly<Record<string, DiaryEntry | null>>;
+}
+/** What a person fills in for a day. */
+type Written = Pick<DiaryEntry, 'weather' | 'note' | 'dayMark' | 'measures'>;
+/** The same, from what waits on this phone. */
+const written = ({ body }: OutboxAction): Written => ({
+  weather: isDiaryWeather(body['weather']) ? body['weather'] : null,
+  note: typeof body['note'] === 'string' ? body['note'] : '',
+  dayMark: isDayMark(body['dayMark']) ? body['dayMark'] : null,
+  measures: (body['measures'] ?? []) as DayMeasure[],
+});
+
+const same = (a: Written | null, b: Written | null): boolean => {
+  const text = (one: Written | null): string =>
+    JSON.stringify([
+      one?.weather ?? null,
+      (one?.note ?? '').trim(),
+      one?.dayMark ?? null,
+      [...(one?.measures ?? [])].sort(),
+    ]);
+  return text(a) === text(b);
+};
+
 const read = async <T>(promise: Promise<T>): Promise<T | null> => {
   try {
     return await promise;
@@ -53,7 +88,9 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
  * supervisor and the office. The browser assembles hours, crew, work orders, photos and snags
  * from the routes they already read and says plainly what was not recorded; the server keeps
  * only the day's weather and note. Advice only: it is not an official site journal and blocks
- * nothing. Opened from the site page.
+ * nothing. Opened from the site page. Without a signal the day's weather and note can still be
+ * written: they wait on the phone, and when somebody else wrote meanwhile the person chooses (ADR
+ * 0175).
  */
 @Component({
   selector: 'flie-site-diary',
@@ -142,6 +179,41 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
         <p class="notice notice-error" role="alert">{{ error }}</p>
       }
 
+      @if (offline()) {
+        <p class="notice small" data-offline>
+          {{ i18n.t('diary.offline') }}
+          @if (!known()) {
+            {{ i18n.t('diary.offlineUnknown') }}
+          }
+        </p>
+      }
+      @if (otherDays().length > 0) {
+        <div class="notice small">
+          <p>{{ i18n.t('diary.otherDays') }}</p>
+          @for (other of otherDays(); track other) {
+            <button type="button" class="link-button" (click)="choose(other)">
+              {{ i18n.formatLocalDate(other) }}
+            </button>
+          }
+        </div>
+      }
+      @if (refused(); as refused) {
+        <div class="notice notice-error" role="alert" data-refused>
+          <p>{{ refusedText(refused) }}</p>
+          <p class="note">{{ line(refused) }}</p>
+          <div class="row-actions">
+            @if (diary()?.canWrite) {
+              <button type="button" class="btn btn-secondary" (click)="useMine(refused)">
+                {{ i18n.t('diary.useMine') }}
+              </button>
+            }
+            <button type="button" class="btn btn-secondary" (click)="throwAway(refused)">
+              {{ i18n.t('diary.throwAway') }}
+            </button>
+          </div>
+        </div>
+      }
+
       @if (diary(); as diary) {
         <section class="card" aria-labelledby="diary-entry-heading">
           <h2 id="diary-entry-heading">{{ i18n.t('diary.entryTitle') }}</h2>
@@ -209,7 +281,9 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
               <button type="submit" class="btn btn-primary" [disabled]="busy() || !changed()">
                 {{ i18n.t('diary.save') }}
               </button>
-              @if (saved()) {
+              @if (waiting() !== null) {
+                <p class="notice" role="status" data-waiting>{{ i18n.t('diary.waiting') }}</p>
+              } @else if (saved()) {
                 <p class="notice" role="status">{{ i18n.t('diary.saved') }}</p>
               }
             </form>
@@ -343,11 +417,13 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
     </div>
   `,
 })
-export class SiteDiary implements OnInit {
+export class SiteDiary implements OnInit, OnDestroy {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly router = inject(Router);
   private readonly company = inject(CompanyProfile);
+  private readonly outbox = inject(Outbox);
+  private readonly cache = inject(AccountCache);
 
   /** Bound from the route parameter. */
   readonly id = input.required<string>();
@@ -371,26 +447,92 @@ export class SiteDiary implements OnInit {
   protected readonly busy = signal(false);
   protected readonly saved = signal(false);
   protected readonly error = signal<string | null>(null);
-  protected readonly changed = computed(() => {
-    const entry = this.diary()?.entry ?? null;
-    const note = this.note().trim();
-    const stored = entry?.measures ?? [];
-    return (
-      (entry?.weather ?? null) !== this.weather() ||
-      (entry?.note ?? '') !== note ||
-      (entry?.dayMark ?? null) !== this.mark() ||
-      stored.length !== this.ticked().size ||
-      stored.some((measure) => !this.ticked().has(measure))
-    );
-  });
+  protected readonly offline = signal(false);
+  /** Whether this phone read the day before, when there is no signal now. */
+  protected readonly known = signal(true);
+  /** What the form started from: the note on the server, or the one that waits on this phone. */
+  private readonly start = signal<Written | null>(null);
+  private readonly path = computed(() => `/worksites/${this.id()}/diary`);
+  /** This site's notes that the server does not have. */
+  private readonly unsent = computed(() =>
+    this.outbox.actions().filter((action) => action.path === this.path()),
+  );
+  private readonly ofDay = computed(() =>
+    this.unsent().filter((action) => action.body['date'] === this.day()),
+  );
+  protected readonly waiting = computed(
+    () =>
+      this.ofDay()
+        .filter((action) => action.state === 'pending')
+        .at(-1) ?? null,
+  );
+  protected readonly refused = computed(
+    () =>
+      this.ofDay()
+        .filter((action) => action.state === 'rejected')
+        .at(-1) ?? null,
+  );
+  protected readonly otherDays = computed(() =>
+    [...new Set(this.unsent().map((action) => String(action.body['date'])))]
+      .filter((day) => day !== this.day())
+      .sort(),
+  );
+  protected readonly changed = computed(
+    () =>
+      !same(this.start(), {
+        weather: this.weather(),
+        note: this.note(),
+        dayMark: this.mark(),
+        measures: [...this.ticked()],
+      }),
+  );
+
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly onOnline = (): void => {
+    void this.reconnected(3);
+  };
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+    clearTimeout(this.retryTimer);
+  }
+
+  /** The connection often returns in steps, so what still fails is tried a few more times. */
+  private async reconnected(attempts: number): Promise<void> {
+    const outcome = this.unsent().length > 0 ? await this.outbox.sync() : 'idle';
+    if (this.changed()) await this.keepTyping();
+    else if (!this.busy()) await this.load(true);
+    if ((outcome !== 'offline' && !this.offline()) || attempts === 0) return;
+    clearTimeout(this.retryTimer);
+    this.retryTimer = setTimeout(() => void this.reconnected(attempts - 1), (4 - attempts) * 3000);
+  }
+
+  /**
+   * What is being typed stays, against the version it was typed on; a newer version is taken over
+   * only when it holds exactly what the form started from, such as the note this phone just sent.
+   */
+  private async keepTyping(): Promise<void> {
+    const day = this.day();
+    const now = await read(this.api.get<SiteDiaryDay>(`${this.path()}?date=${day}`));
+    if (now === null || this.day() !== day) return;
+    this.offline.set(false);
+    if (!same(now.entry, this.start())) return;
+    this.diary.set(now);
+    this.start.set(now.entry);
+  }
 
   ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
     const asked = this.date();
     const today = this.today();
     this.day.set(
       asked !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked <= today ? asked : today,
     );
-    void this.load();
+    // Opened directly, for example after a restart, nothing else has read what waits here.
+    void this.outbox
+      .load()
+      .catch(() => undefined)
+      .then(() => this.load());
   }
 
   protected move(days: number): void {
@@ -404,13 +546,17 @@ export class SiteDiary implements OnInit {
     void this.load();
   }
 
-  private async load(): Promise<void> {
+  /** `again`: the same day in the background, which must not take away what is typed meanwhile. */
+  private async load(again = false): Promise<void> {
     const site = this.id();
     const day = this.day();
+    // Another day's form goes at once, so nobody types in it while the new day is read.
+    if (this.diary()?.date !== day) this.diary.set(null);
     this.busy.set(true);
     this.error.set(null);
     this.saved.set(false);
     try {
+      if (this.unsent().some((action) => action.state === 'pending')) await this.outbox.sync();
       const [diary, assignments, orders, snags, purchases] = await Promise.all([
         this.api.get<SiteDiaryDay>(`/worksites/${site}/diary?date=${day}`),
         read(this.api.get<{ assignments: Assignment[] }>(`/worksites/${site}/assignments`)),
@@ -435,8 +581,13 @@ export class SiteDiary implements OnInit {
             ]),
           );
       if (this.day() !== day) return;
-      this.diary.set(diary);
-      this.showEntry(diary.entry);
+      this.offline.set(false);
+      if (again && this.changed()) {
+        await this.keepTyping();
+        return;
+      }
+      this.showDay(diary);
+      await this.keep(diary);
       this.deliveries.set(
         purchases === null ? null : deliveriesOn(purchases.orders, day, this.i18n),
       );
@@ -451,8 +602,14 @@ export class SiteDiary implements OnInit {
         }),
       );
     } catch (error: unknown) {
-      this.diary.set(null);
+      if (this.day() !== day) return;
       this.summary.set(null);
+      if (error instanceof ApiError && error.status === 0) {
+        if (again && this.changed()) return;
+        await this.showKept(day);
+        return;
+      }
+      this.diary.set(null);
       const notFound = error instanceof ApiError && (error.status === 404 || error.status === 403);
       this.error.set(
         this.i18n.t(
@@ -468,7 +625,88 @@ export class SiteDiary implements OnInit {
     }
   }
 
-  private showEntry(entry: DiaryEntry | null): void {
+  /** The day with, in the form, what the person already wrote on this phone. */
+  private showDay(diary: SiteDiaryDay): void {
+    this.diary.set(diary);
+    const waiting = this.waiting();
+    this.showEntry(waiting === null ? diary.entry : written(waiting));
+  }
+
+  private name(): string {
+    return `diary:${this.id()}`;
+  }
+
+  private firstDay(): string {
+    return shiftDays(this.today(), 1 - WRITABLE_DAYS);
+  }
+
+  private async keep(diary: SiteDiaryDay): Promise<void> {
+    if (diary.date < this.firstDay()) return;
+    const kept = await this.cache.get<KeptDiary>(this.name());
+    await this.cache.put(this.name(), {
+      siteLabel: diary.siteLabel,
+      canWrite: diary.canWrite,
+      temperatureList: diary.temperatureList === true,
+      entries: Object.fromEntries(
+        Object.entries({ ...kept?.entries, [diary.date]: diary.entry }).filter(
+          ([day]) => day >= this.firstDay(),
+        ),
+      ),
+    } satisfies KeptDiary);
+  }
+
+  /** Without a signal: the day as this phone knows it, open to write; the server decides later. */
+  private async showKept(day: string): Promise<void> {
+    const kept = await this.cache.get<KeptDiary>(this.name());
+    if (this.day() !== day) return;
+    this.offline.set(true);
+    this.known.set(kept !== undefined && day in kept.entries);
+    this.deliveries.set(null);
+    this.showDay({
+      worksiteId: this.id(),
+      siteLabel: kept?.siteLabel ?? '',
+      date: day,
+      entry: kept?.entries[day] ?? null,
+      sessions: [],
+      canWrite: (kept?.canWrite ?? true) && day >= this.firstDay(),
+      temperatureList: kept?.temperatureList ?? false,
+    });
+  }
+
+  protected refusedText(action: OutboxAction): string {
+    const own = OWN_REASONS[action.reason ?? ''];
+    return this.i18n.t('diary.notSent', {
+      reason: this.i18n.t(own ?? refusalError(action.reason).messageKey()),
+    });
+  }
+
+  /** What the person wrote, in one text, so nothing is lost when it is refused. */
+  protected line(action: OutboxAction): string {
+    const { weather, note, dayMark, measures } = written(action);
+    return [
+      weather === null ? null : this.weatherLabel(weather),
+      note === '' ? null : note,
+      this.storedMeasures({ dayMark, measures }),
+    ]
+      .filter((part) => part !== null)
+      .join(' · ');
+  }
+
+  /** Puts the refused text in the form, to save against the day as it is now. */
+  protected useMine(action: OutboxAction): void {
+    this.fill(written(action));
+  }
+
+  protected async throwAway(action: OutboxAction): Promise<void> {
+    await this.outbox.discard(action.id);
+  }
+
+  private showEntry(entry: Written | null): void {
+    this.start.set(entry);
+    this.fill(entry);
+  }
+
+  private fill(entry: Written | null): void {
     this.weather.set(entry?.weather ?? null);
     this.note.set(entry?.note ?? '');
     this.mark.set(entry?.dayMark ?? null);
@@ -507,7 +745,7 @@ export class SiteDiary implements OnInit {
   }
 
   /** The day's mark and ticks in words; null when nobody marked the day. */
-  protected storedMeasures(entry: DiaryEntry | null): string | null {
+  protected storedMeasures(entry: Pick<DiaryEntry, 'dayMark' | 'measures'> | null): string | null {
     const mark = entry?.dayMark ?? null;
     if (mark === null) return null;
     const measures = (entry?.measures ?? []).map((one) => this.i18n.t(this.measureKey(mark, one)));
@@ -524,28 +762,30 @@ export class SiteDiary implements OnInit {
     this.error.set(null);
     this.saved.set(false);
     try {
-      const result = await this.api.send<{ entry: DiaryEntry }>(
-        'PUT',
-        `/worksites/${this.id()}/diary`,
-        {
-          date: diary.date,
-          version: diary.entry?.version ?? 0,
-          weather: this.weather(),
-          note: this.note(),
-          ...(diary.temperatureList === true
-            ? { dayMark: this.mark(), measures: [...this.ticked()] }
-            : {}),
-        },
-      );
-      this.diary.set({ ...diary, entry: result.entry });
-      this.showEntry(result.entry);
-      this.saved.set(true);
+      const replaced = this.ofDay();
+      const { id } = await this.outbox.put(this.path(), {
+        date: diary.date,
+        version: diary.entry?.version ?? 0,
+        weather: this.weather(),
+        note: this.note().trim(),
+        ...(diary.temperatureList === true
+          ? { dayMark: this.mark(), measures: [...this.ticked()] }
+          : {}),
+      });
+      // One text per day waits; the newer one holds everything the form showed.
+      for (const action of replaced) await this.outbox.discard(action.id);
+      await this.outbox.sync();
+      const left = this.outbox.actions().find((action) => action.id === id);
+      if (left?.state === 'pending') this.showEntry(written(left));
+      else {
+        const now = await this.api.get<SiteDiaryDay>(`${this.path()}?date=${diary.date}`);
+        if (this.day() !== diary.date) return;
+        this.showDay(now);
+        await this.keep(now);
+        this.saved.set(left === undefined);
+      }
     } catch (error: unknown) {
-      const own =
-        error instanceof ApiError && error.reason !== null ? OWN_REASONS[error.reason] : undefined;
-      this.error.set(
-        this.i18n.t(own ?? (error instanceof ApiError ? error.messageKey() : 'error.generic')),
-      );
+      this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     } finally {
       this.busy.set(false);
     }

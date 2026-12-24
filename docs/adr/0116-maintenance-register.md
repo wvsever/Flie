@@ -26,4 +26,6 @@ A customer address of its own, which would duplicate sites; an official certific
 
 ## Consequences
 
-A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: a view for the technician on the phone, reminders by e-mail or on the Overview, attached certificates, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
+A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: reminders by e-mail or on the Overview, attached certificates, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
+
+*24 December 2026:* the technician's page is a company choice of its own ([ADR 0176](0176-technicians-job-page.md)). An order made from an appliance is linked to it.

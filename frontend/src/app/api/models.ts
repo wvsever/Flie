@@ -531,6 +531,8 @@ export interface WorkOrder {
   readonly groundFindingsOpen?: number;
   /** The asbestos check (BC48, ADR 0096); absent while the company's choice is off. */
   readonly asbestos?: { readonly answer: string | null; readonly findsOpen: number };
+  /** Made for an appliance or a complaint the technician may open (ADR 0176); absent otherwise. */
+  readonly serviceJob?: true;
 }
 
 export interface WorkOrderOutcome {

@@ -6555,6 +6555,8 @@ export const pagesFr: PageMessages = {
   'choices.workerScreens.deliveries': 'Les travailleurs notent les livraisons de matériel',
   'choices.workerScreens.vehiclePapers':
     'Les conducteurs voient jusqu’à quand le certificat de contrôle de leur véhicule est valable (sur la carte des trajets)',
+  'choices.workerScreens.serviceJobs':
+    'Les travailleurs ouvrent l’appareil ou la plainte de leur bon de travail, et notent la visite ou la réparation',
   'choices.workerScreens.productSheets':
     'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour',
   'choices.workerScreens.note':
@@ -10300,7 +10302,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, et les délais dépassés donnés à un sous-traitant ou fournisseur. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les lettres sur des amendes de véhicules et les visites d’inspection. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -11503,13 +11505,53 @@ export const pagesFr: PageMessages = {
   'officeReminder.inspectionPassed': 'Inspection : une échéance est passée le {day}',
   'visitsBy.confirmOpen':
     'Un dernier jour est encore ouvert : {day}. Supprimer quand même la visite de {name} et ses photos ? C’est irréversible.',
+  // On site without a signal (ADR 0175), and the technician's page (ADR 0176).
+  'serviceJob.open': 'Ouvrir l’appareil ou la plainte',
+  'serviceJob.title': 'Intervention sur place',
+  'serviceJob.hint': 'Ce que le bureau sait de cette intervention, et ce que vous avez fait.',
+  'serviceJob.off':
+    'Rien à afficher ici : votre entreprise n’utilise pas cette page, ou le bon de travail est clôturé.',
+  'serviceJob.visit': 'Enregistrer cette visite',
+  'serviceJob.complaint': 'Le problème',
+  'serviceJob.reported': 'Signalé le {date}',
+  'serviceJob.nextStep': 'Étape suivante, selon le bureau : {step}',
+  'serviceJob.repairs': 'Ce que les techniciens ont noté',
+  'serviceJob.noRepairs': 'Rien de noté pour l’instant.',
+  'serviceJob.repair': 'Qu’avez-vous fait ?',
+  'serviceJob.day': 'Jour',
+  'serviceJob.outcome': 'Dans quel état l’avez-vous laissé ?',
+  'serviceJob.outcome.repaired': 'Réparé',
+  'serviceJob.outcome.come-back': 'Quelqu’un doit revenir',
+  'serviceJob.outcome.not-done': 'Pas réparé',
+  'serviceJob.note': 'Ce que vous avez constaté et fait',
+  'serviceJob.noteHint':
+    'Uniquement des faits sur le travail, rien sur les personnes qui y habitent.',
+  'serviceJob.office': 'Une erreur ? Le bureau peut la corriger ou la supprimer.',
+  'diary.offline':
+    'Pas de réseau. Vous pouvez écrire la météo et la note ; ce téléphone les enverra plus tard. Les heures, le travail et les photos reviennent avec le réseau.',
+  'diary.offlineUnknown':
+    'Ce téléphone n’a pas lu ce jour. Si quelqu’un a déjà écrit quelque chose, vous choisirez plus tard quel texte garder.',
+  'diary.waiting': 'Gardé sur ce téléphone. Envoi dès qu’il y a du réseau.',
+  'diary.otherDays': 'Notes d’autres jours pas encore envoyées :',
+  'diary.notSent': 'Votre note n’a pas été enregistrée. {reason} Voici ce que vous avez écrit :',
+  'diary.useMine': 'Mettre mon texte dans le formulaire',
+  'diary.throwAway': 'Jeter mon texte',
+  'mySheets.kept': 'sur ce téléphone',
+  'mySheets.offline':
+    'Pas de réseau. Les fiches « sur ce téléphone » s’ouvrent ; un lien demande du réseau.',
+  'waste.waiting': 'Gardé sur ce téléphone. Envoi dès qu’il y a du réseau.',
+  'waste.notSent': '{name} n’a pas été enregistré : {reason}',
+  'waste.correct': 'Corriger',
+  'sites.offline': 'Pas de réseau. Voici les chantiers que ce téléphone a lus en dernier.',
+  'sites.offlineSite':
+    'Pas de réseau. Voici ce que vous pouvez encore noter ; le reste de cette page demande du réseau.',
   'siteLog.onSite': 'Ce qui est noté sur ce chantier',
   'siteLog.offline':
     'Pas de réseau. Vous voyez ce que ce téléphone a gardé ; vos ajouts seront envoyés une seule fois plus tard.',
   'siteLog.refused': 'Non enregistré : {reason}',
   'siteLog.confirmRemove': 'Supprimer ceci ? C’est irréversible.',
   'siteLog.time': 'Heure, si connue',
-  'siteLog.error.photos': 'Cinq photos au maximum ici.',
+  'siteLog.error.photos': 'Il n’y a plus de place pour une photo ici.',
   'pollution.title': 'Pollution sur le chantier',
   'pollution.hint':
     'Une fuite de carburant ou d’huile, ou un sol suspect en creusant : ce qui s’est passé et qui est prévenu. Arrêtez d’abord la fuite. Flie ne prévient personne à votre place.',
@@ -11785,6 +11827,14 @@ export const pagesFr: PageMessages = {
   'officeReminder.term': '{count} délais donnés à un sous-traitant ou fournisseur sont dépassés',
   'officeReminder.term.one': '1 délai donné à un sous-traitant ou fournisseur est dépassé',
   'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.training':
+    '{count} travailleurs dont la formation aux diisocyanates se termine bientôt ou est expirée',
+  'officeReminder.training.one':
+    '1 travailleur dont la formation aux diisocyanates se termine bientôt ou est expirée',
+  'officeReminder.products':
+    '{count} produits dangereux utilisés sans fiche de données de sécurité, ou sans réponse sur les diisocyanates',
+  'officeReminder.products.one':
+    '1 produit dangereux utilisé sans fiche de données de sécurité, ou sans réponse sur les diisocyanates',
   'officeReminder.receipts.one': '{site} : 1 évacuation de déchets sans reçu enregistré',
   'officeReminder.receiptsMore':
     'Évacuations de déchets sans reçu enregistré sur d’autres chantiers : {count}',

@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-190113d16af996045d69eb95",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "40545daa43e279e1bd5fea770e3e002ad55a5775",
+  "startedAt": "2026-12-24T15:46:00Z",
+  "completedAt": "2026-12-24T18:06:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2025-11-28",
+      "sourceSha256": "2d4c07ff1da629f954b60e49274fd056a16bd5502d7ad77770b7ecaeb37c9afe"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "assigned": [
+    "lk-85725166-d918-4cf5-b130-1879661daa97",
+    "lk-bee6f095-281a-404c-abcb-fe60eac26c79"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+      "inputSha256": "c1135bf29e1b513e94462e2b3cafcf108c8d96093808987295f944c186845796",
+      "outputSha256": "f3da24087013e97233cbf9e9206df1b768c57df38bc8ea7c92f811b95defc670",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Under art. 6, § 1, IX, 3° and 4°, of the Special Act of 8 August 1980 (passage p-752970ddee3515a20a7e4605) the regions are competent for the employment of foreign workers except for the norms on the work card issued in the framework of the specific residence situation of the persons concerned, which remain federal norms. Art. 19, last item, of the Flemish decree of 7 December 2018 (passage p-69318745dae7d7d0fe90343d) also treats employment under those norms as separate from the Flemish authorisation to work. The record states the prior work permit for every employer of a foreign worker in Flanders. Its limitations name only Union citizens and others with free movement as an open group. It says nothing of workers whose right to work follows from their residence situation, so a company could read a Flemish permit duty for them that the archived texts do not support.",
+          "proposedCorrection": "Add a condition or limitation: for workers whose right to work follows from their specific residence situation separate federal norms on the work card apply (Special Act, art. 6, § 1, IX, 3° and 4°); those norms are not archived, so whether their employer needs a permit is UNKNOWN from these texts. Quote p-752970ddee3515a20a7e4605.",
+          "evidenceIds": ["e1"],
+          "missingSource": "The federal rules on the right to work linked to the residence situation (Act of 9 May 2018 and its implementing royal decree)",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition added: the norms on work cards tied to the specific residence situation are federal, quoted from the Special Act, art. 6, § 1, IX, 3° and 4°. What they require stays UNKNOWN, because they are not archived.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record says that implementing rules can derogate from the refusal where the worker entered Belgium before the permit. Art. 7 of the decree of 7 December 2018, which the record already uses for other rules, does derogate for listed groups (passage p-8e90c180a004a4840f519b10, version from 1 May 2024). Another record, lk-c05c33b8, holds that rule.",
+          "proposedCorrection": "Name art. 7 of the decree and refer to lk-c05c33b8.",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition now names art. 7 of the decree of 7 December 2018, with a quotation, and refers to lk-c05c33b8.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The decree of 28 November 2025 (passage p-da85197a53bd279605a18f4c) names art. 7, first paragraph, and art. 4, § 4, of the Act among its legal bases, seven years after the federal repeal date. The record keeps the application of art. 7 in Flanders UNKNOWN but does not mention this archived indication. It does not settle the question; UNKNOWN stays right.",
+          "proposedCorrection": "Keep UNKNOWN and add to the condition or a limitation that the Flemish Government still named art. 4, § 4, and art. 7, first paragraph, as legal bases on 28 November 2025, with a quotation from p-da85197a53bd279605a18f4c.",
+          "evidenceIds": ["e6", "e13"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The legal bases of the decree of 28 November 2025 are quoted as an indication; UNKNOWN stays.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record says only that implementing rules can derogate from the refusal when the worker entered Belgium before the permit was obtained. Flanders has used that power: art. 7 of the decree of 7 December 2018 (version of 1 May 2024, passage p-8e90c180a004a4840f519b10) lets the authorisation be granted, if the residence conditions are met, for the categories of art. 17 (with one exclusion), long-term residents of another Member State and the shortage functions of art. 18, § 2. The last group can include construction trades.",
+          "proposedCorrection": "Add the derogation of art. 7 of the decree with a quotation, or name it in the limitations as not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "resolutionNote": "The condition now names art. 7 of the decree of 7 December 2018, with a quotation, and refers to lk-c05c33b8.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The listed cases (at most ninety days, frontier workers, au pairs) are in the cited passage, but quotation e8 stops at the introductory sentence, before the list.",
+          "proposedCorrection": "Extend e8 or add quotations of art. 2, § 1, 1°, 2° and 3°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "resolutionNote": "The three cases of art. 2, § 1 are now quoted.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-752970ddee3515a20a7e4605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69318745dae7d7d0fe90343d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da85197a53bd279605a18f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e90c180a004a4840f519b10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+      "inputSha256": "cec0df8b7363deb92ed7c483af9863d34db2bc669bcd13e97088c161f9ff706d",
+      "outputSha256": "1a61ba3f11de4c9ffbaebc74012e9df84bdcc7438b166865011fb230e0762047",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Under art. 6, § 1, IX, 3° and 4°, of the Special Act of 8 August 1980 (passage p-752970ddee3515a20a7e4605) the regions are competent for the employment of foreign workers except for the norms on the work card issued in the framework of the specific residence situation of the persons concerned, which remain federal norms. Art. 19, last item, of the Flemish decree of 7 December 2018 (passage p-69318745dae7d7d0fe90343d) also treats employment under those norms as separate from the Flemish authorisation to work. The record states the prior work card under the Flemish variant of art. 5 for every foreign worker who wants to work in Flanders. For workers whose work card is tied to their residence situation the norms are federal, so the Flemish variant cannot be presented as the rule for them. The record does not mention this group; its limitations name only Union citizens and others with free movement.",
+          "proposedCorrection": "Limit the actor or add a condition: the federal norms on the work card tied to the specific residence situation (Special Act, art. 6, § 1, IX, 3° and 4°) fall outside the Flemish rule; they are not archived, so what they require is UNKNOWN from these texts. Quote p-752970ddee3515a20a7e4605.",
+          "evidenceIds": ["e1"],
+          "missingSource": "The federal rules on the right to work linked to the residence situation (Act of 9 May 2018 and its implementing royal decree)",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor no longer includes workers whose work card is tied to their residence situation. Condition added: the norms on work cards tied to the specific residence situation are federal, quoted from the Special Act, art. 6, § 1, IX, 3° and 4°. What they require stays UNKNOWN, because they are not archived.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e21", "e22", "e23"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The decree of 28 November 2025 (passage p-da85197a53bd279605a18f4c) names art. 7, first paragraph, and art. 4, § 4, of the Act among its legal bases, seven years after the federal repeal date. The record keeps the application of art. 7 in Flanders UNKNOWN but does not mention this archived indication. It does not settle the question; UNKNOWN stays right. The same applies to art. 4, § 4, on which the provisional permit of art. 6 rests.",
+          "proposedCorrection": "Keep UNKNOWN and add to the condition or a limitation that the Flemish Government still named art. 4, § 4, and art. 7, first paragraph, as legal bases on 28 November 2025, with a quotation from p-da85197a53bd279605a18f4c.",
+          "evidenceIds": ["e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The legal bases of the decree of 28 November 2025 are quoted as an indication; UNKNOWN stays.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e21", "e22", "e23"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "The decree of 7 December 2018 issues a work card only in the cases of art. 2 and places it in the residence title in the case of art. 3. For an authorisation to work of indefinite duration, art. 5, second paragraph only lifts the employer's work permit; the decree does not say in terms whether the worker still needs a separate work card. The record does not mention this case.",
+          "proposedCorrection": "Name the case in the limitations as not answered by the texts read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e11"],
+          "resolutionNote": "The limitations now name the case of an authorisation of indefinite duration as not answered.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e21", "e22", "e23"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The listed cases (at most ninety days, frontier workers, au pairs) are in the cited passage, but quotation e7 stops at the introductory sentence, before the list.",
+          "proposedCorrection": "Extend e7 or add quotations of art. 2, § 1, 1°, 2° and 3°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "resolutionNote": "The three cases of art. 2, § 1 are now quoted.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e21", "e22", "e23"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-752970ddee3515a20a7e4605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69318745dae7d7d0fe90343d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da85197a53bd279605a18f4c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-71960826-689e-4699-8b33-93d78ac707d2",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-514924c2-9b84-438b-9fbb-3160eb588ab9",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}

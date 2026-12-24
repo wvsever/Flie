@@ -6378,6 +6378,8 @@ export const pagesEn = {
   'choices.workerScreens.deliveries': 'Workers record deliveries of material',
   'choices.workerScreens.vehiclePapers':
     'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
+  'choices.workerScreens.serviceJobs':
+    'Workers open the appliance or complaint of their work order, and record the visit or repair',
   'choices.workerScreens.productSheets':
     'Workers open the safety data sheets of their sites of today',
   'choices.workerScreens.note':
@@ -10041,7 +10043,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, and passed terms given to a subcontractor or supplier. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, letters about vehicle fines and inspection visits. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',
@@ -11210,12 +11212,50 @@ export const pagesEn = {
   'officeReminder.inspectionPassed': 'Inspection: something was due by {day}',
   'visitsBy.confirmOpen':
     'A last day is still open: {day}. Remove the visit to {name} with its photos anyway? This cannot be undone.',
+  // On site without a signal (ADR 0175), and the technician's page (ADR 0176).
+  'serviceJob.open': 'Open the appliance or complaint',
+  'serviceJob.title': 'Job on site',
+  'serviceJob.hint': 'What the office knows about this job, and what you did.',
+  'serviceJob.off':
+    'There is nothing to show here: your company does not use this page, or the work order is closed.',
+  'serviceJob.visit': 'Record this visit',
+  'serviceJob.complaint': 'What is wrong',
+  'serviceJob.reported': 'Reported on {date}',
+  'serviceJob.nextStep': 'Next step, from the office: {step}',
+  'serviceJob.repairs': 'What technicians recorded',
+  'serviceJob.noRepairs': 'Nothing recorded yet.',
+  'serviceJob.repair': 'What did you do?',
+  'serviceJob.day': 'Day',
+  'serviceJob.outcome': 'How did you leave it?',
+  'serviceJob.outcome.repaired': 'Repaired',
+  'serviceJob.outcome.come-back': 'Somebody must come back',
+  'serviceJob.outcome.not-done': 'Not repaired',
+  'serviceJob.note': 'What you found and did',
+  'serviceJob.noteHint': 'Facts about the work only, nothing about the people who live there.',
+  'serviceJob.office': 'Something wrong? The office can correct or remove it.',
+  'diary.offline':
+    'No signal. You can write the weather and the note; this phone sends them later. Hours, work and photos show again with a signal.',
+  'diary.offlineUnknown':
+    'This phone has not read this day. If somebody already wrote something, you choose later which text to keep.',
+  'diary.waiting': 'Kept on this phone. It is sent when there is a signal.',
+  'diary.otherDays': 'Notes for other days that are not sent yet:',
+  'diary.notSent': 'Your note was not saved. {reason} This is what you wrote:',
+  'diary.useMine': 'Put my text in the form',
+  'diary.throwAway': 'Throw my text away',
+  'mySheets.kept': 'on this phone',
+  'mySheets.offline': 'No signal. Sheets marked “on this phone” open; a link needs a signal.',
+  'waste.waiting': 'Kept on this phone. It is sent when there is a signal.',
+  'waste.notSent': '{name} was not recorded: {reason}',
+  'waste.correct': 'Correct it',
+  'sites.offline': 'No signal. These are the sites this phone read last.',
+  'sites.offlineSite':
+    'No signal. Below is what you can still record; the rest of this page needs a signal.',
   'siteLog.onSite': 'What is kept about this site',
   'siteLog.offline': 'No signal. You see what this phone kept; what you add is sent once later.',
   'siteLog.refused': 'Not recorded: {reason}',
   'siteLog.confirmRemove': 'Remove this? This cannot be undone.',
   'siteLog.time': 'Hour, if known',
-  'siteLog.error.photos': 'At most five photos fit here.',
+  'siteLog.error.photos': 'No more photos fit here.',
   'pollution.title': 'Pollution on site',
   'pollution.hint':
     'A fuel or oil spill, or bad soil found while digging: what happened and who was told. Stop the leak first. Flie tells nobody for you.',
@@ -11482,6 +11522,12 @@ export const pagesEn = {
   'officeReminder.term': '{count} terms you gave a subcontractor or supplier have passed',
   'officeReminder.term.one': '1 term you gave a subcontractor or supplier has passed',
   'officeReminder.receipts': '{site}: {count} waste removals without a receipt recorded',
+  'officeReminder.training': '{count} workers whose diisocyanate training ends soon or has ended',
+  'officeReminder.training.one': '1 worker whose diisocyanate training ends soon or has ended',
+  'officeReminder.products':
+    '{count} hazardous products in use without a safety data sheet, or without an answer about diisocyanates',
+  'officeReminder.products.one':
+    '1 hazardous product in use without a safety data sheet, or without an answer about diisocyanates',
   'officeReminder.receipts.one': '{site}: 1 waste removal without a receipt recorded',
   'officeReminder.receiptsMore':
     'Waste removals without a receipt recorded on other sites: {count}',

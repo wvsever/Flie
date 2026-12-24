@@ -86,6 +86,7 @@ export const PRIVACY_CHOICES = {
   installerNotices: true,
   installerNoticeYears: true,
   workerProductSheets: false,
+  workerServiceJobs: false,
   wasteRegister: false,
   sickPaySize: false,
   sickPaySizeOn: false,

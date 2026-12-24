@@ -1,0 +1,653 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6119fd8023b88a8552bedb3b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:53:33Z",
+  "completedAt": "2026-12-24T17:57:59Z",
+  "assigned": [
+    "lk-9c5129b6-66ae-407b-b992-a2c3e7bfaf15",
+    "lk-a27352bc-4ed5-40c3-b5f1-66b3ab6f479f",
+    "lk-a881ccb4-35c4-40cc-923a-174bb6babe71",
+    "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920",
+    "lk-b3dd9174-3526-4a08-8ab5-0e7535da0388",
+    "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40",
+    "lk-c3b17a7a-e446-4128-9d5d-4269b57dbf4b",
+    "lk-d563c5a0-88a6-42a6-a453-7472a0e781f3",
+    "lk-df0fb080-caac-4dc9-ad18-efe9bd944609",
+    "lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9c5129b6-66ae-407b-b992-a2c3e7bfaf15",
+      "inputSha256": "1545542319287c6ef26788fa39165d13c9de0b93efb94c7a70b5ba1ec93dbd42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d1093284d0b9608052853a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "1545542319287c6ef26788fa39165d13c9de0b93efb94c7a70b5ba1ec93dbd42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 26 (Ghent supplementary provision) and arts. 26.2-26.4; content duty and 7-calendar-day term of the same residents' letter kept as one rule; exceptions for urgent and category 3 works and art. 69 commencement verified. No active duplicate (lk-0c8add47 holds the additional letter, lk-3c3483c4 the 48-hour letter). Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests)."
+    },
+    {
+      "propositionId": "lk-a27352bc-4ed5-40c3-b5f1-66b3ab6f479f",
+      "inputSha256": "05967432824cbc5373cac5574889e126e533ca37730db28786c6d5895a90967a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The record joins two separately listed bullets of art. 34.1 with different objects and separately amendable consequences: (1) guaranteeing access to private property (homes and shops permanently accessible on foot, trench filled or bridged with a pedestrian bridge with side supports) and (2) an intact, protected footpath along the route with special attention for blind, visually impaired and disabled persons and protection between footpath and site and street where the footpath runs along the works. A works order can meet one and breach the other; the protocol requires an independently amendable consequence to get its own record, which is the very ground on which the compound original lk-d1745a70 was split.",
+          "proposedCorrection": "Mark this record SPLIT and create two successors from the same passages: one for permanent pedestrian access to homes and shops (trench filled or bridged with a pedestrian bridge with side supports, e1) and one for the intact, protected footpath along the route with the protection where it runs along the works (e2, e3), each keeping the art. 34.1 commitment framing (e4), the art. 34.3 enforcement and art. 66 § 4 limitations.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "05967432824cbc5373cac5574889e126e533ca37730db28786c6d5895a90967a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 34.1; two separate bullets joined. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests)."
+    },
+    {
+      "propositionId": "lk-a881ccb4-35c4-40cc-923a-174bb6babe71",
+      "inputSha256": "90e983cea1e1c50ca021e6022b5772c259266c31f50b06df75d518bf00854a38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ba7e7ffb082b70e2ef16be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "90e983cea1e1c50ca021e6022b5772c259266c31f50b06df75d518bf00854a38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 37.3 para. 1, 37.2, 37.4 and art. 59 (working day). Extension and provisional-repair route correct. No active duplicate. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests)."
+    },
+    {
+      "propositionId": "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920",
+      "inputSha256": "44e0fbacf58c532ad37143bd89998024a23b3216b41b8e4694062bb4cc584b0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "44e0fbacf58c532ad37143bd89998024a23b3216b41b8e4694062bb4cc584b0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quote matches the art. 28 Ghent supplementary provision; permit and City-condition reservation correct. Other art. 28 transport principles are separate active records (lk-4f0203c2, lk-0c52b7b3, lk-eff50574, lk-f438df9f); no duplicate. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests)."
+    },
+    {
+      "propositionId": "lk-b3dd9174-3526-4a08-8ab5-0e7535da0388",
+      "inputSha256": "f1c2ee3a6412efa88074afc2bc5976c94e80ce72c838537b829640a0a5a02566",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "f1c2ee3a6412efa88074afc2bc5976c94e80ce72c838537b829640a0a5a02566",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 26.2; scope category 1 and 2 and specific works and art. 26.4 reminder verified; the category 3 board is the separate lk-2d02afc8. No duplicate. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests)."
+    },
+    {
+      "propositionId": "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40",
+      "inputSha256": "c034253877c53c8d2736d10d45d2d33c720577612bc7bf9ab20b3efddd0854ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c034253877c53c8d2736d10d45d2d33c720577612bc7bf9ab20b3efddd0854ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 28; actor correctly left unnamed. Dependency lk-8b58749c (art. 50 categories) read and its digest recomputed with scripts/legal-review.py proposition_digest at the base commit; unchanged on origin/main a1262340. Federal public-procurement works diary records (lk-6c89b4fe) are a different rule. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests).",
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      }
+    },
+    {
+      "propositionId": "lk-c3b17a7a-e446-4128-9d5d-4269b57dbf4b",
+      "inputSha256": "2eb5af7ddab2689782c56d9aea68631db2d05b387ec7fd25638ce2007d020060",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "2eb5af7ddab2689782c56d9aea68631db2d05b387ec7fd25638ce2007d020060",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quote matches the single art. 34.1 bullet on garage access; the two sentences share one object and the closing sentence on specific arrangements covers both. No duplicate. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests)."
+    },
+    {
+      "propositionId": "lk-d563c5a0-88a6-42a6-a453-7472a0e781f3",
+      "inputSha256": "0f197b91a5165ff68c538cf4a49bf8d811e6e71ba6fcb20a2134c82ae2e6d779",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d1093284d0b9608052853a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "0f197b91a5165ff68c538cf4a49bf8d811e6e71ba6fcb20a2134c82ae2e6d779",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 26; the category 3 counterpart in art. 26.3 is the separate lk-cf8911aa. No duplicate. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests)."
+    },
+    {
+      "propositionId": "lk-df0fb080-caac-4dc9-ad18-efe9bd944609",
+      "inputSha256": "6dfe877574c26c5f85fb957a6761c7ad47255608d0c05b8a74c1996f52b4aa74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "The single bullet carries two sentences (filling and re-paving follow each other as closely as possible; the open trench never exceeds 250 m unless expressly allowed). Both limit how long and how far a trench stays open within one bullet, so keeping them together is defensible, but the protocol asks for a justified non-split to be explained.",
+          "proposedCorrection": "Add a limitation stating why the as-close-as-possible sequencing and the 250 m open-trench cap stay in one record (same bullet, same object: limiting the open trench).",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "6dfe877574c26c5f85fb957a6761c7ad47255608d0c05b8a74c1996f52b4aa74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quote matches the art. 34.1 bullet; 250 m quantity and express-permission exception correct. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests)."
+    },
+    {
+      "propositionId": "lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87",
+      "inputSha256": "05264f41eba396cd479898577bf5abe6a532d973695c6303215c22d8e14bc2eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "evidenceIds": ["e12", "e13", "e14", "e15"],
+          "explanation": "The method rule for provisional repair (sandy fill to the top of the foundation with small-scale materials, lean concrete or asphalt on top) applies only to category 1 and 2 trench works and specific works, unlike the trigger and 5-working-day term which apply to every provisional repair. It is an attribute of the same act (provisional repair under art. 37.2) and is kept as a separate condition, so I do not treat it as compound, but the non-split should be explained.",
+          "proposedCorrection": "Add a limitation explaining that the art. 37.2 method rule stays in this record as a condition of the same provisional-repair duty, limited to category 1 and 2 trench works and specific works.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. 34.1 was not analysed, but art. 34.1 itself requires all trenches and pits to be filled (even provisionally) to paving level before a weekend or holiday period of at least two calendar days; that rule is already recorded in lk-47ab3252-091d-46b8-bb12-eb59596a0fa5 and is the clearest art. 34.1 situation triggering provisional repair.",
+          "proposedCorrection": "Replace the 'not analysed' limitation with a reference to lk-47ab3252 (weekend and holiday filling) as an art. 34.1 situation in which provisional repair applies, without stating it as exhaustive.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the council decision of 25 January 2021: none archived, so currency on 24 December 2026 stays unverified (as the record states).",
+        "College decision setting the commencement of chapter III (annual authorisation): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "05264f41eba396cd479898577bf5abe6a532d973695c6303215c22d8e14bc2eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that commissions or carries out utility or infrastructure works on Ghent public domain is within the regulation's scope (art. 1); applicability to other street-side building sites stays unverified as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 37.2 and art. 59. Dependency lk-8b58749c (art. 50) read and its digest recomputed at the base commit; unchanged on origin/main a1262340. Blind: no review results or second opinions read; the record's own limitations mention earlier findings on the predecessor compound records (other digests).",
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "notes": "Verified against the archived NINF PDF (ghent-infrastructure-works-regulation-2021 (archived PDF sha256 907f63f1…) read in full for arts. 1-4, 26-28, 34, 37, 50, 59, 66, 68-69 via pdftotext at base commit). Duplicate search over all propositions at the base commit by exact Dutch phrases."
+}

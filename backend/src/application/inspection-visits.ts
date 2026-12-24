@@ -232,19 +232,32 @@ export async function shiftsAfterStop(
   return ok({ shifts: await deps.inspectionVisits.shiftsFrom(visit.worksiteId, from) });
 }
 
-/** The first last day of what is still open, for the Overview; none without the right key. */
-export async function firstOpenDay(
-  store: Pick<InspectionVisitStore, 'open' | 'unlocked'>,
-): Promise<LocalDate | null> {
-  if (!store.unlocked) return null;
+/** Every open visit, to be read with the installation's key. */
+export interface OpenVisits {
+  readonly unlocked: boolean;
+  open(worksiteId: null): Promise<InspectionVisit[]>;
+}
+
+/** None without the right key. */
+async function readableVisits(store: OpenVisits): Promise<InspectionVisit[]> {
+  if (!store.unlocked) return [];
   try {
-    return (await store.open(null)).flatMap(openDays).sort()[0] ?? null;
+    return await store.open(null);
   } catch (error: unknown) {
-    // The page of the visits says that the key is wrong; the Overview stays usable.
-    if (error instanceof UnreadableRecord) return null;
+    // The page of the visits says that the key is wrong; the Overview and the e-mail go on.
+    if (error instanceof UnreadableRecord) return [];
     throw error;
   }
 }
+
+/** The first last day of what is still open, for the Overview; none without the right key. */
+export const firstOpenDay = async (store: OpenVisits): Promise<LocalDate | null> =>
+  (await readableVisits(store)).flatMap(openDays).sort()[0] ?? null;
+
+/** How many open visits have a last day until `until`, a passed one included (weekly e-mail). */
+export const openVisitsDue = async (store: OpenVisits, until: LocalDate): Promise<number> =>
+  (await readableVisits(store)).filter((visit) => openDays(visit).some((day) => day <= until))
+    .length;
 
 // ---- Repairs, for the site's supervisor ----------------------------------------
 

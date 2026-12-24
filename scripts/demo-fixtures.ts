@@ -423,6 +423,7 @@ export interface DemoText {
   readonly maintenance: {
     readonly boiler: string;
     readonly heatPump: string;
+    readonly job: string;
     readonly product: string;
   };
   /** A house handed over, a leak reported later and a contract that renews (BC64, 65, 68, 76). */
@@ -780,6 +781,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     maintenance: {
       boiler: 'Gasketel stookplaats (demo)',
       heatPump: 'Warmtepomp dak (demo)',
+      job: 'Warmtepomp op het dak nakijken (demo)',
       product: 'Isolatieplaat Voorbeeld 100 (demo)',
     },
     afterHandover: {
@@ -1130,6 +1132,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     maintenance: {
       boiler: 'Chaudière gaz, chaufferie (démo)',
       heatPump: 'Pompe à chaleur, toit (démo)',
+      job: 'Contrôler la pompe à chaleur du toit (démo)',
       product: 'Panneau isolant Exemple 100 (démo)',
     },
     afterHandover: {

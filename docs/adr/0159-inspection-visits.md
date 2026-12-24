@@ -26,5 +26,6 @@ A further part of the dossier, which is not stored and which more people may pri
 - Without the installation's secret nothing is stored or read, photos included. After losing it only deletion is possible.
 - No worker is linked, so erasing a person does not reach a visit; an administrator removes the photo or the visit.
 - The visit does not feed the weather rules ([BC6](../belgian-construction/bc6.md)) and stops nothing in the planning.
-- Not built: e-mail reminders, links to one snag or one inspection (a line names only the page), photos taken offline.
+- The weekly office e-mail counts visits with a last day that is near or past ([ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections)).
+- Not built: links to one snag or one inspection (a line names only the page), photos taken offline.
 - For a specialist: whether the day of presentation counts, how the confirmation days are counted in Wallonia and Brussels, the ground for keeping data about offences (GDPR, art. 10; Act of 30 July 2018, art. 10) and the years. The Dutch and French texts need a native speaker's review.

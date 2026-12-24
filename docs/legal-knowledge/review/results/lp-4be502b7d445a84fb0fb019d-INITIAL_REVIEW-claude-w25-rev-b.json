@@ -1,0 +1,867 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4be502b7d445a84fb0fb019d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:53:35Z",
+  "completedAt": "2026-12-24T17:59:05Z",
+  "assigned": [
+    "lk-6ba45adc-d2ba-4d47-8bb9-443977e04b71",
+    "lk-6cac5643-9e2c-45fd-a070-022b27ad31f1",
+    "lk-6d80fe57-c9f4-4382-8b25-6f02d8c1cc9a",
+    "lk-837506ad-9a63-4ff5-89fa-14760c4ae30c",
+    "lk-8af90c2d-0d92-4c6d-82db-6cdd1af24d23",
+    "lk-8ed029fa-77be-4ad4-82ac-732ceab7b98a",
+    "lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd",
+    "lk-913f5771-e914-40bf-a320-e2c6f2560dc7",
+    "lk-96dc3981-1d85-407e-9af6-836c53a531ca",
+    "lk-aa1b5bcc-3a2e-4512-896f-6322085441be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6ba45adc-d2ba-4d47-8bb9-443977e04b71",
+      "inputSha256": "8d3783f7b7373388a54a02f34d76edffb0f121b28568a5faff426f0998c5c964",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 54 and the heading of chapter X limit the rule to category 4 works where pedestrians, cyclists and moped riders leave the pavement or cycle path without coming onto the carriageway (\"zonder op de rijbaan te komen\"). The title leaves this limit out, and the quotation in e1 stops before it. The DEPENDS_ON note on arts. 51 to 53 only implies it.",
+          "proposedCorrection": "Add \"without entering the carriageway\" to the title and extend e1 to the full first sentence of art. 54.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 54, first paragraph, measures the F47 distance from the end of the works \"or past the last delimiting device\" (\"of voorbij het laatste afbakeningsmiddel\"). The record gives only the end of the works.",
+          "proposedCorrection": "State the alternative reference point for the F47 sign.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d27fe2d53e57eb810eafce51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea844d37269a374b97995ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a812a70fd0faa8079d4e9214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0872781f185ddbad4e2107b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8d3783f7b7373388a54a02f34d76edffb0f121b28568a5faff426f0998c5c964",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Art. 54 matches the archived Dutch text: F47 at about 25 m, board at most 30 m, characters at least 0.06 m. The actor rests on the 2007 decree, art. 10, § 2. No active duplicate found: art. 55, 3° c-d and art. 62, third paragraph have their own records.",
+      "dependencyDigests": {
+        "lk-33d30d1c-1af4-4f11-8643-afda8253d24f": "de8f47c29915bc47de79313b2abdf67289880da43b2836daebfad8b16f877cb6"
+      }
+    },
+    {
+      "propositionId": "lk-6cac5643-9e2c-45fd-a070-022b27ad31f1",
+      "inputSha256": "30801b3bbaa5de29eb2cfbf8d9daca169f332ca360a07c6114618ea02ad30af6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2cb2801a44ab8afd1a4b68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022497280784214a7ce887e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0872781f185ddbad4e2107b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdb27db8cec0f6878d3eefdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d27fe2d53e57eb810eafce51",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "30801b3bbaa5de29eb2cfbf8d9daca169f332ca360a07c6114618ea02ad30af6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Art. 61 matches: chapters X and XII apply, and no lighting is required. The category 5 definition (art. 18, 5°) and the targets of arts. 51-53 and 56 were read. The limitation on chapter XI is justified.",
+      "dependencyDigests": {
+        "lk-1d44f1df-10d2-424b-b8e9-0eeb4c6c887d": "f86bd73acdd768033531f7790578ab3a4335b33643eaa4f07af4f9ff9be78286",
+        "lk-33d30d1c-1af4-4f11-8643-afda8253d24f": "de8f47c29915bc47de79313b2abdf67289880da43b2836daebfad8b16f877cb6",
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      }
+    },
+    {
+      "propositionId": "lk-6d80fe57-c9f4-4382-8b25-6f02d8c1cc9a",
+      "inputSha256": "1335a8452ebbd04ba76cea3c5871e0512ce2f55bcac876b1756841d1e65aa243",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "In the archived consolidation, the insertion markers of note (1) (BWG 2024-06-06/35, art. 22, in force 28 November 2024) cover only 3° (type IId cones) and 4° (no provisional longitudinal markings). The main rule and 1°-2° predate the amendment. The limitation says the earlier wording was not compared, but the markers already show which part is new.",
+          "proposedCorrection": "State that the cone and marking derogations apply from 28 November 2024, and that the rest of art. 58 has applied since 1 March 2021.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-066ca7623262c3f43c8e4ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feda4880729267aacbd013f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a91e73c25f345f8a420354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64908e6d6c793104815fdcca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb2801a44ab8afd1a4b68f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the decree (not archived; only the Justel insertion markers and notes were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "1335a8452ebbd04ba76cea3c5871e0512ce2f55bcac876b1756841d1e65aa243",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Art. 58 matches, including the 2024 additions 3° and 4°. The phrase \"need not be lit\" reading is consistent with arts. 57, 59 and 60. Art. 27 target read.",
+      "dependencyDigests": {
+        "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd": "69742a3234074c70603a452a518a396c5c73b134cd35db85cdaffbd5d0adc19c",
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      }
+    },
+    {
+      "propositionId": "lk-837506ad-9a63-4ff5-89fa-14760c4ae30c",
+      "inputSha256": "f56111a84084979d9ee2d8a78a85f68944b7805b848264ff0537b84504edb416",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "In art. 37, \"In dit geval\" (the two separation requirements) follows directly the sentence that allows the corridor to be reduced to 1 m. Read literally, it could cover only the reduced corridor rather than every corridor. The record reads it as applying to every corridor. That is the more coherent reading, compare art. 33, but the French text that could settle it is not archived.",
+          "proposedCorrection": "Add a limitation that the scope of \"In dit geval\" is read as covering every corridor, pending the French text.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-843974ca46ad11f5a2b31159",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fd7af54f266e265b9ace7f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eacd28d115750989af3d293a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c4fa38992d0bf30ab28e3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-338d32ed48f638792c491aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc3b42fbad7322320da1c863",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9b94ad34ddb4c3a52767d5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)",
+        "Annex drawings of the decree (Official Gazette of 11 February 2021; not in the archived copy)"
+      ],
+      "attestation": {
+        "propositionSha256": "f56111a84084979d9ee2d8a78a85f68944b7805b848264ff0537b84504edb416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Arts. 37 and 41 match: IIc markers at most 30 m apart; corridor 1.50 m or 2 m, reducible to 1 m; separation and lighting. Structure is parallel to arts. 45/49 (record lk-f5e44a5c, spacing 5 m), so not a duplicate.",
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      }
+    },
+    {
+      "propositionId": "lk-8af90c2d-0d92-4c6d-82db-6cdd1af24d23",
+      "inputSha256": "0b6ea0d9dbf5926762134df4c3549bb95f588e8e04fe93667c3e057b6bd76ca6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eacd28d115750989af3d293a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-338d32ed48f638792c491aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79c91353db83aceb316b4a61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-843974ca46ad11f5a2b31159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dde87203a273db069d3263f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fd7af54f266e265b9ace7f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bbc4b784641c801bd7e987b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)",
+        "Annex drawings of the decree (Official Gazette of 11 February 2021; not in the archived copy)"
+      ],
+      "attestation": {
+        "propositionSha256": "0b6ea0d9dbf5926762134df4c3549bb95f588e8e04fe93667c3e057b6bd76ca6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Arts. 36 and 40 match. The C1/C3 paragraphs of art. 36 are in lk-f17ce4bb, so this is not an omission or a duplicate.",
+      "dependencyDigests": {
+        "lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd": "202dbc74e5b9aaac63cc01a34a2bf031ce156ebb17ae8d387edeab4ff49bc829",
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      }
+    },
+    {
+      "propositionId": "lk-8ed029fa-77be-4ad4-82ac-732ceab7b98a",
+      "inputSha256": "16272ca2381421f266be18b084c51951f56fa372efb0be638ce8558b5f2e5a7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c4fa38992d0bf30ab28e3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc3b42fbad7322320da1c863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-843974ca46ad11f5a2b31159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dde87203a273db069d3263f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fd7af54f266e265b9ace7f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-550eb15a38239f86431e3e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0369eace5c5d6223d7b7cccd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "16272ca2381421f266be18b084c51951f56fa372efb0be638ce8558b5f2e5a7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Arts. 38 and 42 match: about 25 m, 50-100 m, 0.12 m.",
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      }
+    },
+    {
+      "propositionId": "lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd",
+      "inputSha256": "202dbc74e5b9aaac63cc01a34a2bf031ce156ebb17ae8d387edeab4ff49bc829",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5bbc4b784641c801bd7e987b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-803e47bc430424fb85194b1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ec2059d1a2ef087414d1a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "202dbc74e5b9aaac63cc01a34a2bf031ce156ebb17ae8d387edeab4ff49bc829",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Art. 1, 1° and 2° are quoted and paraphrased correctly. The text has not been amended since 1 March 2021 apart from the insertion of 6°."
+    },
+    {
+      "propositionId": "lk-913f5771-e914-40bf-a320-e2c6f2560dc7",
+      "inputSha256": "d87191bf1c63c9d4e0b6cbce15b4e0c58f5c7d1ee514bcf951a2feb6335402de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Art. 24, 2°, continues after the semicolon: the 90 km/h C43 sign \"wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord\". This 200 m announcement replaces the 300 m announcement of art. 19, § 4. The record cuts quotation e3 at the semicolon and leaves the announcement sign out of the title, the action and the quantities. Read with the art. 19 record, the record therefore gives a wrong or missing distance for a required sign.",
+          "proposedCorrection": "Extend e3 to the whole of 2°. Add to the title and quantities that the 90 km/h C43 is announced 200 m before by an identical sign with a distance plate.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Evenwel\" replaces only the listed distances. The other elements of art. 19 still apply through the DEPENDS_ON target: signs on both sides, the A31/D1 frame and guidance, the lamp on the first F sign, C39 at 500 m and A51. Art. 24 does not say whether the repetition of the 70 km/h C43 at 150 m (art. 19, § 4) survives the new 550-350 m placement.",
+          "proposedCorrection": "Say that the other requirements of art. 19 remain. Record as unknown whether the 150 m repetition of the 70 km/h sign applies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-692520c4551940610f8f79b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6718a86025728ed7b9420c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f770d9ad156f3b4409033270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87fc31bd42327643e7953d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d87191bf1c63c9d4e0b6cbce15b4e0c58f5c7d1ee514bcf951a2feb6335402de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Art. 24 otherwise matches: F79-F85 at 1,000-800 m and 250 m, the 90 km/h C43 at 750-550 m, the 70 km/h C43 at 550-350 m, gaps of 200 m and 50 m. The record leaves out the 200 m announcement sign.",
+      "dependencyDigests": {
+        "lk-6a9298e1-6304-4f2a-b2ed-74073663fd07": "107355e6d790f5fc28605251dc42d32b5c6a5444f44265884d2cf66b03658d95"
+      }
+    },
+    {
+      "propositionId": "lk-96dc3981-1d85-407e-9af6-836c53a531ca",
+      "inputSha256": "3f95ed1feb289a3eefe144b89a44b498bb154b6c24fb0e02cc919ff20e89a968",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7581ab99f488e12bf2cdd249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b52cb08bcdf0820be2ab5fc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-948ba31ead883ce38531bb42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daccf0cb7e2657db9916762f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)",
+        "Annex drawings of the decree (Official Gazette of 11 February 2021; not in the archived copy)"
+      ],
+      "attestation": {
+        "propositionSha256": "3f95ed1feb289a3eefe144b89a44b498bb154b6c24fb0e02cc919ff20e89a968",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Art. 66, first, second and fourth paragraphs match. The rule on drivers staying out of their vehicles (third paragraph) is in lk-01d89bb4.",
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      }
+    },
+    {
+      "propositionId": "lk-aa1b5bcc-3a2e-4512-896f-6322085441be",
+      "inputSha256": "4dd429c7690c4e1682f0f6667852ba2e0c42ddf6e6a8ea1563d016edd24e8f72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b52cb08bcdf0820be2ab5fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daccf0cb7e2657db9916762f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7581ab99f488e12bf2cdd249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020 on signalling works (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Any amendment of the decree after the Justel text update of 18 November 2024 (not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the decree (not archived; only the Justel insertion markers and notes were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "4dd429c7690c4e1682f0f6667852ba2e0c42ddf6e6a8ea1563d016edd24e8f72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Walloon public roads must signal their worksites under art. 10, § 2 of the decree of 19 December 2007, which this decree implements.",
+        "blind": true
+      },
+      "notes": "Art. 65 matches, including the derogation for staff only in vehicles. The length rules were inserted on 28 November 2024, which applicationFrom reflects.",
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Blind initial review. The whole archived Dutch Justel text of the 2020 decree (arts. 1-74 and annex text) and the 2007 decree, arts. 9-11 (French) were read. Dependency digests were recomputed on origin/main a12623409a66 and are unchanged."
+}

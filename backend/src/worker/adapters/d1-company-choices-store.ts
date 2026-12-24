@@ -128,6 +128,7 @@ const ROW_FLAGS = [
   'partTime',
   'teamWork',
   'workerProductSheets',
+  'workerServiceJobs',
   'wasteRegister',
   'installerNotices',
   'neighbourPhotos',

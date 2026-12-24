@@ -11,7 +11,9 @@ import { PRIVACY_HOLDS, readHolds } from './d1-privacy-papers-store';
 
 /**
  * By the rules the pages show: a removal without a kind of paper has no receipt recorded
- * (`wasteNotes`), and a term has passed the day after its last day (`shortcomingState`).
+ * (`wasteNotes`), and a term has passed the day after its last day (`shortcomingState`). A product
+ * is in use until the work order it was linked to is accepted (`forSites`), here on active sites
+ * only. A training ends as the dossier says (`safetyValidity`), unless the worker has a later one.
  * ?1 is today.
  */
 const OPEN = `SELECT
@@ -28,6 +30,19 @@ const OPEN = `SELECT
    WHERE kind = 'incident' AND authority = 'open' AND closed_on IS NULL) AS privacyIncidents,
   (SELECT COUNT(*) FROM shortcomings
    WHERE closed_on IS NULL AND sent_on IS NOT NULL AND term_on < ?1) AS termsPassed,
+  (SELECT COUNT(DISTINCT p.id) FROM hazardous_product_sites l
+   JOIN hazardous_products p ON p.id = l.product_id
+   JOIN worksites s ON s.id = l.worksite_id
+   LEFT JOIN work_orders o ON o.id = l.work_order_id
+   WHERE s.state = 'active' AND (o.id IS NULL OR o.state <> 'accepted')
+     AND (p.diisocyanates = 'unknown' OR (p.sheet_url IS NULL AND p.stored_at IS NULL))
+  ) AS productsToComplete,
+  (SELECT COUNT(*) FROM (
+     SELECT 1 FROM safety_qualifications q JOIN workers w ON w.id = q.worker_id
+     WHERE q.kind = 'diisocyanate-training' AND q.withdrawn_on IS NULL AND w.active = 1
+     GROUP BY q.worker_id
+     HAVING MAX(COALESCE(q.valid_until, '9999-12-31')) <= date(?1, '+30 days'))
+  ) AS trainingsEnding,
   (SELECT draft_settings FROM privacy_papers WHERE id = 1) AS draft`;
 
 /** The two statements, for a batch with the caller's own: the nightly run counts its calls. */
@@ -49,6 +64,8 @@ export function readPaperwork(
     ).map(({ receivedOn, extended }) => ({ receivedOn, extended: extended === 1 })),
     privacyIncidents: parse('privacyIncidents') as string[],
     termsPassed: Number(row['termsPassed'] ?? 0),
+    productsToComplete: Number(row['productsToComplete'] ?? 0),
+    trainingsEnding: Number(row['trainingsEnding'] ?? 0),
     draft: typeof row['draft'] === 'string' ? (JSON.parse(row['draft']) as PrivacySettings) : null,
     holds: readHolds(holds?.results[0] as Record<string, number> | undefined),
   };

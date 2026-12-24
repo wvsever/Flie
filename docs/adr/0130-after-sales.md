@@ -23,4 +23,6 @@ Snags on archived sites, which would mix the handover list with later complaints
 
 ## Consequences
 
-The name of the person who reported is free text: it is in no export per person, and an administrator corrects or removes it on the file. Not built: a customer's own report through the customer page, a phone screen for the technician, e-mail. The Dutch and French texts need a native speaker's review.
+The name of the person who reported is free text: it is in no export per person, and an administrator corrects or removes it on the file. Not built: a customer's own report through the customer page, e-mail. The Dutch and French texts need a native speaker's review.
+
+*24 December 2026:* the technician's page is a company choice of its own ([ADR 0176](0176-technicians-job-page.md)). A file now also lists what technicians recorded.

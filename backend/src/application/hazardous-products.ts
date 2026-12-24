@@ -42,6 +42,8 @@ export interface SiteProduct extends HazardousProduct {
   readonly deliveredOn: LocalDate | null;
   /** False once the work order it was linked to is accepted: the sheet stays, the notes stop. */
   readonly inUse: boolean;
+  /** When its PDF was stored, null without one: a phone that keeps the file knows it changed. */
+  readonly fileStoredAt: string | null;
 }
 
 /** A recorded delivery at a site, for the office to recognise a product in. */
@@ -354,6 +356,8 @@ export interface MyProductSheet {
   readonly sheetOn: LocalDate | null;
   readonly sheetLanguage: string | null;
   readonly hasFile: boolean;
+  /** When the PDF was stored: a phone that keeps it for use without a signal fetches it again. */
+  readonly fileStoredAt: string | null;
 }
 
 /** The sheets for the sites the reader is assigned to today; none while the choice is off. */
@@ -382,6 +386,7 @@ export async function readMyProductSheets(
       sheetOn: product.sheetOn,
       sheetLanguage: product.sheetLanguage,
       hasFile: product.hasFile,
+      fileStoredAt: product.fileStoredAt,
     })),
   });
 }

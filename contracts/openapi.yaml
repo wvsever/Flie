@@ -4441,14 +4441,15 @@ paths:
         '422': { $ref: '#/components/responses/Problem' }
     put:
       operationId: writeSiteDiary
-      summary: Write the weather and note of a site's day, for today or the six days before. Needs a connection.
+      summary: Write the weather and note of a site's day, for today or the six days before.
       description: >-
         Same access as reading. `version` is the version the writer saw, 0 when there was no entry. Sending what is
         stored again changes nothing and answers 200 as a replay; another change against an older version is 409
         stale-version. 409 site-archived; 422 for a day after today or more than six days ago (diary-window), an unknown
         weather, a note longer than 1 000 characters, or a first entry with neither weather nor note. The audit event
         holds the weather, the measures and the note's length, never its text. A body without dayMark keeps the
-        stored mark and measures; a measure of the other list, or one without a mark, is 422.
+        stored mark and measures; a measure of the other list, or one without a mark, is 422. A phone without a signal
+        keeps the text and sends it later (ADR 0175); the day's limits and the version are checked when it arrives.
       requestBody:
         required: true
         content:
@@ -4809,6 +4810,136 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/SnagPhotoOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/job:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getServiceJob
+      summary: The appliance or the complaint a work order was made for, for its technician (BC57, BC64, ADR 0176).
+      description: >-
+        Only for the active worker the order is assigned to; anyone else, and an ordinary order, gets 404. While the
+        company choice workerServiceJobs is off, or once the order is accepted, enabled is false and nothing is shown.
+      responses:
+        '200':
+          description: What the technician may read.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ServiceJob' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/job/visits:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addServiceJobVisit
+      summary: Record a visit to the order's appliance, in the technician's own name.
+      description: >-
+        The phone chooses the id, so one written without a signal arrives once. A workerId in the body is ignored. Also
+        accepted after workerServiceJobs was switched off; 409 switched-off while the register itself is off,
+        mutation-reused, too-many-records.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ApplianceVisitFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit: { $ref: '#/components/schemas/JobVisit' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/job/repairs:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addServiceJobRepair
+      summary: Record what was found and done about the order's complaint.
+      description: >-
+        As for a visit. The state of the file does not change; the office decides about it. At most 50 per file.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AfterSalesRepair' }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  repair: { $ref: '#/components/schemas/AfterSalesRepair' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/job/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the phone, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getServiceJobPhoto
+      summary: The bytes of a photo of the complaint, for the technician.
+      responses:
+        '200':
+          description: The image, with Cache-Control private, no-store.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putServiceJobPhoto
+      summary: Add a photo to the complaint, under the rules of putAfterSalesPhoto.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  photo: { $ref: '#/components/schemas/AfterSalesPhoto' }
+                  replayed: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -10431,6 +10562,17 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /after-sales-repairs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeAfterSalesRepair
+      summary: Remove what a technician recorded by mistake (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /held-amounts:
     get:
       operationId: listHeldAmounts
@@ -10895,6 +11037,23 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /maintained-appliances/{id}/work-orders/{orderId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: orderId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      operationId: linkApplianceWorkOrder
+      summary: Note that a work order was made for the appliance (administrators, ADR 0176).
+      description: The same again is fine. 404 when the two are not at one site; 409 switched-off.
+      responses:
+        '200': { description: Noted. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /appliance-visits/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -11126,6 +11285,10 @@ paths:
                           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
                         sheetLanguage: { type: [string, 'null'] }
                         hasFile: { type: boolean }
+                        fileStoredAt:
+                          type: [string, 'null']
+                          format: date-time
+                          description: When the PDF was stored; a phone that keeps it fetches a newer one.
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/waste-removals:
@@ -13701,6 +13864,8 @@ paths:
                     privacyIncidents,
                     privacySettingsChanged,
                     termsPassed,
+                    productsToComplete,
+                    trainingsEnding,
                   ]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
@@ -13750,6 +13915,15 @@ paths:
                     type: integer
                     minimum: 0
                     description: Open files whose notice was sent and whose term passed (BC86, ADR 0146).
+                  productsToComplete:
+                    type: integer
+                    minimum: 0
+                    description: >-
+                      Hazardous products in use on an active site without a safety data sheet, or without an answer about diisocyanates (BC49).
+                  trainingsEnding:
+                    type: integer
+                    minimum: 0
+                    description: Active workers whose last diisocyanate training ends within 30 days or has ended (BC49).
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:
@@ -14954,6 +15128,7 @@ paths:
                 workerVehiclePapers: { type: boolean }
                 workerEnergyPhoto: { type: boolean }
                 workerProductSheets: { type: boolean }
+                workerServiceJobs: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -18532,6 +18707,12 @@ components:
               type: integer
               minimum: 0
               description: Finds of suspect material with nobody recorded as told yet.
+        serviceJob:
+          type: boolean
+          enum: [true]
+          description: >-
+            Only on an order made for an appliance in service or a complaint after handover, while the company shows
+            those to the technician (ADR 0176); absent otherwise.
     AsbestosRecord:
       type: object
       description: What the office knows about asbestos before a job, typed by hand (BC48, ADR 0096).
@@ -20804,6 +20985,7 @@ components:
               guaranteeEndsOn,
               employerName,
               photos,
+              repairs,
             ]
           properties:
             siteLabel: { type: [string, 'null'] }
@@ -20816,6 +20998,77 @@ components:
             guaranteeEndsOn: { type: [string, 'null'], format: date }
             employerName: { type: [string, 'null'] }
             photos: { type: array, items: { $ref: '#/components/schemas/AfterSalesPhoto' } }
+            repairs:
+              type: array
+              description: What technicians recorded about it, latest first (ADR 0176).
+              items:
+                allOf:
+                  - $ref: '#/components/schemas/AfterSalesRepair'
+                  - type: object
+                    required: [recordedByName]
+                    properties:
+                      recordedByName: { type: string }
+    AfterSalesRepair:
+      type: object
+      required: [id, doneOn, outcome, note]
+      properties:
+        id: { type: string, format: uuid }
+        doneOn: { type: string, format: date, description: Not after today. }
+        outcome:
+          type: string
+          enum: [repaired, come-back, not-done]
+          description: As the technician sees it; the office decides about the file.
+        note: { type: string, minLength: 1, maxLength: 1000 }
+    JobVisit:
+      type: object
+      description: An earlier visit as the technician reads it; never who did it, nor their number.
+      required: [id, doneOn, kind, refrigerant, quantityGrams, reason, findings]
+      properties:
+        id: { type: string, format: uuid }
+        doneOn: { type: string, format: date }
+        kind: { type: string }
+        refrigerant: { type: [string, 'null'] }
+        quantityGrams: { type: [integer, 'null'] }
+        reason: { type: [string, 'null'] }
+        findings: { type: [string, 'null'] }
+    ServiceJob:
+      type: object
+      required: [enabled, siteLabel, address, region, country, today, title, appliance, complaint]
+      properties:
+        enabled:
+          type: boolean
+          description: False while the company does not show this to workers, or once the order is accepted.
+        siteLabel: { type: string }
+        address: { type: string }
+        region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+        country: { type: string }
+        today: { type: string, format: date }
+        title: { type: string }
+        appliance:
+          description: What the plate says, the latest ten visits, and the numbers the reader typed last.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [id, kind, label, visits, workerNumber, companyNumber]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { type: string }
+                label: { type: string }
+                visits: { type: array, items: { $ref: '#/components/schemas/JobVisit' } }
+                workerNumber: { type: [string, 'null'] }
+                companyNumber: { type: [string, 'null'] }
+        complaint:
+          description: Never who reported it, nor who pays.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [reportedOn, description, nextStep, photos, repairs]
+              properties:
+                reportedOn: { type: string, format: date }
+                description: { type: string }
+                nextStep: { type: [string, 'null'] }
+                photos: { type: array, items: { type: string, format: uuid } }
+                repairs: { type: array, items: { $ref: '#/components/schemas/AfterSalesRepair' } }
     HeldAmountFields:
       type: object
       required: [projectId, side, party, form, amountCents, rule]
@@ -21112,6 +21365,7 @@ components:
                     { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
                   inUse:
                     { type: boolean, description: False once the linked work order is accepted. }
+                  fileStoredAt: { type: [string, 'null'], format: date-time }
         deliveries:
           type: array
           description: Administrators only.
@@ -21784,6 +22038,7 @@ components:
           workerVehiclePapers,
           workerEnergyPhoto,
           workerProductSheets,
+          workerServiceJobs,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -21925,6 +22180,11 @@ components:
           description: >-
             Workers open the safety data sheets of the sites they are assigned to today (BC49, ADR 0114);
             GET /me/product-sheets lists them only while this is on.
+        workerServiceJobs:
+          type: boolean
+          description: >-
+            A worker reads the appliance or the complaint a work order of theirs was made for, and records the visit or
+            the repair (BC57, BC64, ADR 0176); only while maintenanceRegister or afterSales is on too.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]

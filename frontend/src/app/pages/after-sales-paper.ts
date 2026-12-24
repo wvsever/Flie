@@ -57,7 +57,15 @@ import type { AfterSalesFile } from './after-sales-rules';
         }
         @case ('report') {
           <p>{{ i18n.t('afterSales.doc.found', { text: dots }) }}</p>
-          <p>{{ i18n.t('afterSales.doc.done', { text: dots }) }}</p>
+          @for (repair of file().repairs; track repair.id) {
+            <p class="paper-lines">
+              {{
+                i18n.t('afterSales.doc.done', { text: date(repair.doneOn) + ', ' + repair.note })
+              }}
+            </p>
+          } @empty {
+            <p>{{ i18n.t('afterSales.doc.done', { text: dots }) }}</p>
+          }
           <p>{{ i18n.t('afterSales.doc.left', { text: dots }) }}</p>
           <p class="paper-sign">{{ i18n.t('afterSales.doc.signCustomer') }}</p>
           <p class="paper-sign">{{ i18n.t('afterSales.doc.signCompany') }}</p>

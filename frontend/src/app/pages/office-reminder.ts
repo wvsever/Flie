@@ -34,6 +34,8 @@ interface OfficeReminders {
   readonly privacyIncidents?: readonly string[];
   readonly privacySettingsChanged?: boolean;
   readonly termsPassed?: number;
+  readonly productsToComplete?: number;
+  readonly trainingsEnding?: number;
 }
 
 /** Sites named one by one; the others are counted. */
@@ -48,8 +50,8 @@ interface Line {
  * The Overview's lines about money in and out (BC66, BC69, BC70 and BC77; ADRs 0133 to 0136) and
  * the yearly return for pumped groundwater (BC88, ADR 0152), and letters on public works (BC43,
  * ADR 0097), for administrators: counts and the first day to enter a claim, never a customer, a
- * supplier or an amount. Below them the paperwork that is still open (BC52, BC63, BC86, ADR 0171),
- * with the first day or moment to answer. Shown only when there is something to do; a failure
+ * supplier or an amount. Below them the paperwork that is still open (BC49, BC52, BC63, BC86, ADR
+ * 0171), with the first day or moment to answer. Shown only when there is something to do; a failure
  * leaves them out.
  */
 @Component({
@@ -125,6 +127,8 @@ export class OfficeReminder implements OnInit {
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),
       ...this.privacy(found, today),
       ...counted('officeReminder.term', found.termsPassed ?? 0, '/shortcomings'),
+      ...counted('officeReminder.training', found.trainingsEnding ?? 0, '/dossier'),
+      ...counted('officeReminder.products', found.productsToComplete ?? 0, '/hazardous-products'),
       ...this.receipts(found.wasteReceipts ?? []),
     ];
   });

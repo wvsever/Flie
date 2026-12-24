@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3d36b49c455d0223abe0c083",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-walloon-road-20261224-d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cf6cd7a5ca7004ca98e6309b084f14d62788570d",
+  "startedAt": "2026-12-24T18:37:19Z",
+  "completedAt": "2026-12-24T18:37:46Z",
+  "assigned": ["lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be"],
+  "items": [
+    {
+      "propositionId": "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be",
+      "inputSha256": "3087b4e38f5f3cf7c3dfba02258f63440e7449defadfede9a68442ee8939a08d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 21 sets the fifteen days only for the sending 'visé à l'article 20, alinéa 1er', the common application file sent by the pilot coordinator, and sends the list of missing documents to the pilot coordinator. The title ('the application') and the action and timing claims state the rule for every application; the conditions array is empty. A simplified file (art. 20, second paragraph, and art. 17), the route for every site without coordination, is therefore covered by the claims although the text sets no period for it. Only the first limitation says so, against the title. That limitation also says the regulation sets the handling of a simplified file: art. 17 leaves this to a regulation, but the archived regulation of 20 March 2015 gives only the form and content of that file (art. 9) and of the decision (art. 11), no handling period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: 'within fifteen days of receiving the common application file the manager sends the pilot coordinator a list of missing documents, or acknowledges a complete application; ...'. Add a condition, with e2: 'Applies to the common application file that the pilot coordinator sends under art. 20, first paragraph.' Name the pilot coordinator as recipient of the list in the action, and write 'within fifteen days of receipt of the common file' in the timing. In the first limitation write that art. 17 leaves the handling of a simplified file to a regulation and that the archived regulation of 20 March 2015 states no period for it.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4113d48b9b397997514ccfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5215386e08d8b3f5dca046e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5c15fea1221fd771bef5dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-01a22645-431c-489b-84c2-1437b1cba919": "a04d4153225ffdd9679cfe030b56d3c691ddd52b44cbb8ee37281b20bb7165f7"
+      },
+      "unreadSources": [
+        "Amending Walloon decrees of 28 November 2013, 21 December 2016 and 30 November 2017 (road works decree 2009), not archived; read only as merged in the Wallex consolidation"
+      ],
+      "attestation": {
+        "propositionSha256": "3087b4e38f5f3cf7c3dfba02258f63440e7449defadfede9a68442ee8939a08d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty is the manager's, but a contractor acting as pilot coordinator can count on this answer and must know that an incomplete file holds up the authorisation it needs before starting.",
+        "blind": true
+      },
+      "notes": "Compared with arts. 16, 17, 20-24 and regulation arts. 8, 9 and 11. Actor, period, starting point, entry into force and the effect of missing documents match the text. Consulting other managers where relevant (second paragraph) is not in this record; the art. 22 record holds it. Not triggered: a simplified file."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 24.4,
+      "detail": "run once by the orchestrator at cf6cd7a5ca7004ca98e6309b084f14d62788570d for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.3,
+      "detail": "run once by the orchestrator at cf6cd7a5ca7004ca98e6309b084f14d62788570d for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 3
+  }
+}

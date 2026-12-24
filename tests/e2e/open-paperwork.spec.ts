@@ -7,7 +7,7 @@ import {
   signInAs,
 } from './support';
 
-// ADR 0171 (BC52, BC63, BC86). Every site, person and device is invented.
+// ADR 0171 (BC49, BC52, BC63, BC86). Every site, person and device is invented.
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const ROOFER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02';
 const today = new Date().toISOString().slice(0, 10);
@@ -35,6 +35,13 @@ test('an administrator sees the paperwork that is still open', async ({ page, ba
       requestType: 'access',
       who: 'Jan Janssens (demo)',
     });
+    const product = crypto.randomUUID();
+    await save('post', '/hazardous-products', {
+      id: product,
+      name: 'Example PU foam',
+      diisocyanates: 'yes',
+    });
+    await save('put', `/worksites/${HARBOUR}/products/${product}`, {});
     const id = crypto.randomUUID();
     const file = {
       worksiteId: HARBOUR,
@@ -62,7 +69,9 @@ test('an administrator sees the paperwork that is still open', async ({ page, ba
   await expect(reminder).toContainText('1 waste removal without a receipt recorded');
   await expect(reminder).toContainText('Privacy request: answer by');
   await expect(reminder).toContainText('1 term you gave a subcontractor or supplier has passed');
+  await expect(reminder).toContainText('1 hazardous product in use without a safety data sheet');
   await expect(reminder).not.toContainText('Janssens');
+  await expect(reminder).not.toContainText('PU foam');
   await expectNoAxeViolations(page);
   await reminder.getByRole('link', { name: /waste removal/ }).click();
   await expect(page.getByRole('heading', { name: 'Waste removals' })).toBeVisible();

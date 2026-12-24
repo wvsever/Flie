@@ -6502,6 +6502,8 @@ export const pagesNl: PageMessages = {
   'choices.workerScreens.deliveries': 'Werknemers noteren leveringen van materiaal',
   'choices.workerScreens.vehiclePapers':
     'Bestuurders zien tot wanneer het keuringsbewijs van hun voertuig geldig is (op de rittenkaart)',
+  'choices.workerScreens.serviceJobs':
+    'Werknemers openen het toestel of de klacht van hun werkbon, en registreren het bezoek of de herstelling',
   'choices.workerScreens.productSheets':
     'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag',
   'choices.workerScreens.note':
@@ -10211,7 +10213,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, en verstreken termijnen voor een onderaannemer of leverancier. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, brieven over verkeersboetes en inspectiebezoeken. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -11398,13 +11400,52 @@ export const pagesNl: PageMessages = {
   'officeReminder.inspectionPassed': 'Inspectie: iets moest klaar zijn tegen {day}',
   'visitsBy.confirmOpen':
     'Er loopt nog een laatste dag: {day}. Het bezoek aan {name} met de foto’s toch verwijderen? Dit kan niet ongedaan gemaakt worden.',
+  // On site without a signal (ADR 0175), and the technician's page (ADR 0176).
+  'serviceJob.open': 'Open het toestel of de klacht',
+  'serviceJob.title': 'Opdracht ter plaatse',
+  'serviceJob.hint': 'Wat het kantoor over deze opdracht weet, en wat jij deed.',
+  'serviceJob.off':
+    'Hier is niets te tonen: je bedrijf gebruikt deze pagina niet, of de werkbon is afgesloten.',
+  'serviceJob.visit': 'Registreer dit bezoek',
+  'serviceJob.complaint': 'Wat er mis is',
+  'serviceJob.reported': 'Gemeld op {date}',
+  'serviceJob.nextStep': 'Volgende stap, van het kantoor: {step}',
+  'serviceJob.repairs': 'Wat techniekers noteerden',
+  'serviceJob.noRepairs': 'Nog niets genoteerd.',
+  'serviceJob.repair': 'Wat heb je gedaan?',
+  'serviceJob.day': 'Dag',
+  'serviceJob.outcome': 'Hoe liet je het achter?',
+  'serviceJob.outcome.repaired': 'Hersteld',
+  'serviceJob.outcome.come-back': 'Er moet iemand terugkomen',
+  'serviceJob.outcome.not-done': 'Niet hersteld',
+  'serviceJob.note': 'Wat je vaststelde en deed',
+  'serviceJob.noteHint': 'Alleen feiten over het werk, niets over de mensen die er wonen.',
+  'serviceJob.office': 'Klopt er iets niet? Het kantoor kan het verbeteren of verwijderen.',
+  'diary.offline':
+    'Geen signaal. Je kunt het weer en de notitie schrijven; deze telefoon verstuurt ze later. Uren, werk en foto’s zie je weer met signaal.',
+  'diary.offlineUnknown':
+    'Deze telefoon heeft deze dag niet gelezen. Als iemand al iets schreef, kies je later welke tekst je bewaart.',
+  'diary.waiting': 'Bewaard op deze telefoon. Het wordt verstuurd zodra er signaal is.',
+  'diary.otherDays': 'Notities voor andere dagen die nog niet verstuurd zijn:',
+  'diary.notSent': 'Je notitie is niet opgeslagen. {reason} Dit schreef je:',
+  'diary.useMine': 'Zet mijn tekst in het formulier',
+  'diary.throwAway': 'Gooi mijn tekst weg',
+  'mySheets.kept': 'op deze telefoon',
+  'mySheets.offline':
+    'Geen signaal. Bladen met “op deze telefoon” gaan open; een link heeft signaal nodig.',
+  'waste.waiting': 'Bewaard op deze telefoon. Het wordt verstuurd zodra er signaal is.',
+  'waste.notSent': '{name} is niet geregistreerd: {reason}',
+  'waste.correct': 'Verbeter dit',
+  'sites.offline': 'Geen signaal. Dit zijn de werven die deze telefoon het laatst las.',
+  'sites.offlineSite':
+    'Geen signaal. Hieronder staat wat je nog kunt registreren; de rest van deze pagina heeft signaal nodig.',
   'siteLog.onSite': 'Wat over deze werf wordt bijgehouden',
   'siteLog.offline':
     'Geen signaal. Je ziet wat deze telefoon bewaarde; wat je toevoegt, wordt later één keer verstuurd.',
   'siteLog.refused': 'Niet geregistreerd: {reason}',
   'siteLog.confirmRemove': 'Dit verwijderen? Dit kan niet ongedaan worden gemaakt.',
   'siteLog.time': 'Uur, indien bekend',
-  'siteLog.error.photos': 'Hier passen hoogstens vijf foto’s.',
+  'siteLog.error.photos': 'Hier passen geen foto’s meer bij.',
   'pollution.title': 'Verontreiniging op de werf',
   'pollution.hint':
     'Een brandstof- of olielek, of slechte grond bij het graven: wat er gebeurde en wie is ingelicht. Stop eerst het lek. Flie verwittigt niemand in jouw plaats.',
@@ -11675,6 +11716,14 @@ export const pagesNl: PageMessages = {
     '{count} termijnen die je een onderaannemer of leverancier gaf, zijn verstreken',
   'officeReminder.term.one': '1 termijn die je een onderaannemer of leverancier gaf, is verstreken',
   'officeReminder.receipts': '{site}: {count} afvalafvoeren zonder geregistreerd ontvangstbewijs',
+  'officeReminder.training':
+    '{count} werknemers van wie de opleiding diisocyanaten binnenkort afloopt of afgelopen is',
+  'officeReminder.training.one':
+    '1 werknemer van wie de opleiding diisocyanaten binnenkort afloopt of afgelopen is',
+  'officeReminder.products':
+    '{count} gevaarlijke producten in gebruik zonder veiligheidsinformatieblad, of zonder antwoord over diisocyanaten',
+  'officeReminder.products.one':
+    '1 gevaarlijk product in gebruik zonder veiligheidsinformatieblad, of zonder antwoord over diisocyanaten',
   'officeReminder.receipts.one': '{site}: 1 afvalafvoer zonder geregistreerd ontvangstbewijs',
   'officeReminder.receiptsMore':
     'Afvalafvoeren zonder geregistreerd ontvangstbewijs op andere werven: {count}',

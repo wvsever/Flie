@@ -144,3 +144,5 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-0af76921-9351-438d-8ba9-ef48bc38666e"></a>[Reminders for open paperwork (BC52, BC56, BC63, BC86)](evidence/ev-0af76921-9351-438d-8ba9-ef48bc38666e.md)
 - <a id="ev-25e511ff-737e-4410-8156-34159c6ad825"></a>[VAT rates for special buildings, the suggestion on quotations, and deposits without an invoice (BC10, BC83)](evidence/ev-25e511ff-737e-4410-8156-34159c6ad825.md)
 - <a id="ev-8f527f24-5ebb-446d-ab85-2e8b597ef90f"></a>[Links between worker records, contract visits and the recovery worksheet (BC22, BC51, BC74, BC75, BC76, BC90)](evidence/ev-8f527f24-5ebb-446d-ab85-2e8b597ef90f.md)
+- <a id="ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346"></a>[Site diary, waste and safety sheets without a signal, and the technician's page (BC7, BC49, BC52, BC57, BC64)](evidence/ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346.md)
+- <a id="ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3"></a>[Reminders for safety, tenders, vehicle fines and inspections (BC49, BC58, BC60, BC92)](evidence/ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3.md)

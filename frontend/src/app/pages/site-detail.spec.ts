@@ -2,6 +2,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
 import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { SiteDetail } from './site-detail';
@@ -149,5 +151,43 @@ describe('SiteDetail', () => {
     const { root, http } = await render('supervisor');
     expect(root.querySelector('flie-project-visits')).toBeNull();
     http.expectNone('/api/v1/projects/null/visits');
+  });
+});
+
+describe('a site without a signal (ADR 0175)', () => {
+  it('opens a site this phone knows, with the ways to what can still be recorded', async () => {
+    const device = new MemoryDeviceStore(true);
+    await device.set('cache:u:sites', [SITE]);
+    await device.set('cache:u:site-log:pollution:s1', { enabled: true });
+    await device.set('cache:u:site-log:signs:s1', { enabled: false });
+    TestBed.configureTestingModule({
+      imports: [SiteDetail],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(device) },
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: 'u', displayName: 'Someone', role: 'supervisor' });
+    const http = TestBed.inject(HttpTestingController);
+    const open = async (id: string): Promise<HTMLElement> => {
+      const fixture = TestBed.createComponent(SiteDetail);
+      fixture.componentRef.setInput('id', id);
+      fixture.detectChanges();
+      for (const path of [id, `${id}/assignments`])
+        for (const request of http.match(`/api/v1/worksites/${path}`))
+          if (!request.cancelled) request.error(new ProgressEvent('error'), { status: 0 });
+      await settle(fixture);
+      return fixture.nativeElement as HTMLElement;
+    };
+    const known = await open('s1');
+    expect(known.querySelector('h1')?.textContent).toContain('Harbour Lane 12');
+    const links = [...known.querySelectorAll('.links a')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['/sites/s1/diary', '/sites/s1/pollution']);
+    expect(known.querySelector('[role="alert"]')).toBeNull();
+    const unknown = await open('s2');
+    expect(unknown.querySelector('[role="alert"]')).not.toBeNull();
+    http.verify();
   });
 });
