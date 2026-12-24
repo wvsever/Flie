@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-df114c37-b377-43d3-bdb6-b4d0b20cbf08",
+  "kind": "obligation",
+  "title": "Omgevingsvergunningsbesluit annex 2, addendum B25 'Hemelwater en oppervlaktewater', question 1 (version from 1 December 2025): the applicant or notifier states whether the project lies in a flood-prone area (which can be checked on www.waterinfo.be/informatieplicht) and, if it does, gives reasons for how this has been taken into account; the form names flood-safe building and the use of adapted machines and storage locations as possible measures",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-05e9afb5583136f27dcc912b",
+      "versionId": "1534814",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "1 Ligt het project in een overstromingsgevoelig gebied?\nU kunt dit nagaan op www.waterinfo.be/informatieplicht.\nja. Motiveer op welke wijze daarmee rekening is gehouden.\nMogelijke maatregelen zijn overstromingsveilig bouwen en het gebruiken van aangepaste machines en opslaglocaties."
+    }
+  ],
+  "actor": {
+    "text": "Applicant or notifier who fills in addendum B25 of the application or notification form.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Answers whether the project lies in a flood-prone area and, if it does, states how this has been taken into account.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The motivation is required where the answer is that the project lies in a flood-prone area ('ja').",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree (Omgevingsvergunningsbesluit, SHA-256 e59bf004…); the quoted text is addendum B25 of annex 2 (the application or notification form and its addenda), version 1534814 from 1 December 2025, which has no end date in the archive. The archive also holds a version of annex 2 from 3 November 2026 (1552757) with other addenda (B30 to E12); its addendum E3 refers to 'addendum B25 Water'. Addendum B25 itself appears only in the version from 1 December 2025, so whether its wording or name changed from 3 November 2026 is not established from the archive.",
+    "The quoted text is part of an official form and its addenda; it states what an application or notification must contain and summarises other rules. The underlying obligations sit in the Environmental Permit Decree, VLAREM, the notification and exemption decrees and other instruments that were not checked here.",
+    "When addendum B25 must be added to an application or notification is set elsewhere in the forms and was not researched for this record.",
+    "The form names flood-safe building and adapted machines and storage locations only as possible measures; it does not set which measures are required.",
+    "The watercourse-works question of the same addendum (question 2) is in lk-e267535d-a04f-495d-ba5d-e034ea0974c0.",
+    "For Flie, a site flag 'flood-prone area' could remind the office of the measures the client stated in its application; Flie must not decide whether a site lies in a flood-prone area.",
+    "LR5 improvement 2026-12-23: split from the compound record lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8, which blind Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-8b87a5b6375810d5dfcfca4e) found joined two form questions with different triggers; this record states question 1 (flood-prone area). The version note on annex 2 follows claude-w25-rev-b. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound addendum B25 record: question 1 (flood-prone area)."
+    }
+  ],
+  "review": null
+}

@@ -11,6 +11,8 @@ import { Api, ApiError } from '../api/api';
 import type { Project, RecordState, Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
+import { ProjectCertificates } from './project-certificates';
+import { ProjectPublicContract } from './project-public-contract';
 import { ProjectChain } from './project-chain';
 import { ProjectScope } from './project-scope';
 import { SitePermitReminder } from './site-permit-reminder';
@@ -18,7 +20,14 @@ import { SitePermitReminder } from './site-permit-reminder';
 /** Administrators manage projects and sites; supervisors see the sites they supervise today. */
 @Component({
   selector: 'flie-sites',
-  imports: [RouterLink, ProjectChain, ProjectScope, SitePermitReminder],
+  imports: [
+    RouterLink,
+    ProjectCertificates,
+    ProjectChain,
+    ProjectPublicContract,
+    ProjectScope,
+    SitePermitReminder,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -179,8 +188,14 @@ import { SitePermitReminder } from './site-permit-reminder';
                       />
                       <flie-project-chain
                         [project]="project"
+                        [flemishSites]="flemishSites().get(project.id) ?? []"
                         (chainRead)="scope.useChain($event)"
                       />
+                      <flie-project-certificates [project]="project" />
+                      <a class="small" [routerLink]="['/projects', project.id, 'handover']">{{
+                        i18n.t('handover.open')
+                      }}</a>
+                      <flie-project-public-contract [project]="project" />
                     }
                   </div>
                   <div class="row-actions">
@@ -241,6 +256,17 @@ export class Sites implements OnInit {
     this.projects.set(projectList.projects);
     this.loaded.set(true);
   }
+
+  /** Per project, its active sites recorded as in Flanders (ADR 0031 amendment). */
+  protected readonly flemishSites = computed(() => {
+    const byProject = new Map<string, string[]>();
+    for (const site of this.worksites()) {
+      if (site.projectId === null || site.region !== 'flanders' || site.state !== 'active')
+        continue;
+      byProject.set(site.projectId, [...(byProject.get(site.projectId) ?? []), site.label]);
+    }
+    return byProject;
+  });
 
   protected projectLabel(site: Worksite): string | null {
     return this.projects().find((project) => project.id === site.projectId)?.label ?? null;

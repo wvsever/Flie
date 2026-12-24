@@ -8,6 +8,7 @@ JSON response on the response branch, where any session reads it as an ordinary 
 Nothing here calls a model, uses a secret beyond the workflow's own token, runs a command named by a request or
 writes to main. Request payloads, proposition text and legal documents are untrusted data: every parameter is checked
 against a fixed type and pattern, and external programs run only with argument lists built from checked values."""
+import collections
 import concurrent.futures
 import copy
 import datetime
@@ -1455,13 +1456,16 @@ def op_packages_find(ex, request, given):
         if data is None:
             raise Refusal("NOT_FOUND", "QUEUE_NOT_FOUND", f"no queue file in response {p['queueRequestId']}")
         packages = data["packages"]
+        if lr7c_queue(data):  # the claim policy of the original queue follows its packages into this response
+            packages = [dict(k, exclusiveLR7C=True) for k in packages]
     else:
         packages = queue.build_queue(snap, "all", 20, 25, protocol.CURRENT_PROTOCOL_VERSION)["packages"]
-    matches, placed = [], set()
+    matches, matched, placed = [], [], set()
     for pack in packages:
         hit = sorted({m["id"] for m in pack["members"]} & wanted)
         if hit:
             placed.update(hit)
+            matched.append(pack)
             matches.append({"packageId": pack["packageId"], "priority": pack["priority"], "size": pack["size"],
                             "matchingMembers": hit, "openFindings": sum(len(findings.get(i, [])) for i in hit)})
     limit = p.get("limit", 50)
@@ -1472,7 +1476,8 @@ def op_packages_find(ex, request, given):
     return {"matchedPropositions": len(wanted), "packages": matches[:limit], "packagesTruncated": len(matches) > limit,
             "notQueued": unqueued[:limit], "notQueuedTotal": len(unqueued),
             "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made "
-                    "with packages.define"}, {}
+                    "with packages.define; claim a listed package with this response as queueRequestId"}, {
+                        "queue.json": dumps({"packages": matched[:limit]})}
 
 
 # ---- operations: claims -------------------------------------------------------------------------------------------
@@ -1626,7 +1631,8 @@ def op_claim(ex, request, given):
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
                                                 package["assessmentAsOf"], led.load(), ex.now(),
-                                                run_reports=ex._remediation_reports)
+                                                run_reports=ex._remediation_reports,
+                                                authenticate_reconciliation=reconciliation_authenticator(ex))
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if not any(k["packageId"] == package["packageId"] for k in recheck["recheckPackages"]):
@@ -1640,7 +1646,8 @@ def op_claim(ex, request, given):
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
                                                 claim_now.date().isoformat(), led.load(), claim_now,
-                                                run_reports=ex._remediation_reports)
+                                                run_reports=ex._remediation_reports,
+                                                authenticate_reconciliation=reconciliation_authenticator(ex))
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if (recheck["counts"]["RECHECK"] or
@@ -2131,7 +2138,8 @@ def op_remediation_plan(ex, request, given):
     try:
         plan = improvement.plan_rejected(ex.root, ex.snapshot(True), package, p["selectedIds"],
                                          p["asOf"], ex.ledger(request).load(), ex.now(),
-                                         run_reports=ex._remediation_reports)
+                                         run_reports=ex._remediation_reports,
+                                         authenticate_reconciliation=reconciliation_authenticator(ex))
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     if "findingTargetHashes" in package:
@@ -2153,7 +2161,8 @@ def op_remediation_discover(ex, request, given):
     snap = ex.snapshot(True)
     try:
         plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now(),
-                                         run_reports=ex._remediation_reports)
+                                         run_reports=ex._remediation_reports,
+                                         authenticate_reconciliation=reconciliation_authenticator(ex))
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
@@ -3227,6 +3236,10 @@ def check_reconciliation_publication(ex, wt, paths, publication_id, submission_i
         check_reconciliation_records(wt, queue.snapshot(wt), pending, ex.now())
 
 
+def reconciliation_authenticator(ex):
+    return lambda path, record: verified_reconciliation_publication(ex, path, record)
+
+
 def verified_reconciliation_publication(ex, path, record):
     try:
         ident = path.stem
@@ -3616,6 +3629,83 @@ def check_fresh_publication(root, paths, stage):
         raise Refusal("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID",
                       f"{stage}: {len(blockers)} evidence binding blocker(s); nothing was pushed",
                       {"stage": stage, "blockers": blockers})
+
+
+def live_objections(result, digests):
+    """Propositions whose current digest this review objects to or could not review; readiness must keep seeing them."""
+    found = {i["propositionId"] for i in result.get("items", [])
+             if i["inputSha256"] == digests.get(i["propositionId"])
+             and (i["disposition"] != "PASS" or any(f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"
+                                                    for f in i["findings"]))}
+    for b in result.get("blocked", []):
+        current = digests.get(b["propositionId"])
+        if b.get("inputSha256", current) == current:
+            found.add(b["propositionId"])
+    return sorted(found)
+
+
+def withhold_stale_reviews(ex, wt, base_ref, paths):
+    """Drop outdated review files from a bulk publication, or change nothing.
+
+    One such file used to block every other review of its publication. Only a publication of nothing but new ordinary
+    initial or final review results and their quality assessments qualifies. Two kinds of file can be left out:
+    - an assessment of a proposition that itself changed on main. It says nothing about the current revision. Its
+      result stays: that file is history for the changed proposition and still counts for the others it reviews;
+    - a result whose dependency digest changed, together with its own assessments, which must all be outdated too. A
+      result with an objection to a current proposition is never withheld: readiness would no longer see it.
+    A withheld file is never edited or published and stays staged as evidence. Every remaining file passes the complete
+    publication checks. Returns the withheld rows.
+    """
+    from . import quality
+    paths = [path for path in paths if path]
+    if not all(path.startswith((queue.RESULTS + "/", quality.ASSESSMENTS + "/")) and path.endswith(".json")
+               for path in paths):
+        return []
+    assessments = [path for path in paths if path.startswith(quality.ASSESSMENTS + "/")]
+    results = [path for path in paths if path.startswith(queue.RESULTS + "/")]
+    if any(not RESULT_FILE.fullmatch(pathlib.PurePosixPath(path).name) or "-IMPROVEMENT-" in path for path in results):
+        return []
+    blockers = quality.fresh_publication_blockers(wt, assessments, results)
+    codes = collections.defaultdict(set)
+    for b in blockers:
+        codes[b.get("resultPath") or b.get("assessmentPath")].add(b.get("code"))
+    if not codes or not codes.keys() <= set(paths):
+        return []
+    dependency = {"REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED", "DEPENDENCY_DIGEST_CHANGED_OR_MISSING"}
+    stale_results = {path for path in results if path in codes}
+    if (any(codes[path] != {"REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"} for path in stale_results)
+            or len(stale_results) == len(results)):
+        return []
+    owners = {}
+    for path in assessments:
+        if "ASSESSMENT_INVALID" in codes.get(path, ()):
+            return []
+        owners[path] = json.loads((wt / path).read_bytes())["resultReference"]
+        changed = "PROPOSITION_DIGEST_CHANGED" in codes.get(path, ())
+        if owners[path] in stale_results:
+            if not changed and not codes.get(path, set()) & dependency:
+                return []  # still current: it may hold an adverse value that readiness has to see
+        elif path in codes and not changed:
+            return []
+    stale = sorted(stale_results | {path for path in assessments if path in codes})
+    if ex.git("ls-tree", "-r", "--name-only", base_ref, "--", *stale, cwd=wt):
+        return []  # never remove a file that main already holds
+    digests = {pid: record["digest"] for pid, record in queue.snapshot(wt)["records"].items()}
+    for path in stale_results | {owners[path] for path in stale if path in owners}:
+        if path not in results:
+            return []
+        result = json.loads((wt / path).read_bytes())
+        if (result.get("phase") not in REVIEW_PHASES or result.get("reviewPurpose") == "ADVERSARIAL"
+                or (path in stale_results and live_objections(result, digests))):
+            return []
+    ex.git("rm", "--quiet", "--", *stale, cwd=wt)
+    ex.git("commit", "--quiet", "--no-verify", "-m",
+           f"Withhold {len(stale)} outdated review file(s)\n\n"
+           "A proposition they assess or rely on changed on main after the review, so it needs a new review.\n\n"
+           + "\n".join(f"- {pathlib.PurePosixPath(path).name}" for path in stale), cwd=wt)
+    return [{**({"assessmentPath": path, "resultPath": owners[path]} if path in owners else {"resultPath": path}),
+             "blockers": [b for b in blockers if (b.get("resultPath") or b.get("assessmentPath")) == path]}
+            for path in stale]
 
 
 def assessment_check(ex, worktree):
@@ -4119,6 +4209,10 @@ def op_publish_sync(ex, request, given):
                           {"paths": foreign[:50]})
         changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
                                cwd=wt).split("\0")
+        withheld = withhold_stale_reviews(ex, wt, base_ref, changed_paths)
+        if withheld:
+            changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
+                                   cwd=wt).split("\0")
         check_fresh_publication(wt, changed_paths, "publish.sync")
         temporal_paths = [path for path in changed_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
@@ -4152,7 +4246,7 @@ def op_publish_sync(ex, request, given):
             # A crash before answer() cannot leave a moved head with no response.
             ex.pending_publication = (branch, after, actual_base, before)
     return {"branch": branch, "before": before, "after": after, "baseCommit": actual_base,
-            "merged": after != before, "checks": checks}, {}
+            "merged": after != before, "checks": checks, **({"withheld": withheld} if withheld else {})}, {}
 
 
 # ---- operations: metrics ------------------------------------------------------------------------------------------
@@ -4230,7 +4324,7 @@ def op_quality_report(ex, request, given):
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
                            assessment_cache=_assessment_cache(ex),
                            authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
-                           authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+                           authenticate_reconciliation=reconciliation_authenticator(ex))
     if p.get("temporalCandidatesOnly"):
         from . import temporal_discovery
         candidates = temporal_discovery.discover(report)
@@ -4353,7 +4447,7 @@ def op_retrieval_query(ex, request, given):
         report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex),
                                assessment_cache=_assessment_cache(ex),
                                authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
-                               authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+                               authenticate_reconciliation=reconciliation_authenticator(ex))
         domain = p.get("domain", "construction")
         if domain not in report["domains"]:
             raise invalid("unknown trusted retrieval domain")
@@ -4393,7 +4487,7 @@ def mapping_inputs(ex, as_of):
     report = quality.build(ex.root, as_of, evidence_cache=_quality_cache(ex),
                            assessment_cache=_assessment_cache(ex),
                            authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
-                           authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+                           authenticate_reconciliation=reconciliation_authenticator(ex))
     return semantic_mapping.inventory(ex.root, report)
 
 

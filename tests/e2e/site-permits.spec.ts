@@ -324,3 +324,59 @@ test('the administrator turns permit and vehicle paper e-mails on from Settings;
     });
   }
 });
+
+test('a Flemish site takes a GIPOD reference, and its crew reads what the signs ask', async ({
+  page,
+  browser,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const label = `Gipod ${test.info().project.name} ${String(Date.now())} (demo)`;
+  const { today } = await page.evaluate(
+    async ([label, workerId]) => {
+      const send = async (method: string, path: string, body: unknown) => {
+        const response = await fetch(`/api/v1${path}`, {
+          method,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!response.ok) throw new Error(`${method} ${path}: ${String(response.status)}`);
+        return (await response.json()) as { id: string; version: number };
+      };
+      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+        new Date(),
+      );
+      const site = await send('POST', '/worksites', { label, address: 'Voorbeeldstraat 5, Gent' });
+      await send('PATCH', `/worksites/${site.id}`, { version: site.version, region: 'flanders' });
+      await send('POST', `/worksites/${site.id}/assignments`, {
+        workerId,
+        siteRole: 'crew',
+        startsOn: today,
+      });
+      return { today };
+    },
+    [label, ROBIN] as const,
+  );
+  await page.goto('/sites');
+  await page.getByRole('link', { name: label }).click();
+  const permits = page.getByRole('region', { name: 'Permits' });
+  await permits.getByLabel('First day').fill(today);
+  await permits.getByLabel('Last day', { exact: true }).fill(today);
+  await permits.getByLabel('GIPOD reference').fill('SYNTH-GIPOD-E2E');
+  await permits.getByLabel('Entered in GIPOD on', { exact: true }).fill(today);
+  await expectNoAxeViolations(page);
+  await permits.getByRole('button', { name: 'Save permit' }).click();
+  await expect(permits).toContainText('GIPOD SYNTH-GIPOD-E2E · entered in GIPOD on');
+
+  const context = await browser.newContext();
+  const crew = await context.newPage();
+  await signInAs(crew, /Robin Worker/);
+  const card = crew.getByRole('region', { name: 'Permits for this site' });
+  await card.getByText('Container on the public road').first().click();
+  if (today < '2027-06-01') {
+    await expect(card).toContainText('Work starts only once the signs are up');
+    await expect(card).toContainText('red and white stripes');
+  }
+  await expect(card).not.toContainText('SYNTH-GIPOD-E2E');
+  await expectNoAxeViolations(crew);
+  await context.close();
+});

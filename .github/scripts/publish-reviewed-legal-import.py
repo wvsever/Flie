@@ -16,7 +16,7 @@ import subprocess
 import tempfile
 import urllib.parse
 import zipfile
-from reviewed_legal_registry import render_registry_entry
+from reviewed_legal_registry import expected_extraction, render_registry_entry
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WORKFLOW = ".github/workflows/legal-source-reviewed-import.yml"
@@ -213,7 +213,7 @@ def verify_registry(before, after, sources, index):
     require(not entries, "REGISTRY_SOURCE_MISSING")
 
 
-def verify_index(raw, index):
+def verify_index(raw, index, sources):
     rows = collections.defaultdict(list)
     for line in raw.splitlines():
         if line.strip():
@@ -223,7 +223,8 @@ def verify_index(raw, index):
     for sid, expected in index.items():
         require(len(rows[sid]) == 1, "INDEX_SOURCE_MISSING_OR_AMBIGUOUS")
         row = rows[sid][0]
-        require(row.get("sha256") == expected["archiveSha256"] and row.get("extraction") == "EXTRACTED" and
+        require(row.get("sha256") == expected["archiveSha256"] and
+                row.get("extraction") == expected_extraction(sources[sid]) and
                 row.get("passages") == expected["passages"], "INDEX_BINDING_MISMATCH")
 
 
@@ -259,7 +260,7 @@ def stage_and_verify(report, patch, base, folder):
     for sid, source in sources.items():
         path = "legal-sources/" + sid + "." + source["format"]
         require(digest(staged(path)) == index[sid]["archiveSha256"], "ARCHIVE_DIGEST_MISMATCH")
-    verify_index(staged("docs/legal-knowledge/generated/sources.jsonl"), index)
+    verify_index(staged("docs/legal-knowledge/generated/sources.jsonl"), index, sources)
     return git("write-tree").decode().strip(), sorted(sources)
 
 

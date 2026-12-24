@@ -12,6 +12,10 @@ export interface StoredAgent extends AgentPermissions {
   readonly lastUsedAt: string | null;
   readonly revokedAt: string | null;
   readonly version: number;
+  /** The assistant an administrator connected by signing in (ADR 0076); null for a key. */
+  readonly clientId: string | null;
+  /** Whether who made it is still an active administrator. */
+  readonly creatorIsAdministrator: boolean;
 }
 
 export interface NewAgent extends AgentFields {
@@ -30,6 +34,17 @@ export interface AgentStore {
     keyHash: string,
     maxAgents: number,
   ): Promise<'created' | 'duplicate-id' | 'too-many'>;
+  /**
+   * Makes or renews the actor's connection with an assistant, and answers its id. Null when there
+   * are too many agents, or when another request made the same connection meanwhile.
+   */
+  connect(
+    actorId: string,
+    clientId: string,
+    agent: NewAgent,
+    unusableHash: string,
+    maxAgents: number,
+  ): Promise<{ readonly id: string } | 'too-many' | 'busy'>;
   /** Replaces the key against the version read; false when it changed or was revoked. */
   replaceKey(
     actorId: string,

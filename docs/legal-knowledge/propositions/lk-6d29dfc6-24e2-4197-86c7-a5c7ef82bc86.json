@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6d29dfc6-24e2-4197-86c7-a5c7ef82bc86",
   "kind": "financial",
   "title": "Public Holidays Act 1974 arts. 14-15: employees are paid for each public holiday or replacement day not worked and for each catch-up rest day; amount set by royal decree; a subsistence fund may take over payment under a generally binding collective agreement",
@@ -55,6 +55,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In de bedrijfstakken, waar een fonds voor bestaanszekerheid bestaat, is de werkgever ontslagen van het geheel of van een gedeelte van de verplichting tot betaling van het loon in de mate waarin een algemeen verbindend verklaarde collectieve arbeidsovereenkomst het fonds voor bestaanszekerheid met die verplichting heeft belast"
+    },
+    {
+      "id": "e6",
+      "sourceId": "public-holidays-act-1974",
+      "sourceSha256": "cd5a68d6edf05ce2345115c172b276668b5e75e5e69e5b47c3bb937c2b16e0b8",
+      "passageId": "p-863d37dbaf40933dd57c0f9b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 februari 1974"
     }
   ],
   "actor": {
@@ -86,14 +96,18 @@
     "For Flie: public holidays, replacement days and catch-up rest days should appear as paid absence types in the payroll export, distinct from worked time; Flie does not calculate the amount.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "989d81aedc92facbeb27d284f9a3a0ed8b15dec84a3106b57a0d4db45a36930e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 14 and 15 of the Public Holidays Act 1974 support pay for holidays, replacement days and catch-up rest days, the King setting the amount and payer, and the release where a subsistence fund is charged by a binding agreement (the PWA exclusion of art. 3bis is noted elsewhere). It concerns the employer's payroll and fits the holidays part of the employment entry."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "1974-02-01",
+      "evidenceIds": ["e6"],
+      "note": "Start date that Justel shows for the text itself; it shows no later amendment for the quoted parts of Art. 14, Art. 15."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidation; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-23"
   }
 }

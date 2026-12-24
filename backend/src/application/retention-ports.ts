@@ -52,6 +52,10 @@ export interface DeletedPlans {
   readonly crewMessages: number;
   /** Site diary entries dated before the cutoff (ADR 0051). */
   readonly siteDiaryEntries: number;
+  /** Weather stops dated before the cutoff, with their crew and history (ADR 0091). */
+  readonly weatherStops: number;
+  /** Letters on weekend work whose last day is before the cutoff (ADR 0044). */
+  readonly weekendNotices: number;
   /** Economic-unemployment notices whose last day is before the cutoff (BC42 Part B, ADR 0064). */
   readonly economicNotices: number;
   readonly auditEvents: number;
@@ -123,6 +127,18 @@ export interface DeletedCounterpartyPayments {
   readonly auditEvents: number;
 }
 
+/** Invoices received from suppliers past the years for payments (BC38, ADR 0080). */
+export interface DeletedSupplierInvoices {
+  readonly invoices: number;
+  readonly auditEvents: number;
+}
+
+/** Accident log lines past the company's years (BC37, ADR 0112), with their audit events. */
+export interface DeletedAccidents {
+  readonly accidents: number;
+  readonly auditEvents: number;
+}
+
 /** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
 export interface DeletedLendingNotes {
   readonly notes: number;
@@ -143,11 +159,16 @@ export interface RecordsSweepRecord {
   readonly withholdingChecks: DeletedWithholdingChecks;
   /** Payments past the years chosen on Company choices (ADR 0053 amendment); always looked at. */
   readonly counterpartyPayments: DeletedCounterpartyPayments;
+  /** Suppliers' invoices past the same years (ADR 0080); always looked at. */
+  readonly supplierInvoices: DeletedSupplierInvoices;
   /** Lending notes past the ended-record period, or five years without one; always looked at. */
   readonly lendingNotes: DeletedLendingNotes;
+  /** Accident log lines past the years chosen on Company choices; always looked at. */
+  readonly accidentLog: DeletedAccidents;
   readonly years: RecordYears & {
     readonly withholdingCheckYears: number;
     readonly counterpartyPaymentYears: number;
+    readonly accidentYears: number;
   };
 }
 
@@ -168,6 +189,8 @@ export interface DeletedTime {
   readonly approvals: number;
   /** Agency invoice lines of the weeks that went (BC15, ADR 0038). */
   readonly agencyInvoiceLines: number;
+  /** Daily travel of the weeks that went (BC35, ADR 0077). */
+  readonly travelDays: number;
   readonly auditEvents: number;
 }
 
@@ -286,6 +309,10 @@ export interface RetentionStore {
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
   /** How many years the company keeps payments to counterparties (Company choices); 7 by default. */
   counterpartyPaymentYears(): Promise<number>;
+  /** How many years the company keeps its accident log (Company choices); 10 by default. */
+  accidentYears(): Promise<number>;
+  /** Deletes accidents before `beforeDay`, oldest first, also while the log is switched off. */
+  deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents>;
   /**
    * Deletes payments whose every revision was paid before `beforeDay`, oldest first, at most
    * `limit` payments, with all their revisions and audit events (ADR 0053 amendment).
@@ -294,6 +321,8 @@ export interface RetentionStore {
     beforeDay: LocalDate,
     limit: number,
   ): Promise<DeletedCounterpartyPayments>;
+  /** Deletes suppliers' invoices issued before `beforeDay`, oldest first, with their audit events. */
+  deleteOldSupplierInvoices(beforeDay: LocalDate, limit: number): Promise<DeletedSupplierInvoices>;
   /**
    * Deletes lending notes whose last day is before `beforeDay`, oldest first, with their audit
    * events (BC26, ADR 0012 amendment of 6 December 2026).
