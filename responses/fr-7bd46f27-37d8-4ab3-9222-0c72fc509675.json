@@ -1,0 +1,79 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T13:44:15Z",
+  "executorCommit": "dd9d3929e65040394c89c14c385145a8d10fd7f2",
+  "requestCommit": "8616cf803d7b6d146ec660c07788626d0e78ba92",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11994135001,
+   "processPeakRssBytes": 822661120,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11994135011,
+   "waitedChildCpuNanoseconds": 1529270000,
+   "waitedChildPeakRssBytes": 822661120
+  },
+  "runAttempt": "1",
+  "runId": "51597174249",
+  "startedAt": "2026-12-24T13:44:01Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 15416,
+   "path": "responses/fr-7bd46f27-37d8-4ab3-9222-0c72fc509675/queue.json",
+   "sha256": "d648477a7f4e4610a73362b62f256db225b1e4428ed99a97271b90719585cca3"
+  }
+ ],
+ "operation": "packages.find",
+ "requestId": "fr-7bd46f27-37d8-4ab3-9222-0c72fc509675",
+ "requestSha256": "651708a9aee7a9cb0cd095d1c55bb54221acba43404df49fb7787f432eebee16",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define; claim a listed package with this response as queueRequestId",
+  "matchedPropositions": 5,
+  "notQueued": [],
+  "notQueuedTotal": 0,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-09a2a69e-2735-4ac5-a9c2-468092e29ceb"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-9c62879ac83ee4c932e2c7a6",
+    "priority": "P3",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-5b32ebd1-f1af-4f16-a2ea-f03bd4a08ddf"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-97c704075965b792e088dd64",
+    "priority": "P3",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-7f87d9bdc11c64173c1dbf53",
+    "priority": "P3",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-172b65bf-4955-4593-98f5-5a24237714a7",
+     "lk-6ed6928c-8e60-4099-bda6-11dc57ff9624"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-c56d1162ef6d98b6dbfa290f",
+    "priority": "P3",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-rf1500",
+ "status": "OK"
+}
