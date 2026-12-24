@@ -1709,6 +1709,8 @@ export const pagesEn = {
   'tender.before.noRecognition': 'none recorded for that day',
   'tender.before.debts': 'Subcontractors you name: look at their last debt check.',
   'tender.before.debtsLink': 'Open the debt checks',
+  'tender.before.ownDebts':
+    'Your own company: check that no debt above €3,000 is open for social security, nor for taxes, unless it is deferred and you pay on time. The authority looks this up itself; after its notice you have five working days, once, to put it right (Act of 17 June 2016, art. 68; royal decree of 18 April 2017, arts. 62 and 63).',
   'tender.before.safety':
     'Safety and health plan: check whether the documents ask for papers with your price.',
   'tender.counting':

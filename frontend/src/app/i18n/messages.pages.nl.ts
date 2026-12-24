@@ -1740,6 +1740,8 @@ export const pagesNl: PageMessages = {
   'tender.before.noRecognition': 'geen opgenomen voor die dag',
   'tender.before.debts': 'Onderaannemers die u noemt: bekijk hun laatste schuldcontrole.',
   'tender.before.debtsLink': 'Open de schuldcontroles',
+  'tender.before.ownDebts':
+    'Uw eigen onderneming: kijk na of er geen schuld van meer dan € 3.000 openstaat voor sociale zekerheid, en ook niet voor belastingen, tenzij u uitstel kreeg en stipt afbetaalt. De overheid zoekt dit zelf op; na haar melding hebt u één keer vijf werkdagen om dit recht te zetten (wet van 17 juni 2016, art. 68; koninklijk besluit van 18 april 2017, art. 62 en 63).',
   'tender.before.safety':
     'Veiligheids- en gezondheidsplan: kijk of de documenten papieren bij uw prijs vragen.',
   'tender.counting':

@@ -1759,6 +1759,8 @@ export const pagesFr: PageMessages = {
   'tender.before.debts':
     'Sous-traitants que vous citez : regardez leur dernier contrôle des dettes.',
   'tender.before.debtsLink': 'Ouvrir les contrôles des dettes',
+  'tender.before.ownDebts':
+    'Votre propre entreprise : vérifiez qu’aucune dette de plus de 3 000 € n’est ouverte pour la sécurité sociale, ni pour les impôts, sauf délai de paiement strictement respecté. L’autorité le consulte elle-même ; après son avis, vous avez une seule fois cinq jours ouvrables pour régulariser (loi du 17 juin 2016, art. 68 ; arrêté royal du 18 avril 2017, art. 62 et 63).',
   'tender.before.safety':
     'Plan de sécurité et de santé : regardez si les documents demandent des pièces avec votre prix.',
   'tender.counting':
