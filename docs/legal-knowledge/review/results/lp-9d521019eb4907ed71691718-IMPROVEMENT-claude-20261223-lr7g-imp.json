@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9d521019eb4907ed71691718",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "ab291581967a9c0dd54b08679dae60146e19c69d",
+  "startedAt": "2026-12-23T14:06:50Z",
+  "completedAt": "2026-12-23T14:11:12Z",
+  "assigned": [
+    "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+    "lk-47f4364c-db3f-4846-b262-8988321a843c",
+    "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+    "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+    "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+      "inputSha256": "7c3ebf92b91381617d99fb3c91628c82809b691314033ab26fe92dd12cb56cdb",
+      "outputSha256": "cc772120f9a002900bf432ab0044f505d6ccacd5580eeb68e2e224e1636a3dc2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The persons of art. 31quater § 1 were not named.",
+          "resolutionNote": "They are named and quoted.",
+          "resolutionEvidence": ["e1", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The earlier wording applied only to registration through a device on the site.",
+          "resolutionNote": "That former condition is stated and quoted from the Act of 8 December 2013.",
+          "resolutionEvidence": ["e1", "e10"]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "[Factory exposure check] A limitation named an earlier review and its date, which shows a reviewer that a conclusion exists and prevents a blind attestation.",
+          "resolutionNote": "The mention of the review is removed; the limitation itself is unchanged and the review history stays in secondOpinions.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+      "inputSha256": "5c7b793ca9de4b6044bb4e3cb9a6337751179e1381c9255c0dbf1f8e0ff0aa21",
+      "outputSha256": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The record states a duty for each person on a site, but omits that the section applies only to sites of at least EUR 500,000 excluding VAT (Welfare Act art. 31bis § 2).",
+          "resolutionNote": "Condition and quantity added, quoted from art. 31bis § 2.",
+          "resolutionEvidence": ["e13"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The persons who must register are not named.",
+          "resolutionNote": "The categories of art. 31bis § 1, first paragraph, are named and quoted.",
+          "resolutionEvidence": ["e2", "e7", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The retained words 'onmiddellijk' and 'op de bouwplaats' and the content of the repealed § 3 were missing.",
+          "resolutionNote": "Both are stated; the former § 3 is quoted from the Act of 8 December 2013.",
+          "resolutionEvidence": ["e1", "e7", "e8", "e15", "e14"]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "[Factory exposure check] A limitation named an earlier review and its date, which shows a reviewer that a conclusion exists and prevents a blind attestation.",
+          "resolutionNote": "The mention of the review is removed; the limitation itself is unchanged and the review history stays in secondOpinions.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+      "inputSha256": "cc566ade7077dd78bc71c48dc04251bb4ed435aae8b2cceb90478820bfbbad14",
+      "outputSha256": "640c61188242d55bbe989b50cb6bb3f61553fb4cba1b6c347d1cc05a7fdc763f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The site threshold was not stated as a condition.",
+          "resolutionNote": "Condition and quantity added, quoted from Welfare Act art. 31bis § 2.",
+          "resolutionEvidence": ["e9"]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "[Factory exposure check] A limitation named an earlier review and its date, which shows a reviewer that a conclusion exists and prevents a blind attestation.",
+          "resolutionNote": "The mention of the review is removed; the limitation itself is unchanged and the review history stays in secondOpinions.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+      "inputSha256": "f1693af6e6f8d65643428561f24c5f6f9c7d47405d01a514eb5751e086f87352",
+      "outputSha256": "a58466b02274895f06fedf3e2e9ab423308a24fd52e2af63e1424ef6583957e6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The definition of a site and the shift of the duties to the user for temporary agency workers were missing.",
+          "resolutionNote": "Both added from Welfare Act arts. 31bis § 2 and 31octies.",
+          "resolutionEvidence": ["e12", "e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] Two duties with a different scope were given one actor description.",
+          "resolutionNote": "The actor text now separates enabling registration from correct registration and transmission of data.",
+          "resolutionEvidence": ["e2", "e4", "e5"]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "[Factory exposure check] A limitation named an earlier review and its date, which shows a reviewer that a conclusion exists and prevents a blind attestation.",
+          "resolutionNote": "The mention of the review is removed; the limitation itself is unchanged and the review history stays in secondOpinions.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+      "inputSha256": "68ad84b471ad3d7e43aaea1b037a1157bddee7ed2dc200dce2da6feb1bf8507a",
+      "outputSha256": "137a7527c114e8d9ffb108911ae7b50402788d723bbd9a4d7ffe0d00c5377ad2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The site threshold and the employer's retained duty to supply a registration means were missing.",
+          "resolutionNote": "Both added from Welfare Act arts. 31bis § 2 and 31sexies § 2.",
+          "resolutionEvidence": ["e22", "e21"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-a and -b, 23 December 2026] The bill quote left out the negation 'Het is niet voorzien', and the advice was not described as concerning the preliminary draft.",
+          "resolutionNote": "The quote now contains the negation; the date and subject of the advice are stated.",
+          "resolutionEvidence": ["e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cc57040869f2d6e6edf55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-cc4b9237-611b-43c6-b67a-19f4c1898993 and validate.history fr-f4f36f72-1668-43bd-8633-66e9244d6db0",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid for all five records"
+    }
+  ],
+  "notes": "Corrects scope, conditions and context found by two independent final reviews. Dates and the recorded conflict with the RSZ guidance date are unchanged. Both reviewers are now exposed; new independent final reviews are needed."
+}

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const WEATHER_STOP = 'd0e1f2a3-0000-4000-8000-00000000d001';
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
 const VAN = 'c0a80101-0000-4000-8000-00000000a001';
@@ -65,7 +66,16 @@ async function fixture(): Promise<void> {
       "INSERT INTO economic_unemployment_notice_workers (notice_id, worker_id) VALUES ('0e0e0e0e-1111-4222-8333-444455556666', ?)",
     ).bind(ROBIN),
     env.DB.prepare(
+      "INSERT INTO accident_log (id, worker_id, place, happened_on, happened_at, told_on, commuting, activity, event, police, third_party, witnesses, handling, created_at, updated_at) VALUES (?, ?, 'Depot', '2026-06-02', '10:20', '2026-06-02', 0, 'Climbing (demo)', 'Slipped (demo)', 'no', 'no', 'no', 'first-aid', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
+    env.DB.prepare(
       "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2026-01-01', ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
+      "INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?, ?, 'III', '2026-01-01', ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
+      "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, '2026-01-05', 'own', 425, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
     env.DB.prepare(
       "INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, version, requested_by, created_at, updated_at) VALUES (?, ?, 'holiday', '2026-06-04', '2026-06-04', 1440, 'pending', 1, ?, ?, ?)",
@@ -113,6 +123,13 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO welcome_records (id, engagement_id, accompanied_by_worker_id, welcomed_on, organiser_user_id, created_at, updated_at) VALUES (?, '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f03', ?, '2026-01-05', ?, ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, DEMO.employee, at, at),
+    // The company's first-aid card names Robin (BC44, ADR 0065 amendment).
+    env.DB.prepare(
+      "INSERT INTO first_aid_card (id, reach, box_place, prevention, work_rules_place, version, updated_at) VALUES (1, '', '', '', '', 1, ?)",
+    ).bind(at),
+    env.DB.prepare('INSERT INTO first_aid_card_workers (worker_id, position) VALUES (?, 0)').bind(
+      ROBIN,
+    ),
     // A safety qualification (BC8, ADR 0039): a reference and its days, never a copy.
     env.DB.prepare(
       "INSERT INTO safety_qualifications (id, worker_id, kind, issuer, reference, obtained_on, valid_until, created_at, updated_at) VALUES (?, ?, 'work-at-height', 'Synthetic Training Centre', 'SYNTH-H-1', '2026-02-01', '2029-01-31', ?, ?)",
@@ -173,6 +190,17 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, updated_by, created_at, updated_at) VALUES (?, ?, '2026-06-02', NULL, 'Admin only (demo)', ?, ?, ?)",
     ).bind(crypto.randomUUID(), HARBOUR, DEMO.admin, at, at),
+    // A weather stop Robin recorded that also covered them (BC6, ADR 0091).
+    env.DB.prepare(
+      "INSERT INTO weather_stops (id, worksite_id, stop_date, weather, stopped_at, recorded_by, recorded_at, updated_at) VALUES (?, ?, '2026-06-01', 'rain', '2026-06-01T08:00:00.000Z', ?, ?, ?)",
+    ).bind(WEATHER_STOP, HARBOUR, DEMO.employee, at, at),
+    // A letter on weekend work Robin recorded (BC22, ADR 0044).
+    env.DB.prepare(
+      "INSERT INTO weekend_work_notices (letter_id, work_date, worksite_id, day_kind, starts_at, ends_at, crew, notified_on, notified_to, ground, recorded_by, recorded_at) VALUES (?, '2026-06-06', ?, 'saturday', '07:00', '12:00', 2, '2026-06-05', 'Synthetic office', 'Art. 26', ?, ?)",
+    ).bind(WEATHER_STOP, HARBOUR, DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO weather_stop_workers (stop_id, worker_id, planned) VALUES (?, ?, '[]')",
+    ).bind(WEATHER_STOP, ROBIN),
     // A snag Robin recorded (BC19), named a party for and photographed.
     env.DB.prepare(
       "INSERT INTO snags (id, worksite_id, location, description, state, version, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', 2, ?, ?, ?)",
@@ -226,6 +254,16 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at, mutation_id, request_sha256, resubmitted_at) SELECT id, 1, worksite_id, spent_on, 1520, category, 'Wrong amount (demo)', ?, ?, ?, ?, ? FROM expense_receipts WHERE submitted_by = ?",
     ).bind(DEMO.supervisor, at, crypto.randomUUID(), 'f'.repeat(64), at, DEMO.employee),
+    // Material Robin asked for, and a delivery Robin recorded (BC13, ADR 0086).
+    env.DB.prepare(
+      "INSERT INTO purchase_requests (id, worksite_id, note, request_sha256, state, requested_by, requested_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c81', ?, 'For the quay wall (demo)', ?, 'open', ?, ?)",
+    ).bind(HARBOUR, 'a'.repeat(64), DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO purchase_orders (id, worksite_id, supplier_name, ordered_on, request_sha256, state, ordered_by, created_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c82', ?, 'Example Supplies (demo)', '2026-06-01', ?, 'ordered', ?, ?)",
+    ).bind(HARBOUR, 'a'.repeat(64), DEMO.admin, at),
+    env.DB.prepare(
+      "INSERT INTO purchase_deliveries (id, order_id, delivered_on, state, recorded_by, recorded_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c83', '6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c82', '2026-06-01', 'recorded', ?, ?)",
+    ).bind(DEMO.employee, at),
     // An agent proposed a paper about Robin that nobody decided yet (ADR 0071).
     env.DB.prepare(
       "INSERT INTO agents (id, display_name, company_papers, worker_papers, key_hash, key_expires_at, key_days, created_by, created_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c71', 'Assistant (demo)', 0, 1, 'none', ?1, 90, ?2, ?1)",
@@ -273,6 +311,7 @@ describe('personal data export', () => {
       [
         'absenceRequests',
         'absences',
+        'accidents',
         'agencyInvoiceLines',
         'agentProposals',
         'assignments',
@@ -295,6 +334,9 @@ describe('personal data export', () => {
         'sessions',
         'shifts',
         'siteDiaryEntries',
+        'weatherStops',
+        'weatherStopsRecorded',
+        'weekendNoticesRecorded',
         'siteLinks',
         'snagChanges',
         'snagPhotos',
@@ -309,15 +351,20 @@ describe('personal data export', () => {
         'worker',
         'workOrders',
         'workingTimeAgreements',
+        'wageCategories',
+        'travelDays',
         'vehicleAssignments',
         'trips',
         'tripCorrections',
         'expenseReceipts',
         'expenseReceiptRejections',
+        'purchaseRequests',
+        'purchaseDeliveries',
         'siteCoordinatorLinks',
         'welcomeRecords',
         'workstationSheets',
         'welcomesAccompanied',
+        'firstAidCard',
         'welcomesOrganised',
       ].sort(),
     );

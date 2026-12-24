@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-93946c7d-d159-46d1-a9a9-631850f6efca",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.6.1.2.4 §§ 3-4 and 5.17.4.2.4 § 3 (underground metal tanks buried directly, versions from 1 January 2025): before a metal tank of 10,000 l or more (dangerous liquids: 5,000 l or more, group 2 from 10,000 l) and its pipes is placed in a water-catchment area or protection zone type I or II or near electrical conductors with significant stray currents, an environmental expert in soil corrosion determines and categorises the corrosivity of the soil and backfill (not in extreme drought or frost), unless done in the last five years or cathodic protection is fitted anyway; 'corrosive' results require cathodic protection to at least -850 mV (anaerobic soil -950 mV) against Cu/CuSO4",
@@ -160,6 +160,7 @@
     "Whether a site lies in a water-catchment area (waterwingebied) or protection zone is decided under the decree of 27 March 1985 and its delimitations, which were not consulted; Flie must not infer it.",
     "For dangerous liquids, art. 5.17.4.2.4 § 4 (the same cathodic-protection rules, p-3b54b1d97a35ba5f336799e0) is outside this batch and was read as context only; the methods of annex 5.17.5 were not read.",
     "For an excavation contractor the study is ordered by the operator; Flie could at most record that a study or cathodic-protection report exists, never assess corrosivity.",
+    "LR5 improvement 2026-12-23: split into lk-17f651a4-b99a-4f3e-96dd-804b4736964d (art. 5.6.1.2.4, §§ 3-4, rubric 6.4) and lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc (art. 5.17.4.2.4, §§ 3-4, rubric 17), each quoting its own § 4; this record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -170,14 +171,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "892301bd70d971c1988f00bce4318bea5cdf255a783c10908ea52644c520cfd6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 5.6.1.2.4 §§ 1-4 and 5.17.4.2.4 §§ 1-4 of VLAREM II (version from 1 January 2025) were read and the thresholds, exceptions and potentials are quoted exactly. It concerns a contractor that places a buried metal tank or runs one at its depot."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining arts. 5.6.1.2.4 §§ 3-4 (rubric 6.4) and 5.17.4.2.4 § 3 (rubric 17) with different scopes and thresholds, and applying the § 4 rule of one article to both; two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+      "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc"
+    ]
   }
 }

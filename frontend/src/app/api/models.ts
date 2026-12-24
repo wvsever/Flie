@@ -190,6 +190,9 @@ export interface DossierAnswer {
     readonly projectId: string;
     readonly projectLabel: string;
   }[];
+  /** The day each Limosa receipt was seen; null or absent while the company's choice is off. */
+  readonly limosaSeen?:
+    readonly { readonly engagementId: string; readonly seenOn: string }[] | null;
 }
 
 /**
@@ -215,6 +218,8 @@ export interface SiteDossierMember {
     readonly startsOn: string;
     readonly endsOn: string | null;
     readonly postingStatus: PostingStatus;
+    /** The day the company saw the Limosa receipt, only while its choice is on. */
+    readonly limosaSeenOn?: string;
   } | null;
 }
 
@@ -396,6 +401,17 @@ export interface MyDay {
   readonly receiptsToFollow?: number;
   /** Open snags of today's sites, sent only while the snags choice is on. */
   readonly openSnags?: readonly { readonly worksiteId: string; readonly count: number }[];
+  /** The company's first-aid card (BC44), sent only while its choice is on and it says something. */
+  readonly firstAidCard?: FirstAidCardContent | null;
+}
+
+/** What the first-aid card says; an empty text was not filled in. */
+export interface FirstAidCardContent {
+  readonly people: readonly string[];
+  readonly reach: string;
+  readonly boxPlace: string;
+  readonly prevention: string;
+  readonly workRulesPlace: string;
 }
 
 /** The company's choices for a worker's screens, as GET /me/day sends them. */
@@ -406,6 +422,8 @@ export interface WorkerScreens {
   readonly trips: boolean;
   readonly materials: boolean;
   readonly signature: boolean;
+  /** Absent in a day this phone kept from before the choice existed. */
+  readonly deliveries?: boolean;
 }
 
 export const NO_WORKER_SCREENS: WorkerScreens = {
@@ -415,6 +433,7 @@ export const NO_WORKER_SCREENS: WorkerScreens = {
   trips: false,
   materials: false,
   signature: false,
+  deliveries: false,
 };
 
 export type EventType = 'start' | 'break' | 'resume' | 'stop';
@@ -655,8 +674,86 @@ export interface ChainParty {
   readonly instructionsClause: boolean;
   readonly instructionsClauseOn: string | null;
   readonly instructionsClauseReference: string | null;
+  /** Days received from a direct contractor on a Flemish project (ADR 0031); absent from an older server. */
+  readonly statementReceivedOn?: string | null;
+  readonly evidenceAskedOn?: string | null;
+  readonly evidenceCompleteOn?: string | null;
+  readonly evidenceReportedOn?: string | null;
   readonly version: number;
 }
+
+/** RSZ's Catena, read only when an administrator asks (BC33, ADR 0043); nothing is stored. */
+export type CatenaMode = 'mock' | 'simulation' | 'production';
+
+export interface CatenaCompany {
+  /** As Catena gives it; null when it gives none. */
+  readonly name: string | null;
+  /** The Belgian company number, or null for a foreign company or a person. */
+  readonly companyNumber: string | null;
+  /** A foreign company's VAT number or other identifier, as given. */
+  readonly foreignNumber: string | null;
+}
+
+export interface CatenaDeclaration {
+  /** 13 digits and capitals. */
+  readonly reference: string;
+  /** RSZ's own codes: the published contract names no closed list. */
+  readonly status: string | null;
+  readonly sector: string | null;
+  /** The main place of work on one line. */
+  readonly place: string | null;
+  readonly client: CatenaCompany | null;
+  readonly startsOn: string | null;
+  readonly endsOn: string | null;
+}
+
+export interface CatenaContract {
+  /** The declaration's reference, `/` and an index. */
+  readonly reference: string;
+  readonly status: string | null;
+  readonly contractor: CatenaCompany | null;
+  readonly startsOn: string | null;
+  readonly endsOn: string | null;
+  /** Euro cents. The contract does not say whether VAT is included. */
+  readonly amountCents: number | null;
+}
+
+export interface CatenaRelationship {
+  readonly id: string;
+  /** Null for the contractor of the contract itself. */
+  readonly parentId: string | null;
+  readonly contractReference: string | null;
+  readonly company: CatenaCompany | null;
+  readonly startsOn: string | null;
+  readonly endsOn: string | null;
+}
+
+export interface CatenaPage<T> {
+  readonly items: readonly T[];
+  /** How many there are in all, which can be more than were read; null when not said. */
+  readonly total: number | null;
+}
+
+/** Why nothing could be read. `code` is the last part of RSZ's problem type, never its text. */
+export type CatenaFailure =
+  | { readonly kind: 'refused'; readonly code: string }
+  | {
+      readonly kind: 'unavailable';
+      readonly note: 'no-token' | 'timeout' | 'transport-error' | 'server-error';
+    }
+  | { readonly kind: 'unreadable' };
+
+export interface CatenaChain {
+  readonly declaration: CatenaDeclaration;
+  readonly contracts: CatenaPage<CatenaContract>;
+  readonly relationships: CatenaPage<CatenaRelationship>;
+}
+
+export type CatenaReading = { readonly mode: CatenaMode } & (
+  | { readonly outcome: 'declarations'; readonly declarations: CatenaPage<CatenaDeclaration> }
+  | { readonly outcome: 'chain'; readonly reference: string; readonly chain: CatenaChain | null }
+  | { readonly outcome: 'failed'; readonly failure: CatenaFailure }
+);
 
 /** Units material is booked in (E1, ADR 0026). */
 export type MaterialUnit =
@@ -973,6 +1070,8 @@ export interface MyVehicle {
   readonly plate: string | null;
   readonly unit: OdometerUnit;
   readonly lastReading: number | null;
+  /** Present only while the company shows drivers the inspection certificate's last day (BC45). */
+  readonly inspectionValidUntil?: string | null;
 }
 
 export interface MyVehicles {
@@ -1555,4 +1654,128 @@ export interface BillableSources {
     readonly billedInOtherUnit: boolean;
   }[];
   readonly progressClaimedCents: number;
+}
+
+/** What is asked for or ordered (BC13, ADR 0086); quantities are thousandths of the unit. */
+export interface PurchaseLine {
+  readonly item: string;
+  readonly quantityThousandths: number;
+  readonly unit: MaterialUnit;
+}
+
+export interface PurchaseRequest {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly workOrderId: string | null;
+  readonly workOrderTitle: string | null;
+  readonly neededOn: string | null;
+  readonly note: string | null;
+  readonly state: 'open' | 'done' | 'declined' | 'withdrawn';
+  readonly requestedByName: string;
+  readonly requestedAt: string;
+  readonly reason: string | null;
+  readonly decidedByName: string | null;
+  readonly decidedAt: string | null;
+  readonly version: number;
+  readonly mine: boolean;
+  readonly lines: readonly PurchaseLine[];
+}
+
+export interface PurchaseDelivery {
+  readonly id: string;
+  readonly orderId: string;
+  readonly deliveredOn: string;
+  readonly noteNumber: string | null;
+  readonly note: string | null;
+  readonly state: 'recorded' | 'withdrawn';
+  readonly hasImage: boolean;
+  readonly mine: boolean;
+  readonly recordedByName: string | null;
+  readonly recordedAt: string;
+  readonly withdrawnReason: string | null;
+  readonly withdrawnByName: string | null;
+  readonly withdrawnAt: string | null;
+  readonly lines: readonly { readonly orderLine: number; readonly quantityThousandths: number }[];
+}
+
+export interface PurchaseOrder {
+  readonly id: string;
+  readonly requestId: string | null;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly workOrderId: string | null;
+  readonly workOrderTitle: string | null;
+  readonly supplierName: string;
+  readonly supplierNumber: string | null;
+  readonly reference: string | null;
+  readonly orderedOn: string;
+  readonly expectedOn: string | null;
+  readonly state: 'ordered' | 'closed' | 'cancelled';
+  readonly orderedByName: string | null;
+  readonly createdAt: string;
+  readonly reason: string | null;
+  readonly closedByName: string | null;
+  readonly closedAt: string | null;
+  readonly version: number;
+  /** `unitPriceCents` is null for everyone but an administrator. */
+  readonly lines: readonly (PurchaseLine & {
+    readonly requestLine: number | null;
+    readonly unitPriceCents: number | null;
+  })[];
+  readonly deliveries: readonly PurchaseDelivery[];
+}
+
+export interface PurchaseList {
+  readonly from: string;
+  readonly to: string;
+  readonly complete: boolean;
+  readonly requests: readonly PurchaseRequest[];
+  readonly orders: readonly PurchaseOrder[];
+  /** Received invoices matched to these orders; empty for a supervisor. */
+  readonly invoices: readonly OrderInvoice[];
+}
+
+export interface OrderInvoice {
+  readonly invoiceId: string;
+  readonly orderId: string;
+  readonly kind: 'invoice' | 'credit-note';
+  readonly number: string;
+  readonly issuedOn: string;
+  readonly netCents: number;
+  readonly state: 'open' | 'approved';
+  readonly reason: string | null;
+  readonly approvedByName: string | null;
+  readonly approvedAt: string | null;
+  readonly version: number;
+  readonly lines: readonly { readonly orderLine: number; readonly quantityThousandths: number }[];
+}
+
+/** A received invoice against its purchase order (BC13); the server compares them. */
+export interface InvoiceMatch {
+  readonly invoice: {
+    readonly id: string;
+    readonly kind: 'invoice' | 'credit-note';
+    readonly companyNumber: string;
+    readonly supplierName: string;
+    readonly number: string;
+    readonly issuedOn: string;
+    readonly netCents: number;
+  };
+  readonly match: OrderInvoice | null;
+  readonly order: PurchaseOrder | null;
+  readonly others: readonly OrderInvoice[];
+  readonly comparison: {
+    readonly lines: readonly {
+      readonly orderLine: number;
+      readonly invoicedThousandths: number;
+      readonly receivedThousandths: number;
+    }[];
+    readonly expectedCents: number | null;
+    readonly amountDiffers: boolean;
+  } | null;
 }

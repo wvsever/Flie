@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-4429838a-75a4-4c68-8a97-9d4068d87404",
+  "kind": "obligation",
+  "title": "Regulation 561/2006 Art. 8(8): the employer pays any costs of accommodation outside the vehicle for the driver's normal and long compensatory weekly rests",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-e617ee7b741313f1d1130d7b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Eventuele kosten voor het verblijf buiten het voertuig worden door de werkgever gedekt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-e617ee7b741313f1d1130d7b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De normale wekelijkse rusttijden en wekelijkse rusttijden van meer dan 45 uur ter compensatie van eerdere verkorte wekelijkse rusttijden, mogen niet in een voertuig worden genomen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+      "passageId": "p-75afb259de943532efa038d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 5 tot 9 van Verordening 561/2006 [1 en de artikelen 3 tot en met 6 van bijlage Road-1, deel B, afdeling 2 van de Handels- en Samenwerkingsovereenkomst tussen de Europese Unie en de Europese Gemeenschap voor Atoomenergie, enerzijds, en het Verenigd Koninkrijk van Groot-Brittannië en Noord-Ierland, anderzijds, gedaan te Brussel en Londen op 30 december 2020]1 zijn niet van toepassing op het vervoer dat wordt verricht met :"
+    }
+  ],
+  "actor": {
+    "text": "Employer of the driver",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must cover any costs of accommodation outside the vehicle.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The costs arise from a weekly rest that may not be taken in the vehicle: a normal weekly rest, or a weekly rest of more than 45 hours that compensates for earlier reduced weekly rests.",
+      "evidenceIds": ["e2", "e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Belgium: Articles 5 to 9 of the Regulation, and so Article 8(8), do not apply to the transport listed in Art. 40 of the royal decree of 17 October 2016.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Read in the archived Dutch consolidation of Regulation (EC) No 561/2006 of 31 December 2024. Later amendments are not archived and were not read.",
+    "The Belgian royal decree of 17 October 2016 was read in the archived Dutch consolidation; the last amendment shown at Art. 40 is the royal decree of 7 March 2025. Later amendments, and any other Belgian instrument granting a derogation, are not archived and were not read: UNKNOWN.",
+    "Applies only to transport within the scope of the Regulation (Articles 2 and 3) and not to transport under the AETR agreement, which was not read. Driving and rest rules are separate from working-time rules. Research proposition, not validated; empty arrays do not establish absence of other conditions or exceptions.",
+    "The text sets no amount, ceiling, payment method or deadline and does not mention self-employed drivers. It says \"any\" costs: if there are none, nothing is due under this sentence.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b29-im2): created as the accommodation-cost successor of lk-6f3a12c9-0c9d-4ad2-91b5-ade8b4e10008. Not yet independently reviewed."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-6f3a12c9-0c9d-4ad2-91b5-ade8b4e10008",
+      "evidenceIds": ["e1"],
+      "note": "Successor for the employer's duty to pay accommodation costs."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f8fa5f50-06fd-4264-be16-3d327eb0d832",
+      "evidenceIds": ["e2"],
+      "note": "The duty concerns the weekly rests that may not be taken in a vehicle."
+    }
+  ],
+  "review": null
+}

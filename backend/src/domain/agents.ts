@@ -19,14 +19,21 @@ export interface AgentPermissions {
   readonly workerPapers: boolean;
 }
 
-export type AgentState = 'active' | 'expired' | 'revoked';
+/** Paused: connected by someone who is no longer an active administrator (ADR 0076). */
+export type AgentState = 'active' | 'paused' | 'expired' | 'revoked';
 
 export function agentState(
-  agent: { readonly revokedAt: string | null; readonly keyExpiresAt: string },
+  agent: {
+    readonly revokedAt: string | null;
+    readonly keyExpiresAt: string;
+    readonly clientId: string | null;
+    readonly creatorIsAdministrator: boolean;
+  },
   now: string,
 ): AgentState {
   if (agent.revokedAt !== null) return 'revoked';
-  return Date.parse(agent.keyExpiresAt) > Date.parse(now) ? 'active' : 'expired';
+  if (Date.parse(agent.keyExpiresAt) <= Date.parse(now)) return 'expired';
+  return agent.clientId !== null && !agent.creatorIsAdministrator ? 'paused' : 'active';
 }
 
 export function keyExpiry(now: string, days: number): string {

@@ -1,0 +1,567 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-f039b9e46bf82258652fda24",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr-rq1a"
+  },
+  "baseCommit": "85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+  "startedAt": "2026-12-23T16:42:30Z",
+  "completedAt": "2026-12-23T16:53:21Z",
+  "policyVersion": "2.1.0",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    },
+    {
+      "sourceId": "brussels-waste-ordinance-2012",
+      "sourceSha256": "8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78"
+    }
+  ],
+  "assigned": [
+    "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+    "lk-13053c65-d842-4bc4-9978-221868590f3e",
+    "lk-2c80ae49-f89a-4f71-99ff-42d7eda4b6ef",
+    "lk-2f748e43-537e-4f5c-afdc-b927fb98bebf",
+    "lk-31b95933-0720-4fbb-8739-f8a083e9c7a9",
+    "lk-349a1333-7f41-4ac3-aee0-3d21d7aab860",
+    "lk-41befcf4-e1af-4d46-a39e-77d89d33971a",
+    "lk-424a1d22-cd37-4249-bc75-9a5a863f8d3f",
+    "lk-42fec2de-ed96-4293-afd9-a796190dd23a",
+    "lk-4300f234-9b3e-4c10-9c26-86d400424d95"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+      "inputSha256": "d8684a7cfb70a8afa7e18f2810752fa174a5f0e207eb54d6cdecef9c0f854827",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The § 5 conditions for temporary use are summarised, not listed.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6119eeb7a4a70e2a61e28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acebd09b5b612318ffb3d40f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9c3a053333f978c381ad1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e09bfb412663a20dd55ada",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "6b31a990cf78117c70020c98f3dbc953a134229b2e9b4abce9e7fb251ecacce1"
+      },
+      "attestation": {
+        "propositionSha256": "d8684a7cfb70a8afa7e18f2810752fa174a5f0e207eb54d6cdecef9c0f854827",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-13053c65-d842-4bc4-9978-221868590f3e",
+      "inputSha256": "b6115e433fb6dcf3c0bcfab874e8266c1d8f260b2fd6b7aedc8f353bc8444a81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title carries the exclusion of temporary use over to the rubric 178 exemption, but art. 3.6.2 § 4 does not contain it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the exclusion in the title to the rule that contains it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a1be1822388dd69201c618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf65fbedcc451d840b1e4ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b6115e433fb6dcf3c0bcfab874e8266c1d8f260b2fd6b7aedc8f353bc8444a81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2c80ae49-f89a-4f71-99ff-42d7eda4b6ef",
+      "inputSha256": "19672f2426c7cd422bcfeda56ecdfe1f9fa2b4e1218b3e30d07939b85f540ba3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ab433abc97668e392cfe5ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5c30a57414b56fb17ec0c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ce398cca557a3ad03f919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38a13eac793df7410662e636",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "19672f2426c7cd422bcfeda56ecdfe1f9fa2b4e1218b3e30d07939b85f540ba3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2f748e43-537e-4f5c-afdc-b927fb98bebf",
+      "inputSha256": "9f68d2a977e948db9cc5d714b5ee3a7d39e1e7f0c3e5855054b836f506856efb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Brudalex art. 1.8 § 2 obliges a yearly report before 15 March; § 4 obliges a report only when the Institute selects the person. These are different duties with a different trigger and term, joined in one record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split the yearly report (§ 2) from the report on selection by the Institute (§ 4).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08cb072e3683f74841c83075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a24cfb18f6175e92eeb493b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9855cc938a84708e66073f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1aff8e368e19fcb750dfea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24da6e437dd31243626e0195",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aee311ab360c9ed2c1f83c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-31b95933-0720-4fbb-8739-f8a083e9c7a9",
+      "inputSha256": "9688e42e9f9622daa7fbb885934c26272a4cdffef5db7da4230eb434462678b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The classes and thresholds of rubric 22.3 are not stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State them or link the record that owns them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dd31382994bb1b5a799163f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a925b773632311443dfadba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce88e7f7a492fa2aa7e3b95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9688e42e9f9622daa7fbb885934c26272a4cdffef5db7da4230eb434462678b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-349a1333-7f41-4ac3-aee0-3d21d7aab860",
+      "inputSha256": "06c0c40276905ecff29028e91e6526bb234cce3d418083db0ee7fb410f09a1c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9579f9329d1047f194dfcd99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-895a0d6ef656bb76996426f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1b1028128622acbb289bf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d6367c346d1230dc2b645c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8133f9b5bb48f3aa4ca2009",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "06c0c40276905ecff29028e91e6526bb234cce3d418083db0ee7fb410f09a1c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-41befcf4-e1af-4d46-a39e-77d89d33971a",
+      "inputSha256": "b578fa5f7e5b1fe07dc38d6440a2b076c5b3864314fce5e21bcad71772be19cb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 4.8.4 contains separately triggered rules: the GPS tracking system (§§ 1-2), rubble from the own site (§ 3) and the acceptance rules (§§ 4-6). They bind different parties and can be amended separately.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into GPS tracking (§§ 1-2), own-site rubble (§ 3) and acceptance (§§ 4-6).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e09bfb412663a20dd55ada",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6119eeb7a4a70e2a61e28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acebd09b5b612318ffb3d40f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-424a1d22-cd37-4249-bc75-9a5a863f8d3f",
+      "inputSha256": "4fc28cb50f275df0bc910231b269009d1bdbb3a3f769c28b0ba0e96bf1c98c23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-196625405a71e5e6ddee906f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bfe3910bfccad5f3425b61",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Annex 3 of the 2018 decree: not read, not in the bundle."],
+      "attestation": {
+        "propositionSha256": "4fc28cb50f275df0bc910231b269009d1bdbb3a3f769c28b0ba0e96bf1c98c23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-42fec2de-ed96-4293-afd9-a796190dd23a",
+      "inputSha256": "292487711d0dd34d06220b33beae5de3a6d47a63eeb5a67c02e313dc68f54418",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record repeats Brudalex arts. 3.7.1 and 3.7.2, which lk-c0f6f808 owns.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Refer to lk-c0f6f808 instead of repeating the rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd271a235cb26e82f58a86a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca040541fdc651c0d9bf9f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba703c6d50ca7b1812ef74d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aca1393f2d7c7b10b479c5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44a1643924adf05c3612ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "292487711d0dd34d06220b33beae5de3a6d47a63eeb5a67c02e313dc68f54418",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4300f234-9b3e-4c10-9c26-86d400424d95",
+      "inputSha256": "658129c83a6979db35e19a31c7cf37d7ac7ed019ef1f5f16fd6050511e17e33e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e80ec4e86ee9adcb7f7f60b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e804fc308c8c5d7b7fc2482e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d613bd655a356f87a7effdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5301b70fd07695cfff023f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-894a6a635a0a14272fb854e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d66be1c7c3a4a29f8f397c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8581e6faa303a044cb509c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5b24b84b838b0f9c136b737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-152c6e95ceb199406b9a64af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-672298096b2c5ae3b0be74e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "658129c83a6979db35e19a31c7cf37d7ac7ed019ef1f5f16fd6050511e17e33e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.0
+    }
+  ]
+}

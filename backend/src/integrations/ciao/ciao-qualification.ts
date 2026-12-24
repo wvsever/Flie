@@ -15,13 +15,14 @@ import type {
 } from '../../application/official-attendance-ports';
 import {
   CIAO_BASE_URL,
-  problemCode,
   readCreation,
   readSearch,
   registrationBody,
   searchBody,
 } from './ciao-contract';
-import type { CiaoTokens } from './ciao-tokens';
+import { caseTable, resultCounts, safeCode, type CaseResult } from '../rsz/qualification-pack';
+import { problemCode } from '../rsz/rsz-problem';
+import type { RszTokens } from '../rsz/rsz-tokens';
 
 /** The contract the run is written for; a pack for another version proves nothing about this one. */
 export const CIAO_CONTRACT = {
@@ -91,7 +92,6 @@ export function parseQualificationInput(value: unknown): QualificationInput | nu
 }
 
 export type CaseId = (typeof CASES)[number]['id'];
-export type CaseResult = 'passed' | 'failed' | 'not-run';
 
 export interface CaseOutcome {
   readonly id: CaseId;
@@ -242,15 +242,10 @@ const listed = (codes: readonly string[]): string =>
   codes.length === 0 ? 'none' : codes.join(', ');
 
 /** The service's problem codes, without anything shaped like an identifier. */
-const safeProblems = (problems: readonly string[]): string =>
-  listed(
-    problems.map((code) =>
-      /^[A-Za-z0-9._-]{1,120}$/.test(code) && !/\d{6,}/.test(code) ? code : 'unreadable-code',
-    ),
-  );
+const safeProblems = (problems: readonly string[]): string => listed(problems.map(safeCode));
 
 export interface QualificationDeps {
-  readonly tokens: Pick<CiaoTokens, 'accessToken'>;
+  readonly tokens: Pick<RszTokens, 'accessToken'>;
   readonly fetch: typeof fetch;
   readonly now?: () => number;
   readonly newId?: () => string;
@@ -510,9 +505,6 @@ export function evidencePack(
   outcomes: readonly CaseOutcome[],
   facts: { readonly day: string; readonly release: string },
 ): string {
-  const count = (result: CaseResult): string =>
-    String(outcomes.filter((item) => item.result === result).length);
-  const cell = (text: string): string => text.replace(/[\\|]/g, '\\$&').replace(/\s+/g, ' ');
   return [
     '# CIaO simulation evidence',
     '',
@@ -520,16 +512,11 @@ export function evidencePack(
     `- **Flie revision:** ${facts.release}`,
     `- **Contract:** presenceRegistration OpenAPI ${CIAO_CONTRACT.openApi}, SHA-256 ${CIAO_CONTRACT.sha256}`,
     '- **Environment:** RSZ simulation',
-    `- **Results:** ${count('passed')} passed, ${count('failed')} failed, ${count('not-run')} not run`,
+    `- **Results:** ${resultCounts(outcomes)}`,
     '',
     'Redacted: no person, company, declaration, registration id or token. This is a record of what ran. It is not an approval by RSZ and it does not authorise production.',
     '',
-    '| Case | Operation | Expected | Result | Detail |',
-    '|---|---|---|---|---|',
-    ...outcomes.map(
-      (item) =>
-        `| ${item.id} | ${cell(item.operation)} | ${cell(item.expected)} | ${item.result === 'not-run' ? 'not run' : item.result} | ${cell(item.detail)} |`,
-    ),
+    ...caseTable(outcomes),
     '',
     '## Filled in by a person',
     '',

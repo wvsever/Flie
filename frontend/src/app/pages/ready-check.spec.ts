@@ -7,6 +7,7 @@ import { settle } from '../testing/settle';
 import {
   compliance,
   document,
+  evaluation,
   readyAnswer,
   shift,
   site,
@@ -188,6 +189,9 @@ describe('ReadyCheckSection', () => {
       noticePostedOn: null,
       startLetterSentOn: null,
       mustStartBy: null,
+      gipodReference: null,
+      gipodRequestedOn: null,
+      gipodEnteredOn: null,
       version: 1,
     };
     answer(TOMORROW, [a1], undefined, [container]);
@@ -320,6 +324,22 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
             { workerId: 'w1', country: 'NL', date: '2025-03-10', source: 'worked' },
             { workerId: 'w1', country: 'NL', date: TOMORROW, source: 'planned' },
           ],
+          stays: [
+            {
+              worksiteId: 's9',
+              workerId: 'w3',
+              workerName: 'Cas (synthetic)',
+              firstOn: '2025-04-01',
+              lastOn: '2026-01-30',
+            },
+            {
+              worksiteId: 's9',
+              workerId: 'w2',
+              workerName: 'Ben (synthetic)',
+              firstOn: TOMORROW,
+              lastOn: TOMORROW,
+            },
+          ],
         },
       }),
     );
@@ -346,6 +366,14 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
     );
     expect(text()).toContain('no more than 24 months');
     expect(text()).toContain('This is not the 24 months of a Limosa declaration');
+    // ADR 0048 amendment of 23 December 2026: asked, not decided, with the official request page.
+    expect(text()).toContain('Possible replacement of a posted worker');
+    expect(text()).toMatch(
+      /Ben \(synthetic\)’s first day planned or worked at Breda works is .*, after the last planned day there of Cas \(synthetic\) \(30 Jan 2026\)\./,
+    );
+    expect(root.querySelector<HTMLAnchorElement>('a[target="_blank"]')?.href).toBe(
+      'https://www.socialsecurity.be/site_nl/employer/applics/gotot/index.htm',
+    );
   });
 
   // BC23, ADR 0046 amendment of 7 December 2026.
@@ -523,6 +551,49 @@ describe('ReadyCheckSection for a new worker', () => {
     expect(root.querySelector('.items a')?.getAttribute('href')).toBe(
       '/work-orders/o1/ground-works',
     );
+    http.verify();
+  });
+
+  it('names what a direct subcontractor in Flanders has no day recorded for, with the source', async () => {
+    const { fixture, http, root, text, open } = await render();
+    await open();
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush(
+      readyAnswer({
+        date: TOMORROW,
+        shifts: [shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane', TOMORROW)],
+        workers: [worker('w1', 'Ana (synthetic)', 'domestic')],
+        worksites: [worksite('s1', 'Harbour Lane')],
+        chainChecks: [
+          {
+            partyId: 'c1',
+            name: 'Roofing (synthetic)',
+            worksiteIds: ['s1'],
+            statementReceived: false,
+            documentsSettled: false,
+          },
+        ],
+      }),
+    );
+    http
+      .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+      .flush(
+        compliance([
+          site('s1', 'Harbour Lane', 'd1', [
+            evaluation({ obligation: 'declaration-of-works', state: 'required' }),
+          ]),
+        ]),
+      );
+    await settle(fixture);
+    expect(text()).toContain('0 gaps and 1 open questions.');
+    expect(text()).toContain(
+      'your direct subcontractor “Roofing (synthetic)” has no day recorded for its written statement and its documents about workers from outside the EU.',
+    );
+    expect(text()).toContain('Flemish art. 12/4, § 1');
+    expect(text()).toContain('not validated by a specialist');
+    expect(text()).not.toMatch(/fine|penalt|€/i);
+    const link = root.querySelector('.items a');
+    expect(link?.getAttribute('href')).toBe('/sites');
+    expect(link?.textContent).toContain('Open the chain on Sites');
     http.verify();
   });
 });

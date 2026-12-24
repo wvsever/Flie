@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-852ee7f8e473215ea0b24c92",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im13"
+  },
+  "baseCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+  "startedAt": "2026-12-23T19:41:12Z",
+  "completedAt": "2026-12-23T19:47:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    }
+  ],
+  "assigned": ["lk-e6478aad-e570-43d9-933f-c5af3f683152"],
+  "items": [
+    {
+      "propositionId": "lk-e6478aad-e570-43d9-933f-c5af3f683152",
+      "inputSha256": "08e59ac6eb110a4758257cb34ea184f59df41e1fcbd8bd8c1ba50d8dec6981c1",
+      "outputSha256": "cac74d44ee92bff73aade2d3b7a35116bdde7a6ad6f0a98bae0ef12d9fdf67a1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states the calculation base of the premium but omits the exception to that base in Article 11.2.8 (version 1413708, publisher start 2020-12-15, p-642c44062755c9113d630f8b). If the beneficiary uses specialised training centres or institutions that provide training or employment for job seekers, the heritage premium \"wordt in dat geval bepaald op basis van de bedragen vermeld in de door de minister vastgestelde lijst met forfaitaire werkzaamheden, of wordt berekend op basis van de aankoopprijs van materialen of de huurprijs van toestellen en stellingen\". The article speaks of a heritage premium in general and stands in subsection 4 (amount on which the heritage premium is calculated), after the two procedures of Article 11.2.5. Nothing in Article 11.2.27 excludes it for a premium via call. In that case the accepted actual cost estimate is not the base, so the action is too broad.",
+          "proposedCorrection": "Add Article 11.2.8 as evidence and as an exception: if the beneficiary uses specialised training centres or institutions for the training or employment of job seekers, the premium is determined from the flat-rate amounts in the minister's list, or calculated on the purchase price of materials or the rental price of equipment and scaffolding. State that the minister's list is not archived and that Article 11.2.27 does not say expressly how it relates to Article 11.2.8.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e11", "e12"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading Article 11.2.8 (version 1413708) in the archived text and its place in subsection 4 of the publisher's table of contents. The article is general and no provision read excludes a premium via call. Added two exact quotations, an exception and the reference in the title. The unarchived ministerial list, the choice between the two methods, the VAT basis, the applicable percentage and the unstated relation with Article 11.2.27 are kept as limitations.",
+          "resolutionEvidence": ["e11", "e12", "p-642c44062755c9113d630f8b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-642c44062755c9113d630f8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fd83054b57e561b74ae892",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff0c2fda25ee176a8890ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7325e8e5d016e5634481ffb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01d03c028596980b0e05e7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24554707c56825446098b599",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf4d27a0f8726370bccb463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13178f1dc933d56b5c16d326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-897e00855ef8e063928ba92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ead9b535dee7b476e253736",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Flemish Government decree of 11 December 2020 (source of the 15 December 2020 versions) is not archived: its commencement and transitional articles were not read; only publisher dates support those versions.",
+        "The act behind the versions with publisher start 3 December 2026 (Article 11.2.27/2) is not archived: its transitional rules for earlier calls stay UNKNOWN.",
+        "The minister's list of flat-rate works (Article 11.2.8) is not archived; its amounts were not read."
+      ],
+      "notes": "Corrected in place: Article 11.2.8 is an exception to the calculation base stated here, so no split was needed. lk-43ecb145-1b1b-447f-9643-c0bf252631c8 (EXCEPTION_TO this record) was not changed; its dependency digest must be bound again."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-352852cc-5879-4876-b767-7e3f12baefc4 (schema)",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "validate.proposition fr-352852cc-5879-4876-b767-7e3f12baefc4 (evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-352852cc-5879-4876-b767-7e3f12baefc4 (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-421efdbc-6315-4250-95a7-85eb64c1e97d",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Corrects the MAJOR finding of review submission fr-3043e59e-5d9a-42d1-81b8-79edf23c3c80 (session claude-20261223-fr12, package lp-f5ee8176016ef0012274a0d5)."
+}
