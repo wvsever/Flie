@@ -103,7 +103,8 @@ describe('the file of a permit', () => {
     const [key = ''] = await keys();
     expect(key).toMatch(/^permit-files\//);
     // Neither the bucket nor the database holds the text in clear.
-    const raw = new Uint8Array(await (await env.FILES.get(key))!.arrayBuffer());
+    const raw = new Uint8Array((await (await env.FILES.get(key))?.arrayBuffer()) ?? []);
+    expect(raw.length).toBeGreaterThan(0);
     expect(new TextDecoder().decode(raw)).not.toContain('Alex');
     for (const reader of [admin, supervisor]) {
       const read = await file('GET', permit.id, reader);

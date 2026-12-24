@@ -39,6 +39,11 @@ test('an administrator reads the yearly hours of royal decree no. 213 from Hours
   await expect(
     page.getByText('Royal decree no. 213 of 26 September 1983, art. 7, as read by the project'),
   ).toBeVisible();
-  await expect(page.getByLabel('Year')).toBeVisible();
+  await expect(page.getByLabel('Year', { exact: true })).toBeVisible();
+  // ADR 0168: the two counters below it, side by side and never subtracted.
+  await expect(page.getByRole('heading', { name: /^Voluntary overtime in \d{4}$/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: /^Recovery year / })).toContainText(
+    'Flie does not subtract the two.',
+  );
   await expectNoAxeViolations(page);
 });

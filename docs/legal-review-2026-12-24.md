@@ -23,6 +23,8 @@ The project owner asked on 24 December 2026 for specialist agents to review the 
 | Environment, permits and energy | BC9, 16, 27, 39, 40, 52, 56, 57, 62, 84, 87, 88 | 1 | 9 | 5 | [first](legal-review-2026-12-24/09-environment-energy.md), [second](legal-review-2026-12-24/09-second-check.md) |
 | Transport, company papers and privacy | BC21, 45, 60, 63, 67, 72, 73, 78 | 1 | 5 | 5 | [first](legal-review-2026-12-24/10-transport-privacy.md), [second](legal-review-2026-12-24/10-second-check.md) |
 
+Later the same day two more readings were made for new parts of BC16 and BC22, each with a second check: [overtime counters](legal-review-2026-12-24/12-overtime-counters.md), [signal person and permit file](legal-review-2026-12-24/13-signal-person.md), [second check of both](legal-review-2026-12-24/12-13-second-check.md). They are not in the table's counts.
+
 *High* means that a user could miss a deadline, pay a wrong amount or break the law by following Flie.
 
 ## The eleven high findings, all corrected

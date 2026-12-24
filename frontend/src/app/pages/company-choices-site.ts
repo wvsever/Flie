@@ -6,24 +6,41 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
+import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { TextField } from '../shared/text-field';
 import type { CompanyChoices } from './company-choices';
 
-/** The logs of a site (ADRs 0150 to 0152), as the page saves them. */
+/** The logs of a site (ADRs 0150 to 0152) and two small choices, as the page saves them. */
 export interface SiteChoices {
   readonly pollutionLog: boolean;
   readonly signRounds: boolean;
   readonly signRoundYears: number;
   readonly pumpingLog: boolean;
+  /** The signal person's checklist beside a street permit (ADR 0167). */
+  readonly signalChecklist: boolean;
+  /** The recovery year from 1 July instead of 1 April (ADR 0168). */
+  readonly recoveryYearJuly: boolean;
 }
-export type SiteChoiceCard = Exclude<keyof SiteChoices, 'signRoundYears'>;
+type SiteChoiceField = Exclude<keyof SiteChoices, 'signRoundYears'>;
+export type SiteChoiceCard = Exclude<SiteChoiceField, 'recoveryYearJuly'> | 'recoveryYear';
 
-const CARDS: readonly SiteChoiceCard[] = ['pollutionLog', 'signRounds', 'pumpingLog'];
+const CARDS: readonly {
+  readonly card: SiteChoiceCard;
+  readonly field: SiteChoiceField;
+  readonly off: MessageKey;
+}[] = [
+  { card: 'pollutionLog', field: 'pollutionLog', off: 'choices.people.off' },
+  { card: 'signRounds', field: 'signRounds', off: 'choices.people.off' },
+  { card: 'pumpingLog', field: 'pumpingLog', off: 'choices.people.off' },
+  { card: 'signalChecklist', field: 'signalChecklist', off: 'choices.people.off' },
+  { card: 'recoveryYear', field: 'recoveryYearJuly', off: 'choices.recoveryYear.off' },
+];
 
 /**
- * Three cards of Company choices (ADR 0045), each off until an administrator turns it on:
- * pollution, the signs around the work, and pumping. The page reads `values()` when it saves.
+ * Five cards of Company choices (ADR 0045), each on its default until an administrator changes it:
+ * pollution, the signs around the work, pumping, the signal person's checklist and the recovery
+ * year. The page reads `values()` when it saves.
  */
 @Component({
   selector: 'flie-company-choices-site',
@@ -68,22 +85,22 @@ const CARDS: readonly SiteChoiceCard[] = ['pollutionLog', 'signRounds', 'pumping
     }
   `,
   template: `
-    @for (one of cards; track one) {
-      <section class="card" [attr.aria-labelledby]="'choice-' + one">
-        <h2 [id]="'choice-' + one">{{ i18n.t(key(one, 'title')) }}</h2>
+    @for (one of cards; track one.card) {
+      <section class="card" [attr.aria-labelledby]="'choice-' + one.card">
+        <h2 [id]="'choice-' + one.card">{{ i18n.t(key(one.card, 'title')) }}</h2>
         <fieldset>
-          <legend class="field-label">{{ i18n.t(key(one, 'question')) }}</legend>
+          <legend class="field-label">{{ i18n.t(key(one.card, 'question')) }}</legend>
           @for (on of [false, true]; track on) {
             <label class="choice">
               <input
                 type="radio"
-                [name]="one"
+                [name]="one.field"
                 [value]="on"
-                [checked]="draft()[one] === on"
-                (change)="set(one, on)"
+                [checked]="draft()[one.field] === on"
+                (change)="set(one.field, on)"
               />
               <span
-                >{{ i18n.t(on ? key(one, 'on') : 'choices.people.off') }}
+                >{{ i18n.t(on ? key(one.card, 'on') : one.off) }}
                 @if (!on) {
                   <span class="badge">{{ i18n.t('choices.default') }}</span>
                 }
@@ -91,7 +108,7 @@ const CARDS: readonly SiteChoiceCard[] = ['pollutionLog', 'signRounds', 'pumping
             </label>
           }
         </fieldset>
-        @if (one === 'signRounds' && (draft().signRounds || stored().signRounds)) {
+        @if (one.card === 'signRounds' && (draft().signRounds || stored().signRounds)) {
           <flie-text-field
             fieldId="sign-round-years"
             type="number"
@@ -106,11 +123,11 @@ const CARDS: readonly SiteChoiceCard[] = ['pollutionLog', 'signRounds', 'pumping
         }
         <dl>
           <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
-          <dd>{{ i18n.t(key(one, 'what')) }}</dd>
+          <dd>{{ i18n.t(key(one.card, 'what')) }}</dd>
           <dt>{{ i18n.t('choices.law') }}</dt>
-          <dd>{{ i18n.t(key(one, 'law')) }}</dd>
+          <dd>{{ i18n.t(key(one.card, 'law')) }}</dd>
         </dl>
-        <p class="muted small" data-changed>{{ changed()(one) }}</p>
+        <p class="muted small" data-changed>{{ changed()(one.card) }}</p>
       </section>
     }
   `,
@@ -128,6 +145,8 @@ export class CompanyChoicesSite {
       pollutionLog: stored.pollutionLog ?? false,
       signRounds: stored.signRounds ?? false,
       pumpingLog: stored.pumpingLog ?? false,
+      signalChecklist: stored.signalChecklist ?? false,
+      recoveryYearJuly: stored.recoveryYearJuly ?? false,
     };
   });
   protected readonly years = linkedSignal(() => String(this.stored().signRoundYears ?? 5));
@@ -147,7 +166,7 @@ export class CompanyChoicesSite {
     return `choices.${card}.${part}`;
   }
 
-  protected set(card: SiteChoiceCard, on: boolean): void {
-    this.draft.update((draft) => ({ ...draft, [card]: on }));
+  protected set(field: SiteChoiceField, on: boolean): void {
+    this.draft.update((draft) => ({ ...draft, [field]: on }));
   }
 }

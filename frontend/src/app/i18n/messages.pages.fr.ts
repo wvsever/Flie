@@ -5326,7 +5326,7 @@ export const pagesFr: PageMessages = {
   // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Autorisations',
   'sitePermits.hint':
-    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, pas le document, et ne demande aucune autorisation.',
+    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, et l’autorisation en PDF si vous l’ajoutez. Il ne demande aucune autorisation.',
   'sitePermits.none': 'Aucune autorisation renseignée pour ce chantier.',
   'sitePermits.kind.container': 'Conteneur sur la voie publique',
   'sitePermits.kind.scaffold': 'Échafaudage sur la voie publique',
@@ -5362,7 +5362,7 @@ export const pagesFr: PageMessages = {
   'sitePermits.remove': 'Supprimer',
   'sitePermits.removeOne': 'Supprimer « {name} »',
   'sitePermits.confirmRemove':
-    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée.',
+    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée. Son PDF est supprimé aussi.',
   'sitePermits.removed': 'Autorisation supprimée.',
   'sitePermits.siteArchived':
     'Ce chantier est archivé : aucune autorisation ne peut y être renseignée.',
@@ -11456,4 +11456,129 @@ export const pagesFr: PageMessages = {
     'La notification, les pompes, la destination de l’eau et les relevés. Aucune taxe n’est calculée.',
   'choices.pumpingLog.law':
     'VLAREM II demande en Flandre des relevés les cinq premiers jours ouvrables, puis chaque semaine. Les autres Régions n’ont pas été lues.',
+  'sitePermits.file.add': 'Ajouter l’autorisation en PDF (5 Mo maximum)',
+  'sitePermits.file.replace': 'Remplacer le PDF',
+  'sitePermits.file.of': 'PDF de « {name} »',
+  'sitePermits.file.open': 'Télécharger l’autorisation (PDF)',
+  'sitePermits.file.openOne': 'Télécharger « {name} » (PDF)',
+  'sitePermits.file.saved': 'PDF enregistré et chiffré.',
+  'sitePermits.file.remove': 'Supprimer le PDF',
+  'sitePermits.file.removeOne': 'Supprimer le PDF de « {name} »',
+  'sitePermits.file.confirmRemove':
+    'Supprimer le PDF de « {name} » ? Les dates et les conditions de l’autorisation restent.',
+  'sitePermits.file.removed': 'PDF supprimé.',
+  'sitePermits.file.noStorage':
+    'Cette installation n’a pas de stockage de fichiers : l’autorisation ne peut pas être conservée ici.',
+  'sitePermits.file.stale':
+    'Quelqu’un a modifié cette autorisation entre-temps. Rechargez la page et réessayez.',
+  'sitePermits.file.copy':
+    'Le PDF est une copie à lire. Pour une autorisation d’exécution bruxelloise de chantier en voirie, une version numérique ou une copie papier suffit sur demande, avec ses modifications, ses conditions particulières et l’avis de démarrage. Pour les autres autorisations, nous n’avons trouvé aucune règle disant qu’une version numérique suffit : gardez l’autorisation elle-même sur le lieu des travaux. Pour un permis d’urbanisme à Bruxelles ou en Wallonie, le permis avec son dossier, ou une copie certifiée conforme, doit s’y trouver. Flie ne vérifie pas si ce fichier est complet. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'guiding.open': 'Liste de contrôle pour la personne qui règle la circulation',
+  'guiding.title.until': 'Régler la circulation près de notre chantier (surveillant de chantier)',
+  'guiding.title.from': 'Régler la circulation près de notre chantier (signaleur)',
+  'guiding.law': 'règle',
+  'guiding.advice': 'conseil',
+  'guiding.named':
+    'Seule la personne désignée par l’entreprise pour cette tâche règle la circulation. Un doute ? Demandez d’abord au bureau.',
+  'guiding.task':
+    'Vous réglez la circulation uniquement ici, pour la sécurité des personnes qui travaillent sur ce chantier. Vous n’êtes ni la police ni un surveillant habilité près d’une école.',
+  'guiding.instructed': 'Commencez seulement quand quelqu’un vous a expliqué cette tâche.',
+  'guiding.age18': 'Vous devez avoir au moins 18 ans.',
+  'guiding.young': 'Moins de 18 ans ? Demandez d’abord au bureau.',
+  'guiding.disc.until':
+    'Arrêtez la circulation avec le disque portant le signal C3 sur les deux faces : au moins 15 cm de diamètre, réfléchissant ou éclairé.',
+  'guiding.disc.from':
+    'Utilisez le disque portant le signal C3, ou un feu rouge que vous balancez de gauche à droite. Demandez au bureau quel disque les nouvelles règles demandent.',
+  'guiding.vest.until':
+    'Portez votre veste de sécurité rétroréfléchissante. Toute personne qui travaille sur la route ou à côté en porte une aussi.',
+  'guiding.vest.flanders':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » à l’avant et au dos.',
+  'guiding.vest.brussels':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » ou « signaleur » à l’avant et au dos.',
+  'guiding.vest.wallonia':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaleur » à l’avant et au dos.',
+  'guiding.vest.unknown':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » (Flandre, Bruxelles) ou « signaleur » (Wallonie, Bruxelles) à l’avant et au dos.',
+  'guiding.powers.until':
+    'Vous pouvez arrêter la circulation avec le disque et donner des indications pour la sécurité des personnes qui travaillent sur le chantier. Vous ne contrôlez pas de papiers et ne faites pas déplacer de voitures garées : appelez la police pour cela.',
+  'guiding.powers.from':
+    'Vous pouvez arrêter ou dévier la circulation. Vous ne contrôlez pas de papiers et ne faites pas déplacer de voitures garées : appelez la police pour cela.',
+  'guiding.police': 'Les ordres de la police passent toujours en premier.',
+  'guiding.lights':
+    'Ne réglez pas la circulation là où des feux fonctionnent, ni sur une autoroute, une route pour automobiles ou leurs accès et sorties.',
+  'guiding.stand':
+    'Ne vous tenez pas sur une bande ouverte à la circulation. Placez-vous là où les conducteurs vous voient à temps et où vous pouvez vous écarter.',
+  'guiding.bothSides':
+    'Des engins ou des charges gênent les usagers ? Alors des signaleurs se tiennent de part et d’autre de chaque endroit dangereux, sauf si l’autorisation prévoit autre chose.',
+  'guiding.signsFirst': 'Le travail commence seulement quand la signalisation est en place.',
+  'guiding.permitKept':
+    'Si la signalisation demande une autorisation, celle-ci se trouve sur le lieu des travaux.',
+  'guiding.permitShown':
+    'Montrez cette autorisation quand la police ou le gestionnaire de la voirie la demande.',
+  'guiding.check':
+    'Vérifiez la signalisation chaque jour, et après une tempête ou de la neige. Réparez ce qui est tombé, sale ou manquant, ou appelez le bureau.',
+  'guiding.endOfDay':
+    'Quand vous partez : couvrez ou enlevez les panneaux inutiles. S’il y a des lampes, allumez-les pour la nuit. S’il y a un panneau avec un nom et un numéro de téléphone, laissez-le lisible.',
+  'guiding.footer':
+    'Une lecture des règles par IA, pas un avis juridique ; aucun juriste ne l’a vérifiée. Votre autorisation peut demander davantage. Flie ne garde aucune réponse.',
+  'choices.signalChecklist.title': 'Liste de contrôle pour régler la circulation',
+  'choices.signalChecklist.question':
+    'Montrez-vous aux équipes une liste de contrôle pour la personne qui règle la circulation ?',
+  'choices.signalChecklist.on':
+    'Oui, à côté d’une autorisation pour la rue, et à imprimer sur la page du chantier.',
+  'choices.signalChecklist.what': 'Rien. La liste est un texte à lire ; il n’y a rien à cocher.',
+  'choices.signalChecklist.law':
+    'Le code de la route permet au surveillant de chantier d’arrêter la circulation avec un disque. De nouvelles règles régionales commencent le 1er juin 2027 ; la liste suit la Région du chantier et la date. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.recoveryYear.title': 'Année pour le repos compensatoire',
+  'choices.recoveryYear.question':
+    'Quand commence votre année pour accorder le repos compensatoire ?',
+  'choices.recoveryYear.off': 'Le 1er avril',
+  'choices.recoveryYear.on':
+    'Le 1er juillet : nous installons du chauffage, de la ventilation, du conditionnement d’air ou du sanitaire.',
+  'choices.recoveryYear.what':
+    'Uniquement ce choix. La page Heures par an compte à partir de ce jour.',
+  'choices.recoveryYear.law':
+    'CCT de la CP 124 du 12 juin 2014, art. 6. Elle ne dit pas quelle année vaut pour une entreprise qui fait aussi d’autres travaux : demandez-le à votre secrétariat social. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'overtime.loading': 'Lecture de la période de récupération et des jours de repos…',
+  'overtime.voluntary': 'Heures supplémentaires volontaires en {year}',
+  'overtime.estimate':
+    'Ceci est une estimation à partir du temps enregistré : le nombre réel d’heures volontaires peut être plus bas ou plus élevé. Le maximum est de 360 heures par année civile (loi sur le travail, art. 25bis).',
+  'overtime.year2026':
+    'Pour 2026, nous comptons à partir du 1er janvier. Le SPF Emploi dit que les heures de relance de janvier à mars comptent dans les 360. Pour les autres heures volontaires de ces mois, c’est notre lecture de « par année civile ».',
+  'overtime.voluntaryHours':
+    'Heures au-delà des limites pendant qu’un accord sur les heures volontaires courait : {hours}',
+  'overtime.voluntaryCompanyWeek':
+    'Compté à partir de la semaine normale plus courte de votre entreprise : {hours}. Ce compte vaut si une CCT fixe cette semaine.',
+  'overtime.above':
+    'Au-delà de 360 dans ce compte. Vérifiez lesquelles de ces heures étaient volontaires : les heures selon l’arrêté royal n° 213, un surcroît extraordinaire de travail, une nécessité imprévue ou un horaire variable ne comptent pas.',
+  'overtime.older':
+    'Cet accord a commencé avant le 1er juin 2026. S’il a été donné avant le 1er avril 2026, ou pour six mois, il s’est arrêté à sa date de fin et n’a pas été reconduit de lui-même : un nouvel accord écrit d’un an est nécessaire (loi du 18 mai 2026, art. 8). Un accord d’un an signé à partir du 1er avril 2026 reste valable.',
+  'overtime.noneAgreed':
+    'Aucun temps enregistré cette année pour un travailleur ayant un accord sur les heures volontaires.',
+  'overtime.without':
+    'Travailleurs avec des heures au-delà des limites et sans accord sur les heures volontaires renseigné cette année : {n}. Sans accord écrit préalable, aucune heure n’est une heure supplémentaire volontaire.',
+  'overtime.noArrangements':
+    'Les accords renseignés n’ont pas pu être lus : les heures volontaires ne sont pas comptées.',
+  'overtime.recovery': 'Période de récupération du {from} au {to}',
+  'overtime.recoveryAbout':
+    'Pour les ouvriers de la CP 124 (CCT du 12 juin 2014, art. 6). Un administrateur choisit dans les Choix de l’entreprise si l’année commence le 1er avril ou le 1er juillet.',
+  'overtime.due':
+    'Cette période se termine le {to}. Travailleurs avec 8 heures ou plus au-delà des limites : {n}. Vérifiez s’ils doivent encore recevoir du repos.',
+  'overtime.over': 'Heures au-delà des limites : {hours}',
+  'overtime.overAgreed':
+    'Heures au-delà des limites : {hours}, dont {agreed} pendant qu’un accord sur les heures volontaires courait',
+  'overtime.rest': 'Jours de repos compensatoire : {given} accordés, {planned} prévus',
+  'overtime.construction': 'Repos compensatoire de la construction, à part : {n} jours',
+  'overtime.internal':
+    'Les heures prestées ne peuvent à aucun moment de la période dépasser la moyenne de plus de 143 heures (loi sur le travail, art. 26bis § 1bis ; 280 pour certains travaux routiers). Flie ne le calcule pas : vérifiez-le avec votre secrétariat social.',
+  'overtime.recoveryNone':
+    'Aucune heure au-delà des limites et aucun repos compensatoire dans cette période.',
+  'overtime.noSubtract':
+    'Flie ne soustrait pas l’un de l’autre. Les heures volontaires ne demandent pas de repos. Pour certaines autres heures, le travailleur peut choisir de ne pas prendre de repos. Un jour de repos ici peut avoir été accordé pour du travail un dimanche ou un jour férié. Selon la loi, la moyenne sur l’année ne peut pas dépasser 40 heures par semaine, ou la semaine plus courte d’une CCT ; les heures volontaires ne comptent pas, et les jours fériés et les absences comptent comme prestés.',
+  'overtime.restBy':
+    'En règle générale, le repos pour cette période doit être accordé au plus tard le {to}. Dans certains cas, la loi laisse plus de temps (loi sur le travail, art. 26bis § 3). Le repos choisi selon l’arrêté royal n° 213 a son propre délai : douze mois après la période où les heures ont été prestées.',
+  'overtime.late':
+    'Pour un surcroît extraordinaire de travail (art. 25) ou un travail urgent pour un tiers (art. 26 § 2), 65 heures au plus peuvent encore être récupérées jusqu’au {until}, mais pas avec un horaire flexible (art. 20bis).',
+  'overtime.source':
+    'Conseil uniquement. Compté à partir du temps enregistré, approuvé ou non ; chaque heure compte à sa propre date, ces chiffres peuvent donc différer un peu des comptes ci-dessus. Flie ne sait pas sur quelle base légale une heure au-delà des limites a été prestée. Lecture des textes officiels par IA ; aucun juriste ne l’a vérifiée.',
 };
