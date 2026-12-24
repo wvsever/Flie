@@ -217,6 +217,10 @@ export const AUDIT_RECORD_TYPES = [
   'crew-message',
   // Site diary entries (BC7, ADR 0051): their events go with the entry under plan retention.
   'site-diary',
+  // Weather stops (BC6, ADR 0091): their events go with the stop under plan retention.
+  'weather-stop',
+  // Notices of weekend work (BC22, ADR 0044): their events go with the letter the same way.
+  'weekend-notice',
   'calendar-entry',
   // Snags (BC19): their events go with the snag under work-order retention.
   'snag',
@@ -224,16 +228,28 @@ export const AUDIT_RECORD_TYPES = [
   'snag-link',
   // Site permits (BC16): their events go once the permit itself is deleted.
   'site-permit',
+  'site-safety-record',
+  'equipment-inspection',
+  'accident',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',
+  // Purchases (BC13, ADR 0086): their events go with them, as an expense receipt's do.
+  'purchase-request',
+  'purchase-order',
+  'purchase-delivery',
   // Withholding checks (BC3, ADR 0045): their events go with them after the chosen years.
   'withholding-check',
   // Payments to counterparties (BC3, ADR 0053 amendment): their events go with them.
   'counterparty-payment',
+  // Invoices received from suppliers (BC38, ADR 0080), likewise.
+  'supplier-invoice',
   // Working-time arrangements (BC22, ADR 0044): their events go once the arrangement is removed
   // and the audit period has passed.
   'working-time-arrangement',
+  // Wage categories (BC35, ADR 0077), likewise.
+  'wage-category',
+  'travel-day',
   // The work rules' hours (BC41, ADR 0063): their events go once the value is removed and the
   // audit period has passed.
   'work-rules-hours',

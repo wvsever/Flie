@@ -10,12 +10,14 @@ import {
   issuedInvoiceArchiveUntilSql,
   CHOICE_ADVICES,
   ECONOMIC_NOTICE_COUNTS,
+  WEATHER_LIST_ACTIVITIES,
   type AgencyAttendance,
   type ChoiceAdvice,
   type ChoiceCard,
   type EconomicNoticeCount,
   type CompanyChoiceValues,
   type SubcontractorCounting,
+  type WeatherListActivity,
   type WithholdingEvidence,
 } from '../../domain/company-choices';
 
@@ -45,12 +47,56 @@ interface Row {
   worker_trips: number;
   worker_materials: number;
   worker_signature: number;
+  worker_first_aid: number;
+  worker_deliveries: number;
+  worker_vehicle_papers: number;
   worker_screens_changed_at: string | null;
   worker_screens_by: string | null;
   economic_notice_count: string | null;
   economic_notice_advice: string | null;
   economic_notice_changed_at: string | null;
   economic_notice_by: string | null;
+  diary_temperature: number;
+  diary_temperature_changed_at: string | null;
+  diary_temperature_by: string | null;
+  mobility_count: number;
+  mobility_count_changed_at: string | null;
+  mobility_count_by: string | null;
+  regional_dust: number;
+  regional_dewatering: number;
+  regional_walloon_soil: number;
+  regional_brussels_soil: number;
+  regional_flemish_soil: number;
+  regional_flemish_crusher: number;
+  regional_gas_proof: number;
+  federal_asbestos: number;
+  federal_electrical_check: number;
+  regional_brussels_waste: number;
+  regional_energy_papers: number;
+  regional_rules_changed_at: string | null;
+  regional_rules_by: string | null;
+  ground_plans_note: number;
+  ground_plans_note_changed_at: string | null;
+  ground_plans_note_by: string | null;
+  equipment_register: number;
+  equipment_register_changed_at: string | null;
+  equipment_register_by: string | null;
+  accident_log: number;
+  accident_years: number;
+  accident_log_changed_at: string | null;
+  accident_log_by: string | null;
+  weather_list_activity: string | null;
+  weather_list_changed_at: string | null;
+  weather_list_by: string | null;
+  limosa_seen: number;
+  limosa_seen_changed_at: string | null;
+  limosa_seen_by: string | null;
+  chain_check: number;
+  chain_check_changed_at: string | null;
+  chain_check_by: string | null;
+  weather_absences: number;
+  weather_absences_changed_at: string | null;
+  weather_absences_by: string | null;
   version: number;
 }
 
@@ -64,6 +110,16 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   workerInvoiceFields: 'worker_invoice_fields',
   workerScreens: 'worker_screens',
   economicNotice: 'economic_notice',
+  diaryTemperature: 'diary_temperature',
+  mobilityCount: 'mobility_count',
+  regionalRules: 'regional_rules',
+  groundPlansNote: 'ground_plans_note',
+  equipmentRegister: 'equipment_register',
+  accidentLog: 'accident_log',
+  weatherList: 'weather_list',
+  limosaSeen: 'limosa_seen',
+  chainCheck: 'chain_check',
+  weatherAbsences: 'weather_absences',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -91,11 +147,31 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.worker_invoice_fields, c.worker_invoice_fields_changed_at,
            u5.display_name AS worker_invoice_fields_by,
            c.worker_expense_receipts, c.worker_time_off, c.worker_snags, c.worker_trips,
-           c.worker_materials, c.worker_signature, c.worker_screens_changed_at,
+           c.worker_materials, c.worker_signature, c.worker_first_aid, c.worker_deliveries, c.worker_vehicle_papers, c.worker_screens_changed_at,
            u6.display_name AS worker_screens_by,
            c.economic_notice_count, c.economic_notice_advice, c.economic_notice_changed_at,
            u7.display_name AS economic_notice_by,
            c.payment_years, c.payments_changed_at, u8.display_name AS payments_by,
+           c.diary_temperature, c.diary_temperature_changed_at,
+           u9.display_name AS diary_temperature_by,
+           c.mobility_count, c.mobility_count_changed_at, u10.display_name AS mobility_count_by,
+           c.regional_dust, c.regional_dewatering, c.regional_walloon_soil,
+           c.regional_brussels_soil, c.regional_flemish_soil, c.regional_flemish_crusher,
+           c.regional_gas_proof, c.federal_asbestos, c.federal_electrical_check, c.regional_brussels_waste,
+           c.regional_energy_papers,
+           c.regional_rules_changed_at,
+           u11.display_name AS regional_rules_by,
+           c.ground_plans_note, c.ground_plans_note_changed_at,
+           u12.display_name AS ground_plans_note_by,
+           c.equipment_register, c.equipment_register_changed_at,
+           u13.display_name AS equipment_register_by,
+           c.accident_log, c.accident_years, c.accident_log_changed_at,
+           u14.display_name AS accident_log_by,
+           c.weather_list_activity, c.weather_list_changed_at, u15.display_name AS weather_list_by,
+           c.limosa_seen, c.limosa_seen_changed_at, u16.display_name AS limosa_seen_by,
+           c.chain_check, c.chain_check_changed_at, u17.display_name AS chain_check_by,
+           c.weather_absences, c.weather_absences_changed_at,
+           u18.display_name AS weather_absences_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -106,6 +182,16 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u6 ON u6.id = c.worker_screens_changed_by
          LEFT JOIN users u7 ON u7.id = c.economic_notice_changed_by
          LEFT JOIN users u8 ON u8.id = c.payments_changed_by
+         LEFT JOIN users u9 ON u9.id = c.diary_temperature_changed_by
+         LEFT JOIN users u10 ON u10.id = c.mobility_count_changed_by
+         LEFT JOIN users u11 ON u11.id = c.regional_rules_changed_by
+         LEFT JOIN users u12 ON u12.id = c.ground_plans_note_changed_by
+         LEFT JOIN users u13 ON u13.id = c.equipment_register_changed_by
+         LEFT JOIN users u14 ON u14.id = c.accident_log_changed_by
+         LEFT JOIN users u15 ON u15.id = c.weather_list_changed_by
+         LEFT JOIN users u16 ON u16.id = c.limosa_seen_changed_by
+         LEFT JOIN users u17 ON u17.id = c.chain_check_changed_by
+         LEFT JOIN users u18 ON u18.id = c.weather_absences_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -132,11 +218,38 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       workerTrips: row.worker_trips === 1,
       workerMaterials: row.worker_materials === 1,
       workerSignature: row.worker_signature === 1,
+      workerFirstAid: row.worker_first_aid === 1,
+      workerDeliveries: row.worker_deliveries === 1,
+      workerVehiclePapers: row.worker_vehicle_papers === 1,
       economicNoticeCount: known<EconomicNoticeCount>(
         ECONOMIC_NOTICE_COUNTS,
         row.economic_notice_count,
       ),
       economicNoticeAdvice: known<ChoiceAdvice>(CHOICE_ADVICES, row.economic_notice_advice),
+      diaryTemperature: row.diary_temperature === 1,
+      mobilityCount: row.mobility_count === 1,
+      regionalDust: row.regional_dust === 1,
+      regionalDewatering: row.regional_dewatering === 1,
+      groundPlansNote: row.ground_plans_note === 1,
+      equipmentRegister: row.equipment_register === 1,
+      accidentLog: row.accident_log === 1,
+      accidentYears: row.accident_years,
+      weatherListActivity: known<WeatherListActivity>(
+        WEATHER_LIST_ACTIVITIES,
+        row.weather_list_activity,
+      ),
+      limosaSeen: row.limosa_seen === 1,
+      weatherAbsences: row.weather_absences === 1,
+      regionalWalloonSoil: row.regional_walloon_soil === 1,
+      regionalBrusselsSoil: row.regional_brussels_soil === 1,
+      regionalFlemishSoil: row.regional_flemish_soil === 1,
+      regionalFlemishCrusher: row.regional_flemish_crusher === 1,
+      regionalGasProof: row.regional_gas_proof === 1,
+      federalAsbestos: row.federal_asbestos === 1,
+      federalElectricalCheck: row.federal_electrical_check === 1,
+      regionalBrusselsWaste: row.regional_brussels_waste === 1,
+      regionalEnergyPapers: row.regional_energy_papers === 1,
+      chainCheck: row.chain_check === 1,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -152,6 +265,16 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         ),
         workerScreens: change(row.worker_screens_changed_at, row.worker_screens_by),
         economicNotice: change(row.economic_notice_changed_at, row.economic_notice_by),
+        diaryTemperature: change(row.diary_temperature_changed_at, row.diary_temperature_by),
+        mobilityCount: change(row.mobility_count_changed_at, row.mobility_count_by),
+        regionalRules: change(row.regional_rules_changed_at, row.regional_rules_by),
+        groundPlansNote: change(row.ground_plans_note_changed_at, row.ground_plans_note_by),
+        equipmentRegister: change(row.equipment_register_changed_at, row.equipment_register_by),
+        accidentLog: change(row.accident_log_changed_at, row.accident_log_by),
+        weatherList: change(row.weather_list_changed_at, row.weather_list_by),
+        limosaSeen: change(row.limosa_seen_changed_at, row.limosa_seen_by),
+        chainCheck: change(row.chain_check_changed_at, row.chain_check_by),
+        weatherAbsences: change(row.weather_absences_changed_at, row.weather_absences_by),
       },
       version: row.version,
     };
@@ -177,9 +300,33 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.workerTrips ? 1 : 0,
       values.workerMaterials ? 1 : 0,
       values.workerSignature ? 1 : 0,
+      values.workerFirstAid ? 1 : 0,
       values.economicNoticeCount,
       values.economicNoticeAdvice,
       values.paymentYears,
+      values.diaryTemperature ? 1 : 0,
+      values.mobilityCount ? 1 : 0,
+      values.regionalDust ? 1 : 0,
+      values.regionalDewatering ? 1 : 0,
+      values.groundPlansNote ? 1 : 0,
+      values.equipmentRegister ? 1 : 0,
+      values.accidentLog ? 1 : 0,
+      values.accidentYears,
+      values.weatherListActivity,
+      values.workerDeliveries ? 1 : 0,
+      values.limosaSeen ? 1 : 0,
+      values.workerVehiclePapers ? 1 : 0,
+      values.regionalWalloonSoil ? 1 : 0,
+      values.regionalBrusselsSoil ? 1 : 0,
+      values.regionalFlemishSoil ? 1 : 0,
+      values.regionalFlemishCrusher ? 1 : 0,
+      values.regionalGasProof ? 1 : 0,
+      values.federalAsbestos ? 1 : 0,
+      values.federalElectricalCheck ? 1 : 0,
+      values.regionalBrusselsWaste ? 1 : 0,
+      values.regionalEnergyPapers ? 1 : 0,
+      values.chainCheck ? 1 : 0,
+      values.weatherAbsences ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -193,9 +340,15 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
               `INSERT INTO company_choices (id, subcontractor_counting, agency_attendance,
                  withholding_years, withholding_evidence, invoice_archive, worker_invoice_fields,
                  worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
-                 worker_materials, worker_signature, economic_notice_count,
-                 economic_notice_advice, payment_years, version, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+                 worker_materials, worker_signature, worker_first_aid, economic_notice_count,
+                 economic_notice_advice, payment_years, diary_temperature,
+                 mobility_count, regional_dust, regional_dewatering, ground_plans_note,
+                 equipment_register, accident_log, accident_years, weather_list_activity,
+                 worker_deliveries, limosa_seen, worker_vehicle_papers, regional_walloon_soil,
+                 regional_brussels_soil, regional_flemish_soil, regional_flemish_crusher,
+                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_energy_papers, chain_check, weather_absences, version,
+                 updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -204,7 +357,19 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  withholding_years = ?, withholding_evidence = ?, invoice_archive = ?,
                  worker_invoice_fields = ?, worker_expense_receipts = ?, worker_time_off = ?,
                  worker_snags = ?, worker_trips = ?, worker_materials = ?, worker_signature = ?,
+                 worker_first_aid = ?,
                  economic_notice_count = ?, economic_notice_advice = ?, payment_years = ?,
+                 diary_temperature = ?, mobility_count = ?,
+                 regional_dust = ?, regional_dewatering = ?,
+                 ground_plans_note = ?,
+                 equipment_register = ?, accident_log = ?, accident_years = ?,
+                 weather_list_activity = ?,
+                 worker_deliveries = ?, limosa_seen = ?, worker_vehicle_papers = ?,
+                 regional_walloon_soil = ?, regional_brussels_soil = ?,
+                 regional_flemish_soil = ?, regional_flemish_crusher = ?,
+                 regional_gas_proof = ?, federal_asbestos = ?, federal_electrical_check = ?, regional_brussels_waste = ?, regional_energy_papers = ?,
+                 chain_check = ?,
+                 weather_absences = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -220,8 +385,19 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'withholdingYears', ?, 'withholdingEvidence', ?, 'invoiceArchive', ?,
                'workerInvoiceFields', ?, 'workerExpenseReceipts', ?, 'workerTimeOff', ?,
                'workerSnags', ?, 'workerTrips', ?, 'workerMaterials', ?, 'workerSignature', ?,
+               'workerFirstAid', ?,
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
-               'paymentYears', ?)
+               'paymentYears', ?, 'diaryTemperature', ?, 'mobilityCount', ?,
+               'regionalDust', ?, 'regionalDewatering', ?, 'groundPlansNote', ?,
+               'equipmentRegister', ?, 'accidentLog', ?, 'accidentYears', ?,
+               'weatherListActivity', ?, 'workerDeliveries', ?, 'limosaSeen', ?,
+               'workerVehiclePapers', ?,
+               'regionalWalloonSoil', ?, 'regionalBrusselsSoil', ?,
+               'regionalFlemishSoil', ?, 'regionalFlemishCrusher', ?,
+               'regionalGasProof', ?, 'federalAsbestos', ?,
+               'federalElectricalCheck', ?, 'regionalBrusselsWaste', ?,
+               'regionalEnergyPapers', ?,
+               'chainCheck', ?, 'weatherAbsences', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),
