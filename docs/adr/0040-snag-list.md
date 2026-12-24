@@ -60,3 +60,7 @@ Not in this amendment: any action by the subcontractor (marking fixed, comments)
 ## Note: snags on a worker's Today are a company choice (6 December 2026)
 
 Off by default ([ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026)): a worker's Today has no snag card. On: one button per today's site with its count of open snags (from `GET /me/day`), or **Record snag** where none is open. Supervisors' and administrators' snag lists are unchanged, and the server accepts a snag from a worker whatever the choice.
+
+## Note: 24 December 2026, defects known at provisional acceptance
+
+Beside the handover list administrators read that the mandatory ten-year insurance excludes defects that are visible or known to the insured at provisional acceptance (Act of 31 May 2017, art. 3, 5°), and that the list printed that day is worth keeping. The line is not printed, because the list goes to the customer. Flie draws no legal conclusion. Text only; not validated by a specialist.

@@ -2454,6 +2454,19 @@ export const pagesEn = {
   'agency.whichHint':
     'Tick each employer that is a temporary work agency. Its workers are recorded under the agency as employer, with the dated engagement, on Workers.',
   'agency.noEmployers': 'There are no other employers yet. Add the agency on Workers.',
+  'agency.limits': 'Before you ask for agency workers',
+  'agency.limits.unemployment':
+    'During temporary unemployment for lack of work or bad weather, agency workers may not do the work your workers on temporary unemployment normally do (Act of 24 July 1987, art. 1, § 2, 1°; PC 124 agreement of 4 December 2014, art. 12).',
+  'agency.limits.dismissal':
+    'For 6 months after a collective dismissal, the company may not use agency workers (agreement, art. 12).',
+  'agency.limits.former':
+    'Someone your company dismissed in the 12 months before the request may not come back as an agency worker (agreement, art. 13).',
+  'agency.limits.length':
+    'A contract for a single day is not allowed. For a temporary increase in work, one agency worker may stay at most 6 months, and a company with more than 10 workers may use at most 10% of last year’s workable days (agreement, arts. 10 and 11).',
+  'agency.limits.user':
+    'While an agency worker works for you, your company answers for the labour rules at the workplace, such as working time, public holidays and work rules (Act of 24 July 1987, art. 19).',
+  'agency.limits.source':
+    'Reminders for construction (PC 124), not checks: Flie does not record why you ask for an agency worker. Whether the agreement changed after 2015 was not verified. Not validated by a specialist.',
   'agency.notes':
     'Flie keeps the invoice’s reference and the hours you type, never a copy of the invoice. Receiving invoices over Peppol comes later. Official attendance registrations for an agency worker use the number recorded for the agency under Official numbers; ask your adviser whether yours should name the agency. In construction (PC 124) the user company must see that an agency worker can show a safety pass for at least 16 hours of safety training, unless an exception applies (PC 124 agreement of 4 December 2014, art. 3). An AI reading, not legal advice.',
   'agency.noTime': 'No time recorded',
@@ -3190,6 +3203,8 @@ export const pagesEn = {
   'snags.photos': 'Photos',
   'snags.since': 'since {date}',
   'snags.summary': '{open} open, {fixed} fixed and waiting for acceptance, {accepted} accepted.',
+  'snags.knownDefects':
+    'The mandatory ten-year insurance excludes defects that are visible or that the insured knows of at provisional acceptance (Act of 31 May 2017, art. 3, 5°). Keep the list you print that day. Flie draws no legal conclusion from it. Not validated by a specialist.',
   'snags.noLegal':
     'A list kept in Flie for the handover. It is not a formal acceptance of the works.',
   'snags.state.open': 'Open',

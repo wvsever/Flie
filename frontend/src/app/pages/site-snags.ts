@@ -397,6 +397,10 @@ function reasonKey(status: number, reason: string | null): MessageKey {
         }
       </p>
 
+      @if (admin()) {
+        <p class="small muted">{{ i18n.t('snags.knownDefects') }}</p>
+      }
+
       <!-- The handover list, shown only while printing. -->
       <article class="snag-handover" [attr.aria-hidden]="!printing()">
         <h1>{{ company.name() }} · {{ i18n.t('snags.handoverTitle') }}</h1>

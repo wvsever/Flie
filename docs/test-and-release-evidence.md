@@ -92,3 +92,4 @@
 | [EV-212749c0-9037-439a-8f24-69bb96d7a2d7](evidence/ev-212749c0-9037-439a-8f24-69bb96d7a2d7.md#ev-212749c0-9037-439a-8f24-69bb96d7a2d7) | Construction waste in Flanders and Wallonia as advice on a site (BC39) |
 | [EV-0b75acdb-f732-4719-80d3-9a061e074c47](evidence/ev-0b75acdb-f732-4719-80d3-9a061e074c47.md#ev-0b75acdb-f732-4719-80d3-9a061e074c47) | One countdown of the notices before a site starts (BC11) |
 | [EV-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc](evidence/ev-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc.md#ev-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc) | Price revision calculator (BC10) |
+| [EV-51adde6d-e689-447f-b763-dbeef83b7510](evidence/ev-51adde6d-e689-447f-b763-dbeef83b7510.md#ev-51adde6d-e689-447f-b763-dbeef83b7510) | Reminders on agency workers and on defects known at acceptance (BC15, BC19) |

@@ -2524,6 +2524,19 @@ export const pagesFr: PageMessages = {
     'Cochez chaque employeur qui est une agence d’intérim. Ses travailleurs sont enregistrés sous Travailleurs avec l’agence comme employeur et l’occupation datée.',
   'agency.noEmployers':
     'Il n’y a pas encore d’autre employeur. Ajoutez l’agence sous Travailleurs.',
+  'agency.limits': 'Avant de demander des intérimaires',
+  'agency.limits.unemployment':
+    'En cas de chômage temporaire par manque de travail ou intempéries, des intérimaires ne peuvent pas faire le travail que font normalement vos ouvriers en chômage temporaire (loi du 24 juillet 1987, art. 1er, § 2, 1° ; CCT CP 124 du 4 décembre 2014, art. 12).',
+  'agency.limits.dismissal':
+    'Pendant les 6 mois qui suivent un licenciement collectif, l’entreprise ne peut pas faire appel à des intérimaires (CCT, art. 12).',
+  'agency.limits.former':
+    'Une personne licenciée par votre entreprise dans les 12 mois avant la demande ne peut pas revenir comme intérimaire (CCT, art. 13).',
+  'agency.limits.length':
+    'Un contrat d’une seule journée n’est pas permis. Pour un surcroît temporaire de travail, un intérimaire peut rester 6 mois au maximum, et une entreprise de plus de 10 ouvriers peut utiliser au maximum 10 % des jours ouvrables de l’année précédente (CCT, art. 10 et 11).',
+  'agency.limits.user':
+    'Tant qu’un intérimaire travaille chez vous, votre entreprise répond des règles du travail sur le lieu de travail, comme la durée du travail, les jours fériés et le règlement de travail (loi du 24 juillet 1987, art. 19).',
+  'agency.limits.source':
+    'Des rappels pour la construction (CP 124), pas des contrôles : Flie n’enregistre pas pourquoi vous demandez un intérimaire. Il n’a pas été vérifié si la CCT a changé après 2015. Non validé par un spécialiste.',
   'agency.notes':
     'Flie garde la référence de la facture et les heures que vous saisissez, jamais une copie de la facture. La réception des factures via Peppol viendra plus tard. Les enregistrements officiels de présence d’un intérimaire utilisent le numéro enregistré pour l’agence sous Numéros officiels ; demandez à votre conseiller si les vôtres doivent mentionner l’agence. Dans la construction (CP 124), l’utilisateur doit veiller à ce que l’intérimaire puisse présenter un passeport de sécurité attestant une formation à la sécurité d’au moins 16 heures, sauf exception (CCT CP 124 du 4 décembre 2014, art. 3). Une lecture par une IA, pas un avis juridique.',
   'agency.noTime': 'Aucun temps enregistré',
@@ -3277,6 +3290,8 @@ export const pagesFr: PageMessages = {
   'snags.photos': 'Photos',
   'snags.since': 'depuis le {date}',
   'snags.summary': '{open} ouvertes, {fixed} levées et à accepter, {accepted} acceptées.',
+  'snags.knownDefects':
+    'L’assurance décennale obligatoire exclut les défauts visibles ou connus de l’assuré à la réception provisoire (loi du 31 mai 2017, art. 3, 5°). Gardez la liste que vous imprimez ce jour-là. Flie n’en tire aucune conclusion juridique. Non validé par un spécialiste.',
   'snags.noLegal':
     'Une liste tenue dans Flie pour la réception. Ce n’est pas une réception formelle des travaux.',
   'snags.state.open': 'Ouverte',

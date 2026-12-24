@@ -102,3 +102,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-212749c0-9037-439a-8f24-69bb96d7a2d7"></a>[Construction waste in Flanders and Wallonia as advice on a site (BC39)](evidence/ev-212749c0-9037-439a-8f24-69bb96d7a2d7.md)
 - <a id="ev-0b75acdb-f732-4719-80d3-9a061e074c47"></a>[One countdown of the notices before a site starts (BC11)](evidence/ev-0b75acdb-f732-4719-80d3-9a061e074c47.md)
 - <a id="ev-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc"></a>[Price revision calculator (BC10)](evidence/ev-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc.md)
+- <a id="ev-51adde6d-e689-447f-b763-dbeef83b7510"></a>[Reminders on agency workers and on defects known at acceptance (BC15, BC19)](evidence/ev-51adde6d-e689-447f-b763-dbeef83b7510.md)

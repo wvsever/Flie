@@ -2495,6 +2495,19 @@ export const pagesNl: PageMessages = {
     'Vink elke werkgever aan die een uitzendkantoor is. Zijn werknemers staan onder Medewerkers met het uitzendkantoor als werkgever en de gedateerde tewerkstelling.',
   'agency.noEmployers':
     'Er zijn nog geen andere werkgevers. Voeg het uitzendkantoor toe onder Medewerkers.',
+  'agency.limits': 'Voor je uitzendkrachten vraagt',
+  'agency.limits.unemployment':
+    'Bij tijdelijke werkloosheid door gebrek aan werk of slecht weer mogen uitzendkrachten het werk niet doen dat je tijdelijk werkloze arbeiders normaal doen (wet van 24 juli 1987, art. 1, § 2, 1°; cao PC 124 van 4 december 2014, art. 12).',
+  'agency.limits.dismissal':
+    'Tot 6 maanden na een collectief ontslag mag de onderneming geen uitzendkrachten inzetten (cao, art. 12).',
+  'agency.limits.former':
+    'Wie je onderneming in de 12 maanden voor de aanvraag heeft ontslagen, mag niet als uitzendkracht terugkomen (cao, art. 13).',
+  'agency.limits.length':
+    'Een contract voor één dag is niet toegestaan. Bij een tijdelijke vermeerdering van werk mag een uitzendkracht hoogstens 6 maanden blijven, en een onderneming met meer dan 10 arbeiders mag hoogstens 10% van de werkbare mandagen van vorig jaar gebruiken (cao, art. 10 en 11).',
+  'agency.limits.user':
+    'Zolang een uitzendkracht bij je werkt, staat je onderneming in voor de arbeidsregels op de werkplek, zoals arbeidsduur, feestdagen en arbeidsreglement (wet van 24 juli 1987, art. 19).',
+  'agency.limits.source':
+    'Herinneringen voor de bouw (PC 124), geen controles: Flie houdt niet bij waarom je een uitzendkracht vraagt. Of de cao na 2015 is gewijzigd, is niet nagegaan. Niet gevalideerd door een specialist.',
   'agency.notes':
     'Flie bewaart de referentie van de factuur en de uren die je typt, nooit een kopie van de factuur. Facturen ontvangen via Peppol komt later. Officiële aanwezigheidsregistraties voor een uitzendkracht gebruiken het nummer dat onder Officiële nummers voor het uitzendkantoor staat; vraag je adviseur of de jouwe het uitzendkantoor moeten vermelden. In de bouw (PC 124) moet de gebruiker erop toezien dat de uitzendkracht een veiligheidspas kan voorleggen voor een veiligheidsopleiding van ten minste 16 uur, behoudens uitzondering (cao PC 124 van 4 december 2014, art. 3). Een AI-lezing, geen juridisch advies.',
   'agency.noTime': 'Geen tijd geregistreerd',
@@ -3242,6 +3255,8 @@ export const pagesNl: PageMessages = {
   'snags.photos': "Foto's",
   'snags.since': 'sinds {date}',
   'snags.summary': '{open} open, {fixed} hersteld en te aanvaarden, {accepted} aanvaard.',
+  'snags.knownDefects':
+    'De verplichte tienjarige verzekering sluit gebreken uit die zichtbaar zijn of die de verzekerde kent bij de voorlopige oplevering (wet van 31 mei 2017, art. 3, 5°). Bewaar de lijst die je die dag afdrukt. Flie trekt er geen juridisch besluit uit. Niet gevalideerd door een specialist.',
   'snags.noLegal':
     'Een lijst die in Flie wordt bijgehouden voor de oplevering. Het is geen formele aanvaarding van de werken.',
   'snags.state.open': 'Open',
