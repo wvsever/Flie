@@ -1,0 +1,2701 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-370cdcb5-a916-47a6-aa0f-ca81a67380b0",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1926,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b369b87b11967cfade0ae857",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "startedAt": "2026-12-24T13:00:06Z",
+      "completedAt": "2026-12-24T13:13:53Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-dabm-amendment-decree-2026-07-10",
+          "sourceSha256": "71ef950fe5944597fb5fc427ea245bc718aa00d5ba0501303580bbbcc5a6b6eb"
+        },
+        {
+          "sourceId": "flemish-dabm-decree-1995",
+          "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        {
+          "sourceId": "flemish-soil-decree-2006",
+          "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        }
+      ],
+      "assigned": [
+        "lk-0b160003-b110-4e16-8016-000000004f51",
+        "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+        "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+        "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+        "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+        "lk-95361508-c4d5-4fef-b39f-4655f36c9f81",
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+        "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+        "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0b160003-b110-4e16-8016-000000004f51",
+          "inputSha256": "c2f90c8201420322dc279bc42b02708a51c9ef89edbbbeecf787381a8308a74b",
+          "outputSha256": "97314aae798e96e9110468d34b839885620692d36a9dd989da5879cf81fe9942",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/legalValidity/applicationUntil",
+              "explanation": "[final review claude-20261224-lr7-dates-66 f1] Codex reports that an action for annulment of the amending decree of 27 February 2026, which changed art. 9, \u00a7 4 (quoted as e5), is pending before the Constitutional Court (case 8750). The exception in \u00a7 5 itself was not changed by it. OPEN_ENDED stays fair while no judgment exists.",
+              "proposedCorrection": "Mention the pending case 8750 in the note.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e5"
+              ],
+              "id": "f1",
+              "resolution": "BOUNDED",
+              "resolutionNote": "No petition, judgment or court record of Constitutional Court case 8750 is archived, so the pending action could not be verified. A limitation now records the reported case as unverified; the exception in art. 9, \u00a7 5 is quoted from the archived version without an end date and applicationUntil stays OPEN_ENDED.",
+              "resolutionEvidence": [
+                "p-c131c6ea2ae4af0d11c30f14"
+              ]
+            },
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus initial review claude-w25-rev-a f1] Art. 76, \u00a7 2, second paragraph (Codex 1248621) separately provides that art. 9, \u00a7\u00a7 2 and 4 do not apply once the competent authority has established a damage incident under its first paragraph. The record does not mention this parallel provision, which ties the disapplication to the authority's finding.",
+              "proposedCorrection": "Add a limitation noting that art. 76, \u00a7 2, second paragraph repeats the disapplication of art. 9, \u00a7\u00a7 2 and 4 for a damage incident that the competent authority has established (quote it if desired).",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 76, \u00a7 2, second paragraph (version 1248621) reads 'Als een schadegeval overeenkomstig het eerste lid wordt vastgesteld, zijn de bepalingen van artikel 9, \u00a7 2 en \u00a7 4, niet van toepassing.' A limitation now quotes it and notes that it ties the disapplication to the authority's establishment of the damage incident.",
+              "resolutionEvidence": [
+                "p-e0a77223d209270043cc2432"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c131c6ea2ae4af0d11c30f14",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e287476522d8097d5552494e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6948cb17a7411ef3dba1ca7b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-274a0d517be488b80925f489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b90ecb9ce532f1fb744acb67",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0a77223d209270043cc2432",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: limitations on art. 76, \u00a7 2, second paragraph and on the reported, unverified Constitutional Court case 8750."
+        },
+        {
+          "propositionId": "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+          "inputSha256": "f3ee31569a9a9bcff10e98aaab4c73b5bd00ed7bfb4cbf2a3b50906e6978a2a2",
+          "outputSha256": "1f7eeb8a3eab27f2fa0c018c3b8fdfaaf2f3a41f9f1d43e12a21bcaf52d8c0f9",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] The limitation points to lk-34b8c8e3-ec54-4fe6-817d-03bbfb3a4360 for art. 16, \u00a7\u00a7 1 and 2, but that record is now SPLIT into lk-33fd2903-a44e-4262-b76d-eb5a764e732c (\u00a7 1) and lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432 (\u00a7 2).",
+              "proposedCorrection": "Refer to the successor records lk-33fd2903-a44e-4262-b76d-eb5a764e732c and lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432 instead of the split record.",
+              "rootCause": "STALE_NOTE",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. lk-34b8c8e3-ec54-4fe6-817d-03bbfb3a4360 has lifecycle SPLIT with successors lk-33fd2903-a44e-4262-b76d-eb5a764e732c (art. 16, \u00a7 1) and lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432 (art. 16, \u00a7 2); the limitation now names the successors.",
+              "resolutionEvidence": [
+                "p-935bc585d513ad41f4d0e95d"
+              ]
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-67 f1] The recorded start 2017-02-23 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 25 April 2014 (in force here 23 February 2017) replaced only art. 16, \u00a7 2; the quoted \u00a7\u00a7 1 and 3 are older, and art. 12 dates from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+              "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "id": "f2",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Bounded, not dismissed. The amending act the reviewer names is not archived, so it could not be checked which paragraphs it changed, and earlier versions of art. 16 are not in the archive. The start date 2017-02-23 was kept as the latest archived version start among the quoted passages, and the applicationFrom note now says which article sets it, from when the article stating the rule is quoted, and that applicability before the date was not verified (not a negative). Art. 16 itself states the cap, so the date is that of the rule's own article.",
+              "resolutionEvidence": [
+                "p-935bc585d513ad41f4d0e95d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-935bc585d513ad41f4d0e95d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-538201fd0ff013232e300e21",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12851653f73f807507d24bea",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: limitation points to the successors of the split record; start-date note clarified."
+        },
+        {
+          "propositionId": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+          "inputSha256": "923cea5fc84181b9ded402c27a76cfa2332a1357aa0496df780d500d7af1f94a",
+          "outputSha256": "4efc40159dd39e47e6a3bc9f80bc031f63bbeaeac8700b6b7028067e8636ab03",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] Art. 82quater (Codex 1368943, from 7 April 2019, passage p-db7e0e4a2354de8ca182a79a), read with art. 82ter (p-4178dc85b1f1addb25eeefc2), provides that heating-oil-tank contamination for which the Fund declared an application admissible and complete is handled under arts. 82quinquies-82decies and that, when that procedure is followed, art. 9, \u00a7\u00a7 2 to 4 do not apply. Because this duty arises only 'in de gevallen, vermeld in artikel 9', the art. 11 duty does not arise in that case. The record lists art. 9, \u00a7 5 as an exception and says exceptions were checked in arts. 9, 12, 13-18, 27, 105, 110 and 132, but omits this derogation in the same decree (held separately in lk-2cae53a1-2916-4255-b7c3-27f0249fe348, with no link to this record). A reader would wrongly apply the art. 11 duty to a Fund-handled heating-oil-tank case, e.g. at a company office or yard building.",
+              "proposedCorrection": "Add an exception: where soil contamination from a heating-oil tank is admitted by the Fund (art. 82ter) and handled under arts. 82quinquies-82decies, art. 9, \u00a7\u00a7 2 to 4 do not apply (art. 82quater), so this art. 11 duty does not arise; quote art. 82quater and add the relationship lk-2cae53a1-2916-4255-b7c3-27f0249fe348 EXCEPTION_TO this record (or cite it), and add arts. 82bis-82quater to the list of exceptions checked.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted after reading the archived text. Art. 82quater (version 1368943, from 7 April 2019) reads: 'Als die procedure wordt gevolgd, zijn artikel 9, \u00a7 2 tot en met \u00a7 4, en artikel 19 niet van toepassing', for the contamination of art. 82ter (Fund declared the application admissible and complete). Art. 11 places the duty 'in de gevallen, vermeld in artikel 9'. An exception quoting arts. 82quater and 82ter was added, with a cross-reference to lk-2cae53a1-2916-4255-b7c3-27f0249fe348, and arts. 82bis-82quater were added to the exceptions checked. The proposed EXCEPTION_TO edge would have to be added on lk-2cae53a1-2916-4255-b7c3-27f0249fe348, which is not assigned to this package, so it was not added; the record is cited in the exception text instead.",
+              "resolutionEvidence": [
+                "p-db7e0e4a2354de8ca182a79a",
+                "p-4178dc85b1f1addb25eeefc2",
+                "p-0d1572ded0d328df61e44ef8"
+              ]
+            },
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus initial review claude-w25-rev-b f2] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+              "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-67 f1] The recorded start 2026-03-23 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 27 February 2026 (in force 23 March 2026) changed only art. 9, \u00a7 4, which is not quoted. The newest other quoted text is art. 11 (1 April 2018). The stated rule is supported from 2018-04-01. The rule is not hidden today.",
+              "proposedCorrection": "Set applicationFrom to 2018-04-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "id": "f3",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Bounded, not dismissed. The amending act the reviewer names is not archived, so it could not be checked which paragraphs it changed, and earlier versions of art. 9 are not in the archive. The start date 2026-03-23 was kept as the latest archived version start among the quoted passages, and the applicationFrom note now says which article sets it, from when the article stating the rule is quoted, and that applicability before the date was not verified (not a negative). The decree of 27 February 2026 is not archived; the note now says that art. 11 is quoted from 1 April 2018 and that the date is not the start of the duty.",
+              "resolutionEvidence": [
+                "p-274a0d517be488b80925f489",
+                "p-0d1572ded0d328df61e44ef8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12851653f73f807507d24bea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-274a0d517be488b80925f489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7dfa620d8ce06db27a9f853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c131c6ea2ae4af0d11c30f14",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db7e0e4a2354de8ca182a79a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4178dc85b1f1addb25eeefc2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: added the art. 82quater heating-oil-tank exception (quoted with art. 82ter), corrected the chapter-heading note, clarified the start-date note."
+        },
+        {
+          "propositionId": "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+          "inputSha256": "a91e097d54883d792070046ee1b835b3fdd049b1d7629b403af8b801bd69693d",
+          "outputSha256": "d3977706413fba2108be1e17f054914cdb88273eed7c8b311aa7fb24924bd034",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/6",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+              "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+              "rootCause": "STALE_NOTE",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-67 f1] The recorded start 2024-06-22 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27\u00b0 and added points 39\u00b0 and 40\u00b0 of art. 2; the quoted definitions were not changed. Art. 12 dates from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+              "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e2"
+              ],
+              "id": "f2",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Bounded, not dismissed. The amending act the reviewer names is not archived, so it could not be checked which paragraphs it changed, and earlier versions of art. 2 are not in the archive. The start date 2024-06-22 was kept as the latest archived version start among the quoted passages, and the applicationFrom note now says which article sets it, from when the article stating the rule is quoted, and that applicability before the date was not verified (not a negative). The finding itself says the decree of 17 May 2024 changed point 27\u00b0 of art. 2, and 27\u00b0 (rechtsvoorganger) is the definition this record quotes and restates in its title, so the archived text does not support moving the date to 2015-01-01; the note says that art. 12, \u00a7 3 dates from 1 January 2015.",
+              "resolutionEvidence": [
+                "p-e287476522d8097d5552494e",
+                "p-4861674f5752aac13d119f17"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4861674f5752aac13d119f17",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e287476522d8097d5552494e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12851653f73f807507d24bea",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: corrected the chapter-heading note; start-date note clarified."
+        },
+        {
+          "propositionId": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+          "inputSha256": "3f27bd3a26acb2be57867e123fbe044c8dcc466250083610a7ef0cc8b16d9704",
+          "outputSha256": "82f9dda40e130f1cf59fab98d4921713afe0d3ddded5b2704b2b61f0c23f8b7a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] Art. 82quater (Codex 1368943, from 7 April 2019, passage p-db7e0e4a2354de8ca182a79a), read with art. 82ter (p-4178dc85b1f1addb25eeefc2), provides that heating-oil-tank contamination for which the Fund declared an application admissible and complete is handled under arts. 82quinquies-82decies and that, when that procedure is followed, art. 9, \u00a7\u00a7 2 to 4 do not apply. Because this duty arises only 'in de gevallen, vermeld in artikel 9', the art. 11 duty does not arise in that case. The record lists art. 9, \u00a7 5 as an exception and says exceptions were checked in arts. 9, 12, 13-18, 27, 105, 110 and 132, but omits this derogation in the same decree (held separately in lk-2cae53a1-2916-4255-b7c3-27f0249fe348, with no link to this record). A reader would wrongly apply the art. 11 duty to a Fund-handled heating-oil-tank case, e.g. at a company office or yard building.",
+              "proposedCorrection": "Add an exception: where soil contamination from a heating-oil tank is admitted by the Fund (art. 82ter) and handled under arts. 82quinquies-82decies, art. 9, \u00a7\u00a7 2 to 4 do not apply (art. 82quater), so this art. 11 duty does not arise; quote art. 82quater and add the relationship lk-2cae53a1-2916-4255-b7c3-27f0249fe348 EXCEPTION_TO this record (or cite it), and add arts. 82bis-82quater to the list of exceptions checked.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted after reading the archived text. Art. 82quater (version 1368943, from 7 April 2019) reads: 'Als die procedure wordt gevolgd, zijn artikel 9, \u00a7 2 tot en met \u00a7 4, en artikel 19 niet van toepassing', for the contamination of art. 82ter (Fund declared the application admissible and complete). Art. 11 places the duty 'in de gevallen, vermeld in artikel 9'. An exception quoting arts. 82quater and 82ter was added, with a cross-reference to lk-2cae53a1-2916-4255-b7c3-27f0249fe348, and arts. 82bis-82quater were added to the exceptions checked. The proposed EXCEPTION_TO edge would have to be added on lk-2cae53a1-2916-4255-b7c3-27f0249fe348, which is not assigned to this package, so it was not added; the record is cited in the exception text instead.",
+              "resolutionEvidence": [
+                "p-db7e0e4a2354de8ca182a79a",
+                "p-4178dc85b1f1addb25eeefc2",
+                "p-0d1572ded0d328df61e44ef8"
+              ]
+            },
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus initial review claude-w25-rev-b f2] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+              "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[Opus initial review claude-w25-rev-b f3] applicationFrom 2026-11-03 is taken from the archived DABM art. 5.1.1 version (the only one archived) rather than from the art. 11 or art. 9 version; it suggests the operator duty starts on 3 November 2026, while art. 11 has applied in this wording since 1 April 2018. The DABM amending decree of 10 July 2026 replaces only art. 5.1.1, 13\u00b0, not 4\u00b0 or 5\u00b0.",
+              "proposedCorrection": "Base applicationFrom on the Soil Decree provisions (art. 11, Codex 1329942, from 2018-04-01; art. 9 version from 2026-03-23) and state that the DABM definition is archived only in its version from 2026-11-03.",
+              "rootCause": "OTHER",
+              "id": "f3",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Art. 20 of the archived DABM amending decree of 10 July 2026 (flemish-dabm-amendment-decree-2026-07-10) replaces only art. 5.1.1, 13\u00b0, and no other provision of it amends art. 5.1.1; but that decree enters into force on a date set by the Flemish Government and at the latest on 1 January 2027 (art. 23), so it was not verified that it produced the archived version from 3 November 2026, and the earlier wording of 4\u00b0 and 5\u00b0 is not archived. The date was kept; the applicationFrom note now says that it is the start of the only archived DABM version, that it is not the start of the operator's duty, and that art. 11 is quoted from 1 April 2018.",
+              "resolutionEvidence": [
+                "p-a3b8677900575155d26288ba",
+                "p-0d1572ded0d328df61e44ef8"
+              ]
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-67 f1] The recorded start 2026-11-03 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The DABM decree of 10 July 2026 (archived; in force 3 November 2026), art. 20, replaced only point 13\u00b0 of DABM art. 5.1.1; the quoted definitions of operator and operating were not changed. The decree of 27 February 2026 (in force 23 March 2026) changed only art. 9, \u00a7 4, which is not quoted. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27\u00b0 and added points 39\u00b0 and 40\u00b0 of art. 2; the quoted definitions were not changed. The amendment of art. 10 of 15 April 2024 was not traced word by word; the rule itself is in art. 11 (1 April 2018). The stated rule is supported from 2018-04-01. The rule is not hidden today.",
+              "proposedCorrection": "Set applicationFrom to 2018-04-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e10",
+                "e11"
+              ],
+              "id": "f4",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Art. 20 of the archived DABM amending decree of 10 July 2026 (flemish-dabm-amendment-decree-2026-07-10) replaces only art. 5.1.1, 13\u00b0, and no other provision of it amends art. 5.1.1; but that decree enters into force on a date set by the Flemish Government and at the latest on 1 January 2027 (art. 23), so it was not verified that it produced the archived version from 3 November 2026, and the earlier wording of 4\u00b0 and 5\u00b0 is not archived. The date was kept; the applicationFrom note now says that it is the start of the only archived DABM version, that it is not the start of the operator's duty, and that art. 11 is quoted from 1 April 2018. The other amending acts named (27 February 2026, 17 May 2024, 15 April 2024) are not archived.",
+              "resolutionEvidence": [
+                "p-a3b8677900575155d26288ba",
+                "p-0d1572ded0d328df61e44ef8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-274a0d517be488b80925f489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7dfa620d8ce06db27a9f853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c131c6ea2ae4af0d11c30f14",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-91b257234afbfd0f06fd8b1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cfc966c107c479403edefab8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a3b8677900575155d26288ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db7e0e4a2354de8ca182a79a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4178dc85b1f1addb25eeefc2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: added the art. 82quater heating-oil-tank exception (quoted with art. 82ter), corrected the chapter-heading note, clarified the start-date note (DABM version)."
+        },
+        {
+          "propositionId": "lk-95361508-c4d5-4fef-b39f-4655f36c9f81",
+          "inputSha256": "77f14d7f794f8cd89a124fd6d31df7c66e26c5d54e0f6cd14d231a53751f006f",
+          "outputSha256": "4001e84e5e9e46cea4096866315d746b7b653207e552e98ee894593ca9c6259c",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus initial review claude-w25-rev-a f1] Arts. 76 and 80 sit in the damage-incident section, which art. 74 (Codex 1329960) limits to incidents reported to the competent authority within thirty days after they occurred and whose effective treatment lasts at most one hundred and eighty days. The record states the art. 80 treatment duty and the art. 76, \u00a7 2 180-day deadline without this scope condition, so it reads as if every damage incident were covered.",
+              "proposedCorrection": "Add a condition with evidence from art. 74 (passage p-6948cb17a7411ef3dba1ca7b): the duty applies only to damage incidents (art. 2, 26\u00b0) reported to the competent authority within thirty days after they occurred and whose effective treatment lasts at most one hundred and eighty days; an incident outside this scope stays under the ordinary regime (arts. 9 and 11). Add art. 9, \u00a7 5 / art. 76, \u00a7 2, second paragraph as context and link lk-0b160003-b110-4e16-8016-000000004f51.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 74 (version 1329960, from 12 February 2018) reads: 'De bepalingen van deze afdeling zijn enkel van toepassing op schadegevallen die gemeld worden bij de bevoegde overheid binnen een termijn van dertig dagen nadat ze zich hebben voorgedaan en waarbij de effectieve behandeling van de bodemverontreiniging maximaal honderdtachtig dagen duurt.' The TOC places arts. 74-82 in Afdeling VI 'Behandeling van bodemverontreiniging bij schadegevallen', Onderafdeling I 'Toepassingsgebied' (art. 74). It is now quoted (e8) as the first condition, with the statement that an incident outside the scope is not covered by this record and a cross-reference to lk-0b160003-b110-4e16-8016-000000004f51 (art. 9, \u00a7 5 disapplies art. 9, \u00a7\u00a7 2 and 4 only for incidents handled under arts. 74 to 82). The definition of schadegeval (art. 2, 26\u00b0) is held in that record and not quoted here, so the record's start date is not moved by the version of art. 2; art. 74 is named in the title.",
+              "resolutionEvidence": [
+                "p-6948cb17a7411ef3dba1ca7b",
+                "p-c131c6ea2ae4af0d11c30f14"
+              ]
+            },
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus initial review claude-w25-rev-a f2] The competent authority is not identified. Art. 75 (Codex 1256772) makes it OVAM for land owned or managed by a municipality or related body, land with a first-class installation under DABM title V, or land under descriptive soil investigation or remediation, and the mayor of the municipality in all other cases.",
+              "proposedCorrection": "Name the competent authority under art. 75 in the condition or a limitation.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 75 (version 1256772) makes OVAM the competent authority for land of a municipality, autonomous municipal company or intermunicipal association, land with a first-class installation or activity under DABM title V, and land under descriptive soil investigation or remediation, and the mayor in all other cases; added as a condition quoting art. 75 (e9, e10).",
+              "resolutionEvidence": [
+                "p-be7f725ed00e69461b7791f8"
+              ]
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[Opus initial review claude-w25-rev-a f3] The title names no article or version, unlike the neighbouring records, and the limitations still describe the record as a 'draft reading'.",
+              "proposedCorrection": "Retitle as 'Soil Decree art. 80 with art. 76, \u00a7 2, third paragraph (versions 1256774 and 1248621): ...' and drop the draft wording.",
+              "rootCause": "OTHER",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The title now names arts. 80, 76, \u00a7 2 and 74 with their archived versions, and limitation 0 no longer calls the record a draft reading."
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] The record omits the scope article of the damage-incident section (TITEL III, HOOFDSTUK VI, Afdeling VI, Onderafdeling I 'Toepassingsgebied'): art. 74 (Codex 1329960, passage p-6948cb17a7411ef3dba1ca7b) makes arts. 74-82 apply only to damage incidents reported to the competent authority within thirty days after they occurred and whose effective treatment lasts at most one hundred and eighty days. Outside that scope the art. 80 duty and the 180-day term do not apply and the ordinary art. 9/11 regime governs; the record states the duty and deadline unconditionally apart from the authority's decision.",
+              "proposedCorrection": "Add conditions quoting art. 74 (report within thirty days of the incident; effective treatment of at most 180 days) and the definition of schadegeval (art. 2, 26\u00b0), and state that an incident outside art. 74 is handled under arts. 9 and 11; add art. 74 to the title.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 74 (version 1329960, from 12 February 2018) reads: 'De bepalingen van deze afdeling zijn enkel van toepassing op schadegevallen die gemeld worden bij de bevoegde overheid binnen een termijn van dertig dagen nadat ze zich hebben voorgedaan en waarbij de effectieve behandeling van de bodemverontreiniging maximaal honderdtachtig dagen duurt.' The TOC places arts. 74-82 in Afdeling VI 'Behandeling van bodemverontreiniging bij schadegevallen', Onderafdeling I 'Toepassingsgebied' (art. 74). It is now quoted (e8) as the first condition, with the statement that an incident outside the scope is not covered by this record and a cross-reference to lk-0b160003-b110-4e16-8016-000000004f51 (art. 9, \u00a7 5 disapplies art. 9, \u00a7\u00a7 2 and 4 only for incidents handled under arts. 74 to 82). The definition of schadegeval (art. 2, 26\u00b0) is held in that record and not quoted here, so the record's start date is not moved by the version of art. 2; art. 74 is named in the title.",
+              "resolutionEvidence": [
+                "p-6948cb17a7411ef3dba1ca7b",
+                "p-c131c6ea2ae4af0d11c30f14"
+              ]
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[Opus initial review claude-w25-rev-b f2] The title names no article or version, unlike the related records; it should identify art. 80 with art. 76, \u00a7 2, third paragraph.",
+              "proposedCorrection": "Title such as: 'Soil Decree art. 80 with art. 76, \u00a7 2 (versions from 23 February 2017 and 1 January 2015): the person under art. 80 carries out the treatment measures without delay under a soil remediation expert, at the latest within 180 days after notification of the authority's decision'.",
+              "rootCause": "OTHER",
+              "id": "f5",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The title now names art. 80 (version from 23 February 2017), art. 76, \u00a7 2 (version from 1 January 2015) and art. 74 (version from 12 February 2018)."
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-67 f1] The recorded start 2019-04-01 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 8 December 2017 replaced only art. 4, \u00a7 2 from 1 April 2019; the quoted \u00a7 1 is older. The newest other quoted text is art. 80 (23 February 2017). If the condition of art. 74 is added (see the other finding), the date becomes 2018-02-12. The stated rule is supported from 2017-02-23. The rule is not hidden today.",
+              "proposedCorrection": "Set applicationFrom to 2017-02-23 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ],
+              "id": "f6",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Bounded, not dismissed. The amending act the reviewer names is not archived, so it could not be checked which paragraphs it changed, and earlier versions of art. 4 are not in the archive. The start date 2019-04-01 was kept as the latest archived version start among the quoted passages, and the applicationFrom note now says which article sets it, from when the article stating the rule is quoted, and that applicability before the date was not verified (not a negative). The decree of 8 December 2017 is not archived; art. 4 is quoted for the computation of the deadline, so the date is kept and the note lists the versions of arts. 80, 74 and 76.",
+              "resolutionEvidence": [
+                "p-9be3b495b3658523159c337e",
+                "p-fc73c9266de8d92c73dd1553"
+              ]
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[final review claude-20261224-lr7-dates-67 f2] Art. 74 (Codex version 1329960, from 12 February 2018) limits this section to incidents that are reported to the authority within 30 days and whose treatment lasts at most 180 days. The record does not state this scope condition; it only tells the reader to read the cited provisions.",
+              "proposedCorrection": "Add the scope condition of art. 74 with its quotation, and take 2018-02-12 as the earliest start.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "id": "f7",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The scope condition of art. 74 is now quoted (e8) as the first condition. The earliest start was not set to 2018-02-12 because the record also quotes art. 4 from its version from 1 April 2019 (see the other finding).",
+              "resolutionEvidence": [
+                "p-6948cb17a7411ef3dba1ca7b"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e0a77223d209270043cc2432",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc73c9266de8d92c73dd1553",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9be3b495b3658523159c337e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6948cb17a7411ef3dba1ca7b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be7f725ed00e69461b7791f8",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: added the art. 74 scope condition and the art. 75 competent authority (quoted), retitled with articles and versions, dropped the draft wording, clarified the start-date note."
+        },
+        {
+          "propositionId": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+          "inputSha256": "d2e9a285de4a52df63e2c951fc354a0ce710c12f4c3e863c1cd5793a22dbdcd8",
+          "outputSha256": "63b1a99b649108d4505b6aed28827ad96253d8adbc9bf693fb2d6f3d05f8f808",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/6",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+              "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+              "rootCause": "STALE_NOTE",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-68 f1] The start date is later than necessary; it is not too early and does not hide the rule today. The exemption (art. 12, \u00a7 1) applies in this wording since 1 January 2015, as the title says. 1 April 2018 comes from the context quotation of art. 11, where only \"of\" became \"en\" in the opening sentence (decree of 8 December 2017, art. 9).",
+              "proposedCorrection": "Use 2015-01-01.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Every quotation that states the exemption (e1, e2) and its derogation (e3) is from art. 12, version 1248586, from 1 January 2015; art. 11 (e4, version from 1 April 2018) was cited only by legalValidity. applicationFrom is now 2015-01-01 with evidence e1 and e2, and the note says that art. 11 does not date the exemption.",
+              "resolutionEvidence": [
+                "p-3f70e56047fefa3b9914aa1d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4861674f5752aac13d119f17",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: applicationFrom moved to the start of art. 12 (2015-01-01); corrected the chapter-heading note."
+        },
+        {
+          "propositionId": "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+          "inputSha256": "e05ab63119d5d18fdbf1d9953363b7c0155644a40bdbc38088eed11241fed390",
+          "outputSha256": "d635b3db68d8414ee0c6d1ca7b723cba1848e562d62115a117d70cae432672dd",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] Art. 82quater (Codex 1368943, from 7 April 2019, passage p-db7e0e4a2354de8ca182a79a), read with art. 82ter (p-4178dc85b1f1addb25eeefc2), provides that heating-oil-tank contamination for which the Fund declared an application admissible and complete is handled under arts. 82quinquies-82decies and that, when that procedure is followed, art. 9, \u00a7\u00a7 2 to 4 do not apply. Because this duty arises only 'in de gevallen, vermeld in artikel 9', the art. 11 duty does not arise in that case. The record lists art. 9, \u00a7 5 as an exception and says exceptions were checked in arts. 9, 12, 13-18, 27, 105, 110 and 132, but omits this derogation in the same decree (held separately in lk-2cae53a1-2916-4255-b7c3-27f0249fe348, with no link to this record). A reader would wrongly apply the art. 11 duty to a Fund-handled heating-oil-tank case, e.g. at a company office or yard building.",
+              "proposedCorrection": "Add an exception: where soil contamination from a heating-oil tank is admitted by the Fund (art. 82ter) and handled under arts. 82quinquies-82decies, art. 9, \u00a7\u00a7 2 to 4 do not apply (art. 82quater), so this art. 11 duty does not arise; quote art. 82quater and add the relationship lk-2cae53a1-2916-4255-b7c3-27f0249fe348 EXCEPTION_TO this record (or cite it), and add arts. 82bis-82quater to the list of exceptions checked.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted after reading the archived text. Art. 82quater (version 1368943, from 7 April 2019) reads: 'Als die procedure wordt gevolgd, zijn artikel 9, \u00a7 2 tot en met \u00a7 4, en artikel 19 niet van toepassing', for the contamination of art. 82ter (Fund declared the application admissible and complete). Art. 11 places the duty 'in de gevallen, vermeld in artikel 9'. An exception quoting arts. 82quater and 82ter was added, with a cross-reference to lk-2cae53a1-2916-4255-b7c3-27f0249fe348, and arts. 82bis-82quater were added to the exceptions checked. The proposed EXCEPTION_TO edge would have to be added on lk-2cae53a1-2916-4255-b7c3-27f0249fe348, which is not assigned to this package, so it was not added; the record is cited in the exception text instead.",
+              "resolutionEvidence": [
+                "p-db7e0e4a2354de8ca182a79a",
+                "p-4178dc85b1f1addb25eeefc2",
+                "p-0d1572ded0d328df61e44ef8"
+              ]
+            },
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus initial review claude-w25-rev-b f2] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+              "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-68 f1] The start date is later than necessary; it is not too early and does not hide the rule today. The user's duty (art. 11, first paragraph, 2\u00b0) applies since 1 April 2018, as the title says. The 23 March 2026 version of art. 9 changed only \u00a7 4 (decree of 27 February 2026, art. 3); the quoted \u00a7\u00a7 2, 3 and 5 are unchanged. The quoted definition of user was read only in the version from 22 June 2024.",
+              "proposedCorrection": "Use an earlier date (2018-04-01 for art. 11), or state in the note that the 2026 amendment did not touch the quoted paragraphs.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "id": "f3",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Bounded, not dismissed. The amending act the reviewer names is not archived, so it could not be checked which paragraphs it changed, and earlier versions of art. 9 and art. 2 are not in the archive. The start date 2026-03-23 was kept as the latest archived version start among the quoted passages, and the applicationFrom note now says which article sets it, from when the article stating the rule is quoted, and that applicability before the date was not verified (not a negative). The decree of 27 February 2026 is not archived; the note now says that art. 11 is quoted from 1 April 2018 and that the date is not the start of the duty.",
+              "resolutionEvidence": [
+                "p-274a0d517be488b80925f489",
+                "p-0d1572ded0d328df61e44ef8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-274a0d517be488b80925f489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7dfa620d8ce06db27a9f853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c131c6ea2ae4af0d11c30f14",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db7e0e4a2354de8ca182a79a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4178dc85b1f1addb25eeefc2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: added the art. 82quater heating-oil-tank exception (quoted with art. 82ter), corrected the chapter-heading note, clarified the start-date note."
+        },
+        {
+          "propositionId": "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+          "inputSha256": "121e97a82e26ba34b2d15f8d13afe127dc360006dc2672533228e87933939cf3",
+          "outputSha256": "1fd6e827aef9ed6722b7fd13e25ec417f7f9f5449cb3f64e456290ce288b27a2",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/6",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+              "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+              "rootCause": "STALE_NOTE",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-68 f1] The start date is later than necessary; it is not too early and does not hide the rule today. The exemption (art. 12, \u00a7 2) applies in this wording since 1 January 2015, as the title says. The 1 April 2019 version of VLAREBO art. 50 only added point 9\u00b0, which is not quoted (Flemish government decree of 21 September 2018, art. 17).",
+              "proposedCorrection": "Use 2015-01-01, or explain in the note that the date is that of VLAREBO art. 50.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1",
+                "e5"
+              ],
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Took the alternative the finding offers: the applicationFrom note now says that the date is that of VLAREBO art. 50 (version from 1 April 2019), quoted in a condition, and that art. 12, \u00a7 2 dates from 1 January 2015. The date was kept because the record states the VLAREBO art. 50 elements and their earlier wording and amending act are not archived.",
+              "resolutionEvidence": [
+                "p-a8969f1c5ffec58f557c8391",
+                "p-12851653f73f807507d24bea"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-12851653f73f807507d24bea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4861674f5752aac13d119f17",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a8969f1c5ffec58f557c8391",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: corrected the chapter-heading note; start-date note explains the VLAREBO art. 50 date."
+        },
+        {
+          "propositionId": "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+          "inputSha256": "532bb217d3a9cc4a9cb2ca3ba7f6472e3ca5197c4ec45ff4590fb70e29b7386f",
+          "outputSha256": "e6fab41828074ab9d2f93edf0dec01fc2a186c8f45a656cdfeaef770f99050f4",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/6",
+              "explanation": "[Opus initial review claude-w25-rev-b f1] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+              "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+              "rootCause": "STALE_NOTE",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-68 f1] The start date is later than necessary; it is not too early and does not hide the rule today. The exemption (art. 12, \u00a7 1, third paragraph) applies in this wording since 1 January 2015, as the title says. The 22 June 2024 version of art. 2 did not touch the quoted definition of user in point 17\u00b0 (decree of 17 May 2024, art. 2).",
+              "proposedCorrection": "Use the start of art. 12 (2015-01-01), or explain in the note that the date is that of the definition article.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1",
+                "e6"
+              ],
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Took the alternative the finding offers: the applicationFrom note now says that the date is that of the definition article (art. 2, 17\u00b0, version from 22 June 2024), used by the actor, and that art. 12, \u00a7 1, third paragraph dates from 1 January 2015. The date was kept because the earlier wording of art. 2, 17\u00b0 and the decree of 17 May 2024 are not archived.",
+              "resolutionEvidence": [
+                "p-738557e9295bff3d017b7c6b",
+                "p-3f70e56047fefa3b9914aa1d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4861674f5752aac13d119f17",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts and the amending acts behind the archived Codex versions (decrees of 25 April 2014, 8 December 2017, 15 April 2024, 17 May 2024 and 27 February 2026) are not archived and were not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: corrected the chapter-heading note; start-date note explains the art. 2 date."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0, no diagnostic on the 10 changed records; worktree at main fd10de9b41d7 with the corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9486 records, 3649 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-1f38ae23-81a7-4aa9-9d86-121aaa9ad875 and validate.history fr-688be9eb-2335-46e5-8a28-199b9cbdda50",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 10 records at main ba81ddb46241; expectedDigests matched; only INFO DIFFERS_FROM_MAIN and the IMPROVEMENT_CHAIN_REQUIRED warning this result answers"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-b369b87b11967cfade0ae857, fence 1926 (scope improvement:lp-8755acc1dd4a06d7526181a1), routed by improvement.plan fr-c3c59fe1-f27d-4d5f-81ef-509ca5c53fb2. Findings handled from the Opus initial reviews claude-w25-rev-a and claude-w25-rev-b and the final reviews claude-20261224-lr7-dates-66, -67 and -68. No split, merge or supersession; no typed relationship added or removed. Twins not edited (unassigned): the art. 22 duty records lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23, lk-8bb33908-f61d-4dad-b179-d3ffab6be519 and lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f do not mention art. 82quater, which also disapplies art. 19; the chapter-heading sentence recurs in lk-101215c9-7205-41a6-877d-2d51e4fc48ae, lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f, lk-56844d6f-1f54-4af3-a418-7cb377ecacdf, lk-69be970e-051f-4b55-9686-10cc7b21b855, lk-8bb33908-f61d-4dad-b179-d3ffab6be519, lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d, lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23 and lk-dc2eae13-080c-4203-b654-dd5ad382d744."
+    },
+    "propositions": {
+      "lk-0b160003-b110-4e16-8016-000000004f51": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0b160003-b110-4e16-8016-000000004f51",
+        "kind": "exception",
+        "title": "Soil Decree art. 9, \u00a7 5 (version from 23 March 2026), with art. 74: art. 9, \u00a7 2 (descriptive soil investigation without delay) and \u00a7 4 (remediation criterion where the standards cannot be applied) do not apply to soil damage incidents handled under arts. 74 to 82, which cover only incidents reported to the competent authority within thirty days and whose effective treatment lasts at most one hundred and eighty days",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-c131c6ea2ae4af0d11c30f14",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 5. De bepalingen van \u00a7 2 en \u00a7 4 zijn niet van toepassing op schadegevallen die conform de bepalingen van artikel 74 tot en met 82 worden behandeld."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-e287476522d8097d5552494e",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "26\u00b0 schadegeval : onvoorziene gebeurtenis die aanleiding geeft tot bodemverontreiniging;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-6948cb17a7411ef3dba1ca7b",
+            "versionId": "1329960",
+            "versionStart": "2018-02-12",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze afdeling zijn enkel van toepassing op schadegevallen die gemeld worden bij de bevoegde overheid binnen een termijn van dertig dagen nadat ze zich hebben voorgedaan en waarbij de effectieve behandeling van de bodemverontreiniging maximaal honderdtachtig dagen duurt."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-274a0d517be488b80925f489",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Als er duidelijke aanwijzingen zijn dat de bodemverontreiniging de bodemsaneringsnormen overschrijdt of dreigt te overschrijden, wordt onverwijld een beschrijvend bodemonderzoek uitgevoerd."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-b90ecb9ce532f1fb744acb67",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 4. Als de bodemverontreiniging omwille van haar bijzondere aard niet aan bodemsaneringsnormen kan worden getoetst of als voor verontreinigende stoffen geen bodemsaneringsnormen zijn vastgesteld, geldt het saneringscriterium, vermeld in artikel 19, \u00a7 1 en \u00a7 2."
+          }
+        ],
+        "actor": {
+          "text": "Person who treats a soil damage incident under arts. 74 to 82 and who would otherwise be bound by the new-contamination duties of art. 9 (art. 9, \u00a7 5 itself names no actor).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "For such an incident, art. 9, \u00a7 2 (descriptive soil investigation without delay where there are clear indications that the soil remediation standards are or may be exceeded) and \u00a7 4 (the remediation criterion of art. 19, \u00a7\u00a7 1 and 2, where the contamination cannot be tested against the standards) do not apply. Art. 9, \u00a7 5 does not disapply the other paragraphs of art. 9, such as \u00a7 3.",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The event is a soil damage incident (schadegeval): an unforeseen event that gives rise to soil contamination (art. 2, 26\u00b0).",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The incident is handled in accordance with arts. 74 to 82, which apply only to incidents reported to the competent authority within thirty days after they occurred and whose effective treatment of the soil contamination lasts at most one hundred and eighty days (art. 74). An incident that misses either condition stays under art. 9, \u00a7 2 and \u00a7 4.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 9. (Codex version 1540453; publisher start 2026-03-23T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Art. 74 read in Codex version 1329960 (from 12 February 2018) and art. 2, 26\u00b0 in version 1505113 (from 22 June 2024); no future version of arts. 9 or 74 is archived.",
+          "The competent authority, the immediate notification and treatment duties and the separate 180-day treatment order of arts. 75 to 82 are not restated; see lk-95361508-c4d5-4fef-b39f-4655f36c9f81. The thirty-day reporting window of art. 74 is an eligibility condition, not permission to delay notification. Residual contamination after treatment (art. 79) and the separate heating-oil-tank regime (art. 82quater and following) are not covered.",
+          "LR5 improvement 2026-12-16 (after blind Opus reviews run-lr5-opus-w17-c435-a and -b and GPT-6.2 review chatgpt-p1-016-20261213-1923): the title no longer speaks of exclusion from 'ordinary contamination provisions' but names art. 9, \u00a7\u00a7 2 and 4 only; the schadegeval definition and the art. 74 conditions (reporting within thirty days, effective treatment of at most one hundred and eighty days) were added, and the exception was linked to the art. 11 duties that carry out art. 9, \u00a7 2.",
+          "LR5 improvement 2026-12-24: art. 76, \u00a7 2, second paragraph (Codex version 1248621, from 1 January 2015, passage p-e0a77223d209270043cc2432; quoted in lk-95361508-c4d5-4fef-b39f-4655f36c9f81 for the other paragraphs) separately provides: 'Als een schadegeval overeenkomstig het eerste lid wordt vastgesteld, zijn de bepalingen van artikel 9, \u00a7 2 en \u00a7 4, niet van toepassing.' It ties the same disapplication to the competent authority's establishment of the damage incident under art. 76, \u00a7 2, first paragraph.",
+          "LR5 improvement 2026-12-24: a final review (claude-20261224-lr7-dates-66) reported a pending action for annulment before the Constitutional Court (case 8750) against the amending decree of 27 February 2026, which changed art. 9, \u00a7 4; no petition or judgment is archived, so this was not verified. Art. 9, \u00a7 5 is quoted from the archived version without an end date.",
+          "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site or person is covered, nor that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "relationships": [
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "Art. 9, \u00a7 5 disapplies the art. 9, \u00a7 2 investigation duty, which art. 11, first paragraph, 1\u00b0 places on the operator, for incidents handled under arts. 74 to 82."
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "Same exception for the duty art. 11, first paragraph, 2\u00b0 places on the user."
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "Same exception for the duty art. 11, first paragraph, 3\u00b0 places on the owner."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-95361508-c4d5-4fef-b39f-4655f36c9f81",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The exception applies only to incidents treated in accordance with arts. 74 to 82, whose treatment duty that record states."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-23",
+            "evidenceIds": [
+              "e1",
+              "e4",
+              "e5"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 9, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-24e72833-1ef7-458a-961e-2fd2b04a6753": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+        "kind": "financial",
+        "title": "Soil Decree art. 16, \u00a7 3 (version from 23 February 2017): the liability that a person meeting the conditions of art. 12, \u00a7 1 or \u00a7 2 may incur under rules based on mere ownership or mere custody of the land is limited to the costs needed to prevent the soil contamination from spreading further or posing an immediate danger",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-13bb05c1-4dc9-4261-abea-04c747b06c05"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-935bc585d513ad41f4d0e95d",
+            "versionId": "1256766",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "\u00a7 3. De aansprakelijkheid voor de kosten en verdere schade, vermeld in \u00a7 1, die de persoon die voldoet aan de voorwaarden, vermeld in artikel 12, \u00a7 1 of \u00a7 2, kan oplopen op basis van voor dit decreet van toepassing zijnde regels die aansprakelijkheid vestigen op de loutere eigendom of de loutere bewaking van de grond wordt beperkt tot het bedrag van de kosten nodig om te voorkomen dat de bodemverontreiniging zich verder verspreidt of een onmiddellijk gevaar vormt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-538201fd0ff013232e300e21",
+            "versionId": "1256766",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "de kosten die overeenkomstig dit decreet gemaakt worden voor het beschrijvend bodemonderzoek, de bodemsanering en de andere maatregelen, vermeld in hoofdstuk VI, evenals voor de schade die door deze activiteiten of maatregelen veroorzaakt wordt."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij exploitant op de grond werd."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "De bepalingen van het eerste en tweede lid zijn van overeenkomstige toepassing op de gebruiker."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-12851653f73f807507d24bea",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-12851653f73f807507d24bea",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij eigenaar van de grond werd;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-12851653f73f807507d24bea",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "3\u00b0 hij was niet op de hoogte en behoorde niet op de hoogte te zijn van de bodemverontreiniging op het ogenblik dat hij eigenaar van de grond werd."
+          }
+        ],
+        "actor": {
+          "text": "A person that meets the conditions of art. 12, \u00a7 1 (operator or user) or \u00a7 2 (owner), for example a construction company that bought or rents a yard with contamination it did not cause.",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Its liability for the costs and further damage of art. 16, \u00a7 1 is limited to the amount of the costs needed to prevent the soil contamination from spreading further or posing an immediate danger.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The liability rests on rules that attach it to the mere ownership or the mere custody (bewaking) of the land.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Operator or user (art. 12, \u00a7 1), cumulatively: it did not cause the contamination itself, and the contamination arose before it became operator (or user) on the land.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Owner (art. 12, \u00a7 2), cumulatively: it did not cause the contamination itself, the contamination arose before it became owner, and it did not know and ought not to have known of it when it became owner.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "No fixed amount: the cap is the cost needed to prevent further spread or an immediate danger.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Version dates are publisher metadata (Codex Vlaanderen), not verified legal applicability. Art. 16 is quoted in Codex version 1256766 (from 23 February 2017), without an end date and without an archived future version. Art. 12 is quoted in Codex version 1248586 (from 1 January 2015, publisher end 2999-12-31, a placeholder); its archived future version (Codex 1429110, commencement unknown) keeps \u00a7\u00a7 1 and 2 and drops the text of \u00a7 4. The authentic Belgian Official Gazette text and any amendment after the archive date were not read.",
+          "The words 'op basis van voor dit decreet van toepassing zijnde regels' are ambiguous: they can mean rules that applied before this decree or rules that apply for the purposes of it. The record follows the text without choosing; the rules themselves are not named in the article.",
+          "The cap does not protect the person who caused the contamination or the operator liable under art. 16, \u00a7\u00a7 1 and 2 (held in lk-33fd2903-a44e-4262-b76d-eb5a764e732c for \u00a7 1 and lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432 for \u00a7 2, successors of the split record lk-34b8c8e3-ec54-4fe6-817d-03bbfb3a4360), nor does the text extend it to liability on another basis such as fault or contract.",
+          "Whether the person needs an exemption decision of OVAM under art. 12 for the cap, or only has to meet the conditions, is not stated; the text says only that the person meets them. The effect of art. 12, \u00a7 3 (legal predecessor) on the cap is not stated either. Both are unknown.",
+          "For historical soil contamination the parallel cap is in art. 25, \u00a7 2 (lk-b935c1f8-2ae2-4188-924a-8a8362fdb714).",
+          "LR5 improvement 2026-12-24: after the Opus initial review claude-w25-rev-b and the final review claude-20261224-lr7-dates-67, the note on art. 16, \u00a7\u00a7 1 and 2 now points to the successors of the split record, and the start-date note says why the date was kept.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice, no executable rule, eligibility determination or government submission."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e4"
+            ],
+            "note": "The cap uses the conditions of art. 12, \u00a7 1 for the operator."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ],
+            "note": "Art. 12, \u00a7 1, third paragraph applies those conditions to the user."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+            "evidenceIds": [
+              "e1",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "note": "The cap uses the conditions of art. 12, \u00a7 2 for the owner."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2017-02-23",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 16 (from 23 February 2017), which states this rule; art. 12 is quoted from its version from 1 January 2015. Earlier versions of art. 16 and the amending act behind the 2017 version are not archived, so whether \u00a7 3 read the same before 23 February 2017 was not verified. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+        "kind": "obligation",
+        "title": "Soil Decree art. 11, first paragraph, 3\u00b0 (current version from 1 April 2018; the future version, commencement unknown, keeps this wording): where there is neither operator nor user, or both were exempted under art. 12, \u00a7 1, the duty to carry out the descriptive soil investigation and soil remediation of new soil contamination rests on the owner of the land where the contamination arose; where both are exempted for part of the contamination, the owner's duty covers that part",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-13bb05c1-4dc9-4261-abea-04c747b06c05"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-0d1572ded0d328df61e44ef8",
+            "versionId": "1329942",
+            "versionStart": "2018-04-01",
+            "versionEnd": "2999-12-31",
+            "quote": "De verplichting om in de gevallen, vermeld in artikel 9, met betrekking tot de verontreinigde gronden een beschrijvend bodemonderzoek en bodemsanering uit te voeren, rust op de volgende personen :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-0d1572ded0d328df61e44ef8",
+            "versionId": "1329942",
+            "versionStart": "2018-04-01",
+            "versionEnd": "2999-12-31",
+            "quote": "3\u00b0 bij gebrek aan een exploitant en gebruiker, of als de exploitant en gebruiker werden vrijgesteld van de verplichting op grond van artikel 12, \u00a7 1 : de eigenaar van de grond waar de bodemverontreiniging tot stand kwam. Als de exploitant en de gebruiker vrijgesteld zijn van de saneringsplicht voor een deel van de bodemverontreiniging, rust de saneringsplicht van de eigenaar op dat deel van de bodemverontreiniging."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-12851653f73f807507d24bea",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 2. De eigenaar is niet verplicht om het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM op basis van het dossier van de grond of het gemotiveerd standpunt van de eigenaar van oordeel is dat hij cumulatief voldoet aan de volgende voorwaarden :\n1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;\n2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij eigenaar van de grond werd;\n3\u00b0 hij was niet op de hoogte en behoorde niet op de hoogte te zijn van de bodemverontreiniging op het ogenblik dat hij eigenaar van de grond werd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-274a0d517be488b80925f489",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Als er duidelijke aanwijzingen zijn dat de bodemverontreiniging de bodemsaneringsnormen overschrijdt of dreigt te overschrijden, wordt onverwijld een beschrijvend bodemonderzoek uitgevoerd."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-a7dfa620d8ce06db27a9f853",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 3. Als het beschrijvend bodemonderzoek aantoont dat de bodemsaneringsnormen overschreden zijn, wordt onverwijld overgegaan tot bodemsanering."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-c131c6ea2ae4af0d11c30f14",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 5. De bepalingen van \u00a7 2 en \u00a7 4 zijn niet van toepassing op schadegevallen die conform de bepalingen van artikel 74 tot en met 82 worden behandeld."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-db7e0e4a2354de8ca182a79a",
+            "versionId": "1368943",
+            "versionStart": "2019-04-07",
+            "versionEnd": "",
+            "quote": "De bodemverontreiniging, vermeld in artikel 82ter, wordt behandeld conform de procedure, vermeld in artikel 82quinquies tot en met 82decies. Als die procedure wordt gevolgd, zijn artikel 9, \u00a7 2 tot en met \u00a7 4, en artikel 19 niet van toepassing."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-4178dc85b1f1addb25eeefc2",
+            "versionId": "1368942",
+            "versionStart": "2019-04-07",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze afdeling zijn alleen van toepassing op de bodemverontreiniging waarvoor het Fonds een aanvraag tot tussenkomst in het kader van titel III van het samenwerkingsakkoord van 25 juli 2018 ontvankelijk en volledig heeft verklaard."
+          }
+        ],
+        "actor": {
+          "text": "The owner (eigenaar) of the land where the soil contamination arose.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Bears the duty to carry out the descriptive soil investigation and soil remediation of the contaminated land in the cases of art. 9.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only where there is neither an operator nor a user, or where the operator and the user were exempted from the duty under art. 12, \u00a7 1.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Where the operator and the user are exempted for part of the contamination, the owner's duty rests on that part.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Only in the cases of art. 9.",
+            "evidenceIds": [
+              "e1",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The owner is itself exempt where OVAM finds that it cumulatively did not cause the contamination, that the contamination arose before it became owner, and that it did not know and ought not to have known of it when it became owner (art. 12, \u00a7 2; separate record), subject to art. 12, \u00a7 3.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Art. 9, \u00a7\u00a7 2 and 4 do not apply to damage cases handled under arts. 74 to 82.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "Heating-oil-tank contamination registered with the Fund: soil contamination for which the Fund has declared an application for intervention under title III of the cooperation agreement of 25 July 2018 admissible and complete (art. 82ter) is handled under the procedure of arts. 82quinquies to 82decies, and when that procedure is followed art. 9, \u00a7\u00a7 2 to 4 do not apply (art. 82quater). Because this duty of the owner exists only 'in de gevallen, vermeld in artikel 9', it does not then arise from art. 9 for that contamination. The Fund procedure itself is not described here (separate record lk-2cae53a1-2916-4255-b7c3-27f0249fe348).",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e1"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Art. 9 requires the investigation and remediation without delay ('onverwijld').",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Version dates are publisher metadata, not verified legal applicability. The current Codex version quoted here (version 1329942) is dated from 1 April 2018 with the publisher end 2999-12-31; the future version from the Codex ToekomstigeArtikelVersies list (version 1429109) carries the publisher start 3000-01-01, with the publisher metadata condition 'DateToBeDeterminedByFlemishGovernment'. Its commencement is unknown; it is not presented as current law. The authentic Belgian Official Gazette text, the amending act behind the future version and any amendment after the archive date were not read.",
+          "Version comparison: the text of art. 11, first paragraph, 3\u00b0 in the future version (version 1429109, passage p-b922d947a552bccd23824377, publisher start 3000-01-01, commencement unknown) is identical to the current version (version 1329942) quoted here; the future version keeps the same wording. It is deliberately not quoted as evidence so that this record describes the current text only. The only difference found in the article is the removal of the appeal to the Flemish Government under arts. 153-155 (recorded in a separate amendment record).",
+          "The archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging' (new soil contamination: arisen after 28 October 1995, art. 2, 6\u00b0), arts. 19-25 under Afdeling II 'Historische bodemverontreiniging' (arisen before 29 October 1995, art. 2, 7\u00b0) and arts. 26-27 under Afdeling III 'Gemengde bodemverontreiniging'; mixed contamination is allocated to one regime under art. 27 (not quoted).",
+          "Construction relevance: a construction company or developer that owns land in Flanders (a yard, a building plot) can be the owner under 3\u00b0 when no operator or user bears the duty.",
+          "Negative scenario: where a user (for example a tenant holding a lease on the land) exists and has not been exempted under art. 12, \u00a7 1, the duty rests on the user under 2\u00b0 and not on the owner.",
+          "Exceptions checked in arts. 9, 12, 13-18, 27, 82bis-82quater, 105, 110 and 132 of the archived text; the transfer exemptions of arts. 105 and 110 were not recorded here.",
+          "Not covered here: the separate cost liability of whoever caused the contamination (art. 16; for historical contamination art. 25), the remediation duty's financing rules (arts. 13-15) and the separate investigation duties on the transfer of land (arts. 101 ff., with exemptions in arts. 105 and 110).",
+          "LR5 improvement 2026-12-11: art. 11, 3\u00b0 literally names two cases: no operator and no user, or both operator and user exempted under art. 12, \u00a7 1. The mixed case (no operator and an exempted user, or an exempted operator and no user) is not spelled out. Whether the owner then bears the duty is an interpretation the archived text does not settle; it is unknown, not a negative result, and must not be read as 'not the owner'.",
+          "LR5 improvement 2026-12-11: added DEPENDS_ON edges to the operator exemption (lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717) and the user exemption (lk-f6406e26-57ed-4de7-9fb6-701c9707a02f), both named in 3\u00b0.",
+          "LR5 improvement 2026-12-24: after the Opus initial review claude-w25-rev-b (package lp-8755acc1dd4a06d7526181a1), added the heating-oil-tank exception of art. 82quater read with art. 82ter (quoted, version from 7 April 2019), added arts. 82bis-82quater to the exceptions checked, and corrected the note on the archived chapter headings, which are in the Codex table of contents. The publisher start date was kept (see its note).",
+          "No executable rule, eligibility determination or government submission."
+        ],
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Art. 11, 3\u00b0 applies 'als de exploitant en gebruiker werden vrijgesteld van de verplichting op grond van artikel 12, \u00a7 1'; the operator exemption is recorded in the target."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Art. 11, 3\u00b0 also requires the user's exemption under art. 12, \u00a7 1, which applies to the user through its third paragraph, recorded in the target."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-23",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 9 (from 23 March 2026), the latest version start among the quoted passages; art. 11, which states this duty, is quoted from its version from 1 April 2018. Earlier versions of art. 9 and the amending decree of 27 February 2026 are not archived, so whether the quoted paragraphs of art. 9 read the same before 23 March 2026 was not verified; this date is not the start of the duty, and an earlier version may have applied before it."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-77a36117-0d2f-419c-a52a-656cd544325f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+        "kind": "exception",
+        "title": "Soil Decree art. 12, \u00a7 3 (current version from 1 January 2015; the future version, commencement unknown, keeps this wording): by derogation from the exemptions of art. 12, \u00a7\u00a7 1 and 2, the person referred to in art. 11 is still obliged to carry out the descriptive soil investigation or soil remediation if OVAM shows that a legal predecessor (rechtsvoorganger: a legal person linked by legal succession, merger, split, contribution or transfer of a universality or branch of activity, or similar) caused the contamination or that it arose while a legal predecessor had the land in operation, use or ownership",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-13bb05c1-4dc9-4261-abea-04c747b06c05"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-4861674f5752aac13d119f17",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 3. In afwijking van de bepalingen van \u00a7 1 en \u00a7 2 is de persoon, vermeld in artikel 11, alsnog verplicht het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM aantoont dat een rechtsvoorganger de bodemverontreiniging heeft veroorzaakt of dat de bodemverontreiniging tot stand gekomen is tijdens de periode dat een rechtsvoorganger de grond in exploitatie, gebruik of eigendom had."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-e287476522d8097d5552494e",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "27\u00b0 rechtsvoorganger : rechtspersoon die rechtstreeks of onrechtstreeks verbonden is met een andere rechtspersoon door wettelijke rechtsopvolging, via fusie, splitsing, met fusie of splitsing gelijkgestelde verrichtingen, inbreng of overdracht van een algemeenheid, inbreng of overdracht van een bedrijfstak, of enige gelijkaardige rechtsfiguur."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 1. De exploitant is niet verplicht om het beschrijvende bodemonderzoek of de bodemsanering uit te voeren als de OVAM op basis van het dossier van de grond of het gemotiveerd standpunt van de exploitant van oordeel is dat hij cumulatief voldoet aan de volgende voorwaarden:\n1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;\n2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij exploitant op de grond werd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-12851653f73f807507d24bea",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 2. De eigenaar is niet verplicht om het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM op basis van het dossier van de grond of het gemotiveerd standpunt van de eigenaar van oordeel is dat hij cumulatief voldoet aan de volgende voorwaarden :\n1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;\n2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij eigenaar van de grond werd;\n3\u00b0 hij was niet op de hoogte en behoorde niet op de hoogte te zijn van de bodemverontreiniging op het ogenblik dat hij eigenaar van de grond werd."
+          }
+        ],
+        "actor": {
+          "text": "The person referred to in art. 11 (operator, user or owner liable to remediate) who would otherwise be exempt under art. 12, \u00a7 1 or \u00a7 2.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Is nevertheless obliged to carry out the descriptive soil investigation or the soil remediation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "OVAM shows (aantoont) that a legal predecessor caused the soil contamination, or that the contamination arose during the period in which a legal predecessor had the land in operation, use or ownership.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "'Rechtsvoorganger' means a legal person directly or indirectly linked to another legal person by legal succession, through merger, split, operations treated as merger or split, contribution or transfer of a universality or a branch of activity, or any similar legal form.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Version dates are publisher metadata, not verified legal applicability. The current Codex version quoted here (version 1248586) is dated from 1 January 2015 with the publisher end 2999-12-31; the future version from the Codex ToekomstigeArtikelVersies list (version 1429110) carries the publisher start 3000-01-01, with the publisher metadata condition 'DateToBeDeterminedByFlemishGovernment'. Its commencement is unknown; it is not presented as current law. The authentic Belgian Official Gazette text, the amending act behind the future version and any amendment after the archive date were not read.",
+          "Version comparison: the text of art. 12, \u00a7 3 in the future version (version 1429110, passage p-dcc5634e87353ca68ec8ae67, publisher start 3000-01-01, commencement unknown) is identical to the current version (version 1248586) quoted here; the future version keeps the same wording. It is deliberately not quoted as evidence so that this record describes the current text only. The only difference found in the article is the removal of the appeal to the Flemish Government under arts. 153-155 (recorded in a separate amendment record).",
+          "The art. 2, 27\u00b0 definition is quoted from the version from 22 June 2024 (Codex 1505113); its further sentence on former water managers of unnavigable watercourses is not relevant here and not quoted.",
+          "Construction relevance: a company that took over a yard through a merger, split or transfer of a branch of activity cannot rely on the art. 12 exemption for contamination its predecessor caused or that arose during the predecessor's period, if OVAM shows this.",
+          "Negative scenario: an owner that bought the land from an unrelated seller is not linked to that seller as 'rechtsvoorganger' under art. 2, 27\u00b0 (which covers legal-person succession links), so \u00a7 3 does not apply on that ground; the burden is on OVAM to show the predecessor link.",
+          "Exceptions checked in art. 12 and arts. 105 and 110: none found to \u00a7 3 itself.",
+          "The archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging' (new soil contamination: arisen after 28 October 1995, art. 2, 6\u00b0), arts. 19-25 under Afdeling II 'Historische bodemverontreiniging' (arisen before 29 October 1995, art. 2, 7\u00b0) and arts. 26-27 under Afdeling III 'Gemengde bodemverontreiniging'; mixed contamination is allocated to one regime under art. 27 (not quoted).",
+          "LR5 improvement 2026-12-24: after the Opus initial review claude-w25-rev-b and the final review claude-20261224-lr7-dates-67, the start-date note now says that the date is that of the definition article and that art. 12, \u00a7 3 dates from 1 January 2015; the date was kept because the earlier wording of art. 2, 27\u00b0 is not archived. Corrected the note on the archived chapter headings, which are in the Codex table of contents.",
+          "No executable rule, eligibility determination or government submission."
+        ],
+        "relationships": [
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "\u00a7 3 applies 'in afwijking van de bepalingen van \u00a7 1'."
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "\u00a7 3 applies 'in afwijking van de bepalingen van \u00a7 1', which covers the user through \u00a7 1, third paragraph."
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+            "evidenceIds": [
+              "e1",
+              "e4"
+            ],
+            "note": "\u00a7 3 applies 'in afwijking van de bepalingen van ... \u00a7 2'."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-06-22",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 2 (from 22 June 2024), whose definition of legal predecessor (27\u00b0) the title restates; art. 12, \u00a7 3 is quoted from its version from 1 January 2015. Earlier versions of art. 2 and the amending decree of 17 May 2024 are not archived, so whether 27\u00b0 read the same before 22 June 2024 was not verified. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+        "kind": "obligation",
+        "title": "Soil Decree art. 11, first paragraph, 1\u00b0 (current version from 1 April 2018; the future version, commencement unknown, keeps this wording): in the cases of art. 9, the duty to carry out the descriptive soil investigation and the soil remediation of contaminated land rests first on the operator (exploitant under DABM title V) of a permit- or notification-bound installation or activity established on the land where the soil contamination arose",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-13bb05c1-4dc9-4261-abea-04c747b06c05"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-0d1572ded0d328df61e44ef8",
+            "versionId": "1329942",
+            "versionStart": "2018-04-01",
+            "versionEnd": "2999-12-31",
+            "quote": "De verplichting om in de gevallen, vermeld in artikel 9, met betrekking tot de verontreinigde gronden een beschrijvend bodemonderzoek en bodemsanering uit te voeren, rust op de volgende personen :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-0d1572ded0d328df61e44ef8",
+            "versionId": "1329942",
+            "versionStart": "2018-04-01",
+            "versionEnd": "2999-12-31",
+            "quote": "1\u00b0 als op de grond waar de bodemverontreiniging tot stand is gekomen, een inrichting of activiteit gevestigd is die vergunnings- of meldingsplichtig is krachtens titel V van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid: de exploitant, vermeld in titel V;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-274a0d517be488b80925f489",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Als er duidelijke aanwijzingen zijn dat de bodemverontreiniging de bodemsaneringsnormen overschrijdt of dreigt te overschrijden, wordt onverwijld een beschrijvend bodemonderzoek uitgevoerd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-a7dfa620d8ce06db27a9f853",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 3. Als het beschrijvend bodemonderzoek aantoont dat de bodemsaneringsnormen overschreden zijn, wordt onverwijld overgegaan tot bodemsanering."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-c131c6ea2ae4af0d11c30f14",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 5. De bepalingen van \u00a7 2 en \u00a7 4 zijn niet van toepassing op schadegevallen die conform de bepalingen van artikel 74 tot en met 82 worden behandeld."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-91b257234afbfd0f06fd8b1a",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "11\u00b0 grond waar de bodemverontreiniging tot stand kwam : grond waar een emissie plaatsvindt of heeft plaatsgevonden die rechtstreeks of onrechtstreeks de bodem heeft verontreinigd;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 1. De exploitant is niet verplicht om het beschrijvende bodemonderzoek of de bodemsanering uit te voeren als de OVAM op basis van het dossier van de grond of het gemotiveerd standpunt van de exploitant van oordeel is dat hij cumulatief voldoet aan de volgende voorwaarden:\n1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;\n2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij exploitant op de grond werd."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-91b257234afbfd0f06fd8b1a",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "6\u00b0 nieuwe bodemverontreiniging : bodemverontreiniging die tot stand gekomen is na 28 oktober 1995;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-cfc966c107c479403edefab8",
+            "versionId": "1478420",
+            "versionStart": "2024-04-15",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Bodemsanering is er bij nieuwe bodemverontreiniging op gericht om de richtwaarden voor de bodemkwaliteit te realiseren."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-dabm-decree-1995",
+            "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+            "passageId": "p-a3b8677900575155d26288ba",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "4\u00b0 exploitant: de natuurlijke persoon of rechtspersoon die een ingedeelde inrichting exploiteert of voor de rekening van wie ze wordt ge\u00ebxploiteerd;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-dabm-decree-1995",
+            "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+            "passageId": "p-a3b8677900575155d26288ba",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "5\u00b0 exploiteren: het installeren, in werking stellen, gebruiken of in stand houden van ingedeelde inrichtingen of het aanvangen en uitvoeren van ingedeelde activiteiten;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-db7e0e4a2354de8ca182a79a",
+            "versionId": "1368943",
+            "versionStart": "2019-04-07",
+            "versionEnd": "",
+            "quote": "De bodemverontreiniging, vermeld in artikel 82ter, wordt behandeld conform de procedure, vermeld in artikel 82quinquies tot en met 82decies. Als die procedure wordt gevolgd, zijn artikel 9, \u00a7 2 tot en met \u00a7 4, en artikel 19 niet van toepassing."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-4178dc85b1f1addb25eeefc2",
+            "versionId": "1368942",
+            "versionStart": "2019-04-07",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze afdeling zijn alleen van toepassing op de bodemverontreiniging waarvoor het Fonds een aanvraag tot tussenkomst in het kader van titel III van het samenwerkingsakkoord van 25 juli 2018 ontvankelijk en volledig heeft verklaard."
+          }
+        ],
+        "actor": {
+          "text": "The operator (exploitant, as referred to in title V of the decree of 5 April 1995 on general provisions on environmental policy, DABM) of an installation or activity that is subject to a permit or notification duty under that title and is established on the land where the soil contamination arose. Under the archived DABM (art. 5.1.1, 4\u00b0 and 5\u00b0, version from 3 November 2026) the exploitant is the natural or legal person who operates a classified installation or for whose account it is operated, and operating includes starting and carrying out classified activities.",
+          "evidenceIds": [
+            "e2",
+            "e10",
+            "e11"
+          ]
+        },
+        "action": {
+          "text": "Bears the duty to carry out a descriptive soil investigation (beschrijvend bodemonderzoek) and soil remediation (bodemsanering) with regard to the contaminated land.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only in the cases referred to in art. 9: a descriptive soil investigation is carried out when there are clear indications that the soil contamination exceeds or threatens to exceed the soil remediation standards, and remediation follows when the investigation shows that those standards are exceeded.",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "The installation or activity must be established on the land where the contamination arose, defined as land where an emission takes or took place that directly or indirectly contaminated the soil.",
+            "evidenceIds": [
+              "e2",
+              "e6"
+            ]
+          },
+          {
+            "text": "Art. 10, \u00a7 1 sets the remediation aim for new soil contamination (arisen after 28 October 1995); historical contamination is handled under art. 22 (separate records).",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The operator is not obliged where OVAM, on the basis of the land's file or the operator's reasoned position, finds that it cumulatively did not cause the contamination itself and that the contamination arose before it became operator on the land (art. 12, \u00a7 1; separate record), subject to art. 12, \u00a7 3.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "Art. 9, \u00a7\u00a7 2 and 4 do not apply to damage cases (schadegevallen) handled under arts. 74 to 82; how this affects the art. 11 duty in such a case was not determined.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Heating-oil-tank contamination registered with the Fund: soil contamination for which the Fund has declared an application for intervention under title III of the cooperation agreement of 25 July 2018 admissible and complete (art. 82ter) is handled under the procedure of arts. 82quinquies to 82decies, and when that procedure is followed art. 9, \u00a7\u00a7 2 to 4 do not apply (art. 82quater). Because this duty of the operator exists only 'in de gevallen, vermeld in artikel 9', it does not then arise from art. 9 for that contamination. The Fund procedure itself is not described here (separate record lk-2cae53a1-2916-4255-b7c3-27f0249fe348).",
+            "evidenceIds": [
+              "e12",
+              "e13",
+              "e1"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Art. 9 requires the investigation and the remediation 'onverwijld' (without delay); OVAM may set a term under art. 11, second paragraph (separate record).",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Version dates are publisher metadata, not verified legal applicability. The current Codex version quoted here (version 1329942) is dated from 1 April 2018 with the publisher end 2999-12-31; the future version from the Codex ToekomstigeArtikelVersies list (version 1429109) carries the publisher start 3000-01-01, with the publisher metadata condition 'DateToBeDeterminedByFlemishGovernment'. Its commencement is unknown; it is not presented as current law. The authentic Belgian Official Gazette text, the amending act behind the future version and any amendment after the archive date were not read.",
+          "Version comparison: the text of art. 11, first paragraph in the future version (version 1429109, passage p-b922d947a552bccd23824377, publisher start 3000-01-01, commencement unknown) is identical to the current version (version 1329942) quoted here; the future version keeps the first paragraph word for word. It is deliberately not quoted as evidence so that this record describes the current text only. The only difference found in the article is the removal of the appeal to the Flemish Government under arts. 153-155 (recorded in a separate amendment record).",
+          "The archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging' (new soil contamination: arisen after 28 October 1995, art. 2, 6\u00b0), arts. 19-25 under Afdeling II 'Historische bodemverontreiniging' (arisen before 29 October 1995, art. 2, 7\u00b0) and arts. 26-27 under Afdeling III 'Gemengde bodemverontreiniging'; mixed contamination is allocated to one regime under art. 27 (not quoted).",
+          "Construction relevance and its limit: a construction or field-service company is concerned most clearly where it operates a permit- or notification-bound installation or activity on its own yard or depot, holds a lease or other real or personal right on land, or owns land. A contractor that itself carries out a permit- or notification-bound classified installation or activity on a client's land may be its operator (see the DABM line below; whether it is 'gevestigd' there is unknown). Whether a contractor that only carries out works on a client's land is a 'gebruiker' (art. 2, 17\u00b0) is not settled by the archived text and is treated as unknown.",
+          "Negative scenario: on land where no permit- or notification-bound installation or activity is established, there is no operator under 1\u00b0, and the duty passes to the user (2\u00b0) or owner (3\u00b0) of the land (separate records). Contamination established to have arisen before 29 October 1995 is historical and falls under arts. 19-23, not art. 11.",
+          "Exceptions checked in arts. 9, 12, 13-18, 27, 82bis-82quater, 105, 110 and 132 of the archived text: besides art. 9, \u00a7 5 and art. 12, \u00a7 1 (with \u00a7 3), the transfer rules of arts. 105 and 110 set separate exemptions for transferors, not recorded here.",
+          "Not covered here: the separate cost liability of whoever caused the contamination (art. 16; for historical contamination art. 25), the remediation duty's financing rules (arts. 13-15) and the separate investigation duties on the transfer of land (arts. 101 ff., with exemptions in arts. 105 and 110).",
+          "LR5 improvement 2026-12-11: the DABM definition was read in the archive (flemish-dabm-decree-1995, art. 5.1.1, passage p-a3b8677900575155d26288ba; only the version from 3 November 2026 is archived, so whether earlier versions read the same is unverified). In title V the exploitant is the natural or legal person who operates a classified installation or for whose account it is operated (4\u00b0), and 'exploiteren' includes starting and carrying out classified activities (5\u00b0); temporary installations and activities linked to a construction site (at most one year) are those the Flemish Government designates (11\u00b0). So a contractor that itself carries out a permit- or notification-bound classified installation or activity on a client's land may be its operator, not only a possible user. Which of a contractor's site activities are classified (the classification list, indelingslijst, was not read) and whether a temporary site installation or activity is 'gevestigd' on the land where the contamination arose within the meaning of this provision are not settled by the archived text and remain unknown.",
+          "LR5 improvement 2026-12-24: after the Opus initial review claude-w25-rev-b (package lp-8755acc1dd4a06d7526181a1), added the heating-oil-tank exception of art. 82quater read with art. 82ter (quoted, version from 7 April 2019), added arts. 82bis-82quater to the exceptions checked, and corrected the note on the archived chapter headings, which are in the Codex table of contents. The publisher start date was kept (see its note).",
+          "No executable rule, eligibility determination or government submission."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-11-03",
+            "evidenceIds": [
+              "e10",
+              "e11"
+            ],
+            "note": "Start of the archived version of DABM art. 5.1.1 (from 3 November 2026; the only archived version), the latest version start among the quoted passages; art. 11, which states this duty, is quoted from its version from 1 April 2018 and art. 9 from its version from 23 March 2026. This date is not the start of the operator's duty. Art. 20 of the archived DABM amending decree of 10 July 2026 replaces only art. 5.1.1, 13\u00b0, not the quoted 4\u00b0 and 5\u00b0, but whether that decree produced the version from 3 November 2026 and how 4\u00b0 and 5\u00b0 read earlier were not verified; earlier versions of art. 9 and of art. 5.1.1 are not archived. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-95361508-c4d5-4fef-b39f-4655f36c9f81": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-95361508-c4d5-4fef-b39f-4655f36c9f81",
+        "kind": "deadline",
+        "title": "Soil Decree art. 80 (version from 23 February 2017) with art. 76, \u00a7 2 (version from 1 January 2015) and art. 74 (version from 12 February 2018): for a soil damage incident reported to the competent authority within thirty days and whose effective treatment lasts at most one hundred and eighty days, the person designated in art. 80 carries out the treatment measures without delay under a soil remediation expert, at the latest within one hundred and eighty days after notification of the authority's decision",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-e0a77223d209270043cc2432",
+            "versionId": "1248621",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "\u00a7 2. De bevoegde overheid kan een schadegeval vaststellen, een uitspraak doen over de aanpak van een schadegeval en maatregelen tot behandeling van bodemverontreiniging bij schadegevallen opleggen. De bevoegde overheid deelt haar beslissing binnen dertig dagen na ontvangst van de melding mee aan de personen, vermeld in artikel 80, voor zover deze door haar gekend zijn."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-e0a77223d209270043cc2432",
+            "versionId": "1248621",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "De maatregelen tot behandeling van de bodemverontreiniging worden uiterlijk binnen honderdtachtig dagen na de kennisgeving van de beslissing, vermeld in het eerste lid, uitgevoerd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-fc73c9266de8d92c73dd1553",
+            "versionId": "1256774",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "De verplichting om onder leiding van een bodemsaneringsdeskundige de maatregelen tot behandeling van bodemverontreiniging bij schadegevallen onverwijld uit te voeren, rust op de volgende persoon :"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-fc73c9266de8d92c73dd1553",
+            "versionId": "1256774",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "1\u00b0 de exploitant, vermeld in titel V van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid, als op de grond waar de bodemverontreiniging tot stand is gekomen een inrichting of activiteit gevestigd is die vergunnings- of meldingsplichtig is krachtens titel V;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-fc73c9266de8d92c73dd1553",
+            "versionId": "1256774",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "2\u00b0 bij gebrek aan een exploitant : de gebruiker van de grond waar de bodemverontreiniging tot stand kwam;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-fc73c9266de8d92c73dd1553",
+            "versionId": "1256774",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "3\u00b0 bij gebrek aan een exploitant en gebruiker : de eigenaar van de grond waar de bodemverontreiniging tot stand kwam."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-9be3b495b3658523159c337e",
+            "versionId": "1329939",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "De termijnen verstrijken om middernacht van de laatste dag. Als de laatste dag een zaterdag, zondag of wettelijke feestdag is, verloopt de termijn de eerstvolgende werkdag."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-6948cb17a7411ef3dba1ca7b",
+            "versionId": "1329960",
+            "versionStart": "2018-02-12",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze afdeling zijn enkel van toepassing op schadegevallen die gemeld worden bij de bevoegde overheid binnen een termijn van dertig dagen nadat ze zich hebben voorgedaan en waarbij de effectieve behandeling van de bodemverontreiniging maximaal honderdtachtig dagen duurt."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-be7f725ed00e69461b7791f8",
+            "versionId": "1256772",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "De bevoegde overheid in het kader van deze afdeling is de OVAM als het schadegeval gebeurt op :"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-be7f725ed00e69461b7791f8",
+            "versionId": "1256772",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "In alle andere gevallen is de bevoegde overheid de burgemeester van de gemeente waar het schadegeval gebeurt."
+          }
+        ],
+        "actor": {
+          "text": "Responsible person under Article 80: qualifying operator, failing that the user, failing both the owner",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Execute the soil contamination treatment measures under the direction of a soil remediation expert without delay.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Arts. 74 to 82 apply only to damage incidents reported to the competent authority within thirty days after they occurred and whose effective treatment of the soil contamination lasts at most one hundred and eighty days (art. 74). For an incident outside this scope this record does not apply; art. 9, \u00a7 5 disapplies art. 9, \u00a7\u00a7 2 and 4 only for incidents handled under arts. 74 to 82 (lk-0b160003-b110-4e16-8016-000000004f51).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "The competent authority establishes a damage incident and imposes treatment measures under Article 76 paragraph 2.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "The competent authority is OVAM where the incident occurs on land owned or managed by a municipality, autonomous municipal company or intermunicipal association, on land with a first-class installation or activity under DABM title V, or on land where a descriptive soil investigation or soil remediation is being carried out; in all other cases it is the mayor of the municipality where the incident occurs (art. 75).",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Carry out treatment without delay; the outer deadline is 180 days after notification of the authority's decision.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Subject to a contrary provision, apply Article 4 paragraph 1 deadline expiry at midnight, extended to the next working day if the last day is a Saturday, Sunday or statutory public holiday.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Codex versions read: art. 76 (version 1248621, publisher start 2015-01-01), art. 80 (version 1256774, from 2017-02-23), art. 74 (version 1329960, from 2018-02-12), art. 75 (version 1256772, from 2017-02-23) and art. 4 (version 1329939, from 2019-04-01), each without an end date. The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "LR5 improvement 2026-12-24: after the Opus initial reviews claude-w25-rev-a and claude-w25-rev-b and the final review claude-20261224-lr7-dates-67, added the scope condition of art. 74 and the competent authority of art. 75 (both quoted), named the articles and versions in the title and dropped the 'draft reading' wording. The definition of schadegeval (art. 2, 26\u00b0) is held in lk-0b160003-b110-4e16-8016-000000004f51 and not quoted here. Art. 76, \u00a7 2, second paragraph (art. 9, \u00a7\u00a7 2 and 4 do not apply once the authority has established the damage incident) is not restated here.",
+          "The authority's separate 30-day notification duty under Article 76 paragraph 2 remains distinct; this proposition does not assert that duty as the actor's obligation. Apply Article 4 paragraph 1 notification-method-specific starting rules and any contrary provisions before computing a date. Article 76 paragraph 1 immediate incident reporting is separate."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2019-04-01",
+            "evidenceIds": [
+              "e7"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 4 (from 1 April 2019), quoted for the computation of the deadline, the latest version start among the quoted passages; art. 80 dates from 23 February 2017, art. 74 from 12 February 2018 and art. 76 from 1 January 2015. Earlier versions of art. 4 and the amending act behind the 2019 version are not archived, so whether the quoted \u00a7 1 read the same before 1 April 2019 was not verified. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+        "kind": "exception",
+        "title": "Soil Decree art. 12, \u00a7 1, first and second paragraphs (current version from 1 January 2015; the future version, commencement unknown, keeps this wording): the operator is not obliged to carry out the descriptive soil investigation or soil remediation of new soil contamination if OVAM, on the basis of the land's file or the operator's reasoned position, finds that the operator cumulatively did not cause the contamination itself and that it arose before the operator became operator on the land; where this holds for part of the contamination, the operator is exempted for that part",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-13bb05c1-4dc9-4261-abea-04c747b06c05"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 1. De exploitant is niet verplicht om het beschrijvende bodemonderzoek of de bodemsanering uit te voeren als de OVAM op basis van het dossier van de grond of het gemotiveerd standpunt van de exploitant van oordeel is dat hij cumulatief voldoet aan de volgende voorwaarden:\n1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;\n2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij exploitant op de grond werd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "Als de OVAM op basis van het dossier of het standpunt van oordeel is dat de exploitant voor een deel van de bodemverontreiniging cumulatief voldoet aan de voorwaarden, vermeld in het eerste lid, wordt de exploitant voor dat deel van de bodemverontreiniging vrijgesteld van de saneringsplicht."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-4861674f5752aac13d119f17",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 3. In afwijking van de bepalingen van \u00a7 1 en \u00a7 2 is de persoon, vermeld in artikel 11, alsnog verplicht het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM aantoont dat een rechtsvoorganger de bodemverontreiniging heeft veroorzaakt of dat de bodemverontreiniging tot stand gekomen is tijdens de periode dat een rechtsvoorganger de grond in exploitatie, gebruik of eigendom had."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-0d1572ded0d328df61e44ef8",
+            "versionId": "1329942",
+            "versionStart": "2018-04-01",
+            "versionEnd": "2999-12-31",
+            "quote": "bij gebrek aan een exploitant, of als de exploitant werd vrijgesteld van de verplichting op grond van artikel 12, \u00a7 1 : de gebruiker van de grond waar de bodemverontreiniging tot stand kwam."
+          }
+        ],
+        "actor": {
+          "text": "The operator (exploitant) referred to in art. 11, first paragraph, 1\u00b0.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Is not obliged to carry out the descriptive soil investigation or the soil remediation (exempted from the remediation duty).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "OVAM so finds on the basis of the land's file (dossier van de grond) or the operator's reasoned position (gemotiveerd standpunt).",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Both conditions are met cumulatively: (1\u00b0) the operator did not cause the soil contamination itself, and (2\u00b0) the contamination arose before the moment the operator became operator on the land.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Where OVAM finds the conditions met for part of the contamination only, the operator is exempted for that part.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 12, \u00a7 3: the operator is nevertheless obliged if OVAM shows that a legal predecessor (rechtsvoorganger) caused the contamination or that it arose while a legal predecessor had the land in operation, use or ownership (separate record).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Version dates are publisher metadata, not verified legal applicability. The current Codex version quoted here (version 1248586) is dated from 1 January 2015 with the publisher end 2999-12-31; the future version from the Codex ToekomstigeArtikelVersies list (version 1429110) carries the publisher start 3000-01-01, with the publisher metadata condition 'DateToBeDeterminedByFlemishGovernment'. Its commencement is unknown; it is not presented as current law. The authentic Belgian Official Gazette text, the amending act behind the future version and any amendment after the archive date were not read.",
+          "Version comparison: the text of art. 12, \u00a7 1 in the future version (version 1429110, passage p-f1af77cb8f3329521a605975, publisher start 3000-01-01, commencement unknown) is identical to the current version (version 1248586) quoted here; the future version keeps the same wording. It is deliberately not quoted as evidence so that this record describes the current text only. The only difference found in the article is the removal of the appeal to the Flemish Government under arts. 153-155 (recorded in a separate amendment record).",
+          "When the operator is exempted, the duty passes to the user and then the owner under art. 11, first paragraph, 2\u00b0 and 3\u00b0.",
+          "Procedure (not part of this record): the reasoned position must reach OVAM within 90 days after receipt of OVAM's letter pointing out the duty, on pain of inadmissibility (VLAREBO art. 51, lk-cb31ffc5-6c15-4aed-9752-5e14fdc95920, unreviewed); art. 12, \u00a7 5 lets the Flemish Government set the handling, transferability and lapse of the exemption, which VLAREBO implements in part (not re-read here). Art. 16, \u00a7 3 limits certain ownership- or custody-based liability of a person meeting the art. 12, \u00a7 1 or \u00a7 2 conditions; not recorded here.",
+          "Negative scenario: an operator whose own activity on the land caused the contamination, or who was already operator when it arose, does not meet the cumulative conditions and remains obliged.",
+          "Exceptions checked in arts. 11, 12 (\u00a7\u00a7 3-5), 16, 105 and 110: only \u00a7 3 derogates from the exemption itself.",
+          "The archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging' (new soil contamination: arisen after 28 October 1995, art. 2, 6\u00b0), arts. 19-25 under Afdeling II 'Historische bodemverontreiniging' (arisen before 29 October 1995, art. 2, 7\u00b0) and arts. 26-27 under Afdeling III 'Gemengde bodemverontreiniging'; mixed contamination is allocated to one regime under art. 27 (not quoted).",
+          "Construction relevance and its limit: a construction or field-service company is concerned most clearly where it operates a permit- or notification-bound installation or activity on its own yard or depot, holds a lease or other real or personal right on land, or owns land. Whether a contractor that only carries out works on a client's land is a 'gebruiker' (art. 2, 17\u00b0) is not settled by the archived text and is treated as unknown.",
+          "LR5 improvement 2026-12-24: after the Opus initial review claude-w25-rev-b and the final review claude-20261224-lr7-dates-68, the start date now follows art. 12 (version from 1 January 2015), every quotation of which states the exemption; the later art. 11 version was cited only for context. Corrected the note on the archived chapter headings, which are in the Codex table of contents.",
+          "No executable rule, eligibility determination or government submission."
+        ],
+        "relationships": [
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+            "evidenceIds": [
+              "e1",
+              "e4"
+            ],
+            "note": "Art. 11, 2\u00b0 names exemption 'op grond van artikel 12, \u00a7 1' of the operator that lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3 records as primarily liable."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2015-01-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 12 (from 1 January 2015), which states this exemption. Art. 11 (version from 1 April 2018) is quoted only to show where the duty passes; it does not date the exemption. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-da6c82f9-9a21-4419-bb85-14a427d6982b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+        "kind": "obligation",
+        "title": "Soil Decree art. 11, first paragraph, 2\u00b0 (current version from 1 April 2018; the future version, commencement unknown, keeps this wording): where there is no operator, or the operator was exempted under art. 12, \u00a7 1, the duty to carry out the descriptive soil investigation and soil remediation of new soil contamination rests on the user (gebruiker) of the land where the contamination arose; where the operator is exempted for part of the contamination, the user's duty covers that part",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-13bb05c1-4dc9-4261-abea-04c747b06c05"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-0d1572ded0d328df61e44ef8",
+            "versionId": "1329942",
+            "versionStart": "2018-04-01",
+            "versionEnd": "2999-12-31",
+            "quote": "De verplichting om in de gevallen, vermeld in artikel 9, met betrekking tot de verontreinigde gronden een beschrijvend bodemonderzoek en bodemsanering uit te voeren, rust op de volgende personen :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-0d1572ded0d328df61e44ef8",
+            "versionId": "1329942",
+            "versionStart": "2018-04-01",
+            "versionEnd": "2999-12-31",
+            "quote": "2\u00b0 bij gebrek aan een exploitant, of als de exploitant werd vrijgesteld van de verplichting op grond van artikel 12, \u00a7 1 : de gebruiker van de grond waar de bodemverontreiniging tot stand kwam. Als de exploitant vrijgesteld is van de saneringsplicht voor een deel van de bodemverontreiniging, rust de saneringsplicht van de gebruiker op dat deel van de bodemverontreiniging;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-738557e9295bff3d017b7c6b",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "17\u00b0 gebruiker :\na) natuurlijke of rechtspersoon die titularis is van een zakelijk of persoonlijk recht op een grond, met uitzondering van de eigenaar;\nb) vereniging van mede-eigenaars in het kader van een onroerend geheel dat valt onder het stelsel van gedwongen mede-eigendom, vermeld in artikel 3.84 van het Burgerlijk Wetboek;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "De bepalingen van het eerste en tweede lid zijn van overeenkomstige toepassing op de gebruiker."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-274a0d517be488b80925f489",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Als er duidelijke aanwijzingen zijn dat de bodemverontreiniging de bodemsaneringsnormen overschrijdt of dreigt te overschrijden, wordt onverwijld een beschrijvend bodemonderzoek uitgevoerd."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-a7dfa620d8ce06db27a9f853",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 3. Als het beschrijvend bodemonderzoek aantoont dat de bodemsaneringsnormen overschreden zijn, wordt onverwijld overgegaan tot bodemsanering."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-c131c6ea2ae4af0d11c30f14",
+            "versionId": "1540453",
+            "versionStart": "2026-03-23",
+            "versionEnd": "",
+            "quote": "\u00a7 5. De bepalingen van \u00a7 2 en \u00a7 4 zijn niet van toepassing op schadegevallen die conform de bepalingen van artikel 74 tot en met 82 worden behandeld."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-db7e0e4a2354de8ca182a79a",
+            "versionId": "1368943",
+            "versionStart": "2019-04-07",
+            "versionEnd": "",
+            "quote": "De bodemverontreiniging, vermeld in artikel 82ter, wordt behandeld conform de procedure, vermeld in artikel 82quinquies tot en met 82decies. Als die procedure wordt gevolgd, zijn artikel 9, \u00a7 2 tot en met \u00a7 4, en artikel 19 niet van toepassing."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-4178dc85b1f1addb25eeefc2",
+            "versionId": "1368942",
+            "versionStart": "2019-04-07",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze afdeling zijn alleen van toepassing op de bodemverontreiniging waarvoor het Fonds een aanvraag tot tussenkomst in het kader van titel III van het samenwerkingsakkoord van 25 juli 2018 ontvankelijk en volledig heeft verklaard."
+          }
+        ],
+        "actor": {
+          "text": "The user (gebruiker) of the land where the soil contamination arose: a natural or legal person holding a real or personal right on the land, other than the owner, or an association of co-owners under forced co-ownership (art. 2, 17\u00b0).",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Bears the duty to carry out the descriptive soil investigation and soil remediation of the contaminated land in the cases of art. 9.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only where there is no operator (exploitant under 1\u00b0) or the operator was exempted from the duty under art. 12, \u00a7 1.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Where the operator is exempted for part of the contamination, the user's duty rests on that part.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Only in the cases of art. 9 (clear indications that remediation standards are or threaten to be exceeded; remediation where the investigation shows they are exceeded).",
+            "evidenceIds": [
+              "e1",
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The user is itself exempt where OVAM finds that the conditions of art. 12, \u00a7 1 are met cumulatively for the user (not caused by it; arose before it became user), applied mutatis mutandis (separate record), subject to art. 12, \u00a7 3.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Art. 9, \u00a7\u00a7 2 and 4 do not apply to damage cases handled under arts. 74 to 82.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "Heating-oil-tank contamination registered with the Fund: soil contamination for which the Fund has declared an application for intervention under title III of the cooperation agreement of 25 July 2018 admissible and complete (art. 82ter) is handled under the procedure of arts. 82quinquies to 82decies, and when that procedure is followed art. 9, \u00a7\u00a7 2 to 4 do not apply (art. 82quater). Because this duty of the user exists only 'in de gevallen, vermeld in artikel 9', it does not then arise from art. 9 for that contamination. The Fund procedure itself is not described here (separate record lk-2cae53a1-2916-4255-b7c3-27f0249fe348).",
+            "evidenceIds": [
+              "e8",
+              "e9",
+              "e1"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Art. 9 requires the investigation and remediation without delay ('onverwijld').",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Version dates are publisher metadata, not verified legal applicability. The current Codex version quoted here (version 1329942) is dated from 1 April 2018 with the publisher end 2999-12-31; the future version from the Codex ToekomstigeArtikelVersies list (version 1429109) carries the publisher start 3000-01-01, with the publisher metadata condition 'DateToBeDeterminedByFlemishGovernment'. Its commencement is unknown; it is not presented as current law. The authentic Belgian Official Gazette text, the amending act behind the future version and any amendment after the archive date were not read.",
+          "Version comparison: the text of art. 11, first paragraph, 2\u00b0 in the future version (version 1429109, passage p-b922d947a552bccd23824377, publisher start 3000-01-01, commencement unknown) is identical to the current version (version 1329942) quoted here; the future version keeps the same wording. It is deliberately not quoted as evidence so that this record describes the current text only. The only difference found in the article is the removal of the appeal to the Flemish Government under arts. 153-155 (recorded in a separate amendment record).",
+          "The archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging' (new soil contamination: arisen after 28 October 1995, art. 2, 6\u00b0), arts. 19-25 under Afdeling II 'Historische bodemverontreiniging' (arisen before 29 October 1995, art. 2, 7\u00b0) and arts. 26-27 under Afdeling III 'Gemengde bodemverontreiniging'; mixed contamination is allocated to one regime under art. 27 (not quoted).",
+          "Construction relevance and its limit: a construction or field-service company is concerned most clearly where it operates a permit- or notification-bound installation or activity on its own yard or depot, holds a lease or other real or personal right on land, or owns land. Whether a contractor that only carries out works on a client's land is a 'gebruiker' (art. 2, 17\u00b0) is not settled by the archived text and is treated as unknown.",
+          "Negative scenario: where an operator of a permit- or notification-bound installation is established on the land and has not been exempted under art. 12, \u00a7 1, the duty rests on that operator (1\u00b0) and not on the user; a tenant of a yard where such an operator is present is then not the person under 2\u00b0.",
+          "Exceptions checked in arts. 9, 12, 13-18, 27, 82bis-82quater, 105, 110 and 132 of the archived text; the transfer exemptions of arts. 105 and 110 were not recorded here.",
+          "Not covered here: the separate cost liability of whoever caused the contamination (art. 16; for historical contamination art. 25), the remediation duty's financing rules (arts. 13-15) and the separate investigation duties on the transfer of land (arts. 101 ff., with exemptions in arts. 105 and 110).",
+          "LR5 improvement 2026-12-11: added a DEPENDS_ON edge to the operator exemption (lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717), which 2\u00b0 names as one of its two triggers. No edge to the operator duty (lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3): 2\u00b0 turns on the absence of an operator, a fact, not on that record's content.",
+          "LR5 improvement 2026-12-24: after the Opus initial review claude-w25-rev-b (package lp-8755acc1dd4a06d7526181a1), added the heating-oil-tank exception of art. 82quater read with art. 82ter (quoted, version from 7 April 2019), added arts. 82bis-82quater to the exceptions checked, and corrected the note on the archived chapter headings, which are in the Codex table of contents. The publisher start date was kept (see its note).",
+          "No executable rule, eligibility determination or government submission."
+        ],
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Art. 11, 2\u00b0 shifts the duty to the user 'als de exploitant werd vrijgesteld van de verplichting op grond van artikel 12, \u00a7 1', the operator exemption recorded in the target."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-23",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 9 (from 23 March 2026), the latest version start among the quoted passages; art. 11, which states this duty, is quoted from its version from 1 April 2018. Earlier versions of art. 9 and the amending decree of 27 February 2026 are not archived, so whether the quoted paragraphs of art. 9 read the same before 23 March 2026 was not verified; this date is not the start of the duty, and an earlier version may have applied before it."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+        "kind": "exception",
+        "title": "Soil Decree art. 12, \u00a7 2 (current version from 1 January 2015; the future version, commencement unknown, keeps this wording): the owner is not obliged to carry out the descriptive soil investigation or soil remediation of new soil contamination if OVAM, on the basis of the land's file or the owner's reasoned position, finds that the owner cumulatively did not cause the contamination, that it arose before the owner became owner, and that the owner did not know and ought not to have known of it on becoming owner; partial exemption for part of the contamination",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-13bb05c1-4dc9-4261-abea-04c747b06c05"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-12851653f73f807507d24bea",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 2. De eigenaar is niet verplicht om het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM op basis van het dossier van de grond of het gemotiveerd standpunt van de eigenaar van oordeel is dat hij cumulatief voldoet aan de volgende voorwaarden :\n1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;\n2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij eigenaar van de grond werd;\n3\u00b0 hij was niet op de hoogte en behoorde niet op de hoogte te zijn van de bodemverontreiniging op het ogenblik dat hij eigenaar van de grond werd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-12851653f73f807507d24bea",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "Als de OVAM op basis van het dossier of het standpunt van oordeel is dat de eigenaar voor een deel van de bodemverontreiniging cumulatief voldoet aan de voorwaarden, vermeld in het eerste lid, wordt de eigenaar voor dat deel van de bodemverontreiniging vrijgesteld van de saneringsplicht."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-12851653f73f807507d24bea",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "4\u00b0 ..."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-4861674f5752aac13d119f17",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 3. In afwijking van de bepalingen van \u00a7 1 en \u00a7 2 is de persoon, vermeld in artikel 11, alsnog verplicht het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM aantoont dat een rechtsvoorganger de bodemverontreiniging heeft veroorzaakt of dat de bodemverontreiniging tot stand gekomen is tijdens de periode dat een rechtsvoorganger de grond in exploitatie, gebruik of eigendom had."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-a8969f1c5ffec58f557c8391",
+            "versionId": "1356479",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Bij de beoordeling van het feit of de eigenaar al dan niet op de hoogte was of op de hoogte behoorde te zijn van de bodemverontreiniging op het ogenblik van de verwerving, vermeld in artikel 12, \u00a7 2, 3\u00b0, en artikel 23, \u00a7 2, 3\u00b0, van het Bodemdecreet, wordt in het bijzonder rekening gehouden met de volgende elementen :"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-a8969f1c5ffec58f557c8391",
+            "versionId": "1356479",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "3\u00b0 de hoedanigheid van de eigenaar;\n4\u00b0 de ervaring of beroepskennis van de eigenaar;"
+          }
+        ],
+        "actor": {
+          "text": "The owner (eigenaar) referred to in art. 11, first paragraph, 3\u00b0.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Is not obliged to carry out the descriptive soil investigation or the soil remediation when OVAM so finds.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "OVAM so finds on the basis of the land's file or the owner's reasoned position.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "All three conditions are met cumulatively: (1\u00b0) the owner did not cause the contamination itself; (2\u00b0) it arose before the owner became owner of the land; (3\u00b0) the owner did not know and ought not to have known of the contamination when becoming owner. Point 4\u00b0 is shown as '...' (no text).",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "Where the conditions are met for part of the contamination, the owner is exempted for that part.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "In assessing condition 3\u00b0, VLAREBO art. 50 (version from 1 April 2019) lists elements to take into account in particular, among them the owner's capacity and the owner's experience or professional knowledge.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 12, \u00a7 3: the owner is nevertheless obliged if OVAM shows that a legal predecessor caused the contamination or that it arose while a legal predecessor had the land in operation, use or ownership (separate record).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Version dates are publisher metadata, not verified legal applicability. The current Codex version quoted here (version 1248586) is dated from 1 January 2015 with the publisher end 2999-12-31; the future version from the Codex ToekomstigeArtikelVersies list (version 1429110) carries the publisher start 3000-01-01, with the publisher metadata condition 'DateToBeDeterminedByFlemishGovernment'. Its commencement is unknown; it is not presented as current law. The authentic Belgian Official Gazette text, the amending act behind the future version and any amendment after the archive date were not read.",
+          "Version comparison: the text of art. 12, \u00a7 2 in the future version (version 1429110, passage p-d93c40f6af05e1eb8a4f2ccb, publisher start 3000-01-01, commencement unknown) is identical to the current version (version 1248586) quoted here; the future version keeps the same wording. It is deliberately not quoted as evidence so that this record describes the current text only. The only difference found in the article is the removal of the appeal to the Flemish Government under arts. 153-155 (recorded in a separate amendment record).",
+          "VLAREBO art. 50 (Codex 1356479, version from 1 April 2019) is quoted only in part; its other elements (time of acquisition, statements in the deed, nature and perceptibility of the contamination, nature of the installation, prior knowledge, documents, acquisition of a risk land without an orienting soil investigation) were read but not restated. That a construction company's professional knowledge may weigh against it under element 4\u00b0 is an inference, not a finding of the text.",
+          "Negative scenario: an owner that bought land knowing of the contamination (or ought to have known, for example from the deed) does not meet condition 3\u00b0 and is not exempt under \u00a7 2.",
+          "Exceptions checked in arts. 11, 12 (\u00a7\u00a7 3-5), 16, 105 and 110: only \u00a7 3 derogates from the exemption itself.",
+          "Procedure: VLAREBO art. 51 (90 days after OVAM's letter, lk-cb31ffc5-6c15-4aed-9752-5e14fdc95920, unreviewed).",
+          "The archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging' (new soil contamination: arisen after 28 October 1995, art. 2, 6\u00b0), arts. 19-25 under Afdeling II 'Historische bodemverontreiniging' (arisen before 29 October 1995, art. 2, 7\u00b0) and arts. 26-27 under Afdeling III 'Gemengde bodemverontreiniging'; mixed contamination is allocated to one regime under art. 27 (not quoted).",
+          "LR5 improvement 2026-12-24: after the Opus initial review claude-w25-rev-b and the final review claude-20261224-lr7-dates-68, the start-date note now says that the date is that of VLAREBO art. 50 and that art. 12, \u00a7 2 dates from 1 January 2015; corrected the note on the archived chapter headings, which are in the Codex table of contents.",
+          "No executable rule, eligibility determination or government submission."
+        ],
+        "relationships": [
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Art. 12, \u00a7 2 states the owner 'is niet verplicht' to carry out the investigation or remediation that lk-638cdfd5-38c0-48f0-b926-6177de8d51e8 places on the owner."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2019-04-01",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of VLAREBO art. 50 (from 1 April 2019), quoted in a condition for the assessment of 3\u00b0; art. 12, \u00a7 2 itself is quoted from its version from 1 January 2015. Earlier versions of VLAREBO art. 50 and the amending act behind the 2019 version are not archived, so whether the quoted elements applied before 1 April 2019 was not verified. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+        "kind": "exception",
+        "title": "Soil Decree art. 12, \u00a7 1, third paragraph (current version from 1 January 2015; the future version, commencement unknown, keeps this wording): the operator's exemption rules apply mutatis mutandis to the user, so the user is not obliged to carry out the descriptive soil investigation or soil remediation of new soil contamination if OVAM finds that the user cumulatively did not cause it and that it arose before the user became user, with partial exemption for part of the contamination",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-13bb05c1-4dc9-4261-abea-04c747b06c05"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "De bepalingen van het eerste en tweede lid zijn van overeenkomstige toepassing op de gebruiker."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 1. De exploitant is niet verplicht om het beschrijvende bodemonderzoek of de bodemsanering uit te voeren als de OVAM op basis van het dossier van de grond of het gemotiveerd standpunt van de exploitant van oordeel is dat hij cumulatief voldoet aan de volgende voorwaarden:\n1\u00b0 hij heeft de bodemverontreiniging niet zelf veroorzaakt;\n2\u00b0 de bodemverontreiniging is tot stand gekomen voor het tijdstip waarop hij exploitant op de grond werd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3f70e56047fefa3b9914aa1d",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "Als de OVAM op basis van het dossier of het standpunt van oordeel is dat de exploitant voor een deel van de bodemverontreiniging cumulatief voldoet aan de voorwaarden, vermeld in het eerste lid, wordt de exploitant voor dat deel van de bodemverontreiniging vrijgesteld van de saneringsplicht."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-4861674f5752aac13d119f17",
+            "versionId": "1248586",
+            "versionStart": "2015-01-01",
+            "versionEnd": "2999-12-31",
+            "quote": "\u00a7 3. In afwijking van de bepalingen van \u00a7 1 en \u00a7 2 is de persoon, vermeld in artikel 11, alsnog verplicht het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM aantoont dat een rechtsvoorganger de bodemverontreiniging heeft veroorzaakt of dat de bodemverontreiniging tot stand gekomen is tijdens de periode dat een rechtsvoorganger de grond in exploitatie, gebruik of eigendom had."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-0d1572ded0d328df61e44ef8",
+            "versionId": "1329942",
+            "versionStart": "2018-04-01",
+            "versionEnd": "2999-12-31",
+            "quote": "3\u00b0 bij gebrek aan een exploitant en gebruiker, of als de exploitant en gebruiker werden vrijgesteld van de verplichting op grond van artikel 12, \u00a7 1 : de eigenaar van de grond waar de bodemverontreiniging tot stand kwam. Als de exploitant en de gebruiker vrijgesteld zijn van de saneringsplicht voor een deel van de bodemverontreiniging, rust de saneringsplicht van de eigenaar op dat deel van de bodemverontreiniging."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-738557e9295bff3d017b7c6b",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "17\u00b0 gebruiker :\na) natuurlijke of rechtspersoon die titularis is van een zakelijk of persoonlijk recht op een grond, met uitzondering van de eigenaar;\nb) vereniging van mede-eigenaars in het kader van een onroerend geheel dat valt onder het stelsel van gedwongen mede-eigendom, vermeld in artikel 3.84 van het Burgerlijk Wetboek;"
+          }
+        ],
+        "actor": {
+          "text": "The user (gebruiker, art. 2, 17\u00b0) referred to in art. 11, first paragraph, 2\u00b0.",
+          "evidenceIds": [
+            "e1",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Is not obliged to carry out the descriptive soil investigation or the soil remediation when OVAM so finds.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applied mutatis mutandis to the user: OVAM finds, on the basis of the land's file or the user's reasoned position, that the user cumulatively did not cause the contamination itself and that it arose before the user became user of the land. The text of \u00a7 1 says 'exploitant'; reading it as 'gebruiker' follows from the 'overeenkomstige toepassing' in the third paragraph.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Where the conditions are met for part of the contamination, the user is exempted for that part.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 12, \u00a7 3: the user is nevertheless obliged if OVAM shows that a legal predecessor caused the contamination or that it arose while a legal predecessor had the land in operation, use or ownership (separate record).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Version dates are publisher metadata, not verified legal applicability. The current Codex version quoted here (version 1248586) is dated from 1 January 2015 with the publisher end 2999-12-31; the future version from the Codex ToekomstigeArtikelVersies list (version 1429110) carries the publisher start 3000-01-01, with the publisher metadata condition 'DateToBeDeterminedByFlemishGovernment'. Its commencement is unknown; it is not presented as current law. The authentic Belgian Official Gazette text, the amending act behind the future version and any amendment after the archive date were not read.",
+          "Version comparison: the text of art. 12, \u00a7 1, third paragraph in the future version (version 1429110, passage p-f1af77cb8f3329521a605975, publisher start 3000-01-01, commencement unknown) is identical to the current version (version 1248586) quoted here; the future version keeps the same wording. It is deliberately not quoted as evidence so that this record describes the current text only. The only difference found in the article is the removal of the appeal to the Flemish Government under arts. 153-155 (recorded in a separate amendment record).",
+          "When the operator and the user are both exempted, the duty passes to the owner under art. 11, first paragraph, 3\u00b0.",
+          "Procedure: VLAREBO art. 51 (90 days after OVAM's letter, lk-cb31ffc5-6c15-4aed-9752-5e14fdc95920, unreviewed).",
+          "Negative scenario: a company leasing a yard that itself spilled fuel there after taking up the lease caused the contamination and is not exempt as user.",
+          "Exceptions checked in arts. 11, 12 (\u00a7\u00a7 3-5), 16, 105 and 110: only \u00a7 3 derogates from the exemption itself.",
+          "The archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging' (new soil contamination: arisen after 28 October 1995, art. 2, 6\u00b0), arts. 19-25 under Afdeling II 'Historische bodemverontreiniging' (arisen before 29 October 1995, art. 2, 7\u00b0) and arts. 26-27 under Afdeling III 'Gemengde bodemverontreiniging'; mixed contamination is allocated to one regime under art. 27 (not quoted).",
+          "Construction relevance and its limit: a construction or field-service company is concerned most clearly where it operates a permit- or notification-bound installation or activity on its own yard or depot, holds a lease or other real or personal right on land, or owns land. Whether a contractor that only carries out works on a client's land is a 'gebruiker' (art. 2, 17\u00b0) is not settled by the archived text and is treated as unknown.",
+          "LR5 improvement 2026-12-24: after the Opus initial review claude-w25-rev-b and the final review claude-20261224-lr7-dates-68, the start-date note now says that the date is that of the definition article and that art. 12 dates from 1 January 2015; corrected the note on the archived chapter headings, which are in the Codex table of contents.",
+          "No executable rule, eligibility determination or government submission."
+        ],
+        "relationships": [
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ],
+            "note": "Art. 11, 3\u00b0 refers to the user being exempted 'op grond van artikel 12, \u00a7 1', which applies to the user through \u00a7 1, third paragraph."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-06-22",
+            "evidenceIds": [
+              "e6"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 2 (from 22 June 2024), whose definition of user (17\u00b0) the actor uses; art. 12, \u00a7 1, third paragraph, which states this exemption, is quoted from its version from 1 January 2015. Earlier versions of art. 2 and the amending decree of 17 May 2024 are not archived, so whether 17\u00b0 read the same before 22 June 2024 was not verified. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    }
+  },
+  "baseCommit": "ba81ddb462418f36425f6d9206d509839e15198b",
+  "createdAt": "2026-12-24T13:14:11Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
