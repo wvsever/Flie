@@ -1,0 +1,812 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-133af7c10493d811b8c6162c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:13Z",
+  "completedAt": "2026-12-24T20:26:50Z",
+  "assigned": [
+    "lk-412d894f-cb25-4ef8-962b-2ed92f30262d",
+    "lk-4164935e-71d2-41ff-a5f6-f3d8518bcb1f",
+    "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
+    "lk-553b0ce3-5ec0-4172-9992-f0d113488c79",
+    "lk-7744aaaf-b632-45fc-9a44-7bb043f1da3f",
+    "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
+    "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+    "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+    "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+    "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-412d894f-cb25-4ef8-962b-2ed92f30262d",
+      "inputSha256": "5db1ea68a51e920bbe92495f8a13e432719d68fc7c267a5b3e8e46b41559fc51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says what counts as 'energy-intensive' is not defined in this article; art. 1, 4° and 5° of the same ministerial decree define energy-intensive storage and production of plant products (products such as potatoes, carrots, onions, chicory and mushrooms requiring a constant temperature).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 1, 4° and 5° (passage p-58cdedbb6a1e4cc97a292646) as the definitions of the two room types.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Arts. 58 to 60 of the same decree impose, by derogation from the EPB requirements, the annex X ventilation requirements on new, renovated or converted buildings for energy-intensive production, storage or primary treatment of plant products and on pig and poultry stables; the record should note that the art. 53 room exemption operates alongside these building-level requirements and that their interplay is not settled by the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation naming arts. 58 to 60 and stating that art. 53 exempts the listed rooms while those articles keep annex X ventilation requirements for such buildings.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex X of the Energiebesluit (ventilation requirements): not archived as readable text."
+      ],
+      "attestation": {
+        "propositionSha256": "5db1ea68a51e920bbe92495f8a13e432719d68fc7c267a5b3e8e46b41559fc51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to EPB works on agricultural or horticultural buildings with animal rooms or energy-intensive plant storage/production rooms in Flanders, which a construction company may build.",
+        "blind": true
+      },
+      "notes": "Art. 53 (version from 1 January 2019) checked in the archived consolidation; wording matches."
+    },
+    {
+      "propositionId": "lk-4164935e-71d2-41ff-a5f6-f3d8518bcb1f",
+      "inputSha256": "0fcd5df99062ced5cf4cb327849a1f4682099409e47bfe56b727c14de0dd657b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5680c40449517491008b475c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e23a9b7c-6acb-4efa-9fc8-eb5bcc39dbca": "3832ff9b8e4fc3a0657dad274b10efa0a050a1690664f768f47c136f757a13af"
+      },
+      "attestation": {
+        "propositionSha256": "0fcd5df99062ced5cf4cb327849a1f4682099409e47bfe56b727c14de0dd657b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or solar company is concerned only when it acts as project executor of a participation project in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 6.7.4 § 2: the list duty is the tenth paragraph (the participation agreement is the ninth, matching the cross-references). Electronic-form duty in art. 6.7.1. Art. 6.7.9 holds the public-organisation counterpart. Compared with the archived Codex consolidation of the Energiebesluit valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07): the cited article versions are unchanged there."
+    },
+    {
+      "propositionId": "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
+      "inputSha256": "8e8467c2e896d4b29f942515e8942b70b25e8ef3990cb2cbbaca029b4a035f67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The renovation obligations rest on the owner, the superficiary (opstalhouder) or the long leaseholder (erfpachter) under arts. 9.3.3 and 9.3.6 of the Energiebesluit; the actor names only the owner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "proposedCorrection": "Name the owner, opstalhouder or erfpachter of the temporary movable construction as actor.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae631de0c04b79e0bda4e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eefd681904ae816f391b5ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8e8467c2e896d4b29f942515e8942b70b25e8ef3990cb2cbbaca029b4a035f67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may own movable site cabins or containers subject to a qualifying transfer in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 93/1 (version from 18 November 2024) and enabling arts. 9.3.2 and 9.3.5 (versions from 1 September 2026) checked; the 2019 citation slip is correctly bounded. Compared with the archived Codex consolidation of the Energiebesluit valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07): the cited article versions are unchanged there."
+    },
+    {
+      "propositionId": "lk-553b0ce3-5ec0-4172-9992-f0d113488c79",
+      "inputSha256": "235c536ead97331ce0845f3dcd41b81802b7029110a31a84fd566d15f5ca5370",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b28d5435feab53c7135a586f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a080ea8daa2cd7883ff72ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e580de52bb43d6603ed4e92b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5ada0b4e6a08d5a7ebf0ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d1fdd4892b6b8aa632da3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61be4bfadad17f9efc2c2ba0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a497dee3e2f4db84997af8d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "235c536ead97331ce0845f3dcd41b81802b7029110a31a84fd566d15f5ca5370",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company is or employs a recognised EPB reporter in Flanders.",
+        "blind": true
+      },
+      "notes": "Arts. 11, 12, 13, 14 and 15 of the ministerial decree read in the archived consolidation; hours, carry-over and distance-learning conditions match."
+    },
+    {
+      "propositionId": "lk-7744aaaf-b632-45fc-9a44-7bb043f1da3f",
+      "inputSha256": "4354c6ae363285c9b5725d623526a8f02f131b067f9a799e54f99959681ba41c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-26f26026c7d22257dbd15979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43fbc8b3e5e09fe4e6911dd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40607af5463f5b64e9cedba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8695e5cedf1d316d766af8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95dc99b46995205b12f443dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-397e078a91d393f898d43184",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d6f527c3205d18e8011f534",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4354c6ae363285c9b5725d623526a8f02f131b067f9a799e54f99959681ba41c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a renovation company employs a recognised energy expert type A in Flanders.",
+        "blind": true
+      },
+      "notes": "Arts. 29 to 33 read; 2025 and 2026 hours, exemption in the certificate year and counting activities match."
+    },
+    {
+      "propositionId": "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
+      "inputSha256": "e61ed290a915412cd5faac52df0584fdc380cf904bad1928bfd50eafe7d804ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cd8986e39e69cf8f96d9bad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea710ca3a7ed2eac07b4f4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c513345c6251cedab046f276",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7789b74068464c27b073368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd3bb0c56b72dfd753577538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f0b638e9bafb0b6ca4932b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d096a16b7f2b6783bf1268",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c38358fa4a3118c20ab83a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-539e54c965100e1ee9e818a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-609c5fecdcdda20b1f09fc52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83dcc83e0af96a036511cedf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3d9a55f22243775d9f06ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-886b53ddda773f4987b49279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 18/4 part IX.2 (flemish-epb-annex-18-4-ventilation-gazette): text layer unreadable; its amendment from 1 July 2026 is not archived. The claim is bounded accordingly."
+      ],
+      "attestation": {
+        "propositionSha256": "e61ed290a915412cd5faac52df0584fdc380cf904bad1928bfd50eafe7d804ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation contractors in Flanders install the ventilation provisions on which the higher premium amount depends.",
+        "blind": true
+      },
+      "notes": "Ministerial decree of 25 February 2026 art. 4 (from 1 March 2026) and Energiebesluit art. 6.4.1/1/4 § 2 (the minister's power is the sixth paragraph), § 5 and art. 12.3.39 checked. Compared with the archived Codex consolidation of the Energiebesluit valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07): the cited article versions are unchanged there."
+    },
+    {
+      "propositionId": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+      "inputSha256": "7c1bc7604a449640d411fa1bd9fd8a8831b7705b5c388599ea8f6104f084eb54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title names no instrument or article and the record joins two parallel provisions with different addressees: art. 6.7.5 § 1 (buildings of art. 6.7.2, over 1 GWh) and art. 6.7.10 § 1 (public organisations, art. 6.7.7), with the enabling and lapse rules of Energiedecreet art. 7.7.3 § 1. The texts are identical, so the rule is not misstated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e10"],
+          "proposedCorrection": "Retitle with Energiedecreet art. 7.7.3 § 1 and Energiebesluit arts. 6.7.5 § 1 and 6.7.10 § 1, and state the two addressee groups in the actor.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66a0edf05becc1915f8f41a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deda41d559a8b5b6a7f0934b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b2e2bc79c2d47c91312df3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e19caa951e6b012c020bda2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829ed911f692bebcb705ef0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94ef88f7259fac125f3fa6fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede52e90e3340a2fd650a4f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-853e4a6fec33740ad3118db2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5680c40449517491008b475c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7c1bc7604a449640d411fa1bd9fd8a8831b7705b5c388599ea8f6104f084eb54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that own large-consumption buildings, and roofing or demolition contractors whose signed offer is the evidence, are concerned in Flanders.",
+        "blind": true
+      },
+      "notes": "Energiedecreet art. 7.7.3 § 1 (version from 21 March 2026) and Energiebesluit arts. 6.7.5 and 6.7.10 (versions from 16 April 2026) checked; the appeal suspends the five-year period itself (first paragraph, fifth sentence) as well as the two- and three-year periods. Compared with the archived Codex consolidation of the Energiebesluit valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07): the cited article versions are unchanged there."
+    },
+    {
+      "propositionId": "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+      "inputSha256": "960742d9c6d1fda1e6db30a45d4bca56ee0dd18ce654db720fa7e9703669d04c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independent thresholds of Energiebesluit art. 9.3.1: the 5% renewable share of § 4 for large non-residential units forming a building transferred as a whole, and the date-dependent minimum labels of § 2, second paragraph, b) for small units in buildings not transferred as a whole or not fully non-residential; they have different addressees, triggers and measures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into one record for § 4 (5% renewable share, deeds from 1 January 2023, § 5 existing-EPC exception) and one record for § 2, second paragraph, b) (labels D 2023, C 2028, C 2035, B 2040, A 2045), each with the § 3 option where relevant; keep the guidance as context only.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "960742d9c6d1fda1e6db30a45d4bca56ee0dd18ce654db720fa7e9703669d04c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies acquiring or transferring non-residential buildings in Flanders are owners under art. 9.3.3.",
+        "blind": true
+      },
+      "notes": "Statutory values checked against art. 9.3.1 (version from 1 September 2026): the § 4 5% share and the § 2 b) labels are stated correctly; guidance is correctly marked as not law. flemish-nonresidential-renovation-obligation, flemish-nonresidential-energy-guidance and flemish-renovation-obligation-circular-omg-veka-2022-1 are agency guidance (INSTRUCTION) and were read only as context, not as law. Compared with the archived Codex consolidation of the Energiebesluit valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07): the cited article versions are unchanged there."
+    },
+    {
+      "propositionId": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+      "inputSha256": "8aa5e706849cef820c503d95a2752554a52c279e1e23d8a7054a2dafb845a94e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three demolition exemptions attached to three different duties (art. 9.2.6/2 continuous EPC for large units from 2024, 2025 or 2026; art. 9.2.6/3 label E for large units from 2030, 2028 for public users; art. 9.2.7/3 labels for small units from 2030), plus commentary on transfer duties and the art. 9.3.2 renovation exemption. The notification deadline runs from the start of each duty, so the record cannot state one operative deadline; the art. 9.2.6/3 exemption is already held in lk-25e7344b-1f73-48fa-a24c-fd4d617273ec.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10", "e13"],
+          "proposedCorrection": "Split into one exemption record per article (9.2.6/2 and 9.2.7/3; for 9.2.6/3 rely on or link to lk-25e7344b), each tied to the start date of its duty; move the transfer-duty and art. 9.3.2 comparisons out to their own records or limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699d0fa4901312a54e95c50f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9c53cbccebb173cf83853ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8aa5e706849cef820c503d95a2752554a52c279e1e23d8a7054a2dafb845a94e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and demolition companies owning non-residential units scheduled for demolition in Flanders are concerned.",
+        "blind": true
+      },
+      "notes": "Arts. 9.2.6/2 (version from 7 September 2023), 9.2.6/3 and 9.2.7/3 (versions from 5 July 2024) read; the conditions and five-year proof term are stated correctly and the guidance six-year statement is correctly rejected. flemish-nonresidential-renovation-obligation, flemish-nonresidential-energy-guidance and flemish-renovation-obligation-circular-omg-veka-2022-1 are agency guidance (INSTRUCTION) and were read only as context, not as law. Compared with the archived Codex consolidation of the Energiebesluit valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07): the cited article versions are unchanged there."
+    },
+    {
+      "propositionId": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "inputSha256": "c843a8ebbc44a17f5c3d941ba7b73a1dc2aa8b7f1262fba9351b248b81a0df8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title leads with the Vlaanderen guidance page; the rule rests on Energiedecreet art. 11.1/1.2 and Energiebesluit art. 9.4.1, which the content quotes correctly, so the binding text should lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retitle as 'Energiedecreet art. 11.1/1.2 (version from 21 March 2026) with Energiebesluit art. 9.4.1 (version from 10 July 2026): ...' and keep the guidance as context.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c703115fa52a9af372800f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c843a8ebbc44a17f5c3d941ba7b73a1dc2aa8b7f1262fba9351b248b81a0df8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC and building contractors in Flanders and companies owning non-residential buildings with such systems are concerned.",
+        "blind": true
+      },
+      "notes": "Energiedecreet art. 11.1/1.2 and Energiebesluit art. 9.4.1 read; thresholds, dates, capabilities, single-installation exemption and duty holder match. flemish-nonresidential-renovation-obligation, flemish-nonresidential-energy-guidance and flemish-renovation-obligation-circular-omg-veka-2022-1 are agency guidance (INSTRUCTION) and were read only as context, not as law. Compared with the archived Codex consolidation of the Energiebesluit valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07): the cited article versions are unchanged there."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.6,
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e"
+    }
+  ]
+}

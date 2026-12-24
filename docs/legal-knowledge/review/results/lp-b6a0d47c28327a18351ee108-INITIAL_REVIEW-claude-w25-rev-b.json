@@ -1,0 +1,977 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b6a0d47c28327a18351ee108",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:12Z",
+  "completedAt": "2026-12-24T20:25:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    }
+  ],
+  "assigned": [
+    "lk-1d897d7e-b2bf-4d66-9b14-70064b7985dd",
+    "lk-2d802860-702a-4e76-97a7-696803d08197",
+    "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+    "lk-4160b06e-7988-43dd-a4b5-86e905631c13",
+    "lk-489c04b5-e517-4cd7-a846-e29697b65566",
+    "lk-539fb210-c6d8-4956-a3f0-921d3d10f745",
+    "lk-969239e1-8e6c-4c6d-b8e3-3c53999f33ae",
+    "lk-ebb0a008-8d96-4223-866c-79e67f86cb91",
+    "lk-f5315db3-619f-4536-af95-9863d78ce906",
+    "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d897d7e-b2bf-4d66-9b14-70064b7985dd",
+      "inputSha256": "39448effff9c9259d64b261a349b74e6b3b682f09dbd2f299a1696e71b6a96a6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record combines the trigger scope of the residential obligation, several statutory exceptions (Energiedecreet art. 11.2/2.1 para 1), several guidance-only exclusions (usufruct or bare ownership alone, share deals, lease extension, branch of activity) and the continuity of a running obligation after inheritance; these are separate rules with different authority, and continuity, merger and the co-owner exceptions are already stated from the binding text in lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e8", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into (a) the binding residential trigger from Energiebesluit art. 9.3.4 first paragraph and Energiedecreet art. 11.2/2.1 para 1 (sale, exchange, gift or contribution to a legal person in full ownership; establishing or transferring a building lease or long lease); (b) one record per guidance-only exclusion, labelled as VEKA guidance; drop the continuity and statutory co-owner exceptions here and rely on lk-37c6c3a9.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The structured exceptions follow the guidance page and omit binding exceptions that apply to residential buildings: sale, exchange or gift between spouses or legal cohabitants of part of a building where both keep their main residence, expropriation via the federal acquisition committee or the VLABEL property service (art. 11.2/2.1 para 1), and in Energiebesluit art. 9.3.5 (from 1 September 2026) demolition within six years, protected heritage and a building lease or long lease on the roof. Guidance-only exclusions sit in the same array as statutory ones without marking which is law; the limitation alone does not fix the structured fields.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e6", "e11"],
+          "proposedCorrection": "Add the omitted statutory exceptions with evidence from p-1efe61c28f2d8c5a7b11cbe0 and p-3d78a705446151c2c4ea14da (or link the records stating them) and mark each guidance-only exclusion as the agency reading, not law.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "\"Every notarial transfer of full ownership\" is wider than the closed statutory list; from 1 September 2026 the Energiebesluit (arts. 43-47 of the decree of 29 May 2026) replaced \"notariele overdracht\" with \"verkoop, ruil, schenking of inbreng in een rechtspersoon\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Word the trigger as the closed list of the instrument.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiedecreet art. 11.2/2.1 para 1, version 1540861 from 2026-09-01, read in full"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.4, version 1546005 from 2026-09-01, read in full"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.5, version 1546006 from 2026-09-01, read in full"
+        }
+      ],
+      "unreadSources": [
+        "flemish-renovation-obligation-circular-omg-veka-2022-1: only the bundled passages were read, not the whole circular"
+      ],
+      "attestation": {
+        "propositionSha256": "39448effff9c9259d64b261a349b74e6b3b682f09dbd2f299a1696e71b6a96a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The renovation obligation and its ancillary duties rest on owners, transferors, holders of real rights and notaries in Flanders, not on the construction company as such; relevant only as client context.",
+        "blind": true
+      },
+      "notes": "Binding text read: Energiedecreet art. 11.2/2.1 (version from 2026-09-01) and Energiebesluit arts. 9.3.4-9.3.6 (versions from 2026-09-01; no future versions archived)."
+    },
+    {
+      "propositionId": "lk-2d802860-702a-4e76-97a7-696803d08197",
+      "inputSha256": "3ce2d81a2c6e76e94da8663ad5366b8188cc959adfaaf30630236a0ab1ca8706",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": ["lk-c5af2f61-6be1-4376-878e-21772141d5a0"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "True duplicate: the fine power and the new term of Energiedecreet art. 13.4.9/1 para 1 (version from 13 June 2024) are already stated from the binding text in the ACTIVE record lk-c5af2f61-6be1-4376-878e-21772141d5a0; this record restates the same rule from the residential guidance page.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "MERGE into lk-c5af2f61-6be1-4376-878e-21772141d5a0 (keep it), carrying over to it the binding amounts per building unit (500 to 200,000 euro non-residential, 500 to 5000 euro residential, repeat maximum 10,000 euro residential, repetition until compliance) with evidence from p-ff5763e6b81d210559a1a562.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The six-years-without-EPC trigger is the page's wording; the article ties the fine to VEKA finding that the requirements under art. 11.2/2.1 were not respected, with the procedure of art. 13.4.8 (para 2). These are administrative fines, so the Criminal Code Book I art. 78 multiplier does not apply.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State the binding condition and keep the page wording as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd6f01cf80e41036f8b8a44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b21fe7f91539dd10aba46014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5763e6b81d210559a1a562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6aa9115e9b0b8acc9f73d64f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3ce2d81a2c6e76e94da8663ad5366b8188cc959adfaaf30630236a0ab1ca8706",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The renovation obligation and its ancillary duties rest on owners, transferors, holders of real rights and notaries in Flanders, not on the construction company as such; relevant only as client context.",
+        "blind": true
+      },
+      "notes": "Energiedecreet art. 13.4.9/1 read in full; single archived version, no future version."
+    },
+    {
+      "propositionId": "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+      "inputSha256": "72892085cd1fd3f66f4e9efd605f4c72bd21f8c0526153613f7705d488deec14",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The target label D is stated for every new owner since 1 January 2023 with no deed-date boundary. Energiebesluit art. 9.3.4 in force (version from 1 September 2026; the archive holds no future version) sets label D only for deeds from 1 January 2023 and label C for deeds from 1 January 2028 (then B/A for houses and C/B/A for apartments from 2035, 2040 and 2045); the abolition of that path is only announced. Read as is, the record gives the wrong target for deeds from 2028.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Limit the label D statement to authentic deeds from 1 January 2023 to 31 December 2027 and state that, under the instrument in force, deeds from 1 January 2028 have target label C (link lk-969239e1 for the announcement).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "That six years also applies to running transfers and the approval date of 12 December 2025 come only from the guidance page; the amending decree is not archived, so the transitional application to terms that began under five years remains UNKNOWN in binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Mark the running-terms statement as guidance and the transitional rule as not verified.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The binding exceptions to the new-EPC duty (valid EPC at the deed already meeting the label, art. 9.3.4 last paragraph) and the duty on each of several owners (art. 9.3.6) are only in the limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add them as structured conditions with evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bba655b0097d1c45c42cadb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0839ea832fcea1d7cb933ae0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd6f01cf80e41036f8b8a44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.4, version 1546005 from 2026-09-01, read in full"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.6, version 1454301 from 2022-09-01"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiedecreet art. 11.2/2.1 para 1, version 1540861 from 2026-09-01, read in full"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 12 December 2025 amending the Energiebesluit (five-to-six-year change and any transitional rule for running terms): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "72892085cd1fd3f66f4e9efd605f4c72bd21f8c0526153613f7705d488deec14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The renovation obligation and its ancillary duties rest on owners, transferors, holders of real rights and notaries in Flanders, not on the construction company as such; relevant only as client context.",
+        "blind": true
+      },
+      "notes": "Arts. 9.3.4 and 9.3.6 Energiebesluit and art. 11.2/2.1 Energiedecreet read in full; the decree of 29 May 2026 (arts. 43-47, in force 1 September 2026) only changed the trigger wording."
+    },
+    {
+      "propositionId": "lk-4160b06e-7988-43dd-a4b5-86e905631c13",
+      "inputSha256": "aabe8be9bdfdc0eece146af9bd2a7a7e00e4eee81f51341a58584f963c28352a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record combines the non-residential trigger (Energiebesluit art. 9.3.1 para 1), the duty holders (art. 9.3.3), four separate exemptions in art. 9.3.2 (demolition, heritage, roof lease, ministerial power), the ministerial exemption (MD art. 93/1), the continuity, merger and expropriation rules of Energiedecreet art. 11.2/2.1 para 1, and several guidance-only exclusions. These are distinct rules from three instruments and overlap ACTIVE records lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4 (art. 9.3.1 para 1), lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8 (art. 11.2/2.1 para 1) and lk-425dea07-2cdc-4e37-bb59-b524f500fe57 (MD art. 93/1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e20", "e21", "e22", "e23", "e24", "e27", "e28"],
+          "proposedCorrection": "Split into: the art. 9.3.2 exemptions (one record, or one per paragraph); the guidance-only exclusions labelled as VEKA guidance or the circular; and drop the parts already covered by lk-0e7f7f50, lk-37c6c3a9 and lk-425dea07, linking them instead.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind \"definition\" does not fit a record of triggers and exemptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use exception for the exemption successors.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd898b843bd279c5965ecddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae631de0c04b79e0bda4e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eefd681904ae816f391b5ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.5, version 1546006 from 2026-09-01, read in full"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "aabe8be9bdfdc0eece146af9bd2a7a7e00e4eee81f51341a58584f963c28352a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The renovation obligation and its ancillary duties rest on owners, transferors, holders of real rights and notaries in Flanders, not on the construction company as such; relevant only as client context.",
+        "blind": false
+      },
+      "notes": "Not blind: listed in knownReviewExposure. Law verified independently against arts. 9.3.1-9.3.3 and 9.3.7 Energiebesluit, art. 11.2/2.1 Energiedecreet and MD art. 93/1."
+    },
+    {
+      "propositionId": "lk-489c04b5-e517-4cd7-a846-e29697b65566",
+      "inputSha256": "78ea416dd9e32867700fbdcc11b69945a5b8916b2e29c551eb2be79190290f09",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": ["lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "True duplicate: the advertising, private-agreement and authentic-deed mentions are stated from the binding text of Energiedecreet art. 11.2/2.1 para 2 (version from 1 September 2026) in the ACTIVE record lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90; this record restates them from the guidance page.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "MERGE into lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90 (keep it).",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor and title limit the advertising duty to residential buildings with label E or F, following the page; art. 11.2/2.1 para 2 is not limited by label and applies to every sale, exchange, gift, contribution in full ownership or building/long lease of a residential or non-residential building. The structured fields therefore narrow the binding duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Do not carry the label limit into the kept record; if kept at all, state it as the agency's reading.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The tenant remark is a non-normative explanation, not an exception to the disclosure duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Drop it or move it to a limitation.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiedecreet art. 11.2/2.1 para 2, version 1540861 from 2026-09-01, read in full"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "78ea416dd9e32867700fbdcc11b69945a5b8916b2e29c551eb2be79190290f09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The renovation obligation and its ancillary duties rest on owners, transferors, holders of real rights and notaries in Flanders, not on the construction company as such; relevant only as client context.",
+        "blind": true
+      },
+      "notes": "Energiedecreet art. 11.2/2.1 para 2 read in full."
+    },
+    {
+      "propositionId": "lk-539fb210-c6d8-4956-a3f0-921d3d10f745",
+      "inputSha256": "09f8c27eb920dd3f0b8fc7a66a77d25009aa90c3250d6541fc2bacf9c3380276",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record states the separate criteria of four premium categories (roof or attic floor, cavity wall, inner and outer wall, floor; Energiebesluit art. 6.4.1/1 para 1, 1-5, and Besluit Vlaamse Codex Wonen art. 5.189 para 2), the related-works condition of art. 5.189 para 3 and a list of excluded works. The detailed MVP rules per category are already in separate records from the ministerial decree of 25 February 2026 (lk-6f77973c-2efe-4c90-be0d-a0bf3676c999, lk-0f5b23f0-24a4-4c08-944e-728af591c98f, lk-012b15f9-cddc-447a-9c40-0af7eb26eb04).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9", "e10", "e12", "e15", "e21", "e22", "e23", "e24"],
+          "proposedCorrection": "Split per category of work, citing the binding criterion first (art. 6.4.1/1 para 1 and art. 5.189 paras 2-3) and the sheet as guidance, and link the ministerial-decree records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action presents stating the technical data (area, brand and type, lambda and Rd values, cavity width) on the quote or invoice as part of what the contractor does; the sheet heads that list \"TECHNISCHE INFO STERK AANGERADEN OM TE VERMELDEN OP DE OFFERTE/FACTUUR\", a recommendation, not a requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e20"],
+          "proposedCorrection": "State the technical data as recommended by the agency sheet, not as a duty.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "In the version from 1 January 2026 the premium rows of art. 6.4.1/1 cover applications up to 28 February 2026; for MVP applications from 1 March 2026 the binding link is art. 5.189 para 2 (criteria \"door of krachtens\" art. 6.4.1/1). The limitation says so but the quantity reads as if art. 6.4.1/1 itself governs MVP.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21", "e26"],
+          "proposedCorrection": "Cite art. 5.189 para 2 as the operative provision for MVP.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Besluit Vlaamse Codex Wonen art. 5.189 para 3, version from 2026-01-01"
+        }
+      ],
+      "unreadSources": ["STS 71-1 (cavity wall filling specification): not archived"],
+      "attestation": {
+        "propositionSha256": "09f8c27eb920dd3f0b8fc7a66a77d25009aa90c3250d6541fc2bacf9c3380276",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The criteria decide whether insulation works a Flemish construction contractor places count for the client's Mijn VerbouwPremie or VerbouwLening.",
+        "blind": true
+      },
+      "notes": "Art. 6.4.1/1 (version from 2026-01-01, no future version archived) and art. 5.189 paras 1-3 Besluit Vlaamse Codex Wonen read."
+    },
+    {
+      "propositionId": "lk-969239e1-8e6c-4c6d-b8e3-3c53999f33ae",
+      "inputSha256": "689c843078607c4ab3efac9c54bc694e38ac5bb48588250368e6201cbb0c6318",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two unrelated statements are joined: the coalition-agreement announcement on the label path of the renovation obligation (Energiebesluit art. 9.3.4) and the separate minimum energy standard for rented homes from 1 January 2030 in housing-quality law, with a different actor (landlord) and instrument.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into a record on the art. 9.3.4 label path (binding text first: C from 2028, then B/A; abolition only announced) and a record on the 2030 rental standard limited to UNKNOWN until the Vlaamse Codex Wonen provision is archived and read.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title leads with the announcement; under D-047877e9 the instrument in force (art. 9.3.4, version from 1 September 2026, no future version archived) is the default and should lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Lead with the binding label path and state the abolition as an announcement.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bba655b0097d1c45c42cadb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0839ea832fcea1d7cb933ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.4, version 1546005 from 2026-09-01, read in full"
+        }
+      ],
+      "unreadSources": [
+        "Vlaamse Codex Wonen van 2021 (decree) provisions on the minimum energy standard for rented homes from 2030: not archived or not read"
+      ],
+      "attestation": {
+        "propositionSha256": "689c843078607c4ab3efac9c54bc694e38ac5bb48588250368e6201cbb0c6318",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The renovation obligation and its ancillary duties rest on owners, transferors, holders of real rights and notaries in Flanders, not on the construction company as such; relevant only as client context.",
+        "blind": true
+      },
+      "notes": "Art. 9.3.4 read in full."
+    },
+    {
+      "propositionId": "lk-ebb0a008-8d96-4223-866c-79e67f86cb91",
+      "inputSha256": "6894916f91536c40a91973adb9cbf8a7503333fffe794958faa519fdd971b003",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Four separate deadlines inserted into four different Energiebesluit articles for different premiums (art. 6.4.1/1/4 payment request, art. 6.4.1/1/5 invoice window, art. 6.4.1/3 request deadline, art. 12.3.8 transitional 27-month window) are joined in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record per amended article.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states all four rules as if current. In the archived Energiebesluit art. 12.3.8 (from 1 July 2025) and art. 6.4.1/3 (from 1 January 2026) have no text, art. 6.4.1/1/5 covers only investments invoiced to 31 December 2024, and art. 6.4.1/1/4 (version from 1 January 2026) now requires an EPC dated by 31 December 2025 and adds para 5: premiums under the application procedure as in force on 1 January 2025 can be applied for until 30 June 2026. The record does not mention that cut-off and frames the rules as current only in a limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Mark each successor as the 2022 wording with its end or repeal date; for art. 6.4.1/1/4 add the 30 June 2026 cut-off from para 5 of the version in force.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3cf81c80075861fa8b37649b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dec4f426eea355038b59452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dda06e328736e0f20ec97cec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db2f3bea7950706818ca601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2c4b16bdbb1d0b19149b207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b8243bc8adc8a568eddf2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21339a0f505b75968765ccb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d317152e7839fe62291aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f5ed7b4cbfc92756f8c29b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 6.4.1/1/4 para 1, version 1536094 from 2026-01-01"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 6.4.1/1/4 para 5, version 1536094"
+        },
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 6.4.1/1/5, version 1454224 from 2022-09-10"
+        },
+        {
+          "passageId": "p-b5346c4a2ca5b12fada143bb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 12.3.8, version 1527413 from 2025-07-01 (no text)"
+        },
+        {
+          "passageId": "p-5f2f75c60ef4b257fa83f0a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 6.4.1/3, version 1536371 from 2026-01-01 (no text)"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6894916f91536c40a91973adb9cbf8a7503333fffe794958faa519fdd971b003",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The deadlines bind premium applicants (investors), not the construction company as such.",
+        "blind": true
+      },
+      "notes": "Current Energiebesluit versions of the four amended articles read."
+    },
+    {
+      "propositionId": "lk-f5315db3-619f-4536-af95-9863d78ce906",
+      "inputSha256": "c133c1786ed37ba86ff26ac356771d879fcf0dbd11a2d3f259e6525269633bbc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three separate rules are joined: enforcement and the fine of Energiedecreet art. 13.4.9/1 (already stated from the binding text in lk-c5af2f61-6be1-4376-878e-21772141d5a0), the publicity and deed mentions of art. 11.2/2.1 para 2 (already in lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90), and a guidance-only shell-lease rule for tenants who install cooling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "Merge the fine part into lk-c5af2f61 and the disclosure part into lk-0b4e14e1; keep only the shell-lease tenant statement as a separate guidance-only record, limited as the agency reading.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The publicity duty is limited to buildings with label F or worse, following the page; art. 11.2/2.1 para 2 (version from 1 September 2026) is not limited by label.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Do not carry the label limit as law.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says art. 11.2/2.1 was not read; it is archived (flemish-energy-decree-2009, version from 1 September 2026) and holds the disclosure duties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed14a6eac1d42ff9215f7963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0c55c26db7aed05cd9b23a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b21fe7f91539dd10aba46014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5763e6b81d210559a1a562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6aa9115e9b0b8acc9f73d64f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiedecreet art. 11.2/2.1 para 2, version 1540861 from 2026-09-01, read in full"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c133c1786ed37ba86ff26ac356771d879fcf0dbd11a2d3f259e6525269633bbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The renovation obligation and its ancillary duties rest on owners, transferors, holders of real rights and notaries in Flanders, not on the construction company as such; relevant only as client context.",
+        "blind": false
+      },
+      "notes": "Not blind: listed in knownReviewExposure. Law verified independently against arts. 13.4.9/1 and 11.2/2.1 Energiedecreet. Administrative fine; Criminal Code art. 78 not applicable."
+    },
+    {
+      "propositionId": "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714",
+      "inputSha256": "5d0c721734f2e2efc9c8a191a8888c8ee4c8cd309ab2da931b5451d536b68efc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Unrelated rules are joined: exemptions under Energiebesluit art. 9.3.5 and MD art. 93/1, inclusion of holiday homes, a co-ownership voting rule from civil law, and the main-purpose classification of the definition in Energiebesluit art. 1.1.1 para 2, 47/2/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: art. 9.3.5 exemptions; the main-purpose and 70 % industry rule from the definition (binding, version from 20 July 2026 and the same in the future version from 1 January 2027); and the holiday-home and co-ownership statements as guidance-only records. The temporary-construction exemption is already in lk-425dea07-2cdc-4e37-bb59-b524f500fe57.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The structured exception \"temporary movable constructions used under two years\" follows the page; the binding MD art. 93/1 (from 18 November 2024) exempts temporary movable constructions that are not permanently anchored to the ground, with no two-year criterion. The roof building-lease or long-lease exemption of art. 9.3.5, third paragraph, is missing from the structured exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the exemption as in MD art. 93/1 and add the roof-lease exemption with evidence from p-3d78a705446151c2c4ea14da.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The simple-majority statement for works on common parts is the page's reading of co-ownership law; the civil-law provision was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Keep it as guidance or verify it against the Civil Code.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd6f01cf80e41036f8b8a44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.5, version 1546006 from 2026-09-01, read in full"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ministerial decree 28 December 2018 art. 93/1 (from 18 November 2024)"
+        }
+      ],
+      "unreadSources": [
+        "Civil Code provisions on decisions of the general meeting of co-owners (majority for legally required works): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "5d0c721734f2e2efc9c8a191a8888c8ee4c8cd309ab2da931b5451d536b68efc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The renovation obligation and its ancillary duties rest on owners, transferors, holders of real rights and notaries in Flanders, not on the construction company as such; relevant only as client context.",
+        "blind": true
+      },
+      "notes": "Art. 9.3.5 Energiebesluit, MD art. 93/1 and the hoofdbestemming definition (art. 1.1.1 para 2, versions from 2026-07-20 and 2027-01-01) read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.9
+    }
+  ],
+  "notes": "Blind for all members except the two listed in knownReviewExposure. No member has DEPENDS_ON or EXCEPTION_TO relationships, so no dependencyDigests."
+}
