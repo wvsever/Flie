@@ -235,6 +235,8 @@ import * as heldAmounts from '../application/held-amounts';
 import { D1HeldAmountStore } from './adapters/d1-held-amount-store';
 import * as maintenanceContracts from '../application/maintenance-contracts';
 import { D1MaintenanceContractStore } from './adapters/d1-maintenance-contract-store';
+import * as publicAdvances from '../application/public-advances';
+import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
 import * as projectAcceptances from '../application/project-acceptances';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
@@ -3288,7 +3290,24 @@ function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
   };
 }
 
+const publicAdvanceDeps = (c: Context): publicAdvances.PublicAdvanceDeps => ({
+  ...c.sites,
+  advances: new D1PublicAdvanceStore(c.env.DB),
+  companySize: async () => (await new D1CompanyChoicesStore(c.env.DB).get())?.companySize ?? null,
+});
+
 const PUBLIC_CONTRACT_HANDLERS = {
+  'project.publicAdvance.get': siteRead(
+    (c) => publicAdvances.getPublicAdvance(publicAdvanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.publicAdvance.save': siteMutation((c, b) =>
+    publicAdvances.savePublicAdvance(publicAdvanceDeps(c), c.actor, id(c), b),
+  ),
+  'project.publicAdvance.remove': siteRead(
+    (c) => publicAdvances.removePublicAdvance(publicAdvanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'project.publicContract.get': siteRead(
     (c) => publicContracts.getPublicContract(publicContractDeps(c), c.actor, id(c)),
     (value) => value,

@@ -9281,6 +9281,61 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/public-advance:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getPublicAdvance
+      summary: The advance on a public works contract (administrators, BC81, ADR 0157).
+      description: >-
+        What the office read in the contract documents, with the project's value, the contract's estimate, the sum of its
+        claims without VAT and the company's size. Whether an advance is due is worked out by the browser, as advice.
+        404 when the project is not marked as a public works contract.
+      responses:
+        '200':
+          description: The facts; advance is null when nothing is recorded, size while the company chose none.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicAdvanceFacts' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: savePublicAdvance
+      summary: Save the facts against the version read (administrators).
+      description: >-
+        Version 0 records them for the first time; 409 stale-version when somebody saved since. The day and the amount
+        received come together. Flie sends no request and books no money.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PublicAdvanceFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  advance: { $ref: '#/components/schemas/PublicAdvance' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePublicAdvance
+      summary: Remove the recorded facts about the advance (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/acceptance:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -12524,7 +12579,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -12593,6 +12648,11 @@ paths:
                 leaveBalance: { type: boolean }
                 trainingRecords: { type: boolean }
                 apprentices: { type: boolean }
+                companySize: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
+                paymentHolds: { type: boolean }
+                paymentHoldYears: { type: integer, minimum: 1, maximum: 10 }
+                inspectionVisits: { type: boolean }
+                inspectionVisitYears: { type: integer, minimum: 1, maximum: 10 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -17185,6 +17245,64 @@ components:
         reservations: { type: [string, 'null'], maxLength: 1000 }
         finalOn: { type: [string, 'null'], format: date }
         guaranteeEndsOn: { type: [string, 'null'], format: date }
+    PublicAdvanceFields:
+      type: object
+      required: [excludedKind, vat, ownSetOff]
+      properties:
+        authorityKind:
+          type: [string, 'null']
+          enum: [public, other, null]
+          description: >-
+            public for the State, a region, a community, a local authority or a body they mainly fund and supervise.
+        procedure:
+          type: [string, 'null']
+          enum: [published, unpublished, unpublished-other, null]
+          description: >-
+            unpublished for a negotiated procedure without prior publication on the grounds art. 12/1 names,
+            unpublished-other on another ground.
+        excludedKind:
+          type: boolean
+          description: Financing, leasing, rent, insurance or a subscription, which art. 12/1 leaves out.
+        durationTenths:
+          { type: [integer, 'null'], minimum: 1, maximum: 6000, description: Tenths of a month. }
+        documentsBasisPoints: { type: [integer, 'null'], minimum: 1, maximum: 2000 }
+        vat: { type: string, enum: ['21', '12', '6', '0', reverse] }
+        ownSetOff:
+          type: boolean
+          description: The documents set another rhythm of taking the advance back than art. 12/8.
+        askedOn: { type: [string, 'null'], format: date }
+        receivedOn: { type: [string, 'null'], format: date }
+        receivedCents: { type: [integer, 'null'], minimum: 1, maximum: 100000000000 }
+    PublicAdvance:
+      allOf:
+        - $ref: '#/components/schemas/PublicAdvanceFields'
+        - type: object
+          required: [projectId, version]
+          properties:
+            projectId: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    PublicAdvanceFacts:
+      type: object
+      required:
+        [
+          projectLabel,
+          authority,
+          reference,
+          valueCents,
+          estimatedValueCents,
+          claimedCents,
+          advance,
+          size,
+        ]
+      properties:
+        projectLabel: { type: string }
+        authority: { type: string }
+        reference: { type: [string, 'null'] }
+        valueCents: { type: [integer, 'null'], minimum: 0, description: Without VAT. }
+        estimatedValueCents: { type: [integer, 'null'], minimum: 0 }
+        claimedCents: { type: integer, minimum: 0, description: The claims so far, without VAT. }
+        advance: { oneOf: [{ $ref: '#/components/schemas/PublicAdvance' }, { type: 'null' }] }
+        size: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
     ProjectAcceptance:
       allOf:
         - $ref: '#/components/schemas/AcceptanceFields'
@@ -18244,6 +18362,11 @@ components:
           leaveBalance,
           trainingRecords,
           apprentices,
+          companySize,
+          paymentHolds,
+          paymentHoldYears,
+          inspectionVisits,
+          inspectionVisitYears,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -18614,6 +18737,32 @@ components:
           type: [string, 'null']
           enum: ['yes', 'no', null]
           description: Whether the work rules name Flie as the way the notice is given; null when not known.
+        companySize:
+          type: [string, 'null']
+          enum: [micro, small, medium, large, null]
+          description: >-
+            The company's size class under art. 12/3 of the Public Procurement Act, for an advance on a public contract
+            (BC81, ADR 0157); null when not known.
+        paymentHolds:
+          type: boolean
+          description: >-
+            Whether administrators record letters that hold back a payment to a company (BC82, ADR 0158). False by
+            default; switching it off hides them and deletes nothing.
+        paymentHoldYears:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Years a closed letter is kept; 5 by default.
+        inspectionVisits:
+          type: boolean
+          description: >-
+            Whether the company follows up visits by an inspectorate and stop orders (BC92, ADR 0159). False by
+            default; switching it off hides them and deletes nothing.
+        inspectionVisitYears:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Years a closed visit is kept; 5 by default.
         teamWork:
           type: boolean
           description: >-
@@ -18645,6 +18794,9 @@ components:
               leaveBalance,
               trainingRecords,
               apprentices,
+              companySize,
+              paymentHolds,
+              inspectionVisits,
               weatherList,
               limosaSeen,
               chainCheck,
@@ -18721,6 +18873,9 @@ components:
             leaveBalance: { $ref: '#/components/schemas/CompanyChoiceChange' }
             trainingRecords: { $ref: '#/components/schemas/CompanyChoiceChange' }
             apprentices: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            companySize: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            paymentHolds: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            inspectionVisits: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:

@@ -137,6 +137,11 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   leaveBalance: view.leaveBalance,
   trainingRecords: view.trainingRecords,
   apprentices: view.apprentices,
+  companySize: view.companySize,
+  paymentHolds: view.paymentHolds,
+  paymentHoldYears: view.paymentHoldYears,
+  inspectionVisits: view.inspectionVisits,
+  inspectionVisitYears: view.inspectionVisitYears,
 });
 
 export async function getCompanyChoices(

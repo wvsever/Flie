@@ -103,6 +103,7 @@ export async function resetDatabase(): Promise<void> {
       'maintenance_contracts',
       'held_releases',
       'held_amounts',
+      'public_advances',
       'project_acceptances',
       'appliance_visits',
       'maintained_appliances',

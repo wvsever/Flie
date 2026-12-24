@@ -29,6 +29,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'projects/:id/acceptance',
     loadComponent: () => import('./project-acceptance').then((m) => m.ProjectAcceptance),
   },
+  // The advance on a public works contract (BC81, ADR 0157).
+  {
+    path: 'projects/:id/public-advance',
+    loadComponent: () => import('./public-advance').then((m) => m.PublicAdvancePage),
+  },
   // Complaints and repairs after handover, a company choice (BC64, ADR 0130).
   {
     path: 'after-sales',

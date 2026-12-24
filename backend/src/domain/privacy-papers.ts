@@ -28,6 +28,8 @@ export const PRIVACY_KINDS = [
   'customer-payments',
   'counterparties',
   'bankruptcies',
+  'payment-holds',
+  'inspection-visits',
   'messages',
   'agents',
   'privacy-log',
@@ -123,6 +125,11 @@ export const PRIVACY_CHOICES = {
   leaveBalance: true,
   trainingRecords: true,
   apprentices: true,
+  companySize: false,
+  paymentHolds: true,
+  paymentHoldYears: true,
+  inspectionVisits: true,
+  inspectionVisitYears: true,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 
 export type SettingValue = boolean | number | string | null;

@@ -91,6 +91,11 @@ const DEFAULTS = {
   leaveBalance: false,
   trainingRecords: false,
   apprentices: false,
+  companySize: null,
+  paymentHolds: false,
+  paymentHoldYears: 5,
+  inspectionVisits: false,
+  inspectionVisitYears: 5,
 };
 
 let admin = '';
@@ -152,6 +157,9 @@ describe('company choices (ADR 0045)', () => {
         leaveBalance: null,
         trainingRecords: null,
         apprentices: null,
+        companySize: null,
+        paymentHolds: null,
+        inspectionVisits: null,
         wasteRegister: null,
       },
       version: 0,
@@ -364,6 +372,11 @@ describe('company choices (ADR 0045)', () => {
         leaveBalance: 0,
         trainingRecords: 0,
         apprentices: 0,
+        companySize: null,
+        paymentHolds: 0,
+        paymentHoldYears: 5,
+        inspectionVisits: 0,
+        inspectionVisitYears: 5,
       },
       {
         changed: ['agencyAttendance'],
@@ -449,6 +462,11 @@ describe('company choices (ADR 0045)', () => {
         leaveBalance: 0,
         trainingRecords: 0,
         apprentices: 0,
+        companySize: null,
+        paymentHolds: 0,
+        paymentHoldYears: 5,
+        inspectionVisits: 0,
+        inspectionVisitYears: 5,
       },
     ]);
   });

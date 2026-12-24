@@ -80,6 +80,8 @@ export const KIND_IDS = [
   'customer-payments',
   'counterparties',
   'bankruptcies',
+  'payment-holds',
+  'inspection-visits',
   'messages',
   'agents',
   'privacy-log',
@@ -789,6 +791,66 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       },
     ],
   },
+  'payment-holds': {
+    name: {
+      nl: 'Brieven dat een schuldeiser beslag legt',
+      fr: 'Lettres d’un créancier qui saisit',
+      en: 'Letters that a creditor claims what we owe',
+    },
+    data: {
+      nl: 'Naam en ondernemingsnummer van de onderaannemer of leverancier, wie beslag legt, referentie, bedrag en dagen; versleuteld bewaard',
+      fr: 'Nom et numéro d’entreprise du sous-traitant ou fournisseur, qui saisit, référence, montant et jours ; conservés chiffrés',
+      en: 'Name and company number of the subcontractor or supplier, who claims, reference, amount and days; stored encrypted',
+    },
+    purpose: {
+      nl: 'Niet betalen wat beslagen is, en op tijd aangifte doen',
+      fr: 'Ne pas payer ce qui est saisi et faire la déclaration à temps',
+      en: 'Not paying what is claimed, and declaring it in time',
+    },
+    groups: ['traders'],
+    when: ['choice.paymentHolds'],
+    periods: [
+      {
+        setting: 'choice.paymentHoldYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten van de brief',
+          fr: 'après la clôture de la lettre',
+          en: 'after the letter was closed',
+        },
+      },
+    ],
+  },
+  'inspection-visits': {
+    name: {
+      nl: 'Bezoeken van een inspecteur',
+      fr: 'Visites d’un inspecteur',
+      en: 'Visits by an inspector',
+    },
+    data: {
+      nl: 'Het bezoek, wat gevraagd is, brieven aan het bedrijf en hun dagen, een stakingsbevel, foto’s van herstellingen; geen namen van werknemers gevraagd; de tekst versleuteld bewaard',
+      fr: 'La visite, ce qui est demandé, lettres à l’entreprise et leurs jours, un ordre d’arrêt, photos de réparations ; aucun nom de travailleur demandé ; texte conservé chiffré',
+      en: 'The visit, what was asked, letters to the company and their days, a stop order, photos of repairs; no workers’ names are asked; the text is stored encrypted',
+    },
+    purpose: {
+      nl: 'Een inspectie op tijd beantwoorden en gebreken herstellen',
+      fr: 'Répondre à temps à une inspection et réparer les défauts',
+      en: 'Answering an inspection in time and repairing what is wrong',
+    },
+    groups: ['own', 'office'],
+    when: ['choice.inspectionVisits'],
+    periods: [
+      {
+        setting: 'choice.inspectionVisitYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten van het bezoek',
+          fr: 'après la clôture de la visite',
+          en: 'after the visit was closed',
+        },
+      },
+    ],
+  },
   messages: {
     name: { nl: 'Berichten aan de ploeg', fr: 'Messages à l’équipe', en: 'Messages to the crew' },
     data: {
@@ -1115,6 +1177,26 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Dossiers bij een faillissement',
     fr: 'Dossiers en cas de faillite',
     en: 'Files for a bankruptcy',
+  },
+  'choice.paymentHolds': {
+    nl: 'Brieven dat een schuldeiser beslag legt',
+    fr: 'Lettres d’un créancier qui saisit',
+    en: 'Letters that a creditor claims what we owe',
+  },
+  'choice.paymentHoldYears': {
+    nl: 'Bewaartermijn van brieven over beslag',
+    fr: 'Conservation des lettres de saisie',
+    en: 'How long letters of a claim are kept',
+  },
+  'choice.inspectionVisits': {
+    nl: 'Bezoeken van een inspecteur',
+    fr: 'Visites d’un inspecteur',
+    en: 'Visits by an inspector',
+  },
+  'choice.inspectionVisitYears': {
+    nl: 'Bewaartermijn van bezoeken van een inspecteur',
+    fr: 'Conservation des visites d’un inspecteur',
+    en: 'How long visits by an inspector are kept',
   },
   'choice.afterSales': {
     nl: 'Klachten en herstellingen na oplevering',

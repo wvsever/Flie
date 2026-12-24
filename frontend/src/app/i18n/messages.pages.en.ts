@@ -2001,7 +2001,7 @@ export const pagesEn = {
     'A draft. Complete it, have it checked if much is at stake, and send it yourself by registered post or an electronic sending that proves the day.',
   'publicEvents.removed': 'The event is removed.',
   'publicEvents.badOrder': 'A day lies before the day it happened.',
-  'publicEvents.keepsMarking': 'Remove the claims and events first.',
+  'publicEvents.keepsMarking': 'Remove the claims, the events and the advance first.',
   'publicEvents.source':
     'Royal decree of 14 January 2013, arts. 38/9 to 38/16, 44, 80 and 83; no specialist has checked this. Calendar days: check a period that ends on a weekend or public holiday. Contract documents cannot change the 30 and 90 days if the decree covers the contract in full. For the other periods, check your contract documents. The decree applies only partly to small contracts.',
   'wageNotices.title': 'Notices about unpaid wages',
@@ -9731,4 +9731,132 @@ export const pagesEn = {
   'choices.apprentices.law':
     'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Flie only warns and blocks nothing.',
   'choices.apprentices.link': 'Open the apprentices and young workers',
+  'publicAdvance.title': 'Advance',
+  'publicAdvance.open': 'Advance: facts, amount and request',
+  'publicAdvance.hint':
+    'Since 2024 many public authorities must pay a small or medium-sized contractor an advance. Fill in what the contract documents say. Flie shows what the Act says about it and prints the request; you check, send and book.',
+  'publicAdvance.answer': 'Is an advance due?',
+  'publicAdvance.none': 'Nothing filled in yet.',
+  'publicAdvance.answer.due': 'An advance is due by the Act.',
+  'publicAdvance.answer.documents': 'Only if the contract documents say so.',
+  'publicAdvance.answer.missing': 'Not known yet: a fact is missing.',
+  'publicAdvance.notDue.authority':
+    'The duty is for the State, the regions, communities and local authorities, and bodies they mainly fund and supervise (art. 12/1).',
+  'publicAdvance.notDue.kind':
+    'The duty does not cover financing, leasing, rent, insurance or subscriptions (art. 12/1).',
+  'publicAdvance.notDue.procedure':
+    'Without prior publication the duty only exists on the grounds that art. 12/1 names.',
+  'publicAdvance.notDue.short': 'The contract lasts less than two months (art. 12/1).',
+  'publicAdvance.notDue.small-value':
+    'The estimated value is below €30,000, so these articles do not apply (art. 92).',
+  'publicAdvance.notDue.size':
+    'Your company is large; the duty is for small and medium-sized companies (art. 12/1).',
+  'publicAdvance.missing.authority': 'Missing: the kind of authority.',
+  'publicAdvance.missing.procedure': 'Missing: the award procedure.',
+  'publicAdvance.missing.duration': 'Missing: the length of the contract in months.',
+  'publicAdvance.missing.size': 'Missing: the size of your company.',
+  'publicAdvance.missing.estimate':
+    'Missing: the authority’s estimated value, on the public contract.',
+  'publicAdvance.missing.value': 'Missing: the contract value, under the project’s scope.',
+  'publicAdvance.amount':
+    '{percentage} of the reference value of {reference}: {amount} (arts. 12/2, 12/3 and 12/5).',
+  'publicAdvance.amountWithoutVat': 'Without VAT: {percentage} of {reference} is {amount}.',
+  'publicAdvance.amountWithVat': 'With {rate} VAT: {percentage} of {reference} is {amount}.',
+  'publicAdvance.reverse':
+    'The Act counts all taxes. How that works when the authority charges the VAT itself is not known; ask the authority.',
+  'publicAdvance.capped': 'Stops at €225,000 (art. 12/1).',
+  'publicAdvance.noAmount':
+    '{percentage} applies. Fill in the contract value and the length to see the amount.',
+  'publicAdvance.documentsNone': 'No percentage from the documents is filled in.',
+  'publicAdvance.checkEstimate':
+    'The authority’s estimate is not filled in. Check that it is €30,000 or more.',
+  'publicAdvance.chooseSize': 'Choose the size of your company under Company choices',
+  'publicAdvance.law':
+    'Public Procurement Act of 17 June 2016, arts. 12/1 to 12/8. Optional parts and extensions do not count, and the documents may make the advance depend on a permit (arts. 12/5 and 12/6). No payment period was found, so Flie shows no due day. Advice only; no specialist has checked it.',
+  'publicAdvance.facts': 'From the contract documents',
+  'publicAdvance.value':
+    'Contract value without VAT: {amount}. Change it under the project’s scope.',
+  'publicAdvance.valueNone': 'No contract value yet. Fill it in under the project’s scope.',
+  'publicAdvance.authority': 'Kind of authority',
+  'publicAdvance.authority.public':
+    'State, region, community, local authority, or a body they mainly fund and supervise',
+  'publicAdvance.authority.other': 'Another contracting authority',
+  'publicAdvance.procedure': 'Award procedure',
+  'publicAdvance.procedureHint':
+    'The grounds of art. 12/1: a value below the decree’s amount, or no suitable offer in an earlier procedure (art. 42, § 1, 1°, a) and c)), and products for research (4°, a)). The award letter names the ground; ask the authority if you are not sure.',
+  'publicAdvance.procedure.published': 'With a published notice',
+  'publicAdvance.procedure.unpublished':
+    'Negotiated without prior publication, on a ground art. 12/1 names',
+  'publicAdvance.procedure.unpublishedOther':
+    'Negotiated without prior publication, on another ground',
+  'publicAdvance.duration': 'Length in months',
+  'publicAdvance.durationHint':
+    'One decimal is allowed, such as 1.5. Leave out optional parts and extensions.',
+  'publicAdvance.documents': 'Percentage in the documents (optional)',
+  'publicAdvance.documentsHint': 'At most 20%. Leave empty when the documents name none.',
+  'publicAdvance.vat': 'VAT on the contract',
+  'publicAdvance.vat.21': '21%',
+  'publicAdvance.vat.12': '12%',
+  'publicAdvance.vat.6': '6%',
+  'publicAdvance.vat.0': 'No VAT',
+  'publicAdvance.vat.reverse': 'Charged by the authority (reverse charge)',
+  'publicAdvance.excluded': 'Financing, leasing, rent, insurance or a subscription?',
+  'publicAdvance.ownSetOff': 'Do the documents say themselves when the advance is taken back?',
+  'publicAdvance.no': 'No',
+  'publicAdvance.yes': 'Yes',
+  'publicAdvance.askedOn': 'Asked on',
+  'publicAdvance.askedHint': 'The day of your written request.',
+  'publicAdvance.receivedOn': 'Received on',
+  'publicAdvance.received': 'Amount received (€)',
+  'publicAdvance.badValue':
+    'Check the length (at most one decimal), the percentage (at most 20) and the amount.',
+  'publicAdvance.confirmRemove': 'Remove what is filled in about this advance?',
+  'publicAdvance.setOff': 'When it is taken back',
+  'publicAdvance.setOff.hint':
+    'A claim paid lower because of this is not an unpaid claim. Flie takes your claims as the work done (art. 12/8).',
+  'publicAdvance.setOff.ahead':
+    'From {at} of work done ({percent} of the contract), {half} is taken back.',
+  'publicAdvance.setOff.reached':
+    'Your claims passed {at} ({percent} of the contract): {half} is taken back, so a payment can be lower.',
+  'publicAdvance.setOff.half': 'half of the advance',
+  'publicAdvance.setOff.own':
+    'The contract documents set their own rhythm. Look there before you chase a lower payment.',
+  'publicAdvance.setOff.noValue':
+    'Fill in the contract value under the project’s scope to see the amounts.',
+  'publicAdvance.letter': 'The request',
+  'publicAdvance.letterHint':
+    'The authority pays after a written, dated request (royal decree of 14 January 2013, art. 67, § 2). Check it, complete it and send it yourself; nothing here is stored.',
+  'publicAdvance.language': 'Language of the letter',
+  'choices.outside.off': 'No',
+  'choices.outside.years': 'Years to keep a closed one',
+  'choices.outside.yearsHint':
+    '1 to 10 years after it was closed. Then Flie deletes it, also while this is off. Every one also has a Remove button.',
+  'choices.companySize.title': 'Size of your company',
+  'choices.companySize.question': 'How large is your company for public contracts?',
+  'choices.companySize.none': 'Not chosen',
+  'choices.companySize.micro': 'Under 10 people and at most €2 million turnover or balance sheet',
+  'choices.companySize.small': 'Under 50 people and at most €10 million turnover or balance sheet',
+  'choices.companySize.medium':
+    'Under 250 people and at most €50 million turnover or €43 million balance sheet',
+  'choices.companySize.large': 'Larger',
+  'choices.companySize.law':
+    'It decides the advance on a public contract (Public Procurement Act of 17 June 2016, art. 12/3). Whether linked companies count is not known here; ask your accountant.',
+  'choices.paymentHolds.title': 'Letters that a creditor claims what you owe',
+  'choices.paymentHolds.question':
+    'Do you want to keep these letters and be warned before you pay?',
+  'choices.paymentHolds.on': 'Yes, encrypted',
+  'choices.paymentHolds.what':
+    'The company the claim is against, who claims, the reference, the amount and the days. Stored encrypted; only administrators see it and each reading is logged. No claims on wages.',
+  'choices.paymentHolds.law':
+    'After such a letter you may not pay what you owe, and must declare it within fifteen days (Judicial Code, arts. 1451 and 1452). How long to keep it is your choice; ask your adviser.',
+  'choices.paymentHolds.link': 'Open the letters',
+  'choices.inspectionVisits.title': 'Visits by an inspector',
+  'choices.inspectionVisits.question':
+    'Do you want to keep what an inspector asked, the letters and a stop order?',
+  'choices.inspectionVisits.on': 'Yes, encrypted',
+  'choices.inspectionVisits.what':
+    'The visit, what to send or repair, letters to the company and their days, a stop order. Stored encrypted; photos stay in the private storage. No names of workers and no offence in words. A supervisor sees only what to repair at the own site.',
+  'choices.inspectionVisits.law':
+    'Data about offences need extra care (GDPR, art. 10; Act of 30 July 2018, art. 10). Agree the ground, the access and the years with your adviser first.',
+  'choices.inspectionVisits.link': 'Open the visits',
 } as const;

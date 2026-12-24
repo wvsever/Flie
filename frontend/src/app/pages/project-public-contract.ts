@@ -24,6 +24,7 @@ import {
   type PublicClaim,
   type PublicContract,
 } from './public-contract-rules';
+import { PublicAdvanceNote } from './public-advance-note';
 import { PublicEvents } from './public-events';
 import { tenderFor, type ListedTender } from './tender-rules';
 import { acceptanceLines, claimLines } from './public-contract-text';
@@ -43,7 +44,7 @@ interface Editing {
  */
 @Component({
   selector: 'flie-project-public-contract',
-  imports: [ProjectRecognition, PublicEvents, RouterLink],
+  imports: [ProjectRecognition, PublicAdvanceNote, PublicEvents, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -141,6 +142,7 @@ interface Editing {
           } @empty {
             <p class="small">{{ i18n.t('publicContract.noClaims') }}</p>
           }
+          <flie-public-advance-note [projectId]="project().id" [claims]="claims()" />
           <p class="muted small">{{ i18n.t('publicContract.source') }}</p>
           <flie-public-events [contract]="contract" [project]="project().label" />
           <flie-project-recognition [project]="project()" [contract]="contract" />

@@ -7,6 +7,7 @@ import type { Project } from '../api/models';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { ProjectPublicContract } from './project-public-contract';
+import { PublicAdvanceNote } from './public-advance-note';
 import { ProjectRecognition } from './project-recognition';
 import type { PublicClaim, PublicContract } from './public-contract-rules';
 
@@ -96,9 +97,9 @@ describe('ProjectPublicContract (BC25)', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
-    // The recognition part has its own requests and its own spec.
+    // The recognition part and the advance have their own requests and specs.
     TestBed.overrideComponent(ProjectPublicContract, {
-      remove: { imports: [ProjectRecognition] },
+      remove: { imports: [ProjectRecognition, PublicAdvanceNote] },
       add: { schemas: [CUSTOM_ELEMENTS_SCHEMA] },
     });
     http = TestBed.inject(HttpTestingController);

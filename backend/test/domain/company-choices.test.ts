@@ -99,6 +99,11 @@ describe('company choices', () => {
       leaveBalance: false,
       trainingRecords: false,
       apprentices: false,
+      companySize: null,
+      paymentHolds: false,
+      paymentHoldYears: 5,
+      inspectionVisits: false,
+      inspectionVisitYears: 5,
     });
   });
 

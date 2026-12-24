@@ -2039,7 +2039,7 @@ export const pagesNl: PageMessages = {
     'Een ontwerp. Vul het aan, laat het nakijken als er veel op het spel staat, en verstuur het zelf aangetekend of met een elektronische zending die de dag bewijst.',
   'publicEvents.removed': 'De gebeurtenis is verwijderd.',
   'publicEvents.badOrder': 'Een dag ligt voor de dag waarop het gebeurde.',
-  'publicEvents.keepsMarking': 'Verwijder eerst de schuldvorderingen en gebeurtenissen.',
+  'publicEvents.keepsMarking': 'Verwijder eerst de schuldvorderingen, de gebeurtenissen en het voorschot.',
   'publicEvents.source':
     'Koninklijk besluit van 14 januari 2013, art. 38/9 tot 38/16, 44, 80 en 83; geen specialist heeft dit nagekeken. Kalenderdagen: kijk een termijn na die op een weekend of feestdag eindigt. De opdrachtdocumenten kunnen de 30 en 90 dagen niet wijzigen als het besluit volledig op de opdracht van toepassing is. Kijk voor de andere termijnen je opdrachtdocumenten na. Voor kleine opdrachten geldt het besluit maar gedeeltelijk.',
   'wageNotices.title': 'Kennisgevingen over onbetaald loon',
@@ -9887,4 +9887,134 @@ export const pagesNl: PageMessages = {
   'choices.apprentices.law':
     'De arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Flie waarschuwt alleen en houdt niets tegen.',
   'choices.apprentices.link': 'Open de leerlingen en jonge werknemers',
+  'publicAdvance.title': 'Voorschot',
+  'publicAdvance.open': 'Voorschot: gegevens, bedrag en verzoek',
+  'publicAdvance.hint':
+    'Sinds 2024 moeten veel openbare besturen een kleine of middelgrote aannemer een voorschot betalen. Vul in wat in de opdrachtdocumenten staat. Flie toont wat de wet daarover zegt en drukt het verzoek af; jij controleert, verstuurt en boekt.',
+  'publicAdvance.answer': 'Is een voorschot verschuldigd?',
+  'publicAdvance.none': 'Nog niets ingevuld.',
+  'publicAdvance.answer.due': 'De wet verplicht een voorschot.',
+  'publicAdvance.answer.documents': 'Alleen als de opdrachtdocumenten het bepalen.',
+  'publicAdvance.answer.missing': 'Nog niet gekend: er ontbreekt een gegeven.',
+  'publicAdvance.notDue.authority':
+    'De plicht geldt voor de Staat, de gewesten, gemeenschappen en lokale besturen, en voor instellingen die zij hoofdzakelijk financieren en waarop zij toezicht houden (art. 12/1).',
+  'publicAdvance.notDue.kind':
+    'De plicht geldt niet voor financiering, leasing, huur, verzekering of abonnementen (art. 12/1).',
+  'publicAdvance.notDue.procedure':
+    'Zonder voorafgaande bekendmaking bestaat de plicht alleen op de gronden die art. 12/1 noemt.',
+  'publicAdvance.notDue.short': 'De opdracht duurt minder dan twee maanden (art. 12/1).',
+  'publicAdvance.notDue.small-value':
+    'De geraamde waarde ligt onder € 30.000, dus gelden deze artikelen niet (art. 92).',
+  'publicAdvance.notDue.size':
+    'Je bedrijf is groot; de plicht geldt voor kleine en middelgrote bedrijven (art. 12/1).',
+  'publicAdvance.missing.authority': 'Ontbreekt: het soort bestuur.',
+  'publicAdvance.missing.procedure': 'Ontbreekt: de gunningsprocedure.',
+  'publicAdvance.missing.duration': 'Ontbreekt: de looptijd in maanden.',
+  'publicAdvance.missing.size': 'Ontbreekt: de grootte van je bedrijf.',
+  'publicAdvance.missing.estimate':
+    'Ontbreekt: de geraamde waarde van het bestuur, bij de overheidsopdracht.',
+  'publicAdvance.missing.value':
+    'Ontbreekt: de waarde van de opdracht, bij de omvang van het project.',
+  'publicAdvance.amount':
+    '{percentage} van de referentiewaarde van {reference}: {amount} (art. 12/2, 12/3 en 12/5).',
+  'publicAdvance.amountWithoutVat': 'Zonder btw: {percentage} van {reference} is {amount}.',
+  'publicAdvance.amountWithVat': 'Met {rate} btw: {percentage} van {reference} is {amount}.',
+  'publicAdvance.reverse':
+    'De wet telt alle belastingen mee. Hoe dat werkt als het bestuur de btw zelf aangeeft, is niet gekend; vraag het aan het bestuur.',
+  'publicAdvance.capped': 'Stopt bij € 225.000 (art. 12/1).',
+  'publicAdvance.noAmount':
+    '{percentage} is van toepassing. Vul de waarde en de looptijd in om het bedrag te zien.',
+  'publicAdvance.documentsNone': 'Er is geen percentage uit de documenten ingevuld.',
+  'publicAdvance.checkEstimate':
+    'De raming van het bestuur is niet ingevuld. Controleer dat ze € 30.000 of meer is.',
+  'publicAdvance.chooseSize': 'Kies de grootte van je bedrijf bij Bedrijfskeuzes',
+  'publicAdvance.law':
+    'Wet overheidsopdrachten van 17 juni 2016, art. 12/1 tot 12/8. Voorwaardelijke gedeelten en verlengingen tellen niet mee, en de documenten mogen het voorschot laten afhangen van een vergunning (art. 12/5 en 12/6). Er is geen betaaltermijn gevonden, dus toont Flie geen vervaldag. Alleen advies; geen specialist heeft het nagekeken.',
+  'publicAdvance.facts': 'Uit de opdrachtdocumenten',
+  'publicAdvance.value': 'Waarde zonder btw: {amount}. Wijzig ze bij de omvang van het project.',
+  'publicAdvance.valueNone': 'Nog geen waarde. Vul ze in bij de omvang van het project.',
+  'publicAdvance.authority': 'Soort bestuur',
+  'publicAdvance.authority.public':
+    'Staat, gewest, gemeenschap, lokaal bestuur, of een instelling die zij hoofdzakelijk financieren en controleren',
+  'publicAdvance.authority.other': 'Een andere aanbesteder',
+  'publicAdvance.procedure': 'Gunningsprocedure',
+  'publicAdvance.procedureHint':
+    'De gronden van art. 12/1: een waarde onder het bedrag van het KB, of geen geschikte offerte in een eerdere procedure (art. 42, § 1, 1°, a) en c)), en producten voor onderzoek (4°, a)). De gunningsbeslissing noemt de grond; vraag het aan het bestuur als je twijfelt.',
+  'publicAdvance.procedure.published': 'Met bekendmaking',
+  'publicAdvance.procedure.unpublished':
+    'Onderhandeling zonder voorafgaande bekendmaking, op een grond die art. 12/1 noemt',
+  'publicAdvance.procedure.unpublishedOther':
+    'Onderhandeling zonder voorafgaande bekendmaking, op een andere grond',
+  'publicAdvance.duration': 'Looptijd in maanden',
+  'publicAdvance.durationHint':
+    'Eén decimaal mag, zoals 1,5. Laat voorwaardelijke gedeelten en verlengingen weg.',
+  'publicAdvance.documents': 'Percentage in de documenten (optioneel)',
+  'publicAdvance.documentsHint': 'Hoogstens 20%. Laat leeg als de documenten er geen noemen.',
+  'publicAdvance.vat': 'Btw op de opdracht',
+  'publicAdvance.vat.21': '21%',
+  'publicAdvance.vat.12': '12%',
+  'publicAdvance.vat.6': '6%',
+  'publicAdvance.vat.0': 'Geen btw',
+  'publicAdvance.vat.reverse': 'Verlegd naar het bestuur',
+  'publicAdvance.excluded': 'Financiering, leasing, huur, verzekering of abonnement?',
+  'publicAdvance.ownSetOff': 'Bepalen de documenten zelf wanneer het voorschot verrekend wordt?',
+  'publicAdvance.no': 'Nee',
+  'publicAdvance.yes': 'Ja',
+  'publicAdvance.askedOn': 'Gevraagd op',
+  'publicAdvance.askedHint': 'De datum van je schriftelijk verzoek.',
+  'publicAdvance.receivedOn': 'Ontvangen op',
+  'publicAdvance.received': 'Ontvangen bedrag (€)',
+  'publicAdvance.badValue':
+    'Controleer de looptijd (hoogstens één decimaal), het percentage (hoogstens 20) en het bedrag.',
+  'publicAdvance.confirmRemove': 'Alles over dit voorschot verwijderen?',
+  'publicAdvance.setOff': 'Wanneer het verrekend wordt',
+  'publicAdvance.setOff.hint':
+    'Een vordering die daardoor lager betaald wordt, is geen onbetaalde vordering. Flie neemt je vorderingen als uitgevoerd werk (art. 12/8).',
+  'publicAdvance.setOff.ahead':
+    'Vanaf {at} uitgevoerd werk ({percent} van de opdracht) wordt {half} verrekend.',
+  'publicAdvance.setOff.reached':
+    'Je vorderingen zijn voorbij {at} ({percent} van de opdracht): {half} wordt verrekend, dus een betaling kan lager zijn.',
+  'publicAdvance.setOff.half': 'de helft van het voorschot',
+  'publicAdvance.setOff.own':
+    'De opdrachtdocumenten bepalen een eigen ritme. Kijk daar voor je een lagere betaling opvolgt.',
+  'publicAdvance.setOff.noValue':
+    'Vul de waarde in bij de omvang van het project om de bedragen te zien.',
+  'publicAdvance.letter': 'Het verzoek',
+  'publicAdvance.letterHint':
+    'Het bestuur betaalt na een schriftelijk en gedateerd verzoek (KB van 14 januari 2013, art. 67, § 2). Kijk het na, vul aan en verstuur het zelf; niets hiervan wordt bewaard.',
+  'publicAdvance.language': 'Taal van de brief',
+  'choices.outside.off': 'Nee',
+  'choices.outside.years': 'Jaren om een afgesloten te bewaren',
+  'choices.outside.yearsHint':
+    '1 tot 10 jaar na het afsluiten. Daarna wist Flie het, ook als dit uit staat. Elk heeft ook een knop Verwijderen.',
+  'choices.companySize.title': 'Grootte van je bedrijf',
+  'choices.companySize.question': 'Hoe groot is je bedrijf voor overheidsopdrachten?',
+  'choices.companySize.none': 'Niet gekozen',
+  'choices.companySize.micro':
+    'Minder dan 10 personen en hoogstens € 2 miljoen omzet of balanstotaal',
+  'choices.companySize.small':
+    'Minder dan 50 personen en hoogstens € 10 miljoen omzet of balanstotaal',
+  'choices.companySize.medium':
+    'Minder dan 250 personen en hoogstens € 50 miljoen omzet of € 43 miljoen balanstotaal',
+  'choices.companySize.large': 'Groter',
+  'choices.companySize.law':
+    'Ze bepaalt het voorschot op een overheidsopdracht (wet van 17 juni 2016, art. 12/3). Of verbonden bedrijven meetellen, is hier niet gekend; vraag het aan je accountant.',
+  'choices.paymentHolds.title': 'Brieven dat een schuldeiser beslag legt op wat je schuldt',
+  'choices.paymentHolds.question':
+    'Wil je deze brieven bijhouden en een waarschuwing zien voor je betaalt?',
+  'choices.paymentHolds.on': 'Ja, versleuteld',
+  'choices.paymentHolds.what':
+    'Het bedrijf waartegen het beslag loopt, wie beslag legt, de referentie, het bedrag en de dagen. Versleuteld bewaard; alleen beheerders zien het en elke lezing wordt vastgelegd. Geen loonbeslag.',
+  'choices.paymentHolds.law':
+    'Na zo’n brief mag je niet meer betalen wat je schuldt en moet je binnen vijftien dagen aangifte doen (Gerechtelijk Wetboek, art. 1451 en 1452). Hoe lang je het bewaart, kies je zelf; vraag het aan je adviseur.',
+  'choices.paymentHolds.link': 'Open de brieven',
+  'choices.inspectionVisits.title': 'Bezoeken van een inspecteur',
+  'choices.inspectionVisits.question':
+    'Wil je bijhouden wat een inspecteur vroeg, de brieven en een stakingsbevel?',
+  'choices.inspectionVisits.on': 'Ja, versleuteld',
+  'choices.inspectionVisits.what':
+    'Het bezoek, wat je moet opsturen of herstellen, brieven aan het bedrijf en hun dagen, een stakingsbevel. Versleuteld bewaard; foto’s blijven in de private opslag. Geen namen van werknemers en geen inbreuk in woorden. Een werfleider ziet alleen wat op de eigen werf te herstellen is.',
+  'choices.inspectionVisits.law':
+    'Gegevens over inbreuken vragen extra zorg (AVG, art. 10; wet van 30 juli 2018, art. 10). Leg eerst met je adviseur de grond, de toegang en de jaren vast.',
+  'choices.inspectionVisits.link': 'Open de bezoeken',
 };

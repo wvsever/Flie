@@ -2060,7 +2060,7 @@ export const pagesFr: PageMessages = {
     'Un projet. Complétez-le, faites-le vérifier si l’enjeu est important, et envoyez-le vous-même par recommandé ou par un envoi électronique qui prouve la date.',
   'publicEvents.removed': 'L’événement est supprimé.',
   'publicEvents.badOrder': 'Un jour précède le jour des faits.',
-  'publicEvents.keepsMarking': 'Supprimez d’abord les déclarations de créance et les événements.',
+  'publicEvents.keepsMarking': 'Supprimez d’abord les déclarations de créance, les événements et l’avance.',
   'publicEvents.source':
     'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez un délai qui se termine un week-end ou un jour férié. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. L’arrêté ne s’applique qu’en partie aux petits marchés.',
   'wageNotices.title': 'Notifications de salaires impayés',
@@ -9985,4 +9985,134 @@ export const pagesFr: PageMessages = {
   'choices.apprentices.law':
     'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Flie avertit seulement et ne bloque rien.',
   'choices.apprentices.link': 'Ouvrir les apprentis et jeunes travailleurs',
+  'publicAdvance.title': 'Avance',
+  'publicAdvance.open': 'Avance : données, montant et demande',
+  'publicAdvance.hint':
+    'Depuis 2024, beaucoup de pouvoirs publics doivent payer une avance à une petite ou moyenne entreprise. Indiquez ce que disent les documents du marché. Flie montre ce que dit la loi et imprime la demande ; vous vérifiez, envoyez et comptabilisez.',
+  'publicAdvance.answer': 'Une avance est-elle due ?',
+  'publicAdvance.none': 'Rien n’est encore rempli.',
+  'publicAdvance.answer.due': 'La loi impose une avance.',
+  'publicAdvance.answer.documents': 'Seulement si les documents du marché le prévoient.',
+  'publicAdvance.answer.missing': 'Pas encore connu : une donnée manque.',
+  'publicAdvance.notDue.authority':
+    'L’obligation vaut pour l’État, les régions, les communautés et les autorités locales, et pour les organismes qu’ils financent principalement et contrôlent (art. 12/1).',
+  'publicAdvance.notDue.kind':
+    'L’obligation ne vaut pas pour le financement, le leasing, la location, l’assurance ou les abonnements (art. 12/1).',
+  'publicAdvance.notDue.procedure':
+    'Sans publication préalable, l’obligation n’existe que pour les motifs cités à l’art. 12/1.',
+  'publicAdvance.notDue.short': 'Le marché dure moins de deux mois (art. 12/1).',
+  'publicAdvance.notDue.small-value':
+    'La valeur estimée est inférieure à 30 000 €, ces articles ne s’appliquent donc pas (art. 92).',
+  'publicAdvance.notDue.size':
+    'Votre entreprise est grande ; l’obligation vaut pour les petites et moyennes entreprises (art. 12/1).',
+  'publicAdvance.missing.authority': 'Manque : le type d’autorité.',
+  'publicAdvance.missing.procedure': 'Manque : la procédure de passation.',
+  'publicAdvance.missing.duration': 'Manque : la durée du marché en mois.',
+  'publicAdvance.missing.size': 'Manque : la taille de votre entreprise.',
+  'publicAdvance.missing.estimate':
+    'Manque : la valeur estimée par l’autorité, dans le marché public.',
+  'publicAdvance.missing.value': 'Manque : la valeur du marché, dans l’étendue du projet.',
+  'publicAdvance.amount':
+    '{percentage} de la valeur de référence de {reference} : {amount} (art. 12/2, 12/3 et 12/5).',
+  'publicAdvance.amountWithoutVat': 'Hors TVA : {percentage} de {reference} font {amount}.',
+  'publicAdvance.amountWithVat': 'Avec {rate} de TVA : {percentage} de {reference} font {amount}.',
+  'publicAdvance.reverse':
+    'La loi compte toutes les taxes. On ne sait pas comment cela s’applique quand l’autorité déclare elle-même la TVA ; demandez-le-lui.',
+  'publicAdvance.capped': 'Plafonné à 225 000 € (art. 12/1).',
+  'publicAdvance.noAmount':
+    '{percentage} s’applique. Remplissez la valeur et la durée pour voir le montant.',
+  'publicAdvance.documentsNone': 'Aucun pourcentage des documents n’est rempli.',
+  'publicAdvance.checkEstimate':
+    'L’estimation de l’autorité n’est pas remplie. Vérifiez qu’elle atteint 30 000 €.',
+  'publicAdvance.chooseSize':
+    'Choisissez la taille de votre entreprise dans les choix de l’entreprise',
+  'publicAdvance.law':
+    'Loi du 17 juin 2016 relative aux marchés publics, art. 12/1 à 12/8. Les tranches conditionnelles et les reconductions ne comptent pas, et les documents peuvent lier l’avance à un permis (art. 12/5 et 12/6). Aucun délai de paiement n’a été trouvé, Flie n’affiche donc pas d’échéance. Simple conseil ; aucun spécialiste ne l’a vérifié.',
+  'publicAdvance.facts': 'D’après les documents du marché',
+  'publicAdvance.value': 'Valeur hors TVA : {amount}. Modifiez-la dans l’étendue du projet.',
+  'publicAdvance.valueNone': 'Pas encore de valeur. Remplissez-la dans l’étendue du projet.',
+  'publicAdvance.authority': 'Type d’autorité',
+  'publicAdvance.authority.public':
+    'État, région, communauté, autorité locale, ou organisme qu’ils financent principalement et contrôlent',
+  'publicAdvance.authority.other': 'Un autre adjudicateur',
+  'publicAdvance.procedure': 'Procédure de passation',
+  'publicAdvance.procedureHint':
+    'Les motifs de l’art. 12/1 : une valeur sous le montant de l’arrêté, ou aucune offre appropriée lors d’une procédure antérieure (art. 42, § 1er, 1°, a) et c)), et des produits pour la recherche (4°, a)). La décision d’attribution cite le motif ; en cas de doute, demandez à l’autorité.',
+  'publicAdvance.procedure.published': 'Avec publication',
+  'publicAdvance.procedure.unpublished':
+    'Négociée sans publication préalable, pour un motif cité à l’art. 12/1',
+  'publicAdvance.procedure.unpublishedOther':
+    'Négociée sans publication préalable, pour un autre motif',
+  'publicAdvance.duration': 'Durée en mois',
+  'publicAdvance.durationHint':
+    'Une décimale est permise, comme 1,5. Sans les tranches conditionnelles ni les reconductions.',
+  'publicAdvance.documents': 'Pourcentage dans les documents (facultatif)',
+  'publicAdvance.documentsHint': 'Au maximum 20 %. Laissez vide si les documents n’en citent pas.',
+  'publicAdvance.vat': 'TVA sur le marché',
+  'publicAdvance.vat.21': '21 %',
+  'publicAdvance.vat.12': '12 %',
+  'publicAdvance.vat.6': '6 %',
+  'publicAdvance.vat.0': 'Sans TVA',
+  'publicAdvance.vat.reverse': 'Autoliquidation par l’autorité',
+  'publicAdvance.excluded': 'Financement, leasing, location, assurance ou abonnement ?',
+  'publicAdvance.ownSetOff': 'Les documents fixent-ils eux-mêmes la récupération de l’avance ?',
+  'publicAdvance.no': 'Non',
+  'publicAdvance.yes': 'Oui',
+  'publicAdvance.askedOn': 'Demandée le',
+  'publicAdvance.askedHint': 'La date de votre demande écrite.',
+  'publicAdvance.receivedOn': 'Reçue le',
+  'publicAdvance.received': 'Montant reçu (€)',
+  'publicAdvance.badValue':
+    'Vérifiez la durée (une décimale au plus), le pourcentage (20 au plus) et le montant.',
+  'publicAdvance.confirmRemove': 'Supprimer les données sur cette avance ?',
+  'publicAdvance.setOff': 'Quand elle est récupérée',
+  'publicAdvance.setOff.hint':
+    'Une créance payée moins pour cette raison n’est pas impayée. Flie prend vos créances comme travaux exécutés (art. 12/8).',
+  'publicAdvance.setOff.ahead':
+    'À partir de {at} de travaux exécutés ({percent} du marché), {half} est récupérée.',
+  'publicAdvance.setOff.reached':
+    'Vos créances dépassent {at} ({percent} du marché) : {half} est récupérée, un paiement peut donc être plus bas.',
+  'publicAdvance.setOff.half': 'la moitié de l’avance',
+  'publicAdvance.setOff.own':
+    'Les documents du marché fixent leur propre rythme. Consultez-les avant de réclamer un paiement plus bas.',
+  'publicAdvance.setOff.noValue':
+    'Remplissez la valeur dans l’étendue du projet pour voir les montants.',
+  'publicAdvance.letter': 'La demande',
+  'publicAdvance.letterHint':
+    'L’autorité paie après une demande écrite et datée (AR du 14 janvier 2013, art. 67, § 2). Vérifiez, complétez et envoyez-la vous-même ; rien n’est conservé ici.',
+  'publicAdvance.language': 'Langue de la lettre',
+  'choices.outside.off': 'Non',
+  'choices.outside.years': 'Années de conservation après clôture',
+  'choices.outside.yearsHint':
+    'De 1 à 10 ans après la clôture. Ensuite Flie supprime, même si ceci est désactivé. Chacun a aussi un bouton Supprimer.',
+  'choices.companySize.title': 'Taille de votre entreprise',
+  'choices.companySize.question':
+    'Quelle est la taille de votre entreprise pour les marchés publics ?',
+  'choices.companySize.none': 'Non choisi',
+  'choices.companySize.micro':
+    'Moins de 10 personnes et au plus 2 millions € de chiffre d’affaires ou de bilan',
+  'choices.companySize.small':
+    'Moins de 50 personnes et au plus 10 millions € de chiffre d’affaires ou de bilan',
+  'choices.companySize.medium':
+    'Moins de 250 personnes et au plus 50 millions € de chiffre d’affaires ou 43 millions € de bilan',
+  'choices.companySize.large': 'Plus grande',
+  'choices.companySize.law':
+    'Elle détermine l’avance sur un marché public (loi du 17 juin 2016, art. 12/3). On ne sait pas ici si les entreprises liées comptent ; demandez à votre comptable.',
+  'choices.paymentHolds.title': 'Lettres d’un créancier qui saisit ce que vous devez',
+  'choices.paymentHolds.question': 'Voulez-vous suivre ces lettres et être averti avant de payer ?',
+  'choices.paymentHolds.on': 'Oui, chiffrées',
+  'choices.paymentHolds.what':
+    'L’entreprise visée, qui saisit, la référence, le montant et les jours. Conservé chiffré ; seuls les administrateurs y ont accès et chaque lecture est enregistrée. Pas de saisie sur salaire.',
+  'choices.paymentHolds.law':
+    'Après une telle lettre, vous ne pouvez plus payer ce que vous devez et devez le déclarer dans les quinze jours (Code judiciaire, art. 1451 et 1452). La durée de conservation est votre choix ; demandez à votre conseiller.',
+  'choices.paymentHolds.link': 'Ouvrir les lettres',
+  'choices.inspectionVisits.title': 'Visites d’un inspecteur',
+  'choices.inspectionVisits.question':
+    'Voulez-vous suivre ce qu’un inspecteur a demandé, les lettres et un ordre d’arrêt ?',
+  'choices.inspectionVisits.on': 'Oui, chiffré',
+  'choices.inspectionVisits.what':
+    'La visite, ce qu’il faut envoyer ou réparer, les lettres à l’entreprise et leurs jours, un ordre d’arrêt. Conservé chiffré ; les photos restent dans le stockage privé. Ni noms de travailleurs ni infraction en toutes lettres. Un chef de chantier ne voit que ce qui est à réparer sur son chantier.',
+  'choices.inspectionVisits.law':
+    'Les données relatives aux infractions exigent une attention particulière (RGPD, art. 10 ; loi du 30 juillet 2018, art. 10). Fixez d’abord avec votre conseiller la base, l’accès et la durée.',
+  'choices.inspectionVisits.link': 'Ouvrir les visites',
 };

@@ -50,6 +50,9 @@ export type RouteId =
   | 'project.publicContract.get'
   | 'project.publicContract.save'
   | 'project.publicContract.remove'
+  | 'project.publicAdvance.get'
+  | 'project.publicAdvance.save'
+  | 'project.publicAdvance.remove'
   | 'worksite.publicContract.get'
   | 'project.publicEvents.list'
   | 'publicEvent.save'
@@ -1018,6 +1021,15 @@ const ROUTES: readonly RouteDefinition[] = [
       GET: 'project.publicContract.get',
       PUT: 'project.publicContract.save',
       DELETE: 'project.publicContract.remove',
+    },
+  },
+  // The advance on a public contract (BC81, ADR 0157).
+  {
+    path: '/projects/:id/public-advance',
+    methods: {
+      GET: 'project.publicAdvance.get',
+      PUT: 'project.publicAdvance.save',
+      DELETE: 'project.publicAdvance.remove',
     },
   },
   { path: '/worksites/:id/public-contract', methods: { GET: 'worksite.publicContract.get' } },
