@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-c5fda31b-2719-4cd2-a402-5d1e183d9747",
   "kind": "obligation",
-  "title": "Walloon government decree of 16 December 2020 on signalling works, art. 55: category 4 works that leave pedestrians, cyclists and moped riders a corridor of at least 1.00 m on the pavement or cycle path are signalled with A31 at 50 m, a barrier with a lamp, side protection, F47 and a name board when longer than 20 m, and are fully fenced off and lit when shorter",
+  "title": "Walloon government decree of 16 December 2020 on signalling works, art. 55: category 4 works that leave pedestrians, cyclists and moped riders a corridor of at least 1.00 m on the pavement or cycle path are signalled with A31 at 50 m, a barrier with a lamp, side protection that is suitably lit, F47 and a name board when longer than 20 m, and are fully fenced off and lit when shorter",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -67,6 +67,16 @@
       "quote": "a) wanneer het niveauverschil tussen het werk en de plaats waar de voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen zich bevinden meer dan 0,20 m bedraagt, wordt over de volledige lengte hetzij een voldoende stevige inrichting, hetzij een beschermnet aangebracht; Indien dit niveauverschil minder dan 0,20 m bedraagt, worden de verkeerskegels van type IId bedoeld in bijlage 2 gebruikt. Zij worden ten hoogste op 5 m van elkaar geplaatst;"
     },
     {
+      "id": "e12",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-a812a70fd0faa8079d4e9214",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "b) De zijdelingse signalisatie wordt op gepaste manier verlicht;"
+    },
+    {
       "id": "e7",
       "sourceId": "walloon-worksite-signalling-decree-2020",
       "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
@@ -123,7 +133,7 @@
   },
   "action": {
     "text": "Signal or fence off the works according to their length.",
-    "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+    "evidenceIds": ["e3", "e4", "e5", "e6", "e12", "e7", "e8", "e9"]
   },
   "conditions": [
     {
@@ -131,8 +141,8 @@
       "evidenceIds": ["e1", "e2"]
     },
     {
-      "text": "Longer than 20 m: A31, barrier with at least one lamp, side protection by level difference, F47 and name board.",
-      "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8"]
+      "text": "Longer than 20 m: A31, barrier with at least one lamp, side protection by level difference, the side signalling suitably lit, F47 and name board.",
+      "evidenceIds": ["e3", "e4", "e5", "e6", "e12", "e7", "e8"]
     },
     {
       "text": "Shorter than about 20 m: the whole works fenced off by a sufficiently rigid device or a protective net, and suitably lit.",
@@ -158,6 +168,7 @@
     "The decree refers to signs of the 1975 Road Code, which the Walloon decree of 17 July 2025 repeals from 1 June 2027 (regulatory register). How those references read from that date was not researched.",
     "The drawings in the annexes (devices, beacons, barriers) are not in the archived copy, which refers to the Official Gazette of 11 February 2021. Annex text that is archived, such as dimensions and minimum heights, is not recorded here.",
     "The authorisation of the 2007 decree, art. 10, § 2, may add signs or adapt the speed limit; it was not possible to read any individual authorisation or municipal rule.",
+    "LR5 improvement 2026-12-24: added the requirement of art. 55, third paragraph, 3°, b), that the side signalling of works longer than 20 m is suitably lit, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-94dcde355bf4ef2c434f0d52) found missing.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "legalValidity": {
