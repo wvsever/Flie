@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-62f61eeb8165d835f54bee06",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "startedAt": "2026-12-24T19:05:36Z",
+  "completedAt": "2026-12-24T19:14:11Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766"
+    }
+  ],
+  "assigned": ["lk-1de6a659-0dad-43f1-853c-ab6890f0535a"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9757 propositions (worktree at main 4d9d48529667 with the split; the changed and source files are identical on cd1e933ff922); no error"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9757 records, 3972 edges: 0 error(s), 37 warning(s), 0 dependency cycle(s); no warning names a changed or new record; register 0 errors"
+    },
+    {
+      "command": "validate.proposition fr-447bbf20-ea72-4f87-9e14-7946b708fdad and validate.history fr-0e5e4898-db56-4c1b-8025-ba7742fa6e96",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main cd1e933ff922 (expectedDigests matched; only INFO BASE_COMMIT_NOT_MAIN/DIFFERS_FROM_MAIN/NEW_RECORD and the expected IMPROVEMENT_CHAIN_REQUIRED warning); 2 new successor records"
+    }
+  ],
+  "notes": "Final-review finding f1 of claude-w25-rev-b (package lp-23a26cd27e55c1884bf26240) on lk-1de6a659 handled against the archived Ghent parking PDF: split into two successors. No record has a typed edge to the split original.",
+  "items": [
+    {
+      "propositionId": "lk-1de6a659-0dad-43f1-853c-ab6890f0535a",
+      "inputSha256": "e8a9f7f49eb07549b268321bb58c108696c2eeeb151f1c6126015edb28449ebf",
+      "outputSha256": "488ae9229292768ece66ab26b039475b6d4b27da3f814faee5c4dbb5b152565f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5, § 1, first paragraph contains two separately amendable rules with different triggers and legal effects: sentence 1 restricts use of the annual authorisation to the holder's own business activities (every use); sentence 2 makes the holder that uses subcontractors directly liable towards the City for compliance with the regulation (only where subcontractors are used). The record joins them in one action. The corpus treats the identical structure of the NINF regulation, art. 66, § 1, first paragraph, as two records (lk-3a859c30-447f-41b4-bc85-cb7560b1c07f and lk-6f17797d-58d0-4de1-b5e9-549d63554e4f).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Split into (a) art. 5, § 1, first paragraph, first sentence: the annual authorisation may be used only for the own business activities of the holder company; and (b) second sentence: a holder that uses subcontractors remains directly liable towards the City of Ghent for compliance with the regulation (kind reference/liability, condition: use of subcontractors), each quoting only its own sentence; keep the art. 5, § 6 sticker cross-reference with (b).",
+          "resolutionNote": "Verified in the archived PDF (SHA-256 a7c88563...470766), passage p-a301c20102e6ea7068ee8858, art. 5, § 1, first paragraph: sentence 1 'De jaartoelating mag enkel gebruikt worden voor de eigen bedrijfsactiviteiten van de onderneming die er de houder van is.' applies to every use; sentence 2 'Indien de houder van de jaartoelating beroep doet op onderaannemers, blijft hij ten aanzien van de Stad Gent rechtstreeks aansprakelijk voor de naleving van dit reglement.' has its own trigger (use of subcontractors) and its own effect (liability, not a duty to act). The PASS reviews (claude-w25-rev-a final and initial) read them as one rule, but the text gives them different triggers and effects and the corpus already holds the identical NINF art. 66, § 1 sentences as two records (lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f); the text supports the split. Split into lk-8aed5ca7-a4a7-4f40-9038-14a2bbbfd523 (obligation, sentence 1 quoted alone) and lk-a1ca2393-2fee-482d-bdc4-2c9469abea28 (reference, condition 'uses subcontractors', sentence 2 quoted alone); both keep the art. 5, § 6 sticker cross-reference to lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221. The original is SPLIT with successorIds and keeps its text and history.",
+          "resolutionEvidence": ["e1", "p-a301c20102e6ea7068ee8858"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed354665db872aa68bd3505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment, evaluation outcome (art. 9) or repeal of the 2018 Ghent parking annual authorisation regulation after the archived copy: not archived."
+      ],
+      "notes": "Split into two atomic successors following claude-w25-rev-b f1; the PASS reviews of claude-w25-rev-a did not object to the content, only judged the two sentences one rule. No record has a typed relationship to the original; lk-f36d7316-5635-453d-9749-0356eb219ef4 names it only in lifecycle.successorIds and a limitation (unassigned, not edited).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-8aed5ca7-a4a7-4f40-9038-14a2bbbfd523",
+        "lk-a1ca2393-2fee-482d-bdc4-2c9469abea28"
+      ]
+    }
+  ]
+}

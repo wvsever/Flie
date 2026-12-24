@@ -1,0 +1,409 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d77be3f23402ade827185ef8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4d9d48529667849e6af19d5f70baf5616283d6ae",
+  "startedAt": "2026-12-24T19:05:38Z",
+  "completedAt": "2026-12-24T19:16:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-ad1b4ac6-c5e6-4481-94ce-0dfa0057dc64",
+    "lk-bcb748ca-095f-4cfe-90a4-9b7c7db7e53f",
+    "lk-c4efcc90-a5b4-4629-b5aa-31cb8244a5cb",
+    "lk-c5fda31b-2719-4cd2-a402-5d1e183d9747",
+    "lk-dafb1fd5-7eda-4f91-abaa-4e54a2069538"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ad1b4ac6-c5e6-4481-94ce-0dfa0057dc64",
+      "inputSha256": "5c0fb36ba99b1172b6c126d3d2516cb9db81ba673ef10dcce2377ed80ce02117",
+      "outputSha256": "7bc0b9a222a05f2dbd8612447ca9e9d7510701f58ac96a4c127c33c7bf520634",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5, par. 1 (reference point 0 m) and par. 2 (signs may be repeated on the left) are two independent rules: par. 2 is a separate permission about sign placement, not an exception to the par. 1 definition of the reference point.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep this record for art. 5, par. 1 (definition of the reference point) and move art. 5, par. 2 into its own permission record.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 5, § 1, fixes the reference point (0 m) and § 2 is a separate permission ('Onverminderd artikel 19, mogen de verkeersborden links herhaald worden'), not a derogation from where distances are measured (p-cea5c47c8dd002e6772deb4d). Split into lk-3318ae87-402d-45a8-85e4-53fcb32784c7 (definition, art. 5, § 1) and lk-ef73a81a-4fe0-4177-b90f-fc4c29c10871 (exception-kind permission, art. 5, § 2); the original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": ["e1", "e2", "p-cea5c47c8dd002e6772deb4d"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limits stated on the left-repetition permission are incomplete: art. 19, par. 1 (signs on both sides) also applies to category 1 works that strongly hinder traffic on other roads through art. 24, and for daytime category 5 works art. 57, second paragraph, repeats distance signalling on the left only when the left or middle lane is occupied, and art. 59, 3 says the signalling is not repeated on the left; the record states only motorway category 1 works.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "In the art. 5, par. 2 record, state the derogations of arts. 19 and 24 (both sides required), 57 (left repetition only when the left or middle lane is occupied) and 59, 3 (no repetition on the left), with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "Accepted after checking each cited article: art. 19, § 1, places all art. 19 signs before strongly hindering category 1 motorway works on both sides (p-87fc31bd42327643e7953d71); art. 24 applies the art. 19 signalling to category 1 works on other strongly hindered roads, its derogations concerning distances only (p-692520c4551940610f8f79b1); art. 57 repeats distance signalling on the left only when the works occupy the left or middle lane and does not repeat its F79 to F85 signs on the left (p-feda4880729267aacbd013f8); art. 59, 3°, does not repeat signalling on the left (p-01a91e73c25f345f8a420354). All four are stated with quotations in the successor lk-ef73a81a-4fe0-4177-b90f-fc4c29c10871, which also DEPENDS_ON the art. 19 record lk-6a9298e1.",
+          "resolutionEvidence": [
+            "e2",
+            "p-87fc31bd42327643e7953d71",
+            "p-692520c4551940610f8f79b1",
+            "p-feda4880729267aacbd013f8",
+            "p-01a91e73c25f345f8a420354"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5 has two independent rules: § 1 fixes the reference point (0 m) for placing the signalling, § 2 permits repeating road signs on the left without prejudice to art. 19. The record files § 2 as an exception to the reference-point rule, but repeating signs on the left does not derogate from where distances are measured; the Boolean structure is wrong and the record holds two rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) a definition of the art. 5, § 1, reference point and (b) a permission under art. 5, § 2, to repeat signs on the left, noting that art. 19, § 1, requires both sides for category 1 strongly hindering motorway works.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 5, § 1, fixes the reference point (0 m) and § 2 is a separate permission ('Onverminderd artikel 19, mogen de verkeersborden links herhaald worden'), not a derogation from where distances are measured (p-cea5c47c8dd002e6772deb4d). Split into lk-3318ae87-402d-45a8-85e4-53fcb32784c7 (definition, art. 5, § 1) and lk-ef73a81a-4fe0-4177-b90f-fc4c29c10871 (exception-kind permission, art. 5, § 2); the original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": ["e1", "e2", "p-cea5c47c8dd002e6772deb4d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cea5c47c8dd002e6772deb4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87fc31bd42327643e7953d71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-692520c4551940610f8f79b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feda4880729267aacbd013f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01a91e73c25f345f8a420354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020: not archived (Justel answered with a CAPTCHA page); only the Dutch Justel consolidation was read.",
+        "Walloon government decree of 6 June 2024 amending the decree: not archived; the Justel amendment notes were relied on."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-3318ae87-402d-45a8-85e4-53fcb32784c7 (art. 5, § 1) and lk-ef73a81a-4fe0-4177-b90f-fc4c29c10871 (art. 5, § 2, with the derogations of arts. 19, 24, 57 and 59, 3°); original marked SPLIT.",
+      "successorIds": [
+        "lk-3318ae87-402d-45a8-85e4-53fcb32784c7",
+        "lk-ef73a81a-4fe0-4177-b90f-fc4c29c10871"
+      ]
+    },
+    {
+      "propositionId": "lk-bcb748ca-095f-4cfe-90a4-9b7c7db7e53f",
+      "inputSha256": "d20f80293aab15c15ada1274f84a6a6e6644fd5173a94e6335da1eaf3f050c43",
+      "outputSha256": "5602178eaa9c1e5abf1df9f0a0f46ceff9457976fc3c4221633ff865b1d20014",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independent duties of art. 71: the sixth paragraph (art. 45 corridor where a container forces pedestrians, cyclists and moped riders onto the carriageway) and the ninth paragraph (lamps on containers and obstacles when visibility is below about 200 m). They have different triggers and actions, and the DEPENDS_ON link to art. 45 concerns only the first.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record for art. 71, sixth paragraph (corridor, DEPENDS_ON lk-f5e44a5c) and one for art. 71, ninth paragraph (lamps below about 200 m visibility).",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: the sixth paragraph of art. 71 (art. 45 applies where the container forces pedestrians, cyclists and moped riders onto the carriageway) and the ninth paragraph (lamps when it is no longer possible to see clearly to about 200 m) have different triggers and actions (p-2b557b142f8cfaa1ada797d5). Split into lk-70250e2e-d116-41ba-9937-d0474ad0a981 (sixth paragraph, DEPENDS_ON lk-f5e44a5c, actor of the 2007 decree, art. 10, § 1) and lk-77eb0ecc-f4ea-45dd-a5d6-a6005853236b (ninth paragraph, same actor); the original is marked SPLIT. Both successors note that the eighth-paragraph exemption covers paragraphs 1 to 3 only.",
+          "resolutionEvidence": ["e1", "e2", "p-2b557b142f8cfaa1ada797d5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 71, sixth paragraph (art. 45 corridor where a container forces pedestrians, cyclists and moped riders onto the carriageway) and ninth paragraph (lamps on containers and obstacles when it is not possible to see clearly to about 200 m) are independent obligations with different triggers; the single action 'lay out the corridor and add the lamps' conjoins them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into one record for the sixth paragraph (DEPENDS_ON the art. 45 record) and one for the ninth paragraph; keep the art. 10, § 1, 2007-decree actor on both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: the sixth paragraph of art. 71 (art. 45 applies where the container forces pedestrians, cyclists and moped riders onto the carriageway) and the ninth paragraph (lamps when it is no longer possible to see clearly to about 200 m) have different triggers and actions (p-2b557b142f8cfaa1ada797d5). Split into lk-70250e2e-d116-41ba-9937-d0474ad0a981 (sixth paragraph, DEPENDS_ON lk-f5e44a5c, actor of the 2007 decree, art. 10, § 1) and lk-77eb0ecc-f4ea-45dd-a5d6-a6005853236b (ninth paragraph, same actor); the original is marked SPLIT. Both successors note that the eighth-paragraph exemption covers paragraphs 1 to 3 only.",
+          "resolutionEvidence": ["e1", "e2", "p-2b557b142f8cfaa1ada797d5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c696257c0b650bf5f79dc836",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020: not archived (Justel answered with a CAPTCHA page); only the Dutch Justel consolidation was read.",
+        "Walloon government decree of 6 June 2024 amending the decree: not archived; the Justel amendment notes were relied on."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-70250e2e-d116-41ba-9937-d0474ad0a981 (art. 71, sixth paragraph) and lk-77eb0ecc-f4ea-45dd-a5d6-a6005853236b (art. 71, ninth paragraph); original marked SPLIT.",
+      "successorIds": [
+        "lk-70250e2e-d116-41ba-9937-d0474ad0a981",
+        "lk-77eb0ecc-f4ea-45dd-a5d6-a6005853236b"
+      ]
+    },
+    {
+      "propositionId": "lk-c4efcc90-a5b4-4629-b5aa-31cb8244a5cb",
+      "inputSha256": "120f855718f7a9ec613cdaa1cccef830c281baa56acbff2b9885837bd61f7be7",
+      "outputSha256": "b8cf24f533bf7f64fc66bad84df2583b397698f95e608ad4789955e2441c36cb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 62 is in chapter XVI (daytime-only category 5 works on roads of at most 50 km/h, see art. 60), and its second paragraph names that signalling; the record's actor, action and title state the stop-and-restore duty for every work on the public road, without the category 5 daytime condition, which over-extends it to permanent works of categories 1 to 4 that are signalled and lit for low visibility.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the condition that the rule concerns daytime-only category 5 works (chapter XVI, roads of at most 50 km/h) in the title, actor or conditions; keep the limitation on whether the first paragraph also reaches category 5 works on faster roads as unknown.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 62 follows the heading 'HOOFDSTUK XVI. - Werken van 5e categorie overdag alleen op openbare wegen waar de maximum toegelaten snelheid lager is dan of gelijk aan 50 km/u' (p-01a91e73c25f345f8a420354), art. 60 opens that chapter for those works (p-68f803e141b406415c219f33), and the second paragraph names them (p-022497280784214a7ce887e2). The title and a new condition now limit the rule to daytime-only category 5 works on roads of at most 50 km/h; the existing limitation keeps as unknown whether the first paragraph reaches category 5 daytime works on faster roads.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e5",
+            "e6",
+            "p-01a91e73c25f345f8a420354",
+            "p-68f803e141b406415c219f33",
+            "p-022497280784214a7ce887e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 62 sits in chapter XVI, headed 'Werken van 5e categorie overdag alleen op openbare wegen waar de maximum toegelaten snelheid lager is dan of gelijk aan 50 km/u'. The record (title, actor, action, no conditions) presents the stop-and-restore duty as applying to any works on the public road when daytime visibility falls below about 200 m; the limitation mentions only the speed scope, not that the chapter covers category 5 daytime-only works. Applied to category 1 to 4 works it would create a duty to stop that the decree does not impose there.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition and title wording limiting the rule to category 5 works carried out by day only, under chapter XVI (roads of at most 50 km/h); keep as UNKNOWN whether the first paragraph also reaches category 5 daytime works on faster roads.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 62 follows the heading 'HOOFDSTUK XVI. - Werken van 5e categorie overdag alleen op openbare wegen waar de maximum toegelaten snelheid lager is dan of gelijk aan 50 km/u' (p-01a91e73c25f345f8a420354), art. 60 opens that chapter for those works (p-68f803e141b406415c219f33), and the second paragraph names them (p-022497280784214a7ce887e2). The title and a new condition now limit the rule to daytime-only category 5 works on roads of at most 50 km/h; the existing limitation keeps as unknown whether the first paragraph reaches category 5 daytime works on faster roads.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e5",
+            "e6",
+            "p-01a91e73c25f345f8a420354",
+            "p-68f803e141b406415c219f33",
+            "p-022497280784214a7ce887e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-022497280784214a7ce887e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01a91e73c25f345f8a420354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020: not archived (Justel answered with a CAPTCHA page); only the Dutch Justel consolidation was read.",
+        "Walloon government decree of 6 June 2024 amending the decree: not archived; the Justel amendment notes were relied on."
+      ],
+      "notes": "LR5 improvement 2026-12-24: scope limited to daytime-only category 5 works under chapter XVI (roads of at most 50 km/h)."
+    },
+    {
+      "propositionId": "lk-c5fda31b-2719-4cd2-a402-5d1e183d9747",
+      "inputSha256": "65d8b84d4dda155dad644d14406c991106d96a9b1baaaf2a9997612d68e0fcdc",
+      "outputSha256": "e149891517ee3f8b8b4a57036f2d8a1ea18ebcaa21dda6e57b3208a0fea2d191",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] For works longer than 20 m art. 55, 3, b also requires the side signalling to be suitably lit; the condition and title list A31, barrier, side protection, F47 and the board but omit this lighting.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add 'the side signalling is suitably lit' (art. 55, third paragraph, 3, b) to the long-works condition with a quotation.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted; art. 55, third paragraph, 3°, b), reads 'De zijdelingse signalisatie wordt op gepaste manier verlicht' (p-a812a70fd0faa8079d4e9214). Quoted as e12 and added to the title, the action evidence and the long-works condition. The reviewers differ only on severity; the omission is fixed either way.",
+          "resolutionEvidence": ["e12", "p-a812a70fd0faa8079d4e9214"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] For works longer than 20 m, art. 55, third paragraph, 3°, b), requires that the side signalling be suitably lit ('De zijdelingse signalisatie wordt op gepaste manier verlicht'). The record enumerates the long-works signalling set (title, conditions/1, quantities) but omits this element, so a layout following the record would leave the side signalling unlit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Quote 3°, b), and add 'side signalling suitably lit' to the long-works condition and title.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted; art. 55, third paragraph, 3°, b), reads 'De zijdelingse signalisatie wordt op gepaste manier verlicht' (p-a812a70fd0faa8079d4e9214). Quoted as e12 and added to the title, the action evidence and the long-works condition. The reviewers differ only on severity; the omission is fixed either way.",
+          "resolutionEvidence": ["e12", "p-a812a70fd0faa8079d4e9214"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a812a70fd0faa8079d4e9214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020: not archived (Justel answered with a CAPTCHA page); only the Dutch Justel consolidation was read.",
+        "Walloon government decree of 6 June 2024 amending the decree: not archived; the Justel amendment notes were relied on."
+      ],
+      "notes": "LR5 improvement 2026-12-24: added the art. 55, third paragraph, 3°, b), lighting of the side signalling for works longer than 20 m."
+    },
+    {
+      "propositionId": "lk-dafb1fd5-7eda-4f91-abaa-4e54a2069538",
+      "inputSha256": "d6dfa4919721c5eaa3c767058ca3a31d97e80ca827aa917f7897f71669afa5e9",
+      "outputSha256": "be5c768237d02687ec7b1cb5100287c3dbc73589f086e1d6c8b1c04ac032e8ea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The exemption ('Indien een FLR-inrichting of een LED-scherm wordt gebruikt, zijn de in artikel 64 bedoelde oranjegele knipperlichten op het voertuig niet verplicht') stands only in art. 68, § 1, whose scope is category 6 works wholly or partly on the carriageway or cycle path or less than 0.50 m from its edge on roads of at most 90 km/h (extended by art. 69 to works off the carriageway within 0.50 m). Art. 68, § 2, has no such exemption and requires the signalling vehicle fitted with the art. 64 lights to carry the FLR. The record states the exemption without that scope, so it reads as a general relief for every category 6 vehicle.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the exception's scope: only in the situations of art. 68, § 1 (and art. 69 by reference), for the vehicle that carries the FLR device or LED screen; note that § 2 contains no such exemption and that which vehicles 'het voertuig' covers is unresolved pending the French text.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading arts. 68 and 69: the relief 'Indien een FLR-inrichting of een LED-scherm wordt gebruikt, zijn de in artikel 64 bedoelde oranjegele knipperlichten op het voertuig niet verplicht' stands only in § 1, whose scope is category 6 works wholly or partly on the carriageway or cycle path and less than 0.50 m from its edge on roads of at most 90 km/h (p-825b96195398292e33b87c4b); § 2 has no such sentence and requires the signalling vehicle with the art. 64 lights to carry a type III FLR device; art. 69 applies art. 68 according to the speed limit to works off the carriageway within 0.50 m (p-061b8a5dd8cc7c107e90a36c). The exception now states that scope with quotations e7 to e9, and a limitation keeps open which vehicle 'het voertuig' covers pending the French text.",
+          "resolutionEvidence": [
+            "e3",
+            "e7",
+            "e8",
+            "e9",
+            "p-825b96195398292e33b87c4b",
+            "p-061b8a5dd8cc7c107e90a36c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-825b96195398292e33b87c4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061b8a5dd8cc7c107e90a36c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daccf0cb7e2657db9916762f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020: not archived (Justel answered with a CAPTCHA page); only the Dutch Justel consolidation was read.",
+        "Walloon government decree of 6 June 2024 amending the decree: not archived; the Justel amendment notes were relied on."
+      ],
+      "notes": "LR5 improvement 2026-12-24: the art. 68, § 1, relief from the art. 64 lights is now stated with its scope, the art. 69 reference and its absence in § 2."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9759 propositions, worktree at main 4d9d48529667 with the corrections and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9759 records, 3976 edges, 0 errors, 0 dependency cycles, 38 warnings; the only one on a changed record is DEPENDENCY_ON_INACTIVE of the unassigned lk-6a9298e1 on the split lk-ad1b4ac6"
+    },
+    {
+      "command": "Factory validate.proposition fr-60cbb5c8-6d55-4aa1-9787-782431b9ea89 and validate.history fr-83baefe2-2775-4903-b49c-ced488e34c69",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 9 records at main cd1e933ff922, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-d77be3f23402ade827185ef8, fence 2150 (scope improvement:lp-94dcde355bf4ef2c434f0d52), routed by improvement.plan fr-5f1b0da6-b96f-4ab9-b9b0-31e546469b85. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-ad1b4ac6 split into lk-3318ae87-402d-45a8-85e4-53fcb32784c7 and lk-ef73a81a-4fe0-4177-b90f-fc4c29c10871; lk-bcb748ca split into lk-70250e2e-d116-41ba-9937-d0474ad0a981 and lk-77eb0ecc-f4ea-45dd-a5d6-a6005853236b (review null, no secondOpinions); three records corrected. Typed edge to a split original: the unassigned lk-6a9298e1-6304-4f2a-b2ed-74073663fd07 (art. 19) DEPENDS_ON lk-ad1b4ac6 for the reference point and should be retargeted to lk-3318ae87-402d-45a8-85e4-53fcb32784c7 by its owner; no typed edge points to lk-bcb748ca. Possible twin not edited (outside the package): lk-f5550479-6cc0-48e2-86da-30b712833bf1 (art. 62, third paragraph) states its rule for 'daytime-only works' without a category 5 / chapter XVI condition, noting the chapter only in a limitation."
+}

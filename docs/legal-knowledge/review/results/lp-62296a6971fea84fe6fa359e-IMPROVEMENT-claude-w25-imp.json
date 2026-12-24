@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-62296a6971fea84fe6fa359e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4d9d48529667849e6af19d5f70baf5616283d6ae",
+  "startedAt": "2026-12-24T19:05:38Z",
+  "completedAt": "2026-12-24T19:14:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    }
+  ],
+  "assigned": [
+    "lk-a27352bc-4ed5-40c3-b5f1-66b3ab6f479f",
+    "lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-a27352bc-4ed5-40c3-b5f1-66b3ab6f479f",
+      "inputSha256": "05967432824cbc5373cac5574889e126e533ca37730db28786c6d5895a90967a",
+      "outputSha256": "e5d957d515f49ce1d1314b614e0bf93e00c86a500ff65befd36fdb16ad91e01d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-6119fd8023b88a8552bedb3b f1] Art. 34.1 lists the measures as separate bullets. This record joins two of them: the bullet guaranteeing access to private property (homes and shops permanently accessible for pedestrians, trench filled or bridged with a pedestrian bridge with side supports) and the separate bullet requiring an intact and protected footpath along the road route (with reference to the ministerial decree of 7 May 1999, attention for blind, visually impaired and disabled persons, and protection between footpath and site and between footpath and street where the footpath runs along the works). They protect different objects, have different triggers and can be amended separately, which is the same ground on which the compound original was split into one record per bullet.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) homes and shops stay permanently accessible for pedestrians, with the trench filled or bridged by a pedestrian bridge with side supports (e1); and (b) along the road route an intact and protected footpath is always available, with the MB 7 May 1999 reference, the attention for blind, visually impaired and disabled persons and, where the footpath runs along the works, protection between footpath and site and between footpath and street (e2, e3). Keep e4 and the shared limitations on both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after re-reading art. 34.1 in the archived PDF (p-011d392986bdc83267611a47, p-11fb3f72bd9ff76763bc360c): the bullet 'de toegankelijkheid van privé-eigendom garanderen : woningen en handelspanden moeten permanent toegankelijk zijn voor voetgangers' and the next bullet 'Langs het wegtracé is er steeds een intact en beveiligd voetpad beschikbaar voor de voetgangers', with its protection 'Als het voetpad langs de werken ligt', are separately listed measures with different objects, so each is separately amendable. Split into lk-cc9edbf6-3bd6-49bb-8dbb-ae20f6d864d3 (access to private property, e1 of the original) and lk-054c421f-158e-4e2a-b1cf-c5b499fb56fa (intact and protected footpath, e2 and e3), each keeping the art. 34.1 commitment framing (e4), art. 69 commencement (e5) and the shared limitations on art. 34.3, the technical-reasons exception and art. 66, § 4. The original keeps its text and history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-011d392986bdc83267611a47",
+            "p-11fb3f72bd9ff76763bc360c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-6119fd8023b88a8552bedb3b f1] The record joins two separately listed bullets of art. 34.1 with different objects and separately amendable consequences: (1) guaranteeing access to private property (homes and shops permanently accessible on foot, trench filled or bridged with a pedestrian bridge with side supports) and (2) an intact, protected footpath along the route with special attention for blind, visually impaired and disabled persons and protection between footpath and site and street where the footpath runs along the works. A works order can meet one and breach the other; the protocol requires an independently amendable consequence to get its own record, which is the very ground on which the compound original lk-d1745a70 was split.",
+          "proposedCorrection": "Mark this record SPLIT and create two successors from the same passages: one for permanent pedestrian access to homes and shops (trench filled or bridged with a pedestrian bridge with side supports, e1) and one for the intact, protected footpath along the route with the protection where it runs along the works (e2, e3), each keeping the art. 34.1 commitment framing (e4), the art. 34.3 enforcement and art. 66 § 4 limitations.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after re-reading art. 34.1 in the archived PDF (p-011d392986bdc83267611a47, p-11fb3f72bd9ff76763bc360c): the bullet 'de toegankelijkheid van privé-eigendom garanderen : woningen en handelspanden moeten permanent toegankelijk zijn voor voetgangers' and the next bullet 'Langs het wegtracé is er steeds een intact en beveiligd voetpad beschikbaar voor de voetgangers', with its protection 'Als het voetpad langs de werken ligt', are separately listed measures with different objects, so each is separately amendable. Split into lk-cc9edbf6-3bd6-49bb-8dbb-ae20f6d864d3 (access to private property, e1 of the original) and lk-054c421f-158e-4e2a-b1cf-c5b499fb56fa (intact and protected footpath, e2 and e3), each keeping the art. 34.1 commitment framing (e4), art. 69 commencement (e5) and the shared limitations on art. 34.3, the technical-reasons exception and art. 66, § 4. The original keeps its text and history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-011d392986bdc83267611a47",
+            "p-11fb3f72bd9ff76763bc360c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-9f3200f2906e7d1529ee4771 f1] Art. 34.1 lists as two separate bullets (a) guaranteeing access to private property (homes and shops permanently accessible for pedestrians, trench filled or bridged with a pedestrian bridge with side supports) and (b) an intact and protected footpath always available along the route, with the conditional duty to place protection between footpath and site and between footpath and street where the footpath runs along the works; the record joins these two separately listed, separately amendable measures with different objects and a separate condition, contrary to one rule per record and to the split rationale of its own original.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into two records from the same archived text: (1) homes and shops stay permanently accessible for pedestrians, the trench being filled or bridged with a pedestrian bridge with side supports (e1); (2) along the route an intact and protected footpath is always available, with reference to the MB of 7 May 1999 and special attention for blind, visually impaired and disabled persons, and, where the footpath runs along the works, adequate protection between footpath and site and between footpath and street (e2, e3). Keep the shared actor, 'must be taken into account' framing, art. 34.3 and art. 66 § 4 limitations in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after re-reading art. 34.1 in the archived PDF (p-011d392986bdc83267611a47, p-11fb3f72bd9ff76763bc360c): the bullet 'de toegankelijkheid van privé-eigendom garanderen : woningen en handelspanden moeten permanent toegankelijk zijn voor voetgangers' and the next bullet 'Langs het wegtracé is er steeds een intact en beveiligd voetpad beschikbaar voor de voetgangers', with its protection 'Als het voetpad langs de werken ligt', are separately listed measures with different objects, so each is separately amendable. Split into lk-cc9edbf6-3bd6-49bb-8dbb-ae20f6d864d3 (access to private property, e1 of the original) and lk-054c421f-158e-4e2a-b1cf-c5b499fb56fa (intact and protected footpath, e2 and e3), each keeping the art. 34.1 commitment framing (e4), art. 69 commencement (e5) and the shared limitations on art. 34.3, the technical-reasons exception and art. 66, § 4. The original keeps its text and history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-011d392986bdc83267611a47",
+            "p-11fb3f72bd9ff76763bc360c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-9f3200f2906e7d1529ee4771 f2] The Ghent supplementary definition of 'werfzone' (section 8, PDF p. 43) and the interpretative note to art. 57 require a threshold-free corridor along the site zone with at least 1.2 m free passage for pedestrians (unless a wider one is needed); the footpath successor could cross-reference that rule (stated in its own record) as context.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "In the footpath successor add a limitation cross-referencing the section 8 / art. 57 Ghent corridor rule (at least 1.2 m free pedestrian passage) without restating it as a claim.",
+          "resolutionNote": "Accepted: the footpath successor lk-054c421f-158e-4e2a-b1cf-c5b499fb56fa now cross-references the section 8 / art. 57 Ghent step-free corridor rule (at least 1.2 m free passage for pedestrians unless a wider one is needed) recorded in lk-f2a55bea-9634-4cba-89d4-8c0a9b8e7f01, as a limitation and not as a claim; the archived text reads 'minstens 1,2 meter vrije doorgang behouden en fietsers minstens 1 meter (enkele rijrichting)' (p-e789c99e46220ebdef239407).",
+          "resolutionEvidence": ["p-e789c99e46220ebdef239407"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-9f3200f2906e7d1529ee4771 f1] Art. 34.1 lists as two separate bullets (a) guaranteeing access to private property: homes and shops permanently accessible for pedestrians, the trench filled or bridged with a pedestrian bridge with side supports, and (b) an intact and protected footpath always available along the route (M.B. 7 May 1999, special attention for blind, visually impaired and disabled persons) with protection between footpath and site and between footpath and street. These are distinct, separately amendable duties with different objects and compliance tests (access to each building versus a continuous protected footpath); the record joins them in one title, action and condition set.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into two successors: one for the permanent pedestrian access to homes and shops (e1, e4, e5) and one for the intact and protected footpath along the route with the protections between footpath and site and footpath and street (e2, e3, e4, e5), each keeping the existing limitations; keep this record as history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after re-reading art. 34.1 in the archived PDF (p-011d392986bdc83267611a47, p-11fb3f72bd9ff76763bc360c): the bullet 'de toegankelijkheid van privé-eigendom garanderen : woningen en handelspanden moeten permanent toegankelijk zijn voor voetgangers' and the next bullet 'Langs het wegtracé is er steeds een intact en beveiligd voetpad beschikbaar voor de voetgangers', with its protection 'Als het voetpad langs de werken ligt', are separately listed measures with different objects, so each is separately amendable. Split into lk-cc9edbf6-3bd6-49bb-8dbb-ae20f6d864d3 (access to private property, e1 of the original) and lk-054c421f-158e-4e2a-b1cf-c5b499fb56fa (intact and protected footpath, e2 and e3), each keeping the art. 34.1 commitment framing (e4), art. 69 commencement (e5) and the shared limitations on art. 34.3, the technical-reasons exception and art. 66, § 4. The original keeps its text and history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-011d392986bdc83267611a47",
+            "p-11fb3f72bd9ff76763bc360c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e789c99e46220ebdef239407",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021, and the college decision setting the commencement of chapter III: not archived, so force on 24 December 2026 stays unverified as the records state.",
+        "The ministerial decree of 7 May 1999 on signalling works, to which art. 34.1 refers, was not read for these records."
+      ],
+      "successorIds": [
+        "lk-cc9edbf6-3bd6-49bb-8dbb-ae20f6d864d3",
+        "lk-054c421f-158e-4e2a-b1cf-c5b499fb56fa"
+      ],
+      "notes": "Original marked SPLIT; both successors carry SPLIT_FROM and no review. No typed edge in the corpus points to the original (only the lifecycle successorIds of its own predecessor lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba)."
+    },
+    {
+      "propositionId": "lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87",
+      "inputSha256": "05264f41eba396cd479898577bf5abe6a532d973695c6303215c22d8e14bc2eb",
+      "outputSha256": "bd64cf25dd31d61b95f11126c7b7b5ae84b3fd19650e81aa4ed365014310cc7a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-6119fd8023b88a8552bedb3b f1] The record joins in one rule (a) when and by whom provisional repair is carried out and its 5-working-day term after the end of the work in the trench or pit (art. 37.2, paras. 1-3), with (b) the separate technical method of provisional repair, which applies only to trench works of category 1 and 2 and specific works (sandy soil from the bottom to the top of the foundation, small-scale materials, lean concrete or asphalt at paving level, with City arrangements on methods; art. 37.2, last paragraph). The method has a narrower scope, a different action and a separate City power to agree other methods, so it is separately amendable; the DEPENDS_ON link to art. 50 concerns only that part.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e12", "e13", "e14", "e15"],
+          "proposedCorrection": "Keep this record for the cases in which the client repairs provisionally, that it is always the utility company or client, and the 5-working-day term (e1-e8, e16, e17), with the City's power on the term between provisional and definitive repair (e9-e11) as a condition or limitation. Move the method for category 1 and 2 trench works and specific works (e12-e15) into a new record with the DEPENDS_ON art. 50 link.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagree (claude-w25-rev-a: MAJOR, split; claude-w25-rev-b: MINOR, keep with an explanation). The archived art. 37.2 (p-cce4afbed54507ca931e0766, p-9de581a0ae088f528ecc8275) supports a split: the last paragraph 'Voorlopig herstel bij sleufwerken categorie 1 en 2 en specifieke werken worden aangevuld en verdicht ...' applies only to category 1 and 2 trench works and specific works, prescribes a different action (fill and finish method) and carries its own City power ('In verband met de uitvoeringsmethoden van voorlopig herstel kan de Stad Gent steeds specifieke afspraken maken met de opdrachtgever'), so it is an independently amendable consequence, which the protocol ATOMICITY rule gives its own record. Split into lk-1440b336-4c98-4d92-9432-6f55e2fdef94 (cases in which provisional repair applies, actor, 5-working-day term and its exception, City conditions on the term between provisional and definitive repair; e1-e11, e16, e17) and lk-142349a7-f649-4c7d-95d8-fbec4bfdbf3b (method for category 1 and 2 trench works and specific works, e12-e15, with the DEPENDS_ON art. 50 link). The original keeps its text and history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "e7",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-cce4afbed54507ca931e0766",
+            "p-9de581a0ae088f528ecc8275"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-6119fd8023b88a8552bedb3b f2] The limitation says art. 34.1 was not analysed, but art. 34.1 is in the same archived regulation: its weekend and holiday bullet requires all trenches and pits to be filled, even provisionally, to paving level before a weekend or holiday period of at least two calendar days (recorded in lk-47ab3252-091d-46b8-bb12-eb59596a0fa5), which is the clearest art. 34.1 situation calling for provisional repair.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Replace the 'not analysed' limitation with a reference to the art. 34.1 weekend and holiday filling rule (lk-47ab3252-091d-46b8-bb12-eb59596a0fa5), without stating that it is the only such situation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: art. 34.1 is in the same archived regulation and lists, for the period before a weekend or holiday of at least two calendar days, '(1) alle sleuven en putten in het publiek domein aanvullen (zelfs indien voorlopig) tot op het niveau van de bestrating' (lk-47ab3252-091d-46b8-bb12-eb59596a0fa5). In successor lk-1440b336-4c98-4d92-9432-6f55e2fdef94 the 'art. 34.1 not analysed' limitation is replaced by a reference to that rule, stated as one art. 34.1 situation and not as the only one, because art. 37.2 does not list which art. 34.1 situations it means. The original keeps its text with lifecycle SPLIT.",
+          "resolutionEvidence": ["e3", "e4", "p-11fb3f72bd9ff76763bc360c"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "evidenceIds": ["e12", "e13", "e14", "e15"],
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-6119fd8023b88a8552bedb3b f1] The method rule for provisional repair (sandy fill to the top of the foundation with small-scale materials, lean concrete or asphalt on top) applies only to category 1 and 2 trench works and specific works, unlike the trigger and 5-working-day term which apply to every provisional repair. It is an attribute of the same act (provisional repair under art. 37.2) and is kept as a separate condition, so I do not treat it as compound, but the non-split should be explained.",
+          "proposedCorrection": "Add a limitation explaining that the art. 37.2 method rule stays in this record as a condition of the same provisional-repair duty, limited to category 1 and 2 trench works and specific works.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Superseded by the split (see f1 of claude-w25-rev-a): instead of an explanatory limitation, the method rule now has its own record lk-142349a7-f649-4c7d-95d8-fbec4bfdbf3b, because the archived last paragraph of art. 37.2 has its own narrower scope and its own City power on methods.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "p-9de581a0ae088f528ecc8275"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-6119fd8023b88a8552bedb3b f2] The limitation says art. 34.1 was not analysed, but art. 34.1 itself requires all trenches and pits to be filled (even provisionally) to paving level before a weekend or holiday period of at least two calendar days; that rule is already recorded in lk-47ab3252-091d-46b8-bb12-eb59596a0fa5 and is the clearest art. 34.1 situation triggering provisional repair.",
+          "proposedCorrection": "Replace the 'not analysed' limitation with a reference to lk-47ab3252 (weekend and holiday filling) as an art. 34.1 situation in which provisional repair applies, without stating it as exhaustive.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 34.1 is in the same archived regulation and lists, for the period before a weekend or holiday of at least two calendar days, '(1) alle sleuven en putten in het publiek domein aanvullen (zelfs indien voorlopig) tot op het niveau van de bestrating' (lk-47ab3252-091d-46b8-bb12-eb59596a0fa5). In successor lk-1440b336-4c98-4d92-9432-6f55e2fdef94 the 'art. 34.1 not analysed' limitation is replaced by a reference to that rule, stated as one art. 34.1 situation and not as the only one, because art. 37.2 does not list which art. 34.1 situations it means. The original keeps its text with lifecycle SPLIT.",
+          "resolutionEvidence": ["e3", "e4", "p-11fb3f72bd9ff76763bc360c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      },
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021, and the college decision setting the commencement of chapter III: not archived, so force on 24 December 2026 stays unverified as the records state."
+      ],
+      "successorIds": [
+        "lk-1440b336-4c98-4d92-9432-6f55e2fdef94",
+        "lk-142349a7-f649-4c7d-95d8-fbec4bfdbf3b"
+      ],
+      "notes": "Original marked SPLIT; both successors carry SPLIT_FROM and no review; the DEPENDS_ON art. 50 link moved to the method successor. No typed edge in the corpus points to the original; the unassigned lk-a881ccb4-35c4-40cc-923a-174bb6babe71 names it in a limitation as the art. 37.2 provisional-repair record."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9759 propositions, worktree at main 4d9d48529667 with the two corrections and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9759 records, 3975 edges, 0 errors, 0 dependency cycles, 37 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-229f9a4c-63f4-430b-b57d-3095c0a1cf9d and validate.history fr-f3f93499-ff77-4f6a-ae36-7742a7801249",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main cd1e933ff922, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-62296a6971fea84fe6fa359e, fence 2148 (scope improvement:lp-6119fd8023b88a8552bedb3b), routed by improvement.plan fr-8fd02c7d-726e-4874-9fb8-86879a8d4ef8. Findings handled: the published Opus INITIAL_REVIEW results claude-w25-rev-a and -b (lp-6119fd8023b88a8552bedb3b) and FINAL_REVIEW results claude-w25-rev-a and -b (lp-9f3200f2906e7d1529ee4771); all MAJOR and MINOR findings resolved, none dismissed. lk-a27352bc split into lk-cc9edbf6-3bd6-49bb-8dbb-ae20f6d864d3 and lk-054c421f-158e-4e2a-b1cf-c5b499fb56fa; lk-e1ed32d0 split into lk-1440b336-4c98-4d92-9432-6f55e2fdef94 and lk-142349a7-f649-4c7d-95d8-fbec4bfdbf3b (new records carry no review). REMARKS records lk-9c5129b6 and lk-df0fb080 were not edited."
+}
