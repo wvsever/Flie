@@ -32,6 +32,7 @@ export interface CollectedInvoice {
   readonly dueOn: string | null;
   readonly grossCents: number;
   readonly creditedCents: number;
+  readonly heldCents: number;
   readonly sellerName: string;
   readonly sellerAddress: string;
   readonly sellerVatNumber: string | null;
@@ -57,6 +58,14 @@ export function openCents(invoice: CollectedInvoice): number {
   );
 }
 
+/** What of the open amount the customer holds back until a release (BC68, ADR 0172). */
+export const heldOpenCents = (invoice: CollectedInvoice): number =>
+  Math.max(0, Math.min(invoice.heldCents, openCents(invoice)));
+
+/** What can be asked now: the open amount without what is held back. */
+export const askableCents = (invoice: CollectedInvoice): number =>
+  openCents(invoice) - heldOpenCents(invoice);
+
 /** In the order the page shows them. */
 export const GROUPS = [
   'late-more',
@@ -65,6 +74,7 @@ export const GROUPS = [
   'not-due',
   'no-day',
   'disputed',
+  'held',
   'overpaid',
   'settled',
 ] as const;
@@ -76,6 +86,7 @@ export function groupOf(invoice: CollectedInvoice, today: string): Group {
   if (open < 0) return 'overpaid';
   if (open === 0) return 'settled';
   if (invoice.disputedSince !== null) return 'disputed';
+  if (askableCents(invoice) === 0) return 'held';
   if (invoice.dueOn === null) return 'no-day';
   const late = daysBetween(invoice.dueOn, today);
   if (late <= 0) return 'not-due';

@@ -397,7 +397,14 @@ async function siteLogs(): Promise<void> {
   const sign =
     'INSERT INTO sign_records (id, worksite_id, kind, worker_id, recorded_by, counts_from, sealed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)';
   const day = at.slice(0, 10);
+  const file = crypto.randomUUID();
   await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO after_sales_files (id, place, reported_on, description, basis, state, version, created_at, updated_at) VALUES (?, 'Example Street 1', '2026-06-01', 'Draught (demo)', 'undecided', 'new', 1, ?, ?)",
+    ).bind(file, at, at),
+    env.DB.prepare(
+      "INSERT INTO after_sales_repairs (id, file_id, done_on, outcome, note, recorded_by, created_at) VALUES (?, ?, '2026-06-02', 'repaired', 'Seal replaced (demo)', ?, ?)",
+    ).bind(crypto.randomUUID(), file, DEMO.employee, at),
     env.DB.prepare(
       "INSERT INTO pollution_events (id, worksite_id, cause, happened_on, place, recorded_by, created_at, updated_at) VALUES (?, ?, 'caused', '2026-06-01', 'By the shed (demo)', ?, ?, ?)",
     ).bind(event, HARBOUR, DEMO.employee, at, at),
@@ -506,6 +513,7 @@ describe('personal data export', () => {
         'conditionPhotos',
         'pollutionRecorded',
         'pollutionNotices',
+        'repairsRecorded',
         'signContact',
         'signRecords',
         'siteLogPhotos',

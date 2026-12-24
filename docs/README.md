@@ -132,6 +132,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
 | Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
 | Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |
+| Site records without a signal decision | [docs/adr/0175-site-records-without-a-signal.md](adr/0175-site-records-without-a-signal.md) |
+| Technician's page on the work order decision | [docs/adr/0176-technicians-job-page.md](adr/0176-technicians-job-page.md) |
 | Waste removals per site decision | [docs/adr/0115-waste-removals.md](adr/0115-waste-removals.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
@@ -165,9 +167,13 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Extra work approved by the customer decision | [docs/adr/0163-extra-work-approved-by-the-customer.md](adr/0163-extra-work-approved-by-the-customer.md) |
 | Handover file shared with the customer decision | [docs/adr/0164-handover-file-shared-with-the-customer.md](adr/0164-handover-file-shared-with-the-customer.md) |
 | VAT treatment per invoice line decision | [docs/adr/0165-vat-treatment-per-invoice-line.md](adr/0165-vat-treatment-per-invoice-line.md) |
+| Reduced VAT rates for special buildings decision | [docs/adr/0174-reduced-vat-rates-for-special-buildings.md](adr/0174-reduced-vat-rates-for-special-buildings.md) |
 | Premium facts on a quotation line decision | [docs/adr/0166-premium-facts-on-a-quotation-line.md](adr/0166-premium-facts-on-a-quotation-line.md) |
 | Permit file and checklist for guiding traffic decision | [docs/adr/0167-permit-file-and-signal-checklist.md](adr/0167-permit-file-and-signal-checklist.md) |
 | Voluntary overtime and recovery year decision | [docs/adr/0168-overtime-counters.md](adr/0168-overtime-counters.md) |
+| Reminders for open paperwork decision | [docs/adr/0171-open-paperwork-reminders.md](adr/0171-open-paperwork-reminders.md) |
+| Links between papers decision | [docs/adr/0172-links-between-papers.md](adr/0172-links-between-papers.md) |
+| Invoices started from a contract period or a stop sheet decision | [docs/adr/0173-invoices-started-from-a-paper.md](adr/0173-invoices-started-from-a-paper.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

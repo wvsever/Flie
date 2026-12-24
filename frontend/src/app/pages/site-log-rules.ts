@@ -32,7 +32,7 @@ export type Shown<T> = T & {
  * The stored records with those still on this phone, in the order they were made. `parent` names
  * the field that holds the id in the path, for a record that belongs to another one.
  */
-export function withWaiting<T extends LogRecord>(
+export function withWaiting<T extends { readonly id: string }>(
   stored: readonly T[],
   actions: readonly OutboxAction[],
   path: RegExp,

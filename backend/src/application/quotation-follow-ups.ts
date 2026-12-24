@@ -56,6 +56,27 @@ export async function listFollowUps(
   return allowed.ok ? ok({ followUps: await deps.followUps.list() }) : allowed;
 }
 
+/** The days and the reason of one version, also of an accepted one; empty at version 0. */
+export async function getFollowUp(
+  deps: FollowUpDeps,
+  actor: Actor | null,
+  revisionId: string,
+): Promise<Result<FollowUp>> {
+  const allowed = office(actor);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(revisionId) || (await deps.quotations.getRevision(revisionId)) === null)
+    return fail({ kind: 'not-found' });
+  return ok(
+    (await deps.followUps.get(revisionId)) ?? {
+      revisionId,
+      validUntil: null,
+      askAgainOn: null,
+      lostReason: null,
+      version: 0,
+    },
+  );
+}
+
 /** Saves the days and the reason of one version (version 0 the first time); a repeat answers alike. */
 export async function saveFollowUp(
   deps: FollowUpDeps,

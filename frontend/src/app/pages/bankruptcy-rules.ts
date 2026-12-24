@@ -5,6 +5,7 @@
  * with the claim, and earlier (art. XX.194): the page says so, without a day. Pure functions.
  */
 import { shiftDays } from '../shared/today';
+import { isClosed, type AfterSalesFile } from './after-sales-rules';
 
 export const PARTY_KINDS = ['customer', 'subcontractor'] as const;
 export type PartyKind = (typeof PARTY_KINDS)[number];
@@ -70,6 +71,7 @@ export interface OwedInvoice {
   readonly id: string;
   readonly number: string;
   readonly customer: string;
+  readonly projectLabel: string;
   readonly cents: number;
 }
 
@@ -85,5 +87,35 @@ export function owedBy(
   return invoices.filter(
     ({ id, customer, cents }) =>
       cents > 0 && !used.has(id) && plain(partyName) !== '' && plain(customer) === plain(partyName),
+  );
+}
+
+export type OpenRemark = Pick<
+  AfterSalesFile,
+  'id' | 'state' | 'reportedOn' | 'description' | 'employerName' | 'projectLabel'
+>;
+
+/**
+ * The complaints after handover (BC64) that nobody closed and that concern this party: the work of
+ * a subcontractor of that name, or a project that was invoiced to a customer of that name.
+ */
+export function remarksAbout<T extends OpenRemark>(
+  party: Pick<BankruptcyFile, 'partyKind' | 'partyName'>,
+  remarks: readonly T[],
+  invoices: readonly OwedInvoice[],
+): T[] {
+  const name = plain(party.partyName);
+  if (name === '') return [];
+  const projects = new Set(
+    invoices
+      .filter(({ customer }) => plain(customer) === name)
+      .map(({ projectLabel }) => projectLabel),
+  );
+  return remarks.filter(
+    ({ state, employerName, projectLabel }) =>
+      !isClosed(state) &&
+      (party.partyKind === 'subcontractor'
+        ? employerName !== null && plain(employerName) === name
+        : projectLabel !== null && projects.has(projectLabel)),
   );
 }

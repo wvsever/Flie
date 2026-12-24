@@ -13,20 +13,18 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { afterPaint, holdFocus } from '../shared/focus';
-import { localToday, shiftDays } from '../shared/today';
+import { localToday } from '../shared/today';
 import { REQUEST_LANGUAGES, type RequestLanguage } from './chain-request-text';
 import { decreeApplies, type PublicContract } from './public-contract-rules';
 import { letterOf } from './public-event-letter';
 import {
-  endsOn,
   eventState,
   figuresBy,
-  PRICE_DAYS,
   PUBLIC_EVENT_KINDS,
-  sendBy,
   type PublicEvent,
   type PublicEventKind,
 } from './public-event-rules';
+import { dueLines } from './public-event-text';
 
 const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
 
@@ -94,6 +92,9 @@ const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
             <strong>{{ item.name }}</strong>
             @if (item.state === 'passed') {
               <span class="badge" data-status="expired">{{ i18n.t('publicEvents.passed') }}</span>
+            }
+            @if (item.event.siteLabel; as site) {
+              <p class="muted small" data-site>{{ i18n.t('publicEvents.fromSite', { site }) }}</p>
             }
             <p>{{ item.event.description }}</p>
             <ul>
@@ -310,27 +311,7 @@ export class PublicEvents {
   private lines(event: PublicEvent, zone: string): string[] {
     const t = this.i18n.t.bind(this.i18n);
     const day = (date: string): string => this.i18n.formatLocalDate(date);
-    const due = sendBy(event, zone);
-    const lines = [
-      due.time === null
-        ? t(`publicEvents.by.${event.kind}`, { day: day(due.day) })
-        : t('publicEvents.byTime', { day: day(due.day), time: due.time }),
-    ];
-    if (event.kind === 'oral-order' && due.time === null) lines.push(t('publicEvents.noTime'));
-    const last = endsOn(event, zone);
-    if (last !== due.day && event.sentOn === null)
-      lines.push(t('publicEvents.runsOn', { day: day(last) }));
-    if (event.kind === 'oral-order')
-      lines.push(
-        t('publicEvents.newPrices', { day: day(shiftDays(event.occurredOn, PRICE_DAYS)) }),
-        t('publicEvents.orderEffect'),
-      );
-    if (event.sentOn !== null) {
-      const late = eventState(event, zone, this.now()) === 'sent-late';
-      lines.push(
-        t(late ? 'publicEvents.sentLate' : 'publicEvents.sent', { day: day(event.sentOn) }),
-      );
-    }
+    const lines = dueLines(event, zone, this.now(), this.i18n);
     const figures = figuresBy(event, this.contract());
     if (figures !== null) {
       if (event.figuresSentOn !== null)

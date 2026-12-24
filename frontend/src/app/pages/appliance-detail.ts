@@ -489,6 +489,11 @@ export class ApplianceDetail implements OnInit {
           .slice(0, 120),
         plannedOn,
       });
+      // Noted on the order, so its technician can open the appliance (ADR 0176).
+      await this.api.send(
+        'PUT',
+        `/maintained-appliances/${appliance.id}/work-orders/${this.orderId}`,
+      );
       this.orderId = crypto.randomUUID();
       this.message.set({
         text: this.i18n.t('maintenance.planned', { date: this.day(plannedOn) }),

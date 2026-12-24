@@ -134,15 +134,28 @@ describe('PublicAdvancePage (BC81)', () => {
     const show = async (advance: PublicAdvance): Promise<string> => {
       const fixture = TestBed.createComponent(PublicAdvanceNote);
       fixture.componentRef.setInput('projectId', 'p1');
-      fixture.componentRef.setInput('claims', []);
+      fixture.componentRef.setInput('claims', [
+        {
+          id: 'c1',
+          label: '1',
+          amountCents: 12_000_000,
+          receivedOn: '2026-12-15',
+          paidOn: null,
+        },
+      ]);
       fixture.detectChanges();
       http.expectOne(PATH).flush({ ...FACTS, advance });
       await settle(fixture);
       return words(fixture.nativeElement as HTMLElement);
     };
     expect(await show(ADVANCE)).not.toContain('taken back');
-    expect(
-      await show({ ...ADVANCE, receivedOn: '2026-12-01', receivedCents: 3_226_667 }),
-    ).toContain('€16,133.34 is taken back');
+    const received = await show({
+      ...ADVANCE,
+      receivedOn: '2026-12-01',
+      receivedCents: 3_226_667,
+    });
+    expect(received).toContain('€16,133.34 is taken back');
+    // €120,000 plus 21% VAT, less the first half.
+    expect(received).toContain('For claim 1, expect about €129,066.66 instead of €145,200.00');
   });
 });

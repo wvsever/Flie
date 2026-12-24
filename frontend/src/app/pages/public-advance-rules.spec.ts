@@ -1,8 +1,10 @@
 import {
   ADVANCE_CAP_CENTS,
   advanceOf,
+  claimSetOffs,
   setOffSteps,
   type CompanySize,
+  type PaidClaim,
   type PublicAdvance,
 } from './public-advance-rules';
 
@@ -122,5 +124,60 @@ describe('the advance on a public contract (BC81)', () => {
     expect(setOffSteps(facts(24_000_000))?.map(({ reached }) => reached)).toEqual([true, true]);
     expect(setOffSteps(facts(0, { ownSetOff: true }))).toBeNull();
     expect(setOffSteps({ ...facts(0), valueCents: null })).toBeNull();
+  });
+});
+
+describe('the claims an advance is set off against (BC81)', () => {
+  const received = { receivedOn: '2026-02-01', receivedCents: 3_000_001 };
+  const claim = (label: string, amountCents: number, over: Partial<PaidClaim> = {}): PaidClaim => ({
+    id: `c${label}`,
+    label,
+    amountCents,
+    receivedOn: `2026-0${label}-15`,
+    paidOn: null,
+    ...over,
+  });
+  const taken = (over: Partial<PublicAdvance>, claims: readonly PaidClaim[]) =>
+    claimSetOffs({ advance: { ...ADVANCE, ...over }, valueCents: 40_000_000 }, claims).map(
+      (one) => [one.claim.label, one.amountCents, one.takenCents, one.leftCents],
+    );
+
+  it('takes half from the claim that reaches 30% and the rest from the one that reaches 60%', () => {
+    const claims = [
+      claim('5', 4_000_000),
+      claim('3', 10_000_000),
+      claim('4', 2_000_000),
+      claim('6', 8_000_000),
+    ];
+    expect(taken(received, claims)).toEqual([
+      ['4', 2_420_000, 1_500_001, 919_999],
+      ['6', 9_680_000, 1_500_000, 8_180_000],
+    ]);
+  });
+
+  it('carries over what a small claim cannot bear, without VAT when the authority charges it', () => {
+    expect(
+      taken({ ...received, vat: 'reverse' }, [
+        claim('3', 11_500_000),
+        claim('4', 500_000),
+        claim('5', 2_000_000),
+      ]),
+    ).toEqual([
+      ['4', 500_000, 500_000, 0],
+      ['5', 2_000_000, 1_000_001, 999_999],
+    ]);
+  });
+
+  it('passes over a claim paid before the advance arrived', () => {
+    expect(
+      taken(received, [claim('1', 13_000_000, { paidOn: '2026-01-31' }), claim('3', 3_000_000)]),
+    ).toEqual([['3', 3_630_000, 1_500_001, 2_129_999]]);
+  });
+
+  it('says nothing without the amount received, or when the documents set another rhythm', () => {
+    const claims = [claim('3', 20_000_000)];
+    expect(taken({}, claims)).toEqual([]);
+    expect(taken({ receivedOn: '2026-02-01' }, claims)).toEqual([]);
+    expect(taken({ ...received, ownSetOff: true }, claims)).toEqual([]);
   });
 });

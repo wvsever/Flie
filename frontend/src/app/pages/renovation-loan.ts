@@ -16,6 +16,7 @@ import { FormField } from '../shared/form-field';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { localToday } from '../shared/today';
 import {
+  asksDeposit,
   LOAN_LENDERS,
   loanNotes,
   type EventDay,
@@ -24,16 +25,16 @@ import {
   type RenovationLoanPage,
 } from './renovation-loan-rules';
 
-const DAYS = ['appliedOn', 'approvedOn', 'signedOn'] as const;
+const DAYS = ['appliedOn', 'approvedOn', 'signedOn', 'depositOn'] as const;
 type Day = (typeof DAYS)[number];
 interface Draft extends Readonly<Record<Day, string>> {
   readonly lender: LoanLender | '';
 }
-const EMPTY: Draft = { lender: '', appliedOn: '', approvedOn: '', signedOn: '' };
+const EMPTY: Draft = { lender: '', appliedOn: '', approvedOn: '', signedOn: '', depositOn: '' };
 
 /**
  * The renovation loan a private customer applies for, on the quotation page (BC83, ADR 0148): who
- * lends, up to three days, that lender's rule and what came too early. For administrators, while
+ * lends, up to four days, that lender's rule and what came too early. For administrators, while
  * the company choice is on. Flie blocks nothing and never says that a loan is safe or lost.
  */
 @Component({
@@ -66,12 +67,13 @@ const EMPTY: Draft = { lender: '', appliedOn: '', approvedOn: '', signedOn: '' }
               />
               @if (draft().lender; as lender) {
                 <p class="small" data-loan-rule>{{ i18n.t(ruleKey(lender)) }}</p>
-                @for (day of days; track day) {
+                @for (day of days(); track day) {
                   <flie-form-field
                     [name]="'loan-' + day"
                     kind="date"
                     [label]="i18n.t(dayKey(day))"
                     [max]="today()"
+                    [hint]="day === 'depositOn' ? i18n.t('loan.depositHint') : ''"
                     [value]="draft()[day]"
                     (valueChange)="set(day, $event)"
                   />
@@ -119,11 +121,13 @@ export class RenovationLoanCard {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
-  protected readonly days = DAYS;
   protected readonly page = signal<RenovationLoanPage | null>(null);
   /** Why the stored record cannot be read; it can still be removed. */
   protected readonly sealed = signal<MessageKey | null>(null);
   protected readonly draft = signal<Draft>(EMPTY);
+  protected readonly days = computed(() =>
+    DAYS.filter((day) => day !== 'depositOn' || asksDeposit(this.draft().lender)),
+  );
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly lenders = computed(() => [
@@ -192,6 +196,7 @@ export class RenovationLoanCard {
           appliedOn: days.appliedOn || null,
           approvedOn: days.approvedOn || null,
           signedOn: days.signedOn || null,
+          depositOn: (asksDeposit(lender) && days.depositOn) || null,
           version: this.page()?.loan?.version ?? 0,
         }),
       'loan.saved',
@@ -231,6 +236,7 @@ export class RenovationLoanCard {
         appliedOn: loan.appliedOn ?? '',
         approvedOn: loan.approvedOn ?? '',
         signedOn: loan.signedOn ?? '',
+        depositOn: loan.depositOn ?? '',
       });
   }
 }

@@ -148,6 +148,30 @@ async function workerWeek(
   return weekOf(deps, recorded, adjustments, links, window, scope);
 }
 
+/** One worker's daily totals of `count` weeks from `first`, read in one go. */
+export async function weeklyTotals(
+  deps: TimesheetDeps,
+  workerId: string,
+  first: LocalDate,
+  count: number,
+): Promise<{ readonly monday: LocalDate; readonly dailyMs: readonly number[] }[]> {
+  const windows = await Promise.all(
+    Array.from({ length: count }, (_, week) => weekWindow(deps, addDays(first, 7 * week))),
+  );
+  const from = windows[0]?.readFrom;
+  const to = windows.at(-1)?.readTo;
+  if (from === undefined || to === undefined) return [];
+  const [recorded, adjustments] = await Promise.all([
+    deps.time.eventsBetween(workerId, from, to),
+    deps.time.adjustmentsBetween(workerId, from, to),
+  ]);
+  return windows.map((window) => ({
+    monday: window.monday,
+    // Where the time was worked does not matter here, so the site links are not read.
+    dailyMs: weekOf(deps, recorded, adjustments, [], window, { all: true }).summary.dailyMs,
+  }));
+}
+
 /** Every listed worker's week from three D1 calls, however large the crew. */
 async function crewWeeks(
   deps: TimesheetDeps,

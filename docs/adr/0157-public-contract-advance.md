@@ -24,3 +24,11 @@ Storing the outcome, which would go stale with the contract value or the size; g
 ## Consequences
 
 The record goes with its contract, and so with the archived project under ended-record retention. Not built: the special cases of art. 12/4, § 2 above €225,000; subtracting the set-off from a claim's expected payment; a line on the Overview. For a specialist: the taxes in the reference value when the VAT is reverse charged, whether linked companies count for the size, and how the list in the royal decree of 14 January 2013 fits beside the Act. The Dutch and French texts need a native speaker's review.
+
+## Amendment: what to expect for a claim (24 December 2026)
+
+Accepted by the agent on 24 December 2026 within the ticket; no migration.
+
+Beside a contract's claims the page names the claim that brings the work done to 30% or 60% of the original amount, and what to expect for it once half of the advance is set off (art. 12/8). The set-off is never more than the claim; the rest goes to the next one. A claim paid before the advance arrived is passed over. The amount includes VAT at the contract's rate, or none when the authority charges it. Nothing shows when the documents set another rhythm, or while the amount received or its day is not recorded. Price revision, fines and other deductions are not counted, so the line says "about".
+
+Still not built: the special cases of art. 12/4, § 2 above €225,000, and a line on the Overview.

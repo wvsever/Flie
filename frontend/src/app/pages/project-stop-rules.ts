@@ -8,6 +8,8 @@
  * the Civil Code, art. 7.4.32 (`civil-code-book-7-2026`), for contracts from 1 September 2027
  * (Law of 22 July 2026, art. 49).
  */
+import type { DraftLine } from '../shared/draft-invoice';
+
 export const STOP_RULES_VERSION = 1;
 export const NEW_LAW_FROM = '2027-09-01';
 
@@ -38,6 +40,7 @@ export interface StopLine {
   readonly description: string;
   readonly netCents: number;
   readonly costCents: number | null;
+  readonly taxCodeId: string;
 }
 export interface StopGoods {
   readonly source: 'booked' | 'delivered';
@@ -45,6 +48,11 @@ export interface StopGoods {
   readonly unit: string;
   readonly quantityThousandths: number;
   readonly amountCents?: number | null;
+}
+/** What issued invoices less credit notes hold at one tax code. */
+export interface InvoicedByTax {
+  readonly taxCodeId: string | null;
+  readonly netCents: number;
 }
 /** `GET /projects/{id}/stop`; the last fields are for administrators only. */
 export interface ProjectStopPage {
@@ -61,6 +69,9 @@ export interface ProjectStopPage {
   readonly stop?: ProjectStop | null;
   readonly lines?: readonly StopLine[];
   readonly invoicedCents?: number;
+  readonly invoicedByTax?: readonly InvoicedByTax[];
+  /** The draft or invoice made from this sheet. */
+  readonly invoice?: { readonly id: string; readonly number: string | null } | null;
   readonly orders?: readonly {
     readonly id: string;
     readonly supplierName: string;
@@ -134,6 +145,40 @@ export function stopSheet(
     receivedCents,
     totalCents: doneCents + keptCents + marginCents - receivedCents,
   };
+}
+
+/**
+ * The sheet as lines of an invoice (ADR 0173): the work done at the quotation's own tax codes, the
+ * rest at the one the office picked, less what was invoiced before. What the customer paid is not
+ * in it, because an invoice counts what was invoiced; a payment without an invoice still needs one.
+ */
+export function stopInvoiceLines(
+  sheet: StopSheet,
+  materials: readonly StoppedMaterial[],
+  invoiced: readonly InvoicedByTax[],
+  taxCodeId: string,
+  words: {
+    readonly done: (line: string, percent: number) => string;
+    readonly margin: string;
+    readonly invoiced: string;
+  },
+): DraftLine[] {
+  return [
+    ...sheet.lines.map(({ line, percent, doneCents }) => ({
+      description: words.done(line.description, percent),
+      amountCents: doneCents,
+      taxCodeId: line.taxCodeId,
+    })),
+    ...materials
+      .filter(({ returnable }) => returnable === 'no')
+      .map(({ description, amountCents }) => ({ description, amountCents, taxCodeId })),
+    { description: words.margin, amountCents: sheet.marginCents, taxCodeId },
+    ...invoiced.map((before) => ({
+      description: words.invoiced,
+      amountCents: -before.netCents,
+      taxCodeId: before.taxCodeId ?? taxCodeId,
+    })),
+  ].filter(({ amountCents }) => amountCents !== 0);
 }
 
 export type StopLaw = 'old' | 'new';

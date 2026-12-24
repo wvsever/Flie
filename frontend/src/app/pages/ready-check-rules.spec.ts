@@ -1076,6 +1076,32 @@ describe('readyCheck, the asbestos question (BC48)', () => {
   });
 });
 
+describe('readyCheck, the network operator in Brussels (BC56)', () => {
+  const order = {
+    workOrderId: 'w1',
+    title: 'Roof',
+    worksiteId: 's1',
+    worksiteLabel: 'Harbour',
+    region: 'brussels',
+    devices: ['heat-pump', 'solar'],
+  } as const;
+
+  it('asks before the placing for panels and before the service for the rest', () => {
+    const check = readyCheck(inputs({ untoldDevices: [order] }));
+    expect(check.items).toMatchObject([
+      { kind: 'unknown', id: 'w1', code: 'operator-before-placing', devices: ['solar'] },
+      { kind: 'unknown', id: 'w1', code: 'operator-before-service', devices: ['heat-pump'] },
+    ]);
+    expect(check.readySites).toEqual([]);
+  });
+
+  it('says that it does not know on a site without a region', () => {
+    expect(readyCheck(inputs({ untoldDevices: [{ ...order, region: null }] })).items).toMatchObject(
+      [{ code: 'operator-region-unknown', devices: ['heat-pump', 'solar'] }],
+    );
+  });
+});
+
 // BC49, ADR 0114: products with diisocyanates on a planned site, against the recorded trainings.
 describe('readyCheck for diisocyanates', () => {
   const training = (validUntil: string | null) => ({

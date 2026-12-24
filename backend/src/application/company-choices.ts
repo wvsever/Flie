@@ -73,6 +73,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   workerVehiclePapers: view.workerVehiclePapers,
   workerEnergyPhoto: view.workerEnergyPhoto,
   workerProductSheets: view.workerProductSheets,
+  workerServiceJobs: view.workerServiceJobs,
   economicNoticeCount: view.economicNoticeCount,
   economicNoticeAdvice: view.economicNoticeAdvice,
   diaryTemperature: view.diaryTemperature,
@@ -151,6 +152,8 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   signRoundYears: view.signRoundYears,
   pumpingLog: view.pumpingLog,
   signalChecklist: view.signalChecklist,
+  publicSiteEvents: view.publicSiteEvents,
+  workerCatchUp: view.workerCatchUp,
   recoveryYearJuly: view.recoveryYearJuly,
 });
 

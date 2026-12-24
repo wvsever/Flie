@@ -9,6 +9,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'not-after-today': 'records.error.future',
   order: 'records.error.order',
   required: 'records.error.required',
+  future: 'chain.refused.future',
+  'too-many-events': 'records.error.full',
+  'no-public-contract': 'publicEvents.site.noContract',
   'stop-not-lifted': 'records.error.notLifted',
   'personal-data-key-missing': 'records.error.noKey',
   'personal-data-unreadable': 'records.error.unreadable',
@@ -22,6 +25,8 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'too-large': 'handoverShare.error.size',
   'too-many-lines': 'handoverShare.error.size',
   'site-archived': 'afterSales.error.archived',
+  'already-billed': 'invoices.refused.already-billed',
+  'tax-code-inactive': 'invoices.refused.tax-code-inactive',
   'project-archived': 'afterSales.error.archived',
 };
 

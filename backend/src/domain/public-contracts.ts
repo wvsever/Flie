@@ -302,8 +302,16 @@ export interface PublicEventFields {
 export interface PublicEvent extends PublicEventFields {
   readonly id: string;
   readonly projectId: string;
+  /** The site a supervisor recorded it from; null when the office did. */
+  readonly worksiteId: string | null;
+  readonly siteLabel: string | null;
   readonly version: number;
 }
+/** What a site's supervisor reads of an event recorded there. */
+export type SiteEvent = Omit<
+  PublicEvent,
+  'projectId' | 'worksiteId' | 'siteLabel' | 'figuresSentOn' | 'version'
+>;
 
 /** Reads an event. Nothing in it lies in the future but the authority's own last day to answer. */
 export function readPublicEvent(body: Body, today: LocalDate): Read<PublicEventFields> {

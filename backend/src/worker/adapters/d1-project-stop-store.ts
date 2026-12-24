@@ -8,6 +8,7 @@ import type {
   StopShift,
   StopWork,
 } from '../../application/project-stops';
+import { liveOrigin } from './d1-invoice-store';
 
 interface Row {
   project_id: string;
@@ -105,11 +106,12 @@ export class D1ProjectStopStore implements ProjectStopStore {
   }
 
   async office(projectId: string): Promise<StopOffice> {
-    const [lines, invoiced, orders, contract] = await this.db.batch([
+    const [lines, invoiced, orders, contract, own] = await this.db.batch([
       this.db
         .prepare(
           `SELECT l.id, r.title AS quotationTitle, l.description, l.net_cents AS netCents,
-             CAST(round(l.quantity_thousandths * l.unit_cost_cents / 1000.0) AS INTEGER) AS costCents
+             CAST(round(l.quantity_thousandths * l.unit_cost_cents / 1000.0) AS INTEGER) AS costCents,
+             l.tax_code_id AS taxCodeId
            FROM quotation_lines l JOIN quotation_revisions r ON r.id = l.revision_id
            JOIN quotations q ON q.id = r.quotation_id
            WHERE q.project_id = ? AND r.state = 'accepted' AND r.number = (
@@ -121,8 +123,10 @@ export class D1ProjectStopStore implements ProjectStopStore {
       // The net of a credit note is stored below zero.
       this.db
         .prepare(
-          `SELECT COALESCE(sum(net_cents), 0) AS net
-           FROM invoices WHERE project_id = ? AND state = 'issued'`,
+          `SELECT l.tax_code_id AS taxCodeId, sum(l.net_cents) AS netCents
+           FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
+           WHERE i.project_id = ? AND i.state = 'issued'
+           GROUP BY l.tax_code_id ORDER BY l.tax_code_id`,
         )
         .bind(projectId),
       this.db
@@ -140,11 +144,20 @@ export class D1ProjectStopStore implements ProjectStopStore {
              EXISTS (SELECT 1 FROM public_contracts WHERE project_id = ?1) AS public`,
         )
         .bind(projectId),
+      this.db
+        .prepare(
+          `SELECT i.id, i.number FROM invoice_origins o JOIN invoices i ON i.id = o.invoice_id
+           WHERE o.kind = 'project-stop' AND i.project_id = ? AND ${liveOrigin('i')} LIMIT 1`,
+        )
+        .bind(projectId),
     ]);
+    const invoicedByTax = (invoiced?.results ?? []) as StopOffice['invoicedByTax'];
     const known = contract?.results[0] as { signed: string | null; public: number } | undefined;
     return {
       lines: (lines?.results ?? []) as StopLine[],
-      invoicedCents: (invoiced?.results[0] as { net: number } | undefined)?.net ?? 0,
+      invoicedCents: invoicedByTax.reduce((sum, { netCents }) => sum + netCents, 0),
+      invoicedByTax,
+      invoice: (own?.results[0] as { id: string; number: string | null } | undefined) ?? null,
       orders: (orders?.results ?? []) as StopOrder[],
       knownContractOn: known?.signed ?? null,
       publicContract: known?.public === 1,

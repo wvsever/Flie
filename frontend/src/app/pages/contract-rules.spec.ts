@@ -1,4 +1,12 @@
-import { isDayOff, nextDay, reminderAdvice, renewed, type ContractFields } from './contract-rules';
+import {
+  billingPeriods,
+  isDayOff,
+  nextDay,
+  reminderAdvice,
+  renewed,
+  type ContractFields,
+  type MaintenanceContract,
+} from './contract-rules';
 
 const contract = (over: Partial<ContractFields> = {}): ContractFields => ({
   worksiteId: 's1',
@@ -13,6 +21,8 @@ const contract = (over: Partial<ContractFields> = {}): ContractFields => ({
   noticeMonths: null,
   remindedOn: null,
   endedOn: null,
+  billingMonths: null,
+  priceCents: null,
   ...over,
 });
 
@@ -71,5 +81,42 @@ describe('renewal and next day (BC76)', () => {
     expect(isDayOff('2026-12-25')).toBe(true);
     expect(isDayOff('2026-12-26')).toBe(true);
     expect(isDayOff('2026-12-24')).toBe(false);
+  });
+});
+
+describe('periods to invoice (ADR 0173)', () => {
+  const billed = (over: Partial<MaintenanceContract> = {}): MaintenanceContract => ({
+    ...contract({ billingMonths: 3, priceCents: 12_000 }),
+    id: 'c1',
+    version: 1,
+    siteLabel: '',
+    siteAddress: null,
+    invoices: [],
+    ...over,
+  });
+  const days = (one: MaintenanceContract, today = '2026-12-24') =>
+    billingPeriods(one, today).map(({ from, to, short }) => [from, to, short]);
+
+  it('gives the periods until the next one, and marks the ones that have an invoice', () => {
+    const invoice = { invoiceId: 'i1', number: null, from: '2026-07-01', to: '2026-12-31' };
+    const periods = billingPeriods(billed({ invoices: [invoice] }), '2026-12-24');
+    expect(periods).toEqual([
+      { from: '2026-07-01', to: '2026-09-30', short: false, invoice },
+      { from: '2026-10-01', to: '2026-12-31', short: false, invoice },
+      { from: '2027-01-01', to: '2027-03-31', short: false, invoice: null },
+    ]);
+    expect(billingPeriods(billed({ billingMonths: null }), '2026-12-24')).toEqual([]);
+  });
+
+  it('keeps the last day of a month, and stops where the contract does', () => {
+    expect(days(billed({ startsOn: '2026-08-31', endedOn: '2026-12-15' }))).toEqual([
+      ['2026-08-31', '2026-11-29', false],
+      ['2026-11-30', '2026-12-15', true],
+    ]);
+    // Without a renewal the contract is over at its end; with one it runs on.
+    const later = '2027-08-01';
+    expect(days(billed({ renewalMonths: null }), later).at(-1)?.[1]).toBe('2027-06-30');
+    expect(days(billed(), later).at(-1)?.[1]).toBe('2027-12-31');
+    expect(days(billed({ startsOn: '1990-01-01', billingMonths: 1 }))).toHaveLength(13);
   });
 });

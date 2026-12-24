@@ -1,7 +1,8 @@
 /**
  * What the Overview reminds the office of about money (BC66, BC69, BC70 and BC77; ADRs 0133 to
  * 0136): counts and days only, never a customer, a supplier or an amount. One call to the database
- * for all four, so the Overview stays cheap. Anyone but an administrator is refused.
+ * for all, so the Overview stays cheap. The paperwork that is still open (ADR 0171) comes along;
+ * there a site is named, to link to it. Anyone but an administrator is refused.
  */
 import type { LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
@@ -10,6 +11,12 @@ import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { firstOpenDay } from './inspection-visits';
+import {
+  openPaperwork,
+  type OpenPaperwork,
+  type PaperworkFound,
+  type PaperworkSources,
+} from './open-paperwork';
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
@@ -17,7 +24,7 @@ import { today, type SiteDeps } from './sites';
 export const DUE_WITHIN_DAYS = 7;
 export const CLAIM_WITHIN_DAYS = 30;
 
-export interface OfficeReminders {
+export interface OfficeReminders extends OpenPaperwork {
   /** Customer invoices past their due day, still open and not disputed; 0 while that is off. */
   readonly lateInvoices: number;
   /** Quotations waiting for an answer whose day to ask again has come. */
@@ -36,6 +43,8 @@ export interface OfficeReminders {
    * ADR 0152); 0 from that day on, and while that is off.
    */
   readonly pumpingReturns: number;
+  /** Letters still to send on public works, near or past their last day (BC43, ADR 0097). */
+  readonly publicLetters: number;
 }
 
 export interface OfficeReminderStore {
@@ -45,11 +54,16 @@ export interface OfficeReminderStore {
     readonly invoicesSince: LocalDate;
     readonly dueUntil: LocalDate;
     readonly claimsUntil: LocalDate;
-  }): Promise<Omit<OfficeReminders, 'inspectionDay'>>;
+  }): Promise<
+    Omit<OfficeReminders, 'inspectionDay' | keyof OpenPaperwork> & {
+      readonly paperwork: PaperworkFound;
+    }
+  >;
 }
 
 export interface OfficeReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
   readonly officeReminders: OfficeReminderStore;
+  readonly paperworkSources: PaperworkSources;
   readonly inspectionVisits: Parameters<typeof firstOpenDay>[0];
 }
 
@@ -60,7 +74,7 @@ export async function readOfficeReminders(
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (!hasPermission(actor.role, 'invoices:manage')) return fail({ kind: 'forbidden' });
   const [choices, day] = await Promise.all([currentChoices(deps.choices), today(deps)]);
-  const found = await deps.officeReminders.read({
+  const { paperwork, ...found } = await deps.officeReminders.read({
     today: day,
     invoicesSince: checkCutoffDay(day, choices.paymentYears),
     dueUntil: addDays(day, DUE_WITHIN_DAYS),
@@ -69,6 +83,7 @@ export async function readOfficeReminders(
   const inspectionDay = choices.inspectionVisits ? await firstOpenDay(deps.inspectionVisits) : null;
   return ok({
     ...found,
+    ...(await openPaperwork(paperwork, choices, deps.paperworkSources)),
     inspectionDay:
       inspectionDay !== null && inspectionDay <= addDays(day, CLAIM_WITHIN_DAYS)
         ? inspectionDay

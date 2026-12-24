@@ -32,7 +32,7 @@ Not checked by a specialist. Source: `civil-code-book-5-obligations-2022`.
 
 - The contract may say otherwise, and older contracts can follow the old Code.
 - When no notice is needed (art. 5.233), and whether an e-mail counts, is for the adviser.
-- The term is not on the Overview or in the weekly e-mail.
+- The Overview and the weekly e-mail count passed terms only, without the party ([ADR 0171](0171-open-paperwork-reminders.md)).
 - Dutch and French letters need a native speaker.
 
 ## Alternatives considered

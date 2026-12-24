@@ -3,7 +3,7 @@
  * Advice only: a note never says that a loan is safe or lost, only what to ask the lender. Pure
  * functions.
  *
- * Rules version 2, read on 24 December 2026 in the texts saved in `legal-sources/`:
+ * Rules version 3, read on 24 December 2026 in the texts saved in `legal-sources/`:
  *
  * - `walloon-swcs-general-credit-rules-2026-10-08`: arts. III-5 and IV-5 (no work, payment or
  *   contract yet; the text names no day) and III-9, § 3 (done within two years);
@@ -19,11 +19,20 @@
 export const LOAN_LENDERS = ['swcs', 'flw', 'flanders', 'other'] as const;
 export type LoanLender = (typeof LOAN_LENDERS)[number];
 
+/**
+ * The SWCS rules want nothing paid to the contractor; what another lender wants is not known. The
+ * texts of the Housing Fund and of Flanders do not speak of a deposit, so it is not asked there.
+ */
+export const asksDeposit = (lender: LoanLender | ''): boolean =>
+  lender === 'swcs' || lender === 'other';
+
 export interface RenovationLoan {
   readonly lender: LoanLender;
   readonly appliedOn: string | null;
   readonly approvedOn: string | null;
   readonly signedOn: string | null;
+  /** A deposit received without an invoice. */
+  readonly depositOn: string | null;
   readonly version: number;
 }
 export interface LoanFacts {
@@ -43,7 +52,7 @@ export interface RenovationLoanPage {
 }
 
 /** What happened to the job, in the order a note names it. */
-export type LoanEvent = 'accepted' | 'signed' | 'invoiced' | 'planned';
+export type LoanEvent = 'accepted' | 'signed' | 'paid' | 'invoiced' | 'planned';
 export interface EventDay {
   readonly event: LoanEvent;
   readonly day: string;
@@ -63,10 +72,10 @@ export type LoanNote =
 
 /** What each lender's text counts as too early. Flanders only names the invoice. */
 const EVENTS: Readonly<Record<LoanLender, readonly LoanEvent[]>> = {
-  swcs: ['accepted', 'signed', 'invoiced', 'planned'],
+  swcs: ['accepted', 'signed', 'paid', 'invoiced', 'planned'],
   flw: ['accepted', 'signed', 'invoiced', 'planned'],
   flanders: ['invoiced'],
-  other: ['accepted', 'signed', 'invoiced', 'planned'],
+  other: ['accepted', 'signed', 'paid', 'invoiced', 'planned'],
 };
 /** SWCS, art. III-9, § 3, and Housing Fund, art. 3: from the loan's signature. */
 const DONE_WITHIN_MONTHS = 24;
@@ -81,13 +90,14 @@ export function monthsLater(day: string, months: number): string {
 }
 
 export function loanNotes(
-  loan: Pick<RenovationLoan, 'lender' | 'appliedOn' | 'approvedOn' | 'signedOn'>,
+  loan: Pick<RenovationLoan, 'lender' | 'appliedOn' | 'approvedOn' | 'signedOn' | 'depositOn'>,
   facts: LoanFacts,
 ): LoanNote[] {
   const { lender, appliedOn, approvedOn } = loan;
   const days: Readonly<Record<LoanEvent, string | null>> = {
     accepted: facts.acceptedOn,
     signed: facts.signedOn,
+    paid: loan.depositOn,
     invoiced: facts.invoicedOn,
     planned: facts.plannedOn,
   };
@@ -102,7 +112,7 @@ export function loanNotes(
   else if (appliedOn === null) notes.push({ id: 'apply-first' });
   if (lender === 'swcs') {
     // What came before the application was named above.
-    const unsigned = before(['invoiced', 'planned'], loan.signedOn).filter(
+    const unsigned = before(['paid', 'invoiced', 'planned'], loan.signedOn).filter(
       ({ event }) => !early.some((named) => named.event === event),
     );
     if (unsigned.length > 0) notes.push({ id: 'before-signature', events: unsigned });

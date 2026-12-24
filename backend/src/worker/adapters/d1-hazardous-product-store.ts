@@ -216,6 +216,7 @@ export class D1HazardousProductStore implements HazardousProductStore {
       workOrderTitle: row.work_order_title,
       deliveredOn: row.delivered_on,
       inUse: row.in_use === 1,
+      fileStoredAt: row.stored_at,
     }));
   }
 

@@ -1451,7 +1451,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [contract, claims, subcontractors]
+                required: [contract, claims, subcontractors, recordsEvents]
                 properties:
                   contract:
                     type: [object, 'null']
@@ -1502,8 +1502,84 @@ paths:
                         name: { type: string }
                         level: { type: [integer, 'null'], minimum: 1 }
                         recognition: { type: string, enum: [recorded, ended, not-recorded] }
+                  recordsEvents:
+                    type: boolean
+                    description: Whether the site has a public contract and the company choice publicSiteEvents is on.
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/public-events:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSitePublicEvents
+      summary: What was recorded from this site on its public works contract (BC43, ADR 0097).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. While the company choice
+        publicSiteEvents is off, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: The site and its events, latest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, siteLabel, address, region, country, today, decree, events]
+                properties:
+                  enabled: { type: boolean }
+                  siteLabel: { type: string }
+                  address: { type: string }
+                  region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+                  country: { type: string }
+                  today: { type: string, format: date }
+                  decree:
+                    type: [string, 'null']
+                    enum: ['yes', 'no', unknown, null]
+                    description: >-
+                      Whether the royal decree of 14 January 2013 applies by itself; null without a public contract.
+                  events: { type: array, items: { $ref: '#/components/schemas/SitePublicEvent' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSitePublicEvent
+      summary: Record on site what may cost time or money on a public works contract (BC43, ADR 0097).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. 409 switched-off while the company
+        choice publicSiteEvents is off, site-archived, no-public-contract, too-many-events, mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kind, occurredOn, description]
+              properties:
+                id: { type: string, format: uuid }
+                kind:
+                  type: string
+                  enum: [circumstance, authority, oral-order, failure-record, diary-entry]
+                occurredOn: { $ref: '#/components/schemas/LocalDate' }
+                occurredAt:
+                  type: [string, 'null']
+                  description: Local clock time (HH:MM), only for an oral order.
+                description: { type: string, minLength: 1, maxLength: 500 }
+                effect: { type: [string, 'null'], maxLength: 500 }
+                answerBy: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+      responses:
+        '200': { description: 'A replay, with what is stored.' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [event, replayed]
+                properties:
+                  event: { $ref: '#/components/schemas/SitePublicEvent' }
+                  replayed: { type: boolean }
+        '422': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /projects/{id}/recognitions:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -2786,6 +2862,18 @@ paths:
                 customerReference: { type: [string, 'null'], maxLength: 80 }
                 note: { type: [string, 'null'], maxLength: 1000 }
                 paymentTermDays: { type: [integer, 'null'], minimum: 0, maximum: 365 }
+                origin:
+                  description: >-
+                    What an invoice is started from (BC76, BC93, ADR 0173): a period of a maintenance contract at a site
+                    of the project, or the project's recorded stop. 409 already-billed while a draft, or an issued
+                    invoice not credited in full, covers a day of that period or settles that stop.
+                  type: [object, 'null']
+                  required: [kind]
+                  properties:
+                    kind: { type: string, enum: [contract-period, project-stop] }
+                    contractId: { type: string, format: uuid }
+                    from: { type: string, format: date }
+                    to: { type: string, format: date }
       responses:
         '200':
           description: A replay.
@@ -4353,14 +4441,15 @@ paths:
         '422': { $ref: '#/components/responses/Problem' }
     put:
       operationId: writeSiteDiary
-      summary: Write the weather and note of a site's day, for today or the six days before. Needs a connection.
+      summary: Write the weather and note of a site's day, for today or the six days before.
       description: >-
         Same access as reading. `version` is the version the writer saw, 0 when there was no entry. Sending what is
         stored again changes nothing and answers 200 as a replay; another change against an older version is 409
         stale-version. 409 site-archived; 422 for a day after today or more than six days ago (diary-window), an unknown
         weather, a note longer than 1 000 characters, or a first entry with neither weather nor note. The audit event
         holds the weather, the measures and the note's length, never its text. A body without dayMark keeps the
-        stored mark and measures; a measure of the other list, or one without a mark, is 422.
+        stored mark and measures; a measure of the other list, or one without a mark, is 422. A phone without a signal
+        keeps the text and sends it later (ADR 0175); the day's limits and the version are checked when it arrives.
       requestBody:
         required: true
         content:
@@ -4721,6 +4810,136 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/SnagPhotoOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/job:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getServiceJob
+      summary: The appliance or the complaint a work order was made for, for its technician (BC57, BC64, ADR 0176).
+      description: >-
+        Only for the active worker the order is assigned to; anyone else, and an ordinary order, gets 404. While the
+        company choice workerServiceJobs is off, or once the order is accepted, enabled is false and nothing is shown.
+      responses:
+        '200':
+          description: What the technician may read.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ServiceJob' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/job/visits:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addServiceJobVisit
+      summary: Record a visit to the order's appliance, in the technician's own name.
+      description: >-
+        The phone chooses the id, so one written without a signal arrives once. A workerId in the body is ignored. Also
+        accepted after workerServiceJobs was switched off; 409 switched-off while the register itself is off,
+        mutation-reused, too-many-records.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ApplianceVisitFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit: { $ref: '#/components/schemas/JobVisit' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/job/repairs:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addServiceJobRepair
+      summary: Record what was found and done about the order's complaint.
+      description: >-
+        As for a visit. The state of the file does not change; the office decides about it. At most 50 per file.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AfterSalesRepair' }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  repair: { $ref: '#/components/schemas/AfterSalesRepair' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/job/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the phone, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getServiceJobPhoto
+      summary: The bytes of a photo of the complaint, for the technician.
+      responses:
+        '200':
+          description: The image, with Cache-Control private, no-store.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putServiceJobPhoto
+      summary: Add a photo to the complaint, under the rules of putAfterSalesPhoto.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  photo: { $ref: '#/components/schemas/AfterSalesPhoto' }
+                  replayed: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -6425,6 +6644,48 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/MyTime' }
         '409': { $ref: '#/components/responses/Problem' }
+  /me/catch-up-rest:
+    get:
+      operationId: getMyCatchUpRest
+      summary: What the member's own catch-up rest is worked out from in the browser (BC22, ADR 0044).
+      description: >-
+        The member's own recorded time of this week and the six before, their catch-up rest days, and the public
+        holidays. While the company choice workerCatchUp is off, or without a worker record, enabled is false and
+        the lists are empty.
+      responses:
+        '200':
+          description: Totals per day, never the times.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, today, weeks, restDays, holidays]
+                properties:
+                  enabled: { type: boolean }
+                  today: { type: string, format: date }
+                  weeks:
+                    type: array
+                    items:
+                      type: object
+                      required: [monday, dailyMs]
+                      properties:
+                        monday: { type: string, format: date }
+                        dailyMs: { type: array, items: { type: number }, minItems: 7, maxItems: 7 }
+                  restDays: { type: array, items: { type: string, format: date } }
+                  holidays:
+                    type: array
+                    items:
+                      type: object
+                      required: [name, startsOn, endsOn, replaces]
+                      properties:
+                        name: { type: string }
+                        startsOn: { type: string, format: date }
+                        endsOn: { type: string, format: date }
+                        replaces:
+                          type: array
+                          items: { type: string, format: date }
+                          description: The dates its origin names; the origin itself is left out.
+        '401': { $ref: '#/components/responses/Problem' }
   /me/time-events:
     post:
       operationId: recordTimeEvent
@@ -10301,6 +10562,17 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /after-sales-repairs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeAfterSalesRepair
+      summary: Remove what a technician recorded by mistake (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /held-amounts:
     get:
       operationId: listHeldAmounts
@@ -10734,6 +11006,23 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /maintained-appliances/{id}/work-orders/{orderId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: orderId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      operationId: linkApplianceWorkOrder
+      summary: Note that a work order was made for the appliance (administrators, ADR 0176).
+      description: The same again is fine. 404 when the two are not at one site; 409 switched-off.
+      responses:
+        '200': { description: Noted. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /appliance-visits/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -10965,6 +11254,10 @@ paths:
                           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
                         sheetLanguage: { type: [string, 'null'] }
                         hasFile: { type: boolean }
+                        fileStoredAt:
+                          type: [string, 'null']
+                          format: date-time
+                          description: When the PDF was stored; a phone that keeps it fetches a newer one.
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/waste-removals:
@@ -13127,6 +13420,27 @@ paths:
   /quotation-revisions/{id}/follow-up:
     parameters:
       - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getQuotationFollowUp
+      summary: Until when one version's price holds, when to ask again and why it was lost (administrators).
+      description: The customer copy prints the last day (BC69, ADR 0172). Version 0 while nothing was saved.
+      responses:
+        '200':
+          description: What is stored, or empty.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [revisionId, validUntil, askAgainOn, lostReason, version]
+                properties:
+                  revisionId: { type: string, format: uuid }
+                  validUntil: { type: [string, 'null'], format: date }
+                  askAgainOn: { type: [string, 'null'], format: date }
+                  lostReason: { type: [string, 'null'] }
+                  version: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
     put:
       operationId: saveQuotationFollowUp
       summary: Save until when the price holds, when to ask again and why it was lost (administrators).
@@ -13495,9 +13809,9 @@ paths:
   /office-reminders:
     get:
       operationId: readOfficeReminders
-      summary: Counts for the Overview about money in and out (administrators, ADRs 0133 to 0136).
+      summary: Counts for the Overview about money and open paperwork (administrators, ADRs 0133 to 0136 and 0171).
       description: >-
-        Counts and days only: no customer, supplier or amount. What belongs to a company choice that is off is 0 or empty.
+        Counts and days only: no customer, supplier or amount; a site is named where receipts are missing. What belongs to a company choice that is off is 0 or empty.
       responses:
         '200':
           description: The counts.
@@ -13513,6 +13827,14 @@ paths:
                     claimDays,
                     inspectionDay,
                     pumpingReturns,
+                    publicLetters,
+                    wasteReceipts,
+                    privacyRequests,
+                    privacyIncidents,
+                    privacySettingsChanged,
+                    termsPassed,
+                    productsToComplete,
+                    trainingsEnding,
                   ]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
@@ -13527,6 +13849,50 @@ paths:
                     type: integer
                     minimum: 0
                     description: Pumping jobs of last year to check a return for, from 1 January to 14 March (ADR 0152).
+                  publicLetters:
+                    type: integer
+                    minimum: 0
+                    description: Letters still to send on public works, near or past their last day (ADR 0097).
+                  wasteReceipts:
+                    type: array
+                    description: >-
+                      Sites with waste removals of 7 to 365 days ago without a receipt recorded, the most first (BC52).
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, count]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        count: { type: integer, minimum: 1 }
+                  privacyRequests:
+                    type: array
+                    description: Privacy requests not finished; the browser works out the last day (BC63, ADR 0119).
+                    items:
+                      type: object
+                      required: [receivedOn, extended]
+                      properties:
+                        receivedOn: { type: string, format: date }
+                        extended: { type: boolean }
+                  privacyIncidents:
+                    type: array
+                    description: When each open data incident without a decision about the authority was noticed.
+                    items: { type: string, format: date-time }
+                  privacySettingsChanged:
+                    type: boolean
+                    description: Whether a setting changed since the draft privacy papers; false without a draft.
+                  termsPassed:
+                    type: integer
+                    minimum: 0
+                    description: Open files whose notice was sent and whose term passed (BC86, ADR 0146).
+                  productsToComplete:
+                    type: integer
+                    minimum: 0
+                    description: >-
+                      Hazardous products in use on an active site without a safety data sheet, or without an answer about diisocyanates (BC49).
+                  trainingsEnding:
+                    type: integer
+                    minimum: 0
+                    description: Active workers whose last diisocyanate training ends within 30 days or has ended (BC49).
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:
@@ -14689,7 +15055,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, publicSiteEvents, workerCatchUp, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -14731,6 +15097,7 @@ paths:
                 workerVehiclePapers: { type: boolean }
                 workerEnergyPhoto: { type: boolean }
                 workerProductSheets: { type: boolean }
+                workerServiceJobs: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -14771,6 +15138,8 @@ paths:
                 signRoundYears: { type: integer, minimum: 1, maximum: 10 }
                 pumpingLog: { type: boolean }
                 signalChecklist: { type: boolean }
+                publicSiteEvents: { type: boolean }
+                workerCatchUp: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
@@ -16611,6 +16980,24 @@ paths:
                         worksiteId: { type: string, format: uuid }
                         worksiteLabel: { type: string }
                         doubt: { type: boolean }
+                  untoldDevices:
+                    type: array
+                    description: >-
+                      Administrators only, and only while the company's choice installerNotices is on (BC56, ADR 0122):
+                      the day's work orders, not accepted, in Brussels or on a Belgian site without a region, with
+                      equipment of which no day the network operator was told is recorded.
+                    items:
+                      type: object
+                      required: [workOrderId, title, worksiteId, worksiteLabel, region, devices]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        region: { type: [string, 'null'], enum: [brussels, null] }
+                        devices:
+                          type: array
+                          items: { type: string, enum: [solar, battery, heat-pump, charging-point] }
                   flexiJobs:
                     type: boolean
                     description: >-
@@ -17659,7 +18046,23 @@ components:
             confirmedAt: { type: string, format: date-time }
     VatTreatment:
       type: string
-      enum: [normal, reverse-charge, renovation, rebuild, heat-pump]
+      description: >-
+        The last six are buildings with a rate of their own in royal decree no. 20 (ADR 0174): 6% for education,
+        social-housing, adapted-home and disability-housing, 12% for public-housing and social-letting.
+      enum:
+        [
+          normal,
+          reverse-charge,
+          renovation,
+          rebuild,
+          heat-pump,
+          education,
+          social-housing,
+          adapted-home,
+          disability-housing,
+          public-housing,
+          social-letting,
+        ]
     InvoiceLineAdded:
       type: object
       required: [line, invoice, replayed]
@@ -18268,6 +18671,12 @@ components:
               type: integer
               minimum: 0
               description: Finds of suspect material with nobody recorded as told yet.
+        serviceJob:
+          type: boolean
+          enum: [true]
+          description: >-
+            Only on an order made for an appliance in service or a complaint after handover, while the company shows
+            those to the technician (ADR 0176); absent otherwise.
     AsbestosRecord:
       type: object
       description: What the office knows about asbestos before a job, typed by hand (BC48, ADR 0096).
@@ -19779,6 +20188,7 @@ components:
           dueOn,
           grossCents,
           creditedCents,
+          heldCents,
           sellerName,
           sellerAddress,
           sellerVatNumber,
@@ -19801,6 +20211,12 @@ components:
         grossCents: { type: integer }
         creditedCents:
           { type: integer, minimum: 0, description: What issued credit notes took off. }
+        heldCents:
+          {
+            type: integer,
+            minimum: 0,
+            description: Money the customer holds back from it and has not released yet.,
+          }
         sellerName: { type: string }
         sellerAddress: { type: string }
         sellerVatNumber: { type: [string, 'null'] }
@@ -20533,6 +20949,7 @@ components:
               guaranteeEndsOn,
               employerName,
               photos,
+              repairs,
             ]
           properties:
             siteLabel: { type: [string, 'null'] }
@@ -20545,6 +20962,77 @@ components:
             guaranteeEndsOn: { type: [string, 'null'], format: date }
             employerName: { type: [string, 'null'] }
             photos: { type: array, items: { $ref: '#/components/schemas/AfterSalesPhoto' } }
+            repairs:
+              type: array
+              description: What technicians recorded about it, latest first (ADR 0176).
+              items:
+                allOf:
+                  - $ref: '#/components/schemas/AfterSalesRepair'
+                  - type: object
+                    required: [recordedByName]
+                    properties:
+                      recordedByName: { type: string }
+    AfterSalesRepair:
+      type: object
+      required: [id, doneOn, outcome, note]
+      properties:
+        id: { type: string, format: uuid }
+        doneOn: { type: string, format: date, description: Not after today. }
+        outcome:
+          type: string
+          enum: [repaired, come-back, not-done]
+          description: As the technician sees it; the office decides about the file.
+        note: { type: string, minLength: 1, maxLength: 1000 }
+    JobVisit:
+      type: object
+      description: An earlier visit as the technician reads it; never who did it, nor their number.
+      required: [id, doneOn, kind, refrigerant, quantityGrams, reason, findings]
+      properties:
+        id: { type: string, format: uuid }
+        doneOn: { type: string, format: date }
+        kind: { type: string }
+        refrigerant: { type: [string, 'null'] }
+        quantityGrams: { type: [integer, 'null'] }
+        reason: { type: [string, 'null'] }
+        findings: { type: [string, 'null'] }
+    ServiceJob:
+      type: object
+      required: [enabled, siteLabel, address, region, country, today, title, appliance, complaint]
+      properties:
+        enabled:
+          type: boolean
+          description: False while the company does not show this to workers, or once the order is accepted.
+        siteLabel: { type: string }
+        address: { type: string }
+        region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+        country: { type: string }
+        today: { type: string, format: date }
+        title: { type: string }
+        appliance:
+          description: What the plate says, the latest ten visits, and the numbers the reader typed last.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [id, kind, label, visits, workerNumber, companyNumber]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { type: string }
+                label: { type: string }
+                visits: { type: array, items: { $ref: '#/components/schemas/JobVisit' } }
+                workerNumber: { type: [string, 'null'] }
+                companyNumber: { type: [string, 'null'] }
+        complaint:
+          description: Never who reported it, nor who pays.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [reportedOn, description, nextStep, photos, repairs]
+              properties:
+                reportedOn: { type: string, format: date }
+                description: { type: string }
+                nextStep: { type: [string, 'null'] }
+                photos: { type: array, items: { type: string, format: uuid } }
+                repairs: { type: array, items: { $ref: '#/components/schemas/AfterSalesRepair' } }
     HeldAmountFields:
       type: object
       required: [projectId, side, party, form, amountCents, rule]
@@ -20564,6 +21052,18 @@ components:
         reference: { type: [string, 'null'], maxLength: 60 }
         heldOn: { type: [string, 'null'], format: date }
         endsOn: { type: [string, 'null'], format: date }
+        invoiceId:
+          {
+            type: [string, 'null'],
+            format: uuid,
+            description: The company's own issued invoice of that project the customer paid less of. Only for money on side ours.,
+          }
+        supplierInvoiceId:
+          {
+            type: [string, 'null'],
+            format: uuid,
+            description: The subcontractor's invoice the company paid less of. Only for money on side theirs.,
+          }
     HeldAmount:
       allOf:
         - $ref: '#/components/schemas/HeldAmountFields'
@@ -20592,11 +21092,12 @@ components:
       allOf:
         - $ref: '#/components/schemas/HeldAmount'
         - type: object
-          required: [projectLabel, provisionalOn, finalOn, releases]
+          required: [projectLabel, provisionalOn, finalOn, invoiceNumber, releases]
           properties:
             projectLabel: { type: string }
             provisionalOn: { type: [string, 'null'], format: date }
             finalOn: { type: [string, 'null'], format: date }
+            invoiceNumber: { type: [string, 'null'] }
             releases: { type: array, items: { $ref: '#/components/schemas/HeldRelease' } }
     MaintenanceContractFields:
       type: object
@@ -20614,6 +21115,20 @@ components:
         noticeMonths: { type: [integer, 'null'], minimum: 0, maximum: 24 }
         remindedOn: { type: [string, 'null'], format: date }
         endedOn: { type: [string, 'null'], format: date }
+        billingMonths:
+          {
+            type: [integer, 'null'],
+            minimum: 1,
+            maximum: 60,
+            description: Months one invoice covers. Together with priceCents or not at all.,
+          }
+        priceCents:
+          {
+            type: [integer, 'null'],
+            minimum: 1,
+            maximum: 10000000000,
+            description: The price of one such period without VAT.,
+          }
     MaintenanceContract:
       allOf:
         - $ref: '#/components/schemas/MaintenanceContractFields'
@@ -20626,10 +21141,21 @@ components:
       allOf:
         - $ref: '#/components/schemas/MaintenanceContract'
         - type: object
-          required: [siteLabel, siteAddress]
+          required: [siteLabel, siteAddress, invoices]
           properties:
             siteLabel: { type: string }
             siteAddress: { type: string }
+            invoices:
+              description: Drafts and invoices for a period, without those credited in full.
+              type: array
+              items:
+                type: object
+                required: [invoiceId, number, from, to]
+                properties:
+                  invoiceId: { type: string, format: uuid }
+                  number: { type: [string, 'null'] }
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
     MaintainedAppliance:
       allOf:
         - $ref: '#/components/schemas/ApplianceFields'
@@ -20782,6 +21308,7 @@ components:
                     { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
                   inUse:
                     { type: boolean, description: False once the linked work order is accepted. }
+                  fileStoredAt: { type: [string, 'null'], format: date-time }
         deliveries:
           type: array
           description: Administrators only.
@@ -21454,6 +21981,7 @@ components:
           workerVehiclePapers,
           workerEnergyPhoto,
           workerProductSheets,
+          workerServiceJobs,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -21490,6 +22018,8 @@ components:
           signRoundYears,
           pumpingLog,
           signalChecklist,
+          publicSiteEvents,
+          workerCatchUp,
           recoveryYearJuly,
           weatherListActivity,
           limosaSeen,
@@ -21593,6 +22123,11 @@ components:
           description: >-
             Workers open the safety data sheets of the sites they are assigned to today (BC49, ADR 0114);
             GET /me/product-sheets lists them only while this is on.
+        workerServiceJobs:
+          type: boolean
+          description: >-
+            A worker reads the appliance or the complaint a work order of theirs was made for, and records the visit or
+            the repair (BC57, BC64, ADR 0176); only while maintenanceRegister or afterSales is on too.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]
@@ -21713,6 +22248,12 @@ components:
         signalChecklist:
           type: boolean
           description: Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167); off by default.
+        publicSiteEvents:
+          type: boolean
+          description: Whether supervisors record on site what may cost time or money on public works (BC43, ADR 0097); off by default.
+        workerCatchUp:
+          type: boolean
+          description: Whether workers see their own catch-up rest on Today (BC22, ADR 0044); off by default.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -21964,6 +22505,8 @@ components:
               signRounds,
               pumpingLog,
               signalChecklist,
+              publicSiteEvents,
+              workerCatchUp,
               recoveryYear,
               weatherList,
               limosaSeen,
@@ -22053,6 +22596,8 @@ components:
             signRounds: { $ref: '#/components/schemas/CompanyChoiceChange' }
             pumpingLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             signalChecklist: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            publicSiteEvents: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workerCatchUp: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
@@ -22265,7 +22810,8 @@ components:
       type: object
       required: [section, key, name, state, detail]
       properties:
-        section: { type: string, enum: [certificates, work, signatures, photos, materials, snags] }
+        section:
+          { type: string, enum: [certificates, work, signatures, photos, materials, energy, snags] }
         key: { type: string, minLength: 1, maxLength: 260, description: Unique within its section. }
         name: { type: string, minLength: 1, maxLength: 2300 }
         state: { type: string, minLength: 1, maxLength: 40 }
@@ -22278,7 +22824,11 @@ components:
         sections:
           type: array
           minItems: 1
-          items: { type: string, enum: [certificates, work, signatures, photos, materials, snags] }
+          items:
+            {
+              type: string,
+              enum: [certificates, work, signatures, photos, materials, energy, snags],
+            }
         lines:
           type: array
           minItems: 1
@@ -22640,9 +23190,31 @@ components:
       allOf:
         - $ref: '#/components/schemas/PublicEventFields'
         - type: object
-          required: [id, occurredAt, effect, answerBy, sentOn, figuresSentOn]
+          required: [id, occurredAt, effect, answerBy, sentOn, figuresSentOn, worksiteId, siteLabel]
           properties:
             id: { type: string, format: uuid }
+            worksiteId:
+              type: [string, 'null']
+              format: uuid
+              description: The site a supervisor recorded it from; null when the office did.
+            siteLabel: { type: [string, 'null'] }
+    SitePublicEvent:
+      type: object
+      required: [id, kind, occurredOn, occurredAt, description, effect, answerBy, sentOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind:
+          type: string
+          enum: [circumstance, authority, oral-order, failure-record, diary-entry]
+        occurredOn: { $ref: '#/components/schemas/LocalDate' }
+        occurredAt: { type: [string, 'null'] }
+        description: { type: string }
+        effect: { type: [string, 'null'] }
+        answerBy: { type: [string, 'null'], format: date }
+        sentOn:
+          type: [string, 'null']
+          format: date
+          description: The day the office sent its letter.
     PublicClaimLine:
       type: object
       required:
@@ -24995,6 +25567,10 @@ components:
         appliedOn: { type: [string, 'null'], format: date }
         approvedOn: { type: [string, 'null'], format: date }
         signedOn: { type: [string, 'null'], format: date }
+        depositOn:
+          type: [string, 'null']
+          format: date
+          description: A deposit received without an invoice; only with the lenders swcs and other.
     RenovationLoan:
       allOf:
         - $ref: '#/components/schemas/RenovationLoanFields'
@@ -25072,14 +25648,31 @@ components:
           type: array
           items:
             type: object
-            required: [id, quotationTitle, description, netCents, costCents]
+            required: [id, quotationTitle, description, netCents, costCents, taxCodeId]
             properties:
               id: { type: string, format: uuid }
               quotationTitle: { type: string }
               description: { type: string }
               netCents: { type: integer }
               costCents: { type: [integer, 'null'] }
+              taxCodeId: { type: string, format: uuid }
         invoicedCents: { type: integer }
+        invoicedByTax:
+          description: What issued invoices less credit notes hold, per tax code.
+          type: array
+          items:
+            type: object
+            required: [taxCodeId, netCents]
+            properties:
+              taxCodeId: { type: [string, 'null'], format: uuid }
+              netCents: { type: integer }
+        invoice:
+          description: The draft or invoice made from this sheet, unless it was credited in full.
+          type: [object, 'null']
+          required: [id, number]
+          properties:
+            id: { type: string, format: uuid }
+            number: { type: [string, 'null'] }
         orders:
           type: array
           items:
