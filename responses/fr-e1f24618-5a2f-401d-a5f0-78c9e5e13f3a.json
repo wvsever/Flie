@@ -1,0 +1,138 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T07:35:14Z",
+  "executorCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+  "requestCommit": "5c7ce128c0d5a174fd5d59f3427602b23a314eb0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9474773,
+   "processPeakRssBytes": 46424064,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9475022,
+   "waitedChildCpuNanoseconds": 18537223000,
+   "waitedChildPeakRssBytes": 926085120
+  },
+  "runAttempt": "1",
+  "runId": "51536924402",
+  "startedAt": "2026-12-24T07:34:55Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 24440,
+   "path": "responses/fr-e1f24618-5a2f-401d-a5f0-78c9e5e13f3a/review-bundle-index.json",
+   "sha256": "3c67ef524f5925ff10de23fb1793dfc48756a5b0ecfced70adc4e554192f7aef"
+  },
+  {
+   "bytes": 221153,
+   "path": "responses/fr-e1f24618-5a2f-401d-a5f0-78c9e5e13f3a/review-bundle.md",
+   "sha256": "08b60d93d184c26d1aba1b0515413389a2520b6830ec9bfa33c585ba17438175"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-e1f24618-5a2f-401d-a5f0-78c9e5e13f3a",
+ "requestSha256": "76d0413913cd84ed09c64912ccb2f9bbc1a838b4f9aafd047d8e7fb74d495f46",
+ "result": {
+  "blind": false,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 11.3
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 5.6
+   }
+  ],
+  "knownReviewExposure": [
+   "lk-13f33fdc-3eba-49c4-aeeb-a0848542bcbb",
+   "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef",
+   "lk-68f21792-e93a-4de1-aff5-e97061e467a2",
+   "lk-6d29dfc6-24e2-4197-86c7-a5c7ef82bc86",
+   "lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47",
+   "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+   "lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8",
+   "lk-ba4f0324-050d-4e09-b463-c87078c6d342",
+   "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+   "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+   "lk-d9e04195-0f4b-406d-a01f-bf8703a478b6",
+   "lk-ef17af57-85db-49dc-93b9-f47dfc22b03c"
+  ],
+  "members": [
+   {
+    "digest": "314cff51e2acc3ff26044fbe8ec53d58463f37d9f8c52965242c62f51a3d24b5",
+    "id": "lk-13f33fdc-3eba-49c4-aeeb-a0848542bcbb"
+   },
+   {
+    "digest": "c8eb66811964ccb4840f7070be0e106ba8c285bb0fad5b4e19b4b3b98a6849f5",
+    "id": "lk-1d9942e7-e8bf-459f-b5a8-f3039adccf37"
+   },
+   {
+    "digest": "abcef3d7b62218145d53cc653c91909aacf391551315c5204beb737d15dacf55",
+    "id": "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef"
+   },
+   {
+    "digest": "0a3c99a7c562cf44e8a0b50c1a010bf6d3d98b52fb8687c92015f3610f037c2c",
+    "id": "lk-68f21792-e93a-4de1-aff5-e97061e467a2"
+   },
+   {
+    "digest": "8e4bc5d8ab1f56aca8b3d940d57ef6dcc70d9ba071b1dc18bc33a60dbfd2692c",
+    "id": "lk-6d29dfc6-24e2-4197-86c7-a5c7ef82bc86"
+   },
+   {
+    "digest": "4a31b53503636e33dd564fd1baa3e3591d08ae0724887f863dd3e76073bf980e",
+    "id": "lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47"
+   },
+   {
+    "digest": "a5ac05d21b7bcb51971781d225316712e495ec9908975bf4316aa4f873d22050",
+    "id": "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61"
+   },
+   {
+    "digest": "a27ea6bc0ddc28cedf51fe330e7242b4c7031068589a6cec6687fc59525c01cf",
+    "id": "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531"
+   },
+   {
+    "digest": "1551ab5fe4051d332d6ddff45907318b0a128eb41a7086c3c1d78db6094ae56e",
+    "id": "lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8"
+   },
+   {
+    "digest": "0706db96019e7b4d8b1dffa93155c963c18d41b22121983f3f6c3d9e9da3f6bd",
+    "id": "lk-ba4f0324-050d-4e09-b463-c87078c6d342"
+   },
+   {
+    "digest": "d07d96dd1f4420c8fce7c8a62f6ffef846e789197c0ede9838c537c612a81126",
+    "id": "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef"
+   },
+   {
+    "digest": "f9a361153d668dd9000918ffdfdd27d1debf3234b97e95a386127cc904745f23",
+    "id": "lk-d140d99d-3fec-496c-8de5-c319a92e287b"
+   },
+   {
+    "digest": "8bfa93fcff144347149f48f0719baccfce15db77b33f7841b6f48fb0b3c8c576",
+    "id": "lk-d9e04195-0f4b-406d-a01f-bf8703a478b6"
+   },
+   {
+    "digest": "1249f5a5f88ff6cc795fb717f0eae1b26953b2a307463da0f4d47e02f231b274",
+    "id": "lk-db569018-5d31-4d40-a247-49a71adc4ff6"
+   },
+   {
+    "digest": "cef8219eec8a8e15678e2c7e5b94e1a29ec1353db6c6dc2703ffb8ad4c4ca84d",
+    "id": "lk-ef17af57-85db-49dc-93b9-f47dfc22b03c"
+   },
+   {
+    "digest": "c5ed029dc062598adc418a731e029ac3732a0584e68829b8f5e5bb8d0d72f342",
+    "id": "lk-ffc013b2-8064-498f-a437-0b4dacf3c525"
+   }
+  ],
+  "note": "review and secondOpinions are hidden; digest-bearing text remains intact. No detected exposure does not prove blindness; attest truthfully."
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7-dates-76",
+ "status": "OK"
+}
