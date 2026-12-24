@@ -4148,6 +4148,7 @@ export const pagesEn = {
   'installed.gap.inverter': 'inverter power',
   'installed.gap.panels': 'panel power',
   'installed.gap.capacity': 'usable capacity',
+  'installed.gap.power': 'power',
   'installed.gap.customer': 'customer’s name or VAT number',
   'installed.gap.contact': 'customer’s e-mail or phone',
   'installed.error.stale': 'Someone else saved this device first. What they saved is shown now.',
@@ -4161,11 +4162,13 @@ export const pagesEn = {
   'installed.error.customerEmail': 'The customer’s e-mail address is not right.',
   'notices.title': 'Installer notices to send',
   'notices.hint':
-    'What you installed in Flanders, per month for Fluvius and per quarter for the energy agency VEKA. You send each list yourself; Flie sends nothing.',
+    'What you installed: in Flanders per month for Fluvius and per quarter for the energy agency VEKA, in Brussels per job for Sibelga. For Wallonia you see who still has to declare. You send everything yourself; Flie sends nothing.',
   'notices.elsewhere':
-    'Heat pumps, charging points, and devices in Brussels and Wallonia are on no list here. The customer’s paper on the work order says what is known. Devices are kept for {years} years.',
+    'Flemish heat pumps and charging points are not here, nor are oil boilers outside Flanders. The customer’s paper on the work order says what is known. Devices are kept for {years} years.',
   'notices.list.fluvius': 'Solar panels and batteries for Fluvius: {period}',
   'notices.list.veka': 'Oil boilers for VEKA: {period}',
+  'notices.list.sibelga': 'Brussels, to tell Sibelga: {period}',
+  'notices.list.wallonia': 'Wallonia, the customer declares: {period}',
   'notices.period.none': 'no day yet',
   'notices.period.quarter': 'quarter {quarter} of {year}',
   'notices.noDay': 'Record the day of installation to put them on a list.',
@@ -4179,6 +4182,10 @@ export const pagesEn = {
     'Compare the file with the example list in the portal first: Fluvius does not publish the exact column names, date form or separator. The national register number stays empty, because Flie never keeps it. Do not save the file in Excel: it can change the EAN codes.',
   'notices.veka':
     'VEKA asks the date, the place and the installer. Second-hand boilers and boiler bodies count too.',
+  'notices.sibelga':
+    'Sibelga asks a notice per job, not a list. The Brussels regulation names the installer together with the customer: solar panels and batteries before they are placed (arts. 3.25, § 7, and 3.71, § 3), and everything before it goes into service (art. 2.5). That same article also names thirty days after; which one prevails is not clear. If nothing was notified yet, do it now.',
+  'notices.wallonia':
+    'In Wallonia the technical regulation asks the customer for the notice (art. I.15, § 1), before going into service: solar panels, batteries, charging points, and heat pumps from 4 kW of heat. We found no duty for the installer. Give the customer the work order’s paper, and record here the day the customer declared it. According to the CWaPE this text applies since 30 November 2026.',
   'notices.installer': 'Installer: {name}',
   'notices.copy': 'Copy the list',
   'notices.copied': 'Copied.',
@@ -4186,16 +4193,19 @@ export const pagesEn = {
   'notices.download': 'Download the file for Fluvius (solar panels: {count})',
   'notices.linkFluvius': 'Open Fluvius’s page (opens a new tab)',
   'notices.linkVeka': 'Open VEKA’s page (opens a new tab)',
+  'notices.linkSibelga': 'Open Sibelga’s page (opens a new tab)',
   'notices.sentOn': 'Sent on',
+  'notices.declaredOn': 'Declared by the customer on',
   'notices.reference': 'Reference (optional)',
   'notices.markSent': 'Mark as sent ({count})',
   'notices.marked': 'Marked as sent: {count}.',
   'notices.stale':
     'Someone changed a device in between, so nothing is marked. Check the list and try again.',
   'notices.none':
-    'No solar panels, batteries or oil boilers in Flanders yet. Add them on a work order, from the site’s page.',
+    'No device that belongs on a list yet. Add them on a work order, from the site’s page.',
   'notices.due.fluvius': '{period}, for Fluvius: list not marked as sent ({count})',
   'notices.due.veka': '{period}, for VEKA: list not marked as sent ({count})',
+  'notices.due.sibelga': '{period}, for Sibelga: not recorded as notified ({count})',
   'notices.openPage': 'Open the lists',
   'fire.back': 'Back to the site',
   'fire.title': 'Work in a customer’s business',
@@ -8760,7 +8770,7 @@ export const pagesEn = {
   'maintenance.todo': 'To do',
   'maintenance.todo.none': 'Nothing to do on the appliances recorded.',
   'maintenance.task.service': 'Full service',
-  'maintenance.task.report': 'Report the visit to the Flemish energy agency',
+  'maintenance.task.report': 'Report the visit to the region',
   'maintenance.task.leak-check': 'Leak check',
   'maintenance.task.recheck': 'Check again after a leak repair',
   'maintenance.task.unknown': 'Next day not known',
@@ -8812,17 +8822,19 @@ export const pagesEn = {
   'maintenance.facts': 'The appliance',
   'maintenance.next': 'What follows from the rules',
   'maintenance.service.no-rule':
-    'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders. If the region is missing, record it with the site.',
+    'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders or Brussels. If the region is missing, record it with the site.',
   'maintenance.service.brussels':
-    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. Read in the version of November 2024; Flie counts no dates for Brussels, and later changes were not checked.',
+    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. Flie counts a full service as the periodic check and a first inspection as the EPB acceptance: record them that way only when there is a certificate. Read in the version of November 2024; later changes were not checked.',
   'maintenance.service.unknown':
-    'The interval depends on the fuel and the power, and one of them is not recorded.',
+    'The interval depends on the fuel, and in Flanders also on the power. What decides here is not recorded.',
   'maintenance.service.no-interval':
     'The Flemish decree names no interval for gas or liquid fuel below 20 kW. The manufacturer’s instructions may.',
   'maintenance.service.no-visit':
     'A full service every {months} months. No full service or first inspection is recorded, so the next day is not known.',
   'maintenance.service.due':
     'A full service every {months} months: next on {due}, at the latest on {latest}. A later day within those three months does not move the following one.',
+  'maintenance.service.dueBrussels':
+    'A periodic check every {months} months: next by {due}. Brussels gives no extra months.',
   'maintenance.service.fromInspection':
     'Counted from the first inspection, as no full service is recorded.',
   'maintenance.service.source':
@@ -8844,6 +8856,24 @@ export const pagesEn = {
     'Wallonia may ask more than this EU regulation. Flie does not hold the Walloon rules for cooling: ask the Walloon administration.',
   'maintenance.leak.source':
     'Regulation (EU) 2024/573, art. 4 and 5. Records are kept five years at least (art. 7).',
+  'maintenance.loss.year':
+    'Relative leak loss in {year}: {percent} ({added} topped up on a charge of {charge}).',
+  'maintenance.loss.atLeast':
+    'Relative leak loss in {year}: at least {percent} ({added} topped up on a charge of {charge}). One top-up has no quantity.',
+  'maintenance.loss.noCharge':
+    'Refrigerant was topped up in {year}, but the leak loss cannot be worked out: the appliance’s charge is not recorded.',
+  'maintenance.loss.perhaps':
+    'That is above 5%. Whether that limit applies here depends on the kind of refrigerant, its CO₂ equivalent or the seal, and that is not recorded or not certain.',
+  'maintenance.loss.over5':
+    'That is above 5%, the highest loss allowed per calendar year. The cooling company tells the owner so in writing.',
+  'maintenance.loss.twice':
+    'Above 10% in two calendar years in a row: the owner takes the installation out of service within 12 months of finding it, and tells the environmental enforcement division in writing within 14 days.',
+  'maintenance.loss.twiceBrussels':
+    'Above 10% in two calendar years in a row: the installation goes out of service and is dismantled within 12 months, unless Brussels Environment grants an exception.',
+  'maintenance.loss.over100':
+    'Above 100% loss with a charge over 30 kg: the owner reports that too, in writing within 14 days, to the environmental enforcement division.',
+  'maintenance.loss.source':
+    'All top-ups of the calendar year divided by the nominal charge (VLAREM II, art. 1.1.2; guide of Brussels Environment of 6 March 2025). Counts only what is recorded in Flie. If the appliance has several circuits, work it out per circuit.',
   'maintenance.plan': 'Plan a work order',
   'maintenance.plan.title': '{task}: {name}',
   'maintenance.planned': 'Work order made for {date}.',
@@ -8879,6 +8909,8 @@ export const pagesEn = {
   'maintenance.visit.findings': 'What was checked, found or done',
   'maintenance.visit.reportBy':
     'Whoever did this visit reports it to the Flemish energy agency by {date}, in its own web application. Flie does not send it.',
+  'maintenance.visit.reportByBrussels':
+    'Send the certificate of this visit to Brussels Environment by {date}: through EPB-Desk, or by e-mail for solid fuel. Flie does not send it.',
   'maintenance.visit.markReported': 'Reported today',
   'maintenance.visit.reported': 'Noted as reported on {date}',
   'maintenance.visit.undoReported': 'Not reported after all',
@@ -8895,8 +8927,9 @@ export const pagesEn = {
   'maintenance.copy.title': 'Copy for the owner or manager of the installation',
   'maintenance.copy.company': 'Company',
   'maintenance.copy.missing': 'Not recorded: fill in by hand',
+  'maintenance.copy.loss': 'Relative leak loss this calendar year, up to this visit',
   'maintenance.copy.note':
-    'Made from what the company recorded. In Flanders the cooling company also works out the relative leak loss after each top-up (VLAREL, art. 53/7); Flie does not, so it is not stated here.',
+    'Made from what the company recorded. The relative leak loss counts only the top-ups that are in Flie, and uses the recorded charge.',
   'maintenance.error.future': 'Choose today or an earlier day.',
   'maintenance.error.kind':
     'An appliance with visits stays a boiler, or stays cooling. Remove the visits first.',

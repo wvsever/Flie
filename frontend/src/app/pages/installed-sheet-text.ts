@@ -76,11 +76,11 @@ export const INSTALLED_SHEET_TEXT: Readonly<Record<SheetLanguage, InstalledSheet
       'brussels-other':
         'U en de installateur moeten Sibelga samen inlichten. Het reglement noemt twee momenten: vóór de indienststelling en binnen dertig dagen erna. Vraag aan Sibelga welk moment geldt, en spreek met ons af wie het formulier indient.',
       'wallonia-charger':
-        'Geef aan uw netbeheerder aan dat het laadpunt in dienst is. Dat moet ook als u het later buiten dienst stelt.',
+        'Meld het laadpunt aan uw netbeheerder vóór u het in dienst neemt, op de manier die op zijn website staat. Doe dat ook als u het later buiten dienst stelt.',
       'wallonia-power':
-        'U dient de aanvraag in bij uw netbeheerder. Tot 10 kVA bestaat er één formulier; wij vullen het deel van de installateur in en ondertekenen het.',
+        'U meldt deze installatie aan uw netbeheerder vóór ze in dienst gaat. Tot 10 kVA bestaat er één formulier; wij vullen het deel van de installateur in en ondertekenen het.',
       'wallonia-heat-pump':
-        'Een nieuw technisch reglement vraagt om een warmtepomp vanaf 4 kW te melden vóór ze in dienst gaat. Wij weten niet of het al geldt. Vraag het aan uw netbeheerder.',
+        'Meld een warmtepomp vanaf 4 kW warmtevermogen aan uw netbeheerder vóór ze in dienst gaat, op de manier die op zijn website staat. Is dat nog niet gebeurd, doe het dan meteen. Volgens de CWaPE geldt deze regel sinds 30 november 2026.',
       'boiler-limits':
         'Wij vonden geen aangifte die u zelf moet doen. Uw gewest beperkt wel het plaatsen van stookolieketels. Vraag het aan uw gewest.',
     },
@@ -136,11 +136,11 @@ export const INSTALLED_SHEET_TEXT: Readonly<Record<SheetLanguage, InstalledSheet
       'brussels-other':
         'Vous et l’installateur devez informer Sibelga ensemble. Le règlement cite deux moments : avant la mise en service, et dans les trente jours qui suivent. Demandez à Sibelga lequel s’applique, et convenez avec nous de qui introduit le formulaire.',
       'wallonia-charger':
-        'Déclarez à votre gestionnaire de réseau que le point de recharge est en service. Faites-le aussi si vous le mettez hors service plus tard.',
+        'Annoncez le point de recharge à votre gestionnaire de réseau avant de le mettre en service, de la manière indiquée sur son site. Faites-le aussi si vous le mettez hors service plus tard.',
       'wallonia-power':
-        'Vous introduisez la demande auprès de votre gestionnaire de réseau. Jusqu’à 10 kVA, il existe un formulaire unique ; nous remplissons et signons la partie de l’installateur.',
+        'Vous annoncez cette installation à votre gestionnaire de réseau avant sa mise en service. Jusqu’à 10 kVA, il existe un formulaire unique ; nous remplissons et signons la partie de l’installateur.',
       'wallonia-heat-pump':
-        'Un nouveau règlement technique demande d’annoncer une pompe à chaleur à partir de 4 kW avant sa mise en service. Nous ne savons pas s’il est déjà en vigueur. Demandez-le à votre gestionnaire de réseau.',
+        'Annoncez une pompe à chaleur à partir de 4 kW de chaleur à votre gestionnaire de réseau avant sa mise en service, de la manière indiquée sur son site. Si ce n’est pas encore fait, faites-le tout de suite. Selon la CWaPE, cette règle s’applique depuis le 30 novembre 2026.',
       'boiler-limits':
         'Nous n’avons trouvé aucune déclaration à faire par vous. Votre région limite toutefois le placement de chaudières au mazout. Demandez-le à votre région.',
     },
@@ -195,11 +195,11 @@ export const INSTALLED_SHEET_TEXT: Readonly<Record<SheetLanguage, InstalledSheet
       'brussels-other':
         'You and the installer must inform Sibelga together. The regulation names two moments: before it goes into service, and within thirty days after. Ask Sibelga which one applies, and agree with us who sends the form.',
       'wallonia-charger':
-        'Declare to your network operator that the charging point is in service. Do so again if you take it out of service later.',
+        'Tell your network operator about the charging point before it goes into service, in the way its website shows. Do so again if you take it out of service later.',
       'wallonia-power':
-        'You send the application to your network operator. Up to 10 kVA there is one form; we fill in and sign the installer’s part.',
+        'You tell your network operator about this installation before it goes into service. Up to 10 kVA there is one form; we fill in and sign the installer’s part.',
       'wallonia-heat-pump':
-        'A new technical regulation asks for notice of a heat pump from 4 kW before it goes into service. We do not know whether it applies yet. Ask your network operator.',
+        'Tell your network operator about a heat pump from 4 kW of heat before it goes into service, in the way its website shows. If that has not happened yet, do it now. According to the CWaPE this rule applies since 30 November 2026.',
       'boiler-limits':
         'We found no declaration that you have to make. Your region does limit the placing of oil boilers. Ask your region.',
     },

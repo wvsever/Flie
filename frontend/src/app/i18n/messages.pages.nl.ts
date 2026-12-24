@@ -4226,6 +4226,7 @@ export const pagesNl: PageMessages = {
   'installed.gap.inverter': 'vermogen omvormer',
   'installed.gap.panels': 'vermogen zonnepanelen',
   'installed.gap.capacity': 'bruikbare capaciteit',
+  'installed.gap.power': 'vermogen',
   'installed.gap.customer': 'naam of btw-nummer van de klant',
   'installed.gap.contact': 'e-mail of telefoon van de klant',
   'installed.error.stale': 'Iemand anders bewaarde dit toestel eerst. U ziet nu wat er bewaard is.',
@@ -4239,11 +4240,13 @@ export const pagesNl: PageMessages = {
   'installed.error.customerEmail': 'Het e-mailadres van de klant klopt niet.',
   'notices.title': 'Meldingen als installateur',
   'notices.hint':
-    'Wat u in Vlaanderen plaatste, per maand voor Fluvius en per kwartaal voor het energieagentschap VEKA. U verstuurt elke lijst zelf; Flie verstuurt niets.',
+    'Wat u plaatste: in Vlaanderen per maand voor Fluvius en per kwartaal voor het energieagentschap VEKA, in Brussel per opdracht voor Sibelga. In Wallonië ziet u wie nog zelf moet aangeven. U verstuurt alles zelf; Flie verstuurt niets.',
   'notices.elsewhere':
-    'Warmtepompen, laadpunten en toestellen in Brussel en Wallonië staan hier op geen lijst. Het blad voor de klant bij de werkbon zegt wat bekend is. Toestellen blijven {years} jaar bewaard.',
+    'Vlaamse warmtepompen en laadpunten staan hier niet, en stookolieketels buiten Vlaanderen ook niet. Het blad voor de klant op de werkopdracht zegt wat bekend is. Toestellen worden {years} jaar bewaard.',
   'notices.list.fluvius': 'Zonnepanelen en batterijen voor Fluvius: {period}',
   'notices.list.veka': 'Stookolieketels voor VEKA: {period}',
+  'notices.list.sibelga': 'Brussel, te melden aan Sibelga: {period}',
+  'notices.list.wallonia': 'Wallonië, de klant geeft zelf aan: {period}',
   'notices.period.none': 'nog geen dag',
   'notices.period.quarter': 'kwartaal {quarter} van {year}',
   'notices.noDay': 'Noteer de dag van plaatsing om ze op een lijst te zetten.',
@@ -4257,6 +4260,10 @@ export const pagesNl: PageMessages = {
     'Vergelijk het bestand eerst met de voorbeeldlijst in het portaal: Fluvius publiceert de precieze kolomnamen, datumvorm en scheidingstekens niet. Het rijksregisternummer blijft leeg, want Flie bewaart dat nooit. Bewaar het bestand niet in Excel: dat kan de EAN-codes veranderen.',
   'notices.veka':
     'VEKA vraagt de datum, de plaats en de installateur. Tweedehandse ketels en ketellichamen tellen ook mee.',
+  'notices.sibelga':
+    'Sibelga vraagt een melding per opdracht, geen lijst. Het Brusselse reglement noemt de installateur samen met de klant: zonnepanelen en batterijen vóór de plaatsing (art. 3.25, § 7, en 3.71, § 3), en alles vóór de indienststelling (art. 2.5). Datzelfde artikel noemt ook dertig dagen erna; wat voorgaat, is niet duidelijk. Is er nog niets gemeld, doe het dan meteen.',
+  'notices.wallonia':
+    'In Wallonië vraagt het technisch reglement de melding aan de klant (art. I.15, § 1), vóór de ingebruikname: zonnepanelen, batterijen, laadpunten, en warmtepompen vanaf 4 kW warmtevermogen. Wij vonden geen plicht voor de installateur. Geef de klant het blad van de werkopdracht, en noteer hier de dag waarop de klant het aangaf. Volgens de CWaPE geldt deze tekst sinds 30 november 2026.',
   'notices.installer': 'Installateur: {name}',
   'notices.copy': 'Lijst kopiëren',
   'notices.copied': 'Gekopieerd.',
@@ -4264,16 +4271,19 @@ export const pagesNl: PageMessages = {
   'notices.download': 'Bestand voor Fluvius downloaden (zonnepanelen: {count})',
   'notices.linkFluvius': 'Pagina van Fluvius openen (nieuw tabblad)',
   'notices.linkVeka': 'Pagina van VEKA openen (nieuw tabblad)',
+  'notices.linkSibelga': 'De pagina van Sibelga openen (nieuw tabblad)',
   'notices.sentOn': 'Verstuurd op',
+  'notices.declaredOn': 'Door de klant aangegeven op',
   'notices.reference': 'Referentie (niet verplicht)',
   'notices.markSent': 'Markeren als verstuurd ({count})',
   'notices.marked': 'Gemarkeerd als verstuurd: {count}.',
   'notices.stale':
     'Iemand wijzigde ondertussen een toestel. Er is dus niets gemarkeerd. Controleer de lijst en probeer opnieuw.',
   'notices.none':
-    'Nog geen zonnepanelen, batterijen of stookolieketels in Vlaanderen. Voeg ze toe bij een werkbon, via de pagina van de werf.',
+    'Nog geen toestel dat op een lijst hoort. Voeg ze toe op een werkopdracht, vanaf de pagina van de werf.',
   'notices.due.fluvius': '{period}, voor Fluvius: lijst niet gemarkeerd als verstuurd ({count})',
   'notices.due.veka': '{period}, voor VEKA: lijst niet gemarkeerd als verstuurd ({count})',
+  'notices.due.sibelga': '{period}, voor Sibelga: niet als gemeld genoteerd ({count})',
   'notices.openPage': 'Lijsten openen',
   'fire.back': 'Terug naar de werf',
   'fire.title': 'Werken in het bedrijf van een klant',
@@ -8921,7 +8931,7 @@ export const pagesNl: PageMessages = {
   'maintenance.todo': 'Te doen',
   'maintenance.todo.none': 'Niets te doen voor de genoteerde toestellen.',
   'maintenance.task.service': 'Volledige onderhoudsbeurt',
-  'maintenance.task.report': 'De beurt melden aan het Vlaams Energie- en Klimaatagentschap',
+  'maintenance.task.report': 'De beurt melden aan het gewest',
   'maintenance.task.leak-check': 'Lekcontrole',
   'maintenance.task.recheck': 'Opnieuw controleren na een lekherstelling',
   'maintenance.task.unknown': 'Volgende dag niet bekend',
@@ -8972,17 +8982,19 @@ export const pagesNl: PageMessages = {
   'maintenance.facts': 'Het toestel',
   'maintenance.next': 'Wat uit de regels volgt',
   'maintenance.service.no-rule':
-    'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
+    'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen of Brussel genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
   'maintenance.service.brussels':
-    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Een gas- of stookolieketel die geplaatst of vervangen wordt, heeft ook een EPB-oplevering nodig binnen een maand na de ingebruikname (art. 2.1.1). Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Gelezen in de versie van november 2024; Flie telt voor Brussel geen dagen, en latere wijzigingen zijn niet nagekeken.',
+    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Een gas- of stookolieketel die geplaatst of vervangen wordt, heeft ook een EPB-oplevering nodig binnen een maand na de ingebruikname (art. 2.1.1). Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Flie telt een volledige onderhoudsbeurt als periodieke controle en een eerste keuring als EPB-oplevering: noteer ze alleen zo als er een attest is. Gelezen in de versie van november 2024; latere wijzigingen zijn niet nagekeken.',
   'maintenance.service.unknown':
-    'De termijn hangt af van de brandstof en het vermogen, en een ervan is niet genoteerd.',
+    'De termijn hangt af van de brandstof, en in Vlaanderen ook van het vermogen. Wat hier beslist, is niet genoteerd.',
   'maintenance.service.no-interval':
     'Het Vlaamse besluit noemt geen termijn voor gas of vloeibare brandstof onder 20 kW. De handleiding van de fabrikant misschien wel.',
   'maintenance.service.no-visit':
     'Om de {months} maanden een volledige onderhoudsbeurt. Er is geen beurt of eerste keuring genoteerd, dus is de volgende dag niet bekend.',
   'maintenance.service.due':
     'Om de {months} maanden een volledige onderhoudsbeurt: de volgende op {due}, ten laatste op {latest}. Een latere dag binnen die drie maanden verschuift de volgende niet.',
+  'maintenance.service.dueBrussels':
+    'Om de {months} maanden een periodieke controle: de volgende uiterlijk op {due}. Brussel geeft geen extra maanden.',
   'maintenance.service.fromInspection':
     'Geteld vanaf de eerste keuring, want er is geen volledige beurt genoteerd.',
   'maintenance.service.source':
@@ -9004,6 +9016,24 @@ export const pagesNl: PageMessages = {
     'Wallonië kan meer vragen dan deze EU-verordening. Flie heeft de Waalse regels voor koeling niet: vraag het aan de Waalse administratie.',
   'maintenance.leak.source':
     'Verordening (EU) 2024/573, art. 4 en 5. Registers worden minstens vijf jaar bewaard (art. 7).',
+  'maintenance.loss.year':
+    'Relatief lekverlies in {year}: {percent} ({added} bijgevuld op een vulling van {charge}).',
+  'maintenance.loss.atLeast':
+    'Relatief lekverlies in {year}: minstens {percent} ({added} bijgevuld op een vulling van {charge}). Bij een bijvulling ontbreekt de hoeveelheid.',
+  'maintenance.loss.noCharge':
+    'Er is bijgevuld in {year}, maar het lekverlies is niet te berekenen: de vulling van het toestel is niet genoteerd.',
+  'maintenance.loss.perhaps':
+    'Dat is meer dan 5%. Of die grens hier geldt, hangt af van het soort koelmiddel, het CO₂-equivalent of de afdichting, en dat is niet genoteerd of niet zeker.',
+  'maintenance.loss.over5':
+    'Dat is meer dan 5%, het hoogste verlies per kalenderjaar. Het koeltechnisch bedrijf laat de eigenaar dat schriftelijk weten.',
+  'maintenance.loss.twice':
+    'Twee kalenderjaren na elkaar meer dan 10%: de eigenaar neemt de installatie buiten bedrijf binnen 12 maanden na de vaststelling, en meldt het binnen 14 dagen schriftelijk aan de afdeling milieuhandhaving.',
+  'maintenance.loss.twiceBrussels':
+    'Twee kalenderjaren na elkaar meer dan 10%: de installatie gaat binnen 12 maanden buiten dienst en wordt ontmanteld, tenzij Leefmilieu Brussel een afwijking geeft.',
+  'maintenance.loss.over100':
+    'Meer dan 100% verlies bij een vulling boven 30 kg: ook dat meldt de eigenaar binnen 14 dagen schriftelijk aan de afdeling milieuhandhaving.',
+  'maintenance.loss.source':
+    'Alle bijvullingen van het kalenderjaar gedeeld door de nominale vulling (VLAREM II, art. 1.1.2; gids van Leefmilieu Brussel van 6 maart 2025). Telt alleen wat in Flie genoteerd is. Heeft het toestel meer kringen, reken dan per kring.',
   'maintenance.plan': 'Een werkbon plannen',
   'maintenance.plan.title': '{task}: {name}',
   'maintenance.planned': 'Werkbon gemaakt voor {date}.',
@@ -9039,6 +9069,8 @@ export const pagesNl: PageMessages = {
   'maintenance.visit.findings': 'Wat er gecontroleerd, vastgesteld of gedaan is',
   'maintenance.visit.reportBy':
     'Wie deze beurt deed, meldt ze uiterlijk op {date} aan het Vlaams Energie- en Klimaatagentschap, in de webtoepassing daarvan. Flie verstuurt ze niet.',
+  'maintenance.visit.reportByBrussels':
+    'Bezorg het attest van deze beurt uiterlijk op {date} aan Leefmilieu Brussel: via EPB-Desk, of per e-mail bij vaste brandstof. Flie verstuurt het niet.',
   'maintenance.visit.markReported': 'Vandaag gemeld',
   'maintenance.visit.reported': 'Genoteerd als gemeld op {date}',
   'maintenance.visit.undoReported': 'Toch niet gemeld',
@@ -9055,8 +9087,9 @@ export const pagesNl: PageMessages = {
   'maintenance.copy.title': 'Kopie voor de eigenaar of beheerder van de installatie',
   'maintenance.copy.company': 'Bedrijf',
   'maintenance.copy.missing': 'Niet genoteerd: met de hand invullen',
+  'maintenance.copy.loss': 'Relatief lekverlies dit kalenderjaar, tot en met deze beurt',
   'maintenance.copy.note':
-    'Gemaakt met wat het bedrijf noteerde. In Vlaanderen berekent het koeltechnisch bedrijf na elke bijvulling ook het relatief lekverlies (VLAREL, art. 53/7); Flie doet dat niet, dus staat het hier niet.',
+    'Gemaakt met wat het bedrijf noteerde. Het relatief lekverlies telt alleen de bijvullingen die in Flie staan, en rekent met de genoteerde vulling.',
   'maintenance.error.future': 'Kies vandaag of een eerdere dag.',
   'maintenance.error.kind':
     'Een toestel met beurten blijft een ketel, of blijft koeling. Verwijder eerst de beurten.',

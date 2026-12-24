@@ -4267,6 +4267,7 @@ export const pagesFr: PageMessages = {
   'installed.gap.inverter': 'puissance de l’onduleur',
   'installed.gap.panels': 'puissance des panneaux',
   'installed.gap.capacity': 'capacité utilisable',
+  'installed.gap.power': 'puissance',
   'installed.gap.customer': 'nom ou numéro de TVA du client',
   'installed.gap.contact': 'e-mail ou téléphone du client',
   'installed.error.stale':
@@ -4281,11 +4282,13 @@ export const pagesFr: PageMessages = {
   'installed.error.customerEmail': 'L’adresse e-mail du client n’est pas correcte.',
   'notices.title': 'Déclarations de l’installateur',
   'notices.hint':
-    'Ce que vous avez placé en Flandre, par mois pour Fluvius et par trimestre pour l’agence de l’énergie VEKA. Vous envoyez chaque liste vous-même ; Flie n’envoie rien.',
+    'Ce que vous avez placé : en Flandre par mois pour Fluvius et par trimestre pour l’agence de l’énergie VEKA, à Bruxelles par chantier pour Sibelga. Pour la Wallonie, vous voyez qui doit encore déclarer. Vous envoyez tout vous-même ; Flie n’envoie rien.',
   'notices.elsewhere':
-    'Les pompes à chaleur, les points de recharge et les appareils à Bruxelles et en Wallonie ne figurent sur aucune liste ici. La feuille du client, sur le bon de travail, dit ce qui est connu. Les appareils sont conservés {years} ans.',
+    'Les pompes à chaleur et points de recharge flamands n’y figurent pas, ni les chaudières au mazout hors de Flandre. La feuille du client, sur l’ordre de travail, dit ce qui est connu. Les appareils sont conservés {years} ans.',
   'notices.list.fluvius': 'Panneaux solaires et batteries pour Fluvius : {period}',
   'notices.list.veka': 'Chaudières au mazout pour VEKA : {period}',
+  'notices.list.sibelga': 'Bruxelles, à annoncer à Sibelga : {period}',
+  'notices.list.wallonia': 'Wallonie, le client déclare lui-même : {period}',
   'notices.period.none': 'pas encore de jour',
   'notices.period.quarter': 'trimestre {quarter} de {year}',
   'notices.noDay': 'Notez le jour du placement pour les mettre sur une liste.',
@@ -4299,6 +4302,10 @@ export const pagesFr: PageMessages = {
     'Comparez d’abord le fichier avec la liste d’exemple du portail : Fluvius ne publie pas les noms exacts des colonnes, la forme des dates ni le séparateur. Le numéro de registre national reste vide, car Flie ne le conserve jamais. N’enregistrez pas le fichier dans Excel : cela peut modifier les codes EAN.',
   'notices.veka':
     'VEKA demande la date, le lieu et l’installateur. Les chaudières d’occasion et les corps de chaudière comptent aussi.',
+  'notices.sibelga':
+    'Sibelga demande une annonce par chantier, pas une liste. Le règlement bruxellois cite l’installateur avec le client : panneaux solaires et batteries avant le placement (art. 3.25, § 7, et 3.71, § 3), et tout avant la mise en service (art. 2.5). Ce même article cite aussi trente jours après ; lequel prévaut n’est pas clair. Si rien n’est encore annoncé, faites-le tout de suite.',
+  'notices.wallonia':
+    'En Wallonie, le règlement technique demande l’annonce au client (art. I.15, § 1), avant la mise en service : panneaux solaires, batteries, points de recharge, et pompes à chaleur à partir de 4 kW de chaleur. Nous n’avons trouvé aucune obligation pour l’installateur. Donnez au client la feuille de l’ordre de travail, et notez ici le jour où il l’a déclaré. Selon la CWaPE, ce texte s’applique depuis le 30 novembre 2026.',
   'notices.installer': 'Installateur : {name}',
   'notices.copy': 'Copier la liste',
   'notices.copied': 'Copié.',
@@ -4307,16 +4314,19 @@ export const pagesFr: PageMessages = {
   'notices.download': 'Télécharger le fichier pour Fluvius (panneaux solaires : {count})',
   'notices.linkFluvius': 'Ouvrir la page de Fluvius (nouvel onglet)',
   'notices.linkVeka': 'Ouvrir la page de VEKA (nouvel onglet)',
+  'notices.linkSibelga': 'Ouvrir la page de Sibelga (nouvel onglet)',
   'notices.sentOn': 'Envoyé le',
+  'notices.declaredOn': 'Déclaré par le client le',
   'notices.reference': 'Référence (facultatif)',
   'notices.markSent': 'Marquer comme envoyé ({count})',
   'notices.marked': 'Marqué comme envoyé : {count}.',
   'notices.stale':
     'Quelqu’un a modifié un appareil entre-temps. Rien n’est donc marqué. Vérifiez la liste et réessayez.',
   'notices.none':
-    'Pas encore de panneaux solaires, de batteries ni de chaudières au mazout en Flandre. Ajoutez-les à un bon de travail, depuis la page du chantier.',
+    'Aucun appareil à placer sur une liste pour l’instant. Ajoutez-les sur un ordre de travail, depuis la page du chantier.',
   'notices.due.fluvius': '{period}, pour Fluvius : liste pas marquée comme envoyée ({count})',
   'notices.due.veka': '{period}, pour VEKA : liste pas marquée comme envoyée ({count})',
+  'notices.due.sibelga': '{period}, pour Sibelga : pas noté comme annoncé ({count})',
   'notices.openPage': 'Ouvrir les listes',
   'fire.back': 'Retour au chantier',
   'fire.title': 'Travaux dans l’entreprise d’un client',
@@ -8999,7 +9009,7 @@ export const pagesFr: PageMessages = {
   'maintenance.todo': 'À faire',
   'maintenance.todo.none': 'Rien à faire pour les appareils notés.',
   'maintenance.task.service': 'Entretien complet',
-  'maintenance.task.report': 'Déclarer la visite à l’agence flamande de l’énergie',
+  'maintenance.task.report': 'Déclarer la visite à la région',
   'maintenance.task.leak-check': 'Contrôle d’étanchéité',
   'maintenance.task.recheck': 'Recontrôler après réparation d’une fuite',
   'maintenance.task.unknown': 'Prochain jour inconnu',
@@ -9051,17 +9061,19 @@ export const pagesFr: PageMessages = {
   'maintenance.facts': 'L’appareil',
   'maintenance.next': 'Ce qui découle des règles',
   'maintenance.service.no-rule':
-    'Flie ne contient pas de règle pour les chaudières de ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre. Si la région manque, notez-la sur le chantier.',
+    'Flie n’a pas de règle pour les chaudières sur ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre ou Bruxelles. Si la région manque, notez-la avec le chantier.',
   'maintenance.service.brussels':
-    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. Une chaudière au gaz ou au mazout placée ou remplacée demande aussi une réception PEB dans le mois de la mise en service (art. 2.1.1). L’attestation va à Bruxelles Environnement dans les 30 jours. Lu dans la version de novembre 2024 ; Flie ne compte pas de dates pour Bruxelles, et les modifications ultérieures n’ont pas été vérifiées.',
+    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. Une chaudière au gaz ou au mazout placée ou remplacée demande aussi une réception PEB dans le mois de la mise en service (art. 2.1.1). L’attestation va à Bruxelles Environnement dans les 30 jours. Flie compte un entretien complet comme contrôle périodique et un contrôle avant la première mise en service comme réception PEB : ne les notez ainsi que s’il y a une attestation. Lu dans la version de novembre 2024 ; les modifications ultérieures n’ont pas été vérifiées.',
   'maintenance.service.unknown':
-    'Le délai dépend du combustible et de la puissance, et l’un des deux n’est pas noté.',
+    'Le délai dépend du combustible, et en Flandre aussi de la puissance. Ce qui décide ici n’est pas noté.',
   'maintenance.service.no-interval':
     'L’arrêté flamand ne prévoit pas de délai pour le gaz ou le combustible liquide sous 20 kW. La notice du fabricant peut en prévoir un.',
   'maintenance.service.no-visit':
     'Un entretien complet tous les {months} mois. Aucun entretien ni premier contrôle n’est noté ; le prochain jour n’est donc pas connu.',
   'maintenance.service.due':
     'Un entretien complet tous les {months} mois : le prochain le {due}, au plus tard le {latest}. Un jour plus tardif dans ces trois mois ne déplace pas le suivant.',
+  'maintenance.service.dueBrussels':
+    'Un contrôle périodique tous les {months} mois : le prochain au plus tard le {due}. Bruxelles n’accorde pas de mois supplémentaires.',
   'maintenance.service.fromInspection':
     'Compté à partir du premier contrôle, car aucun entretien complet n’est noté.',
   'maintenance.service.source':
@@ -9084,6 +9096,24 @@ export const pagesFr: PageMessages = {
     'La Wallonie peut demander plus que ce règlement européen. Flie ne contient pas les règles wallonnes sur le froid : demandez à l’administration wallonne.',
   'maintenance.leak.source':
     'Règlement (UE) 2024/573, art. 4 et 5. Les registres sont conservés cinq ans au moins (art. 7).',
+  'maintenance.loss.year':
+    'Perte relative en {year} : {percent} ({added} d’appoint pour une charge de {charge}).',
+  'maintenance.loss.atLeast':
+    'Perte relative en {year} : au moins {percent} ({added} d’appoint pour une charge de {charge}). Il manque la quantité d’un appoint.',
+  'maintenance.loss.noCharge':
+    'Il y a eu un appoint en {year}, mais la perte ne peut pas être calculée : la charge de l’appareil n’est pas notée.',
+  'maintenance.loss.perhaps':
+    'C’est plus de 5 %. Si cette limite s’applique ici dépend du type de fluide, de son équivalent CO₂ ou du scellement, et ce n’est pas noté ou pas certain.',
+  'maintenance.loss.over5':
+    'C’est plus de 5 %, la perte maximale par année civile. L’entreprise frigorifique en avertit le propriétaire par écrit.',
+  'maintenance.loss.twice':
+    'Plus de 10 % pendant deux années civiles de suite : le propriétaire met l’installation hors service dans les 12 mois du constat, et l’annonce par écrit dans les 14 jours à la division flamande du maintien environnemental (afdeling milieuhandhaving).',
+  'maintenance.loss.twiceBrussels':
+    'Plus de 10 % pendant deux années civiles de suite : l’installation est mise hors service et démantelée dans les 12 mois, sauf dérogation de Bruxelles Environnement.',
+  'maintenance.loss.over100':
+    'Plus de 100 % de perte avec une charge de plus de 30 kg : le propriétaire l’annonce aussi par écrit dans les 14 jours à la division flamande du maintien environnemental.',
+  'maintenance.loss.source':
+    'Tous les appoints de l’année civile divisés par la charge nominale (VLAREM II, art. 1.1.2 ; guide de Bruxelles Environnement du 6 mars 2025). Ne compte que ce qui est noté dans Flie. Si l’appareil a plusieurs circuits, calculez par circuit.',
   'maintenance.plan': 'Planifier un bon de travail',
   'maintenance.plan.title': '{task} : {name}',
   'maintenance.planned': 'Bon de travail créé pour le {date}.',
@@ -9119,6 +9149,8 @@ export const pagesFr: PageMessages = {
   'maintenance.visit.findings': 'Ce qui a été contrôlé, constaté ou fait',
   'maintenance.visit.reportBy':
     'Qui a fait cette visite la déclare au plus tard le {date} à l’agence flamande de l’énergie, dans son application web. Flie ne l’envoie pas.',
+  'maintenance.visit.reportByBrussels':
+    'Envoyez l’attestation de cette visite à Bruxelles Environnement au plus tard le {date} : via EPB-Desk, ou par e-mail pour un combustible solide. Flie ne l’envoie pas.',
   'maintenance.visit.markReported': 'Déclarée aujourd’hui',
   'maintenance.visit.reported': 'Notée comme déclarée le {date}',
   'maintenance.visit.undoReported': 'Finalement pas déclarée',
@@ -9135,8 +9167,9 @@ export const pagesFr: PageMessages = {
   'maintenance.copy.title': 'Copie pour le propriétaire ou l’exploitant de l’installation',
   'maintenance.copy.company': 'Entreprise',
   'maintenance.copy.missing': 'Non noté : à remplir à la main',
+  'maintenance.copy.loss': 'Perte relative cette année civile, jusqu’à cette visite',
   'maintenance.copy.note':
-    'Établi à partir de ce que l’entreprise a noté. En Flandre, l’entreprise de froid calcule aussi le taux de fuite relatif après chaque appoint (VLAREL, art. 53/7) ; Flie ne le fait pas, il n’est donc pas indiqué ici.',
+    'Établi avec ce que l’entreprise a noté. La perte relative ne compte que les appoints notés dans Flie et se calcule sur la charge notée.',
   'maintenance.error.future': 'Choisissez aujourd’hui ou un jour antérieur.',
   'maintenance.error.kind':
     'Un appareil avec des visites reste une chaudière, ou reste du froid. Supprimez d’abord les visites.',

@@ -23,17 +23,21 @@ import {
   type InstallerNotices,
   type NoticeDevice,
   type NoticeGroup,
+  type NoticeList,
 } from './installer-notices-rules';
 import { periodLabel } from './installer-notices-reminder';
 
 const LINKS = {
   fluvius: 'https://partner.fluvius.be/nl/installateurs/installaties-in-bulk-melden',
   veka: 'https://www.vlaanderen.be/informatie-voor-verwarmingsprofessionals/meldingsplicht-voor-installateurs-van-stookolieketels',
+  sibelga: 'https://www.sibelga.be/en/connections-meters',
 } as const;
+type LinkedList = keyof typeof LINKS;
 
 /**
  * Notices to send (BC56, ADR 0122): per month what goes to Fluvius, per quarter what goes to the
- * Flemish energy agency, with what is still missing. The office sends each list through the
+ * Flemish energy agency, the Brussels jobs to tell Sibelga about and the Walloon customers who
+ * declare themselves, with what is still missing. The office sends each list through the
  * official channel and records the day here. Flie sends nothing and calls no list late.
  */
 @Component({
@@ -128,13 +132,9 @@ const LINKS = {
                 }
               </ul>
               @if (group.period !== null) {
-                @if (group.list === 'fluvius') {
-                  <p class="small">{{ i18n.t('notices.fluvius') }}</p>
-                  @if (inFile(group) > 0) {
-                    <p class="small">{{ i18n.t('notices.fileHint') }}</p>
-                  }
-                } @else {
-                  <p class="small">{{ i18n.t('notices.veka') }}</p>
+                <p class="small">{{ i18n.t(explanation(group.list)) }}</p>
+                @if (group.list === 'fluvius' && inFile(group) > 0) {
+                  <p class="small">{{ i18n.t('notices.fileHint') }}</p>
                 }
                 <div class="row-actions">
                   <button type="button" class="btn btn-secondary" (click)="copy(group)">
@@ -145,15 +145,17 @@ const LINKS = {
                       {{ i18n.t('notices.download', { count: inFile(group) }) }}
                     </button>
                   }
-                  <a [href]="links[group.list]" target="_blank" rel="noopener noreferrer">{{
-                    i18n.t(group.list === 'fluvius' ? 'notices.linkFluvius' : 'notices.linkVeka')
-                  }}</a>
+                  @if (linked(group.list); as list) {
+                    <a [href]="links[list]" target="_blank" rel="noopener noreferrer">{{
+                      i18n.t(linkKeys[list])
+                    }}</a>
+                  }
                 </div>
                 @if (group.open > 0) {
                   <form class="form-row" (submit)="$event.preventDefault(); markSent(group)">
                     <div class="field">
                       <label class="field-label" [for]="'sent-' + group.key">{{
-                        i18n.t('notices.sentOn')
+                        i18n.t(group.list === 'wallonia' ? 'notices.declaredOn' : 'notices.sentOn')
                       }}</label>
                       <input
                         [id]="'sent-' + group.key"
@@ -200,6 +202,11 @@ export default class InstallerNoticesPage implements OnInit {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   protected readonly links = LINKS;
+  protected readonly linkKeys: Readonly<Record<LinkedList, MessageKey>> = {
+    fluvius: 'notices.linkFluvius',
+    veka: 'notices.linkVeka',
+    sibelga: 'notices.linkSibelga',
+  };
   protected readonly data = signal<InstallerNotices | null>(null);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -226,12 +233,21 @@ export default class InstallerNoticesPage implements OnInit {
   }
 
   protected title(group: NoticeGroup): string {
-    return this.i18n.t(group.list === 'fluvius' ? 'notices.list.fluvius' : 'notices.list.veka', {
+    return this.i18n.t(`notices.list.${group.list}`, {
       period:
         group.period === null
           ? this.i18n.t('notices.period.none')
           : periodLabel(this.i18n, group.period),
     });
+  }
+
+  protected explanation(list: NoticeList): MessageKey {
+    return `notices.${list}`;
+  }
+
+  /** Wallonia has several network operators, so no page to open. */
+  protected linked(list: NoticeList): LinkedList | null {
+    return list === 'wallonia' ? null : list;
   }
 
   protected rows(
@@ -264,6 +280,7 @@ export default class InstallerNoticesPage implements OnInit {
       amount(device.inverterVa, 'kVA'),
       amount(device.panelsWp, 'kWp'),
       amount(device.capacityWh, 'kWh'),
+      amount(device.powerW, 'kW'),
       customer === '' ? null : customer,
       device.customerVat,
       device.customerEmail,
