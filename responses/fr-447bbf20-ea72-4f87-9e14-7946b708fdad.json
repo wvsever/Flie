@@ -1,0 +1,135 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T19:12:02Z",
+  "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "requestCommit": "28bde85c3eca8ba99a6a64f8a69ec7875cd1bc08",
+  "resourceUsage": {
+   "processCpuNanoseconds": 496656472,
+   "processPeakRssBytes": 889331712,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 496656360,
+   "waitedChildCpuNanoseconds": 3693000,
+   "waitedChildPeakRssBytes": 889331712
+  },
+  "runAttempt": "1",
+  "runId": "51650218110",
+  "startedAt": "2026-12-24T19:12:02Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-447bbf20-ea72-4f87-9e14-7946b708fdad",
+ "requestSha256": "4120cd9cb47fecd9d00bb8328a23001bb56628a04ea234444621b2bbd357b212",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "fdafceb135e0bdd05838f13d3169a4aa0db4d74263e13e8b46d65721a0898a88",
+   "digestVersion": "2",
+   "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+   "mainCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+   "propositionDigests": {
+    "lk-1de6a659-0dad-43f1-853c-ab6890f0535a": "488ae9229292768ece66ab26b039475b6d4b27da3f814faee5c4dbb5b152565f",
+    "lk-8aed5ca7-a4a7-4f40-9038-14a2bbbfd523": "31b46c2b27e98c37963e41dbf2aa356d77aea9dab4e91594d0c8ada2fa299cf7",
+    "lk-a1ca2393-2fee-482d-bdc4-2c9469abea28": "c9ee1ee5ca0b2c90d5b6a96d3df9aa7eca92c3a6a572d52bbb85eb7e71e1409a"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e81b9b251194f4ff402cbc99cb2b4813ac7bb680256444b9ed7f599e9c2c358d",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 4d9d48529667; main is cd1e933ff922",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "e8a9f7f49eb07549b268321bb58c108696c2eeeb151f1c6126015edb28449ebf",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e8a9f7f49eb0; this record has 488ae9229292",
+      "propositionId": "lk-1de6a659-0dad-43f1-853c-ab6890f0535a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "488ae9229292768ece66ab26b039475b6d4b27da3f814faee5c4dbb5b152565f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a301c20102e6ea7068ee8858",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1de6a659-0dad-43f1-853c-ab6890f0535a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "31b46c2b27e98c37963e41dbf2aa356d77aea9dab4e91594d0c8ada2fa299cf7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a301c20102e6ea7068ee8858",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8aed5ca7-a4a7-4f40-9038-14a2bbbfd523",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c9ee1ee5ca0b2c90d5b6a96d3df9aa7eca92c3a6a572d52bbb85eb7e71e1409a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a301c20102e6ea7068ee8858",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a1ca2393-2fee-482d-bdc4-2c9469abea28",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
