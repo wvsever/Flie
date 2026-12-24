@@ -1,0 +1,1910 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6e776247415b51d33288976c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-59"
+  },
+  "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+  "startedAt": "2026-12-24T06:53:12Z",
+  "completedAt": "2026-12-24T07:03:42Z",
+  "assigned": [
+    "lk-01031a80-0899-48e5-b5a6-2344465e2231",
+    "lk-058d4d43-7e59-4445-99c1-2c4932d54d24",
+    "lk-16e677a0-7214-4132-b257-1fd1745abfbd",
+    "lk-1b318abc-476d-4c28-a902-0282c603ec68",
+    "lk-30702c3b-45a2-4310-97bb-89b655c0ab97",
+    "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e",
+    "lk-4cd47314-13d8-4643-877e-f1afcc2f9432",
+    "lk-5397a8f6-f72c-4bb4-af76-12d57ccd4ba4",
+    "lk-53efcf30-031b-4f9c-9e91-2fe8229b7bc6",
+    "lk-558a7d6a-f87d-4295-a95d-6ff805e4655e",
+    "lk-84e7fdf5-106a-4748-bd99-bf0ac6cd268d",
+    "lk-93d0ec9f-e042-44c8-8b2f-f861305f3c77",
+    "lk-a5d9e936-896b-4368-b21a-0b9ddb38a598",
+    "lk-b274a4e3-922b-4d48-bdec-4021ce266825",
+    "lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6",
+    "lk-dcb5f8c8-1716-418f-b6a8-b853e2b5feb7",
+    "lk-e523e72d-89b1-4f26-9948-6dcd71ac8975",
+    "lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367",
+    "lk-f0bab40c-1cd2-46bd-b96a-27de47702343",
+    "lk-fd695579-0189-4666-8376-8c2a5619dc12"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01031a80-0899-48e5-b5a6-2344465e2231",
+      "inputSha256": "6cbf772552b23d86c283c67ce33b430884c178fb0e7802ca09c47998d1454b17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The value 2026-12-12 comes only from the new version of the definitions article 1.1.2. The definitions quoted from it are word for word the same in the version of 11 December 2026 and in the older copy. The article that states the rule applies in this wording since 1 June 2015 and the latest quoted wording that really changed (rubric 6.4, 3° with code M2) since 3 November 2026. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 5.6.1.3.18 § 1 switches off the \"afstands- en verbodsregels\" of this section for above-ground tanks first classified in rubric 6.4 from 1 June 2015. Whether that reaches this ban as well as the siting bans is not clear from the text; the record does not mention the question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 5.6.1.3.18 (and art. 5.6.1.3.17 for tanks from before the 1990s cut-off dates) in the limitations, or add it as an exception with its own quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaf762d50b8054626a1a598c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d5ea81176ccf5cd56f1719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "6cbf772552b23d86c283c67ce33b430884c178fb0e7802ca09c47998d1454b17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to anyone in a room where flammable liquids are stored in a rubric 6.4 store (smoking ban); the operator for posting the ban (the posting sentence is passive; the operator is the addressee by context).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-058d4d43-7e59-4445-99c1-2c4932d54d24",
+      "inputSha256": "bd3bcd62d5d2f9f1e6386523dcdcbcec40307c0a84a123446d7158eb1d33b672",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The value 2026-12-12 comes only from the new version of the definitions article 1.1.2. The definitions quoted from it are word for word the same in the version of 11 December 2026 and in the older copy. The article that states the rule applies in this wording since 1 June 2015 and the latest quoted wording that really changed (rubric 6.4, 3° with code M2) since 3 November 2026. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12d5ea81176ccf5cd56f1719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c317f45e02e0d6680a9861",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaf762d50b8054626a1a598c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "bd3bcd62d5d2f9f1e6386523dcdcbcec40307c0a84a123446d7158eb1d33b672",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to anyone within the zoned places of a rubric 6.4 store (the ban is impersonal: 'het is verboden').",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-16e677a0-7214-4132-b257-1fd1745abfbd",
+      "inputSha256": "a314ca77028622b5fcc60353dd46172f020094e9b2a47f2c6f330255b7730f64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names \"Art. 5.59.1.2\" as the article whose version starts on this date. That is a mechanical extraction label; the version of 3 November 2026 is that of annex 1, block \"Rubriek 1 tot 2.3.4.1\" (for rubric 6.4: \"Rubriek 4 tot 7.14\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the annex 1 rubric block in the note instead of Art. 5.59.1.2.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation calls the transitional rule of the amending decree of 1 October 2026 unknown. The archived decree contains one: art. 74 has applications and notifications filed before 3 November 2026 decided under the classification list as it stood before that date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rule of art. 74 of the archived decree of 1 October 2026 instead of \"unknown\".",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": [],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start 2026-11-03 is right: art. 41 of the archived decree of 1 October 2026 changes quoted rows of this rubric (code M2) and art. 76 brings it into force on 3 November 2026. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "a314ca77028622b5fcc60353dd46172f020094e9b2a47f2c6f330255b7730f64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of an installation storing waste that is not linked to waste processing and is not covered by the rubric 2 title exceptions (for example a collector's or dealer's depot, or storage not serving an organised regular removal).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1b318abc-476d-4c28-a902-0282c603ec68",
+      "inputSha256": "b7445dfe34da2ad01b3e4ae269ee02f49ed3129b5b88f31b37174415157ba66b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 82 of the Flemish government decree of 2 July 2021 made the compulsory traceability system of § 1 apply only to new permit applications (from 1 July 2022 at the latest), not to permits already applied for or granted, for as long as those run. An older permit that is still being carried out can therefore fall outside this duty; the record does not say so. This decree is not archived; it was read on the official Codex Vlaanderen service.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the transitional rule in the limitations and archive the decree of 2 July 2021.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [],
+          "missingSource": "Flemish government decree of 2 July 2021 amending VLAREMA, art. 82",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e2de0c4f4ada9c52ea3ef6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a835f8c9af82e0e3fa81124b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bffe2a427e8157e565a5fa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f05327b10511bba4ea2bff7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d118c3cc1dd61af6247c608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d4c26f09ff5cb027b787cfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ffe088b0dabe9653ee292c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "Flemish government decrees of 2 July 2021, 22 December 2023 and 7 June 2024 amending VLAREMA are not archived; the articles that matter for this date were read on the official Codex Vlaanderen service, the rest not"
+      ],
+      "notes": "Start 2024-07-01 confirmed: art. 7 of the decree of 7 June 2024 amended §§ 1 and 2 and added § 5 from that date. No start date that is too early was found.",
+      "attestation": {
+        "propositionSha256": "b7445dfe34da2ad01b3e4ae269ee02f49ed3129b5b88f31b37174415157ba66b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the applicant for the environmental permit, who commissions the plan; the contractor works under the approved plan.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-30702c3b-45a2-4310-97bb-89b655c0ab97",
+      "inputSha256": "3f8963c4145dd2f993a8ec02f0d42daa631072ca7ef0209163f4f9bf10e5d1e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b440d07304bad0abd01c46d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faf06847c0103cc268b69249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f7c0e664c29f10f9305d17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02cf5a0514e5295d6c906d16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9461182c19a8252caa10c25d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1c486ba3a9fb5abf462881",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "Flemish government decrees of 2 July 2021, 22 December 2023 and 7 June 2024 amending VLAREMA are not archived; the articles that matter for this date were read on the official Codex Vlaanderen service, the rest not"
+      ],
+      "notes": "Start 2024-07-01 confirmed: art. 160 of the decree of 22 December 2023 brings onderafdeling 5.2.16 into force on that date. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "3f8963c4145dd2f993a8ec02f0d42daa631072ca7ef0209163f4f9bf10e5d1e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the collector, dealer or broker, or the permitted processor, that made the surface check of art. 5.2.16.3 § 1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e",
+      "inputSha256": "2e509fba7f394cba0cbc484352e3bdc340ccabde58d8c50af9ea4f57a2ed53cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f267f988f1bab9d4fc88e74f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528e52c232ea0807b93a792e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "Flemish government decrees of 2 July 2021, 22 December 2023 and 7 June 2024 amending VLAREMA are not archived; the articles that matter for this date were read on the official Codex Vlaanderen service, the rest not",
+        "VLAREBO annexes"
+      ],
+      "notes": "Start 2024-06-29 confirmed: art. 151 of the decree of 22 December 2023 (Gazette 29 March 2024) brings its art. 24, 3° to 6° into force three months after publication. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "2e509fba7f394cba0cbc484352e3bdc340ccabde58d8c50af9ea4f57a2ed53cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the producer of a material intended as a raw material for use as building material (the person seeking raw-material status for it).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4cd47314-13d8-4643-877e-f1afcc2f9432",
+      "inputSha256": "d726408bf5944a6a2cc6eb6e89240b7f4ee1f7057981d7ef3ce5f7cc3ae877f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Of rubric 6.4 only row 3° was amended on 3 November 2026, as the limitations say; the quoted heading and row 1° were not. Annex 5.6.1 applies since 1 June 2015 and art. 5.6.1.1.4 since 23 February 2017. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record lists the exceptions to the distances but not art. 5.6.1.3.18: for above-ground tanks that were first classified in rubric 6.4 from 1 June 2015 the distance rules and separation distances do not apply, and § 2 keeps this for tanks that replace them. Art. 5.6.1.3.17 § 2 has a similar exemption for existing tanks as defined there. Rated MINOR because the limitations already warn, through art. 3.1.1 § 5, that existing storage is exempt from siting rules that came only with the CLP adaptation; the rule for replacement tanks is not covered by that warning.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 5.6.1.3.18 (and art. 5.6.1.3.17 for tanks from before the 1990s cut-off dates) in the limitations, or add it as an exception with its own quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57b2da3e437b926776f51365",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffabfb94dc3c853aa7b52606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de7c8eefa9398b2695673cf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b7291fbc8868f889b8e172",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fed11238640e1d08f6acfd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d982d9f9ffcef5b6650671",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1328fb63b2f550b740cbe3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-510ca9060287ff28d3f6c841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb43c8135d96dc4eb594228",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. Blind is false: the bundle lists this record as having known review exposure, and its text refers to earlier reviews. No review results were opened.",
+      "attestation": {
+        "propositionSha256": "d726408bf5944a6a2cc6eb6e89240b7f4ee1f7057981d7ef3ce5f7cc3ae877f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of a classified above-ground storage of flammable liquids (rubric 6.4; section 5.6.1 of VLAREM II).",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5397a8f6-f72c-4bb4-af76-12d57ccd4ba4",
+      "inputSha256": "13f4c614e2f1a355fa6a3b6e6a589cc79531abd06db25a1e88a939d8434c08b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The value 2026-12-12 comes only from the new version of the definitions article 1.1.2. The definitions quoted from it are word for word the same in the version of 11 December 2026 and in the older copy. The article that states the rule applies in this wording since 1 June 2015 and the latest quoted wording that really changed (rubric 6.4, 3° with code M2) since 3 November 2026. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 5.6.1.3.18 § 1 switches off the \"afstands- en verbodsregels\" of this section for above-ground tanks first classified in rubric 6.4 from 1 June 2015. Whether that reaches this ban as well as the siting bans is not clear from the text; the record does not mention the question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 5.6.1.3.18 (and art. 5.6.1.3.17 for tanks from before the 1990s cut-off dates) in the limitations, or add it as an exception with its own quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c317f45e02e0d6680a9861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecb222233da7a18ecb015523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d5ea81176ccf5cd56f1719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaf762d50b8054626a1a598c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "13f4c614e2f1a355fa6a3b6e6a589cc79531abd06db25a1e88a939d8434c08b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of a rubric 6.4 store (the paragraph is passive; the operator is the addressee by context).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-53efcf30-031b-4f9c-9e91-2fe8229b7bc6",
+      "inputSha256": "70f96f216991701fffbeced84586cd76e3cbd7f30ed3e39bdbe65afa6e4f7360",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f267f988f1bab9d4fc88e74f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "Flemish government decrees of 2 July 2021, 22 December 2023 and 7 June 2024 amending VLAREMA are not archived; the articles that matter for this date were read on the official Codex Vlaanderen service, the rest not",
+        "VLAREBO annexes"
+      ],
+      "notes": "Start 2024-06-29 confirmed: art. 151 of the decree of 22 December 2023 (Gazette 29 March 2024) brings its art. 24, 3° to 6° into force three months after publication. No start date that is too early was found. Blind is false: the bundle lists this record as having known review exposure, and its text refers to earlier reviews. No review results were opened.",
+      "attestation": {
+        "propositionSha256": "70f96f216991701fffbeced84586cd76e3cbd7f30ed3e39bdbe65afa6e4f7360",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the producer of the intended raw material (beoogde grondstof) for use as building material.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e": "2e509fba7f394cba0cbc484352e3bdc340ccabde58d8c50af9ea4f57a2ed53cf"
+      }
+    },
+    {
+      "propositionId": "lk-558a7d6a-f87d-4295-a95d-6ff805e4655e",
+      "inputSha256": "3d197982b4cf8277fadcd5dcf6e54f7cd8074c9858509b76987eca0896ff0319",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The value 2026-12-12 comes only from the new version of the definitions article 1.1.2. The definitions quoted from it are word for word the same in the version of 11 December 2026 and in the older copy. The article that states the rule applies in this wording since 1 June 2015 and the latest quoted wording that really changed (rubric 6.4, 3° with code M2) since 3 November 2026. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 5.6.1.3.18 § 1 switches off the \"afstands- en verbodsregels\" of this section for above-ground tanks first classified in rubric 6.4 from 1 June 2015. Whether that reaches this ban as well as the siting bans is not clear from the text; the record does not mention the question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 5.6.1.3.18 (and art. 5.6.1.3.17 for tanks from before the 1990s cut-off dates) in the limitations, or add it as an exception with its own quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaf762d50b8054626a1a598c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d5ea81176ccf5cd56f1719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "3d197982b4cf8277fadcd5dcf6e54f7cd8074c9858509b76987eca0896ff0319",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to anyone carrying out work in a room where flammable liquids are stored in a rubric 6.4 store, including a contractor's workers; the prevention adviser or the operator for the written instructions.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-84e7fdf5-106a-4748-bd99-bf0ac6cd268d",
+      "inputSha256": "9ed46b53851598a88c1f3b7348d0c4db5281e90dd5bbeaa12f6b73576001358e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The value 2026-12-12 comes only from the new version of the definitions article 1.1.2. The definitions quoted from it are word for word the same in the version of 11 December 2026 and in the older copy. The article that states the rule applies in this wording since 1 June 2015 and the latest quoted wording that really changed (rubric 6.4, 3° with code M2) since 3 November 2026. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 5.6.1.3.18 § 1 switches off the \"afstands- en verbodsregels\" of this section for above-ground tanks first classified in rubric 6.4 from 1 June 2015. Whether that reaches this ban as well as the siting bans is not clear from the text; the record does not mention the question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 5.6.1.3.18 (and art. 5.6.1.3.17 for tanks from before the 1990s cut-off dates) in the limitations, or add it as an exception with its own quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12d5ea81176ccf5cd56f1719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c317f45e02e0d6680a9861",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaf762d50b8054626a1a598c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "9ed46b53851598a88c1f3b7348d0c4db5281e90dd5bbeaa12f6b73576001358e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to anyone in the places of a rubric 6.4 store that are not open to the public, including workers (the ban is impersonal).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-93d0ec9f-e042-44c8-8b2f-f861305f3c77",
+      "inputSha256": "3580593fd0a3a424ca50e3174980f737dc9e9f991f2ee638d40c0f992c183590",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names \"Art. 5.59.1.2\" as the article whose version starts on this date. That is a mechanical extraction label; the version of 3 November 2026 is that of annex 1, block \"Rubriek 1 tot 2.3.4.1\" (for rubric 6.4: \"Rubriek 4 tot 7.14\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the annex 1 rubric block in the note instead of Art. 5.59.1.2.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The quoted row of rubric 6.4, 1° was not amended on 3 November 2026 (only 3° was). The exemption itself, art. 5.6.1.1.4 § 6, applies in this wording since 23 February 2017. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f2"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record explains when the separation distances do not apply but does not mention art. 5.6.1.3.18, which also switches them off for above-ground tanks first classified in rubric 6.4 from 1 June 2015 and for tanks that replace them, nor the similar art. 5.6.1.3.17 § 2 for existing tanks. The title is limited to § 6, so the statement itself stays correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 5.6.1.3.18 (and art. 5.6.1.3.17 for tanks from before the 1990s cut-off dates) in the limitations, or add it as an exception with its own quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [],
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39b7291fbc8868f889b8e172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fed11238640e1d08f6acfd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb43c8135d96dc4eb594228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d982d9f9ffcef5b6650671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1328fb63b2f550b740cbe3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-510ca9060287ff28d3f6c841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3f2bbbb5eb8d9759824ae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e9973dcf21be4c7b1a2020",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38541cd67662003d455be2d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. Blind is false: the bundle lists this record as having known review exposure, and its text refers to earlier reviews. No review results were opened.",
+      "attestation": {
+        "propositionSha256": "3580593fd0a3a424ca50e3174980f737dc9e9f991f2ee638d40c0f992c183590",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to operator of a store of flammable liquids classified in rubric 6.4, for example a company depot that keeps liquid fuels or oils that the decree counts as flammable liquids (see the limitations).",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a5d9e936-896b-4368-b21a-0b9ddb38a598",
+      "inputSha256": "9d029bd74ebe8d2a2fafba62f1cce3373e71cc4ee3b14f2f4215f6f23726d8d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-98fb1e50655a7731af0e6681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a383daa339fd38230e5c47cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a89774aaa345979d3f1d4cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dcd4af29147fd4b1b79e701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06d601493534045c28c2f4be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20cea85a73c047bfd26f8e75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f54fceb7d24861307d2d9d17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "Flemish government decrees of 2 July 2021, 22 December 2023 and 7 June 2024 amending VLAREMA are not archived; the articles that matter for this date were read on the official Codex Vlaanderen service, the rest not"
+      ],
+      "notes": "Start 2021-08-27 confirmed against the decree of 2 July 2021, art. 45. No start date that is too early was found.",
+      "attestation": {
+        "propositionSha256": "9d029bd74ebe8d2a2fafba62f1cce3373e71cc4ee3b14f2f4215f6f23726d8d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish designation of special wastes, several of which construction and demolition contractors produce, hold or hand over.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b274a4e3-922b-4d48-bdec-4021ce266825",
+      "inputSha256": "c34f7fe8065c6d37b024b9bfeeb943a8ed66c77ce4ed938d30b52d9dbd3e06ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "§ 4, the only paragraph this record states, has its wording since 8 April 2024 (art. 47 of the decree of 22 December 2023). The version of 1 July 2024 changed §§ 1 and 2 and added § 5. The date is a few months later than necessary and does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep, or use 2024-04-08.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f05327b10511bba4ea2bff7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d118c3cc1dd61af6247c608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d4c26f09ff5cb027b787cfa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "Flemish government decrees of 2 July 2021, 22 December 2023 and 7 June 2024 amending VLAREMA are not archived; the articles that matter for this date were read on the official Codex Vlaanderen service, the rest not"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found.",
+      "attestation": {
+        "propositionSha256": "c34f7fe8065c6d37b024b9bfeeb943a8ed66c77ce4ed938d30b52d9dbd3e06ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the contractor carrying out the demolition, dismantling and renovation works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6",
+      "inputSha256": "de16607d7ac84a99fb7cfd668fa55e20b925d048f97c356328647ed22b00a9ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names \"Art. 5.59.1.2\" as the article whose version starts on this date. That is a mechanical extraction label; the version of 3 November 2026 is that of annex 1, block \"Rubriek 1 tot 2.3.4.1\" (for rubric 6.4: \"Rubriek 4 tot 7.14\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the annex 1 rubric block in the note instead of Art. 5.59.1.2.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation calls the transitional rule of the amending decree of 1 October 2026 unknown. The archived decree contains one: art. 74 has applications and notifications filed before 3 November 2026 decided under the classification list as it stood before that date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rule of art. 74 of the archived decree of 1 October 2026 instead of \"unknown\".",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": [],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2241d167f93a8b2a551daca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start 2026-11-03 is right: art. 41 of the archived decree of 1 October 2026 changes quoted rows of this rubric (code M2) and art. 76 brings it into force on 3 November 2026. No start date that is too early was found. Blind is false: the limitations state conclusions of earlier reviews of this record.",
+      "attestation": {
+        "propositionSha256": "de16607d7ac84a99fb7cfd668fa55e20b925d048f97c356328647ed22b00a9ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of an installation storing and sorting waste manually or with light tools that is not covered by the rubric 2 title exceptions (for example a waste processor, collector or dealer, or a company sorting waste not for an organised regular removal).",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-dcb5f8c8-1716-418f-b6a8-b853e2b5feb7",
+      "inputSha256": "ca305322042eddc30a4ddb7599a3d59e515b37be168355f548f2265621d242fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The quoted row of rubric 6.4, 1° was not amended on 3 November 2026 (only 3° was). The articles that state the rule apply in the quoted version since 1 January 2025. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4574510b363dd9071d29964f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04422146e65b6097f298c58c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcc8da2eb557b61ef05032b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58056b7286e2a3a785795fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "ca305322042eddc30a4ddb7599a3d59e515b37be168355f548f2265621d242fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of a store of flammable liquids classified under rubric 6.4 with underground tanks (the paragraphs are worded passively).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e523e72d-89b1-4f26-9948-6dcd71ac8975",
+      "inputSha256": "1160adcfbf5dc7bf726d26ee2e850942f9242f96aefabfc25731bc5f2aac3728",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Of rubric 17.1.2.1 only row 3° was amended on 3 November 2026, as the limitations say; the quoted heading, row 1° and note were not. Annex 5.17.1 and arts. 5.17.3.1.1 and 5.17.3.2.4 apply since 1 June 2015. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e01938b5fe3a1c359a0a06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c10cae8657cc8bda992cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2631623fb3c5a7b09c7133a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. Blind is false: the bundle lists this record as having known review exposure, and its text refers to earlier reviews. No review results were opened.",
+      "attestation": {
+        "propositionSha256": "1160adcfbf5dc7bf726d26ee2e850942f9242f96aefabfc25731bc5f2aac3728",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of a classified store of dangerous gases in portable containers (rubric 17.1.2.1, subsection 5.17.3.2 of VLAREM II), for example a depot stock of propane, acetylene, oxygen or inert-gas cylinders.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367",
+      "inputSha256": "c2da34466e868747d71bb4e48921c67eedb64a9a796944a5f1d7ecc108b5792a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names \"Art. 5.59.1.2\" as the article whose version starts on this date. That is a mechanical extraction label; the version of 3 November 2026 is that of annex 1, block \"Rubriek 1 tot 2.3.4.1\" (for rubric 6.4: \"Rubriek 4 tot 7.14\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the annex 1 rubric block in the note instead of Art. 5.59.1.2.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": [],
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation calls the transitional rule of the amending decree of 1 October 2026 unknown. The archived decree contains one: art. 74 has applications and notifications filed before 3 November 2026 decided under the classification list as it stood before that date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rule of art. 74 of the archived decree of 1 October 2026 instead of \"unknown\".",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": [],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start 2026-11-03 is right: art. 41 of the archived decree of 1 October 2026 changes quoted rows of this rubric (code M2) and art. 76 brings it into force on 3 November 2026. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "c2da34466e868747d71bb4e48921c67eedb64a9a796944a5f1d7ecc108b5792a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of an installation storing and transferring waste (bundling similar waste into larger containers or transport for cheaper transport) not linked to processing and not covered by the rubric 2 title exceptions.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f0bab40c-1cd2-46bd-b96a-27de47702343",
+      "inputSha256": "575ff73d374c67583ae18af80aecb1889c59226e871fa8e24847d2550655858e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The quoted row of rubric 6.4, 1° was not amended on 3 November 2026 (only 3° was). The articles that state the rule apply in the quoted version since 1 January 2025. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-201430e6108c892b7088d560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58056b7286e2a3a785795fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. The limitations mention earlier reviews of the predecessor record this one was split from; no review of this record was seen.",
+      "attestation": {
+        "propositionSha256": "575ff73d374c67583ae18af80aecb1889c59226e871fa8e24847d2550655858e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of a store of flammable liquids classified under rubric 6.4 with tanks buried directly in the ground (the paragraph is worded passively).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fd695579-0189-4666-8376-8c2a5619dc12",
+      "inputSha256": "f7b7bfcfaba45d3265801d3c7ee008c946dda6856dac7e7b8da523bd6e164d6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The value 2026-12-12 comes only from the new version of the definitions article 1.1.2. The definitions quoted from it are word for word the same in the version of 11 December 2026 and in the older copy. The article that states the rule applies in this wording since 1 June 2015 and the latest quoted wording that really changed (rubrics 6.4, 3° and 17.3.2.1.1, 3° with code M2) since 3 November 2026. The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Where the project prefers the start of the rule itself, use the earlier date; otherwise say in the note which quoted wording changed and that the rule itself is older.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2299fb3f49a03d011abafa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0757740560e4a7619726e12c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80de41d10af3293dd2dcbae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The authentic Belgian Official Gazette texts; the Codex Vlaanderen consolidation was read",
+        "The amending decrees behind the versions of 1 June 2015 are not archived and were not read"
+      ],
+      "notes": "Start date checked against the amending decrees and the version dates; see the finding. No start date that is too early was found. Blind is false: the bundle lists this record as having known review exposure, and its text refers to earlier reviews. No review results were opened.",
+      "attestation": {
+        "propositionSha256": "f7b7bfcfaba45d3265801d3c7ee008c946dda6856dac7e7b8da523bd6e164d6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of a classified storage of flammable liquids, for the persons employed in the installation.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.0,
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-5-17-1-2015-06-01",
+      "sourceSha256": "5dbc34b4f04a72cffdb5d713439f7e780f8cb4d6d3f8a6635eb15f4ac2c4f6de"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-5-6-1-2015-06-01",
+      "sourceSha256": "243763c9094c6cea98e26202bd4c1331418f6874616195849fd697f301981a0c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-11",
+      "sourceSha256": "aba42d1b1c19b1c185b6d8a49b3f4c93b778e4799cfd8c8d6742d8bf2a4abcea"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ]
+}
