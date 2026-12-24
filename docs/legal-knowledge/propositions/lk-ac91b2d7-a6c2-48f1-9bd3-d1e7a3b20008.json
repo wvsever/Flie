@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ac91b2d7-a6c2-48f1-9bd3-d1e7a3b20008",
   "kind": "obligation",
   "title": "Machinery operator station exhaust and oxygen safety",
@@ -41,16 +41,16 @@
   "quantities": [],
   "limitations": [
     "Verify Belgian implementation and transition to Regulation 2023/1230. Product-design duties are not automatically employer inspection duties.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-23: split into lk-9579b526-8b0e-4c6e-99c1-c55e8ef7515f (exhaust gases and lack of oxygen) and lk-065e7f8f-dfd3-4304-a957-7aeb65b5f458 (hazardous environments). Use the successors."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "87d13dd0256e1fabf9db748505ef3bec96e655241f7b65c27e5862150b4eecc5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex I point 1.1.7 was read in full and supports both claims on the operator position; it applies to site machinery with operator positions or cabs that the company buys."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The record joined two requirements of Annex I point 1.1.7 with different triggers: exhaust gases or lack of oxygen, and hazardous environments (review claude-20261223-b29-rv3, ATOMICITY). The original claims and evidence are kept as history.",
+    "successorIds": [
+      "lk-9579b526-8b0e-4c6e-99c1-c55e8ef7515f",
+      "lk-065e7f8f-dfd3-4304-a957-7aeb65b5f458"
+    ]
   }
 }

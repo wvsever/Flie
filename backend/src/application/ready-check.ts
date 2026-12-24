@@ -21,7 +21,8 @@
  * appointment are recorded.
  * Of the work orders planned that day (BC27, ADR 0069) only those marked as mechanical ground
  * works, in the same scope, with their site's region and whether a plans-received day is
- * recorded; never the day, the KLIP reference or a finding.
+ * recorded; never the day, the KLIP reference or a finding. Of the orders near a transport
+ * pipeline planned in the two weeks from that day (ADR 0090), which steps have a day recorded.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import {
@@ -37,7 +38,10 @@ import type { SitePermit } from '../domain/site-permits';
 import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
-import type { DossierStore } from './dossier';
+import type { ChainStore } from './chain';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
+import { limosaSeenDays, type DossierStore } from './dossier';
+import type { GroundWorksStore, PipelineWorks } from './ground-works-ports';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
 import {
@@ -52,7 +56,7 @@ import type { SiteCoordinationStore } from './site-coordination';
 import type { SitePermitStore } from './site-permits';
 import { today } from './sites';
 import type { TimesheetDeps } from './timesheets';
-import type { WelcomeStore } from './welcome';
+import { engagementWelcome, type EngagementWelcome, type WelcomeStore } from './welcome';
 import type { WorkOrderStore } from './work-order-ports';
 
 export interface ReadyCheckDeps extends TimesheetDeps {
@@ -62,7 +66,25 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly safety: SafetyStore;
   readonly welcome: WelcomeStore;
   readonly workOrders: WorkOrderStore;
+  readonly groundWorks: GroundWorksStore;
+  readonly choices: CompanyChoicesStore;
   readonly coordination: SiteCoordinationStore;
+  readonly chain: ChainStore;
+}
+
+/**
+ * A company hired directly on the project of a planned Flemish site, whose contract covers the
+ * day and whose statement or documents have no day recorded (BC36, ADR 0031 amendment of
+ * 23 December 2026). The browser says which are asked for; nothing here is a block.
+ */
+export interface ReadyChainCheck {
+  readonly partyId: string;
+  readonly name: string;
+  /** The planned Flemish sites of its project; the check names the company once. */
+  readonly worksiteIds: readonly string[];
+  readonly statementReceived: boolean;
+  /** Complete, or reported missing. */
+  readonly documentsSettled: boolean;
 }
 
 /** The dossier kinds the check reads. */
@@ -91,6 +113,11 @@ export interface ReadyWorker {
      * started as domestic.
      */
     readonly ownCompany: boolean;
+    /**
+     * The day the company saw this posted worker's Limosa receipt; absent when none is recorded
+     * or the company's choice is off (ADR 0031 amendment of 23 December 2026).
+     */
+    readonly limosaSeenOn?: string;
   }[];
 }
 
@@ -116,35 +143,6 @@ export interface ReadySafetyRecord {
 }
 
 /**
- * A planned worker's engagement that day with its welcome (BC44, ADR 0065): who organised it,
- * who accompanied the newcomer and the day. The workstation sheet of an agency engagement goes to
- * administrators only (`sheet` is absent for a supervisor). Whether a welcome is missing is
- * worked out in the browser.
- */
-export interface ReadyWelcome {
-  readonly workerId: string;
-  readonly engagementId: string;
-  readonly startsOn: string;
-  /** The employer is a temporary work agency (ADR 0038). */
-  readonly agency: boolean;
-  readonly record: {
-    readonly id: string;
-    readonly welcomedOn: string;
-    readonly accompaniedById: string | null;
-    readonly accompaniedByName: string;
-    readonly organiserName: string;
-    readonly recordedAt: string;
-    readonly version: number;
-  } | null;
-  readonly sheet?: {
-    readonly sheetNumber: string | null;
-    readonly sheetDate: string | null;
-    readonly healthSurveillance: 'yes' | 'no' | 'unknown';
-    readonly version: number;
-  } | null;
-}
-
-/**
  * A work order planned that day and marked as mechanical ground works (BC27, ADR 0069), not yet
  * accepted. Whether the note "no plans recorded as received" applies is worked out in the browser.
  */
@@ -160,6 +158,9 @@ export interface ReadyGroundWorks {
   readonly plansReceived: boolean;
 }
 
+/** Three working days, whatever weekends and public holidays fall between them (ADR 0090). */
+export const PIPELINE_LOOKAHEAD_DAYS = 14;
+
 /** A planned site's coordination facts as the check reads them (BC23, ADR 0046 amendment). */
 export interface ReadyCoordination {
   readonly worksiteId: string;
@@ -167,6 +168,7 @@ export interface ReadyCoordination {
   readonly surface: string | null;
   readonly annexV: boolean | null;
   readonly riskActivities: readonly string[] | null;
+  readonly riskActivityDays: Readonly<Partial<Record<string, number>>> | null;
   readonly workingDays: number | null;
   readonly peakWorkers: number | null;
   readonly manDays: number | null;
@@ -207,13 +209,42 @@ export interface ReadyCheckAnswer {
     readonly firstSiteDays: readonly FirstSiteDay[];
   };
   /** The planned workers' engagements that day with their welcome (BC44, ADR 0065). */
-  readonly welcome: readonly ReadyWelcome[];
+  readonly welcome: readonly EngagementWelcome[];
   /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
   readonly groundWorks: readonly ReadyGroundWorks[];
+  /** Whether the company wants the note on plans not recorded as received (ADR 0069). */
+  readonly groundPlansNote: boolean;
+  /** Administrators only, and only while the company switched the check on (ADR 0045). */
+  readonly chainChecks?: readonly ReadyChainCheck[];
+  /**
+   * Marked orders near a transport pipeline from that day on, up to PIPELINE_LOOKAHEAD_DAYS ahead
+   * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
+   */
+  readonly pipelineWorks: readonly PipelineWorks[];
   /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
   readonly coordination: readonly ReadyCoordination[];
-  /** Administrators only: the abroad days, from `from` on (ADR 0048 amendment). */
-  readonly abroad?: { readonly from: string; readonly days: readonly AbroadDay[] };
+  /** Administrators only: the abroad days and stays, from `from` on (ADR 0048 amendments). */
+  readonly abroad?: AbroadAnswer;
+}
+
+/**
+ * An own worker's first and last day at a site abroad where an own worker is planned that day,
+ * from the window's start on (BC28, ADR 0048 amendment of 23 December 2026): days in the draft
+ * plan and, for the workers planned that day only, days worked in approved weeks.
+ * The browser asks whether a newcomer replaces someone who left; Flie does not know.
+ */
+export interface AbroadStay {
+  readonly worksiteId: string;
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly firstOn: string;
+  readonly lastOn: string;
+}
+
+interface AbroadAnswer {
+  readonly from: string;
+  readonly days: readonly AbroadDay[];
+  readonly stays: readonly AbroadStay[];
 }
 
 /** The first day of the month 23 months before the day's: 24 calendar months up to the day's. */
@@ -227,32 +258,36 @@ export function abroadWindowStart(date: LocalDate): LocalDate {
 /**
  * The days the given own workers were planned (draft plan, any day from the window's start on)
  * or worked (an effective start in a week approved now, up to the checked day) on a site outside
- * Belgium, by the site's country today. Five D1 reads whatever the window.
+ * Belgium, by the site's country today, with the stays at the given sites. Five D1 reads
+ * whatever the window.
  */
 async function abroadDays(
   deps: ReadyCheckDeps,
   workerIds: readonly string[],
+  siteIds: ReadonlySet<string>,
+  ownNameOn: (workerId: string, day: string) => string | null,
   date: LocalDate,
-): Promise<{ readonly from: string; readonly days: readonly AbroadDay[] }> {
+): Promise<AbroadAnswer> {
   const from = abroadWindowStart(date);
-  if (workerIds.length === 0) return { from, days: [] };
+  if (workerIds.length === 0) return { from, days: [], stays: [] };
   const sites = await deps.store.listWorksites();
   const countryOf = new Map(
     sites.filter((site) => site.country !== HOME_COUNTRY).map((site) => [site.id, site.country]),
   );
-  if (countryOf.size === 0) return { from, days: [] };
+  if (countryOf.size === 0) return { from, days: [], stays: [] };
   const wanted = new Set(workerIds);
   const zone = await deps.companyTimeZone();
   const fromIso = startOfLocalDay(from, zone);
   const toIso = startOfLocalDay(addDays(date, 1), zone);
   const [shifts, starts, adjustments, weeks] = await Promise.all([
-    deps.planning.shiftsBetween(from, '9999-12-31'),
+    deps.planning.shiftsAtSites([...countryOf.keys()], from),
     deps.time.startsBetweenFor(workerIds, fromIso, toIso),
-    Promise.all(workerIds.map((id) => deps.time.adjustmentsBetween(id, fromIso, toIso))),
+    deps.time.adjustmentsBetweenForAll(fromIso, toIso),
     deps.timesheets.approvedWeeks(workerIds, weekStart(from), weekStart(date)),
   ]);
   const seen = new Set<string>();
   const days: AbroadDay[] = [];
+  const worked: SiteDay[] = [];
   const add = (day: AbroadDay): void => {
     const key = `${day.workerId}|${day.country}|${day.date}|${day.source}`;
     if (seen.has(key)) return;
@@ -265,9 +300,10 @@ async function abroadDays(
       add({ workerId: shift.workerId, country, date: shift.date, source: 'planned' });
   }
   // Only starts count: a session belongs to the day and site it started at, as in the review.
-  const effective = effectiveEvents(starts, adjustments.flat()).filter(
-    (event) => event.type === 'start',
-  );
+  const effective = effectiveEvents(
+    starts,
+    adjustments.filter((adjustment) => wanted.has(adjustment.workerId)),
+  ).filter((event) => event.type === 'start');
   const links = new Map(
     (
       await deps.time.siteLinksFor(
@@ -283,8 +319,35 @@ async function abroadDays(
     const day = localDateIn(new Date(event.occurredAt), zone);
     if (day < from || day > date || !approved.has(`${event.workerId}|${weekStart(day)}`)) continue;
     add({ workerId: event.workerId, country, date: day, source: 'worked' });
+    if (site !== null) worked.push({ worksiteId: site, workerId: event.workerId, date: day });
   }
-  return { from, days };
+  return { from, days, stays: staysAt([...shifts, ...worked], siteIds, ownNameOn) };
+}
+
+type SiteDay = Pick<PlannedShift, 'worksiteId' | 'workerId' | 'date'>;
+
+/** Each own worker's first and last day per site; own means engaged by the company on the last. */
+function staysAt(
+  siteDays: readonly SiteDay[],
+  siteIds: ReadonlySet<string>,
+  ownNameOn: (workerId: string, day: string) => string | null,
+): AbroadStay[] {
+  const stays = new Map<string, Omit<AbroadStay, 'workerName'>>();
+  for (const { worksiteId, workerId, date } of siteDays) {
+    if (!siteIds.has(worksiteId)) continue;
+    const key = `${worksiteId}|${workerId}`;
+    const stay = stays.get(key);
+    stays.set(key, {
+      worksiteId,
+      workerId,
+      firstOn: stay === undefined || date < stay.firstOn ? date : stay.firstOn,
+      lastOn: stay === undefined || date > stay.lastOn ? date : stay.lastOn,
+    });
+  }
+  return [...stays.values()].flatMap((stay) => {
+    const workerName = ownNameOn(stay.workerId, stay.lastOn);
+    return workerName === null ? [] : [{ ...stay, workerName }];
+  });
 }
 
 /** The ready-to-start check's reads for one day, today or tomorrow, within the caller's scope. */
@@ -368,10 +431,13 @@ export async function readyCheckInputs(
   const agencyIds = covering
     .filter((engagement) => agencies.has(engagement.employerId))
     .map((engagement) => engagement.id);
-  const [welcomes, sheets, orders] = await Promise.all([
+  const [welcomes, sheets, orders, pipelines, choices, seen] = await Promise.all([
     deps.welcome.forEngagements(coveringIds),
     admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
     deps.workOrders.listPlannedOn(date),
+    deps.groundWorks.pipelineWorks(date, addDays(date, PIPELINE_LOOKAHEAD_DAYS)),
+    currentChoices(deps.choices),
+    limosaSeenDays(deps),
   ]);
 
   // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
@@ -388,30 +454,38 @@ export async function readyCheckInputs(
   if (unread.length > 0)
     for (const site of await deps.store.listWorksites(unread)) siteOf.set(site.id, site);
 
+  // BC36, ADR 0031 amendment: the chain is the office's to read, so a supervisor gets none of it.
+  const flemish = worksites.filter(
+    (site) =>
+      site.region === 'flanders' && site.country === HOME_COUNTRY && site.projectId !== null,
+  );
+  const chainChecks =
+    admin && choices.chainCheck ? await openChainChecks(deps.chain, flemish, date) : null;
+
   // ADR 0048 amendment: for administrators, the months abroad of the own workers planned that
   // day on a site outside Belgium. The browser counts them; a supervisor reads none of it.
   const abroadSiteIds = new Set(
     worksites.filter((site) => site.country !== HOME_COUNTRY).map((site) => site.id),
   );
+  const ownOn = (workerId: string, day: string): boolean =>
+    engagements.some(
+      (engagement) =>
+        engagement.workerId === workerId &&
+        isActiveOn(engagement, day) &&
+        own.has(engagement.employerId),
+    );
   const ownAbroad = admin
-    ? [
-        ...new Set(
-          shifts
-            .filter(
-              (shift) =>
-                abroadSiteIds.has(shift.worksiteId) &&
-                engagements.some(
-                  (engagement) =>
-                    engagement.workerId === shift.workerId &&
-                    isActiveOn(engagement, date) &&
-                    own.has(engagement.employerId),
-                ),
-            )
-            .map((shift) => shift.workerId),
-        ),
-      ]
+    ? shifts.filter((shift) => abroadSiteIds.has(shift.worksiteId) && ownOn(shift.workerId, date))
     : [];
-  const abroad = admin ? await abroadDays(deps, ownAbroad, date) : null;
+  const abroad = admin
+    ? await abroadDays(
+        deps,
+        [...new Set(ownAbroad.map((shift) => shift.workerId))],
+        new Set(ownAbroad.map((shift) => shift.worksiteId)),
+        (workerId, day) => (ownOn(workerId, day) ? (workerName.get(workerId) ?? '') : null),
+        date,
+      )
+    : null;
 
   return ok({
     date,
@@ -432,12 +506,16 @@ export async function readyCheckInputs(
         active: worker.active,
         engagements: engagements
           .filter((engagement) => engagement.workerId === worker.id && isActiveOn(engagement, date))
-          .map((engagement) => ({
-            startsOn: engagement.startsOn,
-            endsOn: engagement.endsOn,
-            postingStatus: engagement.postingStatus ?? 'unknown',
-            ownCompany: own.has(engagement.employerId),
-          })),
+          .map((engagement) => {
+            const seenOn = seen?.get(engagement.id);
+            return {
+              startsOn: engagement.startsOn,
+              endsOn: engagement.endsOn,
+              postingStatus: engagement.postingStatus ?? 'unknown',
+              ownCompany: own.has(engagement.employerId),
+              ...(seenOn === undefined ? {} : { limosaSeenOn: seenOn }),
+            };
+          }),
       })),
     documents: documents.flatMap((document) =>
       document.workerId !== null && workerIds.has(document.workerId) && KINDS.has(document.kind)
@@ -468,45 +546,15 @@ export async function readyCheckInputs(
       temporaryMobile: answers.filter((entry) => siteIds.includes(entry.worksiteId)),
       firstSiteDays: firstDayPerWorker(firstSiteDays),
     },
-    welcome: covering.map((engagement) => {
-      const record = welcomes.find((each) => each.engagementId === engagement.id);
-      const agency = agencies.has(engagement.employerId);
-      const sheet = sheets.find((each) => each.engagementId === engagement.id);
-      return {
-        workerId: engagement.workerId,
-        engagementId: engagement.id,
-        startsOn: engagement.startsOn,
-        agency,
-        record:
-          record === undefined
-            ? null
-            : {
-                id: record.id,
-                welcomedOn: record.welcomedOn,
-                accompaniedById: record.accompaniedByWorkerId,
-                accompaniedByName:
-                  record.accompaniedByWorkerId === null
-                    ? ''
-                    : (workerName.get(record.accompaniedByWorkerId) ?? ''),
-                organiserName: record.organiserName,
-                recordedAt: record.recordedAt,
-                version: record.version,
-              },
-        ...(admin && agency
-          ? {
-              sheet:
-                sheet === undefined
-                  ? null
-                  : {
-                      sheetNumber: sheet.sheetNumber,
-                      sheetDate: sheet.sheetDate,
-                      healthSurveillance: sheet.healthSurveillance,
-                      version: sheet.version,
-                    },
-            }
-          : {}),
-      };
-    }),
+    welcome: covering.map((engagement) =>
+      engagementWelcome(
+        engagement,
+        agencies.has(engagement.employerId),
+        welcomes.find((each) => each.engagementId === engagement.id),
+        workerName,
+        admin ? (sheets.find((each) => each.engagementId === engagement.id) ?? null) : undefined,
+      ),
+    ),
     groundWorks: marked.map((order) => ({
       workOrderId: order.id,
       title: order.title,
@@ -516,12 +564,16 @@ export async function readyCheckInputs(
       country: siteOf.get(order.worksiteId)?.country ?? HOME_COUNTRY,
       plansReceived: order.groundPlansReceived,
     })),
+    groundPlansNote: choices.groundPlansNote,
+    ...(chainChecks === null ? {} : { chainChecks }),
+    pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({
       worksiteId: facts.worksiteId,
       startsOn: facts.startsOn,
       surface: facts.surface,
       annexV: facts.annexV,
       riskActivities: facts.riskActivities,
+      riskActivityDays: facts.riskActivityDays,
       workingDays: facts.workingDays,
       peakWorkers: facts.peakWorkers,
       manDays: facts.manDays,
@@ -531,4 +583,27 @@ export async function readyCheckInputs(
     })),
     ...(abroad === null ? {} : { abroad }),
   });
+}
+
+async function openChainChecks(
+  chain: ChainStore,
+  sites: readonly Worksite[],
+  date: LocalDate,
+): Promise<ReadyChainCheck[]> {
+  const projectIds = [...new Set(sites.flatMap((site) => site.projectId ?? []))];
+  const parties = await chain.listDirect(projectIds);
+  return parties
+    .filter(
+      (party) =>
+        (party.startsOn === null || party.startsOn <= date) &&
+        (party.endsOn === null || party.endsOn >= date),
+    )
+    .map((party) => ({
+      partyId: party.id,
+      name: party.name,
+      worksiteIds: sites.filter((site) => site.projectId === party.projectId).map(({ id }) => id),
+      statementReceived: party.statementReceivedOn !== null,
+      documentsSettled: party.evidenceCompleteOn !== null || party.evidenceReportedOn !== null,
+    }))
+    .filter((check) => !check.statementReceived || !check.documentsSettled);
 }

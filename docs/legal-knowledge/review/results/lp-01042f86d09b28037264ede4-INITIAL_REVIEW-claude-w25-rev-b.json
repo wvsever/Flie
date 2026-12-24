@@ -1,0 +1,971 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-01042f86d09b28037264ede4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:56:28Z",
+  "completedAt": "2026-12-23T20:01:34Z",
+  "assigned": [
+    "lk-141dd9e1-aef5-4ddb-ae25-59cef321576c",
+    "lk-24398a0f-d212-4645-adcd-7583cb2141a2",
+    "lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644",
+    "lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2",
+    "lk-4d4b032b-5974-42d5-acf8-3308a46ce843",
+    "lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b",
+    "lk-79e5a18b-750e-40be-92ff-4198872fe339",
+    "lk-a28aba0b-2bb1-4504-b33c-1c80f95545a1",
+    "lk-a8468d18-fcb7-4b9b-9cf4-19b9cbaaa9ee",
+    "lk-bdbe5cb7-7337-4b9a-9dc4-aae20be5ec91",
+    "lk-c392ac7f-9c48-4867-b56b-1888efd53005",
+    "lk-defbef02-08c4-402a-a104-e3393c5f070f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-141dd9e1-aef5-4ddb-ae25-59cef321576c",
+      "inputSha256": "8a08e7ced895de157900c4018a1e307ab77d1f8d43aadeec443722b28df29780",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdcc323c1d8e63d83885564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-028d9b04174da38322faa5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c3ae8d803aed96d20c5818e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39c0b730522ee33b08f67242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012c9649bf4573273f082f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5566286e9ed06aec86bcb6e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e457991cce9dea11f8d2e0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)",
+        "Highway Code and ministerial decree on road signs (how works must be marked): not part of this record"
+      ],
+      "attestation": {
+        "propositionSha256": "8a08e7ced895de157900c4018a1e307ab77d1f8d43aadeec443722b28df29780",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original; its construction-relevant rules (marking of works in progress and obstructions on the public road) are carried by the ACTIVE successors.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT original kept for history. Quotations e1-e7 checked word for word against the archived Codex JSON of the decree of 16 May 2008 (arts. 1, 7, 8, 10, 15; all article versions from 5 April 2009, no end date; Codex comment: in force 5 April 2009 under BVR 23 January 2009 art. 7). Lifecycle state SPLIT with successors lk-82141ab7 (art. 8 third sentence) and lk-b953ad9e (art. 8 first two sentences, art. 10 second sentence), both present and ACTIVE on main; arts. 7 and 10 first sentence are road-authority rules not needed as contractor obligations. No penalty claimed. Attested non-blind: listed in knownReviewExposure and the lifecycle text states earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-24398a0f-d212-4645-adcd-7583cb2141a2",
+      "inputSha256": "c0086bf952a8ee526eb979271832bfb43d2d91bf878a8e7277ac68300d5fcd5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The minimum contract content of art. 2.6.2.1, § 3, second subparagraph, lists four items; the condition and title name only 2° to 4° and omit 1° (for the Vennootschap, a list and calculation method of the specific investment or operating costs needed to treat the waste water), while saying 'at least'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add item 1° (specific investment or operating costs and their calculation method) or say that the listed items are among the minimum content.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b84570554dbd2835884b4b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d07296aa7072abb39b834fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c113466c7756898300f6c66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29361e8d12a648e6f96c6f0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f156aafd38e30bb521f919cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022a43be5b3b959dfcef0457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c09f0add4ebabaaf3d0438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30714ca56bbea108fc0ca32f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372b3947e7a60414a5d54bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c194e50f0fa976b713d6fec6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)",
+        "Earlier wording of VLAREM II art. 5.53.6.1.1 § 2 (not archived): the cross-reference conflict stays UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "c0086bf952a8ee526eb979271832bfb43d2d91bf878a8e7277ac68300d5fcd5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site dewatering (bronbemaling) for building or utility works discharged to a public sewer or treatment plant is a common construction activity in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 2.6.2.1 §§ 1-3 (version from 23 January 2023, no end date) read in full in flemish-integral-water-policy-decree-2018-codified; arts. 1 18°, 6, 9 of the 2014 decree read in the archived Codex JSON (versions 1 January 2019 / 19 April 2014, no end date). Quotes e1-e10 match. Verified VLAREM II art. 5.53.6.1.1 (version from 8 April 2025) has one paragraph and art. 5.53.6.1.3 § 5 holds the >10 m³/h consent rule, so the cross-reference conflict is correctly documented as unsettled without choosing a reading. § 2, 2°, c) omission disclosed. No ACTIVE duplicate: lk-c6609597 cites art. 2.6.2.1 only as context of a VLAREM II discharge rule; sibling successors hold the application, timetable, nullity and signature rules."
+    },
+    {
+      "propositionId": "lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644",
+      "inputSha256": "01e7255f74b34041429651d669b6be9d501a09fe799fa95c6c545327067e695d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. 10 of the exemption decree is recorded in lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93, but that record is now in lifecycle state SPLIT (ten successors) and must not be used.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point to the ACTIVE successor(s) of lk-e13cab2c that hold art. 10 for public-domain works.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "A kind 'exception' record excluding acts from the scope of the regulation carries only a SPLIT_FROM edge; no EXCEPTION_TO edge to the art. 4 scope record lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider adding EXCEPTION_TO lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e94f9e2614bdee4a677462dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0930d70a614f2ba8a749b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b7e26b6ec659c8dd57080e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)",
+        "Ministerial decree of 20 August 2012 (code of good practice for sewer systems): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "01e7255f74b34041429651d669b6be9d501a09fe799fa95c6c545327067e695d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road and utility works on public domain carried out by construction contractors fall within the art. 4, fifth paragraph, exclusion when fully permit-exempt under art. 10 of the exemption decree.",
+        "blind": true
+      },
+      "notes": "Art. 4, fifth paragraph, of the Rainwater Regulation 2023 read in the archived Codex consolidation ('Geconsolideerde versie die geldt op 07/12/2026', art. 4 shown 02/10/2023 - ...); quote e1 matches. The report passage e2 is correctly labelled explanatory, not binding; report examples kept as non-binding limitations. Public-domain application date (art. 22) correctly left to lk-af24bb53. No ACTIVE duplicate (lk-278071f6 holds art. 4 first to third paragraphs only)."
+    },
+    {
+      "propositionId": "lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2",
+      "inputSha256": "e31f9071375c37a475f94384a035ced0a7480e1ee3f149d4ee7b5d73ddc70c42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a47cc8e4e4852933e7840c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23e3f63568f9f8939ad78680",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e31f9071375c37a475f94384a035ced0a7480e1ee3f149d4ee7b5d73ddc70c42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Replacing the surface layer of pavings is routine construction and road work on private and public domain.",
+        "blind": true
+      },
+      "notes": "Art. 4, fourth paragraph, read in the archived Codex consolidation (02/10/2023 - ...); quote e1 matches; e2 (report: relaying means the foundation layer is also replaced) is correctly labelled as non-binding. Applies on private and public domain as art. 4 first paragraph states. No ACTIVE duplicate: lk-278071f6 does not state the finishing-layer rule."
+    },
+    {
+      "propositionId": "lk-4d4b032b-5974-42d5-acf8-3308a46ce843",
+      "inputSha256": "10dfdc4e82c711f78d3ef713307d236a52f4f04055500e76c1bf91d1fe429c78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29361e8d12a648e6f96c6f0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f156aafd38e30bb521f919cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022a43be5b3b959dfcef0457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c09f0add4ebabaaf3d0438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30714ca56bbea108fc0ca32f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372b3947e7a60414a5d54bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c194e50f0fa976b713d6fec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37d94f053dd73f3715687cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fcc48ad5361f301107abd27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ee8901224f57ad2248b262d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2329699ea5fd59e361793797",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c46348ad5024d74adaee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b84570554dbd2835884b4b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d07296aa7072abb39b834fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c113466c7756898300f6c66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d39c921b1966fad187a5c447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052c41a519fa0dac1bcb47a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d44f5903010f804aab1e814",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fafaac3c3276ca2d8722b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de0cff12491d34fb83946353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)",
+        "Earlier wording of VLAREM II art. 5.53.6.1.1 § 2 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "10dfdc4e82c711f78d3ef713307d236a52f4f04055500e76c1bf91d1fe429c78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original about site dewatering; the construction-relevant rules are carried by the ACTIVE successors.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT original kept for history. Quotes e1-e22 checked against the archived 2014 decree (arts. 1, 6, 9, 10, 22, 25), art. 2.6.2.1 of the integral water policy decree, VLAREM II arts. 5.53.6.1.1 and 5.53.6.1.3 § 5 (version from 8 April 2025) and rubric 53 passage p-616080d7. Successors lk-24398a0f, lk-61bd4112, lk-e5e86b49, lk-db736c56, lk-da7b3cbb all present and ACTIVE on main; VLAREM II and rubric content is held in lk-a1f28b26 and lk-5875fe4f. Attested non-blind: listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b",
+      "inputSha256": "281893b7c818883e9c5f5db769f6441be69433bd578b8cc7ff5d58ab295f9b83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c194e50f0fa976b713d6fec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37d94f053dd73f3715687cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fcc48ad5361f301107abd27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29361e8d12a648e6f96c6f0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "281893b7c818883e9c5f5db769f6441be69433bd578b8cc7ff5d58ab295f9b83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The operator of construction-site dewatering applies to Aquafin for a sanitation contract with these data.",
+        "blind": true
+      },
+      "notes": "Art. 22 (Codex version 1380032 from 1 January 2019, no end date) read in full; first and fourth paragraphs quoted correctly; art. 1, 18° definition matches. The limitation that the acknowledgement of notification exists only for class 3 dewatering is a reasonable reading of rubric 53.2 and is not stated as law in the claim. No ACTIVE duplicate; lk-4d4b032b is SPLIT."
+    },
+    {
+      "propositionId": "lk-79e5a18b-750e-40be-92ff-4198872fe339",
+      "inputSha256": "2109f02b2858c36fc18449bb96165a018d2fa0ca0a1e0fd52ddb2162919fb816",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23e3f63568f9f8939ad78680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae7427e20598f1879a24da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b466c1412f4c722eaa405bf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e94f9e2614bdee4a677462dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0930d70a614f2ba8a749b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b7e26b6ec659c8dd57080e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a47cc8e4e4852933e7840c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)",
+        "Ministerial decree of 20 August 2012 (code of good practice for sewer systems): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2109f02b2858c36fc18449bb96165a018d2fa0ca0a1e0fd52ddb2162919fb816",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original about road and utility works on public domain; the rules are carried by the ACTIVE successors and lk-af24bb53.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT original kept for history. Quotes e1-e8 checked against the archived Codex consolidation of the Rainwater Regulation 2023 (art. 4, art. 22 and the explanatory report). Successors lk-2b06169a and lk-2776d8fd present and ACTIVE; the art. 22 date is held in ACTIVE lk-af24bb53. Attested non-blind because the lifecycle and limitation text of this digest state earlier reviewers' conclusions on the same content."
+    },
+    {
+      "propositionId": "lk-a28aba0b-2bb1-4504-b33c-1c80f95545a1",
+      "inputSha256": "8415c617a93bf9bd58c85b4b02125b1783a68524ce14c612cda98ce22ab35cd2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "§ 5, first subparagraph, sets an expired transitional deadline (1 January 2011) for the first expert examination; it is a rule about the examination duty, not the timing of the § 3 use condition, and is listed as timing of this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the § 5 deadline to a limitation as history (or to the record on the examination duty).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation names lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5 for the maximum examination terms, but that record is now in lifecycle state SPLIT.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the ACTIVE successor of lk-280bba18 that holds art. 5.17.3.1.8.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9d58308e31938b5d26883c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2521cb198e07ef999e8b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9610b2484b7f64d96050c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-012134435d7e24cba1f99a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c8dbd653b321e47cb0392e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54d653da8be10204fbb416a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "8415c617a93bf9bd58c85b4b02125b1783a68524ce14c612cda98ce22ab35cd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors' depots may hold gas stores or installations for gases subject to expert examinations; the use condition then binds the operator.",
+        "blind": true
+      },
+      "notes": "Arts. 5.17.3.1.9 § 3 (from 1 June 2015) and 5.16.1.9 § 3 (from 4 October 2014) read in full in the archived VLAREM II text; quotes e1-e6 match; the Codex copy of 13 December 2026 table of contents shows both with an open end date and no future version. The two articles state the same rule for two regimes, so joining them is justified. No ACTIVE duplicate (siblings hold §§ 1, 2 and 4)."
+    },
+    {
+      "propositionId": "lk-a8468d18-fcb7-4b9b-9cf4-19b9cbaaa9ee",
+      "inputSha256": "33a7521a654e446ec7664446025d37597ff87692110e706981f020985f871a08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation names lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5 for the maximum examination terms, but that record is now in lifecycle state SPLIT.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the ACTIVE successor of lk-280bba18 that holds art. 5.17.3.1.8.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e2521cb198e07ef999e8b63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012134435d7e24cba1f99a22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35c8dbd653b321e47cb0392e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "33a7521a654e446ec7664446025d37597ff87692110e706981f020985f871a08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Repairs, modifications or welding on gas tanks are construction-type works a contractor's workers may carry out.",
+        "blind": true
+      },
+      "notes": "Arts. 5.17.3.1.9 § 4 and 5.16.1.9 § 4 read in full; quotes e1-e5 match; both articles current in the Codex copy of 13 December 2026 with no future version. The expert's written communication of safety measures is part of the same consent procedure. LPG-specific procedure correctly left to lk-1e041aa8. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-bdbe5cb7-7337-4b9a-9dc4-aae20be5ec91",
+      "inputSha256": "08ce197261606e11325df35a72bbead93dde23d135d29e26c8f307ae6a618ee1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4aec2381511715f1ff53368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e631734c5de845c07153c18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-854f1cd9bdea3018ad6722f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c102f23fcde897b56dab7d1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5140be6ee69c7640a2aee3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "08ce197261606e11325df35a72bbead93dde23d135d29e26c8f307ae6a618ee1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may operate classified installations (depots, fuel storage, site installations such as dewatering).",
+        "blind": true
+      },
+      "notes": "Art. 4.1.3.3 (from 20 September 2013) read; quote e2 matches; scope art. 3.1.1 § 1 (from 23 February 2017) and art. 4.1.0.1 read; Codex copy of 13 December 2026 shows no later or future version. Single trigger and consequence. No ACTIVE duplicate (lk-c392ac7f holds art. 4.1.3.2)."
+    },
+    {
+      "propositionId": "lk-c392ac7f-9c48-4867-b56b-1888efd53005",
+      "inputSha256": "70674626401573fb2ac58d4d348dc1a1daf577f77694e4c35a0b19bb92f7c6f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fd25ec58702a07f81cbcd5ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4aec2381511715f1ff53368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e631734c5de845c07153c18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c102f23fcde897b56dab7d1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5140be6ee69c7640a2aee3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "70674626401573fb2ac58d4d348dc1a1daf577f77694e4c35a0b19bb92f7c6f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may operate classified installations (depots, fuel storage, site installations such as dewatering).",
+        "blind": true
+      },
+      "notes": "Art. 4.1.3.2 (from 20 September 2013) read; quote e2 matches; 'met behoud van de toepassing van artikel 4.1.2.1' correctly rendered as without prejudice, with no dependency edge; scope arts. 3.1.1 § 1 and 4.1.0.1 read; current in the Codex copy of 13 December 2026. No ACTIVE duplicate (lk-9cd28853 holds art. 4.1.2.1)."
+    },
+    {
+      "propositionId": "lk-defbef02-08c4-402a-a104-e3393c5f070f",
+      "inputSha256": "98ec0d51448e38c82b2184b0e3190afa6484a3e1a3ca0d72bac0e43c5e47145b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation names lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5 for the maximum examination terms, but that record is now in lifecycle state SPLIT.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the ACTIVE successor of lk-280bba18 that holds art. 5.17.3.1.8.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9d58308e31938b5d26883c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9610b2484b7f64d96050c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited instruments (only Codex Vlaanderen / archived consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "98ec0d51448e38c82b2184b0e3190afa6484a3e1a3ca0d72bac0e43c5e47145b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors' depots with gas stores or installations for gases keep expert certificates for inspection.",
+        "blind": true
+      },
+      "notes": "Arts. 5.17.3.1.9 § 2 and 5.16.1.9 § 2 read in full; quotes e1-e4 match (toezichthouder/toezichthouders as in each text); current in the Codex copy of 13 December 2026 with no future version. No ACTIVE duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ],
+  "notes": "Blind LR5 initial review of 12 records against archived binding texts at origin/main d976310 (members unchanged since base). lk-141dd9e1, lk-4d4b032b and lk-79e5a18b are historical SPLIT originals with ACTIVE successors. Only MINOR findings."
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9687da64-ae9e-4823-94de-00db19164500",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.16.4.4.4 § 10 and 5.16.4.4.7 §§ 3-5 (non-publicly accessible LPG refuelling stations, such as a company's own fuelling point): the supply line needs a normally closed controlled valve but no control cabin; the operator must be a competent person and the operator or appointee is present during operating hours and fills or supervises, except that supervision is not required when employees have had suitable training; vehicles cannot be refuelled in their absence; only the operator or appointee puts the dispenser into service, it can be stopped at any moment by closing the controlled valve, and petrol or diesel pumps within three metres can be stopped from a safe distance",
@@ -119,6 +119,7 @@
     "Archived VLAREM II consolidation (Codex Vlaanderen open data) as plain text; the article header shows '(vanaf 2019-10-01)' but the archive records no effective dates and holds several historical versions. Force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
     "The archive holds this article twice with identical wording (a version headed '(vanaf 2019-10-01)' and one headed '(vanaf )'); this proposition cites the dated version and the undated copy was read but not cited.",
     "The extract does not define 'niet publiek toegankelijk bevoorradingsstation' or 'gepaste opleiding'; what training is suitable, and whether art. 5.16.4.4.4 § 10 and the risk-distance rules of art. 5.16.4.4.11 apply to a given company station, were not determined. A permit may impose different conditions for vehicles that stay within the company (art. 5.16.4.4.10 § 2, read as context).",
+    "LR5 improvement 2026-12-23: split into lk-a9f9a4c4-b327-4670-9376-573b92dccd36 (art. 5.16.4.4.4, § 10, 1°, controlled valve), lk-1a09fe1a-8469-4dd5-ba5a-cc2121272061 (art. 5.16.4.4.7, § 3, first subparagraph, competence), lk-2a2ec3bb-21c1-4cd6-a826-690aed2ac880 (§ 3, third subparagraph, presence and supervision), lk-ab02b18e-26d3-464d-bf29-b13336dd2db0 (§ 4, no refuelling in absence), lk-a2f8abd3-ea81-4516-bff3-d9dde7111ffe (§ 5, commissioning and interruption) and lk-169e594d-cc8a-4908-941b-5ad39ef1b6bc (§ 5, remote stop of nearby pumps); this record is kept unchanged as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company's installation is classified, which class or rubric applies, or that it complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -129,14 +130,17 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "433b3c2f0cf24e208697b43b0e27f205a303ea6c833a168215d731f3578bd16e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.16.4.4.4 § 10 and 5.16.4.4.7 §§ 3 to 5 (from 1 October 2019) were read; the controlled valve, presence, training exception and three-metre rule for non-public LPG stations are quoted exactly. It bears on a company with its own LPG fuelling point."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining six separately amendable duties of arts. 5.16.4.4.4 § 10, 1° and 5.16.4.4.7 §§ 3-5 with different addressees and triggers; two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a9f9a4c4-b327-4670-9376-573b92dccd36",
+      "lk-1a09fe1a-8469-4dd5-ba5a-cc2121272061",
+      "lk-2a2ec3bb-21c1-4cd6-a826-690aed2ac880",
+      "lk-ab02b18e-26d3-464d-bf29-b13336dd2db0",
+      "lk-a2f8abd3-ea81-4516-bff3-d9dde7111ffe",
+      "lk-169e594d-cc8a-4908-941b-5ad39ef1b6bc"
+    ]
   }
 }

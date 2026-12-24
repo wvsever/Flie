@@ -9,22 +9,28 @@ The queue may combine up to eight existing ready, owner-authored source PRs (con
 - Same repository, non-draft, unblocked main PRs with successful CI on each exact head.
 - No unresolved conversations or outstanding changes requested. External contributors retain the ordinary review path.
 - Priority is a selection order, not a global batching veto. Search the first 24 candidates and skip at most
-  eight incompatible PRs (12 and three before 23 December 2026, when four application PRs at the front kept later legal
+  twelve incompatible PRs (12 and three before 23 December 2026, when four application PRs at the front kept later legal
   PRs out of every group). Before creating a group, the bot records each overtaking in a durable comment on the skipped
   PR. Batches may overtake a PR at most three times (once before 23 December 2026), even after worker restart or
   source-head change; `queue:priority` PRs are never overtaken.
-- Normal added/modified Markdown, authored legal records, and narrowly scoped frontend/backend application
-  source files are eligible, up to 100 total. Application changes require full combined CI.
-- Overlapping paths are refused except for deterministic, nonoverlapping UTF-8 line edits to
+- Normal added/modified Markdown, authored legal records, and application files are eligible. Application files are
+  frontend/backend source, backend and end-to-end tests, the API contract, new migrations, the demo seeds and the demo
+  data scripts. Application changes require full combined CI.
+- Application PRs may share files, and may lag main on them, when Git merges their edits without a conflict (owner
+  decision of 23 December 2026). The queue uses Git's three-way merge per file on main's exact content and rebuilds the
+  same tree before merging. An application group has at most four PRs. A migration number that main or another member
+  already uses is refused. Full CI tests the combined tree; if it fails, the group is halved and then its PRs merge
+  singly. A mistake between two PRs that no test covers is not detected. Legal records and documents never use this.
+- Other overlapping paths are refused except for deterministic, nonoverlapping UTF-8 line edits to
   `docs/texts-to-download.md` against the exact current main blob. Competing edits or insertion boundaries
-  are refused. No deletions of files, renames, executable files, symlinks, generated JSON, test source,
-  workflow, dependency or Factory executor code.
-- Busy runners shrink groups that need application or tooling CI, not legal or Markdown groups: one corpus validation
+  are refused. No deletions of files, renames, executable files, symlinks, generated JSON,
+  workflow, dependency, deployment or Factory executor code.
+- Busy runners shrink groups that need tooling CI, not application, legal or Markdown groups: one combined run
   replaces a run per PR. The fixed workload and file limits still apply.
 - History reconciliations (`hr-*.json`) and evidence repairs (`er-*.json`) are authored legal records. Two source PRs
   are refused when one reconciles or repairs the evidence of a proposition that another writes, reviews, assesses, attests or reconciles: these records pin the
   reviews they build on, so the other record could make them stale.
-- A source path must be unchanged in main since its merge base. Factory publications must include current main
+- Apart from shared application files, a source path must be unchanged in main since its merge base. Factory publications must include current main
   before final admission. The preparation phase below may synchronize several stale Factory publications together.
 
 ## Factory batch preparation
@@ -39,7 +45,11 @@ by the exact head/base; no agent or queue process bypasses publication validatio
 The queue starts or approves CI on all prepared current heads, so their runs can overlap. A publication whose
 requested synchronization lands during a scan stays in the cohort on its new head. The queue holds main for at most 15
 minutes while a cohort prepares. Final admission repeats
-the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A refusal, timeout
+the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A publication that the
+Factory refuses to synchronize, or that becomes ineligible, leaves the cohort, and the others continue while at least
+two remain. A publication that conflicts with main only in the generated navigation index stays eligible for
+preparation, because its synchronization regenerates the index; the conflict is judged against the current main, not
+against the older base commit in the pull request's metadata. A timeout
 (10 minutes per pending preparation request), red CI or an exhausted fairness fence returns control to the ordinary queue. This is
 not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 

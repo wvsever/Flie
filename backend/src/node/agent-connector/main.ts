@@ -7,7 +7,7 @@
  */
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { FlieApi, readSettings, SettingsError } from './flie-api';
-import { createConnector } from './server';
+import { createConnector } from '../../agent-mcp/tools';
 
 try {
   const api = new FlieApi(readSettings(process.env));

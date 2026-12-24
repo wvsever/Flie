@@ -1,0 +1,105 @@
+/**
+ * The detailed statement of a claim on a public works contract, worked out in the browser (BC25,
+ * ADR 0094) from the royal decree of 14 January 2013, art. 95, § 1. Amounts are whole cents, with
+ * the same rounding per line as an invoice.
+ */
+import type { BillableSources } from '../api/models';
+import { lineNet } from './invoice-rules';
+import type { PublicClaim } from './public-contract-rules';
+
+export const CLAIM_LINE_KINDS = ['item', 'order', 'proposed'] as const;
+export type ClaimLineKind = (typeof CLAIM_LINE_KINDS)[number];
+export const LINES_PER_STATEMENT = 300;
+
+export interface ClaimLine {
+  readonly kind: ClaimLineKind;
+  readonly itemKey: string | null;
+  readonly description: string;
+  readonly unit: string;
+  readonly unitPriceCents: number;
+  readonly listedThousandths: number | null;
+  readonly quantityThousandths: number;
+}
+export interface StoredStatement {
+  readonly claimId: string;
+  readonly lines: readonly ClaimLine[];
+}
+/** An item of the priced list, without this claim's quantity. */
+export interface StatementItem {
+  readonly key: string;
+  readonly description: string;
+  readonly unit: string;
+  readonly unitPriceCents: number;
+  readonly listedThousandths: number;
+}
+
+/** Whether `other` was received before `claim`; claims of one day follow their names. */
+const isBefore = (other: PublicClaim, claim: PublicClaim): boolean =>
+  other.receivedOn === claim.receivedOn
+    ? other.label.localeCompare(claim.label, undefined, { numeric: true }) < 0
+    : other.receivedOn < claim.receivedOn;
+
+/** The statements of the claims before this one, the oldest first. */
+export function earlierStatements(
+  claim: PublicClaim,
+  claims: readonly PublicClaim[],
+  statements: readonly StoredStatement[],
+): StoredStatement[] {
+  return claims
+    .filter((other) => other.id !== claim.id && isBefore(other, claim))
+    .sort((a, b) => (isBefore(a, b) ? -1 : 1))
+    .flatMap((other) => statements.find((each) => each.claimId === other.id) ?? []);
+}
+
+/** Each item's quantity over some statements. */
+export function quantitiesOf(statements: readonly StoredStatement[]): Map<string, number> {
+  const sums = new Map<string, number>();
+  for (const { itemKey, quantityThousandths } of statements.flatMap(({ lines }) => lines))
+    if (itemKey !== null) sums.set(itemKey, (sums.get(itemKey) ?? 0) + quantityThousandths);
+  return sums;
+}
+
+/**
+ * The items to show: the accepted quotations' lines, then those only a statement still knows. An
+ * item of this statement keeps the text, unit and price it was saved with.
+ */
+export function itemsFor(
+  quoted: BillableSources['quotationLines'],
+  earlier: readonly StoredStatement[],
+  own: readonly ClaimLine[],
+): StatementItem[] {
+  const items = new Map<string, StatementItem>();
+  for (const line of quoted)
+    items.set(line.key, {
+      key: line.key,
+      description: line.description,
+      unit: line.unit,
+      unitPriceCents: line.unitPriceCents,
+      listedThousandths: line.quantityThousandths,
+    });
+  const add = (line: ClaimLine, replace: boolean): void => {
+    if (line.itemKey === null || line.listedThousandths === null) return;
+    if (!replace && items.has(line.itemKey)) return;
+    items.set(line.itemKey, {
+      key: line.itemKey,
+      description: line.description,
+      unit: line.unit,
+      unitPriceCents: line.unitPriceCents,
+      listedThousandths: line.listedThousandths,
+    });
+  };
+  // The newest earlier statement first, since the first text found for an item stays.
+  for (const { lines } of [...earlier].reverse()) for (const line of lines) add(line, false);
+  for (const line of own) add(line, true);
+  return [...items.values()];
+}
+
+/** The part of a quantity to date above the listed one (art. 95, § 1, 2°). */
+export const aboveListed = (toDate: number, listed: number): number => Math.max(0, toDate - listed);
+
+export const lineCents = (
+  line: Pick<ClaimLine, 'quantityThousandths' | 'unitPriceCents'>,
+): number => lineNet(line.quantityThousandths, line.unitPriceCents);
+
+export const statementCents = (lines: readonly ClaimLine[]): number =>
+  lines.reduce((sum, line) => sum + lineCents(line), 0);

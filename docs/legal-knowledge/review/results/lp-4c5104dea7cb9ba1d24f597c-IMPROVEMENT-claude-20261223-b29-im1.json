@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4c5104dea7cb9ba1d24f597c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-im1"
+  },
+  "baseCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+  "startedAt": "2026-12-23T12:45:50Z",
+  "completedAt": "2026-12-23T12:53:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+    "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+    "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000",
+    "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "inputSha256": "6ea57ac5f068256e19f0d4b9289a0ffddbe5979b02a2b9ab61320e4de5fc51fc",
+      "outputSha256": "cbd637db699324f0a258410cb308e5a9e10e0ef90a9e415595b998c43bba1b42",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e14", "e13"],
+          "proposedCorrection": "State that footnote 1 treats as split 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; do not assert that all fixed heat pumps are split; say that the archived context (point 8 lists stationary self-contained heat pumps) points to double-duct heat pumps and air conditioners, and that the exact reach stays unknown until another language version is archived.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[claude-20261223-b29-rv1 f1] The record says 'Fixed heat pumps and double-duct air conditioning equipment are treated as split'. The Dutch footnote reads 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; 'met twee luchtkanalen' can grammatically qualify both nouns. Reading it as covering every fixed heat pump cannot be squared with Annex IV point 8 itself, which stands under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and lists 'autonoom opererende warmtepompen' in 8(b) and 8(c) and heat pumps in 8(d) and 8(e): those entries would have no object. For this record it would move every fixed air-to-water heat pump, including self-contained monoblocks governed by points 8(b) and 8(c), into point 9(b). The project's own record lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008 keeps this same question open.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked in the archived text: the footnote's 'met twee luchtkanalen' can qualify both nouns, and point 8 lists stationary self-contained heat pumps. The statement that all fixed heat pumps are split is removed; the Dutch words are quoted, the contextual reading is given as such, and the exact reach is kept unknown in conditions and limitations.",
+          "resolutionEvidence": ["e14", "e16", "e20"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Quote the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and limit title, action and conditions to stationary equipment (Article 3(20): normally not in motion during operation).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f2] Annex IV places this point under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN', and Article 3(20)/(21) distinguish stationary from mobile equipment. Title, action and conditions never say that only stationary equipment is covered, so mobile equipment appears to be covered.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Heading of the Annex IV group quoted; title, action and a new first condition limit the prohibition to stationary equipment with the Article 3(20) and 3(21) definitions.",
+          "resolutionEvidence": ["e16", "e17", "e18"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Write 'releases them for free circulation in the Union'.",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[claude-20261223-b29-rv1 f3] 'An undertaking that imports them' is broader than Article 3(6): placing on the market is release for free circulation, not import as such (Article 3(7) also counts temporary storage and special customs procedures as import).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 3(6) names release for free circulation, not import; the actor now says so and quotes the wider Article 3(7) import definition as the contrast.",
+          "resolutionEvidence": ["e11", "e19"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/4/text",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Move this to limitations as an unread source, without the reviewer attribution as content of the exception.",
+          "explanation": "[claude-20261223-b29-rv1 f4] The exceptions field reports what 'a GPT-6.2 review' says about unarchived Implementing Regulation (EU) 2026/2486. A reviewer's report is not evidence of an exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The reviewer's report was removed from the exception, which now states only Article 11(5) and 12(2). The unarchived Implementing Regulation is named in limitations as an unread source with unknown content.",
+          "resolutionEvidence": ["e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2026/2486: not archived.",
+        "Other language versions and the authentic Official Journal text of Regulation (EU) 2024/573: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+      "inputSha256": "9dc1be44397493fbd50111ebdcbc29682dfab55bd3759c5bf162571cf930dfe3",
+      "outputSha256": "331fb2cd6ae4c4b68e0f094a3e6d9ced59f24354b8c22b9bd3bc714f0c31a608",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e14", "e13"],
+          "proposedCorrection": "State that footnote 1 treats as split 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; do not assert that all fixed heat pumps are split; say that the archived context (point 8 lists stationary self-contained heat pumps) points to double-duct heat pumps and air conditioners, and that the exact reach stays unknown until another language version is archived.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[claude-20261223-b29-rv1 f1] The record says 'Fixed heat pumps and double-duct air conditioning equipment are treated as split'. The Dutch footnote reads 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; 'met twee luchtkanalen' can grammatically qualify both nouns. Reading it as covering every fixed heat pump cannot be squared with Annex IV point 8 itself, which stands under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and lists 'autonoom opererende warmtepompen' in 8(b) and 8(c) and heat pumps in 8(d) and 8(e): those entries would have no object. For this record the consequence is a wrong date: a stationary self-contained heat pump up to 12 kW falls under point 8(c), which prohibits any F-gas from 1 January 2032, not 2035. The project's own record lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008 keeps this same question open.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked in the archived text: the footnote's 'met twee luchtkanalen' can qualify both nouns, and point 8 lists stationary self-contained heat pumps. The statement that all fixed heat pumps are split is removed; the Dutch words are quoted, the contextual reading is given as such, and the exact reach is kept unknown in conditions and limitations.",
+          "resolutionEvidence": ["e14", "e16", "e20", "e21"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Quote the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and limit title, action and conditions to stationary equipment (Article 3(20): normally not in motion during operation).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f2] Annex IV places this point under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN', and Article 3(20)/(21) distinguish stationary from mobile equipment. Title, action and conditions never say that only stationary equipment is covered, so any split system up to 12 kW, including mobile air conditioning, appears to be covered.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Heading of the Annex IV group quoted; title, action and a new first condition limit the prohibition to stationary equipment with the Article 3(20) and 3(21) definitions.",
+          "resolutionEvidence": ["e16", "e17", "e18"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Write 'releases them for free circulation in the Union'.",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[claude-20261223-b29-rv1 f3] 'An undertaking that imports them' is broader than Article 3(6): placing on the market is release for free circulation, not import as such (Article 3(7) also counts temporary storage and special customs procedures as import).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 3(6) names release for free circulation, not import; the actor now says so and quotes the wider Article 3(7) import definition as the contrast.",
+          "resolutionEvidence": ["e11", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Other language versions and the authentic Official Journal text of Regulation (EU) 2024/573: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000",
+      "inputSha256": "4028a0f29ee67e808cf7afb3ef72f3e648941d2fab3caf3694017ec4f0b77ae3",
+      "outputSha256": "26cae76d9d09f6e7d690a9faf8bb8940d97e77cacb5c020c9c2dfd6bbcb62f0c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Article 32(5) derogation with its condition as an exception with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f1] Article 32(5) is omitted: manufacturers of products that qualify as free and open-source software and fall under the Annex III categories may use any Article 32(1) procedure, including internal control, if the Article 31 technical documentation is made public when the product is placed on the market. The record states the Article 32(2)/(3) route without this derogation and no limitation mentions it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 32(5) is confirmed in the archived text and stated as an exception with its public-documentation condition.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Assign paragraph 2 to class I with its trigger and paragraph 3 to class II.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f2] 'Article 32(2) or (3)' reads as the manufacturer's choice. Paragraph 2 is for class I, and requires a third-party route only where harmonised standards, common specifications or certification schemes are not or only partly applied or do not exist; paragraph 3 is for class II.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Paragraph 2 is assigned to class I with its trigger and paragraph 3 to class II, each with its procedures.",
+          "resolutionEvidence": ["e2", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the 11 December 2027 application date and the Article 69(2) transition, with Articles 69 and 71 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f3] No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: the Regulation applies from 11 December 2027 (Article 71(2)), and Article 69(2) limits it for products placed on the market before that date to those substantially modified afterwards. On 23 December 2026 this duty does not yet apply.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The 11 December 2027 application date and the Article 69(2) transition are stated and quoted.",
+          "resolutionEvidence": ["e11", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53564e55618acf4aa73ab60f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d58d4c99c8b96a7c326aac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6585d7606fee7edb887523",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dc03ba5e5ffec6f81844187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d1a20ad356a35355a335ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Article 7(4) implementing act with the technical descriptions of the Annex III and IV categories: not archived.",
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+      "inputSha256": "cfbdfc37d62125ad80856d0eb6791559ee701648425bbc5774a9c650a1797c33",
+      "outputSha256": "a6583ac2aa4cd07b4cea6f773909f493f321fccbb69a3c2dd1b6607095b6b5e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State: 'The Regulation applies to products with digital elements made available on the market whose intended purpose or reasonably foreseeable use includes a direct or indirect logical or physical data connection to a device or network.'",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[claude-20261223-b29-rv1 f1] Article 2(1) lays down when the Regulation applies. The record turns this into a task ('Assess whether ...') that the text does not impose, and never states the legal consequence: that the Regulation applies to such a product.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 2(1) states when the Regulation applies; the action now says that and no longer imposes an assessment task.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'Products with digital elements made available on the market' or 'economic operators' as the subject.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[claude-20261223-b29-rv1 f2] 'Manufacturer assessing product scope' has no support in the quotation and narrows a product-based scope rule to one operator, while importers and distributors also have duties for products in scope (Articles 19 and 20).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The invented addressee is removed; the actor field states that the scope rule has none.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List or link the Article 2 exclusions with evidence.",
+          "explanation": "[claude-20261223-b29-rv1 f3] The exclusions of Article 2(2)-(7) (among others medical devices, type-approved vehicles, marine equipment, identical spare parts, national security) are mentioned only as something to check and cite e1, which does not contain them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each Article 2(2) to (7) exclusion is stated and quoted; the Article 2(5) route is stated as a power, not an existing exclusion.",
+          "resolutionEvidence": ["e2", "e6", "e7", "e8", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Delegated acts under Article 2(5): none archived.",
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "inputSha256": "fb318b7d1aca83cdd3276ece800fa268491619322a60a0807cfed0375c618373",
+      "outputSha256": "9a088ed705cb11401f3e3628ab340d2db393a2ff03993b913a5e1cbbd66f28d2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Quote the heading 'STATIONAIRE CHILLERS' and limit title, action and conditions to stationary equipment (Article 3(20): normally not in motion during operation).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f1] Annex IV places this point under the heading 'STATIONAIRE CHILLERS', and Article 3(20)/(21) distinguish stationary from mobile equipment. Title, action and conditions never say that only stationary equipment is covered, so any chiller up to 12 kW, including one in a vehicle or mobile machine, appears to be covered.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Heading of the Annex IV group quoted; title, action and a new first condition limit the prohibition to stationary equipment with the Article 3(20) and 3(21) definitions.",
+          "resolutionEvidence": ["e15", "e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Quote point 7(b) and its date.",
+          "explanation": "[claude-20261223-b29-rv1 f2] The statement that point 7(b) prohibits chillers up to 12 kW with GWP 150 or more from 1 January 2027 is correct in passage p-e8c5f27562e6df05f06534a0 but is supported by neither cited item (e2 is the 2032 date, e3 is Article 11(1)).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Point 7(b) and its date are quoted from the archived Annex IV table and cited by a separate timing entry.",
+          "resolutionEvidence": ["e19", "e20"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Write 'releases them for free circulation in the Union'.",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[claude-20261223-b29-rv1 f3] 'An undertaking that imports them' is broader than Article 3(6): placing on the market is release for free circulation, not import as such (Article 3(7) also counts temporary storage and special customs procedures as import).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 3(6) names release for free circulation, not import; the actor now says so and quotes the wider Article 3(7) import definition as the contrast.",
+          "resolutionEvidence": ["e11", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2026/286: not archived.",
+        "Other language versions and the authentic Official Journal text of Regulation (EU) 2024/573: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+      "inputSha256": "cde446a0076cb183a0b37232d09b6b18655343054ac3545d9b0164a0bdc1dfbc",
+      "outputSha256": "115605de7b7d5a508e2df7a5624c03b2c60e5b3aad15e3a9d45349a6453493c9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the 11 September 2026 date and the Article 69(3) extension with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f1] No date is stated, and this duty departs from the general date. It is in Article 14, which applies from 11 September 2026 (Article 71(2), second subparagraph), so it already applies on 23 December 2026; under Article 69(3) it also covers in-scope products placed on the market before 11 December 2027. The generic limitation ('Verify ... Article 71 application dates and transitional provisions') does not reveal this, and a reader would take the general 2027 date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The 11 September 2026 date and the Article 69(3) extension to earlier products are stated and quoted.",
+          "resolutionEvidence": ["e8", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote Article 14(5) and note its stated scope.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f2] Article 14(5) defines when an incident is 'ernstig'. The definition is stated only for paragraph 3; the record uses the term without mentioning it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 14(5) is quoted with both limbs, and its stated scope ('voor de toepassing van lid 3') is made explicit.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Complete the quotation and add the format element.",
+          "explanation": "[claude-20261223-b29-rv1 f3] The quotation stops at 'die de gebruikers kunnen nemen'. The rest of the sentence, the purpose (limiting the consequences) and, where appropriate, a structured machine-readable format, is neither quoted nor stated; 'necessary mitigation' also blurs 'indien nodig' (where necessary).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The quotation now runs to the end of the sentence; purpose, format and 'where necessary' are stated.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a2c1519d91f97512bc7eb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b399a48edea1fba954bcc93e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "inputSha256": "a31147968ddf9c5d811f4bacd240c3d5ff432122637129dbd7170639f4af3b81",
+      "outputSha256": "a12dd501631702f9a371ea4be60a4abbc522219086e3dd81e9b7f16af76bf72b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e8", "e7"],
+          "proposedCorrection": "State that footnote 1 treats as split 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; do not assert that all fixed heat pumps are split; say that the archived context (point 8 lists stationary self-contained heat pumps) points to double-duct heat pumps and air conditioners, and that the exact reach stays unknown until another language version is archived.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[claude-20261223-b29-rv1 f1] The record says 'Fixed heat pumps and double-duct air conditioning equipment are treated as split'. The Dutch footnote reads 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; 'met twee luchtkanalen' can grammatically qualify both nouns. Reading it as covering every fixed heat pump cannot be squared with Annex IV point 8 itself, which stands under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and lists 'autonoom opererende warmtepompen' in 8(b) and 8(c) and heat pumps in 8(d) and 8(e): those entries would have no object. Here the record draws the conclusion 'so such equipment falls under point 9 rather than point 8(e)', which contradicts its own title and action: both say that point 8(e) covers heat pumps. The project's own record lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008 keeps this same question open.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked in the archived text: the footnote's 'met twee luchtkanalen' can qualify both nouns, and point 8 lists stationary self-contained heat pumps. The statement that all fixed heat pumps are split is removed; the Dutch words are quoted, the contextual reading is given as such, and the exact reach is kept unknown in conditions and limitations.",
+          "resolutionEvidence": ["e8", "e17", "e7", "e1"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Quote the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and limit title, action and conditions to stationary equipment (Article 3(20): normally not in motion during operation).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv1 f2] Annex IV places this point under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN', and Article 3(20)/(21) distinguish stationary from mobile equipment. Title, action and conditions never say that only stationary equipment is covered, so mobile self-contained air conditioning appears to be covered.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Heading of the Annex IV group quoted; title, action and a new first condition limit the prohibition to stationary equipment with the Article 3(20) and 3(21) definitions.",
+          "resolutionEvidence": ["e17", "e18", "e19"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the three rules or name them as not stated in limitations.",
+          "explanation": "[claude-20261223-b29-rv1 f3] Not stated: the Article 11(1) third subparagraph (unlawfully marketed equipment may not be used, supplied or exported), the rule on proof one year after the Annex IV date, and the Article 12(15) label for equipment sold under the point 8(b) to 8(e) safety exception. The sibling Annex IV records state these.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "All three rules are in the archived text and are now stated as conditions with quotations.",
+          "resolutionEvidence": ["e20", "e21", "e22"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Other language versions and the authentic Official Journal text of Regulation (EU) 2024/573: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-ab08ce99-2750-44f8-b5e8-a1f74673b48a (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-ab08ce99-2750-44f8-b5e8-a1f74673b48a (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "F-gas records: footnote (1) kept as an open reading on the archived Dutch text; stationary scope added. CRA records: dates, exclusions and class rules quoted. No source outside the archive was used."
+}

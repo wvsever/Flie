@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b2bb754d968294790ef8d5a1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im1"
+  },
+  "baseCommit": "5ac7c4f1db20dd768d879ad1dd00b5507ac701bd",
+  "startedAt": "2026-12-23T12:09:15Z",
+  "completedAt": "2026-12-23T12:20:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-34b8c8e3-ec54-4fe6-817d-03bbfb3a4360",
+    "lk-381c19f8-e092-4d90-8f78-8058529949c4",
+    "lk-7f5e718f-635a-4544-9e64-ac9b3677aece",
+    "lk-8b071841-ed87-41e4-af5a-3763dbe36266",
+    "lk-8eee375d-fe1e-4fa4-bb4e-469a22766dc6",
+    "lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-34b8c8e3-ec54-4fe6-817d-03bbfb3a4360",
+      "inputSha256": "4bebf697ea215dda4d923174129a07bb6c00ea0add9597e9615b9c3ccc0b9696",
+      "outputSha256": "e06b2bb4b0cce45104942f00840fbf5efe3b5d0383513e1e5e6f6e616f1ff461",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-20261223-rv3c f1] The record joins two rules with a different liable person and a different trigger. § 1: whoever caused the contamination is liable. § 2: if the emission comes from an installation or activity subject to a permit or notification under title V DABM, the operator is liable, whether or not the operator caused it. Each paragraph can be amended or applied alone, and the record gives no reason for keeping them together.",
+          "proposedCorrection": "Split into (a) art. 16, § 1: liability of the person who caused the contamination, with § 2 and art. 25, § 1 as exceptions, and (b) art. 16, § 2: liability of the operator of the permit- or notification-bound installation or activity, with the title V definition and the historical-contamination exception. Link (b) to (a) as EXCEPTION_TO and keep the present limitations with the part they concern.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolutionNote": "Verified: § 1 and § 2 have a different liable person and trigger. Split into lk-33fd2903-a44e-4262-b76d-eb5a764e732c (§ 1, the person who caused the contamination) and lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432 (§ 2, the operator; EXCEPTION_TO the first). Each keeps the limitations that concern it.",
+          "resolutionEvidence": ["p-538201fd0ff013232e300e21", "p-00f315c45b74f019ecac6e33"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-538201fd0ff013232e300e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f315c45b74f019ecac6e33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd3d670d7d2b5fc04d11d1c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-33fd2903-a44e-4262-b76d-eb5a764e732c",
+        "lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432"
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the instrument: not archived; only the Codex Vlaanderen consolidation was read. Effect: wording and version dates rest on publisher data.",
+        "Facts and classification needed to say whether a contractor is itself an operator under title V on a client's site: not determined; the record keeps this unknown."
+      ]
+    },
+    {
+      "propositionId": "lk-381c19f8-e092-4d90-8f78-8058529949c4",
+      "inputSha256": "e91715b1fd924ad97919fc1c06cc8664cfe88df2d1d1ed6553071b27b73430f9",
+      "outputSha256": "35f33152f5cc1086649485953b25d57680a0517a2a774d79a882a68b3436b8b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-20261223-rv3c f1] Art. 6.1.4 is one of the \"Algemene voorschriften voor de instandhouding en het onderhoud van beschermde goederen\" (chapter 6, section 1). Heritage Decree art. 6.4.2 (passage p-649ffaad829a831d3891eec7) says that these general rules apply only in so far as they do not depart from the special rules on conservation and maintenance in the protection decision. The record states the exemption without this limit and lists the relation with the protection decision as undetermined. A contractor would conclude that regular maintenance never needs authorisation although the individual protection decision may provide otherwise.",
+          "proposedCorrection": "Add the exception: the exemption applies only in so far as it does not depart from the special conservation and maintenance rules in the protection decision (Heritage Decree art. 6.4.2), with a quotation, qualify the title, and adjust the limitation on art. 6.2.1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Verified in Heritage Decree art. 6.4.2; art. 6.1.4 stands in chapter 6, section 1 (general rules on conservation and maintenance) of the government decree. Added as an exception, the title is qualified, and the limitation on art. 6.2.1 now states what stays undetermined.",
+          "resolutionEvidence": ["p-649ffaad829a831d3891eec7", "e9"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-20261223-rv3c f2] Only the environmental permit for urban-planning acts is named. Art. 6.4.4, § 2 also covers the permit for subdividing land, and § 3 has the same advice route for a permit for a classified installation or a vegetation change and for a permit or authorisation under the forest or nature decrees.",
+          "proposedCorrection": "Name the other permits of art. 6.4.4, §§ 2 and 3, or say that the urban-planning permit is an example.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "The permits of art. 6.4.4, §§ 2 and 3 are named and quoted.",
+          "resolutionEvidence": ["p-17d70a887ea9bba5ba202708", "p-100455ed9a8bc7a3a0d9da3e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-649ffaad829a831d3891eec7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-100455ed9a8bc7a3a0d9da3e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the instrument: not archived; only the Codex Vlaanderen consolidation was read. Effect: wording and version dates rest on publisher data.",
+        "Individual protection decisions: not archived. Effect: whether a given decision has special maintenance rules must be checked per property."
+      ]
+    },
+    {
+      "propositionId": "lk-7f5e718f-635a-4544-9e64-ac9b3677aece",
+      "inputSha256": "14b043a2793f3c2dc6fb7ddbbaa27e6bc293bee744b279d4b5840d663450de9c",
+      "outputSha256": "b4aeb3bf6aa6e95d03bc58c91449e258092ecfef216991597d26cfd0b0b4eaa7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-20261223-rv3c f1] Soil Decree art. 82undecies (version from 7 April 2019, passage p-d6a9228aef82a386affbb111) provides that, on a transfer of risk land, arts. 104 to 115 do not apply to contamination for which the Fund (heating-oil tank fund, art. 82bis, 2°) has declared an application for intervention under title III of the cooperation agreement of 25 July 2018 admissible and complete. The record lists the exceptions to this article but omits this one, so it states a transfer ban for a case the decree excludes. Art. 115 is within that range, so § 4 does not apply either.",
+          "proposedCorrection": "Add the exception with evidence from art. 82undecies and the Fund definition of art. 82bis, limited to the contamination covered by the application, and link lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79, which records the rule.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Verified in art. 82undecies and the definitions of art. 82bis, 2° and 4°. Added as an exception limited to the contamination covered by the application; lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79 is named as the record of the rule. Title III of the cooperation agreement was not read and stays unknown.",
+          "resolutionEvidence": ["p-d6a9228aef82a386affbb111", "p-b2a64a2f990014f0aa8d22d6"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-20261223-rv3c f2] Two further exclusions that name art. 115 are missing. Art. 102, § 1, second paragraph: if art. 30 requires no exploratory soil investigation for the transfer of a private unit in co-ownership, arts. 104 to 115 do not apply to that transfer. Art. 102bis, § 1: on a merger of municipalities risk land can be transferred without first meeting arts. 102 to 115. The first is material for a developer or builder that sells or buys apartments.",
+          "proposedCorrection": "Add both exceptions with quotations from art. 102, § 1 (p-1cc6f670adecf049a59f2ce5) and art. 102bis, § 1 (p-743fb1bd6d5a1f144d8aee4c).",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Verified in art. 102, § 1, second paragraph and art. 102bis, § 1. Both are added as exceptions with quotations.",
+          "resolutionEvidence": ["p-1cc6f670adecf049a59f2ce5", "p-743fb1bd6d5a1f144d8aee4c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6a9228aef82a386affbb111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a64a2f990014f0aa8d22d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the instrument: not archived; only the Codex Vlaanderen consolidation was read. Effect: wording and version dates rest on publisher data.",
+        "Cooperation agreement of 25 July 2018, title III: not read. Effect: the content of an admissible and complete application is unknown; the exclusion itself is in the decree."
+      ]
+    },
+    {
+      "propositionId": "lk-8b071841-ed87-41e4-af5a-3763dbe36266",
+      "inputSha256": "1ec72595c17454f1ce80d5a73a0585aa455e09efa4c24c45d1cf986b0c3aee18",
+      "outputSha256": "d47a937b2923e17e56cca97f69fc333c4df7e051089ecac94afc397c1f9e72f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-20261223-rv3c f1] Art. 11.1.2, second paragraph (version from 15 April 2026, passage p-467b84663d4bffd011691638) adds a document to this very request: if other public contributions are applied for, the beneficiary adds a full overview of them to the request to pay the balance of the heritage premium, and the premium is reduced if all contributions together exceed 100% of the proven cost. The record presents what must accompany the balance request but neither states nor links this, so a request made from it can be incomplete and the amount overstated.",
+          "proposedCorrection": "Add the condition (overview of other public contributions where these are applied for) and the possible reduction, with a quotation from art. 11.1.2, second paragraph, and link lk-21d73a6b-c8be-4e5c-98bb-bf85807a78fe.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Verified in art. 11.1.2, second paragraph. Added as a condition with the possible reduction, and DEPENDS_ON lk-21d73a6b-c8be-4e5c-98bb-bf85807a78fe.",
+          "resolutionEvidence": ["p-467b84663d4bffd011691638", "e20"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-20261223-rv3c f2] The one-year limit of art. 11.2.41 does not hold for the 2021 recovery calls: art. 84 of the decree of 2 September 2022, amending the decree of 2 July 2021, adds art. 11.2.41, first paragraph, 2° to the provisions listed in art. 1 of that decree and requires the request for the balance at the latest on 1 March 2026 on pain of forfeiture.",
+          "proposedCorrection": "Mention this derogation for premiums under the 2021 recovery calls (date now passed).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Verified in art. 84 of the decree of 2 September 2022. The separate final date of 1 March 2026 is added; the decree of 2 July 2021 is not archived, which a limitation states.",
+          "resolutionEvidence": ["p-0d5919a7ad1286f7ec273ece", "p-83379f8e934044aa1641b1f5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-467b84663d4bffd011691638",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d5919a7ad1286f7ec273ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83379f8e934044aa1641b1f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the instrument: not archived; only the Codex Vlaanderen consolidation was read. Effect: wording and version dates rest on publisher data.",
+        "The individual calls and the decree of 2 July 2021 on the 2021 recovery calls: not archived. Effect: extra document requirements per call are unknown."
+      ]
+    },
+    {
+      "propositionId": "lk-8eee375d-fe1e-4fa4-bb4e-469a22766dc6",
+      "inputSha256": "8c80dc3fb854d4c665ed1b885068938f869237fb563dae118508fffc7d28eeec",
+      "outputSha256": "2305cd4aac39858b951f487bebe190f1e53e01a7a32a936bfec62b99ae894c7c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-20261223-rv3c f1] Soil Decree art. 82undecies (version from 7 April 2019, passage p-d6a9228aef82a386affbb111) provides that, on a transfer of risk land, arts. 104 to 115 do not apply to contamination for which the Fund (heating-oil tank fund, art. 82bis, 2°) has declared an application for intervention under title III of the cooperation agreement of 25 July 2018 admissible and complete. The record lists the exceptions to this article but omits this one, so it states a transfer ban for a case the decree excludes. Art. 109 is within that range.",
+          "proposedCorrection": "Add the exception with evidence from art. 82undecies and the Fund definition of art. 82bis, limited to the contamination covered by the application, and link lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79, which records the rule.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Verified in art. 82undecies and the definitions of art. 82bis, 2° and 4°. Added as an exception limited to the contamination covered by the application; lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79 is named as the record of the rule. Title III of the cooperation agreement was not read and stays unknown.",
+          "resolutionEvidence": ["p-d6a9228aef82a386affbb111", "p-b2a64a2f990014f0aa8d22d6"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-20261223-rv3c f2] The exception sums up the grounds of art. 110, § 1 as contamination that did not arise on the land and a transferor-user or transferor-owner that meets the exemption conditions. Points 2° and 3° also hold a separate ground that does not depend on the transferor meeting those conditions: the user is also exempt for the contamination, or the part of it, for which the operator present on the land does not meet the conditions of art. 23, § 1, and the owner is also exempt for that for which the operator or user present does not meet them. They also give a partial exemption for part of the contamination. An owner that knew of the contamination but whose tenant or operator caused it is therefore wrongly shown as bound.",
+          "proposedCorrection": "Add both elements: the exemption because of an operator or user present on the land that does not itself meet the conditions of art. 23, § 1, and the partial exemption per part of the contamination; quote art. 110, § 1, 2° and 3°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Verified in art. 110, § 1, 2° and 3°. The exception now lists the three grounds, the partial exemption per part of the contamination and the separate exemption because of the operator or user present on the land, all quoted.",
+          "resolutionEvidence": ["p-d96ad39b76af3009d5e3c281"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus claude-20261223-rv3c f3] The limitation says the archived JSON has no section headings, so that the article's place in \"afdeling II\" is not confirmed. The archived file does contain them (/Inhoudstafel): title III, chapter VIII, \"Afdeling II Overdracht van risicogronden\" holds arts. 102 to 115, this article included.",
+          "proposedCorrection": "Drop the reservation and state that the article is in Afdeling II, to which art. 116, § 2 refers.",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "resolutionNote": "Verified in the table of contents (/Inhoudstafel) of the archived Codex file: Afdeling II of title III, chapter VIII holds arts. 102 to 115. The reservation was dropped."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6a9228aef82a386affbb111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a64a2f990014f0aa8d22d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96ad39b76af3009d5e3c281",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the instrument: not archived; only the Codex Vlaanderen consolidation was read. Effect: wording and version dates rest on publisher data.",
+        "Cooperation agreement of 25 July 2018, title III: not read. Effect: the content of an admissible and complete application is unknown; the exclusion itself is in the decree."
+      ]
+    },
+    {
+      "propositionId": "lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395",
+      "inputSha256": "dc579bf03d0eb1fb15faf659cd54db247ad591e063d26b4c27e227f709bcfc2f",
+      "outputSha256": "2b6225acfb77d2b3d2aec7355f822ddc52fd5c84229c59624c9cb1c37edd668b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-20261223-rv3c f1] Soil Decree art. 82undecies (version from 7 April 2019, passage p-d6a9228aef82a386affbb111) provides that, on a transfer of risk land, arts. 104 to 115 do not apply to contamination for which the Fund (heating-oil tank fund, art. 82bis, 2°) has declared an application for intervention under title III of the cooperation agreement of 25 July 2018 admissible and complete. The record lists the exceptions to this article but omits this one, so it states a transfer ban for a case the decree excludes. Art. 104 is within that range.",
+          "proposedCorrection": "Add the exception with evidence from art. 82undecies and the Fund definition of art. 82bis, limited to the contamination covered by the application, and link lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79, which records the rule.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Verified in art. 82undecies and the definitions of art. 82bis, 2° and 4°. Added as an exception limited to the contamination covered by the application; lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79 is named as the record of the rule. Title III of the cooperation agreement was not read and stays unknown.",
+          "resolutionEvidence": ["p-d6a9228aef82a386affbb111", "p-b2a64a2f990014f0aa8d22d6"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-20261223-rv3c f2] The exception sums up the grounds of art. 105, § 1 as contamination that did not arise on the land and a transferor-user or transferor-owner that meets the exemption conditions. Points 2° and 3° also hold a separate ground that does not depend on the transferor meeting those conditions: the user is also exempt for the contamination, or the part of it, for which the operator present on the land does not meet the conditions of art. 12, § 1, and the owner is also exempt for that for which the operator or user present does not meet them. They also give a partial exemption for part of the contamination. An owner that knew of the contamination but whose tenant or operator caused it is therefore wrongly shown as bound.",
+          "proposedCorrection": "Add both elements: the exemption because of an operator or user present on the land that does not itself meet the conditions of art. 12, § 1, and the partial exemption per part of the contamination; quote art. 105, § 1, 2° and 3°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Verified in art. 105, § 1, 2° and 3°. The exception now lists the three grounds, the partial exemption per part of the contamination and the separate exemption because of the operator or user present on the land, all quoted.",
+          "resolutionEvidence": ["p-653956a194dfd0d17bd96fe9"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus claude-20261223-rv3c f3] The limitation says the archived JSON has no section headings, so that the article's place in \"afdeling II\" is not confirmed. The archived file does contain them (/Inhoudstafel): title III, chapter VIII, \"Afdeling II Overdracht van risicogronden\" holds arts. 102 to 115, this article included.",
+          "proposedCorrection": "Drop the reservation and state that the article is in Afdeling II, to which art. 116, § 2 refers.",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "resolutionNote": "Verified in the table of contents (/Inhoudstafel) of the archived Codex file: Afdeling II of title III, chapter VIII holds arts. 102 to 115. The reservation was dropped."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6a9228aef82a386affbb111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a64a2f990014f0aa8d22d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the instrument: not archived; only the Codex Vlaanderen consolidation was read. Effect: wording and version dates rest on publisher data.",
+        "Cooperation agreement of 25 July 2018, title III: not read. Effect: the content of an admissible and complete application is unknown; the exclusion itself is in the decree."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-22826b21-c026-4869-a114-91327b78795f",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "all 8 inline records valid (evidence check)"
+    },
+    {
+      "command": "validate.proposition fr-22826b21-c026-4869-a114-91327b78795f",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "all 8 inline records valid (graph check)"
+    },
+    {
+      "command": "validate.proposition fr-22826b21-c026-4869-a114-91327b78795f",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "all 8 inline records valid (schema check)"
+    },
+    {
+      "command": "validate.history fr-b5123054-182c-4492-8bfc-fa61b66f131f",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "history rules answered OK for the inline records"
+    }
+  ],
+  "notes": "Corrects the findings of the INITIAL_REVIEW of package lp-ffb87034976e44b8aebdd11c (session claude-20261223-rv3c); only the records needing a change were claimed."
+}

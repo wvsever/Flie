@@ -4,6 +4,8 @@
  */
 import {
   AGENT_KEY_PREFIX,
+  AGENT_NAME_MAX,
+  DEFAULT_KEY_DAYS,
   MAX_AGENTS,
   agentState,
   keyExpiry,
@@ -37,7 +39,12 @@ export interface AgentReadDeps {
   readonly companyTimeZone: () => Promise<string>;
 }
 
-export interface AgentView extends Omit<StoredAgent, 'createdBy' | 'keyDays'> {
+export interface AgentView extends Omit<
+  StoredAgent,
+  'createdBy' | 'keyDays' | 'clientId' | 'creatorIsAdministrator'
+> {
+  /** The web address of the assistant connected by signing in; null for an agent with a key. */
+  readonly connectedWith: string | null;
   readonly state: AgentState;
 }
 
@@ -66,6 +73,7 @@ function view(agent: StoredAgent, now: string): AgentView {
     lastUsedAt: agent.lastUsedAt,
     revokedAt: agent.revokedAt,
     version: agent.version,
+    connectedWith: agent.clientId === null ? null : new URL(agent.clientId).hostname,
     state: agentState(agent, now),
   };
 }
@@ -156,6 +164,7 @@ export async function replaceAgentKey(
   const days = readKeyDays(body['keyDays']);
   if (!days.ok) return fail({ kind: 'invalid', field: days.field, reason: days.reason });
   if (agent.revokedAt !== null) return fail({ kind: 'conflict', reason: 'agent-revoked' });
+  if (agent.clientId !== null) return fail({ kind: 'conflict', reason: 'agent-has-no-key' });
   const now = deps.clock.now();
   const key = AGENT_KEY_PREFIX + deps.random.token();
   const replaced = await deps.agents.replaceKey(
@@ -182,6 +191,58 @@ export async function revokeAgent(
   return result.ok ? ok(result.value.agent) : result;
 }
 
+export interface Assistant {
+  readonly clientId: string;
+  readonly clientName: string;
+}
+
+/**
+ * Connects an assistant for the administrator who agreed (ADR 0076): an agent without a key.
+ * Agreeing again renews the same connection, with the permissions chosen now.
+ */
+export async function connectAgent(
+  deps: AgentDeps,
+  actor: Actor | null,
+  assistant: Assistant,
+  raw: unknown,
+): Promise<Result<{ readonly agentId: string }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const read = readAgent({
+    ...asBody(raw),
+    displayName: assistant.clientName.trim().slice(0, AGENT_NAME_MAX),
+    keyDays: DEFAULT_KEY_DAYS,
+  });
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const now = deps.clock.now();
+  const outcome = await deps.agents.connect(
+    allowed.value.userId,
+    assistant.clientId,
+    {
+      id: deps.random.uuid(),
+      ...read.fields,
+      keyExpiresAt: keyExpiry(now, read.fields.keyDays),
+      createdAt: now,
+    },
+    await deps.hash(deps.random.token()),
+    MAX_AGENTS,
+  );
+  if (outcome === 'too-many') return fail({ kind: 'conflict', reason: 'too-many-agents' });
+  if (outcome === 'busy') return fail({ kind: 'conflict', reason: 'stale-version' });
+  return ok({ agentId: outcome.id });
+}
+
+/** Only administrators may see or answer an assistant's request to connect. */
+export const mayConnect = administrator;
+
+/** The agent behind a token, read on every request; null once its connection has ended. */
+export async function connectedAgent(deps: AgentDeps, id: string): Promise<AgentActor | null> {
+  const now = deps.clock.now();
+  const agent = UUID.test(id) ? await deps.agents.get(id) : null;
+  if (agent === null || agent.clientId === null || agentState(agent, now) !== 'active') return null;
+  return inUse(deps, agent, now);
+}
+
 /** The agent holding a key; null for anything else. Read on every request, so revoking is immediate. */
 export async function authenticateAgent(
   deps: AgentDeps,
@@ -190,7 +251,10 @@ export async function authenticateAgent(
   if (key === null || !plausibleAgentKey(key)) return null;
   const now = deps.clock.now();
   const agent = await deps.agents.findByKeyHash(await deps.hash(key), now);
-  if (agent === null) return null;
+  return agent === null ? null : inUse(deps, agent, now);
+}
+
+async function inUse(deps: AgentDeps, agent: StoredAgent, now: string): Promise<AgentActor> {
   const notedAfter = new Date(Date.parse(now) - USE_NOTED_EVERY_MS).toISOString();
   if (agent.lastUsedAt === null || agent.lastUsedAt < notedAfter)
     await deps.agents.noteUse(agent.id, now, notedAfter);

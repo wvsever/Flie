@@ -22,11 +22,19 @@ import {
   isNewcomer,
   readyCounts,
   type AbroadMonths,
+  type PossibleReplacement,
   type ReadyCheck,
   type ReadyItem,
   type ReadyWelcome,
 } from './ready-check-rules';
 import { ReadyWelcomeEntry } from './ready-welcome';
+
+/**
+ * The social security portal's page where an employer requests an A1 (BC28), read on 23 December
+ * 2026. The page exists in Dutch and French, not in English.
+ */
+export const a1RequestService = (locale: string): string =>
+  `https://www.socialsecurity.be/site_${locale.startsWith('fr') ? 'fr' : 'nl'}/employer/applics/gotot/index.htm`;
 
 /** Items about a newcomer's welcome (BC44): answered in the welcome list below, not elsewhere. */
 const WELCOME_CODES: ReadonlySet<string> = new Set([
@@ -193,6 +201,23 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
             </ul>
             <p class="small">{{ limitText() }}</p>
             <p class="small muted">{{ i18n.t('ready.months.how') }}</p>
+            @if (check.replacements?.length) {
+              <p class="small">
+                <strong>{{ i18n.t('ready.replace.title') }}</strong>
+              </p>
+              <ul class="small notes">
+                @for (entry of check.replacements; track entry.workerId + entry.site) {
+                  <li>{{ replacementText(entry) }}</li>
+                }
+              </ul>
+              <p class="small">{{ i18n.t('ready.replace.rule') }}</p>
+            }
+            <p class="small">
+              {{ i18n.t('ready.a1.request') }}
+              <a [href]="a1Service()" rel="noopener noreferrer" target="_blank">{{
+                i18n.t('ready.a1.link')
+              }}</a>
+            </p>
           }
           @if (check.readyWorkers.length > 0) {
             <p class="small">
@@ -321,6 +346,31 @@ export class ReadyCheckSection {
       case 'ground-plans-missing':
       case 'ground-region-unknown':
         return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
+      // BC27, ADR 0090: what has no day recorded, and the last day to phone where that is open.
+      case 'pipeline-steps': {
+        const steps = item.steps ?? [];
+        const text = this.i18n.t('ready.code.pipeline-steps', {
+          site: item.site ?? '',
+          date: this.i18n.formatLocalDate(item.plannedOn ?? ''),
+          steps: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+            steps.map((step) => this.i18n.t(`ready.pipeline.${step}`)),
+          ),
+        });
+        const by = steps.includes('confirmation')
+          ? ` ${this.i18n.t('ready.pipeline.by', {
+              date: this.i18n.formatLocalDate(item.confirmBy ?? ''),
+            })}`
+          : '';
+        return `${text}${by} ${this.i18n.t('ready.pipeline.source')}`;
+      }
+      // BC36, ADR 0031 amendment: advice with its source, only where the company asked for it.
+      case 'chain-check':
+        return this.i18n.t('ready.code.chain-check', {
+          name: item.label ?? '',
+          parts: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+            (item.parts ?? []).map((part) => this.i18n.t(`ready.chain.${part}`)),
+          ),
+        });
       case 'safety-missing':
         return this.i18n.t('ready.code.safety-missing', {
           site: item.site ?? '',
@@ -374,6 +424,23 @@ export class ReadyCheckSection {
     });
   }
 
+  /** BC28, ADR 0048 amendment of 23 December 2026: who may replace whom, asked and not decided. */
+  protected replacementText(entry: PossibleReplacement): string {
+    return this.i18n.t('ready.replace.line', {
+      name: entry.name,
+      site: entry.site,
+      first: this.i18n.formatLocalDate(entry.firstOn),
+      earlier: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+        entry.earlier,
+      ),
+      last: this.i18n.formatLocalDate(entry.lastOn),
+    });
+  }
+
+  protected a1Service(): string {
+    return a1RequestService(this.i18n.locale());
+  }
+
   /** The 24 months of art. 12 only where its text is saved; otherwise the limit is unknown. */
   protected limitText(): string {
     return A1_POSTING_MONTHS === null
@@ -389,12 +456,15 @@ export class ReadyCheckSection {
 
   protected link(item: ReadyItem): string {
     if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
+    // The chain of companies is on the Sites page, under its project.
+    if (item.code === 'chain-check') return '/sites';
     if (item.subject === 'site') return `/sites/${item.id}`;
     return item.code === 'no-engagement' ? '/workers' : '/dossier';
   }
 
   protected linkKey(item: ReadyItem): MessageKey {
     if (item.subject === 'order') return 'ready.openGroundWorks';
+    if (item.code === 'chain-check') return 'ready.openChain';
     if (item.subject === 'site') return 'ready.openSite';
     return item.code === 'no-engagement' ? 'ready.openWorkers' : 'ready.openDossier';
   }

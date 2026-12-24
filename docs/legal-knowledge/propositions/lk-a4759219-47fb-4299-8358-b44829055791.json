@@ -18,24 +18,40 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 7. Het is verboden om voorwerpen of stoffen op de openbare weg te werpen, te plaatsen, achter te laten of te laten vallen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+      "passageId": "p-744580074a94b9e2d2a27771",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Spoorvoertuigen die van de openbare weg gebruik maken, vallen niet onder de toepassing van dit besluit."
     }
   ],
   "actor": {
-    "text": "Any road user, including a contractor's staff and vehicles leaving a site.",
-    "evidenceIds": ["e1"]
+    "text": "Any road user, including a contractor's staff and vehicles leaving a site; rail vehicles that use the public road are outside the decree.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
     "text": "Does not throw, place, leave or drop objects or substances (for example materials, debris or mud) on the public road.",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Rail vehicles that use the public road are outside the scope of the Flemish traffic regulation (art. 1, second subparagraph).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Archived Justel consolidation of the Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation (Gazette 20 September 2024, text updated to 10 July 2026; SHA-256 2edd9dd4…). The extraction replaces some characters (§, °, ë) with a replacement character; the quotations keep it. Art. 62, as amended by the decree of 26 June 2026, sets entry into force on 1 June 2027, while the document header still reads 1 September 2026; on 9 December 2026 this rule is read as not yet in force, and the 1975 Road Code applies until then. Not verified against the Belgian Official Gazette.",
     "The examples (materials, debris, mud) are illustrations, not words of the article. Placing materials or containers on the road with a municipal occupation permit is governed by other rules (municipal police regulations, not read); whether such a permit lifts this prohibition was not examined.",
-    "Terms take the meaning of the federal royal decree of 3 June 2024 on the Code of the public road (art. 2), which is not archived with this source and was not read.",
+    "Terms take the meaning of the federal royal decree of 3 June 2024 on the Code of the public road (art. 2). That royal decree is archived as public-road-code-royal-decree-2024; its definitions (art. 2), including that of the public road, were not read for this record.",
+    "LR5 improvement 2026-12-23: corrected the limitation that said the royal decree of 3 June 2024 was not archived, and added the art. 1 exclusion of rail vehicles (e2). The federal Code, art. 7, § 3 (public-road-code-royal-decree-2024, passage p-ada8952f5234015ac3ef38e4, lk-7b7d082d-fbab-44af-8479-800fb6efc718) prohibits hindering or endangering traffic by throwing, placing, leaving or dropping objects, litter or substances on the public road; the Flemish art. 7 prohibits the act itself without that hindrance condition. They overlap but are not duplicates, and how the two apply together is not settled here.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -46,14 +62,5 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8467249a19caf738dcbaa4fff5304eded0af92c9dc19fa9e26b403906335981d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 7 of the Flemish traffic regulation is quoted exactly; the rule applies from 1 June 2027 and is not yet in force."
-  }
+  "review": null
 }

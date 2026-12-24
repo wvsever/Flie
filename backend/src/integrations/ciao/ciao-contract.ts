@@ -13,6 +13,7 @@ import type {
   Submission,
 } from '../../application/official-attendance-ports';
 import { addDays } from '../../domain/timesheets';
+import { problemCode } from '../rsz/rsz-problem';
 
 export type CiaoEnvironment = 'simulation' | 'production';
 
@@ -22,8 +23,6 @@ export const CIAO_BASE_URL: Readonly<Record<CiaoEnvironment, string>> = {
   production: 'https://services.socialsecurity.be/REST/presenceRegistration/v1',
 };
 
-/** OAuth always uses production, also for simulation calls (manual p. 7; REST developer guide). */
-export const CIAO_TOKEN_ENDPOINT = 'https://services.socialsecurity.be/REST/oauth/v5/token';
 /** The scope `registerInBulk` requires (OpenAPI 1.4.1). */
 export const CIAO_SCOPE = 'scope:rsz-onss:gestion:check-in-and-out-work-rest:enterprise';
 
@@ -108,13 +107,6 @@ export function registrationBody(
 
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
-
-/** The last segment of an RFC 9457 problem type, e.g. `badRequest`; never the problem's values. */
-export function problemCode(body: unknown, status: number): string {
-  const type = isRecord(body) && typeof body['type'] === 'string' ? body['type'] : '';
-  const code = /[:/]([A-Za-z][A-Za-z0-9-]{0,63})$/.exec(type)?.[1];
-  return code ?? `http-${String(status)}`;
-}
 
 /** The registration id the provider gave, as Flie's receipt reference. */
 function registrationId(value: unknown): string | null {
