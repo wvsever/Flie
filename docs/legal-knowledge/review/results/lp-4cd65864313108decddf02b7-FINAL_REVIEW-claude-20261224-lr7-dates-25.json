@@ -1,0 +1,950 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4cd65864313108decddf02b7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-25"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T03:52:51Z",
+  "completedAt": "2026-12-24T04:05:42Z",
+  "assigned": [
+    "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06",
+    "lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef",
+    "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001",
+    "lk-451e4c8f-408d-4e62-bb30-b21ad337aef9",
+    "lk-495c081d-b365-446a-a6dc-56202c62b98a",
+    "lk-5180faa2-211f-47ae-bd05-2aec53ef85fe",
+    "lk-63dd3214-d156-4105-bd4b-2c831e95ecfb",
+    "lk-66e737ce-dd61-432f-b032-524683e3a5c8",
+    "lk-6f828473-b855-459e-934d-0da84b03b8eb",
+    "lk-73cbd1d3-1ce1-4410-849a-882886e87268",
+    "lk-77388d61-b5d9-4795-a027-cb7a1c99e457",
+    "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+    "lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90",
+    "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+    "lk-9ec43d67-7a8b-4d21-a6b8-f1e29503c47d",
+    "lk-a44e4890-285f-4c21-b672-bd07dcd46028"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06",
+      "inputSha256": "44a45c3615c014e8a02ff1f663c6c0f863a6dbe931796e291a96b99a6f90666a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date 1 July 2022 is right, but e20 quotes the footnote of art. 53, which inserted chapter 5 (green roofs) of annex 7. Points 4.2, 4.6.2 and 4.9 were inserted by art. 52 (footnote 5, already quoted as e8). The note also calls annex 7 'Art. 7'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite e8 instead of e20 and write 'annex 7' in the note; keep 2022-07-01.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e8", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Royal Decree of 4 April 2003 (entry-into-force clause; Justel refused the request)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 (own entry-into-force clauses, not archived)"
+      ],
+      "notes": "Chapter 4 of annex 7 (marker 5, art. 52) starts 1 July 2022; art. 1 and Codex art. III.5-1 are older. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "44a45c3615c014e8a02ff1f663c6c0f863a6dbe931796e291a96b99a6f90666a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to buildings that a Belgian construction company erects or extends, subject to the building application date and the annex scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef",
+      "inputSha256": "3fcca6818003b41733f35d34baf89b1a1e6e9d9a5448b03d1122119eeab41470",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date 1 January 2012 is right, but e7 is the footnote (art. 18) of the heading of section 2 after the article. Art. 77/1 was inserted by art. 17, quoted as e6.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite e6 instead of e7; keep 2012-01-01.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own entry-into-force clauses of the amending acts of 12 April 2011, 6 March 2020, 5 November 2023 and 22 December 2023, as far as relevant (Justel markers used)"
+      ],
+      "notes": "§ 6 carries only insertion marker 1; the markers 2 to 5 concern §§ 3 and 4. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "3fcca6818003b41733f35d34baf89b1a1e6e9d9a5448b03d1122119eeab41470",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as employer, within the worker category and conditions that the record states.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-5d00c73c-8c45-4903-be37-16048a905d2f": "dd5c241843ab55670f747fd6f10a46ae152be3ae07ce40207a05571b082e1db8"
+      }
+    },
+    {
+      "propositionId": "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+      "inputSha256": "ac43868b3fed372808b16459682d800aa8f1c2080aaa5e1609ddcbb419715ac8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation lists items 12 and 22 to 25 as changed from 27 September 2026, but footnote 5 also marks item 7 (payment and delivery arrangements, including environmentally friendly delivery options) and new § 1/1 (form of the harmonised notice and label). None of these contents is stated in the record, so the date 14 August 2026 stands.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add item 7 and § 1/1 to the limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7075bb4c2744bd5b5d01845",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e31d9180c5f305c5825fb75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9794f1b7686cf48995297390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b486450fa2c0652d6ea10fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b5f32578c84bcbf56762c5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Own entry-into-force clause of the amending act (Justel marker used)"],
+      "notes": "Item 8 (withdrawal function) and art. VI.44/4 start 14 August 2026; the other stated items are older. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "ac43868b3fed372808b16459682d800aa8f1c2080aaa5e1609ddcbb419715ac8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001",
+      "inputSha256": "4ec76b75d544bc87913abc108081a9862efd127a05751eb34f9c8274bd51e6bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date 1 April 2017 comes from the footnote of annex 7 (e5, royal decree of 7 December 2016, art. 93), not from annex 5/1. Annex 5/1 was inserted by the royal decree of 12 July 2012, art. 23, from 1 December 2012; points 1 and 5 carry no later marker and the decree of 2016 did not amend annex 5/1 (list of amended articles in the archived page). The coordinated version of the Interior Ministry also applies annex 5/1 to building applications from 1 December 2012. The date is thus later than necessary and wrongly suggests that the 10% exception did not exist for applications between 1 December 2012 and 31 March 2017. It does not hide the rule today. The note calls the annex 'Art. 7'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set 2012-12-01 with the insertion footnote of annex 5/1 (art. 23 of the royal decree of 12 July 2012, passage p-a1371e72711b3bb31589b2f5) and name annex 5/1, point 5, in the note.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69606f0b265720f085b50f59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Royal Decree of 4 April 2003 (entry-into-force clause; Justel refused the request)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 (own entry-into-force clauses, not archived)"
+      ],
+      "notes": "Read annex 5/1 in full in the archived page, with its footnotes.",
+      "attestation": {
+        "propositionSha256": "4ec76b75d544bc87913abc108081a9862efd127a05751eb34f9c8274bd51e6bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to buildings that a Belgian construction company erects or extends, subject to the building application date and the annex scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-451e4c8f-408d-4e62-bb30-b21ad337aef9",
+      "inputSha256": "b2c8737c3c3792a71bf5c529ea71ee718daeed061f695e56f1a26c3a3f93b145",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3483f830e4948e179052468c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04689b33130c7635a24141f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb5ee7747b6fd7a07614768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Item 2° has no later marker; the marked items of art. VI.83 are 10°, 11°, 14° and 23°. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "b2c8737c3c3792a71bf5c529ea71ee718daeed061f695e56f1a26c3a3f93b145",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-495c081d-b365-446a-a6dc-56202c62b98a",
+      "inputSha256": "f6be54706b7aceb2e26089d4bc71028a73b65f17c268067b5f1f5cb288c0df46",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-048ca0d4969ab32f1fcc952e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0466a7265e2ca8d1f77e705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb8a661d11754190c25e82f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f586e6a94b2489e48c57bbc6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Arts. VI.47 and VI.48 carry only the insertion marker of 31 May 2014. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "f6be54706b7aceb2e26089d4bc71028a73b65f17c268067b5f1f5cb288c0df46",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5180faa2-211f-47ae-bd05-2aec53ef85fe",
+      "inputSha256": "fca71e2e067ff15a3b98ffd9f481d358730833c2ead43983e9d6d15cf290f5bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b1876c51db2b1a6343d549a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8fde98792cb28d44d224b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3299c313776b34f9ddcdf3b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Art. VI.41 carries only the insertion marker of 31 May 2014. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "fca71e2e067ff15a3b98ffd9f481d358730833c2ead43983e9d6d15cf290f5bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-63dd3214-d156-4105-bd4b-2c831e95ecfb",
+      "inputSha256": "b4f2a1a4f88356214583e0fd5ecbafd9f8bfba8a959a108b4888a914fb1f61ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3483f830e4948e179052468c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04689b33130c7635a24141f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb5ee7747b6fd7a07614768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ea7fd15eeb8bcc636c91285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4ae6a57b52e31452bc441f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Items 32° and 33° and art. VI.84 have no later marker. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "b4f2a1a4f88356214583e0fd5ecbafd9f8bfba8a959a108b4888a914fb1f61ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-66e737ce-dd61-432f-b032-524683e3a5c8",
+      "inputSha256": "0bb60b5634063ecdb701ab6ee022f37eeddd5c4cb87dcece3b7e75e539794778",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b5fe2a3d0f3f6b816aad008d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-564b34bea26c0d4c84c1fc16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9204165d91d0c43a6b4d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d87a70dd73d1fadfedb1993",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313d245bffc3ef5887f2fc70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22bcd3fec80b18d410e62d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Own entry-into-force clause of the amending act (Justel marker used)"],
+      "notes": "Arts. VII.29 and VII.33 were both replaced from 9 August 2018 and carry no later marker. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "0bb60b5634063ecdb701ab6ee022f37eeddd5c4cb87dcece3b7e75e539794778",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6f828473-b855-459e-934d-0da84b03b8eb",
+      "inputSha256": "78a4bcc67fbba7b842f4f6598da03d8a783ecc9b31761ae378089051d2bf7a34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-056ba9c16d13df368665ca9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd63fd415bee3db57bd56079",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a6a89d4ad927c73525cd897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad9b191262b57aa1d0fecc9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7fd5df0b9cd636eb89d76d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d30daf3e73697471a327459f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e32052aad257e1c941c1a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d39f5014fc3ce00917f7769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a9b4fde55e8fc439d0ceef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Own entry-into-force clause of the amending act (Justel marker used)"],
+      "notes": "Annex I, art. XII.24 and art. XII.28 all start 28 September 2016 without later markers. e19 is the footnote of the next heading (art. 6), not of art. XII.24 (art. 5); same date, no edit needed. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "78a4bcc67fbba7b842f4f6598da03d8a783ecc9b31761ae378089051d2bf7a34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duties bind qualified electronic archiving services; a construction company is covered only if it runs such a service itself.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-73cbd1d3-1ce1-4410-849a-882886e87268",
+      "inputSha256": "9c914a1f730ace0f333ffa8775d43841e9facc67bba7b15c77f860fd41d73e61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date 31 March 2024 belongs to art. VI.90/1 (automatic renewal, co-owners), a different article at the end of the same passage. Arts. VI.89 and VI.90 were inserted from 31 May 2014; the only later change (art. VI.89 § 3, advisory committee, 1 January 2018) is not stated in the record. The date is almost ten years later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set 2014-05-31, citing e10 and the footnote of art. VI.90 itself; drop e9.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9633cc39458e5ac7a79f5922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Arts. VI.89 and VI.90 read in full. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "9c914a1f730ace0f333ffa8775d43841e9facc67bba7b15c77f860fd41d73e61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-77388d61-b5d9-4795-a027-cb7a1c99e457",
+      "inputSha256": "cac09115eee7e1b15cbff5798ba755c4d41f87dc623c369bbce14b793e1ce4b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3483f830e4948e179052468c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04689b33130c7635a24141f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb5ee7747b6fd7a07614768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Item 5° has no later marker. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "cac09115eee7e1b15cbff5798ba755c4d41f87dc623c369bbce14b793e1ce4b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+      "inputSha256": "77f205ab097964b7fa416e05249e31a725c996a7e53d0b3e86ea78e86852d7fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. VI.72 § 2 ends the ancillary contract without cost to the consumer 'except the costs of art. VI.70 § 2 and art. VI.71' and without prejudice to art. VII.92. The record drops both reservations. It also omits art. VI.70 § 2: the extra cost of a more expensive delivery method that the consumer chose need not be refunded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the reservations of art. VI.72 § 2 and the art. VI.70 § 2 exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05bc11984b259793d642925f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726448d68da9af4d4b143b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92adad804eed7cc165cff70c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e598df035314ef254f43f61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Art. VI.72 § 2, which the record states, was amended from 15 September 2018 (reference to art. VII.92); the 2022 changes to arts. VI.70 and VI.71 concern digital content and are not stated. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "77f205ab097964b7fa416e05249e31a725c996a7e53d0b3e86ea78e86852d7fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90",
+      "inputSha256": "ce32cf090cd2ba69eabd7233683e80849188722367afbcdead037c69087703ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3483f830e4948e179052468c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04689b33130c7635a24141f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb5ee7747b6fd7a07614768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Item 4° has no later marker. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "ce32cf090cd2ba69eabd7233683e80849188722367afbcdead037c69087703ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+      "inputSha256": "718eefd89e01f12af389f21c393324d19bec28210c54fd2481ee916e124a9240",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. VI.52 § 2 ends the ancillary contract without cost to the consumer 'except the costs of art. VI.50 § 2 and art. VI.51' and without prejudice to art. VII.92, first and second paragraphs. The record drops both reservations. It also omits art. VI.50 § 2: the extra cost of a more expensive delivery method that the consumer chose need not be refunded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the reservations of art. VI.52 § 2 and the art. VI.50 § 2 exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f586e6a94b2489e48c57bbc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6463277a21fcc0992062256b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35935908f5795cc7c1511353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04f1b9c25fbed2fedd643c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53853f18702b433692b4f396",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "Art. VI.52 § 2, which the record states, was amended from 1 April 2015 (reference to art. VII.92); the 2022 changes to arts. VI.50 and VI.51 concern digital content and are not stated. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "718eefd89e01f12af389f21c393324d19bec28210c54fd2481ee916e124a9240",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9ec43d67-7a8b-4d21-a6b8-f1e29503c47d",
+      "inputSha256": "bf91da9209f6def4dc44c4c4ec300504e435d22a1a7b911d2569d335b66a511c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The Justel marker gives 4 April 2003, which is the signature date of the amending royal decree; the same archived text shows that it was published only on 5 May 2003. The decree's own entry-into-force clause is not archived and could not be read, so the start may be some weeks later. This has no effect on projects today, since the application-date cut-offs (1995 and 1998) are in the article itself.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Verify the entry-into-force clause of the royal decree of 4 April 2003 and, until then, say in the note that the date rests on the Justel marker only.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Royal Decree of 4 April 2003 (entry-into-force clause; Justel refused the request)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 (own entry-into-force clauses, not archived)"
+      ],
+      "notes": "Art. 1 carries only the marker of the royal decree of 4 April 2003. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "bf91da9209f6def4dc44c4c4ec300504e435d22a1a7b911d2569d335b66a511c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to buildings that a Belgian construction company erects or extends, subject to the building application date and the annex scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a44e4890-285f-4c21-b672-bd07dcd46028",
+      "inputSha256": "4390cf87799506122578bca4522f2789b503578eb26c5ae0f75461118e80995f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef3e957016008f2336def534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d668bce55299532df0fab5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05bc11984b259793d642925f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 March 2014 that sets 31 May 2014 (seen only through the Justel marker and commentary)"
+      ],
+      "notes": "The marker of 9 November 2015 in art. VI.67 only repealed § 3, which the record notes; the stated wording dates from 31 May 2014. Not blind: the limitations shown in the bundle mention earlier reviewer comments on this record or its predecessor.",
+      "attestation": {
+        "propositionSha256": "4390cf87799506122578bca4522f2789b503578eb26c5ae0f75461118e80995f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company deals with a consumer, as the record states.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.3,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.0,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "notes": "Official web check: consolidated Book VI brochure of the FSMA with arts. 10 to 14 of the Act of 21 December 2013 (no contract-date transition; the King sets the start) and the Interior Ministry version of the royal decree of 7 July 1994. Justel refused automated requests."
+}
