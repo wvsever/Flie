@@ -126,7 +126,7 @@ const draftOf = (card: FacilityCard | null): Draft => ({
               </table>
             </div>
             <ul class="small">
-              @if (page.card?.otherWorkers == null) {
+              @if (page.card === null || page.card.otherWorkers === null) {
                 <li>{{ i18n.t('facilities.othersMissing') }}</li>
               }
               @if (small()) {

@@ -494,9 +494,8 @@ export default class SiteSigns extends SiteLogPage<SignPage> implements OnInit {
   protected override kept(page: SignPage): SignPage {
     return { ...page, contacts: [], rounds: [], calls: [] };
   }
-  protected override photoOwners(page: SignPage): string[] {
-    return page.rounds.map(({ id }) => `/sign-records/${id}`);
-  }
+  protected override photoOwners = (page: SignPage): string[] =>
+    page.rounds.map(({ id }) => `/sign-records/${id}`);
 
   protected lawKey(law: string): MessageKey {
     return `signs.law.${law}` as MessageKey;

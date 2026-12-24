@@ -68,7 +68,7 @@ const photo = (path: string, cookie = sam, id: string = crypto.randomUUID()): Pr
       method: 'PUT',
       headers: { cookie, 'content-type': 'image/jpeg', 'sec-fetch-site': 'same-origin' },
       body: new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array<number>(60).fill(7)]),
-    }) as Request<unknown, IncomingRequestCfProperties>,
+    }),
     workerEnv(KEYED),
   );
 const permit = (site = HARBOUR): Promise<unknown> =>

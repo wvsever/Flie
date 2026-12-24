@@ -330,9 +330,8 @@ export default class SitePollution extends SiteLogPage<PollutionPage> {
     this.merged<PollutionNotice>(this.data()?.notices, NOTICES, (eventId) => ({ eventId })),
   );
 
-  protected override photoOwners(page: PollutionPage): string[] {
-    return page.events.map(({ id }) => `/pollution-events/${id}`);
-  }
+  protected override photoOwners = (page: PollutionPage): string[] =>
+    page.events.map(({ id }) => `/pollution-events/${id}`);
 
   protected causeKey(event: PollutionEvent): MessageKey {
     return `pollution.cause.${event.cause}`;
@@ -354,9 +353,7 @@ export default class SitePollution extends SiteLogPage<PollutionPage> {
     return [
       event.place,
       event.product,
-      event.litres === null || event.litres === undefined
-        ? null
-        : this.i18n.t('pollution.about', { litres: event.litres }),
+      event.litres === null ? null : this.i18n.t('pollution.about', { litres: event.litres }),
     ]
       .filter(Boolean)
       .join(' · ');

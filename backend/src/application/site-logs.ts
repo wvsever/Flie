@@ -549,7 +549,12 @@ const needsPermit =
   async (worksiteId: string): Promise<string | null> =>
     (await deps.permits.list([worksiteId])).length === 0 ? 'no-permit' : null;
 
-export const signLogs = (deps: SignDeps) => {
+export interface SignLogs {
+  readonly contact: SiteLog<SignContact>;
+  readonly round: SiteLog<SignRound> & { readonly photos: 'sign' };
+  readonly call: SiteLog<SignCall>;
+}
+export const signLogs = (deps: SignDeps): SignLogs => {
   const shared = {
     choice: 'signRounds',
     locked: !deps.signs.keyed,
@@ -566,19 +571,24 @@ export const signLogs = (deps: SignDeps) => {
         const { workers } = await deps.store.crewRecords([workerId]);
         return workers.some(({ id, erased }) => id === workerId && !erased) ? null : 'workerId';
       },
-    } as const satisfies SiteLog<SignContact>,
+    },
     round: {
       ...shared,
       store: deps.signs.rounds,
       read: readSignRound,
       photos: 'sign',
-    } as const satisfies SiteLog<SignRound>,
-    call: { ...shared, store: deps.signs.calls, read: readSignCall } satisfies SiteLog<SignCall>,
+    },
+    call: { ...shared, store: deps.signs.calls, read: readSignCall },
   };
 };
 
 /** What removing a record of any kind needs; only rounds have photos. */
-export const anySign = (deps: SignDeps) => ({ photos: 'sign', store: deps.signs.any }) as const;
+export const anySign = (
+  deps: SignDeps,
+): { readonly photos: 'sign'; readonly store: SignStores['any'] } => ({
+  photos: 'sign',
+  store: deps.signs.any,
+});
 
 export interface SignPage extends LogPage {
   /** Years a round, call or contact is kept (Company choices). */

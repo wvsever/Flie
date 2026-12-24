@@ -107,9 +107,10 @@ describe('company choices', () => {
   });
 
   it('keeps the logs of a site off, and the years of the sign rounds with their switch', () => {
-    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
-    for (const field of ['pollutionLog', 'signRounds', 'signRoundYears', 'pumpingLog'])
-      delete older[field];
+    const added = ['pollutionLog', 'signRounds', 'signRoundYears', 'pumpingLog'];
+    const older = Object.fromEntries(
+      Object.entries(DEFAULT_CHOICES).filter(([field]) => !added.includes(field)),
+    );
     const on = { ...DEFAULT_CHOICES, signRounds: true, signRoundYears: 3, pumpingLog: true };
     expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
     for (const signRoundYears of [0, 11, 2.5, null, '5'])

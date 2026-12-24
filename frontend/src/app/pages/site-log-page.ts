@@ -58,9 +58,7 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
     return page;
   }
   /** The API paths of records at the server that a waiting photo may go to. */
-  protected photoOwners(_page: P): string[] {
-    return [];
-  }
+  protected photoOwners: (page: P) => string[] = () => [];
 
   ngOnInit(): void {
     window.addEventListener('online', this.onOnline);

@@ -2654,8 +2654,8 @@ const signDeps = async (c: Context): Promise<siteLogs.SignDeps> => ({
   signs: d1SignStores(c.env.DB, await recordSealer(c.env)),
   permits: new D1SitePermitStore(c.env.DB),
 });
-const pollutionStores = (c: Context) => d1PollutionStores(c.env.DB);
-const pumpingStores = (c: Context) => d1PumpingStores(c.env.DB);
+const pollutionStores = (c: Context): siteLogs.PollutionStores => d1PollutionStores(c.env.DB);
+const pumpingStores = (c: Context): siteLogs.PumpingStores => d1PumpingStores(c.env.DB);
 
 /** The bytes of an uploaded photo, or the refusal of a body that is too large. */
 async function photoBody(c: Context): Promise<Uint8Array | Response> {

@@ -46,7 +46,7 @@ class D1SiteLog<F extends object> implements LogStore<F> {
     this.records = new D1Records<F & LogLinks>(db, {
       table: def.table,
       type: def.type,
-      columns: { ...def.columns, ...LINKS } as RecordTable<F & LogLinks>['columns'],
+      columns: { ...def.columns, ...LINKS },
     });
   }
 
@@ -301,9 +301,9 @@ class D1SealedLog<F extends object> implements LogStore<F> {
 
   /** The facts to seal: without what stands beside them. */
   private async sealed(record: LogRecord<F>): Promise<string> {
-    const { id, worksiteId, recordedBy, version, ...fields } = record;
-    void [worksiteId, recordedBy, version];
-    return this.key().seal(SIGN_SCOPE, id, fields);
+    const beside: readonly string[] = ['id', 'worksiteId', 'recordedBy', 'version'];
+    const fields = Object.entries(record).filter(([name]) => !beside.includes(name));
+    return this.key().seal(SIGN_SCOPE, record.id, Object.fromEntries(fields));
   }
 
   async add(record: LogRecord<F>, at: string): Promise<'added' | 'duplicate'> {
