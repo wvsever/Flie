@@ -19,6 +19,7 @@ import {
 
 export const CONTRACT_CUSTOMERS = ['consumer', 'business'] as const;
 export const CONTRACTS_MAX = 1000;
+const PRICE_MAX = 10_000_000_000;
 
 export interface ContractFields {
   readonly worksiteId: string;
@@ -34,6 +35,10 @@ export interface ContractFields {
   readonly noticeMonths: number | null;
   readonly remindedOn: LocalDate | null;
   readonly endedOn: LocalDate | null;
+  /** Months one invoice covers, counted from the start; null while none is made from here. */
+  readonly billingMonths: number | null;
+  /** The price of one such period, without VAT. */
+  readonly priceCents: number | null;
 }
 export interface MaintenanceContract extends ContractFields {
   readonly id: string;
@@ -53,6 +58,10 @@ export function readContract(body: Body, today: LocalDate): Read<ContractFields>
     if (renewalMonths === null && remindedOn !== null) return refuse('remindedOn', 'not-allowed');
     if (objectBy !== null && endsOn !== null && objectBy > endsOn)
       return refuse('objectBy', 'order');
+    const billingMonths = whole(body, 'billingMonths', 1, 60);
+    const priceCents = whole(body, 'priceCents', 1, PRICE_MAX);
+    if (billingMonths !== null && priceCents === null) return refuse('priceCents', 'required');
+    if (priceCents !== null && billingMonths === null) return refuse('billingMonths', 'required');
     return {
       worksiteId: required('worksiteId', uuid(body, 'worksiteId')),
       label: required('label', text(body, 'label', 80)),
@@ -66,6 +75,8 @@ export function readContract(body: Body, today: LocalDate): Read<ContractFields>
       noticeMonths: whole(body, 'noticeMonths', 0, 24),
       remindedOn,
       endedOn: day(body, 'endedOn'),
+      billingMonths,
+      priceCents,
     };
   });
 }

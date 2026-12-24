@@ -7,14 +7,22 @@ import {
   input,
   output,
   signal,
+  untracked,
+  type OnDestroy,
+  type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { SiteRegion } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { AccountCache } from '../offline/account-cache';
+import { Outbox, type OutboxAction } from '../offline/outbox';
+import { PhotoQueue, type QueuedPhoto } from '../offline/photo-queue';
+import { refusalError } from '../offline/refusal';
 import { resizeForUpload } from '../shared/photo-resize';
 import { localToday } from '../shared/today';
+import { withWaiting, type Shown } from './site-log-rules';
 import {
   COLLECTOR_ROLES,
   PROCESSINGS,
@@ -63,11 +71,16 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'demo-disabled': 'waste.refused.demo',
 };
 
+const REMOVALS = /^\/worksites\/([^/]+)\/waste-removals$/;
+const photoPath = (removalId: string): string => `/waste-removals/${removalId}/photo`;
+
 /**
  * What waste left a site, one line per container or van load, with its receipt (BC52, ADR 0115),
  * while the company keeps the register in Flie. The office and the site's supervisor record a
  * line and fill in the receipt when it comes; the card names what is not recorded and builds the
  * register file on the device. No official form is made or sent, and nothing is refused for a gap.
+ * A new line and the photo of a receipt also work without a signal (ADR 0175): they wait on the
+ * phone, the photo until the server has its line. Changes and removals need a connection.
  */
 @Component({
   selector: 'flie-site-waste-removals',
@@ -77,6 +90,22 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
       <section class="card" aria-labelledby="waste-removals-heading">
         <h2 id="waste-removals-heading">{{ i18n.t('waste.title') }}</h2>
         <p class="small muted">{{ i18n.t('waste.hint') }}</p>
+        @if (offline()) {
+          <p class="notice small" data-offline>{{ i18n.t('siteLog.offline') }}</p>
+        }
+        @for (one of refused(); track one.id) {
+          <div class="notice notice-error small" role="alert" data-refused>
+            <p>{{ refusedText(one) }}</p>
+            <div class="row-actions">
+              <button type="button" class="btn btn-secondary" (click)="correct(one)">
+                {{ i18n.t('waste.correct') }}
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="throwAway(one)">
+                {{ i18n.t('photos.remove') }}
+              </button>
+            </div>
+          </div>
+        }
         @if (missing() > 0) {
           <p class="notice small" role="note">
             {{ i18n.t('waste.missingReceipts', { count: missing() }) }}
@@ -92,7 +121,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
         }
         <ul class="rows">
           @for (removal of removals(); track removal.id) {
-            <li class="row">
+            <li class="row" data-removal>
               <div class="row-main">
                 <span class="row-title">
                   {{ name(removal) }}
@@ -101,13 +130,16 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                   }
                 </span>
                 <span class="row-meta">{{ details(removal) }}</span>
+                @if (removal.waiting) {
+                  <span class="row-meta">{{ i18n.t('siteCondition.waiting') }}</span>
+                }
                 @if (region() === 'flanders' && empty(removal); as empty) {
                   <span class="row-meta">{{ i18n.t('waste.empty', { fields: empty }) }}</span>
                 }
                 @for (note of notes(removal); track note) {
                   <span class="row-meta">{{ i18n.t(note) }}</span>
                 }
-                @if (removal.hasPhoto) {
+                @if (removal.hasPhoto && !offline()) {
                   <a
                     class="small"
                     [href]="'/api/v1/waste-removals/' + removal.id + '/photo'"
@@ -117,39 +149,50 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     >{{ i18n.t('waste.photo') }}</a
                   >
                 }
+                @for (photo of photosOf(removal.id); track photo.id) {
+                  <p class="small" data-waiting-photo>
+                    {{ i18n.t(photo.state === 'failed' ? photoRefusal(photo) : 'photos.waiting') }}
+                    <button type="button" class="link-button" (click)="queue.remove(photo.id)">
+                      {{ i18n.t('photos.remove') }}
+                    </button>
+                  </p>
+                }
                 <label class="small">
                   {{ i18n.t(removal.hasPhoto ? 'waste.replacePhoto' : 'waste.addPhoto') }}
                   <input
                     type="file"
                     accept="image/*"
+                    [attr.data-for]="removal.id"
                     [disabled]="busy()"
                     [attr.aria-label]="i18n.t('waste.photoFor', { name: name(removal) })"
                     (change)="upload(removal, $any($event.target))"
                   />
                 </label>
               </div>
-              <div class="row-actions">
-                <button
-                  type="button"
-                  class="btn btn-secondary"
-                  [disabled]="busy()"
-                  [attr.aria-label]="i18n.t('waste.changeOne', { name: name(removal) })"
-                  (click)="edit(removal)"
-                >
-                  {{ i18n.t('waste.change') }}
-                </button>
-                @if (canManage()) {
+              @if (!removal.waiting) {
+                <div class="row-actions">
                   <button
                     type="button"
                     class="btn btn-secondary"
-                    [disabled]="busy()"
-                    [attr.aria-label]="i18n.t('waste.removeOne', { name: name(removal) })"
-                    (click)="remove(removal)"
+                    [disabled]="busy() || offline()"
+                    [attr.aria-label]="i18n.t('waste.changeOne', { name: name(removal) })"
+                    (click)="edit(removal)"
                   >
-                    {{ i18n.t('waste.remove') }}
+                    {{ i18n.t('waste.change') }}
                   </button>
-                }
-              </div>
+                  @if (canManage()) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy() || offline()"
+                      [attr.aria-label]="i18n.t('waste.removeOne', { name: name(removal) })"
+                      (click)="remove(removal)"
+                    >
+                      {{ i18n.t('waste.remove') }}
+                    </button>
+                  }
+                </div>
+              }
             </li>
           } @empty {
             <li class="small muted">{{ i18n.t('waste.none') }}</li>
@@ -330,7 +373,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
           </details>
         }
 
-        @if (canManage()) {
+        @if (canManage() && !offline()) {
           <details (toggle)="openInvoiceForm($event)">
             <summary>{{ i18n.t('waste.invoices') }}</summary>
             <p class="small muted">{{ i18n.t('waste.invoicesHint') }}</p>
@@ -429,10 +472,13 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
     }
   `,
 })
-export class SiteWasteRemovals {
+export class SiteWasteRemovals implements OnInit, OnDestroy {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  private readonly outbox = inject(Outbox);
+  protected readonly queue = inject(PhotoQueue);
+  private readonly cache = inject(AccountCache);
   readonly siteId = input.required<string>();
   readonly siteLabel = input.required<string>();
   readonly region = input<SiteRegion | null>(null);
@@ -451,7 +497,28 @@ export class SiteWasteRemovals {
     { field: 'documentKind', values: WASTE_DOCUMENTS },
   ];
   protected readonly answer = signal<Answer | null>(null);
-  protected readonly removals = computed(() => this.answer()?.removals ?? []);
+  /** Whether what is shown is what this phone kept. */
+  protected readonly offline = signal(false);
+  /** The lines this phone adds to the site. */
+  private readonly own = computed(() =>
+    this.outbox.actions().filter(({ path }) => REMOVALS.exec(path)?.[1] === this.siteId()),
+  );
+  protected readonly refused = computed(() =>
+    this.own().filter(({ state }) => state === 'rejected'),
+  );
+  /** The latest first, with those still on this phone. */
+  protected readonly removals = computed((): Shown<WasteRemoval>[] =>
+    withWaiting(
+      this.answer()?.removals ?? [],
+      [
+        ...this.outbox.confirmed().filter(({ path }) => REMOVALS.exec(path)?.[1] === this.siteId()),
+        ...this.own().filter(({ state }) => state === 'pending'),
+      ],
+      REMOVALS,
+      { id: '', name: '' },
+      () => ({ hasPhoto: false }),
+    ).sort((a, b) => b.removedOn.localeCompare(a.removedOn)),
+  );
   protected readonly missing = computed(
     () => this.removals().filter((removal) => removal.documentKind === null).length,
   );
@@ -518,10 +585,71 @@ export class SiteWasteRemovals {
   /** Kept until the line is saved or edited, so sending the same line again adds it once. */
   private sendId: string = crypto.randomUUID();
 
+  /** A refused line that is being corrected in the form; it goes once the new one is saved. */
+  private correcting: string | null = null;
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly onOnline = (): void => {
+    void this.again();
+  };
+
   constructor() {
     effect(() => {
-      void this.load(this.siteId());
+      this.siteId();
+      untracked(() => {
+        // Opened directly, for example after a restart, nothing else has read what waits here.
+        void Promise.all([this.queue.load(), this.outbox.load()])
+          .catch(() => undefined)
+          .then(() => this.again());
+      });
     });
+  }
+
+  ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+    clearTimeout(this.retryTimer);
+  }
+
+  /** Sends what waits, then reads the lines again. */
+  private async again(): Promise<void> {
+    if (this.own().some(({ state }) => state === 'pending')) await this.outbox.sync();
+    await this.load(this.siteId());
+  }
+
+  protected photosOf(removalId: string): QueuedPhoto[] {
+    return this.queue.mine().filter(({ owner }) => owner === photoPath(removalId));
+  }
+
+  protected photoRefusal({ reason }: QueuedPhoto): MessageKey {
+    return REFUSALS[reason ?? ''] ?? 'waste.refused.photo';
+  }
+
+  protected refusedText({ body, reason }: OutboxAction): string {
+    return this.i18n.t('waste.notSent', {
+      name: this.name(body as unknown as WasteRemoval),
+      reason: this.i18n.t(this.refusal(refusalError(reason))),
+    });
+  }
+
+  /** Puts a refused line back in the form. */
+  protected correct({ id, body }: OutboxAction): void {
+    this.reset();
+    const draft = this.blank();
+    const typed = body as unknown as WasteRemoval;
+    for (const field of Object.keys(draft) as DraftField[])
+      draft[field] = String(typed[field] ?? '');
+    this.draft.set(draft);
+    this.correcting = id;
+    this.formOpen.set(true);
+    document.getElementById('waste-form')?.focus();
+  }
+
+  protected async throwAway({ id }: OutboxAction): Promise<void> {
+    await this.outbox.discard(id);
+    for (const photo of this.photosOf(id)) await this.queue.remove(photo.id);
   }
 
   private blank(): Draft {
@@ -648,6 +776,7 @@ export class SiteWasteRemovals {
 
   protected reset(): void {
     this.sendId = crypto.randomUUID();
+    this.correcting = null;
     this.editing.set(null);
     this.draft.set(this.blank());
     this.formOpen.set(false);
@@ -668,22 +797,39 @@ export class SiteWasteRemovals {
     }
     const editing = this.editing();
     await this.run(async () => {
-      if (editing === null)
-        await this.api.send('POST', `/worksites/${this.siteId()}/waste-removals`, {
-          id: this.sendId,
-          ...fields,
-        });
-      else
-        await this.api.send('PUT', `/waste-removals/${editing.id}`, {
-          ...fields,
-          version: editing.version,
-        });
+      if (editing === null) return this.add(fields);
+      await this.api.send('PUT', `/waste-removals/${editing.id}`, {
+        ...fields,
+        version: editing.version,
+      });
       this.reset();
       return 'waste.saved';
     });
   }
 
-  protected async upload(removal: WasteRemoval, input: HTMLInputElement): Promise<void> {
+  /** Keeps the line on this phone first; a refusal while the person looks stays in the form. */
+  private async add(fields: Readonly<Record<string, unknown>>): Promise<MessageKey | null> {
+    const id = this.sendId;
+    await this.outbox.add(`/worksites/${this.siteId()}/waste-removals`, { ...fields, id });
+    await this.outbox.sync();
+    const left = this.outbox.actions().find((action) => action.id === id);
+    if (left?.state === 'rejected') {
+      await this.outbox.discard(id);
+      throw refusalError(left.reason);
+    }
+    if (this.correcting !== null) {
+      // The photo taken for the refused line belongs to the corrected one.
+      for (const photo of this.photosOf(this.correcting)) {
+        await this.queue.add('', photo.blob, undefined, undefined, undefined, photoPath(id));
+        await this.queue.remove(photo.id);
+      }
+      await this.outbox.discard(this.correcting);
+    }
+    this.reset();
+    return left === undefined ? 'waste.saved' : 'waste.waiting';
+  }
+
+  protected async upload(removal: Shown<WasteRemoval>, input: HTMLInputElement): Promise<void> {
     const file = input.files?.[0];
     input.value = '';
     if (file === undefined) return;
@@ -694,8 +840,23 @@ export class SiteWasteRemovals {
       } catch {
         throw new ApiError(422, 'type', 'image');
       }
-      await this.api.send('PUT', `/waste-removals/${removal.id}/photo`, image);
-      return 'waste.photoSaved';
+      // A line has one photo: the last one taken replaces one that still waits.
+      const before = this.photosOf(removal.id);
+      const added = await this.queue.add(
+        '',
+        image,
+        undefined,
+        undefined,
+        undefined,
+        photoPath(removal.id),
+      );
+      if (added === 'full') {
+        this.message.set({ text: this.i18n.t('photos.full'), error: true });
+        return null;
+      }
+      for (const photo of before) await this.queue.remove(photo.id);
+      if (!removal.waiting) await this.queue.upload(added.id);
+      return this.photosOf(removal.id).length === 0 ? 'waste.photoSaved' : null;
     });
   }
 
@@ -771,31 +932,72 @@ export class SiteWasteRemovals {
     }
   }
 
-  private async load(siteId: string): Promise<void> {
+  /** The connection often returns in steps: tries a few times more, while there is a signal. */
+  private retry(siteId: string, attempts: number): void {
+    if (attempts === 0 || !navigator.onLine) return;
+    clearTimeout(this.retryTimer);
+    this.retryTimer = setTimeout(
+      () => {
+        if (siteId === this.siteId())
+          void this.outbox.sync().then(() => this.load(siteId, attempts - 1));
+      },
+      (4 - attempts) * 3000,
+    );
+  }
+
+  /** Sends the photos of lines the server knows. */
+  private async sendPhotos(siteId: string, attempts: number): Promise<void> {
+    const known = new Set(this.answer()?.removals.map(({ id }) => photoPath(id)));
+    let sent = false;
+    for (const { id, owner, state } of this.queue.mine()) {
+      if (state !== 'waiting' || owner === undefined || !known.has(owner)) continue;
+      if (await this.queue.upload(id)) sent = true;
+      else if (this.queue.mine().some((one) => one.id === id && one.state === 'waiting')) {
+        this.retry(siteId, attempts);
+        return;
+      }
+    }
+    if (sent) await this.load(siteId, attempts);
+  }
+
+  private async load(siteId: string, attempts = 3): Promise<void> {
     try {
+      const included = this.outbox.confirmed();
       const answer = await this.api.get<Answer>(`/worksites/${siteId}/waste-removals`);
       if (siteId !== this.siteId()) return;
       this.answer.set(answer);
+      this.offline.set(false);
+      this.outbox.clearConfirmed(included);
       this.shown.emit(answer.enabled);
+      // Without the invoices: those are for the office, at a desk.
+      const { enabled, removals } = answer;
+      await this.cache.put(`waste:${siteId}`, { enabled, removals } satisfies Answer);
+      await this.sendPhotos(siteId, attempts);
     } catch (error: unknown) {
+      if (error instanceof ApiError && error.status === 0 && siteId === this.siteId()) {
+        const kept = await this.cache.get<Answer>(`waste:${siteId}`);
+        if (kept !== undefined) {
+          if (this.answer() === null) this.answer.set(kept);
+          this.offline.set(true);
+          this.shown.emit(kept.enabled);
+          this.retry(siteId, attempts);
+          return;
+        }
+      }
       // A site the person cannot read shows nothing; the page already says why.
       if (error instanceof ApiError && (error.status === 403 || error.status === 404)) return;
       this.fail(error);
     }
   }
 
+  private refusal(error: unknown): MessageKey {
+    if (!(error instanceof ApiError)) return 'error.generic';
+    return error.field === 'image'
+      ? 'waste.refused.photo'
+      : (REFUSALS[error.reason ?? ''] ?? error.messageKey());
+  }
+
   private fail(error: unknown): void {
-    const refusal =
-      error instanceof ApiError
-        ? error.field === 'image'
-          ? 'waste.refused.photo'
-          : REFUSALS[error.reason ?? '']
-        : undefined;
-    this.message.set({
-      text: this.i18n.t(
-        refusal ?? (error instanceof ApiError ? error.messageKey() : 'error.generic'),
-      ),
-      error: true,
-    });
+    this.message.set({ text: this.i18n.t(this.refusal(error)), error: true });
   }
 }

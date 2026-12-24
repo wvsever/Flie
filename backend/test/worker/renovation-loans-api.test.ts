@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
+import { recordSealer } from '../../src/worker/adapters/record-cipher';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
@@ -112,12 +113,30 @@ describe('renovation loans', () => {
     });
   });
 
+  it('keeps the day of a deposit without an invoice where the lender asks about money paid', async () => {
+    await put(loan({ depositOn: applied }));
+    expect(await json(await get())).toMatchObject({ loan: { depositOn: applied, version: 1 } });
+    expect(await json(await put(loan({ depositOn: applied })))).toMatchObject({
+      loan: { version: 1 },
+    });
+    // A record written before this day was asked.
+    const old = { lender: 'swcs', appliedOn: applied, approvedOn: null, signedOn: null };
+    const sealer = await recordSealer({ OFFICIAL_ID_KEY: KEY });
+    await env.DB.prepare('UPDATE renovation_loans SET sealed = ?')
+      .bind(await sealer?.seal('renovation_loans.sealed', QUOTATION, old))
+      .run();
+    expect(await json(await get())).toMatchObject({ loan: { ...old, depositOn: null } });
+    expect(await json(await put(loan({ version: 1 })))).toMatchObject({ loan: { version: 1 } });
+  });
+
   it('refuses what it does not know, days ahead and days out of order', async () => {
     for (const [change, field, reason] of [
       [{ lender: null }, 'lender', 'required'],
       [{ lender: 'bank' }, 'lender', 'unknown'],
       [{ appliedOn: addDays(today, 1) }, 'appliedOn', 'not-after-today'],
       [{ approvedOn: addDays(applied, -1) }, 'approvedOn', 'order'],
+      [{ depositOn: addDays(today, 1) }, 'depositOn', 'not-after-today'],
+      [{ lender: 'flw', depositOn: applied }, 'depositOn', 'not-for-lender'],
       [{ version: null }, 'version', 'required'],
     ] as const)
       expect(await reasonOf(await put(loan(change)))).toEqual([422, field, reason]);

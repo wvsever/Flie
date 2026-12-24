@@ -15,6 +15,7 @@ const INVOICE = {
   dueOn: null,
   grossCents: 100_000,
   creditedCents: 0,
+  heldCents: 0,
   sellerName: 'Company Example',
   sellerAddress: '',
   sellerVatNumber: 'BE0000000000',

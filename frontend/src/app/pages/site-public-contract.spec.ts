@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { settle } from '../testing/settle';
 import { SitePublicContractCard, type SitePublicContract } from './site-public-contract';
 
@@ -28,6 +29,7 @@ const FOUND: SitePublicContract = {
       paidOn: '2026-04-04',
     },
   ],
+  recordsEvents: true,
   subcontractors: [
     { name: 'Roofing (synthetic)', level: 1, recognition: 'recorded' },
     { name: 'Painting (synthetic)', level: 3, recognition: 'not-recorded' },
@@ -43,7 +45,7 @@ describe('SitePublicContractCard (BC25)', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SitePublicContractCard);
@@ -61,6 +63,9 @@ describe('SitePublicContractCard (BC25)', () => {
     await settle(fixture);
     expect(text()).toContain('Town (synthetic)');
     expect(text()).toContain('due by 4 Sept 2026');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('a[href="/sites/s1/public-events"]'),
+    ).not.toBeNull();
     expect(text()).toContain('Claim 1 Late');
     expect(text()).toContain('Payment due by 3 Apr 2026.');
     expect(text()).toContain('Late by (days): 1.');
@@ -90,7 +95,9 @@ describe('SitePublicContractCard (BC25)', () => {
     http.expectNone(PATH);
     fixture.componentRef.setInput('projectId', 'p1');
     fixture.detectChanges();
-    http.expectOne(PATH).flush({ contract: null, claims: [], subcontractors: [] });
+    http
+      .expectOne(PATH)
+      .flush({ contract: null, claims: [], subcontractors: [], recordsEvents: false });
     await settle(fixture);
     expect(text()).toBe('');
   });

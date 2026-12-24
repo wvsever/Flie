@@ -23,7 +23,7 @@ The papers cover Flie only, not the company's other files or tools, and say so. 
 
 The company's answers appear as typed in every language. A person's request can be typed with a name that is not in Flie; an erasure request for that person means removing or editing the line by hand.
 
-Not built: a warning on the Overview for an open request or incident, the notification form of the authority, a register for processors, and the papers for the company's customers. The Dutch and French texts need a native speaker's review.
+The Overview and the weekly office e-mail warn of an open request or incident and of changed settings ([ADR 0171](0171-open-paperwork-reminders.md)). Not built: the notification form of the authority, a register for processors, and the papers for the company's customers. The Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 

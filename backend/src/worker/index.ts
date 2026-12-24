@@ -67,6 +67,7 @@ import {
 import { recordSealer } from './adapters/record-cipher';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
+import { myCatchUpRest } from '../application/catch-up-rest';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
@@ -274,6 +275,8 @@ import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
 import * as projectAcceptances from '../application/project-acceptances';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
+import * as serviceJobs from '../application/service-jobs';
+import { D1ServiceJobStore } from './adapters/d1-service-job-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
 import type { Apprentice } from '../domain/apprentices';
@@ -1105,6 +1108,10 @@ const SITE_HANDLERS = {
   ),
   'me.time': siteRead(
     (c) => timesheets.myTimeWithWeek(c.sites, c.actor),
+    (value) => value,
+  ),
+  'me.catchUpRest': siteRead(
+    (c) => myCatchUpRest(c.sites, c.actor),
     (value) => value,
   ),
   'me.timeEvents.create': (context) =>
@@ -1969,6 +1976,7 @@ const SITE_PERMIT_HANDLERS = {
           condition: new D1SiteConditionStore(c.env.DB),
           contractChecks: new D1ContractCheckStore(c.env.DB),
           facilities: new D1SiteFacilitiesStore(c.env.DB),
+          devices: new D1InstalledDeviceStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -3274,6 +3282,55 @@ function applianceDeps(c: Context): maintainedAppliances.MaintainedApplianceDeps
   };
 }
 
+const jobDeps = (c: Context): serviceJobs.ServiceJobDeps => ({
+  ...c.sites,
+  ...afterSalesDeps(c),
+  ...applianceDeps(c),
+  jobs: new D1ServiceJobStore(c.env.DB),
+});
+
+/** What a technician reads and records on a work order (BC57, BC64, ADR 0176). */
+const SERVICE_JOB_HANDLERS = {
+  'workOrder.job.get': siteRead(
+    (c) => serviceJobs.readServiceJob(jobDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.job.visits.add': added((c, b) =>
+    serviceJobs.addJobVisit(jobDeps(c), c.actor, id(c), b),
+  ),
+  'workOrder.job.repairs.add': added((c, b) =>
+    serviceJobs.addRepair(jobDeps(c), c.actor, id(c), b),
+  ),
+  'workOrder.job.photo.get': async (c) => {
+    const result = await serviceJobs.readJobPhoto(
+      jobDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { photo, object } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+  },
+  'workOrder.job.photo.put': async (c) => {
+    const upload = await photoUpload(c);
+    if (upload instanceof Response) return upload;
+    const result = await serviceJobs.addJobPhoto(jobDeps(c), c.actor, id(c), {
+      photoId: c.params['photoId'] ?? '',
+      ...upload,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'afterSalesRepair.remove': siteRead(
+    (c) => serviceJobs.removeRepair(jobDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'maintainedAppliance.order.link': siteRead(
+    (c) => serviceJobs.linkApplianceOrder(jobDeps(c), c.actor, id(c), c.params['orderId'] ?? ''),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 const MAINTENANCE_HANDLERS = {
   'maintainedAppliances.list': siteRead(
     (c) => maintainedAppliances.listAppliances(applianceDeps(c), c.actor),
@@ -3756,6 +3813,10 @@ const OFFICE_MONEY_HANDLERS = {
     (c) => quotationFollowUps.listFollowUps(followUpDeps(c), c.actor),
     (value) => value,
   ),
+  'quotationRevision.followUp.get': siteRead(
+    (c) => quotationFollowUps.getFollowUp(followUpDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'quotationRevision.followUp': siteMutation((c, b) =>
     quotationFollowUps.saveFollowUp(followUpDeps(c), c.actor, id(c), b),
   ),
@@ -3810,7 +3871,15 @@ const OFFICE_MONEY_HANDLERS = {
   'officeReminders.read': siteRead(
     async (c) =>
       readOfficeReminders(
-        { ...(await inspectionVisitDeps(c)), officeReminders: new D1OfficeReminderStore(c.env.DB) },
+        {
+          ...(await inspectionVisitDeps(c)),
+          officeReminders: new D1OfficeReminderStore(c.env.DB),
+          paperworkSources: {
+            retention: c.sites.retention,
+            photos: c.sites.photos,
+            services: connectedServices(c.env, providersOffered(c).length > 0),
+          },
+        },
         c.actor,
       ),
     (value) => value,
@@ -3904,6 +3973,7 @@ function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
     contracts: new D1PublicContractStore(c.env.DB),
     chain: new D1ChainStore(c.env.DB),
     recognitions: new D1RecognitionStore(c.env.DB),
+    choices: c.sites.choices,
     store: c.sites.store,
     clock: c.sites.clock,
     companyTimeZone: c.sites.companyTimeZone,
@@ -3946,6 +4016,13 @@ const PUBLIC_CONTRACT_HANDLERS = {
   'worksite.publicContract.get': siteRead(
     (c) => publicContracts.getSitePublicContract(publicContractDeps(c), c.actor, id(c)),
     (value) => value,
+  ),
+  'worksite.publicEvents.get': siteRead(
+    (c) => publicContracts.getSitePublicEvents(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.publicEvents.add': added((c, b) =>
+    publicContracts.recordSiteEvent(publicContractDeps(c), c.actor, id(c), b),
   ),
   'publicClaim.save': siteMutation((c, b) =>
     publicContracts.savePublicClaim(publicContractDeps(c), c.actor, id(c), b),
@@ -4159,6 +4236,18 @@ const PAY_RECORD_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** What the installation is connected to, as the privacy papers list it: never a name or a secret. */
+function connectedServices(env: Env, signIn: boolean): Readonly<Record<string, boolean>> {
+  return {
+    photos: env.FILES !== undefined || env.FILES_KV !== undefined,
+    mail: mailSender(env) !== null,
+    signIn,
+    attendance: env.CIAO_ADAPTER === 'enabled',
+    catena: env.CATENA_ADAPTER === 'enabled',
+    billRetainment: env.BILLRETAINMENT_ADAPTER === 'enabled',
+  };
+}
+
 /** The drafts of the company's privacy papers and its log of requests and incidents (ADR 0119). */
 function privacyPapersDeps(c: Context): privacyPapers.PrivacyPapersDeps {
   return {
@@ -4166,14 +4255,7 @@ function privacyPapersDeps(c: Context): privacyPapers.PrivacyPapersDeps {
     choices: new D1CompanyChoicesStore(c.env.DB),
     retention: c.sites.retention,
     photos: c.sites.photos,
-    services: {
-      photos: c.env.FILES !== undefined || c.env.FILES_KV !== undefined,
-      mail: mailSender(c.env) !== null,
-      signIn: providersOffered(c).length > 0,
-      attendance: c.env.CIAO_ADAPTER === 'enabled',
-      catena: c.env.CATENA_ADAPTER === 'enabled',
-      billRetainment: c.env.BILLRETAINMENT_ADAPTER === 'enabled',
-    },
+    services: connectedServices(c.env, providersOffered(c).length > 0),
     clock: c.sites.clock,
   };
 }
@@ -5598,6 +5680,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WASTE_REMOVAL_HANDLERS,
   ...ACCIDENT_HANDLERS,
   ...MAINTENANCE_HANDLERS,
+  ...SERVICE_JOB_HANDLERS,
   ...ENERGY_EVIDENCE_HANDLERS,
   ...INSTALLED_DEVICE_HANDLERS,
   ...VEHICLE_LETTER_HANDLERS,
@@ -6083,7 +6166,15 @@ export default {
       paperReminders.run === 'done' ? paperReminders.sent + paperReminders.failed : 0;
     const officeMail = await sendOfficeMail({
       choices: nightlySites.choices,
-      log: new D1OfficeMailLog(env.DB),
+      paperworkSources: {
+        retention: nightlySites.retention,
+        photos: nightlySites.photos,
+        services: connectedServices(
+          env,
+          demo !== 'misconfigured' && signInProviders(env).offered.length > 0,
+        ),
+      },
+      log: new D1OfficeMailLog(env.DB, new D1InspectionVisitStore(env.DB, await recordSealer(env))),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),
       clock: deps.clock,

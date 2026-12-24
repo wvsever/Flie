@@ -21,7 +21,7 @@ import { localToday } from '../shared/today';
 import { withWaiting, type LogPage, type LogRecord, type Shown } from './site-log-rules';
 
 /**
- * What the pages about a site's logs share (BC84, BC87, BC88): the site as read last, also without
+ * What the pages about a site's logs share (BC43, BC84, BC87, BC88): the site as read last, also without
  * a signal; additions that wait in the phone's outbox and arrive once; and photos that follow the
  * record they belong to. Changes and removals need a connection.
  */
@@ -31,14 +31,14 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
   protected readonly outbox = inject(Outbox);
   protected readonly api = inject(Api);
   protected readonly session = inject(Session);
-  private readonly queue = inject(PhotoQueue);
+  protected readonly queue = inject(PhotoQueue);
   private readonly cache = inject(AccountCache);
   private readonly company = inject(CompanyProfile);
 
   /** Bound from the route parameter. */
   readonly id = input.required<string>();
 
-  protected abstract readonly part: 'pollution' | 'signs' | 'pumping';
+  protected abstract readonly part: 'pollution' | 'signs' | 'pumping' | 'public-events' | 'job';
   /** The paths this page adds to, each with the id it belongs to as its first group. */
   protected abstract readonly paths: readonly RegExp[];
 
@@ -57,12 +57,20 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
   protected kept(page: P): P {
     return page;
   }
+  /** Where the page is read, and the name the phone keeps it under. */
+  protected source(): { readonly path: string; readonly name: string } {
+    return {
+      path: `/worksites/${this.id()}/${this.part}`,
+      name: `site-log:${this.part}:${this.id()}`,
+    };
+  }
   /** The API paths of records at the server that a waiting photo may go to. */
   protected photoOwners: (page: P) => string[] = () => [];
 
   ngOnInit(): void {
     window.addEventListener('online', this.onOnline);
-    void this.queue.load().then(() => {
+    // Opened directly, for example after a restart, nothing else has read what waits here.
+    void Promise.all([this.queue.load(), this.outbox.load()]).then(() => {
       this.again();
     });
   }
@@ -100,7 +108,7 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
   }
 
   /** Stored records with those still on this phone. */
-  protected merged<T extends LogRecord>(
+  protected merged<T extends { readonly id: string }>(
     stored: readonly T[] | undefined,
     path: RegExp,
     extra: (parentId: string) => Partial<T> = () => ({}),
@@ -161,14 +169,14 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
   }
 
   private async load(attempts = 3): Promise<void> {
-    const key = `site-log:${this.part}:${this.id()}`;
+    const { path, name } = this.source();
     const included = this.outbox.confirmed();
     let page: P;
     try {
-      page = await this.api.get<P>(`/worksites/${this.id()}/${this.part}`);
+      page = await this.api.get<P>(path);
     } catch (error: unknown) {
       if (error instanceof ApiError && error.status !== 0) throw error;
-      const cached = await this.cache.get<P>(key);
+      const cached = await this.cache.get<P>(name);
       if (cached !== undefined && this.data() === null) this.data.set(cached);
       this.offline.set(true);
       return;
@@ -176,7 +184,7 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
     this.data.set(page);
     this.offline.set(false);
     this.outbox.clearConfirmed(included);
-    await this.cache.put(key, this.kept(page));
+    await this.cache.put(name, this.kept(page));
     const photos = await this.sendPhotos(page);
     if (photos === 'sent') await this.load(attempts);
     else if (photos === 'retry' && attempts > 0) {

@@ -49,7 +49,7 @@ const CALL = {
   template: `
     <div class="page">
       <flie-site-log-head
-        title="signs.title"
+        heading="signs.title"
         hint="signs.hint"
         [siteId]="id()"
         [page]="data()"

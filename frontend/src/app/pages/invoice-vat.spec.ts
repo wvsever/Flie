@@ -75,7 +75,7 @@ describe('InvoiceVat (BC10, ADR 0165)', () => {
     page.confirm().click();
     expect(page.sent).toEqual([
       {
-        rulesVersion: 1,
+        rulesVersion: 2,
         lines: [
           { lineId: 'l1', treatment: 'renovation', taxCodeId: 't6' },
           { lineId: 'l2', treatment: 'normal', taxCodeId: 't21' },
@@ -98,7 +98,7 @@ describe('InvoiceVat (BC10, ADR 0165)', () => {
     await page.enter('vat-customer', 'other');
     await page.enter('vat-job', 'special');
     await page.enter('vat-work', 'works');
-    // Rules that were not read suggest nothing.
+    // Which building it is comes first.
     expect(page.reason('l1')).not.toContain('Suggested');
     expect(page.control('vat-treatment-l1').value).toBe('');
     await page.enter('vat-treatment-l1', 'normal');
@@ -108,10 +108,30 @@ describe('InvoiceVat (BC10, ADR 0165)', () => {
     expect(page.confirm().disabled).toBe(true);
   });
 
+  it('suggests 12% for a new home let for social housing, and names what the office owes', async () => {
+    const page = await render(invoice(), [...CODES, code('t12', '12%', 1200)]);
+    await page.enter('vat-customer', 'end-user');
+    await page.enter('vat-job', 'special');
+    await page.enter('vat-work', 'works');
+    expect(page.element.querySelector('#vat-use')).toBeNull();
+    await page.enter('vat-special', 'letting');
+    expect(page.element.querySelector('#vat-special-help')?.textContent).toContain('fifteenth');
+    await page.enter('vat-use', 'private');
+    expect(page.control('vat-treatment-l1').value).toBe('');
+    expect(page.element.querySelector('#vat-year')).not.toBeNull();
+    page.control('vat-not-occupied').click();
+    await page.enter('vat-work', 'works');
+    expect(page.element.querySelector('#vat-year')).toBeNull();
+    expect(page.control('vat-treatment-l1').value).toBe('social-letting');
+    expect(page.control('vat-code-l1').value).toBe('t12');
+    expect(page.element.querySelector('[data-vat-letting]')?.textContent).toContain('110/1');
+  });
+
   it('starts from what was confirmed before', async () => {
     const page = await render(invoice({}, RENOVATION));
     expect(page.control('vat-customer').value).toBe('end-user');
-    expect(page.control('vat-job').value).toBe('existing-home');
+    // An old care building is confirmed as the same treatment, so this is asked again.
+    expect(page.control('vat-job').value).toBe('');
     expect(page.control('vat-treatment-l1').value).toBe('renovation');
     expect(page.element.querySelector('[data-vat-confirmed]')?.textContent).toContain(
       '6%, home of at least ten years, confirmed on',

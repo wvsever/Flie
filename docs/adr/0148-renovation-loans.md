@@ -32,7 +32,7 @@ Not checked by a specialist.
 ## Limits
 
 - Invoices and shifts are those of the whole project, so a project with several quotations can warn about another one's.
-- A deposit paid without an invoice is not seen.
+- A deposit without an invoice is seen only once the office types its day (see the amendment).
 - A customer without a customer account is not erased in Flie; the Remove button is then the way.
 - Whether a contract "only if the loan is granted" counts is not settled. The Flemish decree of 12 December 2025 was not read. No Brussels or German-speaking rules were found.
 - The three years are a choice of the agent. No law read sets a period.
@@ -42,3 +42,7 @@ Not checked by a specialist.
 
 - **Keeping the lender readable to filter on.** Rejected: that alone tells who borrows.
 - **Blocking acceptance.** Rejected: the customer and the lender decide.
+
+## Amendment: a deposit without an invoice (24 December 2026)
+
+Chosen by the agent. For the SWCS and an unknown lender the record holds a fourth day: that of a deposit received without an invoice (`depositOn`). Flie names it when it falls before the application and, for the SWCS, before the loan is signed. The SWCS rules want nothing paid to the contractor, and its page wants no deposit before the signature. The texts read for the Housing Fund and Flanders do not mention a deposit, so the day is not asked there and the server refuses it (`not-for-lender`). It is encrypted, exported and deleted with the rest of the record; an amount is never asked. A record made earlier reads as having no such day, so no migration is needed.

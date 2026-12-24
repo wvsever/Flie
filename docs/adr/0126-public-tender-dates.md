@@ -27,7 +27,7 @@ A contractor that prices public works must report errors, answer a price questio
 
 ## Not in this slice
 
-Special sectors and defence; a claim for annulment or damages; the ground for an extension of the submission date; reminders by e-mail; an own debt check of the company. No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
+Special sectors and defence; a claim for annulment or damages; the ground for an extension of the submission date; an own debt check of the company. The weekly office e-mail counts the dates since [ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections). No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 

@@ -46,7 +46,7 @@ type NoticeDraft = Readonly<typeof NOTICE>;
   template: `
     <div class="page">
       <flie-site-log-head
-        title="pollution.title"
+        heading="pollution.title"
         hint="pollution.hint"
         [siteId]="id()"
         [page]="data()"

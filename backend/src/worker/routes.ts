@@ -55,6 +55,8 @@ export type RouteId =
   | 'project.publicAdvance.remove'
   | 'worksite.worksDeclarations.get'
   | 'worksite.publicContract.get'
+  | 'worksite.publicEvents.get'
+  | 'worksite.publicEvents.add'
   | 'project.publicEvents.list'
   | 'publicEvent.save'
   | 'publicEvent.remove'
@@ -165,6 +167,12 @@ export type RouteId =
   | 'afterSalesPhoto.get'
   | 'afterSalesPhoto.put'
   | 'afterSalesPhoto.remove'
+  | 'afterSalesRepair.remove'
+  | 'workOrder.job.get'
+  | 'workOrder.job.visits.add'
+  | 'workOrder.job.repairs.add'
+  | 'workOrder.job.photo.get'
+  | 'workOrder.job.photo.put'
   | 'heldAmounts.list'
   | 'heldAmounts.add'
   | 'heldAmount.update'
@@ -215,6 +223,7 @@ export type RouteId =
   | 'maintainedAppliance.update'
   | 'maintainedAppliance.remove'
   | 'maintainedAppliance.visits.add'
+  | 'maintainedAppliance.order.link'
   | 'applianceVisit.report'
   | 'applianceVisit.remove'
   | 'project.energyEvidence.read'
@@ -342,6 +351,7 @@ export type RouteId =
   | 'me.day'
   | 'siteLabels.list'
   | 'me.time'
+  | 'me.catchUpRest'
   | 'me.timeEvents.create'
   | 'me.timeEvent.linkSite'
   | 'timesheets.list'
@@ -602,6 +612,7 @@ export type RouteId =
   | 'tenders.list'
   | 'quotationFollowUps.list'
   | 'quotationRevision.followUp'
+  | 'quotationRevision.followUp.get'
   | 'quotation.tender.get'
   | 'quotation.tender.save'
   | 'quotation.tender.remove'
@@ -987,6 +998,15 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'afterSalesPhoto.remove',
     },
   },
+  { path: '/after-sales-repairs/:id', methods: { DELETE: 'afterSalesRepair.remove' } },
+  // The technician's side of a complaint or an appliance in service (ADR 0176).
+  { path: '/work-orders/:id/job', methods: { GET: 'workOrder.job.get' } },
+  { path: '/work-orders/:id/job/visits', methods: { POST: 'workOrder.job.visits.add' } },
+  { path: '/work-orders/:id/job/repairs', methods: { POST: 'workOrder.job.repairs.add' } },
+  {
+    path: '/work-orders/:id/job/photos/:photoId',
+    methods: { GET: 'workOrder.job.photo.get', PUT: 'workOrder.job.photo.put' },
+  },
   { path: '/held-amounts', methods: { GET: 'heldAmounts.list', POST: 'heldAmounts.add' } },
   {
     path: '/held-amounts/:id',
@@ -1048,6 +1068,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/maintained-appliances/:id/visits',
     methods: { POST: 'maintainedAppliance.visits.add' },
+  },
+  {
+    path: '/maintained-appliances/:id/work-orders/:orderId',
+    methods: { PUT: 'maintainedAppliance.order.link' },
   },
   { path: '/appliance-visits/:id', methods: { DELETE: 'applianceVisit.remove' } },
   { path: '/appliance-visits/:id/report', methods: { PUT: 'applianceVisit.report' } },
@@ -1274,6 +1298,10 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/worksites/:id/works-declarations', methods: { GET: 'worksite.worksDeclarations.get' } },
   { path: '/worksites/:id/public-contract', methods: { GET: 'worksite.publicContract.get' } },
+  {
+    path: '/worksites/:id/public-events',
+    methods: { GET: 'worksite.publicEvents.get', POST: 'worksite.publicEvents.add' },
+  },
   // Contractor recognitions (BC31, ADR 0083).
   { path: '/projects/:id/recognitions', methods: { GET: 'project.recognitions.list' } },
   {
@@ -1491,7 +1519,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/quotation-revisions/:id/state', methods: { PUT: 'quotationRevision.move' } },
   // Following up a quotation without an answer (BC69, ADR 0134).
   { path: '/quotation-follow-ups', methods: { GET: 'quotationFollowUps.list' } },
-  { path: '/quotation-revisions/:id/follow-up', methods: { PUT: 'quotationRevision.followUp' } },
+  {
+    path: '/quotation-revisions/:id/follow-up',
+    methods: { GET: 'quotationRevision.followUp.get', PUT: 'quotationRevision.followUp' },
+  },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.
   { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
   {
@@ -1541,6 +1572,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
+  { path: '/me/catch-up-rest', methods: { GET: 'me.catchUpRest' } },
   { path: '/me/time-events', methods: { POST: 'me.timeEvents.create' } },
   { path: '/me/time-events/:id/site', methods: { POST: 'me.timeEvent.linkSite' } },
   { path: '/timesheets', methods: { GET: 'timesheets.list' } },

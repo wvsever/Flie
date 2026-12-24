@@ -15,6 +15,8 @@ export interface ProductSheet {
   readonly sheetOn: string | null;
   readonly sheetLanguage: SheetLanguage | null;
   readonly hasFile: boolean;
+  /** When its PDF was stored; absent from an older server. */
+  readonly fileStoredAt?: string | null;
 }
 export interface HazardousProduct extends ProductSheet {
   readonly supplier: string | null;

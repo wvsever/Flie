@@ -23,6 +23,16 @@ export interface HeldFields {
   readonly reference: string | null;
   readonly heldOn: string | null;
   readonly endsOn: string | null;
+  readonly invoiceId: string | null;
+  readonly supplierInvoiceId: string | null;
+}
+/** An invoice money can be held back from: ours to a customer, or a subcontractor's to us. */
+export interface HeldDocument {
+  readonly id: string;
+  readonly side: Side;
+  /** Null while nobody linked a subcontractor's invoice to a project. */
+  readonly projectId: string | null;
+  readonly label: string;
 }
 export interface Release {
   readonly id: string;
@@ -38,6 +48,7 @@ export interface HeldAmount extends HeldFields {
   readonly projectLabel: string;
   readonly provisionalOn: string | null;
   readonly finalOn: string | null;
+  readonly invoiceNumber: string | null;
   readonly releases: readonly Release[];
 }
 

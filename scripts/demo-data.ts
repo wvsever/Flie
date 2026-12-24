@@ -1445,6 +1445,27 @@ async function projectCertificates(): Promise<void> {
  * (BC31, ADR 0083), for which the company's recorded class 2 is too low, and its chain has a third
  * level. No site is linked, so nothing is planned there.
  */
+/**
+ * The school is public works too, and yesterday its supervisor recorded an oral order on site
+ * (BC43, ADR 0097): the office still has to confirm it in writing.
+ */
+async function schoolOrder(): Promise<void> {
+  await api('admin', 'PUT', `/projects/${projectIds.school}/public-contract`, {
+    version: 0,
+    authority: text.town,
+    guaranteeBasisPoints: 500,
+    warrantyMonths: 12,
+    processingDays: 30,
+  });
+  await api('sup2', 'POST', `/worksites/${siteIds.leuven}/public-events`, {
+    id: randomUUID(),
+    kind: 'oral-order',
+    occurredOn: addDays(today, -1),
+    occurredAt: '15:30',
+    description: text.publicEvents.school,
+  });
+}
+
 async function publicContract(): Promise<void> {
   const project = projectIds.townHall;
   const party = async (body: Record<string, unknown>): Promise<string> =>
@@ -3037,6 +3058,8 @@ async function companyChoices(): Promise<{
     workerVehiclePapers: true,
     // And workers open the safety data sheets of their sites of today (BC49).
     workerProductSheets: true,
+    // And a technician notes the visit on the work order of an appliance or a complaint (BC57, BC64).
+    workerServiceJobs: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.
@@ -3064,6 +3087,10 @@ async function companyChoices(): Promise<{
     // signs stay off: they are kept encrypted, and the public demo has no key (ADR 0151).
     pollutionLog: true,
     pumpingLog: true,
+    // What supervisors record on site on public works; on in the demo only (ADR 0097).
+    publicSiteEvents: true,
+    // A worker's own catch-up rest on Today; on in the demo only (ADR 0044).
+    workerCatchUp: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
     // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).
@@ -4611,10 +4638,11 @@ async function equipmentRegister(): Promise<number> {
 /**
  * Appliances in service (BC57, ADR 0116): a gas boiler at Mechelen, in Flanders, serviced and not
  * yet reported, and a heat pump whose CO2 equivalent nobody typed, so its leak checks stay
- * unknown, with a top-up whose reason is missing. All invented.
+ * unknown, with a top-up whose reason is missing. A work order for a worker of the site is linked to
+ * the heat pump, so that worker sees the technician's screen (ADR 0176). All invented.
  */
 async function appliances(): Promise<number> {
-  const add = async (appliance: object, visit: object): Promise<void> => {
+  const add = async (appliance: object, visit: object): Promise<string> => {
     const id = randomUUID();
     await api('admin', 'POST', '/maintained-appliances', {
       id,
@@ -4626,6 +4654,7 @@ async function appliances(): Promise<number> {
       companyNumber: 'SYNTH-COMPANY-1',
       ...visit,
     });
+    return id;
   };
   await add(
     {
@@ -4638,7 +4667,7 @@ async function appliances(): Promise<number> {
     },
     { kind: 'full-service', doneOn: addDays(today, -12), reference: 'SYNTH-CERT-0001' },
   );
-  await add(
+  const heatPump = await add(
     {
       kind: 'heat-pump',
       label: text.maintenance.heatPump,
@@ -4654,6 +4683,21 @@ async function appliances(): Promise<number> {
       gasOrigin: 'new',
     },
   );
+  let date = today;
+  while (!isWorkday(date)) date = addDays(date, -1);
+  const { workOrder } = await api<{ workOrder: { id: string; version: number } }>(
+    'admin',
+    'POST',
+    `/worksites/${siteIds.mechelen}/work-orders`,
+    { id: randomUUID(), title: text.maintenance.job, description: '', plannedOn: date },
+  );
+  await api('admin', 'POST', `/work-orders/${workOrder.id}/actions`, {
+    mutationId: randomUUID(),
+    action: 'assign',
+    version: workOrder.version,
+    workerId: workerOf('e4'),
+  });
+  await api('admin', 'PUT', `/maintained-appliances/${heatPump}/work-orders/${workOrder.id}`);
   return (await api<{ appliances: unknown[] }>('admin', 'GET', '/maintained-appliances')).appliances
     .length;
 }
@@ -4746,6 +4790,28 @@ async function afterHandover(): Promise<number> {
     renewalMonths: 12,
     objectBy: addDays(today, 34),
     noticeMonths: 2,
+    billingMonths: 3,
+    priceCents: 18_000,
+  });
+  // Five hundred euro the customer holds on an invoice (BC68, ADR 0172).
+  const { invoices: issued } = await api<{
+    invoices: { id: string; billToName: string; creditedCents: number }[];
+  }>('admin', 'GET', '/customer-payments');
+  const heldOn = issued.find(
+    (invoice) => invoice.creditedCents === 0 && invoice.billToName === text.customer,
+  );
+  if (heldOn === undefined) throw new Error('no issued invoice to hold money on');
+  await api('admin', 'POST', '/held-amounts', {
+    id: randomUUID(),
+    projectId: projectIds.house,
+    side: 'ours',
+    party: text.customer,
+    form: 'money',
+    amountCents: 50_000,
+    rule: 'contract',
+    condition: text.afterHandover.reservation,
+    invoiceId: heldOn.id,
+    heldOn: addDays(today, -18),
   });
   const reminders = await api<{
     ending: { guarantees: unknown[] };
@@ -6286,6 +6352,7 @@ async function main(): Promise<void> {
     const paid = await counterpartyPayments();
     const received = await supplierInvoices();
     const choices = await companyChoices();
+    await schoolOrder();
     await payRecords();
     await privacyPapers();
     const partTimeLate = await partTimeWork();
@@ -6696,8 +6763,8 @@ async function main(): Promise<void> {
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['two appliances in service, one with an unknown leak check', maintained === 2],
       [
-        'a guarantee ending, an open complaint, a deposit and a contract that renews',
-        handedOver === 4,
+        'a guarantee ending, an open complaint, a deposit, money held on an invoice and a contract that renews',
+        handedOver === 5,
       ],
       ['a file about a subcontractor who did not finish, with its term', noticed],
       ['energy evidence of the flats, linked to a delivery', energyKept],

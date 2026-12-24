@@ -39,6 +39,18 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
   trainings: ['training_attendance'],
 };
 
+/** Fixed table names from above; each check stops at the first row. */
+export const PRIVACY_HOLDS = `SELECT ${Object.entries(HOLDS)
+  .map(
+    ([name, tables]) =>
+      `(${tables.map((from) => `EXISTS (SELECT 1 FROM ${from})`).join(' OR ')}) AS ${name}`,
+  )
+  .join(',\n')}`;
+export const readHolds = (
+  row: Readonly<Record<string, number>> | null | undefined,
+): Readonly<Record<string, boolean>> =>
+  Object.fromEntries(Object.keys(HOLDS).map((name) => [name, row?.[name] === 1]));
+
 interface Row {
   answers: string;
   draft_settings: string | null;
@@ -58,19 +70,7 @@ export class D1PrivacyPapersStore implements PrivacyPapersStore {
   ) {}
 
   async holds(): Promise<Readonly<Record<string, boolean>>> {
-    const names = Object.keys(HOLDS);
-    // Fixed table names from above; each check stops at the first row.
-    const row = await this.db
-      .prepare(
-        `SELECT ${names
-          .map(
-            (name) =>
-              `(${(HOLDS[name] ?? []).map((from) => `EXISTS (SELECT 1 FROM ${from})`).join(' OR ')}) AS ${name}`,
-          )
-          .join(',\n')}`,
-      )
-      .first<Record<string, number>>();
-    return Object.fromEntries(names.map((name) => [name, row?.[name] === 1]));
+    return readHolds(await this.db.prepare(PRIVACY_HOLDS).first<Record<string, number>>());
   }
 
   async get(): Promise<StoredPapers | null> {

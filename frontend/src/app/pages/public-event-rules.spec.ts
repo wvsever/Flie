@@ -14,6 +14,7 @@ const event = (over: Partial<PublicEvent>): PublicEvent => ({
   answerBy: null,
   sentOn: null,
   figuresSentOn: null,
+  siteLabel: null,
   version: 1,
   ...over,
 });
