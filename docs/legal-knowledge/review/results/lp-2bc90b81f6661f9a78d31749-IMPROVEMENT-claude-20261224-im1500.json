@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2bc90b81f6661f9a78d31749",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-im1500"
+  },
+  "baseCommit": "597ca4b4bdedf3394b7bdbd9aac1474ab0879843",
+  "startedAt": "2026-12-24T13:54:00Z",
+  "completedAt": "2026-12-24T15:42:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": ["lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2"],
+  "items": [
+    {
+      "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+      "inputSha256": "f582937d5997a533e3cf09c2c7a796a44c9f85c0632ebb5b310ee63adf235cc2",
+      "outputSha256": "b75429c5da08525210173b16d82407d36cf0a428919a239449f99a71d5909b10",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that article 29(3) does not speak of a copy of the label elements and that its fit with point 5.3 is UNKNOWN. The archived consolidation answers this. Article 29(3) refers to Annex II, Part 5, and Part 5 (p-405745b0e3832d4c8d0ce39b) says that ready-mixed cement and concrete in the wet state are accompanied by a copy of the label elements in accordance with article 17. It also has rules for fuel at filling stations. The UNKNOWN is therefore not justified, and it hides the case that matters most in construction: unpackaged wet concrete. The rule itself, point 5.2, and the conditions taken from point 5.3 are correct.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the limitation. Quote article 29(3) and Annex II, Part 5, and state that the copy meant in point 5.3 is, for ready-mixed cement and concrete in the wet state offered to the public, the copy required by Part 5. Refer to lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d. Do not claim more than article 29(3) covers: it speaks of supply to the public without packaging.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The limitation is replaced. A condition now states Article 29(3) and, for ready-mixed cement and concrete in the wet state, the copy of the label elements required by Annex II, Part 5, both quoted. The limitations refer to lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d and claim nothing beyond supply to the public without packaging.",
+          "resolutionEvidence": ["p-9c820443c607e016e306e9c1", "p-405745b0e3832d4c8d0ce39b"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "The amending regulation signed on 25 November 2026 (PE-CONS 48/1/26 REV 1, Annex I, point 11) replaces Annex II, Part 5. For fuel supplied at a filling station the UFI will then not need to be given; the copy for wet concrete stays. It is to apply 18 months after entry into force. Its publication was not confirmed and it is not archived, so it changes nothing in the record today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Archive the act once it is published, then mention the coming exception for filling stations.",
+          "resolutionNote": "Not added to the record: the amending act is not archived and its publication is not confirmed. The finding stays open until the published act is archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-405745b0e3832d4c8d0ce39b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Earlier wordings of Annex VIII (Regulations (EU) 2017/542, 2020/11 and 2020/1677): not read; the record discloses this.",
+        "Regulation amending Regulation (EC) No 1272/2008, signed 25 November 2026 (PE-CONS 48/1/26 REV 1): only the Council text was read; not archived, and publication was not confirmed."
+      ],
+      "notes": "Article 29(3) and Annex II, Part 5, were read in the archived consolidation before the change. The rule itself is unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-49cd2372-0db5-4204-be96-280550d861d5; record valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-49cd2372-0db5-4204-be96-280550d861d5; record valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-5aa8422a-2c76-4304-b86a-ab9766e1ac36; record valid"
+    }
+  ],
+  "notes": "Correction by a session that wrote this revision and may not review it."
+}
