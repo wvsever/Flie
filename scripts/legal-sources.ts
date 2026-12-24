@@ -13413,6 +13413,52 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '23a7c9fdc26d3f9132b4077659c66bb58b3d1051ec4b0bceed1ab7c59b693da7',
   },
+  {
+    id: 'royal-decree-1974-04-18-recopy-2026-12',
+    title:
+      'Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1974/04/18/1974041801/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2558cf8476e0f90a74a0e55433a0134021b7842e9a88e16061d3e3f51a3971b6',
+    recopyOf: 'royal-decree-1974-04-18',
+  },
+  {
+    id: 'royal-decree-2025-01-07-recopy-2026-12',
+    title:
+      'Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/01/07/2024206073/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '96dfd42772e413ab73462fd61bafec87420215df829d5719601f78e288dc6a33',
+    recopyOf: 'royal-decree-2025-01-07',
+  },
+  {
+    id: 'subsistence-funds-act-1958-01-07',
+    title:
+      'Act of 7 January 1958 on subsistence funds, NUMAC 1958010703, Dutch Justel consolidated text: arts. 1 to 25, updated to 10 November 2022',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1958/01/07/1958010703/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '789308e62ddcc8e464c4f56cad7f618a6c7e02d5983e9e07888216f1303ef536',
+  },
+  {
+    id: 'flemish-language-decree-1973-07-19',
+    title:
+      'Flemish decree of 19 July 1973 on the use of languages between employers and employees and in company documents required by law, Codex document 1000236, annotated: arts. 1 to 16',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?id=1000236&geannoteerd=true&print=false',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1ab038afe28f51967d3880bb4f9d60a347e0f0c40e0f358f15cc9d083718ac21',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
