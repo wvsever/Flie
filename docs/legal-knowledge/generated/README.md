@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1386. Passage ranges: 168662.
+Sources: 1387. Passage ranges: 168707.
 
 ## Extraction status
 
-- EXTRACTED: 1355
+- EXTRACTED: 1356
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -692,6 +692,7 @@ Sources: 1386. Passage ranges: 168662.
 | [Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 1995, numac 1995035716), Codex consolidated text](sources/flemish-dabm-decree-1995.md) | VERIFIED | EXTRACTED | 986 |
 | [Flemish ministerial decree of 19 May 2025 designating the areas named in art. 5.53.6.1/2.2 of VLAREM II, under art. 63 of the Flemish government decree of 21 June 2024, Justel text (map annex not reproduced)](sources/flemish-dewatering-areas-ministerial-decree-2025-05-19.md) | VERIFIED | EXTRACTED | 10 |
 | [Flemish ministerial decree of 19 May 2025 designating the areas of VLAREM II art. 5.53.6.1/2.2, end of the decree and its map annex, as published in the Belgian Official Gazette of 3 June 2025, first edition (excerpt: PDF pages 46 and 47)](sources/flemish-dewatering-areas-ministerial-decree-2025-05-19-map-gazette.md) | VERIFIED | EXTRACTED | 6 |
+| [Flemish decree of 17 December 2021 amending the Energiedecreet of 8 May 2009, Codex document 1036627: arts. 1 to 24 as shown on 24 December 2026; quantities missing in point 2.7.9 of art. 23; art. 24 in its version of 8 January 2023](sources/flemish-energy-amending-decree-2021-12-17-codex.md) | VERIFIED | EXTRACTED | 45 |
 | [Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit amendments)](sources/flemish-energy-climate-amending-decree-2026-05-29.md) | VERIFIED | EXTRACTED | 103 |
 | [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 844 |
 | [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1731 |
