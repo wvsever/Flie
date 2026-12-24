@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5b8f52383d326d7efaee6771",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b26-im6"
+  },
+  "baseCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "startedAt": "2026-12-24T09:46:31Z",
+  "completedAt": "2026-12-24T09:49:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+    "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+    "lk-de944847-848f-4f34-9630-0632961e3cc5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+      "inputSha256": "924891ac8bf304d4857c2fa76092daa5729467b518388931fb4cc73174a3e557",
+      "outputSha256": "4a2cc53996ad5e0d6c12906ec637d8360c9b738fbe5ede0f0e40ea7f851c59ae",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "[claude-20261223-b26-rv3 f1] The condition does not say who is evaluated or classified. Article 5(1)(c) concerns natural persons or groups of persons. The quotation carries this, and the second condition speaks only of adverse treatment, so the effect is a loss of precision rather than a wrong rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Evaluation or classification of natural persons or groups of persons over a certain period based on their social behaviour or known, inferred or predicted personal or personality characteristics.",
+          "resolutionNote": "Confirmed in Article 5(1)(c): the archived text names \"natuurlijke personen of groepen personen\" and \"gedurende een bepaalde periode\". Condition 0 now says who is evaluated or classified. The other fields already matched the text and are unchanged.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "[claude-20261223-b26-rv3 f2] The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The reviewer reference is removed from the limitation; the legal reservation in it is kept. The review history stays in the result files. A limitation now names what was not read, as the earlier review of chatgpt-p1002-20261214-ten recorded it.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfbacdaedf6038df26a7167",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744, with recitals and corrigenda: not in legal-sources/, not read. Only the archived informative Dutch consolidation of 27 July 2026 was read.",
+        "Other instruments the Regulation refers to, and Belgian implementing legislation: not read. This stays open from the review of chatgpt-p1002-20261214-ten."
+      ]
+    },
+    {
+      "propositionId": "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+      "inputSha256": "061a918c7ff862af686984b60be22dabbb121802a35bccc87ebfb9e1c2089f7a",
+      "outputSha256": "01f7cb398dada5c070ebfc4c1e3d6dcbadcc6e4d499e7f78507fa391d4bb203b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b26-rv3 f1] The text says the Regulation does not preclude ('belet niet') such rules; it is a savings clause, not a grant of competence. 'May' can be read as conferring a power. It also omits that the rules are laws, regulations or administrative provisions. The title and kind 'reference' keep the meaning recognisable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "The Regulation does not preclude the Union or Member States from maintaining or introducing laws, regulations or administrative provisions more favourable to workers as regards employer use of AI systems, or from encouraging or allowing more favourable collective agreements.",
+          "resolutionNote": "Confirmed in Article 2(11): \"belet ... niet\" is a savings clause and not a grant of power, and it names \"wettelijke of bestuursrechtelijke bepalingen\". The action now says so. The wording \"legislative or administrative provisions\" follows the archived Dutch text; the authentic English text was not read.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "[claude-20261223-b26-rv3 f2] The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The reviewer reference is removed from the limitation; the legal reservation in it is kept. The review history stays in the result files. A limitation now names what was not read, as the earlier review of chatgpt-p1002-20261214-ten recorded it.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744, with recitals and corrigenda: not in legal-sources/, not read. Only the archived informative Dutch consolidation of 27 July 2026 was read.",
+        "Other instruments the Regulation refers to, and Belgian implementing legislation: not read. This stays open from the review of chatgpt-p1002-20261214-ten."
+      ]
+    },
+    {
+      "propositionId": "lk-de944847-848f-4f34-9630-0632961e3cc5",
+      "inputSha256": "22dde9285859d8a163349394ae3c1664096f3309c267911fc51d5bcbb13fcba0",
+      "outputSha256": "c46c8e1307cd54fbeec960a6eee44cfbc5cb669441580a78f3e369a04a553ade",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[claude-20261223-b26-rv3 f1] Article 2(12) excludes the AI systems themselves; it does not name releasers as its addressee. The action text states the object correctly, so the actor field is only an imprecise label.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "AI systems released under free and open-source licences (no specific actor named in Article 2(12)).",
+          "resolutionNote": "Confirmed in Article 2(12): the text excludes AI systems and names no actor. The actor field now says this, and the action names the excluded systems itself because it referred back to the old actor text.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[claude-20261223-b26-rv3 f2] The text ties both limbs to being placed on the market or put into service ('in de handel ... of in gebruik ... als AI-systemen met een hoog risico of als een AI-systeem dat onder artikel 5 of artikel 50 valt'). The record attaches this only to the high-risk limb.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "The exclusion does not cover systems placed on the market or put into service as high-risk AI systems or as an AI system falling under Article 5 or Article 50.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed in Article 2(12): \"in de handel worden gebracht of in gebruik worden gesteld als\" governs both the high-risk limb and the Article 5 or 50 limb. The exception now says so.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "[claude-20261223-b26-rv3 f3] The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The reviewer reference is removed from the limitation; the legal reservation in it is kept. The review history stays in the result files. A limitation now names what was not read, as the earlier review of chatgpt-p1002-20261214-ten recorded it.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744, with recitals and corrigenda: not in legal-sources/, not read. Only the archived informative Dutch consolidation of 27 July 2026 was read.",
+        "Other instruments the Regulation refers to, and Belgian implementing legislation: not read. This stays open from the review of chatgpt-p1002-20261214-ten."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-35fb9e72-0d09-444d-8249-2fe6a8737cfd",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-35fb9e72-0d09-444d-8249-2fe6a8737cfd",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-34ba1cc6-fbe7-4175-b396-192cecf2f69f",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
