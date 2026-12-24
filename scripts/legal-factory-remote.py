@@ -26,6 +26,7 @@ import re
 import shlex
 import subprocess
 import sys
+import threading
 import time
 import uuid
 
@@ -43,13 +44,28 @@ def git(*args, check=True):
     return done.stdout.decode(errors="replace")
 
 
+# The formatter is `npx --yes prettier@...`: its first run installs prettier. Publication workers that install at the
+# same time break each other's npx cache, so only the first successful run is exclusive; later runs are parallel.
+_FORMATTER_INSTALL_LOCK = threading.Lock()
+_FORMATTERS_INSTALLED = set()
+
+
 def formatter_from_env():
     command = os.environ.get("LEGAL_FACTORY_FORMATTER")
     if not command:
         return None
 
     def run(paths, cwd):
-        subprocess.run([*shlex.split(command), "--write", *paths], cwd=cwd, check=True, capture_output=True)
+        def write():
+            subprocess.run([*shlex.split(command), "--write", *paths], cwd=cwd, check=True, capture_output=True)
+
+        if command not in _FORMATTERS_INSTALLED:
+            with _FORMATTER_INSTALL_LOCK:
+                if command not in _FORMATTERS_INSTALLED:
+                    write()
+                    _FORMATTERS_INSTALLED.add(command)
+                    return
+        write()
     return run
 
 

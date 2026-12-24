@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-e405150e30d9d2a4d56cfa5e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-sr1556a"
+  },
+  "policyVersion": "2.1.0",
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:35:15Z",
+  "completedAt": "2026-12-24T15:39:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ],
+  "assigned": [
+    "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+    "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+    "lk-85725166-d918-4cf5-b130-1879661daa97",
+    "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+    "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+    "lk-c22859ae-a81d-499a-98d7-278a0f046960"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+      "inputSha256": "c57c37235d0097f10895795a8799c87ae02b2524384af9e7026ad3bdf1058542",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/quantities/0",
+          "explanation": "Besides the 40% cap of art. 6.4.1/5/2, § 5, art. 6.4.1/6, § 5, fourth paragraph also keeps each individual premium and the sum of the premiums paid, art. 6.4.1/5/2 included, at or below the total invoice amount excluding VAT. For this premium alone the 40% cap is stricter, but the cap on the sum of several premiums is not mentioned here.",
+          "proposedCorrection": "Optionally add the cap on the sum of the premiums, or refer to lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ce5dd2390983c235d4ca200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00af2ccf78e3347a516ed916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Compared title, actor, amounts, conditions, exception and timing with art. 22 of the 2022 decree, art. 6.4.1/6 §§ 4, 5 and 7 of the Energy Decision and arts. 17, 18, 66 and 69 of the 2026 decree. Negative scenario: a building of 14 years on the application date, or an application filed on or after 1 January 2027, gets no premium under § 1.",
+      "attestation": {
+        "propositionSha256": "c57c37235d0097f10895795a8799c87ae02b2524384af9e7026ad3bdf1058542",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 6.4.1/5/2, § 1, § 5 and § 6 read in the archived Energy Decision version of 1 January to 31 December 2026: same text as quoted. Repeal from 1 January 2027 and the transitional rule (arts. 17, 66 and 69 of the decree of 29 May 2026) are stated in the record."
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree with technical requirements and premium amounts for indoor lighting (named as unread in the record)"
+      ]
+    },
+    {
+      "propositionId": "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+      "inputSha256": "0fb99bd3fc7e0e92e67e57a37a73e29d5263fce66336d807be42ed2f9717e970",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says that giving the agency wrong information on the number of agency workers for one vacancy is enough. Art. 20, 3° requires more: the wrong information must cause the maximum number of agency workers allowed for that vacancy under art. 1, § 5bis to be exceeded. The third condition states this correctly, so only the title reads too broadly.",
+          "proposedCorrection": "End the title with: '... or gives the agency wrong information on the number of agency workers for one vacancy, so that the maximum allowed is exceeded'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "Agreement no. 108, art. 41, fifth indent is narrower than 'employment in breach of art. 21 of the Act': it names employment without an employment contract having been concluded and/or for temporary work other than that meant or permitted by art. 1 of the Act and the agreement. The first cases also cover continuing to employ the worker ('blijft tewerkstellen').",
+          "proposedCorrection": "Add the wording of the fifth indent, or say that the list is abridged and refer to the full art. 41.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "A correctly decoded copy of the Act is archived (temporary-work-act-1987-recopy-2026-12, also updated to 1 June 2026). Its art. 20 has the same text apart from the lost characters.",
+          "proposedCorrection": "At a next correction, cite the new copy.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a533d12b2cc87b0e69fa385a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eddfc6f108e84c0434cd3f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39a3c8128c903413f00bfe78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac1e616cc3feb3af6a925d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a31bbc9bbc5890e622724305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1a37ce36b4222a0e7c069d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-808c90888fb96b2b1e5b75f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d414fa2ec0ba5d065f66d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79067585ff06d18e2dad1ae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read arts. 1, 19, 20, 20bis, 21 and 23 of the Act, art. 41 of agreement no. 108, agreement no. 108/3 (it changes only art. 34) and the whole PC 124 agreement of 4 December 2014. Cases 1° to 3° are alternatives. Negative scenario: wrong information that leaves the number of agency workers within the maximum does not trigger case 3°. The kind \"exception\" is explained in the record.",
+      "attestation": {
+        "propositionSha256": "0fb99bd3fc7e0e92e67e57a37a73e29d5263fce66336d807be42ed2f9717e970",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 20 stands without an end date in the archived consolidation updated to 1 June 2026; cases 1° and 2° date from 1987 and case 3° from 1 September 2013. How case 2° works for art. 23 as replaced from 9 April 2018 stays UNKNOWN, as the record says."
+      },
+      "dependencyDigests": {
+        "lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f": "3d53a16a406bc1fda85e32677b185a2c9595c356df54901255ac2b811b4f2586",
+        "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae": "0eb35ac49020d6c58cfecb4f80526006270559911e85f6c0ba511eab88b01394"
+      },
+      "unreadSources": [
+        "Wording of art. 23 of the Act of 24 July 1987 before 9 April 2018 (not archived)",
+        "Royal decrees making agreements no. 108, 108/2 and 108/3 generally binding (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+      "inputSha256": "c1135bf29e1b513e94462e2b3cafcf108c8d96093808987295f944c186845796",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record says only that implementing rules can derogate from the refusal when the worker entered Belgium before the permit was obtained. Flanders has used that power: art. 7 of the decree of 7 December 2018 (version of 1 May 2024, passage p-8e90c180a004a4840f519b10) lets the authorisation be granted, if the residence conditions are met, for the categories of art. 17 (with one exclusion), long-term residents of another Member State and the shortage functions of art. 18, § 2. The last group can include construction trades.",
+          "proposedCorrection": "Add the derogation of art. 7 of the decree with a quotation, or name it in the limitations as not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The listed cases (at most ninety days, frontier workers, au pairs) are in the cited passage, but quotation e8 stops at the introductory sentence, before the list.",
+          "proposedCorrection": "Extend e8 or add quotations of art. 2, § 1, 1°, 2° and 3°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec522fca0e66c93a5707fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d486a8f2424b81759715ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96e6aad92c96d0198f0095d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-646a3be8246e447e1298a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1764289d15457280d71c2d61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b73cf61f936f7c85e56da364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ad866bf10517fd958372bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4594972da054853359396096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e90c180a004a4840f519b10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3c4496ec3b91ffe39abfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0677303d073b8693cb1a5ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b3554452f87b1d10e6c4af1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read arts. 2 to 8 of the Act with the Flemish variants, and arts. 2, 3, 5, 6, 7, 16, 18 and 82 to 85 of the decree of 7 December 2018. The duty, its limits, the > 90 days rule and the exemption for an authorisation of indefinite duration follow from the quoted text. Applicability is left unchecked because the relation between the federal repeal note and the Flemish variant is UNKNOWN. Negative scenario: a third-country national with an authorisation of indefinite duration; the employer needs no work permit.",
+      "attestation": {
+        "propositionSha256": "c1135bf29e1b513e94462e2b3cafcf108c8d96093808987295f944c186845796",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 9 May 2018, art. 11 (repeal of the Act of 30 April 1999 except for au pairs); not archived, effect on the Flemish variant UNKNOWN"
+      ]
+    },
+    {
+      "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+      "inputSha256": "91ed23e798e1712f8dc0cc8dbdb6abb8d0379640e7aef4b33e77c6264b2e63c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title gives the 24-month and EUR 1,000 rules as if they held for all premiums of the subsection. Art. 6.4.1/6, § 5 limits both to the premiums of arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1 (plus a separate 24-month rule for notifying a ventilation system). The body states this correctly.",
+          "proposedCorrection": "Add 'for certain premiums' to the title for these two rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/timing/2/text",
+          "explanation": "Quotation e7 stops after 'de artikelen 11 en 21'. Art. 50 goes on to except arts. 37 to 42 and 49 as well. Art. 23 is in neither group, so the statement is right, but the quotation does not show it completely.",
+          "proposedCorrection": "Extend e7 to the end of art. 50, 2°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db54228601a030646c1d5822",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Compared § 5 of art. 6.4.1/6 in art. 23 of the 2022 decree with both archived later versions, including § 5/1 and § 7. Negative scenario: an eligible investment of EUR 900 excluding VAT in a category of art. 6.4.1/1 is below the minimum.",
+      "attestation": {
+        "propositionSha256": "91ed23e798e1712f8dc0cc8dbdb6abb8d0379640e7aef4b33e77c6264b2e63c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In force from 1 July 2022 (art. 50, 2° of the decree of 4 February 2022). § 5 has the same rules in the archived Energy Decision versions of 1 July 2025 to 31 December 2026 and from 1 January 2027, with the change to the final-invoice rule that the record names."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+      "inputSha256": "cec0df8b7363deb92ed7c483af9863d34db2bc669bcd13e97088c161f9ff706d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "The decree of 7 December 2018 issues a work card only in the cases of art. 2 and places it in the residence title in the case of art. 3. For an authorisation to work of indefinite duration, art. 5, second paragraph only lifts the employer's work permit; the decree does not say in terms whether the worker still needs a separate work card. The record does not mention this case.",
+          "proposedCorrection": "Name the case in the limitations as not answered by the texts read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The listed cases (at most ninety days, frontier workers, au pairs) are in the cited passage, but quotation e7 stops at the introductory sentence, before the list.",
+          "proposedCorrection": "Extend e7 or add quotations of art. 2, § 1, 1°, 2° and 3°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4fd9011c2bfd869e0941e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad866bf10517fd958372bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0677303d073b8693cb1a5ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec522fca0e66c93a5707fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d486a8f2424b81759715ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3554452f87b1d10e6c4af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-646a3be8246e447e1298a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d66ec4e2bf1ca56eb9c04510",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1764289d15457280d71c2d61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b73cf61f936f7c85e56da364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4594972da054853359396096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e6aad92c96d0198f0095d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read arts. 2 to 8 of the Act with the Flemish variants, and arts. 2, 3, 5, 6, 16, 18 and 82 to 85 of the decree of 7 December 2018. Art. 6 and art. 7 have no Flemish variant and are not on the list kept for au pairs, so the UNKNOWN in title, conditions and exceptions is justified. The date of 1 September 2019 is presented as a publisher date, not as a legal source. Negative scenario: a worker with Belgian nationality is outside art. 5.",
+      "attestation": {
+        "propositionSha256": "cec0df8b7363deb92ed7c483af9863d34db2bc669bcd13e97088c161f9ff706d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 9 May 2018, art. 11 (not read; effect on the Flemish variant and on arts. 6 and 7 UNKNOWN)",
+        "Commencement of the implementing cooperation agreement of 6 December 2018 (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+      "inputSha256": "64b2ebe626329b51ebd335658854a14652ac49991e375067471b9b4da82ac434",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "Art. 79bis, § 2, third paragraph also requires the price between EUR 5.95 and 7.45 to be a multiple of EUR 0.25, and the agency sets the price within those limits. In the German-speaking Community the minister can adjust the EUR 7.00 (art. 79). The record leaves out these points.",
+          "proposedCorrection": "Add the multiple of EUR 0.25, that the agency sets the price, and the power to adjust the EUR 7.00.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e24"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "In the German-speaking Community version, care of pets in their owner's absence is allowed only if there is no pet boarding facility nearby ('als er geen dierenpension in de nabije omgeving is'). The record leaves out that condition, although e21 quotes it.",
+          "proposedCorrection": "Add 'if there is no pet boarding facility nearby'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-091f2ff427eb51c8ffb3598b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6700de650fb39b7273ac7e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13d23dfb8956ebdd57e2157",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89d8ac88c232e05d48a5d32e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-118839aca43a2b1cecc96324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed12691025f1ef4842e925e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10523f7b748b47e05a62ce8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0b92def43f006596ace872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cec444a09157796a2c4b234",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b601f9541df3cbfb722e0b31",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read the four versions of art. 79bis in full, the price rules of art. 79 and arts. 6, § 1, IX, 11° and 94, § 1 of the Special Act. Items 1° to 5° of the federal and Walloon texts are the same; the conditions on the regular labour circuits differ as recorded. Which regional version applies is a reading that the record marks as such, so applicability is left unchecked. Negative scenario: site work for a commercial construction company is in none of the listed categories.",
+      "attestation": {
+        "propositionSha256": "64b2ebe626329b51ebd335658854a14652ac49991e375067471b9b4da82ac434",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Transfer of the regional competence for PWA to the German-speaking Community (not archived)",
+        "Brussels-Capital Region rules on PWA outside the archived royal decree (not read)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ece1a45cfb05ddfad18983ed65ba68648082f259",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 17.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ece1a45cfb05ddfad18983ed65ba68648082f259",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ]
+}
