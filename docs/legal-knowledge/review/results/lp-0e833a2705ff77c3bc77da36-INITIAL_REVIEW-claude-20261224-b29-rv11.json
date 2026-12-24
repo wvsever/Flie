@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e833a2705ff77c3bc77da36",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-rv11"
+  },
+  "baseCommit": "4df862de4c3eb383058526999d55a375ffe99871",
+  "startedAt": "2026-12-24T10:32:36Z",
+  "completedAt": "2026-12-24T10:40:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ],
+  "assigned": [
+    "lk-0f388d63-fdbc-405d-ac6e-1d02c8b8d297",
+    "lk-70939f43-6f2c-47dc-be29-fd7ff973c0dc",
+    "lk-776769e8-ddec-4564-8eed-fd960f1ef36c",
+    "lk-8c76d543-5b0c-4327-a3a4-d5b8ab065ce1",
+    "lk-ab54d1bc-14b6-4eda-83d0-585753c57d22",
+    "lk-d6c4625b-d196-4969-9282-5411e4ce8cae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0f388d63-fdbc-405d-ac6e-1d02c8b8d297",
+      "inputSha256": "97e5707fa22503b6483c6704c2c0d49fbdb0112b4478be740af2cde2636a8b48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "rootCause": "MISSING_CONTEXT",
+          "path": "/exceptions/1/text",
+          "evidenceIds": ["e15", "e16", "e17"],
+          "explanation": "The EU-UK exception is worded for all goods journeys under Article 462. Annex 31, Part B, Section 2, Article 1 (p-9ce0d04816372e7965362384) limits that Section to vehicles for which a driving licence of category C1, C1+E, C or C+E (or an equivalent recognised one) is required, and Article 465(2) (p-964aff1263e691484fb53cf3) puts the AETR in place of point (b) for the whole journey when international transport takes place partly outside the territory of the Parties. Neither limit is stated, so a journey with a lighter vehicle, or through a third country, is described wrongly.",
+          "proposedCorrection": "Add to the exception: only for vehicles that require a licence of category C1, C1+E, C or C+E or a recognised equivalent (Section 2, Article 1), and not where the AETR applies under Article 465(2)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "AETR: not archived; needed for transport partly outside the areas of Article 2(2).",
+        "Acts of 18 February 1969 and 21 June 1985 (Belgian penalties): not archived.",
+        "Regulation (EU) 2020/1054 as a separate instrument (application date of the present Article 10(1)): not archived."
+      ],
+      "notes": "Every element of Article 10(1) is entailed by e1, including the condition on road safety or encouragement of infringements. Negative scenario: pay per kilometre that has neither effect is not prohibited. The amendment marker M3 is Regulation (EU) 2020/1054 in the archived heading; no archived text gives its application date.",
+      "attestation": {
+        "propositionSha256": "97e5707fa22503b6483c6704c2c0d49fbdb0112b4478be740af2cde2636a8b48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-70939f43-6f2c-47dc-be29-fd7ff973c0dc",
+      "inputSha256": "7094809e5d638a60abcb96227276bf0d1131c102f78127db1f079b4fbea35a67",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e24", "e4", "e5", "e6"],
+          "rootCause": "COMPOUND",
+          "explanation": "The record joins two duties from two legislators that can be amended separately: at least twelve months under Article 10(5)(a)(ii) of the Regulation, and at least five years under Article 35 of the Belgian Royal Decree of 17 October 2016. Article 10(5)(a)(ii) does not refer to a period set by a Member State (unlike point (i)), so the five years are a separate and stricter Belgian duty. Their scope also differs: the Regulation part is limited to recording equipment under Annex I B, while Articles 35 to 37 are not (the record says so only in a limitation), and they add storage in one secure place, integrity and availability for analysis. With jurisdiction EU, one kind and one validity block, the Belgian duty cannot be found or dated on its own, and the Annex I B condition appears to apply to it.",
+          "proposedCorrection": "Split: keep an EU record for Article 10(5)(a)(ii) (twelve months, access on request) and make a separate BE record for Articles 35 to 37 of the Royal Decree (five years, one secure place, integrity, availability to the inspectors of Article 47, paragraph 1), with its own scope and dates, linked to the EU record."
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/entryIntoForce",
+          "evidenceIds": ["e24", "e25"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The title, timing and quantities state Belgian periods that come from the Royal Decree of 17 October 2016, but no start date is given for them. The only structured date is entry into force on 1 May 2006, which belongs to Article 10(5) of the Regulation. The archived source does give the Belgian date: Article 52 (p-ba357a391e519886a851a695) makes the decree enter into force on the day of its publication in the Belgian Official Gazette, and the archived Justel heading (p-89ae1917e284d286842f1ca1) gives publication and entry into force on 24 October 2016. Read by date, the record attributes the five-year period to the years 2006 to 2016, for which the archive gives no Belgian text (Article 51 repeals the royal decrees of 14 July 2005 and 9 April 2007; their content is not archived).",
+          "proposedCorrection": "State, with evidence from Article 52 and the publication date, that the Belgian rule applies from 24 October 2016 and that the earlier Belgian rule is UNKNOWN; do not let the date 1 May 2006 cover the Belgian part."
+        },
+        {
+          "id": "f3",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e4"],
+          "rootCause": "EXTRACTION",
+          "explanation": "The claim that the rule covers the data of all vehicles of the company and of the driver cards of all drivers it employs is correct under Article 35, second paragraph, but the quotation e4 begins only at 'worden bewaard op een zelfde beveiligde plek' and omits the words that name those data.",
+          "proposedCorrection": "Extend e4 to the whole second paragraph of Article 35, from 'De overgebrachte gegevens uit het geheugen van de voertuigunit van alle voertuigen'."
+        },
+        {
+          "id": "f4",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e24"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "'In Belgium at least five years' does not say which undertakings are meant. Article 35 speaks of 'het bedrijf' without defining it or stating a territorial link such as establishment or vehicle registration, and the record does not list this as unknown.",
+          "proposedCorrection": "Record as UNKNOWN whether the Belgian period applies to undertakings established in Belgium, to vehicles registered in Belgium or to transport in Belgium."
+        },
+        {
+          "id": "f5",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "rootCause": "MISSING_CONTEXT",
+          "path": "/exceptions/2/text",
+          "evidenceIds": ["e21", "e22", "e23"],
+          "explanation": "The EU-UK exception is worded for all goods journeys under Article 462. Annex 31, Part B, Section 2, Article 1 (p-9ce0d04816372e7965362384) limits that Section to vehicles for which a driving licence of category C1, C1+E, C or C+E (or an equivalent recognised one) is required, and Article 465(2) (p-964aff1263e691484fb53cf3) puts the AETR in place of point (b) for the whole journey when international transport takes place partly outside the territory of the Parties. Neither limit is stated, so a journey with a lighter vehicle, or through a third country, is described wrongly.",
+          "proposedCorrection": "Add to the exception: only for vehicles that require a licence of category C1, C1+E, C or C+E or a recognised equivalent (Section 2, Article 1), and not where the AETR applies under Article 465(2)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a47c1ac003ea0cf438b398c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3b3169eb370d36b814d4c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab8017909d3288dca35a4973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-670d2ae416e2feb09b4c06c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa207be6075a798c539b61db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9707d77d8f34b88c93edfeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b005550f4c13ca90ae565374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ae1917e284d286842f1ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba357a391e519886a851a695",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64735617c1edbc874a04bc0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce953dd29260a07f7468cd05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dbc9275e1100515102dadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "AETR: not archived; needed for transport partly outside the areas of Article 2(2).",
+        "Acts of 18 February 1969 and 21 June 1985 (Belgian penalties): not archived.",
+        "Royal decrees of 14 July 2005 and 9 April 2007 (Belgian rules before 24 October 2016): not archived.",
+        "Regulation (EEC) No 3821/85, Annex I B, and Implementing Regulation (EU) 2016/799: not archived."
+      ],
+      "notes": "The figures themselves are correct: twelve months (Article 10(5)(a)(ii)) and five years (Article 35). Articles 34 to 37 are not in the archived list of amended articles (p-ce953dd29260a07f7468cd05).",
+      "dependencyDigests": {
+        "lk-d6c4625b-d196-4969-9282-5411e4ce8cae": "e15cdcc991375e81b66a0d6cec5247ffb6869fcc4f24a9a2664e3b34adb53b8a"
+      }
+    },
+    {
+      "propositionId": "lk-776769e8-ddec-4564-8eed-fd960f1ef36c",
+      "inputSha256": "f1acf8f1e124477b7c32d3d1541b78c528bb7795d7d32b2265810dc3be336705",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "evidenceIds": ["e19", "e20", "e21"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The Belgian exceptions are given as Article 40 only. Article 41 of the same decree (p-3d3da42ac9bc06e3f5ed5c40) also waives the compensation of a reduced weekly rest under Article 8(6) for charitable truck runs, with a Commission decision of 22 June 2011 authorising a Belgian exception to Article 8. It is narrow and does not change Article 10(2).",
+          "proposedCorrection": "Mention Article 41 as a further, narrow Belgian exception to a Chapter II rule."
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The limitation says the Belgian penalties are UNKNOWN because the two Acts are not archived. That holds for the Acts, but Annex 4 of the archived decree (p-0de736d794274de1faac955a, table d, item 9) lists a sum of EUR 55 to be collected where the driver does not see to the correct application of the rules, citing Article 10(2) of the Regulation among others. This concerns immediate collection under the Royal Decree of 19 July 2000 and an infringement described for the driver, not the penalty of the undertaking.",
+          "proposedCorrection": "Add that Annex 4, table d, item 9, cites Article 10(2) with a sum of EUR 55 for conduct of the driver, and that the penalties under the Acts and any sum for the undertaking remain UNKNOWN."
+        },
+        {
+          "id": "f3",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "rootCause": "MISSING_CONTEXT",
+          "path": "/exceptions/2/text",
+          "evidenceIds": ["e24", "e25", "e26"],
+          "explanation": "The EU-UK exception is worded for all goods journeys under Article 462. Annex 31, Part B, Section 2, Article 1 (p-9ce0d04816372e7965362384) limits that Section to vehicles for which a driving licence of category C1, C1+E, C or C+E (or an equivalent recognised one) is required, and Article 465(2) (p-964aff1263e691484fb53cf3) puts the AETR in place of point (b) for the whole journey when international transport takes place partly outside the territory of the Parties. Neither limit is stated, so a journey with a lighter vehicle, or through a third country, is described wrongly.",
+          "proposedCorrection": "Add to the exception: only for vehicles that require a licence of category C1, C1+E, C or C+E or a recognised equivalent (Section 2, Article 1), and not where the AETR applies under Article 465(2)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4f37bb7faea5ce62cab6e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6316fc95ea0abb21d980d630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9707d77d8f34b88c93edfeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b005550f4c13ca90ae565374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0de736d794274de1faac955a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "AETR: not archived; needed for transport partly outside the areas of Article 2(2).",
+        "Acts of 18 February 1969 and 21 June 1985 (Belgian penalties): not archived."
+      ],
+      "notes": "Organisation, instruction and regular checks are entailed by e1 and e3. They are kept together because they rest on one paragraph, one actor and one aim. The effect of Article 40 on Article 10(2) is an inference, marked as such in the limitations. Negative scenario: transport under Article 3 of the Regulation.",
+      "attestation": {
+        "propositionSha256": "f1acf8f1e124477b7c32d3d1541b78c528bb7795d7d32b2265810dc3be336705",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8c76d543-5b0c-4327-a3a4-d5b8ab065ce1",
+      "inputSha256": "096f05d800084eb410728fc442fcd733211db26081973affb9719d9aee9d29b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "rootCause": "MISSING_CONTEXT",
+          "path": "/exceptions/3/text",
+          "evidenceIds": ["e17", "e18", "e19"],
+          "explanation": "The EU-UK exception is worded for all goods journeys under Article 462. Annex 31, Part B, Section 2, Article 1 (p-9ce0d04816372e7965362384) limits that Section to vehicles for which a driving licence of category C1, C1+E, C or C+E (or an equivalent recognised one) is required, and Article 465(2) (p-964aff1263e691484fb53cf3) puts the AETR in place of point (b) for the whole journey when international transport takes place partly outside the territory of the Parties. Neither limit is stated, so a journey with a lighter vehicle, or through a third country, is described wrongly.",
+          "proposedCorrection": "Add to the exception: only for vehicles that require a licence of category C1, C1+E, C or C+E or a recognised equivalent (Section 2, Article 1), and not where the AETR applies under Article 465(2)."
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "rootCause": "OTHER",
+          "explanation": "Article 46 of the decree (p-e006d586def825064bcfef69) covers infringements found in Belgium and also those reported by the competent authority of another Member State or a third country. The limitation mentions only the first.",
+          "proposedCorrection": "Add 'or reported by the competent authority of another Member State or a third country'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe02e3bd2085c3b741d9608b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "AETR: not archived; needed for transport partly outside the areas of Article 2(2).",
+        "Acts of 18 February 1969 and 21 June 1985 (Belgian penalties): not archived."
+      ],
+      "notes": "Liability, its extraterritorial reach, the Member State option and the exculpatory evidence rule are entailed by e1, e8 and e9. The Belgian choice is not stated in the archived decree, so UNKNOWN is right. Hired-in drivers are correctly left undecided.",
+      "dependencyDigests": {
+        "lk-0f388d63-fdbc-405d-ac6e-1d02c8b8d297": "97e5707fa22503b6483c6704c2c0d49fbdb0112b4478be740af2cde2636a8b48",
+        "lk-776769e8-ddec-4564-8eed-fd960f1ef36c": "f1acf8f1e124477b7c32d3d1541b78c528bb7795d7d32b2265810dc3be336705"
+      },
+      "attestation": {
+        "propositionSha256": "096f05d800084eb410728fc442fcd733211db26081973affb9719d9aee9d29b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ab54d1bc-14b6-4eda-83d0-585753c57d22",
+      "inputSha256": "ee9c7f4b23365dfa8c31ae233ee5fc8b28c850566568ae7818effd0de4ef5e48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "rootCause": "MISSING_CONTEXT",
+          "path": "/exceptions/1/text",
+          "evidenceIds": ["e14", "e15", "e16"],
+          "explanation": "The EU-UK exception is worded for all goods journeys under Article 462. Annex 31, Part B, Section 2, Article 1 (p-9ce0d04816372e7965362384) limits that Section to vehicles for which a driving licence of category C1, C1+E, C or C+E (or an equivalent recognised one) is required, and Article 465(2) (p-964aff1263e691484fb53cf3) puts the AETR in place of point (b) for the whole journey when international transport takes place partly outside the territory of the Parties. Neither limit is stated, so a journey with a lighter vehicle, or through a third country, is described wrongly.",
+          "proposedCorrection": "Add to the exception: only for vehicles that require a licence of category C1, C1+E, C or C+E or a recognised equivalent (Section 2, Article 1), and not where the AETR applies under Article 465(2)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe02e3bd2085c3b741d9608b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "AETR: not archived; needed for transport partly outside the areas of Article 2(2).",
+        "Acts of 18 February 1969 and 21 June 1985 (Belgian penalties): not archived."
+      ],
+      "notes": "The list of parties and the duty are entailed by e1. The position of a construction company that only orders a delivery is correctly left UNKNOWN. Negative scenario: no time schedule agreed by contract.",
+      "attestation": {
+        "propositionSha256": "ee9c7f4b23365dfa8c31ae233ee5fc8b28c850566568ae7818effd0de4ef5e48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d6c4625b-d196-4969-9282-5411e4ce8cae",
+      "inputSha256": "e15cdcc991375e81b66a0d6cec5247ffb6869fcc4f24a9a2664e3b34adb53b8a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/entryIntoForce",
+          "evidenceIds": ["e4", "e5", "e30"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The title, timing and quantities state Belgian periods that come from the Royal Decree of 17 October 2016, but no start date is given for them. The only structured date is entry into force on 1 May 2006, which belongs to Article 10(5) of the Regulation. The archived source does give the Belgian date: Article 52 (p-ba357a391e519886a851a695) makes the decree enter into force on the day of its publication in the Belgian Official Gazette, and the archived Justel heading (p-89ae1917e284d286842f1ca1) gives publication and entry into force on 24 October 2016. Read by date, the record attributes the two-month and 21-day periods to the years 2006 to 2016, for which the archive gives no Belgian text (Article 51 repeals the royal decrees of 14 July 2005 and 9 April 2007; their content is not archived).",
+          "proposedCorrection": "State, with evidence from Article 52 and the publication date, that the Belgian rule applies from 24 October 2016 and that the earlier Belgian rule is UNKNOWN; do not let the date 1 May 2006 cover the Belgian part."
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e4", "e5", "e26", "e27", "e28"],
+          "rootCause": "COMPOUND",
+          "explanation": "Article 10(5)(a)(i) refers to the frequency set by the Member State, so naming the Belgian periods beside it can be justified. But Article 34 of the decree has its own triggers (vehicle out of service or made available, driver leaving, card returned, demand by inspectors), is not limited to Annex I B equipment and can be amended separately, while the record has jurisdiction EU. The reason for not splitting is not stated.",
+          "proposedCorrection": "Preferably move Article 34 to a separate BE record that the EU record refers to; otherwise state why the two are kept together."
+        },
+        {
+          "id": "f3",
+          "resolution": "OPEN",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e4", "e5"],
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "The limitation says the decree imposes the duty on 'het bedrijf'. Only Article 34, paragraph 1 (vehicle unit) names the company. Paragraph 3 on the driver card is in the passive and names no one ('worden overgebracht'). That the company must do it follows from Article 10(5)(a)(i) and from Article 35, not from paragraph 3.",
+          "proposedCorrection": "Say that Article 34, paragraph 1, names the company and that paragraphs 2 to 4 name no actor; the reading that the undertaking is meant rests on Article 10(5)(a)(i)."
+        },
+        {
+          "id": "f4",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e4", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "'In Belgium' does not say which undertakings must follow the Belgian periods. Neither Article 10(5) ('the Member State') nor Article 34 states the link (establishment, vehicle registration or place of transport), and the record does not list this as unknown.",
+          "proposedCorrection": "Record the territorial scope of the Belgian periods as UNKNOWN."
+        },
+        {
+          "id": "f5",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "rootCause": "MISSING_CONTEXT",
+          "path": "/exceptions/2/text",
+          "evidenceIds": ["e23", "e24", "e25"],
+          "explanation": "The EU-UK exception is worded for all goods journeys under Article 462. Annex 31, Part B, Section 2, Article 1 (p-9ce0d04816372e7965362384) limits that Section to vehicles for which a driving licence of category C1, C1+E, C or C+E (or an equivalent recognised one) is required, and Article 465(2) (p-964aff1263e691484fb53cf3) puts the AETR in place of point (b) for the whole journey when international transport takes place partly outside the territory of the Parties. Neither limit is stated, so a journey with a lighter vehicle, or through a third country, is described wrongly.",
+          "proposedCorrection": "Add to the exception: only for vehicles that require a licence of category C1, C1+E, C or C+E or a recognised equivalent (Section 2, Article 1), and not where the AETR applies under Article 465(2)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-370e9d32b6e7b37f398ef69d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a47c1ac003ea0cf438b398c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3b3169eb370d36b814d4c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a694eb58040964469d49c634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d16188b0e9457b6de9675bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506532382832644847f0cab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9707d77d8f34b88c93edfeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b005550f4c13ca90ae565374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ae1917e284d286842f1ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba357a391e519886a851a695",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64735617c1edbc874a04bc0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce953dd29260a07f7468cd05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dbc9275e1100515102dadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c70f7eb95ca0e9d5e89e48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "AETR: not archived; needed for transport partly outside the areas of Article 2(2).",
+        "Acts of 18 February 1969 and 21 June 1985 (Belgian penalties): not archived.",
+        "Royal decrees of 14 July 2005 and 9 April 2007 (Belgian rules before 24 October 2016): not archived.",
+        "Regulation (EEC) No 3821/85, Annex I B, and Implementing Regulation (EU) 2016/799: not archived.",
+        "Commission Regulation (EU) No 581/2010: not archived."
+      ],
+      "notes": "The figures and their starting point are correct: two months and 21 days, each from the last download (Article 34, paragraphs 1 and 3), and the additional cases of paragraphs 2 and 4 are correctly stated. Article 34 is not in the archived list of amended articles (p-ce953dd29260a07f7468cd05).",
+      "dependencyDigests": {
+        "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380004": "ae4e1d16661a9c50968078be46eb8d57f57f19f5c3ceb87bdd7c33893c6779f5"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.1
+    }
+  ]
+}
