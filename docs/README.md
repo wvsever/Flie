@@ -149,6 +149,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Quotation follow-up decision | [docs/adr/0134-quotation-follow-up.md](adr/0134-quotation-follow-up.md) |
 | Supplier invoices to pay decision | [docs/adr/0135-supplier-invoices-to-pay.md](adr/0135-supplier-invoices-to-pay.md) |
 | Bankruptcy claim files decision | [docs/adr/0136-bankruptcy-claim-files.md](adr/0136-bankruptcy-claim-files.md) |
+| Early start within the withdrawal period decision | [docs/adr/0145-early-start-within-withdrawal-period.md](adr/0145-early-start-within-withdrawal-period.md) |
+| Parties who do not deliver decision | [docs/adr/0146-shortcomings.md](adr/0146-shortcomings.md) |
+| Stopped jobs decision | [docs/adr/0147-stopped-jobs.md](adr/0147-stopped-jobs.md) |
+| Renovation loans decision | [docs/adr/0148-renovation-loans.md](adr/0148-renovation-loans.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

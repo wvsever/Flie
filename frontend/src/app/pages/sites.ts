@@ -213,6 +213,9 @@ import { SitePermitReminder } from './site-permit-reminder';
                       <a class="small" [routerLink]="['/projects', project.id, 'acceptance']">{{
                         i18n.t('acceptance.title')
                       }}</a>
+                      <a class="small" [routerLink]="['/projects', project.id, 'stop']">{{
+                        i18n.t('stop.title')
+                      }}</a>
                       @if (choices().energyEvidence) {
                         <a class="small" [routerLink]="['/projects', project.id, 'energy']">{{
                           i18n.t('energy.open')

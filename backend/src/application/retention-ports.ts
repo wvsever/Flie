@@ -135,6 +135,8 @@ export interface DeletedSupplierInvoices {
   readonly customerPaymentEntries: number;
   /** Bankruptcy files closed before them (BC77, ADR 0136). */
   readonly bankruptcyFiles: number;
+  /** Closed files about a party who did not deliver (BC86). */
+  readonly shortcomings: number;
 }
 
 /** Accident log lines past the company's years (BC37, ADR 0112), with their audit events. */
@@ -158,6 +160,8 @@ export interface DeletedPrivacyLog {
 /** Installed devices past the company's years (BC56, ADR 0122); their audit goes with the order. */
 export interface DeletedInstalledDevices {
   readonly devices: number;
+  /** Customers' renovation loans not changed for three years (BC83, ADR 0148). */
+  readonly renovationLoans: number;
 }
 
 /** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
@@ -352,7 +356,11 @@ export interface RetentionStore {
   /** Deletes lines closed before `beforeDay`, oldest first, also while the log is switched off. */
   deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog>;
   /** Deletes devices installed, or without a day recorded, before `beforeDay`, oldest first. */
-  deleteOldInstalledDevices(beforeDay: LocalDate, limit: number): Promise<DeletedInstalledDevices>;
+  deleteOldInstalledDevices(
+    beforeDay: LocalDate,
+    loansBefore: LocalDate,
+    limit: number,
+  ): Promise<DeletedInstalledDevices>;
   /**
    * Deletes payments whose every revision was paid before `beforeDay`, oldest first, at most
    * `limit` payments, with all their revisions and audit events (ADR 0053 amendment).

@@ -113,6 +113,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'weather-notice-number': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
+  shortcoming: 'SELECT 1 FROM shortcomings r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
   'held-amount': 'SELECT 1 FROM held_amounts r WHERE r.id = a.resource_id',
   'maintenance-contract': 'SELECT 1 FROM maintenance_contracts r WHERE r.id = a.resource_id',
@@ -180,7 +181,9 @@ const SITE_HAS_OLD = (site: string): string => `(
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worksite_id = ${site} AND t.shift_date < ?1)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.worksite_id = ${site} AND t.planned_on < ?1))`;
 /** A worker or site row goes only when nothing at all refers to it any more. */
-const WORKER_REFERENCED = `(
+// Two groups in each list below: SQLite refuses an expression more than 100 levels deep, and every
+// OR of one long chain is a level. Add a new table to the shorter group.
+const WORKER_REFERENCED = `((
   EXISTS (SELECT 1 FROM engagements t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM accident_log t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM privacy_log t WHERE t.worker_id = w.id)
@@ -199,7 +202,7 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM timesheet_approvals t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = w.id)
+  ) OR (EXISTS (SELECT 1 FROM shifts t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM absences t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = w.id)
@@ -214,8 +217,8 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM team_work_members t WHERE t.worker_id = w.id))`;
-const SITE_REFERENCED = `(
+  OR EXISTS (SELECT 1 FROM team_work_members t WHERE t.worker_id = w.id)))`;
+const SITE_REFERENCED = `((
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worksite_id = s.id)
@@ -242,7 +245,7 @@ const SITE_REFERENCED = `(
   -- So do the letters on weekend work (BC22).
   OR EXISTS (SELECT 1 FROM weekend_work_notices n WHERE n.worksite_id = s.id)
   -- Economic-unemployment notices posted at the site (BC42 Part B) likewise.
-  OR EXISTS (SELECT 1 FROM economic_unemployment_notices t WHERE t.worksite_id = s.id)
+  ) OR (EXISTS (SELECT 1 FROM economic_unemployment_notices t WHERE t.worksite_id = s.id)
   -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
@@ -259,6 +262,8 @@ const SITE_REFERENCED = `(
   -- Purchase requests and orders (BC13) keep their site until their own period removes them.
   OR EXISTS (SELECT 1 FROM purchase_requests t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM purchase_orders t WHERE t.worksite_id = s.id)
+  -- A file about a party who did not deliver (BC86) goes after its own years, once closed.
+  OR EXISTS (SELECT 1 FROM shortcomings t WHERE t.worksite_id = s.id)
   -- An appliance in service (BC57) keeps its address; one that ended goes first, below.
   OR EXISTS (SELECT 1 FROM maintained_appliances t WHERE t.worksite_id = s.id)
   -- So do a maintenance contract that runs (BC76) and a complaint after handover (BC64), which
@@ -271,7 +276,7 @@ const SITE_REFERENCED = `(
     WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0)
   OR EXISTS (SELECT 1 FROM schedule_revision_parts p
     WHERE p.revision_number >= (SELECT max(number) - 1 FROM schedule_revisions)
-      AND instr(p.shifts, s.id) > 0))`;
+      AND instr(p.shifts, s.id) > 0)))`;
 /** Days of team work before a date that have no member left. */
 const EMPTY_TEAM_DAYS = `SELECT d.id FROM team_work_days d WHERE d.work_date < ?1
   AND NOT EXISTS (SELECT 1 FROM team_work_members m WHERE m.team_work_id = d.id)`;
@@ -718,6 +723,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     'held_releases WHERE held_id IN (SELECT id FROM held_amounts WHERE project_id IN',
     'held_amounts WHERE (project_id IN',
     'project_acceptances WHERE (project_id IN',
+    // How a job stopped (BC93, ADR 0147).
+    'project_stops WHERE (project_id IN',
   ].map((from) => ({
     sql: `DELETE FROM ${from} (
      SELECT p.id FROM projects p
@@ -781,6 +788,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_energy_files t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_acceptances t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_stops t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM held_amounts t WHERE t.project_id = p.id)
        -- A withholding check names it as the purpose of the consultation (ADR 0041 update of
        -- 5 December 2026), so the project and its chain stay until the check's own years have
@@ -1886,32 +1894,43 @@ export class D1RetentionStore implements RetentionStore {
       ORDER BY i.issued_on, i.id LIMIT ?2`;
     const closed = `SELECT b.id FROM bankruptcy_files b WHERE b.closed_on < ?1
       ORDER BY b.closed_on, b.id LIMIT ?2`;
+    // Closed files about a party who did not deliver (BC86, ADR 0146), the same years again.
+    const settled = `SELECT f.id FROM shortcomings f WHERE f.closed_on < ?1
+      ORDER BY f.closed_on, f.id LIMIT ?2`;
     const statement = (sql: string): D1PreparedStatement =>
       this.db.prepare(sql).bind(beforeDay, limit);
-    const [, , , auditEvents, invoices, , entries, , , files] = await this.db.batch([
-      ...matches,
-      statement(`DELETE FROM supplier_invoice_settlements
+    const [, , , auditEvents, invoices, , entries, , , files, , shortcomings] = await this.db.batch(
+      [
+        ...matches,
+        statement(`DELETE FROM supplier_invoice_settlements
         WHERE invoice_id IN (${old}) OR credit_note_id IN (${old})`),
-      this.db
-        .prepare(
-          `DELETE FROM audit_events WHERE resource_type = 'supplier-invoice'
+        this.db
+          .prepare(
+            `DELETE FROM audit_events WHERE resource_type = 'supplier-invoice'
              AND resource_id IN (${old})`,
-        )
-        .bind(beforeDay, limit),
-      this.db.prepare(`DELETE FROM supplier_invoices WHERE id IN (${old})`).bind(beforeDay, limit),
-      // What was said about the invoice first: it is found by its entries.
-      statement(`DELETE FROM invoice_collections WHERE invoice_id IN (${paid})`),
-      statement(`DELETE FROM invoice_payment_entries WHERE invoice_id IN (${paid})`),
-      statement(`DELETE FROM audit_events
+          )
+          .bind(beforeDay, limit),
+        this.db
+          .prepare(`DELETE FROM supplier_invoices WHERE id IN (${old})`)
+          .bind(beforeDay, limit),
+        // What was said about the invoice first: it is found by its entries.
+        statement(`DELETE FROM invoice_collections WHERE invoice_id IN (${paid})`),
+        statement(`DELETE FROM invoice_payment_entries WHERE invoice_id IN (${paid})`),
+        statement(`DELETE FROM audit_events
         WHERE resource_type = 'bankruptcy-file' AND resource_id IN (${closed})`),
-      statement(`DELETE FROM bankruptcy_lines WHERE file_id IN (${closed})`),
-      statement(`DELETE FROM bankruptcy_files WHERE id IN (${closed})`),
-    ]);
+        statement(`DELETE FROM bankruptcy_lines WHERE file_id IN (${closed})`),
+        statement(`DELETE FROM bankruptcy_files WHERE id IN (${closed})`),
+        statement(`DELETE FROM audit_events
+        WHERE resource_type = 'shortcoming' AND resource_id IN (${settled})`),
+        statement(`DELETE FROM shortcomings WHERE id IN (${settled})`),
+      ],
+    );
     return {
       invoices: changes(invoices),
       auditEvents: changes(auditEvents),
       customerPaymentEntries: changes(entries),
       bankruptcyFiles: changes(files),
+      shortcomings: changes(shortcomings),
     };
   }
 
@@ -1967,18 +1986,31 @@ export class D1RetentionStore implements RetentionStore {
 
   async deleteOldInstalledDevices(
     beforeDay: LocalDate,
+    loansBefore: LocalDate,
     limit: number,
   ): Promise<DeletedInstalledDevices> {
     // Without a day, the day it was typed counts: a customer's contact facts always have a period.
     const day = 'coalesce(installed_on, in_service_on, substr(created_at, 1, 10))';
-    const deleted = await this.db
-      .prepare(
-        `DELETE FROM installed_devices WHERE id IN (
-           SELECT id FROM installed_devices WHERE ${day} < ?1 ORDER BY ${day}, id LIMIT ?2)`,
-      )
-      .bind(beforeDay, limit)
-      .run();
-    return { devices: changes(deleted) };
+    const oldLoans = `SELECT l.quotation_id FROM renovation_loans l WHERE l.updated_at < ?1
+      ORDER BY l.updated_at, l.quotation_id LIMIT ?2`;
+    const [devices, , loans] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM installed_devices WHERE id IN (
+             SELECT id FROM installed_devices WHERE ${day} < ?1 ORDER BY ${day}, id LIMIT ?2)`,
+        )
+        .bind(beforeDay, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'quotation'
+             AND action LIKE 'quotation.renovation-loan-%' AND resource_id IN (${oldLoans})`,
+        )
+        .bind(loansBefore, limit),
+      this.db
+        .prepare(`DELETE FROM renovation_loans WHERE quotation_id IN (${oldLoans})`)
+        .bind(loansBefore, limit),
+    ]);
+    return { devices: changes(devices), renovationLoans: changes(loans) };
   }
 
   async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {

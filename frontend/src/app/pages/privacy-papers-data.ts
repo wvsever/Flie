@@ -80,6 +80,7 @@ export const KIND_IDS = [
   'customer-payments',
   'counterparties',
   'bankruptcies',
+  'renovation-loans',
   'messages',
   'agents',
   'privacy-log',
@@ -813,6 +814,31 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       },
     ],
   },
+  'renovation-loans': {
+    name: {
+      nl: 'Verbouwleningen van klanten',
+      fr: 'Prêts à la rénovation des clients',
+      en: 'Customers’ renovation loans',
+    },
+    data: {
+      nl: 'Per offerte bij welke kredietgever de klant een verbouwlening aanvraagt, en de dagen van aanvraag, goedkeuring en ondertekening; nooit een inkomen of bedrag. Versleuteld bewaard',
+      fr: 'Par devis, le prêteur auprès duquel le client demande un prêt à la rénovation et les dates de demande, d’accord et de signature ; jamais un revenu ni un montant. Conservé chiffré',
+      en: 'Per quotation, the lender the customer applies to for a renovation loan, and the days of application, approval and signing; never an income or an amount. Stored encrypted',
+    },
+    purpose: {
+      nl: 'De klant niet te vroeg laten tekenen of betalen',
+      fr: 'Ne pas faire signer ou payer le client trop tôt',
+      en: 'Not letting the customer sign or pay too early',
+    },
+    groups: ['customers'],
+    when: ['choice.renovationLoans'],
+    periods: [],
+    fixed: {
+      nl: 'Drie volledige kalenderjaren na de laatste wijziging',
+      fr: 'Trois années civiles complètes après la dernière modification',
+      en: 'Three whole calendar years after the last change',
+    },
+  },
   messages: {
     name: { nl: 'Berichten aan de ploeg', fr: 'Messages à l’équipe', en: 'Messages to the crew' },
     data: {
@@ -1154,6 +1180,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Dossiers bij een faillissement',
     fr: 'Dossiers en cas de faillite',
     en: 'Files for a bankruptcy',
+  },
+  'choice.renovationLoans': {
+    nl: 'Verbouwleningen van klanten op offertes',
+    fr: 'Prêts à la rénovation des clients sur les devis',
+    en: 'Customers’ renovation loans on quotations',
   },
   'choice.afterSales': {
     nl: 'Klachten en herstellingen na oplevering',

@@ -43,6 +43,11 @@ import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
 import type { ChainStore } from './chain';
+import {
+  WITHDRAWAL_LOOKBACK_DAYS,
+  type ContractCheckStore,
+  type OpenWithdrawal,
+} from './contract-checks';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import { limosaSeenDays, type DossierStore } from './dossier';
 import type { FirePermissionStore, PlannedFireWork } from './fire-permissions';
@@ -80,6 +85,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly chain: ChainStore;
   readonly products: HazardousProductStore;
   readonly condition: Pick<SiteConditionStore, 'startFacts'>;
+  readonly contractChecks: Pick<ContractCheckStore, 'openWithdrawals'>;
 }
 
 /**
@@ -271,6 +277,8 @@ export interface ReadyCheckAnswer {
   readonly fireWorks: readonly PlannedFireWork[];
   /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
   readonly coordination: readonly ReadyCoordination[];
+  /** Administrators only: contracts the customer may still withdraw from (BC79, ADR 0145). */
+  readonly withdrawals?: readonly OpenWithdrawal[];
   /** Administrators only: the coming starts with a permit recorded, soonest first. */
   readonly starts?: readonly ComingStart[];
   /** Administrators only: the abroad days and stays, from `from` on (ADR 0048 amendments). */
@@ -485,15 +493,19 @@ export async function readyCheckInputs(
   const agencyIds = covering
     .filter((engagement) => agencies.has(engagement.employerId))
     .map((engagement) => engagement.id);
-  const [welcomes, sheets, orders, pipelines, choices, seen, fireWorks] = await Promise.all([
-    deps.welcome.forEngagements(coveringIds),
-    admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
-    deps.workOrders.listPlannedOn(date),
-    deps.groundWorks.pipelineWorks(date, addDays(date, PIPELINE_LOOKAHEAD_DAYS)),
-    currentChoices(deps.choices),
-    limosaSeenDays(deps),
-    deps.firePermissions.plannedOn(date),
-  ]);
+  const [welcomes, sheets, orders, pipelines, choices, seen, fireWorks, withdrawals] =
+    await Promise.all([
+      deps.welcome.forEngagements(coveringIds),
+      admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
+      deps.workOrders.listPlannedOn(date),
+      deps.groundWorks.pipelineWorks(date, addDays(date, PIPELINE_LOOKAHEAD_DAYS)),
+      currentChoices(deps.choices),
+      limosaSeenDays(deps),
+      deps.firePermissions.plannedOn(date),
+      admin
+        ? deps.contractChecks.openWithdrawals(addDays(date, -WITHDRAWAL_LOOKBACK_DAYS))
+        : Promise.resolve(null),
+    ]);
 
   // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
   const marked = orders.filter(
@@ -662,6 +674,7 @@ export async function readyCheckInputs(
       noticeSentOn: facts.noticeSentOn,
       coordinatorAppointedOn: facts.coordinatorAppointedOn,
     })),
+    ...(withdrawals === null ? {} : { withdrawals }),
     ...(starts === null ? {} : { starts }),
     ...(abroad === null ? {} : { abroad }),
   });

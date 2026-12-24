@@ -9955,4 +9955,294 @@ export const pagesEn = {
   'choices.workerRequests.law':
     'Time credit, more predictable work and the reasons of a dismissal each have their own answer day (national agreements nos. 103 and 109; Act of 7 October 2022).',
   'choices.workerRequests.link': 'Open the written requests',
+  'contract.fact.urgentRepair': 'Urgent repair the customer called you for',
+  'contract.hint.urgentRepair':
+    'For such a repair there is no right of withdrawal (Economic Law Code, art. VI.73, 8°). The right stays for other work ordered at the same visit. Flie does not judge what is urgent.',
+  'contract.fact.withdrawalInfoOn': 'Withdrawal information handed over on',
+  'contract.fact.earlyStartAskedOn': 'Customer asked in writing to start early on',
+  'contract.fact.withdrawnOn': 'Customer told you of the withdrawal on',
+  'contract.fact.donePercent': 'Share of the work done that day (%)',
+  'contract.hint.donePercent':
+    'Your own estimate, compared with the whole contract. Keep what shows it, such as photos and hours.',
+  'contract.note.withdrawal-urgent':
+    'Recorded as an urgent repair the customer called you for: no right of withdrawal for that repair. Other work ordered at the same visit keeps it.',
+  'contract.note.withdrawal-urgent-ask':
+    'Ask your adviser whether this counts as an urgent repair. Until then, treat it as work the customer can withdraw from.',
+  'contract.note.info-missing':
+    'No day is recorded for the withdrawal information. If the customer did not get it, they can withdraw until {until}, or 14 days after you hand it over.',
+  'contract.note.early-ask':
+    'To start before the end of {date}, have the customer ask for it in writing first. Without that request, a customer who withdraws pays nothing for the work done.',
+  'contract.note.early-asked':
+    'The customer asked on {asked} to start before the period ends. Keep the signed page with the contract.',
+  'contract.note.withdrawn':
+    'The customer withdrew on {date}. Pay back what you received by {due}. The sheet below works out the share for the work done.',
+  'contract.note.withdrawn-late':
+    'The withdrawal of {date} came after the last day. Ask your adviser before you refuse or pay back.',
+  'early.title': 'Starting while the customer can withdraw',
+  'early.hint':
+    'Print this page and have the customer sign it with the contract, before the work starts. Then record the day under the checks above.',
+  'early.request': 'Request to start early',
+  'early.open': 'Open the quotation',
+  'early.planLine':
+    '{site}, {days}: the customer can withdraw until {until} and no written request to start is recorded.',
+  'early.planNote':
+    'You can plan and work these days. If the customer withdraws without having asked for the early start in writing, they pay nothing for that work. The page to sign is on the quotation.',
+  'ready.code.early-start':
+    'The customer can withdraw until {until} and has not asked in writing to start. Print the request (Economic Law Code, art. VI.65, § 2). Not checked by a specialist.',
+  'early.source':
+    'Economic Law Code, arts. VI.65, § 2, and VI.68 to VI.73. There is no official model for this request, and no specialist has checked the wording.',
+  'early.paper.title': 'Request to start during the withdrawal period',
+  'early.paper.contract': 'Contract: {subject}, signed on {date}.',
+  'early.paper.ask':
+    'I expressly ask the company to start the work before my withdrawal period of 14 days has ended.',
+  'early.paper.done':
+    'I acknowledge that I no longer have a right of withdrawal once the company has fully performed the contract.',
+  'early.paper.share':
+    'If I withdraw before that, I pay a share of the total price for the work done up to the day I tell the company.',
+  'early.paper.right': 'I can still withdraw up to and including {until}, without giving a reason.',
+  'early.paper.sign': 'Date, name and signature of the customer:',
+  'early.sheet.title': 'After the withdrawal',
+  'early.sheet.withdrawn': 'The customer told the company of the withdrawal on {date}.',
+  'early.sheet.refund': 'Pay back what the customer paid by {due}, the same way they paid.',
+  'early.sheet.price': 'Total price in the quotation, tax included: {price}.',
+  'early.sheet.amount': 'Share of the work done: {percent}%. The proportionate amount is {amount}.',
+  'early.sheet.without.request':
+    'No written request to start early is recorded before the withdrawal, so Flie shows no amount for the work done. Ask your adviser.',
+  'early.sheet.without.information':
+    'No day is recorded for the withdrawal information, so Flie shows no amount for the work done: a customer who did not get it bears no cost. Ask your adviser.',
+  'early.sheet.without.share': 'Record the share of the work done to see the proportionate amount.',
+  'early.sheet.note':
+    'If the total price is excessive, the share is worked out on the market value instead. Flie pays nothing back and does not judge the withdrawal.',
+  'shortcoming.title': 'Work or goods not delivered',
+  'shortcoming.hint':
+    'A subcontractor who does not come or leaves defects, or a supplier who does not deliver: what was agreed, what is missing, and the formal notice.',
+  'shortcoming.list': 'Files',
+  'shortcoming.none': 'No file yet.',
+  'shortcoming.add': 'Start a file',
+  'shortcoming.site': 'Site',
+  'shortcoming.choose': 'Choose',
+  'shortcoming.party': 'Subcontractor or order',
+  'shortcoming.partyHint': 'Subcontractors come from Employers, orders from Purchases.',
+  'shortcoming.order': 'Order: {name}',
+  'shortcoming.agreed': 'What was agreed',
+  'shortcoming.missing': 'What is missing',
+  'shortcoming.missingHint': 'Describe the work or the goods. Do not name workers.',
+  'shortcoming.since': 'Missing since',
+  'shortcoming.sinceMeta': 'since {date}',
+  'shortcoming.proof': 'What Flie holds that shows it',
+  'shortcoming.proofNone':
+    'Nothing to pick: no planned days, open snags or undelivered goods for this party at this site.',
+  'shortcoming.proofDay': '{date}, people planned: {people}',
+  'shortcoming.proofSnag': '{text} (photos: {photos})',
+  'shortcoming.proofLine': '{item}: {quantity} {unit} not delivered',
+  'shortcoming.termOn': 'Term: last day to deliver',
+  'shortcoming.termHint': 'You choose it. The law gives no number of days.',
+  'shortcoming.sentOn': 'Notice sent on',
+  'shortcoming.sentHow': 'Sent how',
+  'shortcoming.sentHowHint':
+    'An e-mail that was not read may only count if the other party accepted that address beforehand.',
+  'shortcoming.sent.registered': 'Registered letter',
+  'shortcoming.sent.email': 'E-mail',
+  'shortcoming.sent.hand': 'Handed over',
+  'shortcoming.sent.other': 'Another way',
+  'shortcoming.answer': 'Their answer',
+  'shortcoming.costs': 'What solving it cost',
+  'shortcoming.cost': 'Cost {number}: what for',
+  'shortcoming.costAmount': 'Amount in euro',
+  'shortcoming.costHours': 'Own hours, such as 12 or 7:30',
+  'shortcoming.costAdd': 'Add a cost',
+  'shortcoming.costRemove': 'Remove cost {number}',
+  'shortcoming.owed': 'Still owed to them, in euro',
+  'shortcoming.owedHint': 'As you work it out from the contract and the invoices.',
+  'shortcoming.closedOn': 'File closed on',
+  'shortcoming.wrongNumber': 'Check the amounts and hours: each cost needs one of the two.',
+  'shortcoming.state.draft': 'Notice not sent',
+  'shortcoming.state.sent': 'Sent, no term recorded',
+  'shortcoming.state.running': 'Term until {date}',
+  'shortcoming.state.passed': 'Term passed on {date}',
+  'shortcoming.state.closed': 'Closed on {date}',
+  'shortcoming.sentLocked': 'The notice was sent. Ask the office to change this file.',
+  'shortcoming.confirmRemove': 'Remove the file about {name}?',
+  'shortcoming.facts':
+    'Costs recorded: {amount} and {hours} own hours. Still owed to them: {owed}. Flie does not say whether you may set one off against the other.',
+  'shortcoming.letters': 'Draft letters',
+  'shortcoming.letter.notice': 'Formal notice',
+  'shortcoming.letter.suspend': 'Suspend payment',
+  'shortcoming.letter.replace': 'Replace this party',
+  'shortcoming.condition.notice':
+    'As a rule the law asks for a formal notice before you claim damages, end the contract or lower the price (Civil Code, art. 5.83). It must say clearly that you demand performance (art. 5.231). Your contract may say otherwise.',
+  'shortcoming.condition.suspend':
+    'You may hold back your own performance only in good faith, until the other party performs. Where notice is needed it is in writing and gives the reason and the circumstances (Civil Code, art. 5.239). At your own risk: ask your adviser first.',
+  'shortcoming.condition.replace':
+    'Without a judge or a clause in the contract, replacing is possible only in urgency or other exceptional circumstances, after you took useful steps to record the failure, and by a written notice that names the failures and those circumstances (Civil Code, art. 5.85). At your own risk: ask your adviser first.',
+  'shortcoming.reason': 'Reason and circumstances for this letter',
+  'shortcoming.reasonHint': 'On the paper only. Flie does not keep it.',
+  'shortcoming.doc.to': 'To: {name}',
+  'shortcoming.doc.notice': 'FORMAL NOTICE. Site: {site}',
+  'shortcoming.doc.suspend': 'NOTICE THAT PAYMENT IS SUSPENDED. Site: {site}',
+  'shortcoming.doc.replace': 'NOTICE OF REPLACEMENT. Site: {site}',
+  'shortcoming.doc.agreed': 'We agreed: {text}',
+  'shortcoming.doc.missing': 'Missing since {date}: {text}',
+  'shortcoming.doc.days': 'You were planned at the site on:',
+  'shortcoming.doc.snags': 'These defects are open:',
+  'shortcoming.doc.goods': 'These goods did not arrive:',
+  'shortcoming.doc.demand':
+    'With this letter we give you formal notice and demand that you perform what was agreed, by {term} at the latest.',
+  'shortcoming.doc.rights': 'If you do not, we keep all our rights under the contract and the law.',
+  'shortcoming.doc.noticed': 'We gave you formal notice on {sent}, with a term until {term}.',
+  'shortcoming.doc.suspendText':
+    'We suspend payment of what we still owe you until you perform or offer to perform. Reason and circumstances: {reason}',
+  'shortcoming.doc.replaceText':
+    'We replace you by another party for what is missing. Circumstances that justify this: {reason}',
+  'shortcoming.doc.sign': 'For the company:',
+  'shortcoming.source':
+    'Rules read in the Civil Code, book 5 (in force since 1 January 2023); older contracts can follow the old Code. Not checked by a specialist. Flie sends nothing and does not say who is at fault.',
+  'stop.title': 'Job stopped',
+  'stop.hint':
+    'When a customer stops the job: what was done and bought, what is still planned, and one sheet for the settlement.',
+  'stop.stopped': 'The job was stopped on {date}.',
+  'stop.work': 'What Flie holds',
+  'stop.hours': 'Approved hours at the sites: {hours}',
+  'stop.hoursPart':
+    'Approved hours at the sites since {date}: {hours}. Older hours are not counted.',
+  'stop.hoursUnknown': 'Approved hours: not known',
+  'stop.goods': 'Material and deliveries',
+  'stop.goodsNone': 'No material or delivery recorded.',
+  'stop.booked': 'Used: {item}, {quantity} {unit}',
+  'stop.delivered': 'Delivered: {item}, {quantity} {unit}',
+  'stop.shifts': 'Shifts still planned',
+  'stop.shiftsNone': 'No later shift is planned at these sites.',
+  'stop.shift': '{date}, {site}: {people} planned',
+  'stop.toPlan': 'Change the plan',
+  'stop.orders': 'Orders you may still be able to cancel',
+  'stop.ordersNone': 'No open order.',
+  'stop.toPurchases': 'Go to purchases',
+  'stop.facts': 'How it stopped',
+  'stop.choose': 'Choose',
+  'stop.reason': 'Why the job stopped',
+  'stop.reasonHint': 'Flie prepares a sheet for the customer only for the first.',
+  'stop.reason.customer': 'The customer no longer wants the work',
+  'stop.reason.withdrawal': 'The customer withdrew within 14 days',
+  'stop.reason.default': 'A serious failure, of the company or the customer',
+  'stop.reason.other': 'Something else, or agreed together',
+  'stop.stoppedOn': 'Stopped on',
+  'stop.told': 'How the customer told you',
+  'stop.told.registered': 'Registered letter',
+  'stop.told.email': 'E-mail',
+  'stop.told.spoken': 'Spoken',
+  'stop.told.other': 'Another way',
+  'stop.contractOn': 'Day of the contract',
+  'stop.contractHint': 'Contracts from 1 September 2027 follow a new article of the Civil Code.',
+  'stop.fixedPrice': 'Work at a fixed price',
+  'stop.yes': 'Yes',
+  'stop.no': 'No',
+  'stop.done': 'Share carried out, in percent',
+  'stop.doneHint':
+    'Per line of the accepted quotation, without VAT. An empty line counts as nothing done.',
+  'stop.linesNone':
+    'This project has no accepted quotation in Flie, so there is no price to share out.',
+  'stop.materials': 'Bought for the job and not used',
+  'stop.materialsHint':
+    'Leave out what is already in the work done, so that nothing counts twice. Amounts without VAT.',
+  'stop.material': 'Item {number}',
+  'stop.materialAmount': 'Cost in euro, without VAT',
+  'stop.returnable': 'Can it be returned?',
+  'stop.materialRemove': 'Remove item {number}',
+  'stop.materialAdd': 'Add an item',
+  'stop.takeDeliveries': 'Start from the deliveries',
+  'stop.received': 'Already received from the customer, in euro without VAT',
+  'stop.receivedHint': 'Advances and paid invoices; it is deducted. Invoiced so far: {amount}.',
+  'stop.wrongNumber':
+    'Check the numbers: whole percentages from 0 to 100, and an amount for each item.',
+  'stop.confirmRemove': 'Remove what was recorded about stopping this job?',
+  'stop.sheet': 'Sheet for the settlement',
+  'stop.law.old':
+    'Contract before 1 September 2027: old Civil Code, art. 1794. A customer may stop work at a fixed price, against the contractor’s costs, its work and what it could have earned on the job.',
+  'stop.law.new':
+    'Contract from 1 September 2027: Civil Code, art. 7.4.32. A customer who ends the contract pays the expenses, the losses, the work done and, unless custom says otherwise, the lost profit.',
+  'stop.law.unknown': 'Record the day of the contract: it decides which article applies.',
+  'stop.noClaim.reason':
+    'Flie prepares no sheet here. After a withdrawal, a serious failure or an agreement other rules apply: see the quotation’s contract checks, or ask your adviser.',
+  'stop.noClaim.public': 'Flie prepares no sheet for a public contract: other rules apply there.',
+  'stop.noClaim.contract-day': 'Record the day of the contract to see the sheet.',
+  'stop.noClaim.price':
+    'The old article is about work at a fixed price. Record that the price is fixed to see the sheet, or ask your adviser.',
+  'stop.version.own': 'For the company',
+  'stop.version.customer': 'For the customer',
+  'stop.doc.title': 'Settlement after stopping the work: {project}',
+  'stop.doc.stopped': 'The customer stopped the work on {date}. All amounts are without VAT.',
+  'stop.doc.line': 'Work',
+  'stop.doc.price': 'Agreed price',
+  'stop.doc.done': 'Done',
+  'stop.doc.doneAmount': 'Amount done',
+  'stop.doc.margin': 'Planned margin not earned',
+  'stop.doc.marginUnknown': 'margin not known',
+  'stop.doc.workDone': 'Work done: {amount}',
+  'stop.doc.kept': 'Bought for the job, cannot be returned: {amount}',
+  'stop.doc.keptLine': '{item}: {amount}',
+  'stop.doc.marginTotal': 'Lost profit on the work not carried out ({left}): {amount}',
+  'stop.doc.marginPart': 'Some lines have no known margin and are not counted.',
+  'stop.doc.received': 'Already received, deducted: {amount}',
+  'stop.doc.total': 'Total: {amount}',
+  'stop.doc.invoiced': 'Invoiced so far: {amount}. What was invoiced and not paid is not deducted.',
+  'stop.doc.undecided': 'Items without an answer about returning them, not counted: {count}',
+  'stop.source':
+    'Not checked by a specialist. A clause in the contract may set another sum, and for a consumer such a clause can be unfair. What the crew earns elsewhere in that time may have to be deducted. Ask your adviser before you send this.',
+  'choices.renovationLoans.title': 'Renovation loans of customers',
+  'choices.renovationLoans.question':
+    'Does the office mark on a quotation that a private customer applies for a renovation loan?',
+  'choices.renovationLoans.off': 'No: the office follows it elsewhere',
+  'choices.renovationLoans.on': 'Yes: administrators record the lender and up to three days',
+  'choices.renovationLoans.what':
+    'The lender and the days of application, approval and signing: this says something about a customer’s finances. Never an income or an amount. It is stored encrypted and deleted after three whole calendar years without a change, when the customer is erased, or when you remove it. Switching it off hides everything and deletes nothing.',
+  'choices.renovationLoans.law':
+    'Some lenders refuse work that was signed, paid, invoiced or started too early. Flie shows their rule and the days, blocks nothing and never says that a loan is safe. A specialist has not reviewed this.',
+  'choices.renovationLoans.link': 'Open the quotations',
+  'loan.title': 'Customer applies for a renovation loan',
+  'loan.intro':
+    'Only for a private customer who tells you so. Do not record an income or an amount.',
+  'loan.lender': 'Lender',
+  'loan.lender.none': 'No renovation loan recorded',
+  'loan.lender.swcs': 'Wallonia: SWCS (Rénopack, Rénoprêt)',
+  'loan.lender.flw': 'Wallonia: Housing Fund (Fonds du Logement)',
+  'loan.lender.flanders': 'Flanders: Mijn VerbouwLening',
+  'loan.lender.other': 'Another lender',
+  'loan.appliedOn': 'Applied for the loan on',
+  'loan.approvedOn': 'Project approved by the lender on',
+  'loan.signedOn': 'Loan signed on',
+  'loan.rule.swcs':
+    'At the application the work has not begun, nothing was paid to the contractor and no contract was made. All work is done within two years after the loan is signed. Source: SWCS general credit rules, decree of 8 October 2026, arts. III-5, III-9 and IV-5.',
+  'loan.rule.flw':
+    'The customer applies before the contract, and the work does not start until the Fund has approved the technical project. Source: Walloon Housing Fund, specific credit rules of 8 October 2026, arts. 3 and 22.',
+  'loan.rule.flanders':
+    'The loan rests on quotations of at most 6 months old at the application, or 12 months for an association of co-owners. It is paid on invoices dated from the application. Source: Flemish Energy Decree of 19 November 2010, arts. 7.9.2/0/15 and 7.9.2/0/16. A change of 12 December 2025 has not been read.',
+  'loan.rule.other':
+    'Flie does not know this lender’s rules. Ask the lender what may be signed, paid or started before the loan is granted.',
+  'loan.event.accepted': 'quotation accepted on {day}',
+  'loan.event.signed': 'contract signed on {day}',
+  'loan.event.invoiced': 'first invoice of the project dated {day}',
+  'loan.event.planned': 'first shift on the project’s sites on {day}',
+  'loan.note.before-application':
+    'Signed, invoiced or planned before the loan application: {events}. Ask the lender what this means for the loan before going on.',
+  'loan.note.before-approval':
+    'Planned before the lender approved the project: {events}. Ask the lender when work may start.',
+  'loan.note.apply-first':
+    'No day of application is recorded yet. Ask the customer whether the application is in before you let them sign, send an invoice or plan the work.',
+  'loan.note.old-6':
+    'The quotation sent on {day} was more than 6 months old at the application. That is only accepted for an association of co-owners. Ask the lender whether a new quotation is needed.',
+  'loan.note.old-12':
+    'The quotation sent on {day} was more than 12 months old at the application. Ask the lender whether a new quotation is needed.',
+  'loan.note.done-by': 'All work is done by {day}, two years after the loan was signed.',
+  'loan.kept':
+    'Stored encrypted. Deleted after three whole calendar years without a change, or when the customer is erased.',
+  'loan.off':
+    'A renovation loan was recorded here. The company has switched this off, so it is hidden. You can remove it.',
+  'loan.remove': 'Remove the renovation loan',
+  'loan.confirmRemove': 'Remove what is recorded about this customer’s renovation loan?',
+  'loan.saved': 'Saved.',
+  'loan.removed': 'Removed.',
+  'loan.personal-data-key-missing':
+    'This installation has no key to encrypt personal data, so nothing about a renovation loan can be recorded or read. The person who manages the installation can set the key.',
+  'loan.personal-data-unreadable':
+    'What is recorded here cannot be opened with this installation’s key. You can remove it and record it again.',
 } as const;

@@ -10115,4 +10115,304 @@ export const pagesNl: PageMessages = {
   'choices.workerRequests.law':
     'Tijdskrediet, voorspelbaarder werk en de redenen van een ontslag hebben elk een eigen antwoorddag (cao’s nr. 103 en 109; wet van 7 oktober 2022).',
   'choices.workerRequests.link': 'Open de schriftelijke vragen',
+  'contract.fact.urgentRepair': 'Dringende herstelling waarvoor de klant u liet komen',
+  'contract.hint.urgentRepair':
+    'Voor zo’n herstelling is er geen herroepingsrecht (Wetboek van economisch recht, art. VI.73, 8°). Voor ander werk dat bij hetzelfde bezoek besteld wordt, blijft het bestaan. Flie beoordeelt niet wat dringend is.',
+  'contract.fact.withdrawalInfoOn': 'Herroepingsinformatie overhandigd op',
+  'contract.fact.earlyStartAskedOn': 'Klant vroeg schriftelijk om vroeger te starten op',
+  'contract.fact.withdrawnOn': 'Klant meldde de herroeping op',
+  'contract.fact.donePercent': 'Deel van het werk dat die dag klaar was (%)',
+  'contract.hint.donePercent':
+    'Uw eigen schatting, vergeleken met de hele overeenkomst. Bewaar wat het aantoont, zoals foto’s en uren.',
+  'contract.note.withdrawal-urgent':
+    'Geregistreerd als dringende herstelling waarvoor de klant u liet komen: geen herroepingsrecht voor die herstelling. Ander werk dat bij hetzelfde bezoek besteld is, houdt dat recht.',
+  'contract.note.withdrawal-urgent-ask':
+    'Vraag uw adviseur of dit een dringende herstelling is. Behandel het tot dan als werk waarvoor de klant kan herroepen.',
+  'contract.note.info-missing':
+    'Er is geen dag geregistreerd voor de herroepingsinformatie. Kreeg de klant ze niet, dan kan die herroepen tot {until}, of tot 14 dagen nadat u ze overhandigt.',
+  'contract.note.early-ask':
+    'Wilt u starten voor het einde van {date}, laat de klant dat dan eerst schriftelijk vragen. Zonder die vraag betaalt een klant die herroept niets voor het uitgevoerde werk.',
+  'contract.note.early-asked':
+    'De klant vroeg op {asked} om te starten voor de termijn afloopt. Bewaar het getekende blad bij de overeenkomst.',
+  'contract.note.withdrawn':
+    'De klant heeft herroepen op {date}. Betaal wat u ontving terug tegen {due}. Het blad hieronder berekent het deel voor het uitgevoerde werk.',
+  'contract.note.withdrawn-late':
+    'De herroeping van {date} kwam na de laatste dag. Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
+  'early.title': 'Starten terwijl de klant kan herroepen',
+  'early.hint':
+    'Druk dit blad af en laat de klant het samen met de overeenkomst tekenen, voor het werk start. Noteer daarna de dag bij de controles hierboven.',
+  'early.request': 'Vraag om vroeger te starten',
+  'early.open': 'Offerte openen',
+  'early.planLine':
+    '{site}, {days}: de klant kan herroepen tot {until} en er is geen schriftelijke vraag om te starten geregistreerd.',
+  'early.planNote':
+    'U kunt deze dagen plannen en werken. Herroept de klant zonder schriftelijk om de vroege start te hebben gevraagd, dan betaalt die niets voor dat werk. Het blad om te tekenen staat bij de offerte.',
+  'ready.code.early-start':
+    'De klant kan herroepen tot {until} en heeft niet schriftelijk gevraagd om te starten. Druk de vraag af (Wetboek van economisch recht, art. VI.65, § 2). Niet nagekeken door een specialist.',
+  'early.source':
+    'Wetboek van economisch recht, art. VI.65, § 2, en VI.68 tot VI.73. Voor deze vraag bestaat geen officieel model en geen specialist heeft de tekst nagekeken.',
+  'early.paper.title': 'Vraag om te starten tijdens de herroepingstermijn',
+  'early.paper.contract': 'Overeenkomst: {subject}, getekend op {date}.',
+  'early.paper.ask':
+    'Ik vraag de onderneming uitdrukkelijk om met het werk te beginnen voor mijn herroepingstermijn van 14 dagen voorbij is.',
+  'early.paper.done':
+    'Ik erken dat ik geen herroepingsrecht meer heb zodra de onderneming de overeenkomst volledig heeft uitgevoerd.',
+  'early.paper.share':
+    'Herroep ik eerder, dan betaal ik een deel van de totale prijs voor het werk dat klaar is op de dag dat ik dat aan de onderneming meld.',
+  'early.paper.right': 'Ik kan nog herroepen tot en met {until}, zonder reden te geven.',
+  'early.paper.sign': 'Datum, naam en handtekening van de klant:',
+  'early.sheet.title': 'Na de herroeping',
+  'early.sheet.withdrawn': 'De klant meldde de herroeping aan de onderneming op {date}.',
+  'early.sheet.refund':
+    'Betaal terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
+  'early.sheet.price': 'Totale prijs in de offerte, btw inbegrepen: {price}.',
+  'early.sheet.amount':
+    'Uitgevoerd deel van het werk: {percent}%. Het evenredige bedrag is {amount}.',
+  'early.sheet.without.request':
+    'Er is geen schriftelijke vraag om vroeger te starten geregistreerd van voor de herroeping, dus toont Flie geen bedrag voor het uitgevoerde werk. Vraag raad aan uw adviseur.',
+  'early.sheet.without.information':
+    'Er is geen dag geregistreerd voor de herroepingsinformatie, dus toont Flie geen bedrag voor het uitgevoerde werk: een klant die ze niet kreeg, draagt geen kosten. Vraag raad aan uw adviseur.',
+  'early.sheet.without.share':
+    'Noteer het uitgevoerde deel van het werk om het evenredige bedrag te zien.',
+  'early.sheet.note':
+    'Is de totale prijs buitensporig, dan wordt het deel berekend op de marktwaarde. Flie betaalt niets terug en beoordeelt de herroeping niet.',
+  'shortcoming.title': 'Werk of goederen niet geleverd',
+  'shortcoming.hint':
+    'Een onderaannemer die niet komt of gebreken achterlaat, of een leverancier die niet levert: wat afgesproken was, wat ontbreekt, en de ingebrekestelling.',
+  'shortcoming.list': 'Dossiers',
+  'shortcoming.none': 'Nog geen dossier.',
+  'shortcoming.add': 'Een dossier starten',
+  'shortcoming.site': 'Werf',
+  'shortcoming.choose': 'Kies',
+  'shortcoming.party': 'Onderaannemer of bestelling',
+  'shortcoming.partyHint': 'Onderaannemers komen uit Werkgevers, bestellingen uit Aankopen.',
+  'shortcoming.order': 'Bestelling: {name}',
+  'shortcoming.agreed': 'Wat afgesproken was',
+  'shortcoming.missing': 'Wat ontbreekt',
+  'shortcoming.missingHint': 'Beschrijf het werk of de goederen. Noem geen werknemers.',
+  'shortcoming.since': 'Ontbreekt sinds',
+  'shortcoming.sinceMeta': 'sinds {date}',
+  'shortcoming.proof': 'Wat Flie bijhoudt en dit aantoont',
+  'shortcoming.proofNone':
+    'Niets te kiezen: geen geplande dagen, open opmerkingen of niet-geleverde goederen voor deze partij op deze werf.',
+  'shortcoming.proofDay': '{date}, geplande personen: {people}',
+  'shortcoming.proofSnag': '{text} (foto’s: {photos})',
+  'shortcoming.proofLine': '{item}: {quantity} {unit} niet geleverd',
+  'shortcoming.termOn': 'Termijn: laatste dag om te leveren',
+  'shortcoming.termHint': 'U kiest die zelf. De wet noemt geen aantal dagen.',
+  'shortcoming.sentOn': 'Ingebrekestelling verstuurd op',
+  'shortcoming.sentHow': 'Hoe verstuurd',
+  'shortcoming.sentHowHint':
+    'Een niet-gelezen e-mail telt mogelijk alleen als de andere partij dat adres vooraf aanvaardde.',
+  'shortcoming.sent.registered': 'Aangetekende brief',
+  'shortcoming.sent.email': 'E-mail',
+  'shortcoming.sent.hand': 'Overhandigd',
+  'shortcoming.sent.other': 'Anders',
+  'shortcoming.answer': 'Hun antwoord',
+  'shortcoming.costs': 'Wat de oplossing kostte',
+  'shortcoming.cost': 'Kost {number}: waarvoor',
+  'shortcoming.costAmount': 'Bedrag in euro',
+  'shortcoming.costHours': 'Eigen uren, bijvoorbeeld 12 of 7:30',
+  'shortcoming.costAdd': 'Een kost toevoegen',
+  'shortcoming.costRemove': 'Kost {number} verwijderen',
+  'shortcoming.owed': 'Nog aan hen verschuldigd, in euro',
+  'shortcoming.owedHint': 'Zoals u het berekent uit het contract en de facturen.',
+  'shortcoming.closedOn': 'Dossier afgesloten op',
+  'shortcoming.wrongNumber': 'Controleer de bedragen en uren: elke kost heeft een van beide nodig.',
+  'shortcoming.state.draft': 'Ingebrekestelling niet verstuurd',
+  'shortcoming.state.sent': 'Verstuurd, geen termijn vermeld',
+  'shortcoming.state.running': 'Termijn tot {date}',
+  'shortcoming.state.passed': 'Termijn verstreken op {date}',
+  'shortcoming.state.closed': 'Afgesloten op {date}',
+  'shortcoming.sentLocked':
+    'De ingebrekestelling is verstuurd. Vraag het kantoor om dit dossier te wijzigen.',
+  'shortcoming.confirmRemove': 'Het dossier over {name} verwijderen?',
+  'shortcoming.facts':
+    'Genoteerde kosten: {amount} en {hours} eigen uren. Nog aan hen verschuldigd: {owed}. Flie zegt niet of u het ene met het andere mag verrekenen.',
+  'shortcoming.letters': 'Ontwerpbrieven',
+  'shortcoming.letter.notice': 'Ingebrekestelling',
+  'shortcoming.letter.suspend': 'Betaling opschorten',
+  'shortcoming.letter.replace': 'Deze partij vervangen',
+  'shortcoming.condition.notice':
+    'In de regel vraagt de wet een ingebrekestelling voor u schadevergoeding, ontbinding of een lagere prijs vraagt (Burgerlijk Wetboek, art. 5.83). Ze moet duidelijk zeggen dat u de uitvoering eist (art. 5.231). Uw contract kan iets anders zeggen.',
+  'shortcoming.condition.suspend':
+    'U mag uw eigen prestatie alleen te goeder trouw opschorten, tot de andere partij uitvoert. Waar een kennisgeving nodig is, gebeurt ze schriftelijk en vermeldt ze de reden en de omstandigheden (Burgerlijk Wetboek, art. 5.239). Op eigen risico: vraag eerst raad aan uw adviseur.',
+  'shortcoming.condition.replace':
+    'Zonder rechter of contractclausule kan vervanging alleen bij hoogdringendheid of in andere uitzonderlijke omstandigheden, nadat u nuttige maatregelen nam om de tekortkoming vast te stellen, en met een schriftelijke kennisgeving die de tekortkomingen en die omstandigheden vermeldt (Burgerlijk Wetboek, art. 5.85). Op eigen risico: vraag eerst raad aan uw adviseur.',
+  'shortcoming.reason': 'Reden en omstandigheden voor deze brief',
+  'shortcoming.reasonHint': 'Alleen op het papier. Flie bewaart dit niet.',
+  'shortcoming.doc.to': 'Aan: {name}',
+  'shortcoming.doc.notice': 'INGEBREKESTELLING. Werf: {site}',
+  'shortcoming.doc.suspend': 'KENNISGEVING VAN OPSCHORTING VAN BETALING. Werf: {site}',
+  'shortcoming.doc.replace': 'KENNISGEVING VAN VERVANGING. Werf: {site}',
+  'shortcoming.doc.agreed': 'Wij kwamen overeen: {text}',
+  'shortcoming.doc.missing': 'Ontbreekt sinds {date}: {text}',
+  'shortcoming.doc.days': 'U was op de werf gepland op:',
+  'shortcoming.doc.snags': 'Deze gebreken staan open:',
+  'shortcoming.doc.goods': 'Deze goederen kwamen niet aan:',
+  'shortcoming.doc.demand':
+    'Met deze brief stellen wij u in gebreke en eisen wij dat u uitvoert wat afgesproken was, uiterlijk op {term}.',
+  'shortcoming.doc.rights':
+    'Doet u dat niet, dan behouden wij al onze rechten uit het contract en de wet.',
+  'shortcoming.doc.noticed': 'Wij stelden u in gebreke op {sent}, met een termijn tot {term}.',
+  'shortcoming.doc.suspendText':
+    'Wij schorten de betaling van wat wij u nog verschuldigd zijn op tot u uitvoert of aanbiedt uit te voeren. Reden en omstandigheden: {reason}',
+  'shortcoming.doc.replaceText':
+    'Wij vervangen u door een andere partij voor wat ontbreekt. Omstandigheden die dit rechtvaardigen: {reason}',
+  'shortcoming.doc.sign': 'Voor de onderneming:',
+  'shortcoming.source':
+    'Regels gelezen in het Burgerlijk Wetboek, boek 5 (van kracht sinds 1 januari 2023); oudere contracten kunnen het oude wetboek volgen. Niet nagekeken door een specialist. Flie verstuurt niets en zegt niet wie in fout is.',
+  'stop.title': 'Werk stopgezet',
+  'stop.hint':
+    'Wanneer een klant het werk stopzet: wat gedaan en gekocht is, wat nog gepland staat, en één blad voor de afrekening.',
+  'stop.stopped': 'Het werk werd stopgezet op {date}.',
+  'stop.work': 'Wat Flie bijhoudt',
+  'stop.hours': 'Goedgekeurde uren op de werven: {hours}',
+  'stop.hoursPart':
+    'Goedgekeurde uren op de werven sinds {date}: {hours}. Oudere uren zijn niet meegeteld.',
+  'stop.hoursUnknown': 'Goedgekeurde uren: niet bekend',
+  'stop.goods': 'Materiaal en leveringen',
+  'stop.goodsNone': 'Geen materiaal of levering genoteerd.',
+  'stop.booked': 'Gebruikt: {item}, {quantity} {unit}',
+  'stop.delivered': 'Geleverd: {item}, {quantity} {unit}',
+  'stop.shifts': 'Nog geplande diensten',
+  'stop.shiftsNone': 'Er is geen latere dienst gepland op deze werven.',
+  'stop.shift': '{date}, {site}: {people} gepland',
+  'stop.toPlan': 'De planning wijzigen',
+  'stop.orders': 'Bestellingen die u misschien nog kunt annuleren',
+  'stop.ordersNone': 'Geen open bestelling.',
+  'stop.toPurchases': 'Naar aankopen',
+  'stop.facts': 'Hoe het stopte',
+  'stop.choose': 'Kies',
+  'stop.reason': 'Waarom het werk stopte',
+  'stop.reasonHint': 'Flie maakt alleen voor het eerste een blad voor de klant.',
+  'stop.reason.customer': 'De klant wil het werk niet meer',
+  'stop.reason.withdrawal': 'De klant herriep binnen 14 dagen',
+  'stop.reason.default': 'Een ernstige tekortkoming, van het bedrijf of van de klant',
+  'stop.reason.other': 'Iets anders, of samen afgesproken',
+  'stop.stoppedOn': 'Stopgezet op',
+  'stop.told': 'Hoe de klant het liet weten',
+  'stop.told.registered': 'Aangetekende brief',
+  'stop.told.email': 'E-mail',
+  'stop.told.spoken': 'Mondeling',
+  'stop.told.other': 'Anders',
+  'stop.contractOn': 'Dag van het contract',
+  'stop.contractHint':
+    'Contracten vanaf 1 september 2027 volgen een nieuw artikel van het Burgerlijk Wetboek.',
+  'stop.fixedPrice': 'Werk tegen vaste prijs',
+  'stop.yes': 'Ja',
+  'stop.no': 'Nee',
+  'stop.done': 'Uitgevoerd deel, in procent',
+  'stop.doneHint':
+    'Per lijn van de aanvaarde offerte, zonder btw. Een lege lijn telt als niets uitgevoerd.',
+  'stop.linesNone':
+    'Dit project heeft geen aanvaarde offerte in Flie, dus er is geen prijs om te verdelen.',
+  'stop.materials': 'Voor het werk gekocht en niet gebruikt',
+  'stop.materialsHint':
+    'Laat weg wat al in het uitgevoerde werk zit, zodat niets dubbel telt. Bedragen zonder btw.',
+  'stop.material': 'Artikel {number}',
+  'stop.materialAmount': 'Kostprijs in euro, zonder btw',
+  'stop.returnable': 'Kan het teruggestuurd worden?',
+  'stop.materialRemove': 'Artikel {number} verwijderen',
+  'stop.materialAdd': 'Een artikel toevoegen',
+  'stop.takeDeliveries': 'Beginnen met de leveringen',
+  'stop.received': 'Al ontvangen van de klant, in euro zonder btw',
+  'stop.receivedHint':
+    'Voorschotten en betaalde facturen; dit wordt afgetrokken. Tot nu gefactureerd: {amount}.',
+  'stop.wrongNumber':
+    'Controleer de getallen: hele percentages van 0 tot 100, en een bedrag per artikel.',
+  'stop.confirmRemove': 'Verwijderen wat over het stopzetten van dit werk genoteerd is?',
+  'stop.sheet': 'Blad voor de afrekening',
+  'stop.law.old':
+    'Contract voor 1 september 2027: oud Burgerlijk Wetboek, art. 1794. Een klant mag werk tegen vaste prijs stopzetten, tegen vergoeding van de uitgaven en de arbeid van de aannemer en van wat hij aan de aanneming had kunnen winnen.',
+  'stop.law.new':
+    'Contract vanaf 1 september 2027: Burgerlijk Wetboek, art. 7.4.32. Een klant die het contract opzegt, vergoedt de uitgaven, de verliezen, de geleverde prestaties en, behoudens andersluidende gebruiken, de gederfde winst.',
+  'stop.law.unknown': 'Noteer de dag van het contract: die bepaalt welk artikel geldt.',
+  'stop.noClaim.reason':
+    'Flie maakt hier geen blad. Na een herroeping, een ernstige tekortkoming of een akkoord gelden andere regels: zie de contractcontrole van de offerte, of vraag raad aan uw adviseur.',
+  'stop.noClaim.public':
+    'Flie maakt geen blad voor een overheidsopdracht: daar gelden andere regels.',
+  'stop.noClaim.contract-day': 'Noteer de dag van het contract om het blad te zien.',
+  'stop.noClaim.price':
+    'Het oude artikel gaat over werk tegen vaste prijs. Noteer dat de prijs vast is om het blad te zien, of vraag raad aan uw adviseur.',
+  'stop.version.own': 'Voor het bedrijf',
+  'stop.version.customer': 'Voor de klant',
+  'stop.doc.title': 'Afrekening na het stopzetten van het werk: {project}',
+  'stop.doc.stopped': 'De klant zette het werk stop op {date}. Alle bedragen zijn zonder btw.',
+  'stop.doc.line': 'Werk',
+  'stop.doc.price': 'Afgesproken prijs',
+  'stop.doc.done': 'Gedaan',
+  'stop.doc.doneAmount': 'Bedrag gedaan',
+  'stop.doc.margin': 'Niet verdiende geplande marge',
+  'stop.doc.marginUnknown': 'marge niet bekend',
+  'stop.doc.workDone': 'Uitgevoerd werk: {amount}',
+  'stop.doc.kept': 'Voor het werk gekocht, kan niet teruggestuurd worden: {amount}',
+  'stop.doc.keptLine': '{item}: {amount}',
+  'stop.doc.marginTotal': 'Gederfde winst op het niet-uitgevoerde werk ({left}): {amount}',
+  'stop.doc.marginPart': 'Sommige lijnen hebben geen bekende marge en zijn niet meegeteld.',
+  'stop.doc.received': 'Al ontvangen, afgetrokken: {amount}',
+  'stop.doc.total': 'Totaal: {amount}',
+  'stop.doc.invoiced':
+    'Tot nu gefactureerd: {amount}. Wat gefactureerd en niet betaald is, is niet afgetrokken.',
+  'stop.doc.undecided': 'Artikelen zonder antwoord over terugsturen, niet meegeteld: {count}',
+  'stop.source':
+    'Niet nagekeken door een specialist. Een clausule in het contract kan een ander bedrag bepalen, en voor een consument kan zo’n clausule onrechtmatig zijn. Wat de ploeg in die tijd elders verdient, moet misschien worden afgetrokken. Vraag raad aan uw adviseur voor u dit verstuurt.',
+  'choices.renovationLoans.title': 'Verbouwleningen van klanten',
+  'choices.renovationLoans.question':
+    'Noteert het kantoor op een offerte dat een particuliere klant een verbouwlening aanvraagt?',
+  'choices.renovationLoans.off': 'Nee: het kantoor volgt het elders op',
+  'choices.renovationLoans.on': 'Ja: beheerders noteren de kredietgever en hoogstens drie dagen',
+  'choices.renovationLoans.what':
+    'De kredietgever en de dagen van aanvraag, goedkeuring en ondertekening: dit zegt iets over de financiën van een klant. Nooit een inkomen of bedrag. Het wordt versleuteld bewaard en verwijderd na drie volledige kalenderjaren zonder wijziging, wanneer de klant gewist wordt, of wanneer u het verwijdert. Uitschakelen verbergt alles en verwijdert niets.',
+  'choices.renovationLoans.law':
+    'Sommige kredietgevers weigeren werk dat te vroeg getekend, betaald, gefactureerd of begonnen is. Flie toont hun regel en de dagen, blokkeert niets en zegt nooit dat een lening veilig is. Een specialist heeft dit niet nagekeken.',
+  'choices.renovationLoans.link': 'Offertes openen',
+  'loan.title': 'Klant vraagt een verbouwlening aan',
+  'loan.intro':
+    'Alleen voor een particuliere klant die dit zelf zegt. Noteer geen inkomen of bedrag.',
+  'loan.lender': 'Kredietgever',
+  'loan.lender.none': 'Geen verbouwlening genoteerd',
+  'loan.lender.swcs': 'Wallonië: SWCS (Rénopack, Rénoprêt)',
+  'loan.lender.flw': 'Wallonië: Woningfonds (Fonds du Logement)',
+  'loan.lender.flanders': 'Vlaanderen: Mijn VerbouwLening',
+  'loan.lender.other': 'Een andere kredietgever',
+  'loan.appliedOn': 'Lening aangevraagd op',
+  'loan.approvedOn': 'Project goedgekeurd door de kredietgever op',
+  'loan.signedOn': 'Lening ondertekend op',
+  'loan.rule.swcs':
+    'Bij de aanvraag is het werk niet begonnen, is niets aan de aannemer betaald en is geen contract gesloten. Al het werk is klaar binnen twee jaar na de ondertekening van de lening. Bron: algemeen kredietreglement SWCS, besluit van 8 oktober 2026, art. III-5, III-9 en IV-5.',
+  'loan.rule.flw':
+    'De klant vraagt de lening aan vóór het contract, en het werk begint pas nadat het Fonds het technisch project heeft goedgekeurd. Bron: Fonds du Logement de Wallonie, bijzonder kredietreglement van 8 oktober 2026, art. 3 en 22.',
+  'loan.rule.flanders':
+    'De lening steunt op offertes die bij de aanvraag hoogstens 6 maanden oud zijn, of 12 maanden voor een vereniging van mede-eigenaars. Ze wordt uitbetaald op facturen die dateren vanaf de aanvraag. Bron: Energiebesluit van 19 november 2010, art. 7.9.2/0/15 en 7.9.2/0/16. Een wijziging van 12 december 2025 is niet gelezen.',
+  'loan.rule.other':
+    'Flie kent de regels van deze kredietgever niet. Vraag de kredietgever wat al getekend, betaald of begonnen mag zijn voor de lening is toegekend.',
+  'loan.event.accepted': 'offerte aanvaard op {day}',
+  'loan.event.signed': 'contract getekend op {day}',
+  'loan.event.invoiced': 'eerste factuur van het project van {day}',
+  'loan.event.planned': 'eerste shift op de werven van het project op {day}',
+  'loan.note.before-application':
+    'Getekend, gefactureerd of gepland vóór de aanvraag van de lening: {events}. Vraag de kredietgever wat dit betekent voor de lening voor u verdergaat.',
+  'loan.note.before-approval':
+    'Gepland vóór de kredietgever het project goedkeurde: {events}. Vraag de kredietgever wanneer het werk mag beginnen.',
+  'loan.note.apply-first':
+    'Er is nog geen dag van aanvraag genoteerd. Vraag de klant of de aanvraag ingediend is voor u laat tekenen, factureert of het werk plant.',
+  'loan.note.old-6':
+    'De offerte verstuurd op {day} was bij de aanvraag meer dan 6 maanden oud. Dat kan alleen voor een vereniging van mede-eigenaars. Vraag de kredietgever of een nieuwe offerte nodig is.',
+  'loan.note.old-12':
+    'De offerte verstuurd op {day} was bij de aanvraag meer dan 12 maanden oud. Vraag de kredietgever of een nieuwe offerte nodig is.',
+  'loan.note.done-by':
+    'Al het werk is klaar tegen {day}, twee jaar na de ondertekening van de lening.',
+  'loan.kept':
+    'Versleuteld bewaard. Verwijderd na drie volledige kalenderjaren zonder wijziging, of wanneer de klant gewist wordt.',
+  'loan.off':
+    'Hier is een verbouwlening genoteerd. Het bedrijf heeft dit uitgeschakeld, dus ze is verborgen. U kunt ze verwijderen.',
+  'loan.remove': 'Verbouwlening verwijderen',
+  'loan.confirmRemove': 'Wat over de verbouwlening van deze klant genoteerd is verwijderen?',
+  'loan.saved': 'Opgeslagen.',
+  'loan.removed': 'Verwijderd.',
+  'loan.personal-data-key-missing':
+    'Deze installatie heeft geen sleutel om persoonsgegevens te versleutelen, dus over een verbouwlening kan niets genoteerd of gelezen worden. Wie de installatie beheert, kan de sleutel instellen.',
+  'loan.personal-data-unreadable':
+    'Wat hier genoteerd is, kan niet geopend worden met de sleutel van deze installatie. U kunt het verwijderen en opnieuw noteren.',
 };

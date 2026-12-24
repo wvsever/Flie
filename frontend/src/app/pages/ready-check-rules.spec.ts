@@ -1124,3 +1124,25 @@ describe('readyCheck for diisocyanates', () => {
     ]);
   });
 });
+
+describe('work planned while the customer can still withdraw (BC79)', () => {
+  const contract = {
+    quotationId: 'q1',
+    projectLabel: 'Bathroom (synthetic)',
+    worksiteIds: ['s1'],
+    signedOn: DAY,
+    withdrawalInfoOn: DAY,
+    earlyStartAskedOn: null,
+  };
+
+  it('is one line for the site until the request is recorded', () => {
+    const check = readyCheck(inputs({ withdrawals: [contract] }));
+    expect(check.items).toEqual([
+      expect.objectContaining({ code: 'early-start', id: 's1', quotationId: 'q1' }),
+    ]);
+    expect(check.readySites).toEqual([]);
+    expect(
+      readyCheck(inputs({ withdrawals: [{ ...contract, earlyStartAskedOn: DAY }] })).items,
+    ).toEqual([]);
+  });
+});

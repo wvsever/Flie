@@ -18,6 +18,7 @@ import type {
   Worksite,
 } from '../api/models';
 import { installationWide } from './compliance-summary';
+import { earlyStarts, type OpenWithdrawal } from './early-start-rules';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { confirmStartBy } from './ground-works-notes';
 import {
@@ -98,7 +99,10 @@ export type ReadyCode =
   // BC49, ADR 0114: a product with diisocyanates in use on the site and no training recorded for a
   // planned worker; or a product nobody recorded an answer for. Notes, never gaps.
   | 'diisocyanate-training'
-  | 'diisocyanates-unknown';
+  | 'diisocyanates-unknown'
+  // BC79, ADR 0145: planned while a private customer can still withdraw, with no recorded request
+  // to start; administrators only.
+  | 'early-start';
 
 /** A step near a transport pipeline with no day recorded (BC27, ADR 0090). */
 export type PipelineStep = 'answers' | 'confirmation' | 'findings';
@@ -133,6 +137,8 @@ export interface ReadyItem {
   readonly lacks?: readonly SafetyLack[];
   /** The kind of permit that ended; its name, for another kind, is in `label`. */
   readonly permitKind?: SitePermitKind;
+  /** For early-start: the contract's quotation; `endedOn` is the last day to withdraw. */
+  readonly quotationId?: string;
   /** For limosa-missing: the company itself is the employer, so it declares. */
   readonly ownCompany?: boolean;
   /** For a1-abroad: the ISO code of the country of the site (BC28, ADR 0048). */
@@ -350,6 +356,8 @@ export interface ReadyCheckAnswer {
   readonly flexiJobs?: true;
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
+  /** Contracts a customer may still withdraw from (BC79); administrators only. */
+  readonly withdrawals?: readonly OpenWithdrawal[];
   /** Administrators only: the coming starts, for the countdown of notices (BC11, ADR 0032). */
   readonly starts?: readonly ComingStart[];
   /** Administrators only (BC28, ADR 0048 amendment): days planned or worked abroad. */
@@ -434,6 +442,8 @@ export interface ReadyInputs {
   readonly asbestos?: readonly ReadyAsbestos[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
   readonly coordination?: readonly ReadyCoordination[];
+  /** Contracts a customer may still withdraw from (BC79); absent for a supervisor. */
+  readonly withdrawals?: readonly OpenWithdrawal[];
   /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
   readonly abroad?: AbroadAnswer;
 }
@@ -955,6 +965,15 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     kind: 'unknown',
     code: order.doubt ? 'asbestos-doubt' : 'asbestos-open',
   }));
+  const early = earlyStarts(inputs.withdrawals ?? [], shifts).map((start): ReadyItem => ({
+    subject: 'site',
+    id: start.worksiteId,
+    name: start.worksiteLabel,
+    kind: 'gap',
+    code: 'early-start',
+    endedOn: start.until,
+    quotationId: start.quotationId,
+  }));
   // A site is not ready when an order planned there that day is not; a later one leaves it be.
   const orderSites = new Set([
     ...(inputs.asbestos ?? []).map((order) => order.worksiteId),
@@ -977,6 +996,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
       ...siteItems(id, name, inputs),
       ...productItems(id, name, inputs),
       ...chain.filter((item) => item.id === id),
+      ...early.filter((item) => item.id === id),
     ];
     if (found.length === 0 && !orderSites.has(id)) readySites.push(name);
     items.push(...found);

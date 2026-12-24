@@ -10215,4 +10215,308 @@ export const pagesFr: PageMessages = {
   'choices.workerRequests.law':
     'Le crédit-temps, un travail plus prévisible et les motifs d’un licenciement ont chacun leur propre délai de réponse (CCT n° 103 et 109 ; loi du 7 octobre 2022).',
   'choices.workerRequests.link': 'Ouvrir les demandes écrites',
+  'contract.fact.urgentRepair': 'Réparation urgente pour laquelle le client vous a appelé',
+  'contract.hint.urgentRepair':
+    'Pour une telle réparation, il n’y a pas de droit de rétractation (Code de droit économique, art. VI.73, 8°). Il subsiste pour les autres travaux commandés lors de la même visite. Flie ne juge pas ce qui est urgent.',
+  'contract.fact.withdrawalInfoOn': 'Information sur la rétractation remise le',
+  'contract.fact.earlyStartAskedOn': 'Le client a demandé par écrit de commencer plus tôt le',
+  'contract.fact.withdrawnOn': 'Le client vous a communiqué sa rétractation le',
+  'contract.fact.donePercent': 'Part des travaux réalisée ce jour-là (%)',
+  'contract.hint.donePercent':
+    'Votre propre estimation, par rapport à l’ensemble du contrat. Gardez ce qui le montre, comme des photos et des heures.',
+  'contract.note.withdrawal-urgent':
+    'Enregistré comme réparation urgente demandée par le client : pas de droit de rétractation pour cette réparation. Les autres travaux commandés lors de la même visite le gardent.',
+  'contract.note.withdrawal-urgent-ask':
+    'Demandez à votre conseiller si c’est une réparation urgente. D’ici là, traitez-la comme des travaux dont le client peut se rétracter.',
+  'contract.note.info-missing':
+    'Aucun jour n’est enregistré pour l’information sur la rétractation. Si le client ne l’a pas reçue, il peut se rétracter jusqu’au {until}, ou 14 jours après que vous la remettez.',
+  'contract.note.early-ask':
+    'Pour commencer avant la fin du {date}, faites d’abord demander cela par écrit au client. Sans cette demande, un client qui se rétracte ne paie rien pour les travaux réalisés.',
+  'contract.note.early-asked':
+    'Le client a demandé le {asked} de commencer avant la fin du délai. Gardez la page signée avec le contrat.',
+  'contract.note.withdrawn':
+    'Le client s’est rétracté le {date}. Remboursez ce que vous avez reçu pour le {due}. La feuille ci-dessous calcule la part des travaux réalisés.',
+  'contract.note.withdrawn-late':
+    'La rétractation du {date} est arrivée après le dernier jour. Demandez conseil avant de refuser ou de rembourser.',
+  'early.title': 'Commencer pendant que le client peut se rétracter',
+  'early.hint':
+    'Imprimez cette page et faites-la signer par le client avec le contrat, avant le début des travaux. Notez ensuite le jour dans les contrôles ci-dessus.',
+  'early.request': 'Demande de commencer plus tôt',
+  'early.open': 'Ouvrir le devis',
+  'early.planLine':
+    '{site}, {days} : le client peut se rétracter jusqu’au {until} et aucune demande écrite de commencer n’est enregistrée.',
+  'early.planNote':
+    'Vous pouvez planifier et travailler ces jours-là. Si le client se rétracte sans avoir demandé par écrit de commencer plus tôt, il ne paie rien pour ces travaux. La page à signer se trouve dans le devis.',
+  'ready.code.early-start':
+    'Le client peut se rétracter jusqu’au {until} et n’a pas demandé par écrit de commencer. Imprimez la demande (Code de droit économique, art. VI.65, § 2). Non vérifié par un spécialiste.',
+  'early.source':
+    'Code de droit économique, art. VI.65, § 2, et VI.68 à VI.73. Il n’existe pas de modèle officiel pour cette demande et aucun spécialiste n’a vérifié le texte.',
+  'early.paper.title': 'Demande de commencer pendant le délai de rétractation',
+  'early.paper.contract': 'Contrat : {subject}, signé le {date}.',
+  'early.paper.ask':
+    'Je demande expressément à l’entreprise de commencer les travaux avant la fin de mon délai de rétractation de 14 jours.',
+  'early.paper.done':
+    'Je reconnais que je n’ai plus de droit de rétractation une fois que l’entreprise a pleinement exécuté le contrat.',
+  'early.paper.share':
+    'Si je me rétracte avant, je paie une part du prix total pour les travaux réalisés jusqu’au jour où j’en informe l’entreprise.',
+  'early.paper.right': 'Je peux encore me rétracter jusqu’au {until} inclus, sans donner de motif.',
+  'early.paper.sign': 'Date, nom et signature du client :',
+  'early.sheet.title': 'Après la rétractation',
+  'early.sheet.withdrawn': 'Le client a communiqué sa rétractation à l’entreprise le {date}.',
+  'early.sheet.refund':
+    'Remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.price': 'Prix total du devis, TVA comprise : {price}.',
+  'early.sheet.amount':
+    'Part des travaux réalisée : {percent} %. Le montant proportionnel est de {amount}.',
+  'early.sheet.without.request':
+    'Aucune demande écrite de commencer plus tôt n’est enregistrée avant la rétractation ; Flie n’affiche donc aucun montant pour les travaux réalisés. Demandez conseil.',
+  'early.sheet.without.information':
+    'Aucun jour n’est enregistré pour l’information sur la rétractation ; Flie n’affiche donc aucun montant pour les travaux réalisés : un client qui ne l’a pas reçue ne supporte aucun coût. Demandez conseil.',
+  'early.sheet.without.share':
+    'Notez la part des travaux réalisée pour voir le montant proportionnel.',
+  'early.sheet.note':
+    'Si le prix total est excessif, la part est calculée sur la valeur du marché. Flie ne rembourse rien et ne juge pas la rétractation.',
+  'shortcoming.title': 'Travaux ou marchandises non livrés',
+  'shortcoming.hint':
+    'Un sous-traitant qui ne vient pas ou laisse des défauts, ou un fournisseur qui ne livre pas : ce qui était convenu, ce qui manque, et la mise en demeure.',
+  'shortcoming.list': 'Dossiers',
+  'shortcoming.none': 'Pas encore de dossier.',
+  'shortcoming.add': 'Ouvrir un dossier',
+  'shortcoming.site': 'Chantier',
+  'shortcoming.choose': 'Choisissez',
+  'shortcoming.party': 'Sous-traitant ou commande',
+  'shortcoming.partyHint': 'Les sous-traitants viennent d’Employeurs, les commandes d’Achats.',
+  'shortcoming.order': 'Commande : {name}',
+  'shortcoming.agreed': 'Ce qui était convenu',
+  'shortcoming.missing': 'Ce qui manque',
+  'shortcoming.missingHint':
+    'Décrivez les travaux ou les marchandises. Ne nommez pas de travailleurs.',
+  'shortcoming.since': 'Manque depuis',
+  'shortcoming.sinceMeta': 'depuis le {date}',
+  'shortcoming.proof': 'Ce que Flie contient et qui le montre',
+  'shortcoming.proofNone':
+    'Rien à choisir : ni jours planifiés, ni remarques ouvertes, ni marchandises non livrées pour cette partie sur ce chantier.',
+  'shortcoming.proofDay': '{date}, personnes prévues : {people}',
+  'shortcoming.proofSnag': '{text} (photos : {photos})',
+  'shortcoming.proofLine': '{item} : {quantity} {unit} non livrés',
+  'shortcoming.termOn': 'Délai : dernier jour pour livrer',
+  'shortcoming.termHint': 'Vous le choisissez. La loi ne donne pas de nombre de jours.',
+  'shortcoming.sentOn': 'Mise en demeure envoyée le',
+  'shortcoming.sentHow': 'Mode d’envoi',
+  'shortcoming.sentHowHint':
+    'Un e-mail non lu ne compte peut-être que si l’autre partie a accepté cette adresse au préalable.',
+  'shortcoming.sent.registered': 'Lettre recommandée',
+  'shortcoming.sent.email': 'E-mail',
+  'shortcoming.sent.hand': 'Remise en main propre',
+  'shortcoming.sent.other': 'Autrement',
+  'shortcoming.answer': 'Leur réponse',
+  'shortcoming.costs': 'Ce que la solution a coûté',
+  'shortcoming.cost': 'Coût {number} : pour quoi',
+  'shortcoming.costAmount': 'Montant en euros',
+  'shortcoming.costHours': 'Heures propres, par exemple 12 ou 7:30',
+  'shortcoming.costAdd': 'Ajouter un coût',
+  'shortcoming.costRemove': 'Supprimer le coût {number}',
+  'shortcoming.owed': 'Encore dû à cette partie, en euros',
+  'shortcoming.owedHint': 'Selon votre calcul d’après le contrat et les factures.',
+  'shortcoming.closedOn': 'Dossier clôturé le',
+  'shortcoming.wrongNumber':
+    'Vérifiez les montants et les heures : chaque coût demande l’un des deux.',
+  'shortcoming.state.draft': 'Mise en demeure non envoyée',
+  'shortcoming.state.sent': 'Envoyée, sans délai indiqué',
+  'shortcoming.state.running': 'Délai jusqu’au {date}',
+  'shortcoming.state.passed': 'Délai écoulé le {date}',
+  'shortcoming.state.closed': 'Clôturé le {date}',
+  'shortcoming.sentLocked':
+    'La mise en demeure a été envoyée. Demandez au bureau de modifier ce dossier.',
+  'shortcoming.confirmRemove': 'Supprimer le dossier sur {name} ?',
+  'shortcoming.facts':
+    'Coûts notés : {amount} et {hours} heures propres. Encore dû à cette partie : {owed}. Flie ne dit pas si vous pouvez compenser l’un par l’autre.',
+  'shortcoming.letters': 'Projets de lettre',
+  'shortcoming.letter.notice': 'Mise en demeure',
+  'shortcoming.letter.suspend': 'Suspendre le paiement',
+  'shortcoming.letter.replace': 'Remplacer cette partie',
+  'shortcoming.condition.notice':
+    'En règle, la loi demande une mise en demeure avant de réclamer des dommages, la résolution ou une réduction du prix (Code civil, art. 5.83). Elle doit dire clairement que vous exigez l’exécution (art. 5.231). Votre contrat peut prévoir autre chose.',
+  'shortcoming.condition.suspend':
+    'Vous ne pouvez suspendre votre propre prestation que de bonne foi, jusqu’à ce que l’autre partie exécute. Lorsqu’une notification est requise, elle est écrite et donne la raison et les circonstances (Code civil, art. 5.239). À vos risques : consultez d’abord votre conseiller.',
+  'shortcoming.condition.replace':
+    'Sans juge ni clause du contrat, le remplacement n’est possible qu’en cas d’urgence ou d’autres circonstances exceptionnelles, après avoir pris des mesures utiles pour constater le manquement, et par une notification écrite qui indique les manquements et ces circonstances (Code civil, art. 5.85). À vos risques : consultez d’abord votre conseiller.',
+  'shortcoming.reason': 'Raison et circonstances pour cette lettre',
+  'shortcoming.reasonHint': 'Sur le papier seulement. Flie ne le conserve pas.',
+  'shortcoming.doc.to': 'À : {name}',
+  'shortcoming.doc.notice': 'MISE EN DEMEURE. Chantier : {site}',
+  'shortcoming.doc.suspend': 'NOTIFICATION DE SUSPENSION DU PAIEMENT. Chantier : {site}',
+  'shortcoming.doc.replace': 'NOTIFICATION DE REMPLACEMENT. Chantier : {site}',
+  'shortcoming.doc.agreed': 'Nous avions convenu : {text}',
+  'shortcoming.doc.missing': 'Manque depuis le {date} : {text}',
+  'shortcoming.doc.days': 'Vous étiez prévu sur le chantier le :',
+  'shortcoming.doc.snags': 'Ces défauts sont ouverts :',
+  'shortcoming.doc.goods': 'Ces marchandises ne sont pas arrivées :',
+  'shortcoming.doc.demand':
+    'Par la présente, nous vous mettons en demeure et exigeons que vous exécutiez ce qui était convenu, au plus tard le {term}.',
+  'shortcoming.doc.rights':
+    'À défaut, nous conservons tous nos droits découlant du contrat et de la loi.',
+  'shortcoming.doc.noticed':
+    'Nous vous avons mis en demeure le {sent}, avec un délai jusqu’au {term}.',
+  'shortcoming.doc.suspendText':
+    'Nous suspendons le paiement de ce que nous vous devons encore jusqu’à ce que vous exécutiez ou offriez d’exécuter. Raison et circonstances : {reason}',
+  'shortcoming.doc.replaceText':
+    'Nous vous remplaçons par une autre partie pour ce qui manque. Circonstances qui le justifient : {reason}',
+  'shortcoming.doc.sign': 'Pour l’entreprise :',
+  'shortcoming.source':
+    'Règles lues dans le Code civil, livre 5 (en vigueur depuis le 1er janvier 2023) ; les contrats plus anciens peuvent suivre l’ancien Code. Non vérifié par un spécialiste. Flie n’envoie rien et ne dit pas qui est en faute.',
+  'stop.title': 'Travaux arrêtés',
+  'stop.hint':
+    'Quand un client arrête les travaux : ce qui a été fait et acheté, ce qui est encore prévu, et une feuille pour le décompte.',
+  'stop.stopped': 'Les travaux ont été arrêtés le {date}.',
+  'stop.work': 'Ce que Flie contient',
+  'stop.hours': 'Heures approuvées sur les chantiers : {hours}',
+  'stop.hoursPart':
+    'Heures approuvées sur les chantiers depuis le {date} : {hours}. Les heures plus anciennes ne sont pas comptées.',
+  'stop.hoursUnknown': 'Heures approuvées : inconnues',
+  'stop.goods': 'Matériaux et livraisons',
+  'stop.goodsNone': 'Aucun matériau ni livraison enregistré.',
+  'stop.booked': 'Utilisé : {item}, {quantity} {unit}',
+  'stop.delivered': 'Livré : {item}, {quantity} {unit}',
+  'stop.shifts': 'Prestations encore planifiées',
+  'stop.shiftsNone': 'Aucune prestation ultérieure n’est planifiée sur ces chantiers.',
+  'stop.shift': '{date}, {site} : {people} prévus',
+  'stop.toPlan': 'Modifier le planning',
+  'stop.orders': 'Commandes que vous pouvez peut-être encore annuler',
+  'stop.ordersNone': 'Aucune commande ouverte.',
+  'stop.toPurchases': 'Aller aux achats',
+  'stop.facts': 'Comment les travaux se sont arrêtés',
+  'stop.choose': 'Choisissez',
+  'stop.reason': 'Pourquoi les travaux se sont arrêtés',
+  'stop.reasonHint': 'Flie ne prépare une feuille pour le client que pour le premier cas.',
+  'stop.reason.customer': 'Le client ne veut plus les travaux',
+  'stop.reason.withdrawal': 'Le client s’est rétracté dans les 14 jours',
+  'stop.reason.default': 'Un manquement grave, de l’entreprise ou du client',
+  'stop.reason.other': 'Autre chose, ou d’un commun accord',
+  'stop.stoppedOn': 'Arrêtés le',
+  'stop.told': 'Comment le client l’a fait savoir',
+  'stop.told.registered': 'Lettre recommandée',
+  'stop.told.email': 'E-mail',
+  'stop.told.spoken': 'Oralement',
+  'stop.told.other': 'Autrement',
+  'stop.contractOn': 'Date du contrat',
+  'stop.contractHint':
+    'Les contrats à partir du 1er septembre 2027 suivent un nouvel article du Code civil.',
+  'stop.fixedPrice': 'Travaux à prix fixe',
+  'stop.yes': 'Oui',
+  'stop.no': 'Non',
+  'stop.done': 'Part exécutée, en pour cent',
+  'stop.doneHint':
+    'Par ligne du devis accepté, hors TVA. Une ligne vide compte comme rien d’exécuté.',
+  'stop.linesNone':
+    'Ce projet n’a pas de devis accepté dans Flie : il n’y a donc pas de prix à répartir.',
+  'stop.materials': 'Acheté pour les travaux et non utilisé',
+  'stop.materialsHint':
+    'N’indiquez pas ce qui est déjà compris dans les travaux exécutés, pour ne rien compter deux fois. Montants hors TVA.',
+  'stop.material': 'Article {number}',
+  'stop.materialAmount': 'Coût en euros, hors TVA',
+  'stop.returnable': 'Peut-on le retourner ?',
+  'stop.materialRemove': 'Supprimer l’article {number}',
+  'stop.materialAdd': 'Ajouter un article',
+  'stop.takeDeliveries': 'Partir des livraisons',
+  'stop.received': 'Déjà reçu du client, en euros hors TVA',
+  'stop.receivedHint':
+    'Acomptes et factures payées ; ce montant est déduit. Facturé jusqu’ici : {amount}.',
+  'stop.wrongNumber':
+    'Vérifiez les nombres : des pourcentages entiers de 0 à 100, et un montant par article.',
+  'stop.confirmRemove': 'Supprimer ce qui a été noté sur l’arrêt de ces travaux ?',
+  'stop.sheet': 'Feuille pour le décompte',
+  'stop.law.old':
+    'Contrat avant le 1er septembre 2027 : ancien Code civil, art. 1794. Un client peut arrêter des travaux à prix fixe, en indemnisant l’entrepreneur de ses dépenses, de son travail et de ce qu’il aurait pu gagner.',
+  'stop.law.new':
+    'Contrat à partir du 1er septembre 2027 : Code civil, art. 7.4.32. Un client qui résilie le contrat rembourse les dépenses, les pertes, les prestations fournies et, sauf usages contraires, le bénéfice perdu.',
+  'stop.law.unknown': 'Notez la date du contrat : elle détermine l’article applicable.',
+  'stop.noClaim.reason':
+    'Flie ne prépare pas de feuille ici. Après une rétractation, un manquement grave ou un accord, d’autres règles s’appliquent : voyez les vérifications du contrat dans le devis, ou consultez votre conseiller.',
+  'stop.noClaim.public':
+    'Flie ne prépare pas de feuille pour un marché public : d’autres règles s’y appliquent.',
+  'stop.noClaim.contract-day': 'Notez la date du contrat pour voir la feuille.',
+  'stop.noClaim.price':
+    'L’ancien article concerne les travaux à prix fixe. Notez que le prix est fixe pour voir la feuille, ou consultez votre conseiller.',
+  'stop.version.own': 'Pour l’entreprise',
+  'stop.version.customer': 'Pour le client',
+  'stop.doc.title': 'Décompte après l’arrêt des travaux : {project}',
+  'stop.doc.stopped': 'Le client a arrêté les travaux le {date}. Tous les montants sont hors TVA.',
+  'stop.doc.line': 'Travaux',
+  'stop.doc.price': 'Prix convenu',
+  'stop.doc.done': 'Exécuté',
+  'stop.doc.doneAmount': 'Montant exécuté',
+  'stop.doc.margin': 'Marge prévue non réalisée',
+  'stop.doc.marginUnknown': 'marge inconnue',
+  'stop.doc.workDone': 'Travaux exécutés : {amount}',
+  'stop.doc.kept': 'Acheté pour les travaux, ne peut être retourné : {amount}',
+  'stop.doc.keptLine': '{item} : {amount}',
+  'stop.doc.marginTotal': 'Bénéfice perdu sur les travaux non exécutés ({left}) : {amount}',
+  'stop.doc.marginPart': 'Certaines lignes n’ont pas de marge connue et ne sont pas comptées.',
+  'stop.doc.received': 'Déjà reçu, déduit : {amount}',
+  'stop.doc.total': 'Total : {amount}',
+  'stop.doc.invoiced':
+    'Facturé jusqu’ici : {amount}. Ce qui est facturé et non payé n’est pas déduit.',
+  'stop.doc.undecided': 'Articles sans réponse sur le retour, non comptés : {count}',
+  'stop.source':
+    'Non vérifié par un spécialiste. Une clause du contrat peut fixer un autre montant et, pour un consommateur, une telle clause peut être abusive. Ce que l’équipe gagne ailleurs pendant ce temps doit peut-être être déduit. Consultez votre conseiller avant d’envoyer ceci.',
+  'choices.renovationLoans.title': 'Prêts à la rénovation des clients',
+  'choices.renovationLoans.question':
+    'Le bureau note-t-il sur un devis qu’un client particulier demande un prêt à la rénovation ?',
+  'choices.renovationLoans.off': 'Non : le bureau le suit ailleurs',
+  'choices.renovationLoans.on':
+    'Oui : les administrateurs notent le prêteur et au plus trois dates',
+  'choices.renovationLoans.what':
+    'Le prêteur et les dates de demande, d’accord et de signature : cela dit quelque chose des finances d’un client. Jamais un revenu ni un montant. C’est conservé chiffré et supprimé après trois années civiles complètes sans modification, quand le client est effacé, ou quand vous le supprimez. Le désactiver masque tout et ne supprime rien.',
+  'choices.renovationLoans.law':
+    'Certains prêteurs refusent des travaux signés, payés, facturés ou commencés trop tôt. Flie montre leur règle et les dates, ne bloque rien et ne dit jamais qu’un prêt est assuré. Aucun spécialiste n’a relu ceci.',
+  'choices.renovationLoans.link': 'Ouvrir les devis',
+  'loan.title': 'Le client demande un prêt à la rénovation',
+  'loan.intro':
+    'Uniquement pour un client particulier qui vous le dit. Ne notez ni revenu ni montant.',
+  'loan.lender': 'Prêteur',
+  'loan.lender.none': 'Aucun prêt à la rénovation noté',
+  'loan.lender.swcs': 'Wallonie : SWCS (Rénopack, Rénoprêt)',
+  'loan.lender.flw': 'Wallonie : Fonds du Logement',
+  'loan.lender.flanders': 'Flandre : Mijn VerbouwLening',
+  'loan.lender.other': 'Un autre prêteur',
+  'loan.appliedOn': 'Prêt demandé le',
+  'loan.approvedOn': 'Projet approuvé par le prêteur le',
+  'loan.signedOn': 'Prêt signé le',
+  'loan.rule.swcs':
+    'À la demande, les travaux n’ont pas commencé, rien n’a été versé à l’entrepreneur et aucun engagement contractuel n’a été pris. Tous les travaux sont réalisés dans les deux ans de la signature du prêt. Source : règlement général des crédits SWCS, arrêté du 8 octobre 2026, art. III-5, III-9 et IV-5.',
+  'loan.rule.flw':
+    'Le client introduit sa demande avant le contrat, et les travaux ne commencent pas tant que le Fonds n’a pas validé le projet technique. Source : Fonds du Logement de Wallonie, règlement spécifique des crédits du 8 octobre 2026, art. 3 et 22.',
+  'loan.rule.flanders':
+    'Le prêt repose sur des devis de 6 mois au plus à la demande, ou de 12 mois pour une association de copropriétaires. Il est versé sur des factures datées à partir de la demande. Source : arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 7.9.2/0/15 et 7.9.2/0/16. Une modification du 12 décembre 2025 n’a pas été lue.',
+  'loan.rule.other':
+    'Flie ne connaît pas les règles de ce prêteur. Demandez-lui ce qui peut être signé, payé ou commencé avant l’octroi du prêt.',
+  'loan.event.accepted': 'devis accepté le {day}',
+  'loan.event.signed': 'contrat signé le {day}',
+  'loan.event.invoiced': 'première facture du projet datée du {day}',
+  'loan.event.planned': 'première prestation sur les chantiers du projet le {day}',
+  'loan.note.before-application':
+    'Signé, facturé ou planifié avant la demande de prêt : {events}. Demandez au prêteur ce que cela implique pour le prêt avant de continuer.',
+  'loan.note.before-approval':
+    'Planifié avant l’accord du prêteur sur le projet : {events}. Demandez au prêteur quand les travaux peuvent commencer.',
+  'loan.note.apply-first':
+    'Aucune date de demande n’est encore notée. Demandez au client si la demande est introduite avant de faire signer, de facturer ou de planifier les travaux.',
+  'loan.note.old-6':
+    'Le devis envoyé le {day} avait plus de 6 mois à la demande. Cela n’est admis que pour une association de copropriétaires. Demandez au prêteur s’il faut un nouveau devis.',
+  'loan.note.old-12':
+    'Le devis envoyé le {day} avait plus de 12 mois à la demande. Demandez au prêteur s’il faut un nouveau devis.',
+  'loan.note.done-by':
+    'Tous les travaux sont réalisés pour le {day}, deux ans après la signature du prêt.',
+  'loan.kept':
+    'Conservé chiffré. Supprimé après trois années civiles complètes sans modification, ou quand le client est effacé.',
+  'loan.off':
+    'Un prêt à la rénovation est noté ici. L’entreprise a désactivé cette fonction, il est donc masqué. Vous pouvez le supprimer.',
+  'loan.remove': 'Supprimer le prêt à la rénovation',
+  'loan.confirmRemove': 'Supprimer ce qui est noté sur le prêt à la rénovation de ce client ?',
+  'loan.saved': 'Enregistré.',
+  'loan.removed': 'Supprimé.',
+  'loan.personal-data-key-missing':
+    'Cette installation n’a pas de clé pour chiffrer les données personnelles : rien ne peut être noté ni lu sur un prêt à la rénovation. La personne qui gère l’installation peut configurer la clé.',
+  'loan.personal-data-unreadable':
+    'Ce qui est noté ici ne peut pas être ouvert avec la clé de cette installation. Vous pouvez le supprimer et le noter à nouveau.',
 };

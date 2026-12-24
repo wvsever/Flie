@@ -28,6 +28,10 @@ export const SUPERVISOR_ROUTES: Routes = [
   { path: 'sites/:id/condition', loadComponent: () => import('./site-condition') },
   // Purchase requests, orders and deliveries (BC13, ADR 0086), linked from the overview.
   { path: 'purchases', loadComponent: () => import('./purchases') },
+  // Subcontractors and suppliers who do not deliver (BC86, ADR 0146), linked from the site page.
+  { path: 'shortcomings', loadComponent: () => import('./shortcomings') },
+  // A job that stops before it is done (BC93, ADR 0147), linked from the project and the site.
+  { path: 'projects/:id/stop', loadComponent: () => import('./project-stop') },
   // Economic unemployment per worker (BC42 Part B, ADR 0064), linked from Hours and the Plan page.
   {
     path: 'economic-unemployment',

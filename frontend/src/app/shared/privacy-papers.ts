@@ -66,6 +66,7 @@ function groupsPresent(settings: PrivacySettings): Set<Group> {
     settings['holds.signatures'] === true ||
     settings['choice.customerPayments'] === true ||
     settings['choice.bankruptcyFiles'] === true ||
+    settings['choice.renovationLoans'] === true ||
     settings['choice.workerSignature'] === true
   )
     present.add('customers');
