@@ -64,6 +64,18 @@ export type RouteId =
   | 'project.publicEvents.list'
   | 'publicEvent.save'
   | 'publicEvent.remove'
+  // Photos with an event and of a signed paper, and a project's documents (ADRs 0188 and 0189).
+  | 'publicEventPhoto.get'
+  | 'publicEventPhoto.put'
+  | 'publicEventPhoto.remove'
+  | 'signedCopyPhoto.get'
+  | 'signedCopyPhoto.put'
+  | 'signedCopyPhoto.remove'
+  | 'project.documents.list'
+  | 'project.documents.announce'
+  | 'projectDocument.remove'
+  | 'projectDocument.file.get'
+  | 'projectDocument.file.put'
   | 'publicClaim.save'
   | 'publicClaim.remove'
   | 'project.claimStatements.get'
@@ -101,6 +113,10 @@ export type RouteId =
   | 'invoiceSends.send'
   | 'invoiceSends.followUp'
   | 'invoiceSends.file'
+  | 'letterMails.list'
+  | 'letterMails.send'
+  | 'letterMails.retry'
+  | 'letterMails.remove'
   | 'customerPaymentEntry.remove'
   | 'bankruptcyFiles.list'
   | 'bankruptcyFiles.add'
@@ -599,6 +615,7 @@ export type RouteId =
   | 'customer.extra.answer'
   | 'customer.project.handover'
   | 'customer.handover.receive'
+  | 'customer.project.document'
   // Site permits (BC16, ADR 0036).
   | 'sitePermits.list'
   | 'sitePermits.create'
@@ -817,6 +834,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/customer/projects/:id/extras', methods: { GET: 'customer.project.extras' } },
   { path: '/customer/extras/:id/answer', methods: { POST: 'customer.extra.answer' } },
   { path: '/customer/projects/:id/handover', methods: { GET: 'customer.project.handover' } },
+  {
+    path: '/customer/projects/:id/documents/:documentId',
+    methods: { GET: 'customer.project.document' },
+  },
   { path: '/customer/handovers/:id/received', methods: { POST: 'customer.handover.receive' } },
   { path: '/demo/ci-sign-in', methods: { POST: 'demo.ciSignIn' } },
   { path: '/demo/personas', methods: { GET: 'demo.personas' } },
@@ -917,6 +938,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/e-invoice-inbox/document', methods: { GET: 'eInvoiceInbox.read' } },
   { path: '/e-invoice-inbox/set-aside', methods: { POST: 'eInvoiceInbox.setAside' } },
   { path: '/invoice-sends/:id/file', methods: { GET: 'invoiceSends.file' } },
+  // Letters e-mailed from Flie, a company choice (ADR 0190).
+  { path: '/letter-mails', methods: { GET: 'letterMails.list', POST: 'letterMails.send' } },
+  { path: '/letter-mails/:id', methods: { DELETE: 'letterMails.remove' } },
+  { path: '/letter-mails/:id/retry', methods: { POST: 'letterMails.retry' } },
   { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
   // Letters that a creditor claims what the company owes, a company choice (BC82, ADR 0158).
   { path: '/payment-holds', methods: { GET: 'paymentHolds.list', POST: 'paymentHolds.add' } },
@@ -1370,6 +1395,23 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/public-events/:id',
     methods: { PUT: 'publicEvent.save', DELETE: 'publicEvent.remove' },
   },
+  {
+    path: '/public-events/:id/photos/:photoId',
+    methods: {
+      GET: 'publicEventPhoto.get',
+      PUT: 'publicEventPhoto.put',
+      DELETE: 'publicEventPhoto.remove',
+    },
+  },
+  {
+    path: '/projects/:id/documents',
+    methods: { GET: 'project.documents.list', POST: 'project.documents.announce' },
+  },
+  { path: '/project-documents/:id', methods: { DELETE: 'projectDocument.remove' } },
+  {
+    path: '/project-documents/:id/file',
+    methods: { GET: 'projectDocument.file.get', PUT: 'projectDocument.file.put' },
+  },
   { path: '/projects/:id/claim-statements', methods: { GET: 'project.claimStatements.get' } },
   { path: '/public-claims/:id/statement', methods: { PUT: 'publicClaim.statement.save' } },
   {
@@ -1429,6 +1471,14 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/work-orders/:id/fire-permission',
     methods: { GET: 'workOrder.firePermission.get', PUT: 'workOrder.firePermission.put' },
+  },
+  {
+    path: '/work-orders/:id/fire-permission/photos/:photoId',
+    methods: {
+      GET: 'signedCopyPhoto.get',
+      PUT: 'signedCopyPhoto.put',
+      DELETE: 'signedCopyPhoto.remove',
+    },
   },
   // Ground works and utility plans (BC27, ADR 0066).
   {

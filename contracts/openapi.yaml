@@ -733,6 +733,30 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/documents/{documentId}:
+    get:
+      operationId: getCustomerDocument
+      summary: A document of the handover file shared with the customer, as a download (BC40, ADR 0188).
+      description: >-
+        Only while it is a line of the newest version that is not withdrawn, on a project the customer may see today;
+        otherwise 404.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - name: documentId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: The file.
+          content:
+            application/pdf: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /customer/projects/{id}/handover:
     get:
       operationId: getCustomerHandover
@@ -755,8 +779,12 @@ paths:
                       - allOf:
                           - $ref: '#/components/schemas/HandoverContent'
                           - type: object
-                            required: [id, number, sharedAt, receivedAt]
+                            required: [id, number, sharedAt, receivedAt, documents]
                             properties:
+                              documents:
+                                type: array
+                                description: The documents in it that can still be opened (ADR 0188).
+                                items: { type: string, format: uuid }
                               id: { type: string, format: uuid }
                               number: { type: integer }
                               sharedAt: { type: string, format: date-time }
@@ -1523,8 +1551,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [enabled, siteLabel, address, region, country, today, decree, events]
+                required:
+                  [enabled, siteLabel, address, region, country, today, decree, events, photosReady]
                 properties:
+                  photosReady:
+                    { type: boolean, description: Whether the installation can store photos. }
                   enabled: { type: boolean }
                   siteLabel: { type: string }
                   address: { type: string }
@@ -1862,8 +1893,10 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [events]
+                required: [events, photosReady]
                 properties:
+                  photosReady:
+                    { type: boolean, description: Whether the installation can store photos. }
                   events:
                     type: array
                     maxItems: 200
@@ -1905,6 +1938,61 @@ paths:
       summary: Remove an event (administrators, BC43).
       responses:
         '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /public-events/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getPublicEventPhoto
+      summary: A photo of an event on public works (BC43, ADR 0189).
+      description: >-
+        Administrators, and the supervisors of the site it was recorded from while publicSiteEvents is on; another event is 404.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putPublicEventPhoto
+      summary: Add a photo to an event on public works.
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header. It is stored encrypted
+        (ADR 0153): without the installation's key 503 personal-data-key-missing. A repeat answers 200; 409 reasons are
+        too-many-photos (10 per event), storage-budget and mutation-reused.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201': { description: Stored. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePublicEventPhoto
+      summary: Remove one photo of an event (administrators); needs no key.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
   /project-certificates/{id}:
@@ -5403,7 +5491,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [workOrder, record, otherContractors]
+                required: [workOrder, record, otherContractors, signedCopy]
                 properties:
                   workOrder:
                     type: object
@@ -5423,6 +5511,16 @@ paths:
                       - $ref: '#/components/schemas/FirePermission'
                       - type: 'null'
                   otherContractors: { type: boolean }
+                  signedCopy:
+                    description: Photos of the signed paper; null while the company choice signedPaperPhotos is off.
+                    oneOf:
+                      - type: object
+                        required: [photos, ready]
+                        properties:
+                          photos:
+                            { type: array, maxItems: 4, items: { type: string, format: uuid } }
+                          ready: { type: boolean }
+                      - type: 'null'
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -5474,6 +5572,61 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/fire-permission/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getSignedCopyPhoto
+      summary: A photo of the signed fire permission (BC61, ADR 0189).
+      description: >-
+        Administrators and the site's supervisors today; 404 while the company choice signedPaperPhotos is off.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putSignedCopyPhoto
+      summary: Add a photo of the signed fire permission.
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header. It is stored encrypted
+        (ADR 0153): without the installation's key 503 personal-data-key-missing. A repeat answers 200; 409 reasons are
+        switched-off, no-fire-permission, too-many-photos (4 per work order), storage-budget and mutation-reused.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201': { description: Stored. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSignedCopyPhoto
+      summary: Remove one photo of the signed paper; also while the choice is off, and without the key.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/ground-works:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -13705,6 +13858,123 @@ paths:
                   xml: { type: string }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /letter-mails:
+    get:
+      operationId: listLetterMails
+      summary: Letters e-mailed from Flie about one record (administrators, ADR 0190).
+      description: >-
+        While the company choice letterMails is off, enabled is false and the list is empty. from is null while the
+        installation has no mail provider. suggested is the last address used for the same project, or that of its only
+        customer; null when neither is certain, and always for a street-invitation or an after-sales letter.
+      parameters:
+        - name: kind
+          in: query
+          required: true
+          schema: { $ref: '#/components/schemas/LetterKind' }
+        - name: subjectId
+          in: query
+          required: true
+          description: The site, after-sales file, invoice or quotation version, by kind.
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: The letters, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, from, suggested, mails]
+                properties:
+                  enabled: { type: boolean }
+                  from: { type: [string, 'null'] }
+                  suggested: { type: [string, 'null'] }
+                  mails:
+                    type: array
+                    items: { $ref: '#/components/schemas/LetterMail' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: sendLetterMail
+      summary: E-mail one letter to one address (administrators).
+      description: >-
+        The browser chooses the id; a repeat returns the recorded outcome and sends nothing. A payment-reminder that was
+        sent is recorded on its invoice. 409 switched-off, mail-not-configured, demo-disabled, site-archived,
+        not-waiting, disputed, nothing-open, too-many-records, too-many-mails above 50 in 24 hours, other-day when
+        writtenOn is not the company's day today, mutation-reused. 422 open-places for a text with dotted places.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kind, subjectId, recipient, subject, text, writtenOn]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/LetterKind' }
+                subjectId: { type: string, format: uuid }
+                recipient: { type: string, format: email, maxLength: 254 }
+                subject: { type: string, minLength: 1, maxLength: 200 }
+                text: { type: string, minLength: 1, maxLength: 10000 }
+                writtenOn: { type: string, format: date }
+      responses:
+        '200':
+          description: The same request was recorded before.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LetterMailResult' }
+        '201':
+          description: Recorded; the state says what the provider answered.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LetterMailResult' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /letter-mails/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeLetterMail
+      summary: Forget an e-mailed letter and its address (administrators).
+      description: >-
+        Also while the company choice is off. It takes no e-mail back, and a reminder stays recorded on its invoice.
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [removed]
+                properties:
+                  removed: { type: boolean, const: true }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /letter-mails/{id}/retry:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: retryLetterMail
+      summary: Offer an unconfirmed letter again, the same text under the same id (administrators).
+      description: >-
+        409 as for sending, and other-provider when another one is configured now. A letter that was sent or refused is
+        returned as it is.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The letter as it is now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LetterMail' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /invoice-payment-entries/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -15478,7 +15748,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, publicSiteEvents, workerCatchUp, weatherReturn, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, publicSiteEvents, workerCatchUp, weatherReturn, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -15561,6 +15831,7 @@ paths:
                 signRoundYears: { type: integer, minimum: 1, maximum: 10 }
                 pumpingLog: { type: boolean }
                 signalChecklist: { type: boolean }
+                signedPaperPhotos: { type: boolean }
                 publicSiteEvents: { type: boolean }
                 workerCatchUp: { type: boolean }
                 weatherReturn: { type: boolean }
@@ -15597,6 +15868,7 @@ paths:
                 renovationLoans: { type: boolean }
                 workerItems: { type: boolean }
                 officeMail: { type: boolean }
+                letterMails: { type: boolean }
                 sickPaySize: { type: [string, 'null'], enum: [below-20, 20-or-more, null] }
                 sickPaySizeOn: { type: [string, 'null'], format: date }
                 sickPayOffice: { type: [string, 'null'], maxLength: 120 }
@@ -17091,6 +17363,124 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/documents:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listProjectDocuments
+      summary: A project's product, as-built and maintenance documents (administrators, BC40, BC62, ADR 0188).
+      responses:
+        '200':
+          description: Those whose file is stored, oldest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documents, ready]
+                properties:
+                  documents:
+                    type: array
+                    maxItems: 100
+                    items: { $ref: '#/components/schemas/ProjectDocument' }
+                  ready:
+                    type: boolean
+                    description: Whether the installation has the key every file is encrypted with.
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: announceProjectDocument
+      summary: Say what a document is, before its file follows (administrators).
+      description: >-
+        The client chooses the id. The document is listed once its file is stored; one without a file goes after a day.
+        A repeat answers 200; 409 mutation-reused, project-archived or too-many-records (100 per project). part belongs
+        to kind product only (422 not-allowed).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kind, title]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/DocumentKind' }
+                title: { type: string, minLength: 1, maxLength: 120 }
+                part:
+                  type: [string, 'null']
+                  description: A part of the energy evidence (BC62).
+      responses:
+        '200': { description: Announced before. }
+        '201': { description: Announced. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /project-documents/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeProjectDocument
+      summary: Remove a document and its file (administrators); needs no key.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /project-documents/{id}/file:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getProjectDocumentFile
+      summary: The document itself, as a download (administrators).
+      description: Served as an attachment with no-store, nosniff and a sandbox policy.
+      responses:
+        '200':
+          description: The file.
+          content:
+            application/pdf: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putProjectDocumentFile
+      summary: Store the file of an announced document (administrators).
+      description: >-
+        A PDF, WebP, JPEG or PNG of at most 5 MiB, told by its bytes (422 type or size). It is stored encrypted (ADR
+        0153): without the installation's key 503 personal-data-key-missing. The same file again answers 200; another file
+        409 mutation-reused, because a stored document is never replaced. 409 storage-budget. A demo installation answers
+        403 demo-disabled.
+      requestBody:
+        required: true
+        content:
+          application/pdf: { schema: { type: string, format: binary } }
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: Stored before. }
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [document, replayed]
+                properties:
+                  document: { $ref: '#/components/schemas/ProjectDocument' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /projects/{id}/handover-shares:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -20685,6 +21075,50 @@ components:
             id: { type: string, format: uuid }
             invoiceId: { type: string, format: uuid }
             recordedAt: { type: string, format: date-time }
+    LetterKind:
+      type: string
+      enum: [street-invitation, after-sales, payment-reminder, quotation-question]
+    LetterMail:
+      type: object
+      required:
+        [
+          id,
+          kind,
+          subjectId,
+          recipient,
+          subject,
+          text,
+          writtenOn,
+          provider,
+          state,
+          failure,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/LetterKind' }
+        subjectId: { type: string, format: uuid }
+        recipient: { type: string }
+        subject: { type: string }
+        text: { type: string }
+        writtenOn: { type: string, format: date }
+        provider: { type: string }
+        state:
+          type: string
+          enum: [unconfirmed, sent, failed]
+          description: unconfirmed while no answer came; the letter may or may not have been sent.
+        failure:
+          type: [string, 'null']
+          enum: [unauthorized, rejected, rate-limited, unavailable, null]
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    LetterMailResult:
+      type: object
+      required: [mail, replayed]
+      properties:
+        mail: { $ref: '#/components/schemas/LetterMail' }
+        replayed: { type: boolean }
     InvoiceSend:
       type: object
       required: [id, invoiceId, provider, state, failure, createdAt, updatedAt]
@@ -22668,6 +23102,7 @@ components:
           signRoundYears,
           pumpingLog,
           signalChecklist,
+          signedPaperPhotos,
           publicSiteEvents,
           workerCatchUp,
           weatherReturn,
@@ -22704,6 +23139,7 @@ components:
           renovationLoans,
           workerItems,
           officeMail,
+          letterMails,
           sickPaySize,
           sickPaySizeOn,
           sickPayOffice,
@@ -22899,6 +23335,9 @@ components:
         signalChecklist:
           type: boolean
           description: Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167); off by default.
+        signedPaperPhotos:
+          type: boolean
+          description: Whether photos of a signed fire permission are kept, encrypted (BC61, ADR 0189); off by default.
         publicSiteEvents:
           type: boolean
           description: Whether supervisors record on site what may cost time or money on public works (BC43, ADR 0097); off by default.
@@ -23032,6 +23471,11 @@ components:
           description: >-
             Whether one e-mail a week tells the company's own mailbox how many papers, yearly tasks, tools and damage
             files ask for a look (BC67, ADR 0137), as counts only. False by default.
+        letterMails:
+          type: boolean
+          description: >-
+            Whether administrators e-mail letters to customers and others from Flie, one press per letter (BC54, BC64,
+            BC66, BC69, ADR 0190). False by default; switching it off hides them and deletes nothing.
         energyEvidence:
           type: boolean
           description: >-
@@ -23159,6 +23603,7 @@ components:
               signRounds,
               pumpingLog,
               signalChecklist,
+              signedPaperPhotos,
               publicSiteEvents,
               workerCatchUp,
               weatherReturn,
@@ -23178,6 +23623,7 @@ components:
               renovationLoans,
               workerItems,
               officeMail,
+              letterMails,
               sickPay,
               partTime,
               teamWork,
@@ -23210,6 +23656,7 @@ components:
             renovationLoans: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerItems: { $ref: '#/components/schemas/CompanyChoiceChange' }
             officeMail: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            letterMails: { $ref: '#/components/schemas/CompanyChoiceChange' }
             sickPay: { $ref: '#/components/schemas/CompanyChoiceChange' }
             partTime: { $ref: '#/components/schemas/CompanyChoiceChange' }
             teamWork: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -23251,6 +23698,7 @@ components:
             signRounds: { $ref: '#/components/schemas/CompanyChoiceChange' }
             pumpingLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             signalChecklist: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            signedPaperPhotos: { $ref: '#/components/schemas/CompanyChoiceChange' }
             publicSiteEvents: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerCatchUp: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherReturn: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -23462,12 +23910,30 @@ components:
                 answeredOn: { type: string, format: date }
             - type: 'null'
         digest: { type: string, description: SHA-256 of what is shown; sent back with the answer. }
+    DocumentKind:
+      type: string
+      enum: [product, as-built, manual, other]
+    ProjectDocument:
+      type: object
+      description: A document of a project (BC40, BC62, ADR 0188).
+      required: [id, kind, title, part, contentType, sizeBytes, addedAt]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/DocumentKind' }
+        title: { type: string }
+        part: { type: [string, 'null'], description: A part of the energy evidence (BC62). }
+        contentType: { type: string, enum: [application/pdf, image/webp, image/jpeg, image/png] }
+        sizeBytes: { type: integer, minimum: 1, maximum: 5242880 }
+        addedAt: { type: string, format: date-time }
     HandoverLine:
       type: object
       required: [section, key, name, state, detail]
       properties:
         section:
-          { type: string, enum: [certificates, work, signatures, photos, materials, energy, snags] }
+          {
+            type: string,
+            enum: [certificates, work, signatures, photos, materials, energy, documents, snags],
+          }
         key: { type: string, minLength: 1, maxLength: 260, description: Unique within its section. }
         name: { type: string, minLength: 1, maxLength: 2300 }
         state: { type: string, minLength: 1, maxLength: 40 }
@@ -23483,7 +23949,7 @@ components:
           items:
             {
               type: string,
-              enum: [certificates, work, signatures, photos, materials, energy, snags],
+              enum: [certificates, work, signatures, photos, materials, energy, documents, snags],
             }
         lines:
           type: array
@@ -23854,10 +24320,20 @@ components:
               format: uuid
               description: The site a supervisor recorded it from; null when the office did.
             siteLabel: { type: [string, 'null'] }
+            photos:
+              type: array
+              maxItems: 10
+              description: The ids of its stored photos, oldest first; only in the lists (ADR 0189).
+              items: { type: string, format: uuid }
     SitePublicEvent:
       type: object
       required: [id, kind, occurredOn, occurredAt, description, effect, answerBy, sentOn]
       properties:
+        photos:
+          type: array
+          maxItems: 10
+          description: The ids of its stored photos, oldest first; only in the lists (ADR 0189).
+          items: { type: string, format: uuid }
         id: { type: string, format: uuid }
         kind:
           type: string

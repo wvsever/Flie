@@ -123,6 +123,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   shortcoming: 'SELECT 1 FROM shortcomings r WHERE r.id = a.resource_id',
   'payment-hold': 'SELECT 1 FROM payment_holds r WHERE r.id = a.resource_id',
   'inspection-visit': 'SELECT 1 FROM inspection_visits r WHERE r.id = a.resource_id',
+  'letter-mail': 'SELECT 1 FROM letter_mails r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
   'held-amount': 'SELECT 1 FROM held_amounts r WHERE r.id = a.resource_id',
   'maintenance-contract': 'SELECT 1 FROM maintenance_contracts r WHERE r.id = a.resource_id',
@@ -1999,6 +2000,9 @@ export class D1RetentionStore implements RetentionStore {
         statement(`DELETE FROM audit_events
         WHERE resource_type = 'shortcoming' AND resource_id IN (${settled})`),
         statement(`DELETE FROM shortcomings WHERE id IN (${settled})`),
+        // Reminders e-mailed from Flie, counted from their own day (BC66, ADR 0190).
+        statement(`DELETE FROM letter_mails WHERE id IN (SELECT m.id FROM letter_mails m
+          WHERE m.invoice_id IS NOT NULL AND m.written_on < ?1 ORDER BY m.written_on, m.id LIMIT ?2)`),
       ]);
     return {
       invoices: changes(invoices),

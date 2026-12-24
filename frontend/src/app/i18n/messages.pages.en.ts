@@ -1440,7 +1440,7 @@ export const pagesEn = {
   'handover.changed': 'Before: {before}. Now: {now}',
   'handover.none': 'Nothing recorded.',
   'handover.notHeld':
-    'Not held in Flie: plans and as-built drawings, product documents of the materials, and the coordinator’s post-intervention file. Add those yourself.',
+    'Not held in Flie: the coordinator’s post-intervention file, plans nobody added above, and whatever has no file here. Add those yourself.',
   'handover.open': 'Open the handover dossier',
   'handover.photos': 'Photos: {count}',
   'handover.proofs': 'Deliveries, material and photos linked: {count}',
@@ -1452,6 +1452,7 @@ export const pagesEn = {
   'handover.section.photos': 'Photos of the work',
   'handover.section.materials': 'Materials used',
   'handover.section.energy': 'Evidence for the energy performance declaration',
+  'handover.section.documents': 'Product, as-built and maintenance documents',
   'handover.section.snags': 'Snags',
   'handover.state.present': 'Present',
   'handover.state.not-applicable': 'Not applicable',
@@ -8957,7 +8958,7 @@ export const pagesEn = {
   'energy.notRecorded': 'not recorded',
   'energy.noProduct': 'Product not recorded',
   'energy.sheetNote':
-    'This sheet lists what the company recorded. It calculates no energy performance and does not prove that a requirement is met. Technical data sheets of the products are added separately.',
+    'This sheet lists what the company recorded. It calculates no energy performance and does not prove that a requirement is met. The data sheets named here are files in Flie; send them along separately.',
   'energy.photoAlt': 'Photo of {name}, {date}',
   'energy.photoTip':
     'Tip: photograph insulation and its label before it is covered. No rule in Flie asks for it, but afterwards nobody can see it.',
@@ -9357,7 +9358,7 @@ export const pagesEn = {
   'customerPayments.disputedSince': 'Disputed since',
   'customerPayments.letter': 'Text of the reminder',
   'customerPayments.letterHint':
-    'Check the text and send it yourself. The term assumes a letter posted today. Then record above that the reminder was sent.',
+    'Check the text and send it yourself. The term assumes a letter posted today. Then record above that the reminder was sent. One you e-mail from Flie is recorded for you.',
   'customerPayments.clause': 'Penalty clause in your terms: amount and interest (optional)',
   'customerPayments.clauseHint':
     'If your terms have a penalty clause, the first reminder to a private person is complete only with the amount you will claim if they do not pay in time. It also names the work and the due day: add what is missing (art. XIX.2, § 3). Art. XIX.4 limits the amount; when in doubt, ask your adviser. Flie does not keep what you type here.',
@@ -9429,7 +9430,7 @@ export const pagesEn = {
   'followUps.save': 'Save',
   'followUps.saved': 'Saved.',
   'followUps.message': 'Question to the customer',
-  'followUps.messageHint': 'Copy the text into an email or message. Flie sends nothing.',
+  'followUps.messageHint': 'Copy the text into an email or message. Flie sends nothing by itself.',
   'followUps.none': 'No quotations waiting for an answer.',
   'followUps.stale': 'Somebody else changed this meanwhile. Open it again.',
   'followUps.failed': 'That did not work. Try again.',
@@ -12121,6 +12122,48 @@ export const pagesEn = {
     'Nothing. The checklist is text to read; there is nothing to tick.',
   'choices.signalChecklist.law':
     'The Road Code lets the works supervisor stop traffic with a disc. New regional rules start on 1 June 2027, and the checklist follows the site’s region and the date. An AI reading; no lawyer checked it.',
+  'attached.noKey':
+    'Your administrator must first set the key that encrypts files. Until then nothing can be added here.',
+  'documents.none': 'No documents yet.',
+  'documents.hint':
+    'Data sheets of products, plans as built and maintenance manuals. Only administrators see them, and a customer only the ones you share.',
+  'documents.kind': 'What it is',
+  'documents.kind.product': 'Product document',
+  'documents.kind.as-built': 'As-built document',
+  'documents.kind.manual': 'Maintenance document',
+  'documents.kind.other': 'Other document',
+  'documents.part': 'For which part',
+  'documents.noPart': 'No particular part',
+  'documents.name': 'Name of the document',
+  'documents.nameHint': 'For example the product, or what the plan shows.',
+  'documents.file': 'File',
+  'documents.fileHint': 'A PDF or a photo, at most 5 MB. It is stored encrypted.',
+  'documents.photo': 'Photo',
+  'documents.add': 'Add document',
+  'documents.added': 'Document added.',
+  'documents.wrongType': 'Choose a PDF or a photo.',
+  'documents.confirmRemove':
+    'Remove “{name}”? The file is deleted for good, also for a customer you shared it with.',
+  'documents.choose': 'Documents to share',
+  'documents.shareHint':
+    'The customer can open these files. Check them first for prices and names of people.',
+  'documents.gone': 'No longer available. Ask the company for it.',
+  'energy.documents': 'Data sheets of the products',
+  'energy.documentsHint':
+    'Keep the technical data sheet of what was used. They are in the handover dossier too.',
+  'energy.dataSheet': 'Data sheet: {name}',
+  'fire.copy.title': 'Photo of the signed paper',
+  'fire.copy.hint':
+    'For the office and the site’s supervisor. It is stored encrypted and deleted later with the company’s old records, or after five years.',
+  'fire.copy.saveFirst': 'Save the fire permission first. Then you can add a photo.',
+  'choices.signedPaperPhotos.title': 'Photos of a signed fire permission',
+  'choices.signedPaperPhotos.question': 'Do you keep a photo of the signed paper in Flie?',
+  'choices.signedPaperPhotos.on':
+    'Yes, up to four per work order, for the office and the site’s supervisor.',
+  'choices.signedPaperPhotos.what':
+    'The photos, with the name and signature on the paper. They are stored encrypted, and deleted with your old records or after five years. If you switch this off, nobody can open them any more and they go only after that time. Remove them first if they must go sooner.',
+  'choices.signedPaperPhotos.law':
+    'The Code on well-being at work asks for a written fire permission, not for a photo of it. Keep the paper as well. An AI reading; no lawyer checked it.',
   'choices.publicSiteEvents.title': 'Events on public works, recorded on site',
   'choices.publicSiteEvents.question':
     'May supervisors record on site what may cost time or money on public works?',
@@ -12273,4 +12316,58 @@ export const pagesEn = {
   'worksheet.unreadable': 'Fill in every field with a number of hours, such as 12:30 or 12,5.',
   'worksheet.source':
     'Advice only: nothing is refused, filed or paid from this. An AI reading of the official texts as saved up to 1 June 2026; no lawyer checked it.',
+  'letterMail.title': 'Send by e-mail',
+  'letterMail.notConfigured':
+    'This installation has no e-mail service, so Flie cannot send this letter.',
+  'letterMail.write': 'Send by e-mail',
+  'letterMail.from': 'Goes out from {address}.',
+  'letterMail.to': 'E-mail address',
+  'letterMail.subject': 'Subject',
+  'letterMail.text': 'Text',
+  'letterMail.openPlaces': 'Fill in or remove the dotted places first.',
+  'letterMail.send': 'Send…',
+  'letterMail.confirm': 'Send this letter to {address}? An e-mail cannot be taken back.',
+  'letterMail.yes': 'Yes, send it',
+  'letterMail.back': 'Not yet',
+  'letterMail.close': 'Close',
+  'letterMail.earlier': 'E-mailed before',
+  'letterMail.retry': 'Try again',
+  'letterMail.remove': 'Remove',
+  'letterMail.removeNamed': 'Remove the e-mail: {mail}',
+  'letterMail.confirmRemove':
+    'Remove this e-mail from Flie? It stays in the mailbox of whoever received it: {mail}',
+  'letterMail.removed': 'Removed from Flie.',
+  'letterMail.state.unconfirmed':
+    'No answer from the e-mail service. The letter may or may not have been sent.',
+  'letterMail.state.sent': 'Sent.',
+  'letterMail.failed.unauthorized':
+    'Not sent: the e-mail service does not accept this installation’s key.',
+  'letterMail.failed.rejected': 'Not sent: the e-mail service refused it. Check the address.',
+  'letterMail.failed.rate-limited': 'Not sent: the e-mail service asks to wait. Try later.',
+  'letterMail.failed.unavailable': 'Not sent: the e-mail service did not answer.',
+  'letterMail.error.unread': 'Flie could not read which e-mails were sent.',
+  'letterMail.error.general': 'This did not work. Try again.',
+  'letterMail.error.recipient': 'Fill in one valid e-mail address.',
+  'letterMail.error.switched-off': 'The company switched this off under Company choices.',
+  'letterMail.error.mail-not-configured': 'This installation has no e-mail service.',
+  'letterMail.error.site-archived': 'This site is archived.',
+  'letterMail.error.not-waiting': 'This version of the quotation no longer waits for an answer.',
+  'letterMail.error.disputed': 'The customer disputes this invoice, so no reminder goes out.',
+  'letterMail.error.nothing-open': 'Nothing is open on this invoice.',
+  'letterMail.error.too-many-records': 'This invoice has no room for another entry.',
+  'letterMail.error.too-many-mails': 'The limit of 50 letters in 24 hours is reached.',
+  'letterMail.error.other-day':
+    'This letter was written on another day. Reload the page and write it again, with today’s date.',
+  'letterMail.error.other-provider':
+    'The installation now uses another e-mail service. Write the letter again.',
+  'choices.letterMails.title': 'Letters by e-mail',
+  'choices.letterMails.question': 'Can administrators e-mail letters from Flie?',
+  'choices.letterMails.off': 'No: the office prints or copies them',
+  'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
+  'choices.letterMails.what':
+    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice and the question about a quotation. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+  'choices.letterMails.law':
+    'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
+  'choices.letterMails.link': 'Open quotations without an answer',
+  'followUps.mailSubject': 'Our quotation: {title}',
 } as const;

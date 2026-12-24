@@ -30,3 +30,7 @@ Unknown: whether an electronic signature is enough. The Dutch and French texts n
 - **Holding the work until the paper is recorded.** Turning a rule into a block needs the owner and a specialist, and the customer may decide that no permission is needed.
 - **A default validity and watching time.** Insurers use different ones and the Code sets neither.
 - **Marking a customer or a site.** One site can hold both kinds of work; the paper is about one job.
+
+## Amendment: a photo of the signed copy (24 December 2026)
+
+Built as a company choice that starts off ([ADR 0189](0189-photos-of-events-and-signed-papers.md)). A covering letter and passing on the customer's instructions through crew messages are still not built.

@@ -43,3 +43,7 @@ Working out interest and costs (art. XIX.4; the law on late payment between busi
 ## Amendment: interest, costs and the bank file (24 December 2026)
 
 The office can work out interest and costs on a late invoice, with a letter ([ADR 0177](0177-interest-and-costs-on-late-payment.md)); the first reminder still asks neither. Payments can be recorded from a bank file read on the device ([ADR 0178](0178-matching-a-bank-file.md)).
+
+## Amendment: by e-mail (24 December 2026)
+
+An administrator can e-mail the reminder from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)). It is then recorded on the invoice by itself, and its text gives the term that starts the day after sending.

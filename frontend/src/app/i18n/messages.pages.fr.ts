@@ -1483,7 +1483,7 @@ export const pagesFr: PageMessages = {
   'handover.changed': 'Avant : {before}. Maintenant : {now}',
   'handover.none': 'Rien d’enregistré.',
   'handover.notHeld':
-    'Absents de Flie : les plans et dessins as-built, les documents des produits et le dossier d’intervention ultérieure du coordinateur. Ajoutez-les vous-même.',
+    'Absents de Flie : le dossier d’intervention ultérieure du coordinateur, les plans que personne n’a ajoutés ci-dessus et tout ce qui n’a pas de fichier ici. Ajoutez-les vous-même.',
   'handover.open': 'Ouvrir le dossier de réception',
   'handover.photos': 'Photos : {count}',
   'handover.proofs': 'Livraisons, matériaux et photos liés : {count}',
@@ -1495,6 +1495,7 @@ export const pagesFr: PageMessages = {
   'handover.section.photos': 'Photos des travaux',
   'handover.section.materials': 'Matériaux utilisés',
   'handover.section.energy': 'Preuves pour la déclaration de performance énergétique',
+  'handover.section.documents': 'Documents des produits, as-built et d’entretien',
   'handover.section.snags': 'Réserves',
   'handover.state.present': 'Présent',
   'handover.state.not-applicable': 'Sans objet',
@@ -9197,7 +9198,7 @@ export const pagesFr: PageMessages = {
   'energy.notRecorded': 'non noté',
   'energy.noProduct': 'Produit non noté',
   'energy.sheetNote':
-    'Cette feuille reprend ce que l’entreprise a noté. Elle ne calcule pas de performance énergétique et ne prouve pas qu’une exigence est respectée. Les fiches techniques des produits sont jointes séparément.',
+    'Cette feuille reprend ce que l’entreprise a noté. Elle ne calcule pas de performance énergétique et ne prouve pas qu’une exigence est respectée. Les fiches techniques nommées ici sont des fichiers dans Flie ; envoyez-les séparément.',
   'energy.photoAlt': 'Photo de {name}, {date}',
   'energy.photoTip':
     'Conseil : photographiez l’isolation et son étiquette avant qu’elle soit recouverte. Aucune règle dans Flie ne le demande, mais après, plus personne ne la voit.',
@@ -9614,7 +9615,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.disputedSince': 'Contestée depuis',
   'customerPayments.letter': 'Texte du rappel',
   'customerPayments.letterHint':
-    'Relisez le texte et envoyez-le vous-même. Le délai suppose une lettre postée aujourd’hui. Notez ensuite ci-dessus que le rappel est envoyé.',
+    'Relisez le texte et envoyez-le vous-même. Le délai suppose une lettre postée aujourd’hui. Notez ensuite ci-dessus que le rappel est envoyé. Celui que vous envoyez par e-mail depuis Flie est noté pour vous.',
   'customerPayments.clause': 'Clause pénale de vos conditions : montant et intérêts (facultatif)',
   'customerPayments.clauseHint':
     'Si vos conditions contiennent une clause pénale, le premier rappel à un particulier n’est complet qu’avec le montant que vous exigerez s’il ne paie pas à temps. Il décrit aussi les travaux et indique l’échéance : complétez ce qui manque (art. XIX.2, § 3). L’art. XIX.4 limite le montant ; en cas de doute, demandez à votre conseiller. Flie ne conserve pas ce que vous saisissez ici.',
@@ -9686,7 +9687,8 @@ export const pagesFr: PageMessages = {
   'followUps.save': 'Enregistrer',
   'followUps.saved': 'Enregistré.',
   'followUps.message': 'Question au client',
-  'followUps.messageHint': 'Copiez le texte dans un e-mail ou un message. Flie n’envoie rien.',
+  'followUps.messageHint':
+    'Copiez le texte dans un e-mail ou un message. Flie n’envoie rien de lui-même.',
   'followUps.none': 'Aucun devis en attente de réponse.',
   'followUps.stale': 'Quelqu’un d’autre l’a modifié entre-temps. Ouvrez-le à nouveau.',
   'followUps.failed': 'Cela n’a pas fonctionné. Réessayez.',
@@ -12451,6 +12453,49 @@ export const pagesFr: PageMessages = {
   'choices.signalChecklist.what': 'Rien. La liste est un texte à lire ; il n’y a rien à cocher.',
   'choices.signalChecklist.law':
     'Le code de la route permet au surveillant de chantier d’arrêter la circulation avec un disque. De nouvelles règles régionales commencent le 1er juin 2027 ; la liste suit la Région du chantier et la date. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'attached.noKey':
+    'Votre administrateur doit d’abord configurer la clé qui chiffre les fichiers. D’ici là, rien ne peut être ajouté ici.',
+  'documents.none': 'Pas encore de documents.',
+  'documents.hint':
+    'Fiches techniques des produits, plans as-built et notices d’entretien. Seuls les administrateurs les voient, et un client seulement ceux que vous partagez.',
+  'documents.kind': 'De quoi il s’agit',
+  'documents.kind.product': 'Document de produit',
+  'documents.kind.as-built': 'Document as-built',
+  'documents.kind.manual': 'Document d’entretien',
+  'documents.kind.other': 'Autre document',
+  'documents.part': 'Pour quelle partie',
+  'documents.noPart': 'Aucune partie précise',
+  'documents.name': 'Nom du document',
+  'documents.nameHint': 'Par exemple le produit, ou ce que montre le plan.',
+  'documents.file': 'Fichier',
+  'documents.fileHint': 'Un PDF ou une photo, 5 Mo au plus. Il est conservé chiffré.',
+  'documents.photo': 'Photo',
+  'documents.add': 'Ajouter un document',
+  'documents.added': 'Document ajouté.',
+  'documents.wrongType': 'Choisissez un PDF ou une photo.',
+  'documents.confirmRemove':
+    'Retirer « {name} » ? Le fichier est supprimé pour de bon, aussi pour un client avec qui vous l’avez partagé.',
+  'documents.choose': 'Documents à partager',
+  'documents.shareHint':
+    'Le client peut ouvrir ces fichiers. Vérifiez d’abord s’ils contiennent des prix ou des noms de personnes.',
+  'documents.gone': 'N’est plus disponible. Demandez-le à l’entreprise.',
+  'energy.documents': 'Fiches techniques des produits',
+  'energy.documentsHint':
+    'Gardez la fiche technique de ce qui a été utilisé. Elles figurent aussi dans le dossier de réception.',
+  'energy.dataSheet': 'Fiche technique : {name}',
+  'fire.copy.title': 'Photo du document signé',
+  'fire.copy.hint':
+    'Pour le bureau et le responsable du chantier. Elle est conservée chiffrée et supprimée plus tard avec les anciennes données de l’entreprise, ou après cinq ans.',
+  'fire.copy.saveFirst':
+    'Enregistrez d’abord le permis de feu. Vous pourrez ensuite ajouter une photo.',
+  'choices.signedPaperPhotos.title': 'Photos d’un permis de feu signé',
+  'choices.signedPaperPhotos.question': 'Gardez-vous une photo du document signé dans Flie ?',
+  'choices.signedPaperPhotos.on':
+    'Oui, quatre au plus par bon de travail, pour le bureau et le responsable du chantier.',
+  'choices.signedPaperPhotos.what':
+    'Les photos, avec le nom et la signature du document. Elles sont conservées chiffrées, et supprimées avec vos anciennes données ou après cinq ans. Si vous désactivez ceci, personne ne peut plus les ouvrir et elles ne disparaissent qu’après ce délai. Retirez-les d’abord si elles doivent partir plus tôt.',
+  'choices.signedPaperPhotos.law':
+    'Le Code du bien-être au travail demande un permis de feu écrit, pas une photo de celui-ci. Gardez aussi le document. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.publicSiteEvents.title': 'Événements des marchés publics, notés sur le chantier',
   'choices.publicSiteEvents.question':
     'Les chefs d’équipe peuvent-ils noter sur place ce qui peut coûter du temps ou de l’argent dans un marché public ?',
@@ -12609,4 +12654,60 @@ export const pagesFr: PageMessages = {
   'worksheet.unreadable': 'Remplissez chaque champ avec un nombre d’heures, comme 12:30 ou 12,5.',
   'worksheet.source':
     'Conseil uniquement : rien n’est refusé, déclaré ou payé sur cette base. Lecture par IA des textes officiels tels que conservés jusqu’au 1er juin 2026 ; aucun juriste ne l’a vérifiée.',
+  'letterMail.title': 'Envoyer par e-mail',
+  'letterMail.notConfigured':
+    'Cette installation n’a pas de service d’e-mail : Flie ne peut pas envoyer cette lettre.',
+  'letterMail.write': 'Envoyer par e-mail',
+  'letterMail.from': 'Part de {address}.',
+  'letterMail.to': 'Adresse e-mail',
+  'letterMail.subject': 'Objet',
+  'letterMail.text': 'Texte',
+  'letterMail.openPlaces': 'Complétez ou retirez d’abord les endroits en pointillés.',
+  'letterMail.send': 'Envoyer…',
+  'letterMail.confirm': 'Envoyer cette lettre à {address} ? Un e-mail ne peut pas être repris.',
+  'letterMail.yes': 'Oui, envoyer',
+  'letterMail.back': 'Pas encore',
+  'letterMail.close': 'Fermer',
+  'letterMail.earlier': 'Déjà envoyés par e-mail',
+  'letterMail.retry': 'Réessayer',
+  'letterMail.remove': 'Supprimer',
+  'letterMail.removeNamed': 'Supprimer l’e-mail : {mail}',
+  'letterMail.confirmRemove':
+    'Supprimer cet e-mail de Flie ? Il reste dans la boîte de la personne qui l’a reçu : {mail}',
+  'letterMail.removed': 'Supprimé de Flie.',
+  'letterMail.state.unconfirmed':
+    'Pas de réponse du service d’e-mail. La lettre est peut-être partie, peut-être pas.',
+  'letterMail.state.sent': 'Envoyé.',
+  'letterMail.failed.unauthorized':
+    'Non envoyé : le service d’e-mail n’accepte pas la clé de cette installation.',
+  'letterMail.failed.rejected': 'Non envoyé : le service d’e-mail l’a refusé. Vérifiez l’adresse.',
+  'letterMail.failed.rate-limited':
+    'Non envoyé : le service d’e-mail demande d’attendre. Réessayez plus tard.',
+  'letterMail.failed.unavailable': 'Non envoyé : le service d’e-mail n’a pas répondu.',
+  'letterMail.error.unread': 'Flie n’a pas pu lire quels e-mails ont été envoyés.',
+  'letterMail.error.general': 'Cela n’a pas fonctionné. Réessayez.',
+  'letterMail.error.recipient': 'Indiquez une seule adresse e-mail valable.',
+  'letterMail.error.switched-off': 'L’entreprise a désactivé ceci dans les Choix de l’entreprise.',
+  'letterMail.error.mail-not-configured': 'Cette installation n’a pas de service d’e-mail.',
+  'letterMail.error.site-archived': 'Ce chantier est archivé.',
+  'letterMail.error.not-waiting': 'Cette version du devis n’attend plus de réponse.',
+  'letterMail.error.disputed': 'Le client conteste cette facture : aucun rappel ne part.',
+  'letterMail.error.nothing-open': 'Il n’y a plus rien d’ouvert sur cette facture.',
+  'letterMail.error.too-many-records': 'Cette facture n’a plus de place pour une note.',
+  'letterMail.error.too-many-mails': 'La limite de 50 lettres en 24 heures est atteinte.',
+  'letterMail.error.other-day':
+    'Cette lettre date d’un autre jour. Rechargez la page et écrivez-la à la date d’aujourd’hui.',
+  'letterMail.error.other-provider':
+    'L’installation utilise maintenant un autre service d’e-mail. Écrivez la lettre à nouveau.',
+  'choices.letterMails.title': 'Lettres par e-mail',
+  'choices.letterMails.question':
+    'Les administrateurs peuvent-ils envoyer des lettres par e-mail depuis Flie ?',
+  'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
+  'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
+  'choices.letterMails.what':
+    'L’invitation à regarder la rue, les documents sur une plainte, le rappel d’une facture et la question sur un devis. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les rappels et invitations aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+  'choices.letterMails.law':
+    'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
+  'choices.letterMails.link': 'Ouvrir les devis sans réponse',
+  'followUps.mailSubject': 'Notre devis : {title}',
 };
