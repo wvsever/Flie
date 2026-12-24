@@ -150,3 +150,4 @@
 | [D-81b38daf-017a-4081-88eb-6cad2d4b34a9](decisions-details.md#d-81b38daf-017a-4081-88eb-6cad2d4b34a9) | A reviewed legal record that only gains a sourced start date needs one new independent review instead of the full set |
 | [D-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915](decisions/d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915.md#d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915) | BC36 with BC4: the owner accepts the Flemish chain check as a company setting, off by default and advice only |
 | [D-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md#d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18) | BC6: whole days not worked because of the weather are recorded only if the company's administrator switches it on |
+| [D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](decisions/d-95f0c843-acdb-4f1d-833b-f4830b14a1e8.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8) | The owner wants all sixteen proposed tickets, after-sales included |

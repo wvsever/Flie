@@ -14,10 +14,6 @@ Tick an item on its page when it is decided or done, and remove its row here.
 | 42 | BC11: Dimona at the latest at the start, and the Limosa next action | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 92 | BC5: agreement source, and a weather day the worker could not start marked for the payroll office | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 94 | BC8: safeguards for health data and a specialist's view on the accident declaration | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 195 | Accept, change or decline the proposed tickets BC48 to BC63 | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 196 | BC51: may Flie prepare the monthly team-work list as a draft? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 197 | BC60: may Flie keep a short record of a traffic or low-emission-zone letter? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 198 | BC63: build the draft privacy papers first, and the log only after its ADR? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 79 | Optionally send question R6 (shared devices and badges) to RSZ | [6. Things only the owner can do](owner-decisions/owner-only.md) |
 | 81 | BC12: the royal decree on the PC 124 rest days of 2026 | [6. Things only the owner can do](owner-decisions/owner-only.md) |
 | 82 | BC5: texts on pay and travel time | [6. Things only the owner can do](owner-decisions/owner-only.md) |

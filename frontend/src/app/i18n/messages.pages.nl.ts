@@ -2163,6 +2163,51 @@ export const pagesNl: PageMessages = {
   'workers.eraseConfirm': 'Definitief wissen',
   'workers.erased': 'Gewist',
   'workers.eraseDone': 'Gewist. Het record heet nu {label}.',
+  'leaving.title': 'Als een werknemer vertrekt',
+  'leaving.link': 'Vertrek: data en open punten',
+  'leaving.linkFor': 'Vertrek: data en open punten voor {name}',
+  'leaving.period': 'in dienst van {from} tot en met {to}',
+  'leaving.notFound': 'Dit is geen beëindigde tewerkstelling van je eigen bedrijf.',
+  'leaving.dates': 'Documenten en data',
+  'leaving.c4':
+    'Werkloosheidsbewijs (C4): uiterlijk op de laatste arbeidsdag, {date} als dat de laatste gewerkte dag is.',
+  'leaving.employment':
+    'Getuigschrift van tewerkstelling: bij het einde van de overeenkomst, {date}.',
+  'leaving.dimona': 'Dimona uit dienst: uiterlijk op {date}, de eerste werkdag na het einde.',
+  'leaving.wage': 'Loon dat nog verschuldigd is: uiterlijk op de eerste betaaldag na het einde.',
+  'leaving.wage124':
+    'In PC 124, na ontslag met opzegging: binnen vier dagen na het einde van de opzeggingstermijn. Of dat werkdagen zijn, staat er niet bij.',
+  'leaving.account':
+    'Afschrift van de individuele rekening: uiterlijk op {date}, twee maanden na het einde van het kwartaal.',
+  'leaving.holidays': 'Feestdagen na het einde die misschien nog betaald moeten worden:',
+  'leaving.holiday124': 'enkel PC 124, binnen zestig dagen',
+  'leaving.holidaysIf':
+    'Er is niets verschuldigd als de werknemer zonder dringende reden vertrok of om een dringende reden ontslagen werd, en nooit nadat de werknemer bij een nieuwe werkgever begint.',
+  'leaving.datesHint':
+    'Flie telt werkdagen van maandag tot en met vrijdag, zonder feestdagen. Misschien maakt je sociaal secretariaat de C4 en de Dimona al: vraag ernaar tegen deze data.',
+  'leaving.open': 'Nog open in Flie',
+  'leaving.nothing': 'Niets gevonden.',
+  'leaving.shifts': 'Diensten gepland na de laatste dag: {days}.',
+  'leaving.absences': 'Afwezigheden gepland na de laatste dag: {days}.',
+  'leaving.weeks': 'Weken met uren die niet goedgekeurd zijn, beginnend op: {days}.',
+  'leaving.rest': 'Inhaalrust nog niet gegeven, voor werk op: {days}.',
+  'leaving.restPart': 'inhaalrust',
+  'leaving.vehicle': 'Voertuig nog toegewezen: {vehicle}.',
+  'leaving.login': 'De werknemer kan nog aanmelden.',
+  'leaving.unread': 'Kon niet gelezen worden: {parts}.',
+  'leaving.openHint':
+    'Flie kijkt naar de planning van de twee maanden na de laatste dag, naar de laatste zes weken met uren, en naar inhaalrust voor werk in de laatste zes weken.',
+  'leaving.printFacts': 'Deze pagina afdrukken',
+  'leaving.certificate': 'Getuigschrift van tewerkstelling',
+  'leaving.certificateHint':
+    'Een ontwerp om na te kijken en te ondertekenen. De wet laat enkel de begindatum, de einddatum en de aard van het werk toe, tenzij de werknemer meer vraagt. Flie bewaart niet wat je hier typt.',
+  'leaving.work': 'Aard van het werk',
+  'leaving.printCertificate': 'Getuigschrift afdrukken',
+  'leaving.certificateText':
+    '{company} verklaart dat {worker} in dienst was van {from} tot en met {to}.',
+  'leaving.signature': 'Datum en handtekening van de werkgever:',
+  'leaving.source':
+    'Koninklijk besluit van 25 november 1991, art. 137; koninklijk besluit van 5 november 2002, art. 9; wet van 3 juli 1978, art. 21; wet van 12 april 1965, art. 11; koninklijk besluit van 8 augustus 1980, art. 21; koninklijk besluit van 18 april 1974, art. 14; overeenkomst PC 124 van 10 april 2008. Flie verstuurt niets en berekent geen loon. Niet gevalideerd door een specialist.',
   'workers.welcome': 'Onthaal',
   'workers.welcomeFor': 'Onthaal van {name}',
   'workers.welcomeHint':

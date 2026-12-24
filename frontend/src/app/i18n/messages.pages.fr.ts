@@ -2186,6 +2186,50 @@ export const pagesFr: PageMessages = {
   'workers.eraseConfirm': 'Effacer définitivement',
   'workers.erased': 'Effacé',
   'workers.eraseDone': 'Effacé. La fiche s’appelle maintenant {label}.',
+  'leaving.title': 'Quand un travailleur part',
+  'leaving.link': 'Départ : dates et points ouverts',
+  'leaving.linkFor': 'Départ : dates et points ouverts pour {name}',
+  'leaving.period': 'en service du {from} au {to}',
+  'leaving.notFound': 'Ceci n’est pas un engagement terminé de votre propre entreprise.',
+  'leaving.dates': 'Documents et dates',
+  'leaving.c4':
+    'Certificat de chômage (C4) : au plus tard le dernier jour de travail, le {date} si c’est le dernier jour presté.',
+  'leaving.employment': 'Certificat de travail : à la fin du contrat, le {date}.',
+  'leaving.dimona':
+    'Dimona de sortie : au plus tard le {date}, premier jour ouvrable après la fin.',
+  'leaving.wage': 'Salaire encore dû : au plus tard le premier jour de paie après la fin.',
+  'leaving.wage124':
+    'En CP 124, après un licenciement avec préavis : dans les quatre jours suivant la fin du préavis. Le texte ne précise pas s’il s’agit de jours ouvrables.',
+  'leaving.account':
+    'Copie du compte individuel : au plus tard le {date}, deux mois après la fin du trimestre.',
+  'leaving.holidays': 'Jours fériés après la fin qui doivent peut-être encore être payés :',
+  'leaving.holiday124': 'CP 124 uniquement, dans les soixante jours',
+  'leaving.holidaysIf':
+    'Rien n’est dû si le travailleur est parti sans motif grave ou a été licencié pour motif grave, ni après son entrée chez un nouvel employeur.',
+  'leaving.datesHint':
+    'Flie compte les jours ouvrables du lundi au vendredi, sans les jours fériés. Votre secrétariat social établit peut-être déjà le C4 et la Dimona : demandez-les pour ces dates.',
+  'leaving.open': 'Encore ouvert dans Flie',
+  'leaving.nothing': 'Rien trouvé.',
+  'leaving.shifts': 'Services planifiés après le dernier jour : {days}.',
+  'leaving.absences': 'Absences planifiées après le dernier jour : {days}.',
+  'leaving.weeks': 'Semaines avec des heures non approuvées, commençant le : {days}.',
+  'leaving.rest': 'Repos compensatoire pas encore accordé, pour le travail du : {days}.',
+  'leaving.restPart': 'repos compensatoire',
+  'leaving.vehicle': 'Véhicule encore attribué : {vehicle}.',
+  'leaving.login': 'Le travailleur peut encore se connecter.',
+  'leaving.unread': 'N’a pas pu être lu : {parts}.',
+  'leaving.openHint':
+    'Flie examine le planning des deux mois suivant le dernier jour, les six dernières semaines d’heures et le repos compensatoire pour le travail des six dernières semaines.',
+  'leaving.printFacts': 'Imprimer cette page',
+  'leaving.certificate': 'Certificat de travail',
+  'leaving.certificateHint':
+    'Un projet à vérifier et à signer. La loi n’autorise que la date de début, la date de fin et la nature du travail, sauf si le travailleur demande plus. Flie ne conserve pas ce que vous tapez ici.',
+  'leaving.work': 'Nature du travail',
+  'leaving.printCertificate': 'Imprimer le certificat',
+  'leaving.certificateText': '{company} déclare que {worker} a été en service du {from} au {to}.',
+  'leaving.signature': 'Date et signature de l’employeur :',
+  'leaving.source':
+    'Arrêté royal du 25 novembre 1991, art. 137 ; arrêté royal du 5 novembre 2002, art. 9 ; loi du 3 juillet 1978, art. 21 ; loi du 12 avril 1965, art. 11 ; arrêté royal du 8 août 1980, art. 21 ; arrêté royal du 18 avril 1974, art. 14 ; convention CP 124 du 10 avril 2008. Flie n’envoie rien et ne calcule aucun salaire. Non validé par un spécialiste.',
   'workers.welcome': 'Accueil',
   'workers.welcomeFor': 'Accueil de {name}',
   'workers.welcomeHint':
