@@ -337,6 +337,46 @@ class BatchTests(unittest.TestCase):
             q.recover_blocked_candidate.assert_called_once_with(blocked, "owner", BASE)
             self.assertEqual(choose.call_args.args[1], [repaired, ready])
 
+    def test_successor_worker_lets_a_validated_current_head_go_before_preparation(self):
+        def attempt(state="success", behind=0, labels=(), other=(), rejected=True, threads=0, cohort=None, steps=1):
+            single = dict(source(1, A), labels=list(labels))
+            prs = [single, dict(source(2, B), labels=list(other)), source(3, "c" * 40)]
+            q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p, notice=Mock(), api=Mock(),
+                                labels=lambda p: set(p.get("labels", [])), main_sha=Mock(return_value=BASE),
+                                ci_runs=Mock(return_value=[]), ci_state=Mock(return_value=state),
+                                unresolved_threads=Mock(return_value=threads), _batch_prepared_cohort=cohort)
+            if rejected:
+                batch.structural_rejections(q)[(BASE, A)] = "UNSUPPORTED_PATHS"
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "potentially_queue_authorized", return_value=True), \
+                    patch.object(batch, "pending_preparation_poll", return_value=False), \
+                    patch.object(batch, "comparison_for", return_value={"behind_by": behind}), \
+                    patch.object(batch, "choose", return_value=None), \
+                    patch.object(batch, "prepare", return_value="busy") as prepare:
+                return [(batch.step(q, "owner", "token", 4), prepare.call_count) for _ in range(steps)]
+        # Green, or validating as the head the previous worker had reserved: the ordinary queue goes first,
+        # but only once, so a head that turns out not to merge cannot stop groups.
+        self.assertEqual(attempt(steps=2), [("fallback", 0), ("preparing", 1)])
+        self.assertEqual(attempt("pending", labels=["queue:waiting"]), [("fallback", 0)])
+        self.assertEqual(attempt(labels=["queue:priority"], other=["queue:priority"]), [("fallback", 0)])
+        for case in (dict(state="pending"), dict(state="failed"), dict(state="held"), dict(behind=1),
+                     dict(rejected=False), dict(threads=1), dict(other=["queue:priority"]),
+                     dict(cohort=(BASE, ()))):
+            with self.subTest(case=case):
+                self.assertEqual(attempt(**case), [("preparing", 1)])
+
+    def test_failed_current_head_check_does_not_stop_preparation(self):
+        q = SimpleNamespace(pages=Mock(return_value=[source(1, A), source(2, B)]), candidates=lambda p: p,
+                            labels=lambda p: set(), notice=Mock(), api=Mock(), main_sha=Mock(return_value=BASE))
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "potentially_queue_authorized", return_value=True), \
+                patch.object(batch, "pending_preparation_poll", return_value=False), \
+                patch.object(batch, "choose", return_value=None), \
+                patch.object(batch, "current_ungroupable_head", side_effect=TimeoutError), \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "preparing")
+        prepare.assert_called_once()
+
     def test_optional_preparation_can_yield_without_disabling_group_admission(self):
         prs = [source(1, A), source(2, B)]
         q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
