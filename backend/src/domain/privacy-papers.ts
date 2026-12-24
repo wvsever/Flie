@@ -14,6 +14,7 @@ export const PRIVACY_KINDS = [
   'work-orders',
   'photos',
   'signatures',
+  'acceptances',
   'receipts',
   'purchases',
   'mileage',
