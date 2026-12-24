@@ -1,0 +1,309 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e5613091f96ce497c59dba5a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "9028dab9c6a9d134008f7d5fef06f45f68cc3c63",
+  "startedAt": "2026-12-24T14:13:53Z",
+  "completedAt": "2026-12-24T14:13:53Z",
+  "assigned": [
+    "lk-20919dea-8500-4819-9a2e-71005602170c",
+    "lk-562ffea4-ea7d-4b46-a475-82244b0396e9",
+    "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+    "lk-74a993af-cb6c-414c-9b0d-39fcbb96a03c",
+    "lk-d4ec94a6-e4ec-4146-9854-c9367832e468",
+    "lk-f492871d-6a9e-4376-95d2-131ee1a3cf58"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-20919dea-8500-4819-9a2e-71005602170c",
+      "inputSha256": "f3360ff9f3b39c05a3ed34e7bfc52db46ea24110014199d99274b446f9242ef9",
+      "outputSha256": "f3360ff9f3b39c05a3ed34e7bfc52db46ea24110014199d99274b446f9242ef9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-c7640fe4-8760-4828-99d5-7bf07ce39fd8",
+        "lk-507fbf9d-acac-47e7-a222-9f87a936a573",
+        "lk-1c4d7244-9aba-4fb7-a00a-7e3c5549fad5"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins the three paragraphs of art. 31septies, which changed on different dates (1 January 2027, never, 25 February 2023), and quotes the bill instead of the adopted Act.",
+          "resolutionNote": "Split into lk-c7640fe4-8760-4828-99d5-7bf07ce39fd8, lk-507fbf9d-acac-47e7-a222-9f87a936a573, lk-1c4d7244-9aba-4fb7-a00a-7e3c5549fad5, each with one rule and its own period. The wording of the third paragraph from 25 February 2023 is held by lk-a93c4693-b249-4546-8700-a35d53b47d5e and that of the first paragraph from 1 January 2027 by lk-d952d541-6347-4755-81a0-72dac444becd.",
+          "resolutionEvidence": [
+            "p-7d8f1e7afa149161d40947d5",
+            "p-fd58771d2eff8f8c5d5849a5",
+            "p-dad4c71f48f81b06a2585811",
+            "p-6f45c7903d3e138bf58d2fab"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d8f1e7afa149161d40947d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-562ffea4-ea7d-4b46-a475-82244b0396e9",
+      "inputSha256": "cf394461b1f697a8667be994e4270af38a0df0cfe5e69f728fca20d908c53585",
+      "outputSha256": "cf394461b1f697a8667be994e4270af38a0df0cfe5e69f728fca20d908c53585",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-5ece8534-1b73-41a0-90b6-c92fa25ea447",
+        "lk-503aa3b4-e817-4846-ab7d-fac9109ed463",
+        "lk-ee9636bf-39b0-45c4-ad86-6ae7b5d37beb",
+        "lk-2eab085c-b0dd-4224-921e-5f177ab0b614"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins RSZ guidance with different periods: the temporary partnership solution and the present declaration (until 1 April 2027), Catena (from 1 April 2027) and cleaning registration (since 1 September 2024).",
+          "resolutionNote": "Split into lk-5ece8534-1b73-41a0-90b6-c92fa25ea447, lk-503aa3b4-e817-4846-ab7d-fac9109ed463, lk-ee9636bf-39b0-45c4-ad86-6ae7b5d37beb, lk-2eab085c-b0dd-4224-921e-5f177ab0b614, each with one rule and its own period. Presence registration for cleaning is held by lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87 and Check in and out at work from 1 April 2027 by lk-967f1df8-7ac8-4563-b2f0-690eba381d53.",
+          "resolutionEvidence": [
+            "p-1955a1c739da6f80118266e8",
+            "p-4a3ab7931c8e01bcc510ce21",
+            "p-d18a234b5f012e7a559b194f",
+            "p-6022d6527defab1c947d7bf2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1955a1c739da6f80118266e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a3ab7931c8e01bcc510ce21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d18a234b5f012e7a559b194f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022d6527defab1c947d7bf2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+      "inputSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+      "outputSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-9b8dadc8-09b7-4df5-87a3-c5e812a76875",
+        "lk-025aa8d6-8153-4d7d-9dfd-ec00aed47f3b"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins two agreements with different periods: 183590 (1 January 2023 to 31 December 2024) and 183589 (from 1 January 2024, replaced from 1 January 2026).",
+          "resolutionNote": "Split into lk-9b8dadc8-09b7-4df5-87a3-c5e812a76875, lk-025aa8d6-8153-4d7d-9dfd-ec00aed47f3b, each with one rule and its own period.",
+          "resolutionEvidence": ["p-75072585d51f96525ed93e55", "p-97c22ac8b0fdcb6374cbc68c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75072585d51f96525ed93e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97c22ac8b0fdcb6374cbc68c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-74a993af-cb6c-414c-9b0d-39fcbb96a03c",
+      "inputSha256": "5997c427741b8e7a2c77819e5866bb07e768132c273dae4b71253bd66181e45f",
+      "outputSha256": "5997c427741b8e7a2c77819e5866bb07e768132c273dae4b71253bd66181e45f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-63c6d09a-539b-4bd8-9a2a-add099d6575c",
+        "lk-03a36d4d-7375-4bf5-8285-e61047eea7a4"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins two agreements with different periods: 198496 (from 1 January 2026, open end) and 198497 (1 April to 31 December 2026).",
+          "resolutionNote": "Split into lk-63c6d09a-539b-4bd8-9a2a-add099d6575c, lk-03a36d4d-7375-4bf5-8285-e61047eea7a4, each with one rule and its own period.",
+          "resolutionEvidence": [
+            "p-83cc8f26ed3a0eb4a76c103f",
+            "p-47f8677e9bf403c017b835b9",
+            "p-d8aa833bce7307c9268be136"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8677e9bf403c017b835b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d4ec94a6-e4ec-4146-9854-c9367832e468",
+      "inputSha256": "692e9482cac34309f8bfc8755f6f54675ff2a39da56f95c170bbcc4392caea21",
+      "outputSha256": "692e9482cac34309f8bfc8755f6f54675ff2a39da56f95c170bbcc4392caea21",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-cc6e9b4d-9b5e-437b-b2cc-6f56b35f339a",
+        "lk-a10072a8-40b0-4b22-b2f0-103714a036ec"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins two agreements with different periods: 199073 (1 January 2026 to 31 December 2027) and 199074 (from 1 January 2026 for an indefinite period).",
+          "resolutionNote": "Split into lk-cc6e9b4d-9b5e-437b-b2cc-6f56b35f339a, lk-a10072a8-40b0-4b22-b2f0-103714a036ec, each with one rule and its own period.",
+          "resolutionEvidence": ["p-97c22ac8b0fdcb6374cbc68c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97c22ac8b0fdcb6374cbc68c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f492871d-6a9e-4376-95d2-131ee1a3cf58",
+      "inputSha256": "8d4fad43260c6abc99646f40b10481c6d617daa60a149b33a2f300c3de8ef79c",
+      "outputSha256": "8d4fad43260c6abc99646f40b10481c6d617daa60a149b33a2f300c3de8ef79c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-106ac531-4d5f-4e2d-8e25-9d2ad005d7a6",
+        "lk-1432d764-b871-4951-bc0c-cfbbad39655a",
+        "lk-fbaf06b9-8d18-4f0c-8c5a-999a575ee15d",
+        "lk-8508781a-ca0b-4a1d-9279-f8850fd6a3f3",
+        "lk-b6c4c059-f1b8-479f-add6-077d05fbe67c",
+        "lk-61c3cedb-5334-49ef-b6d4-6223e6204843"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins tax rules with different periods: the cap of EUR 12,000 (income year 2024 only), the worker scope and the power of the King (until 30 June 2026), and the 28 per cent and art. 171/1 (no end date). It presents the replaced cap as current.",
+          "resolutionNote": "Split into lk-106ac531-4d5f-4e2d-8e25-9d2ad005d7a6, lk-1432d764-b871-4951-bc0c-cfbbad39655a, lk-fbaf06b9-8d18-4f0c-8c5a-999a575ee15d, lk-8508781a-ca0b-4a1d-9279-f8850fd6a3f3, lk-b6c4c059-f1b8-479f-add6-077d05fbe67c, lk-61c3cedb-5334-49ef-b6d4-6223e6204843, each with one rule and its own period.",
+          "resolutionEvidence": [
+            "p-32d6b265e3d95330cc2b1051",
+            "p-ebda1d4317709782a200a747",
+            "p-c0ba53a7668c085e2d24e8d8",
+            "p-081511def08cdb6181f992cf",
+            "p-374b603c6bde4a2fecdec497",
+            "p-79157afd5e9b7db46ba5f6a2",
+            "p-6d63e52d6e4c10e7e1cdb7e3",
+            "p-0b37c0551110c6976e84df86"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32d6b265e3d95330cc2b1051",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebda1d4317709782a200a747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0ba53a7668c085e2d24e8d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-081511def08cdb6181f992cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-374b603c6bde4a2fecdec497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79157afd5e9b7db46ba5f6a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d63e52d6e4c10e7e1cdb7e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b37c0551110c6976e84df86",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-393ac400-786f-40d8-abbf-4265fa07ab7c and validate.history fr-c4274f4a-6f42-4bb2-8630-d437cdf083da",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects the mistakes that independent reviewers reported on these records. Agents working for this improver session checked each finding against the archived legal text; findings without archived support were left alone and are not in this package. Changed text needs independent review."
+}
