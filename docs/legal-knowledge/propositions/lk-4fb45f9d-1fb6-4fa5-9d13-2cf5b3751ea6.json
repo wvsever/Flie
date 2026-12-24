@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-4fb45f9d-1fb6-4fa5-9d13-2cf5b3751ea6",
   "kind": "obligation",
   "title": "VLAREM II art. 5.6.1.1.10, first subparagraph 1°-5° and 8°, and art. 5.6.1.1.11 (storage of flammable liquids, version from 1 January 2025): filling fixed tanks and tank vehicles requires measures against spills and soil and water pollution, a screwed or equivalent hose coupling, supervision by the operator or an appointee able to intervene at once, an overfill system under annex 5.17.7 (an audible warning at 95% heard by the supplier, or automatic shut-off at no more than 98%; for tanks placed before 1 January 2025 an alarm whistle suffices until 31 December 2027), a level-measuring facility, and no filling with another liquid than designed for unless an expert shows suitability; the overfill system is built and checked under annex 5.17.7 and carries an identification plate",
@@ -121,6 +121,7 @@
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); art. 5.6.1.1.10 and 5.6.1.1.11 is shown in its version 'vanaf 2025-01-01'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Section 5.6.1 applies to storage of flammable liquids classified under rubric 6.4 of the classification list (art. 5.6.1.1.1 § 1, older version, read as context); whether a contractor's diesel tank at a depot is classified, and in which class, depends on VLAREM I thresholds not checked here.",
     "Annexes 5.17.2 and 5.17.7 were not read.",
+    "LR5 improvement 2026-12-23: split into lk-06c887cf-b9c5-42a8-a577-8b3863a75cff (1° to 3°), lk-57e864a3-be7a-4044-aa87-54c59134ef8f (4° and 5°), lk-6a9d4a99-4c1b-4195-bad7-ad275d738a2c (8°, with both cumulative conditions) and lk-e460f98a-b51e-4912-bf86-d08ea661c13b (art. 5.6.1.1.11, with the operator's construction-check report); the successors refer to the classification list in annex 1 to VLAREM II instead of 'VLAREM I thresholds'. This record is kept unchanged as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -131,14 +132,15 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "a5dec132df91d9d275f58c84ba0ab733eb254f91ae79e4b825fb1141c6f4518f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: VLAREM II arts. 5.6.1.1.10 and 5.6.1.1.11 (versions from 1 January 2025) were read in full; the filling rules, the 95% warning or 98% shut-off, the alarm-whistle transition until 31 December 2027 and the level gauge are as quoted, and the exemptions for heating-only and class 3 storage concern only point 6°, which is not claimed. Fable added quote e7 for the series-built prototype test and declaration of conformity. It bears on a company with a classified fuel store at a depot."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining independent duties of art. 5.6.1.1.10 (1° to 3° filling operation, 4° and 5° tank equipment, 8° change of liquid) and art. 5.6.1.1.11 (overfill-system construction and documents); a blind Opus initial review (claude-w25-rev-b, package lp-167cfca4ba9a878a51edd93e) and a GPT-6.2 initial review (chatgpt-lr7c-20261220-1725-7e4c) asked for a split and found the 8° exception and the report duty incomplete. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+      "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+      "lk-6a9d4a99-4c1b-4195-bad7-ad275d738a2c",
+      "lk-e460f98a-b51e-4912-bf86-d08ea661c13b"
+    ]
   }
 }

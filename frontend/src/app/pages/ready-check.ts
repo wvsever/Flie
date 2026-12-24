@@ -346,6 +346,31 @@ export class ReadyCheckSection {
       case 'ground-plans-missing':
       case 'ground-region-unknown':
         return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
+      // BC27, ADR 0090: what has no day recorded, and the last day to phone where that is open.
+      case 'pipeline-steps': {
+        const steps = item.steps ?? [];
+        const text = this.i18n.t('ready.code.pipeline-steps', {
+          site: item.site ?? '',
+          date: this.i18n.formatLocalDate(item.plannedOn ?? ''),
+          steps: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+            steps.map((step) => this.i18n.t(`ready.pipeline.${step}`)),
+          ),
+        });
+        const by = steps.includes('confirmation')
+          ? ` ${this.i18n.t('ready.pipeline.by', {
+              date: this.i18n.formatLocalDate(item.confirmBy ?? ''),
+            })}`
+          : '';
+        return `${text}${by} ${this.i18n.t('ready.pipeline.source')}`;
+      }
+      // BC36, ADR 0031 amendment: advice with its source, only where the company asked for it.
+      case 'chain-check':
+        return this.i18n.t('ready.code.chain-check', {
+          name: item.label ?? '',
+          parts: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+            (item.parts ?? []).map((part) => this.i18n.t(`ready.chain.${part}`)),
+          ),
+        });
       case 'safety-missing':
         return this.i18n.t('ready.code.safety-missing', {
           site: item.site ?? '',
@@ -431,12 +456,15 @@ export class ReadyCheckSection {
 
   protected link(item: ReadyItem): string {
     if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
+    // The chain of companies is on the Sites page, under its project.
+    if (item.code === 'chain-check') return '/sites';
     if (item.subject === 'site') return `/sites/${item.id}`;
     return item.code === 'no-engagement' ? '/workers' : '/dossier';
   }
 
   protected linkKey(item: ReadyItem): MessageKey {
     if (item.subject === 'order') return 'ready.openGroundWorks';
+    if (item.code === 'chain-check') return 'ready.openChain';
     if (item.subject === 'site') return 'ready.openSite';
     return item.code === 'no-engagement' ? 'ready.openWorkers' : 'ready.openDossier';
   }

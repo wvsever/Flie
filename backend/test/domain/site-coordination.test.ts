@@ -33,6 +33,41 @@ describe('readCoordinationFacts', () => {
     expect(read.ok && read.facts.riskActivities).toEqual(['drowning', 'explosives']);
   });
 
+  it('keeps the planned days of the activities the site has, in the decree order', () => {
+    const both = readCoordinationFacts({
+      riskActivities: ['explosives', 'drowning'],
+      riskActivityDays: { explosives: 2, drowning: 3, diving: 9 },
+    });
+    expect(both.ok && JSON.stringify(both.facts.riskActivityDays)).toBe(
+      '{"drowning":3,"explosives":2}',
+    );
+    if (!both.ok) throw new Error('expected facts');
+    // An activity taken off the site takes its days along; the other's stay.
+    const one = readCoordinationFacts({ riskActivities: ['explosives'] }, both.facts);
+    expect(one.ok && one.facts.riskActivityDays).toEqual({ explosives: 2 });
+    const none = readCoordinationFacts({ riskActivities: [] }, both.facts);
+    expect(none.ok && none.facts.riskActivityDays).toBeNull();
+    expect(sameFacts(both.facts, { ...both.facts, riskActivityDays: { drowning: 3 } })).toBe(false);
+  });
+
+  it('refuses days that are no whole number from 1 to 3650 or name an unknown activity', () => {
+    const cases: [unknown, string][] = [
+      [{ diving: 0 }, 'range'],
+      [{ diving: 1.5 }, 'range'],
+      [{ diving: 3651 }, 'range'],
+      [{ diving: '4' }, 'range'],
+      [{ roofing: 4 }, 'unknown-activity'],
+      [[4], 'unknown-activity'],
+      [4, 'unknown-activity'],
+    ];
+    for (const [riskActivityDays, reason] of cases)
+      expect(readCoordinationFacts({ riskActivities: ['diving'], riskActivityDays })).toEqual({
+        ok: false,
+        field: 'riskActivityDays',
+        reason,
+      });
+  });
+
   it('names the field of the first problem', () => {
     expect(readCoordinationFacts({ surface: 'big' })).toMatchObject({
       ok: false,

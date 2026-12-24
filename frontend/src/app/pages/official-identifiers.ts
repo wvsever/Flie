@@ -17,6 +17,7 @@ import type {
 } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { enterpriseNumberLooksValid } from '../shared/enterprise-number';
 import { formatCompanyNumber } from './chain';
 import { placeDraft } from './official-place';
 import { counterpartyNamed, type WithholdingListing } from './withholding-check-rules';
@@ -28,13 +29,6 @@ export function nationalNumberLooksValid(typed: string): boolean {
   const body = Number(digits.slice(0, 9));
   const check = Number(digits.slice(9));
   return 97 - (body % 97) === check || 97 - ((2_000_000_000 + body) % 97) === check;
-}
-
-export function enterpriseNumberLooksValid(typed: string): boolean {
-  const digits = typed.replace(/[\s.\-/]/g, '');
-  return (
-    /^[01]\d{9}$/.test(digits) && 97 - (Number(digits.slice(0, 8)) % 97) === Number(digits.slice(8))
-  );
 }
 
 const REFUSALS: Readonly<Record<string, MessageKey>> = {

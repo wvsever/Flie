@@ -78,6 +78,8 @@ The agent recommends option 4 with the penalty left out. Each part is one advice
 - **Tests.** Rules (`ready-check-rules.spec.ts`, `ground-works-notes.spec.ts`), the check's screen (`ready-check.spec.ts`), API (`ready-check-api.test.ts`, `ground-works-api.test.ts`) and browser (`tests/e2e/ground-works.spec.ts`); results in [EV-377ea40a-f1b0-427b-94b6-542d278b83c4](../test-and-release-evidence-details.md#ev-377ea40a-f1b0-427b-94b6-542d278b83c4). The demo shows (a) at Appartementen Gent tomorrow and (b) at Kantoren Namen ([demo guide](../demo-guide.md)).
 - **Cost.** The day's orders are read with one query on `work_orders.planned_on`, which has no index of its own (the existing indexes lead with the site or the assignee); at a small company's volume a scan is cheap, and an index can be added in a later migration if measurements ask for it.
 
+- **Since 23 December 2026** a company can switch note (a) off under **Settings → Company choices** ([ADR 0090](0090-works-near-pipelines.md)). The transport-pipeline records and the gas text are built there too.
+
 ## Consequences
 
 - The office sees the commonest KLIP gap the day before and on the day, and a Walloon finding carries its 24-hour duty, without Flie claiming a validated rule or deciding an exemption.

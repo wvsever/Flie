@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5eb64146-ae50-4668-8dc3-f6dac509f450",
   "kind": "exception",
   "title": "VLAREM II arts. 6.5.7.1 and 6.5.7.2 (private heating-oil storage, versions from 1 January 2025): tanks first filled before 1 August 1995 are existing tanks, to which the chapter's prohibition and distance rules and construction and installation methods do not apply, but a replacement tank must meet the chapter except for the prohibition and distance rules; installations with underground tanks put into use before 1 January 2025 keep the date of their next control, after which the five-yearly periodicity of art. 6.5.5.1 applies",
@@ -111,6 +111,7 @@
     "Chapter 6.5 (part 6, rules for installations that are not classified) applies to private storage installations whose fuel-oil tank holds less than 5,000 kg and serves to heat a building used mainly as a dwelling (art. 6.5.1.1); it is the regime most relevant to heating installers and renovation contractors. Whether an installation falls under chapter 6.5 or a classified regime was not verified for any case.",
     "Extraction anomaly: the passage p-fd31c82a7a5c35d1e4e534e7 is mechanically labelled art. 6.5.7.2 but continues with the start of annex 5.17.2; only the article sentences are used here. The same passage is cited by lk-deb5acad-1ee4-4256-906a-17370f0b9c32 and lk-ef7779ee-54ba-43bc-9d7b-71ab67dc9d42 for annex 5.17.2.",
     "For renovation work, the replacement rule matters: a new tank for an old installation must meet current chapter 6.5 rules.",
+    "LR5 improvement 2026-12-23: split into lk-48513488-4ec0-419b-862a-f3289e0ec0b7 (art. 6.5.7.1) and lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96 (art. 6.5.7.2) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-c639aee8c61ef8a99578eb2d); this record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -127,14 +128,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "a47b5dd347003d212101316a21aced6dba420f0d391ea60980cf7124ee59c721",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Chapter 6.5 rules for existing heating-oil tanks are supported; added the passage for the five-yearly check."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two independent transitional rules of chapter 6.5 (art. 6.5.7.1 existing tanks and replacement; art. 6.5.7.2 retained control date and periodicity); two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-c639aee8c61ef8a99578eb2d) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-48513488-4ec0-419b-862a-f3289e0ec0b7",
+      "lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96"
+    ]
   }
 }

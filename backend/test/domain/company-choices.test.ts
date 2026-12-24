@@ -28,10 +28,86 @@ describe('company choices', () => {
       workerTrips: false,
       workerMaterials: false,
       workerSignature: false,
+      workerFirstAid: false,
+      workerDeliveries: false,
+      workerVehiclePapers: false,
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      diaryTemperature: false,
+      mobilityCount: false,
+      regionalDust: true,
+      regionalDewatering: false,
+      // Accepted by the owner on 16 December 2026; a company may switch it off.
+      groundPlansNote: true,
+      equipmentRegister: false,
+      accidentLog: false,
+      accidentYears: 10,
+      weatherListActivity: null,
+      limosaSeen: false,
+      weatherAbsences: false,
+      regionalWalloonSoil: false,
+      regionalBrusselsSoil: false,
+      regionalFlemishSoil: false,
+      regionalFlemishCrusher: false,
+      regionalGasProof: false,
+      federalAsbestos: false,
+      federalElectricalCheck: false,
+      regionalBrusselsWaste: false,
+      regionalEnergyPapers: false,
+      chainCheck: false,
     });
+  });
+
+  it('keeps the current diary tick list when a body leaves the choice out', () => {
+    const on = { ...DEFAULT_CHOICES, diaryTemperature: true };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['diaryTemperature'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    expect(readChoiceValues({ ...older, diaryTemperature: 1 })).toEqual({
+      ok: false,
+      field: 'diaryTemperature',
+    });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['diaryTemperature']);
+  });
+
+  it('keeps the choice about the note on plans when a body leaves it out', () => {
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['groundPlansNote'];
+    const off = { ...DEFAULT_CHOICES, groundPlansNote: false };
+    expect(readChoiceValues(older, off)).toEqual({ ok: true, values: off });
+    expect(readChoiceValues({ ...older, groundPlansNote: 0 })).toEqual({
+      ok: false,
+      field: 'groundPlansNote',
+    });
+    expect(changedCards(DEFAULT_CHOICES, off)).toEqual(['groundPlansNote']);
+  });
+
+  it('keeps the accident log and its years when a body leaves them out, as one card', () => {
+    const on = { ...DEFAULT_CHOICES, accidentLog: true, accidentYears: 12 };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['accidentLog'];
+    delete older['accidentYears'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    for (const [field, value] of [
+      ['accidentLog', 'yes'],
+      ['accidentYears', 0],
+      ['accidentYears', 31],
+    ] as const)
+      expect(readChoiceValues({ ...older, [field]: value })).toEqual({ ok: false, field });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['accidentLog']);
+  });
+
+  it('keeps the equipment register as it is when a body leaves the choice out', () => {
+    const on = { ...DEFAULT_CHOICES, equipmentRegister: true };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['equipmentRegister'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    expect(readChoiceValues({ ...older, equipmentRegister: 1 })).toEqual({
+      ok: false,
+      field: 'equipmentRegister',
+    });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['equipmentRegister']);
   });
 
   it('keeps the current worker-screen choices when a body leaves them out, as one card', () => {
@@ -54,6 +130,7 @@ describe('company choices', () => {
       trips: false,
       materials: false,
       signature: true,
+      deliveries: false,
     });
   });
 
@@ -126,6 +203,7 @@ describe('company choices', () => {
       ['economicNoticeCount', 'saturdays'],
       ['economicNoticeCount', 1],
       ['economicNoticeAdvice', 'Jan Peeters'],
+      ['weatherListActivity', 'maybe'],
     ] as const)
       expect(
         readChoiceValues({ ...body, economicNoticeCount: 'weekdays', [field]: value }),
