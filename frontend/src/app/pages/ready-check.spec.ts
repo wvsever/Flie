@@ -369,6 +369,8 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
       'Not decided Ben (synthetic): planned on a site outside Belgium (Netherlands), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country. Open the dossier',
     ]);
     expect(text()).toContain('Outside Belgium: Breda works.');
+    expect(text()).toContain('declare the posting before the work starts');
+    expect(text()).toContain('more than four weeks in a row');
     expect(text()).not.toContain('declaration of works recorded');
     // ADR 0048 amendment of 7 December 2026: the months abroad, against art. 12's 24 months.
     expect(text()).toContain('Months on sites abroad');

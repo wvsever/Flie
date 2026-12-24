@@ -156,6 +156,33 @@ describe('student contracts (BC90)', () => {
   });
 });
 
+describe('the risk talk of a student (BC90)', () => {
+  it('does not accept a talk held after the first day for a later Saturday', () => {
+    const read = (riskTalkOn: string): StudentPlan => ({
+      enabled: true,
+      students: [
+        {
+          workerId: LEE,
+          engagementId: LEE,
+          startsOn: '2027-07-01',
+          endsOn: null,
+          firstDay: '2027-07-03',
+          contractSignedOn: '2027-07-01',
+          chairLetterOn: '2027-06-20',
+          riskTalkOn,
+        },
+      ],
+      basicSafety: [{ workerId: LEE, obtainedOn: '2026-05-01', validUntil: null }],
+      unemploymentDays: [],
+    });
+    const later = [{ workerId: LEE, date: '2027-07-10' }];
+    expect(studentNotes(read('2027-07-03'), later)).toEqual([]);
+    expect(studentNotes(read('2027-07-07'), later).map(({ kind }) => kind)).toEqual([
+      'saturday-risk-talk',
+    ]);
+  });
+});
+
 describe('written requests (BC91)', () => {
   const dates = (over: Partial<DatedRequest>) =>
     requestDates({
@@ -190,9 +217,9 @@ describe('written requests (BC91)', () => {
     ]);
   });
 
-  it('shows the day for a dismissal only once an adviser confirmed the rule', () => {
+  it('shows the day for a dismissal before an adviser confirmed the rule', () => {
     const letter = { kind: 'dismissal-reasons', madeOn: '2027-03-25', size: null } as const;
-    expect(dates(letter)).toEqual([]);
+    expect(dates(letter)).toEqual(['dismissal 2027-05-30']);
     // Thursday; Friday and Saturday count, Easter Monday 29 March does not.
     expect(thirdWorkingDay('2027-03-25')).toBe('2027-03-30');
     expect(thirdWorkingDay('2027-12-31')).toBe('2028-01-05');
@@ -207,7 +234,9 @@ describe('written requests (BC91)', () => {
       adviserConfirmed: false,
     } as const;
     expect(firstRequestDate([{ ...request, madeOn: '2027-04-01' }, request])).toBe('2027-04-10');
-    expect(firstRequestDate([{ ...request, kind: 'dismissal-reasons' }])).toBeNull();
+    // The term of a dismissal letter runs whether or not somebody asked an adviser.
+    expect(firstRequestDate([{ ...request, kind: 'dismissal-reasons' }])).toBe('2027-05-13');
+    expect(firstRequestDate([])).toBeNull();
     expect(requestOpen({ answeredOn: null, alreadyGiven: true })).toBe(false);
   });
 });

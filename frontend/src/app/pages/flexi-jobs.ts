@@ -216,6 +216,9 @@ interface TimeRecord {
               {{ i18n.t(sectorEnded() ? 'flexiJobs.ended' : 'flexiJobs.sector') }}
             </li>
             <li>{{ i18n.t('flexiJobs.know.record') }}</li>
+            @if (!sectorEnded()) {
+              <li>{{ i18n.t('flexiJobs.know.sector') }}</li>
+            }
             <li>{{ i18n.t('flexiJobs.know.person') }}</li>
           </ul>
         </section>

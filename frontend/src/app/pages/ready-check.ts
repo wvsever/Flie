@@ -197,6 +197,10 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
             <p class="small">
               {{ i18n.t('ready.abroad', { names: (check.abroadSites ?? []).join(', ') }) }}
             </p>
+            <ul class="small notes">
+              <li>{{ i18n.t('ready.abroad.host') }}</li>
+              <li>{{ i18n.t('ready.abroad.document') }}</li>
+            </ul>
           }
           @if (check.abroadMonths?.length) {
             <p class="small">

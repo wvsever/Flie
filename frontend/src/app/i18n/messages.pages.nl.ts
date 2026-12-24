@@ -2061,14 +2061,20 @@ export const pagesNl: PageMessages = {
   'wageNotices.receivedReference': 'Ontvangen op {day}, kenmerk {reference}.',
   'wageNotices.from': 'Volgens de kennisgeving begint de hoofdelijke aansprakelijkheid op {day}.',
   'wageNotices.starts':
-    'De hoofdelijke aansprakelijkheid begint na 14 werkdagen: op {earliest} als zaterdag meetelt, op {latest} als dat niet zo is. De gelezen wet zegt niet welke; hou je aan de eerste.',
+    'Werkt het verder in de keten voor jou, dan begint de hoofdelijke aansprakelijkheid na 14 werkdagen: op {earliest} als zaterdag meetelt, op {latest} als dat niet zo is. De gelezen wet zegt niet welke; hou je aan de eerste.',
   'wageNotices.longest':
     'Ze duurt hoogstens één jaar, dus uiterlijk tot {day}. De kennisgeving vermeldt de juiste periode.',
+  'wageNotices.directRule':
+    'Heeft jouw bedrijf dit bedrijf zelf ingeschakeld, dan geldt een andere regel. Zonder een door beide ondertekende verklaring over het verschuldigd loon kan je nu al aansprakelijk zijn voor het loon voor jouw werken. Met die verklaring kan je aansprakelijk zijn voor werk vanaf 14 werkdagen nadat je wist van het onbetaalde loon; de kennisgeving bewijst dat je het weet. Deze regel noemt geen grens van één jaar.',
   'wageNotices.until': 'Volgens de kennisgeving eindigt ze op {day}.',
   'wageNotices.adviserBefore':
     'Praat met je adviseur vóór {day}, en voor je iets betaalt, inhoudt of een contract stopzet.',
   'wageNotices.adviserNow':
     'Die dag is bereikt. Praat met je adviseur voor je iets betaalt, inhoudt of een contract stopzet.',
+  'wageNotices.adviserDirect':
+    'Praat nu met je adviseur, voor je iets betaalt, inhoudt of een contract stopzet.',
+  'wageNotices.demand':
+    'Vraagt een werknemer of de inspectie je met een aangetekende brief te betalen, reageer dan meteen: vanaf de vijfde werkdag na de verzending loopt er rente.',
   'wageNotices.toPost': 'Hang een kopie van de kennisgeving uit waar de werken gebeuren.',
   'wageNotices.posted': 'Kopie uitgehangen op {day}.',
   'wageNotices.projects': 'Projecten waar het genoteerd staat',
@@ -2090,7 +2096,7 @@ export const pagesNl: PageMessages = {
   'wageNotices.named':
     'Staat je eigen bedrijf in een kennisgeving? Hang dan een kopie uit op elke plaats waar je werknemers werken.',
   'wageNotices.source':
-    'Loonbeschermingswet van 12 april 1965, art. 35/1 tot 35/6; Sociaal Strafwetboek, art. 49/1. Geen specialist heeft dit nagekeken. Flie beslist niet of je bedrijf aansprakelijk is, betaalt niets en stopt geen contract.',
+    'Loonbeschermingswet van 12 april 1965, art. 35/1 tot 35/6/4; Sociaal Strafwetboek, art. 49/1 en 49/3. Geen specialist heeft dit nagekeken. Flie beslist niet of je bedrijf aansprakelijk is, betaalt niets en stopt geen contract.',
   'publicContract.source':
     'Koninklijk besluit van 14 januari 2013, art. 25, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Kalenderdagen: ga na of een termijn die op een weekend of feestdag eindigt, doorloopt. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
   'publicContract.noGuarantee': 'Geen borgtocht vastgelegd.',
@@ -2183,7 +2189,7 @@ export const pagesNl: PageMessages = {
   'publicChain.print': 'Lijst van onderaannemers afdrukken',
   'publicChain.noSubcontractors': 'Geen onderaannemers in de keten van bedrijven van dit project.',
   'publicChain.source':
-    'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Geen specialist heeft dit nagekeken.',
+    'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Flie kijkt naar de erkenningen die vandaag gelden; wat telt, is de dag waarop de opdracht gesloten wordt. Voor een tijdelijke maatschap geldt een eigen regel (wet, art. 11). Geen specialist heeft dit nagekeken.',
   'publicChain.together':
     'Werken tegelijk: klasse {held} laat {max} zonder btw toe. De vastgelegde contractwaarden van uw actieve projecten zijn samen {total} ({count} geteld).',
   'publicChain.together.withoutValue': 'Actieve projecten zonder vastgelegde waarde: {count}.',
@@ -2220,7 +2226,7 @@ export const pagesNl: PageMessages = {
   'publicChain.class.older':
     'Flie kent alleen de klassebedragen vanaf 1 juni 2024. Kijk de klasse voor deze oudere opdracht zelf na.',
   'publicChain.class.below':
-    'Geen erkenning nodig in {category} tot een geraamde waarde van {amount}.',
+    'Geen erkenning nodig in {category} tot een geraamde waarde van {amount}. Enkele voorwaarden gelden toch bij het sluiten van de opdracht, zoals geen uitsluiting en geen onbetaalde sociale of fiscale schulden (wet van 20 maart 1991, art. 3).',
   'publicChain.class.covered':
     'Klasse {needed} of hoger nodig in {category} voor {amount}; vastgelegd: klasse {held}.',
   'publicChain.class.not-covered':
@@ -2296,10 +2302,10 @@ export const pagesNl: PageMessages = {
   'chain.statement.edit': 'Dagen wijzigen',
   'chain.statement.editFor': 'Dagen wijzigen voor {name}',
   'chain.statement.hint':
-    'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
+    'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt of zal tewerkstellen, en zelf niet als zelfstandige werkt zonder verblijfsrecht. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
   'chainWages.title': 'Verklaring over het verschuldigd loon: {count} van {total} niet genoteerd',
   'chainWages.intro':
-    'Bij bouwwerken kan je bedrijf aangesproken worden voor het loon dat een bedrijf dat je inschakelde aan zijn werknemers verschuldigd is voor jouw werken. Een schriftelijke verklaring die jullie allebei ondertekenden, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt.',
+    'Bij bouwwerken kan je bedrijf aangesproken worden voor het loon dat een bedrijf dat je inschakelde aan zijn werknemers verschuldigd is voor jouw werken. Een schriftelijke verklaring die jullie allebei ondertekenden, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt. Schakelt het bedrijf dat je inschakelde zelf nog anderen in, vraag dan je adviseur welke regel voor jou geldt.',
   'chainWages.none': 'geen ondertekende verklaring genoteerd.',
   'chainWages.signed': 'ondertekend op {date}.',
   'chainWages.signedKept': 'ondertekend op {date}, bewaard als {reference}.',
@@ -2311,6 +2317,8 @@ export const pagesNl: PageMessages = {
   'chainWages.openFor': 'Verklaring om te ondertekenen met {name}',
   'chainWages.limit':
     'De verklaring dekt niet alles. Zodra je bedrijf weet dat het loon niet volledig betaald wordt, kan het aangesproken worden voor werk vanaf 14 werkdagen later. Flie beslist niet of jouw werken onder deze regel vallen, en weet niets van onbetaald loon.',
+  'chainWages.illegal':
+    'Overal in België kan een aannemer ook aangesproken worden voor loon dat zijn rechtstreekse onderaannemer verschuldigd is, tenzij die onderaannemer schriftelijk bevestigde dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt en zal tewerkstellen. Dat is een andere verklaring dan deze, en ze beschermt je niet meer zodra je weet dat ze niet klopt (zelfde wet, art. 35/9 tot 35/11). Vraag je adviseur hoe dit voor jouw keten geldt.',
   'chainWages.source':
     'Wet van 12 april 1965 betreffende de bescherming van het loon, art. 35/6/1 tot 35/6/3. Niet nagekeken door een specialist.',
   'chain.request.open': 'Brief om ze op te vragen',
@@ -3158,6 +3166,12 @@ export const pagesNl: PageMessages = {
   'agency.noEmployers':
     'Er zijn nog geen andere werkgevers. Voeg het uitzendkantoor toe onder Medewerkers.',
   'agency.limits': 'Voor je uitzendkrachten vraagt',
+  'agency.limits.cases':
+    'In de bouw mag uitzendarbeid maar in drie gevallen: om een vaste arbeider te vervangen die arbeidsongeschikt is, bij een tijdelijke vermeerdering van werk en voor een vacature (cao PC 124 van 4 december 2014, art. 3).',
+  'agency.limits.union':
+    'Betrek eerst de vakbondsafvaardiging. Bij een vermeerdering van werk moet de meerderheid ervan toestemmen, voor een vacature wordt ze geïnformeerd en geraadpleegd, bij een vervanging geïnformeerd. Is er geen afvaardiging, dan meldt het uitzendbureau een vermeerdering van werk aan het sociaal fonds van de uitzendarbeid (cao, art. 4 tot 6).',
+  'agency.limits.agency':
+    'Werk alleen met een uitzendbureau dat voor de bouw erkend is, en alleen als voor je onderneming geen inhoudingsplicht geldt (cao, art. 7 en 8).',
   'agency.limits.unemployment':
     'Bij tijdelijke werkloosheid door gebrek aan werk of slecht weer mogen uitzendkrachten het werk niet doen dat je tijdelijk werkloze arbeiders normaal doen (wet van 24 juli 1987, art. 1, § 2, 1°; cao PC 124 van 4 december 2014, art. 12).',
   'agency.limits.dismissal':
@@ -3168,6 +3182,8 @@ export const pagesNl: PageMessages = {
     'Een contract voor één dag is niet toegestaan. Bij een tijdelijke vermeerdering van werk mag een uitzendkracht hoogstens 6 maanden blijven, en een onderneming met meer dan 10 arbeiders mag hoogstens 10% van de werkbare mandagen van vorig jaar gebruiken (cao, art. 10 en 11).',
   'agency.limits.user':
     'Zolang een uitzendkracht bij je werkt, staat je onderneming in voor de arbeidsregels op de werkplek, zoals arbeidsduur, feestdagen en arbeidsreglement (wet van 24 juli 1987, art. 19).',
+  'agency.limits.sanction':
+    'Worden deze regels niet gevolgd, dan kan de uitzendkracht gelden als vast in dienst bij je onderneming, en mag je onderneming 12 maanden geen uitzendarbeid gebruiken (cao, art. 15).',
   'agency.limits.source':
     'Herinneringen voor de bouw (PC 124), geen controles: Flie houdt niet bij waarom je een uitzendkracht vraagt. Of de cao na 2015 is gewijzigd, is niet nagegaan. Niet gevalideerd door een specialist.',
   'agency.notes':
@@ -3761,6 +3777,8 @@ export const pagesNl: PageMessages = {
     'Ontvangers die die dag voor een andere onderneming werken: {count} ({employers}). Geen overeenkomst in de ketting van het project van deze werf waarbij uw onderneming partij is, vermeldt dat ze de instructies bepaalt die u hun mag geven. Instructies aan werknemers van een andere werkgever mogen alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Een beheerder kan de clausule vastleggen in de ketting van het project onder Werven. U kunt het bericht toch versturen; Flie beslist niets, en dit is niet door een specialist nagekeken.',
   'crewMessages.translateHint':
     'Typ of plak elke versie zelf, of laat ze nakijken door iemand die de taal spreekt. Heeft deze browser een ingebouwde vertaler, dan kan die op dit toestel een versie voorstellen; lees en verbeter ze voor je verstuurt. Een verstuurd bericht kan niet meer veranderen.',
+  'crewMessages.dutch':
+    'Heeft je bedrijf een exploitatiezetel in het Nederlandse taalgebied? Dan moeten schriftelijke instructies aan het personeel in het Nederlands zijn (Vlaams decreet van 19 juli 1973, art. 2, 4 en 5): voeg een Nederlandse versie toe naast die welke je ploeg leest. Vraag het je adviseur voor Brussel, Wallonië en gemeenten met een bijzondere taalregeling.',
   'crewMessages.duplicateLanguage': 'Elke taal kan maar één versie hebben.',
   'crewMessages.emptyTranslation': 'Vul elke versie in, of verwijder de lege.',
   'crewMessages.askConfirmation': 'Vraag iedereen te bevestigen dat ze het lazen',
@@ -4939,6 +4957,10 @@ export const pagesNl: PageMessages = {
     'Gepland op {site}: {days} dagen, van {from} tot {to}; de keten van bedrijven die voor het project is ingevuld, bevat uw bedrijf niet.',
   'planLending.hint':
     'Eigen werknemers ter beschikking stellen van een ander bedrijf vraagt vooraf de toestemming van de door de Koning aangewezen ambtenaar of, in twee beperkte gevallen, een verwittiging door de gebruiker minstens 24 uur vooraf, en een geschrift dat vóór de terbeschikkingstelling is ondertekend (wet van 24 juli 1987, art. 32). Werkt uw bedrijf op dit project, voeg het dan toe aan de keten; wordt de werknemer ter beschikking gesteld, noteer dat dan. Flie beslist niets, meldt niets en blokkeert de planning nooit; dit is niet door een specialist nagekeken.',
+  'planLending.sector':
+    'In de bouw (PC 124) voegt de bindende sectorcao van 12 juni 2014 voorwaarden toe. Het kan alleen tussen bedrijven van PC 124 waarvoor geen inhoudingsplicht geldt, alleen bij een tijdelijke toename van werk of voor technische bijstand, en hoogstens drie maanden. De aanvraag loopt via de plaatselijke werkgeversorganisatie, met het model van de cao, dat ook de werknemer en de vakbondsafvaardiging van de gebruiker ondertekenen (is er geen: de lokale vakbonden). Beginnen kan pas na de toestemming van de arbeidsinspectie (art. 4 tot 6 en 10 tot 13). Vraag de inspectie of de verwittiging 24 uur vooraf in de bouw nog volstaat. De werknemer mag niet minder krijgen dan wie bij de gebruiker hetzelfde werk doet, en ook de gebruiker staat in voor het loon (wet, art. 32, § 4). Worden de regels niet gevolgd, dan kan de werknemer gelden als vast in dienst bij de gebruiker en staan beide bedrijven in voor het loon (wet, art. 31, § 3 en § 4).',
+  'planLending.long':
+    'Dit is langer dan drie maanden, het maximum van de bouwcao van 12 juni 2014 (art. 6). Vraag het uw adviseur voor u doorgaat.',
   'planLending.answered':
     'Beantwoord: een notitie over terbeschikkingstelling dekt elke geplande dag.',
   'planLending.partly':
@@ -5303,7 +5325,7 @@ export const pagesNl: PageMessages = {
   'ready.code.sheet-unknown':
     'uitzendkracht: geen werkpostfiche ingevuld, en of gezondheidstoezicht op de werkpost van toepassing is, is niet ingevuld. De gebruiker stelt een werkpostfiche op voor elke uitzendkracht op een werkpost of functie waarvoor gezondheidstoezicht verplicht is (codex art. X.2-3, § 2); welke werkposten dat zijn, volgt uit je risicoanalyse. Vraag het aan het uitzendbureau of je preventieadviseur en vul de fiche dan hieronder in; Flie beslist het niet.',
   'ready.code.sheet-due':
-    'uitzendkracht: gezondheidstoezicht geldt voor de werkpost en er is geen nummer van de werkpostfiche geregistreerd. De gebruiker stelt de fiche op voor het werk begint (Codex art. X.2-3, § 2); registreer het nummer hieronder. Planning en tijdregistratie gaan door zonder.',
+    'uitzendkracht: gezondheidstoezicht geldt voor de werkpost en er is geen nummer van de werkpostfiche geregistreerd. De gebruiker stelt de fiche op voor het werk begint (Codex art. X.2-3, § 2); registreer het nummer hieronder. Zonder fiche mag de uitzendkracht niet werken op die werkpost, en ook niet op een andere met andere risico’s (art. X.2-17 en X.2-18). De gebruiker kijkt ook na of de uitzendkracht medisch geschikt is verklaard voor de werkpost (art. X.2-10). Flie blokkeert de planning niet.',
   'ready.code.health-surveillance-unknown':
     'uitzendkracht: of gezondheidstoezicht van toepassing is, staat op onbekend. Vraag het aan het uitzendbureau of je preventieadviseur; Flie beslist het niet.',
   'welcome.title': 'Onthaal van nieuwe werknemers',
@@ -5357,6 +5379,10 @@ export const pagesNl: PageMessages = {
     'voor deze werf zijn twee of meer aannemers ingevuld, dus lijkt een veiligheidscoördinator-verwezenlijking nodig voor de werken beginnen (art. 4undecies en 16), en er is geen aanstelling ingevuld. Vul de aanstelling in op de werfpagina.',
   'ready.abroad':
     'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus voor deze werven worden er geen getoond, en Flie controleert geen regel van het land waar het werk gebeurt.',
+  'ready.abroad.host':
+    'Dat land kan vragen dat je bedrijf de detachering meldt voor het werk begint, daar documenten klaarhoudt en een contactpersoon aanduidt (Richtlijn 2014/67/EU, art. 9). Vraag het aan de overheid van dat land. Een A1 regelt dit niet.',
+  'ready.abroad.document':
+    'Werkt iemand langer dan vier opeenvolgende weken in het buitenland? Geef die werknemer dan voor het vertrek een document met onder meer het land, de duur, de munt van het loon en de terugkeer (wet van 7 oktober 2022, art. 6). Voor een detachering binnen de EU zijn er meer gegevens nodig.',
   'ready.months.title': 'Maanden op werven in het buitenland',
   'ready.months.line':
     '{name} in {country}: maanden met een geplande of gewerkte dag daar sinds {from}: {count} (nog te komen: {ahead}).',
@@ -5372,7 +5398,7 @@ export const pagesNl: PageMessages = {
   'ready.replace.rule':
     'Gaat het om een vervanging, vraag het dan aan je sociaal secretariaat of adviseur voor het werk begint: volgens art. 12 van Verordening (EG) nr. 883/2004, zoals het geldt voor detacheringen die voor 2 november 2028 beginnen, blijft een werknemer die een andere gedetacheerde persoon vervangt niet onder de sociale zekerheid van het uitzendende land. De planning zegt niet wie wie vervangt; Flie vergelijkt alleen deze dagen en beslist niets. Niet nagekeken door een specialist.',
   'ready.a1.request':
-    'Een werkgever vraagt een A1-attest aan bij de RSZ via de eigen dienst van de RSZ, met een beveiligde aanmelding. Flie vraagt niets aan.',
+    'Een werkgever vraagt een A1-attest aan bij de RSZ via de eigen dienst van de RSZ, met een beveiligde aanmelding. Flie vraagt niets aan. Doe het zo mogelijk voor het werk begint (Verordening (EG) nr. 987/2009, art. 15). Kijk ook na of een genoteerd A1 dit land dekt: dat ziet Flie niet.',
   'ready.a1.link': 'RSZ: werken in het buitenland',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Aankopen',
@@ -6352,7 +6378,7 @@ export const pagesNl: PageMessages = {
   'withholdingProposal.note.before-start':
     'Deze inhouding was nog niet begonnen op de dag van de betaling.',
   'withholdingProposal.refusal.advance':
-    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over voorschotten. Vraag het je boekhouder.',
+    'Geen bedrag voorgesteld. De wet vraagt een inhouding bij elke betaling van een deel van de prijs, en een voorschot lijkt daaronder te vallen. Vraag het je boekhouder voor je betaalt.',
   'withholdingProposal.refusal.credit-note':
     'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over creditnota’s. Vraag het je boekhouder.',
   'withholdingProposal.refusal.bad-amount': 'Vul de factuur en de betaling in, zoals 1250,50.',
@@ -10001,15 +10027,17 @@ export const pagesNl: PageMessages = {
     'Uit de uren die in Flie staan. Dit bewijst niet dat het tijdsysteem voldoet aan de flexi-jobwet.',
   'flexiJobs.know': 'Goed om te weten',
   'flexiJobs.sector':
-    'De bouwsector sprak af dat bouwwerk op een werf niet kan met een flexi-job, behalve voor gepensioneerden met een basisveiligheidsopleiding. Dat loopt tot 30 juni 2027. Flie vond geen besluit dat dit voor elk bedrijf bindend maakt.',
+    'De bouwsector sprak af dat bouwwerk op een werf niet kan met een flexi-job, behalve voor gepensioneerden met een basisveiligheidsopleiding. Dat loopt tot 30 juni 2027. De afspraak bindt de leden van de organisaties die ze ondertekenden. Sinds ongeveer 1 december 2026 bindt ze in principe ook de andere bedrijven van PC 124, tenzij een schriftelijk individueel contract ervan afwijkt. Flie vond geen besluit dat dit voor elk bedrijf bindend maakt: vraag het je adviseur als je ervan wil afwijken.',
   'flexiJobs.ended':
     'De sectorcao over flexi-jobs die Flie kent, liep tot 30 juni 2027. Vraag je adviseur wat nu geldt.',
   'flexiJobs.know.record':
-    'De wet vraagt een systeem dat van elke flexi-jobber het juiste begin en einde registreert. Zonder dat wordt voltijds werk vermoed. Vraag je sociaal secretariaat of de tijdregistratie van Flie volstaat.',
+    'De wet vraagt een elektronisch systeem dat van elke flexi-jobber het juiste begin en einde registreert; een lijst op papier volstaat niet. Wordt iemand zonder dat systeem aan het werk aangetroffen, dan wordt voor dat kwartaal voltijds werk vermoed, tenzij je het tegendeel bewijst. Vraag je sociaal secretariaat of de tijdregistratie van Flie volstaat.',
+  'flexiJobs.know.sector':
+    'De sectorcao vraagt ook dat je de vakbondsafvaardiging informeert als die er is, en geeft flexi-jobbers geen maaltijdcheques en geen zegels van de sector (art. 5 tot 7).',
   'flexiJobs.know.person':
     'Het contract, de Dimona-aangifte, het loon en de controle van de andere job doe je zelf.',
   'flexiJobs.source':
-    'Wet van 16 november 2015, art. 6, 12, 24 en 25; wet van 28 juni 2026, art. 5; cao PC 124 van 15 oktober 2026 (202768/CO/124). Niet nagekeken door een specialist.',
+    'Wet van 16 november 2015, art. 6, 12, 24 en 25; wet van 28 juni 2026, art. 5 en 9; wet van 5 december 1968, art. 19 en 26; cao PC 124 van 15 oktober 2026 (202768/CO/124). Niet nagekeken door een specialist.',
   'studentWork.title': 'Studentencontracten',
   'studentWork.intro':
     'Zie of het contract op tijd was, hoeveel aangegeven uren op zijn en wat een zaterdag vraagt.',
@@ -10042,11 +10070,11 @@ export const pagesNl: PageMessages = {
   'studentWork.know.year':
     'Dit telt alleen de uren bij jouw bedrijf. Het attest van de student zelf toont hoeveel van de 650 uren per jaar nog over zijn.',
   'studentWork.know.saturday':
-    'Op zaterdag vraagt de sector een brief aan de voorzitter van het paritair comité en een getekend risicogesprek vóór het eerste werk. Geen zaterdagwerk als er economische werkloosheid is in die week of de week erna.',
+    'Op zaterdag vraagt de sector een brief aan de voorzitter van het paritair comité, met een kopie voor de vakbondsafvaardiging als die er is, en een getekend risicogesprek vóór het allereerste werk van de student. De student volgt de basisveiligheidsopleiding binnen 5 werkdagen; ook het koninklijk besluit van 7 april 2023 over die opleiding geldt. Geen zaterdagwerk als er economische werkloosheid is in die week of de week erna.',
   'studentWork.know.person':
     'Het contract, de Dimona-aangifte, de brief en de controle van het attest doe je zelf. Vul nergens een geboortedatum of school in.',
   'studentWork.source':
-    'Wet van 3 juli 1978, art. 123; koninklijk besluit van 28 november 1969, art. 17bis; cao PC 124 van 11 september 2014, art. 4, 6 en 7. Niet nagekeken door een specialist.',
+    'Wet van 3 juli 1978, art. 123; koninklijk besluit van 28 november 1969, art. 17bis; cao PC 124 van 11 september 2014, art. 4, 6 en 7, en van 26 juni 2023, art. 6 en 7. Niet nagekeken door een specialist.',
   'studentWork.planNote': 'Dit is een hulp. Je kan de planning gewoon publiceren.',
   'studentWork.plan.contract-missing':
     '{name}: geen studentencontract vastgelegd, gepland op {dates}.',
@@ -10055,7 +10083,7 @@ export const pagesNl: PageMessages = {
   'studentWork.plan.saturday-letter':
     '{name}, zaterdag {dates}: geen brief aan de voorzitter van het paritair comité vastgelegd.',
   'studentWork.plan.saturday-risk-talk':
-    '{name}, zaterdag {dates}: geen getekend risicogesprek vastgelegd.',
+    '{name}, zaterdag {dates}: geen getekend risicogesprek van vóór het eerste werk vastgelegd.',
   'studentWork.plan.saturday-safety':
     '{name}, zaterdag {dates}: geen geldige basisveiligheidsopleiding gezien.',
   'studentWork.plan.saturday-unemployment':
@@ -10072,7 +10100,8 @@ export const pagesNl: PageMessages = {
   'workerRequests.receivedOn': 'Ontvangen op',
   'workerRequests.postedOn': 'Aangetekende brief gepost op',
   'workerRequests.size': 'Hoeveel werknemers heeft je bedrijf?',
-  'workerRequests.sizeHint': 'De dag hangt ervan af. Weet je het niet, dan staan beide dagen er.',
+  'workerRequests.sizeHint':
+    'De dag hangt ervan af. Tel voor tijdskrediet de werknemers op 30 juni van het jaar vóór de brief. Weet je het niet, dan staan beide dagen er.',
   'workerRequests.size.unknown': 'Niet bekend',
   'workerRequests.size.up-to-10': '10 of minder',
   'workerRequests.size.11-to-19': '11 tot 19',
@@ -10102,24 +10131,26 @@ export const pagesNl: PageMessages = {
   'workerRequests.rule.predictable-small':
     'Als je minder dan 20 werknemers hebt: twee maanden na ontvangst.',
   'workerRequests.rule.dismissal':
-    'Met een aangetekende brief: twee maanden vanaf de derde werkdag na het posten. Flie telt maandag tot en met zaterdag zonder feestdagen.',
+    'Met een aangetekende brief: twee maanden vanaf de derde werkdag na het posten. Flie telt maandag tot en met zaterdag zonder feestdagen. Wacht niet tot de laatste dag: de telling kan een dag verschillen.',
   'workerRequests.askAdviser':
-    'Vraag nu aan je adviseur of de antwoorddag van cao nr. 109 geldt. Vink het hier aan zodra dat bevestigd is; dan toont Flie de dag.',
+    'Deze dag telt als cao nr. 109 voor deze werknemer geldt. Vraag het nu aan je adviseur en vink het hier aan zodra dat bevestigd is.',
   'workerRequests.know': 'Goed om te weten',
   'workerRequests.know.motive':
     'Vul niet in waarom iemand iets vraagt of waarom iemand is ontslagen. Flie heeft daar geen plaats voor, ook niet voor een scan.',
   'workerRequests.know.credit':
     'Flie toont geen aantal maanden tijdskrediet: de sectorcao daarover eindigt op 31 december 2026 en er is geen latere gevonden.',
+  'workerRequests.know.share':
+    'Neemt meer dan 5% van de werknemers tegelijk tijdskrediet, of geldt een andere grens van de sector of je bedrijf? Dan geldt een volgorde van voorrang, en laat je de werknemers op het einde van de maand weten vanaf welke dag ze kunnen beginnen (cao nr. 103, art. 16 en 20). Voor sommige werknemers van 55 jaar of ouder met een sleutelfunctie kan het begin tot 12 maanden worden uitgesteld, met redenen (art. 15).',
   'workerRequests.know.dismissal':
-    'Niet op tijd antwoorden over een ontslag kan twee weken loon kosten.',
+    'Niet op tijd antwoorden over een ontslag kan twee weken loon kosten. Cao nr. 109 geldt niet voor iedereen: bijvoorbeeld niet voor de eerste zes maanden werk, uitzendarbeid of studentencontracten (art. 2).',
+  'workerRequests.know.agency':
+    'Ook een uitzendkracht kan je bedrijf om voorspelbaarder werk vragen: na zes maanden, en één keer per twaalf maanden (wet van 7 oktober 2022, art. 23).',
   'workerRequests.know.other':
     'Ouderschapsverlof, palliatief verlof en ander zorgverlof hebben eigen regels die Flie niet kent. Vraag het je sociaal secretariaat.',
   'workerRequests.source':
-    'Cao nr. 103, art. 11 en 14 (een oudere gecoördineerde tekst); wet van 7 oktober 2022, art. 23; cao nr. 109, art. 5 tot 7. Niet nagekeken door een specialist.',
+    'Cao nr. 103, art. 11, 14 tot 16 en 20 (een oudere gecoördineerde tekst); wet van 7 oktober 2022, art. 23; cao nr. 109, art. 2 en 5 tot 7. Niet nagekeken door een specialist.',
   'workerRequests.reminder':
     'Schriftelijke vragen van werknemers nog te beantwoorden: {count}. De eerste dag is {date}.',
-  'workerRequests.reminderNoDate':
-    'Schriftelijke vragen van werknemers nog te beantwoorden: {count}. Vraag je adviseur tegen welke dag.',
   'workerRequests.open': 'Open de vragen',
   'choices.flexiJobs.title': 'Flexi-jobbers',
   'choices.flexiJobs.question':
@@ -10620,7 +10651,7 @@ export const pagesNl: PageMessages = {
   'holds.counted':
     'De laatste dag telt vanaf de dag dat je de brief kreeg: vijftien dagen, verschoven naar de volgende werkdag (Gerechtelijk Wetboek, art. 52, 53 en 1452). Voor een aangetekende brief telt misschien een andere eerste dag, dus wees er vroeg bij.',
   'holds.law':
-    'Een bedrijf dat toch betaalt, of te laat of fout verklaart, kan aansprakelijk zijn (Gerechtelijk Wetboek, art. 1451, 1456, 1540 en 1542). De inhoudingen voor RSZ en fiscus op werken blijven verschuldigd. Niet nagekeken door een jurist.',
+    'Een bedrijf dat toch betaalt, of te laat of fout verklaart, kan aansprakelijk zijn (Gerechtelijk Wetboek, art. 1451, 1456, 1540 en 1542). Na een uitvoerend beslag betaal je het geld pas door als de afzender aantoont dat de schuldenaar verwittigd is, ten vroegste twee dagen na de vijftien dagen die op die verwittiging volgen. Verzet de schuldenaar zich, wacht dan en vraag het je adviseur (art. 1543). De inhoudingen voor RSZ, RSVZ en fiscus op werken blijven verschuldigd. Niet nagekeken door een jurist.',
   'holds.badValue': 'Controleer het ondernemingsnummer en het bedrag.',
   'holds.confirmRemove':
     'Deze brief over {name} verwijderen? Dit kan niet ongedaan gemaakt worden.',
@@ -10644,7 +10675,7 @@ export const pagesNl: PageMessages = {
   'holds.doc.earlierLine': '{claimant}, ontvangen {day}, referentie {reference}',
   'holds.doc.noReference': 'geen',
   'holds.doc.check':
-    'Voeg toe wat Flie niet weet: werk dat nog niet gefactureerd is, ingehouden bedragen, voorwaarden en betwistingen. Vermeld de oorzaak van elke schuld.',
+    'Voeg toe wat Flie niet weet: werk dat nog niet gefactureerd is, ingehouden bedragen, voorwaarden en betwistingen. Vermeld de oorzaak van elke schuld. Voeg voor de afzender kopieën van de bewijsstukken toe (Gerechtelijk Wetboek, art. 1453).',
   'holds.doc.cut': 'De lijst is niet volledig: er zijn te veel facturen of betalingen om te tonen.',
   'holds.sheetFailed': 'De facturen of betalingen konden niet gelezen worden. Probeer opnieuw.',
   'holds.warning': 'Er loopt een beslag: betaal niet uit voor je dit nagekeken hebt.',
