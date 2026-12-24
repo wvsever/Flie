@@ -2,9 +2,9 @@
 
 [Back to the proposition index](../../propositions/README.md)
 
-## UNKNOWN (204)
+## UNKNOWN (206)
 
-### No register link (204)
+### No register link (206)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
@@ -93,7 +93,9 @@
 | [lk-78833604-b92c-4bea-bb04-d39e7627f509](../../propositions/lk-78833604-b92c-4bea-bb04-d39e7627f509.json) | Flemish penalties for employing a foreign national without permit or card or outside its… | PROPOSED | ACTIVE |
 | [lk-4507ce66-a324-4708-b30a-779fc487d6cf](../../propositions/lk-4507ce66-a324-4708-b30a-779fc487d6cf.json) | Flemish work authorisation reform of 28 November 2025: in force 1 January 2026… | PROPOSED | ACTIVE |
 | [lk-e5d49643-38d4-4629-a05e-38c0e92e45bb](../../propositions/lk-e5d49643-38d4-4629-a05e-38c0e92e45bb.json) | For up to five years, officials previously competent keep or obtain supervisor, fining or… | PROPOSED | ACTIVE |
-| [lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3](../../propositions/lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3.json) | Foreign Workers Act (Flemish variant): employer needs a prior work permit and the worker… | PROPOSED | ACTIVE |
+| [lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3](../../propositions/lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3.json) | Foreign Workers Act (Flemish variant): employer needs a prior work permit and the worker… | PROPOSED | SPLIT |
+| [lk-85725166-d918-4cf5-b130-1879661daa97](../../propositions/lk-85725166-d918-4cf5-b130-1879661daa97.json) | Foreign Workers Act art. 4 (Flemish variant): an employer who wants to employ a foreign… | PROPOSED | ACTIVE |
+| [lk-bee6f095-281a-404c-abcb-fe60eac26c79](../../propositions/lk-bee6f095-281a-404c-abcb-fe60eac26c79.json) | Foreign Workers Act art. 5 (Flemish variant): a foreign worker needs a prior work card… | PROPOSED | ACTIVE |
 | [lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb](../../propositions/lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb.json) | Foreign Workers Act of 30 April 1999 arts. 2 and 3, for the regional variants still in… | PROPOSED | ACTIVE |
 | [lk-1c250071-45c3-4ed2-aad2-a0613d62aedb](../../propositions/lk-1c250071-45c3-4ed2-aad2-a0613d62aedb.json) | GDPR data-subject rights may be restricted during a Flemish enforcement investigation… | PROPOSED | ACTIVE |
 | [lk-7a6d1957-32b5-4f95-a53b-7299cb106de2](../../propositions/lk-7a6d1957-32b5-4f95-a53b-7299cb106de2.json) | Guarantee deposit for restoration equal to estimated execution cost or financial… | PROPOSED | ACTIVE |
