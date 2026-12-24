@@ -1,0 +1,1005 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T13:01:17Z",
+  "executorCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "requestCommit": "002ec94c5b710eeab85fc3f3a534d417c7405ff8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1457145716,
+   "processPeakRssBytes": 842293248,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1457145366,
+   "waitedChildCpuNanoseconds": 1429674000,
+   "waitedChildPeakRssBytes": 842293248
+  },
+  "runAttempt": "1",
+  "runId": "51590108005",
+  "startedAt": "2026-12-24T13:01:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-997414e4-f46b-43b2-8a2e-cbffb7f684bc",
+ "requestSha256": "d9e906b999e1e255ec6bd0f6ce6dd704347179527d0b68a3590665fb3368f6bf",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "6d0981694be3aa99dcd3d15ba881fe8c59f8373af9ae5666c67e785b6ae17355",
+   "digestVersion": "2",
+   "executorCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+   "mainCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+   "propositionDigests": {
+    "lk-17bf4d0a-88da-48ed-ad26-c312a806d757": "59a4540118d11ce344c309a2c85c3cac2b6ac191d92a4515cf8a3b68ab81aa75",
+    "lk-2c5849d9-6478-4c8d-ba22-aadb9ee3113a": "af4b139050c45d1e6ad6cd6f7811ecda4f35f97c66c894f8ce99213fa9768298",
+    "lk-70939f43-6f2c-47dc-be29-fd7ff973c0dc": "76df3edcfbcd7a8622d6fc6a5db7457a308b7f0c01944ba1d000d3bc66123c1c",
+    "lk-9f12cc85-8f29-4758-a940-354cd7e382da": "4711e6fbcb1b37b2ff12805577467fa1d9899f069438a690c33b4a33c18d4dbc",
+    "lk-d6c4625b-d196-4969-9282-5411e4ce8cae": "7a94986a3cbb5c85ef667d61ef335d303504e0c853527058608204f31eee497a",
+    "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43": "9dc3cb7a8e3baa0c532e0d0aa062b7e6016e37928e010b6f7586755b520a2b14"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "8ffca91430a2ab7acd39d88af11f918e84698f37620fc4df2833cba4206fbf12",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "7094809e5d638a60abcb96227276bf0d1131c102f78127db1f079b4fbea35a67",
+    "diagnostics": [
+     {
+      "action": "review the relationship",
+      "check": "graph",
+      "code": "GRAPH_DEPENDENCY_ON_INACTIVE",
+      "message": "DEPENDS_ON lk-d6c4625b-d196-4969-9282-5411e4ce8cae is SPLIT and has successors ['lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43', 'lk-9f12cc85-8f29-4758-a940-354cd7e382da']",
+      "propositionId": "lk-70939f43-6f2c-47dc-be29-fd7ff973c0dc",
+      "severity": "WARNING"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7094809e5d63; this record has 76df3edcfbcd",
+      "propositionId": "lk-70939f43-6f2c-47dc-be29-fd7ff973c0dc",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "76df3edcfbcd7a8622d6fc6a5db7457a308b7f0c01944ba1d000d3bc66123c1c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d6d594c922620a5b29238f4c",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f3b3169eb370d36b814d4c49",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ab8017909d3288dca35a4973",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-670d2ae416e2feb09b4c06c7",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f9a55a67f247228df73605c7",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-f3b3169eb370d36b814d4c49",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-764b4abe0dc0a3a746db2e0b",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-70939f43-6f2c-47dc-be29-fd7ff973c0dc",
+    "valid": true
+   },
+   {
+    "currentDigest": "e15cdcc991375e81b66a0d6cec5247ffb6869fcc4f24a9a2664e3b34adb53b8a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e15cdcc99137; this record has 7a94986a3cbb",
+      "propositionId": "lk-d6c4625b-d196-4969-9282-5411e4ce8cae",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7a94986a3cbb5c85ef667d61ef335d303504e0c853527058608204f31eee497a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d6d594c922620a5b29238f4c",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-148f87920c29d12a6b24b739",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ead12ac5d76b15863689d31b",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7d16188b0e9457b6de9675bb",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-f9a55a67f247228df73605c7",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-148f87920c29d12a6b24b739",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-764b4abe0dc0a3a746db2e0b",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d6c4625b-d196-4969-9282-5411e4ce8cae",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9dc3cb7a8e3baa0c532e0d0aa062b7e6016e37928e010b6f7586755b520a2b14",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d6d594c922620a5b29238f4c",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-148f87920c29d12a6b24b739",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ead12ac5d76b15863689d31b",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7d16188b0e9457b6de9675bb",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f9a55a67f247228df73605c7",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-9ce0d04816372e7965362384",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-148f87920c29d12a6b24b739",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-764b4abe0dc0a3a746db2e0b",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "4711e6fbcb1b37b2ff12805577467fa1d9899f069438a690c33b4a33c18d4dbc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f3b3169eb370d36b814d4c49",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-ba357a391e519886a851a695",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-89ae1917e284d286842f1ca1",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-89ae1917e284d286842f1ca1",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-449b1834aa50045069ed185b",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-449b1834aa50045069ed185b",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9f12cc85-8f29-4758-a940-354cd7e382da",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "59a4540118d11ce344c309a2c85c3cac2b6ac191d92a4515cf8a3b68ab81aa75",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d6d594c922620a5b29238f4c",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f9a55a67f247228df73605c7",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-9ce0d04816372e7965362384",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-764b4abe0dc0a3a746db2e0b",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17bf4d0a-88da-48ed-ad26-c312a806d757",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "af4b139050c45d1e6ad6cd6f7811ecda4f35f97c66c894f8ce99213fa9768298",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f3b3169eb370d36b814d4c49",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f3b3169eb370d36b814d4c49",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ab8017909d3288dca35a4973",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-670d2ae416e2feb09b4c06c7",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-69dbc9275e1100515102dadd",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-69dbc9275e1100515102dadd",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-69dbc9275e1100515102dadd",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-69dbc9275e1100515102dadd",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-69dbc9275e1100515102dadd",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d0077e18884318120fe35c05",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ba357a391e519886a851a695",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-89ae1917e284d286842f1ca1",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-89ae1917e284d286842f1ca1",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-a47c1ac003ea0cf438b398c5",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-449b1834aa50045069ed185b",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-449b1834aa50045069ed185b",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-bf7ee8031c289f85a3aba260",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2c5849d9-6478-4c8d-ba22-aadb9ee3113a",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2,
+    "GRAPH_DEPENDENCY_ON_INACTIVE": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 1
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-b29-im7",
+ "status": "OK"
+}
