@@ -375,6 +375,14 @@ export class WorkOrderNote {
                   }}</a>
                 </p>
               }
+              @if (order.asbestos) {
+                <!-- Only while the company's choice is on (BC48, ADR 0096). -->
+                <p class="small">
+                  <a [routerLink]="['/work-orders', order.id, 'asbestos']">{{
+                    i18n.t('asbestos.workerLink')
+                  }}</a>
+                </p>
+              }
               @if (order.state !== 'draft') {
                 <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
               }
@@ -666,6 +674,25 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                 }}</span>
               }
             </p>
+            @if (order.asbestos; as asbestos) {
+              <p class="small">
+                <a [routerLink]="['/work-orders', order.id, 'asbestos']">{{
+                  i18n.t(
+                    asbestos.answer === null
+                      ? 'asbestos.siteLinkOpen'
+                      : asbestos.answer === 'doubt'
+                        ? 'asbestos.siteLinkDoubt'
+                        : 'asbestos.siteLink'
+                  )
+                }}</a>
+                @if (asbestos.findsOpen > 0) {
+                  ·
+                  <span class="badge" data-status="pending">{{
+                    i18n.t('asbestos.openFinds', { count: asbestos.findsOpen })
+                  }}</span>
+                }
+              </p>
+            }
             @if (isPending(order, 'return')) {
               <flie-work-order-note
                 [orderId]="order.id"

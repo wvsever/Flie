@@ -355,6 +355,8 @@ export class ReadyCheckSection {
       // BC27, ADR 0069: advice with its source, no penalty and no exemption decided.
       case 'ground-plans-missing':
       case 'ground-region-unknown':
+      case 'asbestos-open':
+      case 'asbestos-doubt':
         return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
       // BC27, ADR 0090: what has no day recorded, and the last day to phone where that is open.
       case 'pipeline-steps': {
@@ -471,6 +473,8 @@ export class ReadyCheckSection {
   }
 
   protected link(item: ReadyItem): string {
+    if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
+      return `/work-orders/${item.id}/asbestos`;
     if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
     // The chain of companies is on the Sites page, under its project.
     if (item.code === 'chain-check') return '/sites';
@@ -479,6 +483,8 @@ export class ReadyCheckSection {
   }
 
   protected linkKey(item: ReadyItem): MessageKey {
+    if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
+      return 'ready.openAsbestos';
     if (item.subject === 'order') return 'ready.openGroundWorks';
     if (item.code === 'chain-check') return 'ready.openChain';
     if (item.subject === 'site') return 'ready.openSite';

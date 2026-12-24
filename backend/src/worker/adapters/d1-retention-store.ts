@@ -1277,6 +1277,12 @@ export class D1RetentionStore implements RetentionStore {
       // Ground works and utility plans (BC27, ADR 0066): the office's record and the findings,
       // with their photos and history; their audit events are the order's, deleted above.
       bind(`DELETE FROM work_order_ground_works WHERE work_order_id IN (${orders})`),
+      // The asbestos check (BC48, ADR 0096): the office's answer, and what followed a find.
+      bind(`DELETE FROM work_order_asbestos WHERE work_order_id IN (${orders})`),
+      bind(
+        `DELETE FROM asbestos_finding_outcomes WHERE finding_id IN (
+           SELECT id FROM ground_findings WHERE work_order_id IN (${orders}))`,
+      ),
       bind(
         `DELETE FROM ground_finding_photos WHERE finding_id IN (
            SELECT id FROM ground_findings WHERE work_order_id IN (${orders}))`,
@@ -1294,7 +1300,7 @@ export class D1RetentionStore implements RetentionStore {
       bind(`UPDATE purchase_orders SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, , , , , history, , , , workOrders] =
+    const [auditEvents, , photos, materials, , signatures, , , , , , , history, , , , workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,

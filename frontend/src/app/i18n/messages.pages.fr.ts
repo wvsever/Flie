@@ -684,12 +684,12 @@ export const pagesFr: PageMessages = {
     'Nettoyage (arrêté royal du 9 février 1971, art. 1) : la commission du nettoyage n’est pas compétente pour les travaux de construction.',
   'committees.help.otherTitle': 'Autre personnel',
   'committees.help.other':
-    'Pour les employés d’une entreprise de construction, c’est normalement la commission paritaire 200, la commission paritaire auxiliaire pour employés : les accords sectoriels des employés de la construction y sont conclus, depuis le 1er janvier 2026 la convention de pension 192922/CO/200 pour « les employés de la CP 200 occupés dans l’Activité d’entreprise Construction ». L’arrêté royal du 4 novembre 1974 (art. 1er, tel que remplacé à partir du 17 avril 2014) couvre les employés qui effectuent principalement un travail intellectuel et ne relèvent d’aucune commission propre, et ne nomme pas la construction. Le SPF ETCS (pas une loi) indique que l’activité principale de l’employeur détermine la commission. Votre secrétariat social confirme la commission applicable.',
+    'Pour les employés d’une entreprise de construction, c’est normalement la commission paritaire 200, la commission paritaire auxiliaire pour employés : les accords sectoriels des employés de la construction y sont conclus, la convention de pension 192922/CO/200 jusqu’à fin 2026 et la 202739/CO/200 à partir du 1er janvier 2027, pour « les employés de la CP 200 occupés dans l’Activité d’entreprise Construction ». L’arrêté royal du 4 novembre 1974 (art. 1er, tel que remplacé à partir du 17 avril 2014) couvre les employés qui effectuent principalement un travail intellectuel et ne relèvent d’aucune commission propre, et ne nomme pas la construction. Le SPF ETCS (pas une loi) indique que l’activité principale de l’employeur détermine la commission. Votre secrétariat social confirme la commission applicable.',
   'committees.help.weatherTitle': 'Salaire en cas d’intempéries',
   'committees.help.weather':
     'L’arrêté royal du 16 décembre 1981, art. 1, vise les ouvriers des employeurs de la construction dont l’activité normale figure sur sa liste, entre autres terrassement, fondations, routes et pavage, maçonnerie, béton et égouts, démolition, asphalte, échafaudage, conduites souterraines, clôtures, rejointoiement et toiture. La peinture, le carrelage, la menuiserie et le sanitaire ou le chauffage n’y figurent pas. Flie ne compare pas cette liste à votre activité.',
   'committees.source':
-    'Arrêtés royaux du 4 mars 1975, 18 mai 1973, 5 juillet 1978, 13 mars 1985, 9 février 1971, 4 novembre 1974 et 16 décembre 1981, et convention 192922/CO/200, tels que le projet les a lus ; non vérifié par un spécialiste.',
+    'Arrêtés royaux du 4 mars 1975, 18 mai 1973, 5 juillet 1978, 13 mars 1985, 9 février 1971, 4 novembre 1974 et 16 décembre 1981, et conventions 192922/CO/200 et 202739/CO/200, tels que le projet les a lus ; non vérifié par un spécialiste.',
   'corrections.open': 'Corriger',
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',
@@ -3398,7 +3398,10 @@ export const pagesFr: PageMessages = {
   'dossier.title': 'Dossier',
   'dossier.hint':
     'Les documents qui montrent qui travaille pour qui sur vos chantiers. Flie garde des références et des dates, pas de copies, et ne décide pas quels documents sont obligatoires.',
-  'dossier.reminder': 'Documents qui expirent dans les 30 jours : {ending}. Expirés : {ended}.',
+  'dossier.reminder':
+    'Documents qui expirent dans les 30 jours (permis de travail : 120 jours) : {ending}. Expirés : {ended}.',
+  'dossier.renewPermitBy':
+    'Demandez le renouvellement au plus tard le {day} : deux mois avant la fin, dernier jour en Flandre et en Wallonie. Pour certains permis, c’est un mois ; le délai pour Bruxelles n’a pas été trouvé.',
   'dossier.own': 'notre entreprise',
   'dossier.onward':
     'Sous-traite à son tour sur : {projects}. Dans la construction, un sous-traitant ne peut pas sous-traiter la totalité de son contrat, ni n’en garder que la coordination (loi du 15 mai 2024, art. 147). Vérifiez que cette entreprise exécute elle-même une partie ; le contrat peut limiter davantage.',
@@ -3959,6 +3962,81 @@ export const pagesFr: PageMessages = {
   'siteAsbestos.health': 'Chaque travailleur passe une évaluation de santé avant d’être exposé.',
   'siteAsbestos.source':
     'Code du bien-être au travail, livre VI, titres 3 et 4, tel que modifié à partir du 22 décembre 2025 et lu le 23 décembre 2026. Les régions ont leurs propres règles sur l’amiante, qui ne figurent pas ici. Non validé par un spécialiste. Flie ne notifie personne et n’arrête aucun travail.',
+  'asbestos.title': 'Amiante',
+  'asbestos.workerLink': 'Matériau suspect ? (amiante)',
+  'asbestos.siteLink': 'Amiante : réponse donnée',
+  'asbestos.siteLinkOpen': 'Amiante : pas encore examiné',
+  'asbestos.siteLinkDoubt': 'Amiante : en doute',
+  'asbestos.openFinds': '{count} non signalé(s)',
+  'asbestos.off':
+    'La question sur l’amiante est désactivée. Un administrateur peut l’activer sous Paramètres, Choix de l’entreprise.',
+  'asbestos.before': 'Avant les travaux',
+  'asbestos.question': 'Que sait-on de l’amiante à l’endroit des travaux ?',
+  'asbestos.answer.none': 'Pas encore examiné',
+  'asbestos.answer.inventory': 'L’inventaire amiante du client a été reçu',
+  'asbestos.answer.identified':
+    'Une identification antérieure ou un résultat de laboratoire est utilisé',
+  'asbestos.answer.none-suspect': 'Nous ne touchons à aucun matériau suspect dans ce travail',
+  'asbestos.answer.no-existing': 'Le travail ne touche à rien d’existant',
+  'asbestos.answer.doubt': 'En doute',
+  'asbestos.answeredOn': 'Jour',
+  'asbestos.reference': 'Référence (numéro du rapport ou du certificat)',
+  'asbestos.noClaim':
+    'Ceci note ce que votre bureau sait. Cela ne veut pas dire qu’il n’y a pas d’amiante ni que le travail peut commencer.',
+  'asbestos.request': 'Demande au client',
+  'asbestos.request.subject': 'Amiante : informations nécessaires pour {site}',
+  'asbestos.request.job': 'Travaux : {job}, prévus à partir du {date}.',
+  'asbestos.request.ask':
+    'Pourriez-vous nous envoyer, avant cette date, l’inventaire ou le certificat amiante des parties où nous travaillerons, ou un résultat de laboratoire si vous en avez un ? Si vous n’avez rien, dites-le-nous : nous conviendrons de qui fait examiner les matériaux suspects.',
+  'asbestos.request.law':
+    'Nous le demandons parce qu’un entrepreneur doit, avant de commencer, prendre les mesures nécessaires pour identifier les matériaux suspects (code du bien-être au travail, art. VI.3-10, § 1).',
+  'asbestos.copy': 'Copier le texte',
+  'asbestos.print': 'Imprimer',
+  'asbestos.copied': 'Copié.',
+  'asbestos.copyFailed': 'La copie a échoué. Sélectionnez le texte et copiez-le vous-même.',
+  'asbestos.finds': 'Matériau suspect trouvé pendant les travaux',
+  'asbestos.noFinds': 'Rien d’enregistré.',
+  'asbestos.newFind': 'Enregistrer un matériau suspect',
+  'asbestos.note': 'Quoi et où ?',
+  'asbestos.noNote': 'Matériau suspect',
+  'asbestos.damaged': 'Cassé ou coupé',
+  'asbestos.damagedField': 'Il a été cassé, percé ou coupé',
+  'asbestos.record': 'Enregistrer',
+  'asbestos.recorded': 'Enregistré. Appelez aussi votre bureau : Flie ne prévient personne.',
+  'asbestos.notTold': 'Client : pas enregistré comme prévenu',
+  'asbestos.followUp': 'Client, analyse et reprise',
+  'asbestos.toldWhom': 'Qui a été prévenu ? (entreprise ou fonction, pas de nom de personne)',
+  'asbestos.toldAt': 'Quand',
+  'asbestos.saveTold': 'Enregistrer qui a été prévenu',
+  'asbestos.result': 'Analyse',
+  'asbestos.result.none': 'Pas encore de résultat',
+  'asbestos.result.asbestos': 'L’échantillon contient de l’amiante',
+  'asbestos.result.not-in-sample': 'Pas d’amiante trouvé dans cet échantillon',
+  'asbestos.resultOn': 'Jour du résultat',
+  'asbestos.restartOn': 'Travail repris le',
+  'asbestos.restartBy': 'Qui a décidé ? (fonction ou entreprise, pas de nom de personne)',
+  'asbestos.saveOutcome': 'Enregistrer analyse et reprise',
+  'asbestos.restarted': 'Travail repris le {date}, décidé par {by}.',
+  'asbestos.notice': 'Avis au client',
+  'asbestos.notice.subject': 'Matériau suspect trouvé sur {site}',
+  'asbestos.notice.found':
+    'Pendant les travaux « {job} », nous avons trouvé un matériau susceptible de contenir de l’amiante. Enregistré le {date}.',
+  'asbestos.notice.stopped':
+    'Le travail doit s’arrêter partout où il peut y en avoir d’autre et dans chaque zone peut-être contaminée. Ces zones doivent être signalées et délimitées, et les personnes non autorisées tenues à l’écart.',
+  'asbestos.notice.ask':
+    'Dites-nous qui fait analyser le matériau et qui met l’inventaire à jour. Le travail ne peut y reprendre qu’après cela et avec des travailleurs protégés.',
+  'asbestos.notice.law': 'Code du bien-être au travail, art. VI.3-10, § 2.',
+  'asbestos.source':
+    'Code du bien-être au travail, art. VI.3-10, tel qu’en vigueur depuis le 22 décembre 2025. On ne sait pas s’il s’applique de la même façon à un indépendant sans personnel. Les régions ont leurs propres règles, qui ne figurent pas ici. Non validé par un spécialiste. Flie n’envoie rien et n’arrête aucun travail.',
+  'quoteAsbestos.title': 'Amiante sur le toit ou la façade ?',
+  'quoteAsbestos.question':
+    'Avant de proposer des travaux sur un toit ou une façade en Flandre, demandez si le revêtement contient de l’amiante.',
+  'quoteAsbestos.fix':
+    'Il est interdit de fixer quelque chose sur ou par-dessus un revêtement contenant de l’amiante, par exemple des panneaux solaires, une surtoiture ou un panneau publicitaire (décret matériaux, art. 33/1).',
+  'quoteAsbestos.clean':
+    'Il est interdit de nettoyer ou de démousser un revêtement en amiante-ciment (art. 33/2).',
+  'quoteAsbestos.source':
+    'Affiché parce que ce projet a un chantier en Flandre. Vous pouvez toujours envoyer le devis. Non validé par un spécialiste.',
   'siteCrusher.title': 'Concasseur sur chantier (Flandre)',
   'siteCrusher.scope':
     'Stocker et concasser les débris du chantier même ne demande qu’une notification (classe 3) si tout ceci est vrai :',
@@ -4160,7 +4238,7 @@ export const pagesFr: PageMessages = {
   'mySafety.hint':
     'Telles que votre entreprise les a enregistrées. Demandez au bureau si quelque chose est faux ou manque.',
   'overview.dossier':
-    'Dossier : {ending} documents expirent dans les 30 jours et {ended} ont expiré.',
+    'Dossier : {ending} documents expirent dans les 30 jours (permis de travail : 120) et {ended} ont expiré.',
   'overview.dossierLink': 'Ouvrir le dossier',
   'ready.title': 'Prêt à commencer',
   'ready.hint':
@@ -4197,6 +4275,11 @@ export const pagesFr: PageMessages = {
   'ready.noClaim':
     'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux figure sur la page Obligations ; ce contrôle ne la liste pas encore.',
   'ready.openSite': 'Ouvrir le chantier',
+  'ready.openAsbestos': 'Ouvrir la question sur l’amiante',
+  'ready.code.asbestos-open':
+    'Personne n’a enregistré ce que l’on sait de l’amiante pour ce travail sur {site}. Avant un entretien, une réparation, un enlèvement ou une démolition, l’entrepreneur doit prendre les mesures nécessaires pour identifier les matériaux suspects (code du bien-être au travail, art. VI.3-10, § 1). Non validé par un spécialiste.',
+  'ready.code.asbestos-doubt':
+    'Pour ce travail sur {site}, l’amiante est enregistré comme en doute. Au moindre doute, un matériau suspect est traité comme de l’amiante (code du bien-être au travail, art. VI.3-10, § 1). Non validé par un spécialiste.',
   'ready.openGroundWorks': 'Ouvrir les terrassements',
   'ready.code.ground-plans-missing':
     'Terrassements prévus sur {site}, aucun plan enregistré comme reçu. En Flandre, les terrassements ne peuvent commencer qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2, en vigueur au moins depuis le 1er janvier 2016). Les travaux manuels et la force majeure ne demandent pas de demande de plans (art. 8) ; Flie n’en décide pas. Non validé par un spécialiste.',
@@ -5596,7 +5679,7 @@ export const pagesFr: PageMessages = {
   'allowances.meals.when':
     'Crédités chaque mois. Le nombre est corrigé au plus tard le dernier jour du mois qui suit le trimestre.',
   'allowances.meals.note':
-    'Pas pour les étudiants ni les flexi-jobs. Aucun arrêté royal rendant ces deux conventions obligatoires pour tous n’est connu ici. Lu le 23 décembre 2026.',
+    'Pas pour les étudiants ni les flexi-jobs. Le registre du SPF ETCS mentionne un arrêté royal du 17 décembre 2026 pour la convention 199088, pas encore trouvé au Moniteur belge ; aucun n’est connu pour la 200904. Lu le 24 décembre 2026.',
   'allowances.kit': 'Outillage, vêtements, et nourriture et logement',
   'allowances.kit.tools':
     'Outillage personnel, 0,04 € par heure travaillée : marbriers et tailleurs de pierres, menuisiers, charpentiers et escaliéteurs en menuiserie, plombiers-zingueurs, charpentiers et coffreurs d’entreprises de gros œuvre sur chantier, et scieurs et tailleurs de pierres blanches et sculpteurs.',
@@ -6842,6 +6925,16 @@ export const pagesFr: PageMessages = {
     'Par travailleur et par jour : le chantier, le type d’intempérie, les heures prévues, et si le travailleur a été prévenu de ne pas venir ou est arrivé sans pouvoir commencer. Jamais de raison sur la personne. Le chef du chantier et les administrateurs l’enregistrent et le voient, et les administrateurs le voient dans la liste du mois ; cela ne va pas dans le fichier de paie. Les jours figurent dans l’export des données du travailleur et sont supprimés avec le planning. Si vous choisissez Non plus tard, les jours sont masqués, pas supprimés.',
   'choices.weatherAbsences.law':
     'La différence peut compter pour le salaire de la journée et pour le chômage temporaire (loi du 3 juillet 1978, art. 27 et 50 ; arrêté royal du 16 décembre 1981, art. 1bis). Flie ne décide ni l’un ni l’autre et n’envoie rien à l’ONEM. Non validé par un spécialiste.',
+  'choices.asbestosCheck.title': 'Amiante : demander avant chaque travail',
+  'choices.asbestosCheck.question':
+    'Les bons de travail doivent-ils demander ce que l’on sait de l’amiante ?',
+  'choices.asbestosCheck.on':
+    'Oui : le demander, et laisser l’équipe enregistrer un matériau suspect',
+  'choices.asbestosCheck.off': 'Non : ne pas demander',
+  'choices.asbestosCheck.what':
+    'Une page par bon de travail avec ce que votre bureau sait, une demande et un avis au client à copier ou à imprimer, et les matériaux suspects trouvés par l’équipe, avec photos. La vérification « Prêt à commencer » liste les bons sans réponse. Un devis pour un projet avec un chantier en Flandre montre deux interdictions sur les toits et façades en amiante. Désactiver ne supprime rien.',
+  'choices.asbestosCheck.law':
+    'Code du bien-être au travail, art. VI.3-10 ; décret matériaux flamand, art. 33/1 et 33/2. Flie ne juge aucun matériau, n’envoie rien et n’arrête aucun travail. Non validé par un spécialiste.',
   'choices.wasteRegister.title': 'Évacuations de déchets par chantier',
   'choices.wasteRegister.question':
     'Voulez-vous conserver vos évacuations de déchets et leurs reçus dans Flie ?',

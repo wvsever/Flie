@@ -47,6 +47,7 @@ describe('company choices', () => {
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,
+      asbestosCheck: false,
       wasteRegister: false,
       regionalWalloonSoil: false,
       regionalBrusselsSoil: false,

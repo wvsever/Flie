@@ -101,6 +101,9 @@ interface Row {
   weather_absences: number;
   weather_absences_changed_at: string | null;
   weather_absences_by: string | null;
+  asbestos_check: number;
+  asbestos_check_changed_at: string | null;
+  asbestos_check_by: string | null;
   waste_register: number;
   waste_register_changed_at: string | null;
   waste_register_by: string | null;
@@ -127,6 +130,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   limosaSeen: 'limosa_seen',
   chainCheck: 'chain_check',
   weatherAbsences: 'weather_absences',
+  asbestosCheck: 'asbestos_check',
   wasteRegister: 'waste_register',
 };
 
@@ -181,7 +185,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.chain_check, c.chain_check_changed_at, u17.display_name AS chain_check_by,
            c.weather_absences, c.weather_absences_changed_at,
            u18.display_name AS weather_absences_by,
-           c.waste_register, c.waste_register_changed_at, u19.display_name AS waste_register_by,
+           c.asbestos_check, c.asbestos_check_changed_at, u19.display_name AS asbestos_check_by,
+           c.waste_register, c.waste_register_changed_at, u20.display_name AS waste_register_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -202,7 +207,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u16 ON u16.id = c.limosa_seen_changed_by
          LEFT JOIN users u17 ON u17.id = c.chain_check_changed_by
          LEFT JOIN users u18 ON u18.id = c.weather_absences_changed_by
-         LEFT JOIN users u19 ON u19.id = c.waste_register_changed_by
+         LEFT JOIN users u19 ON u19.id = c.asbestos_check_changed_by
+         LEFT JOIN users u20 ON u20.id = c.waste_register_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -266,6 +272,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       regionalFinds: row.regional_finds === 1,
       regionalEnergyPapers: row.regional_energy_papers === 1,
       chainCheck: row.chain_check === 1,
+      asbestosCheck: row.asbestos_check === 1,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -291,6 +298,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         limosaSeen: change(row.limosa_seen_changed_at, row.limosa_seen_by),
         chainCheck: change(row.chain_check_changed_at, row.chain_check_by),
         weatherAbsences: change(row.weather_absences_changed_at, row.weather_absences_by),
+        asbestosCheck: change(row.asbestos_check_changed_at, row.asbestos_check_by),
         wasteRegister: change(row.waste_register_changed_at, row.waste_register_by),
       },
       version: row.version,
@@ -347,6 +355,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.regionalEnergyPapers ? 1 : 0,
       values.chainCheck ? 1 : 0,
       values.weatherAbsences ? 1 : 0,
+      values.asbestosCheck ? 1 : 0,
       values.workerProductSheets ? 1 : 0,
       values.wasteRegister ? 1 : 0,
     ];
@@ -369,9 +378,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_deliveries, limosa_seen, worker_vehicle_papers, regional_walloon_soil,
                  regional_brussels_soil, regional_flemish_soil, regional_flemish_crusher,
                  regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_flemish_waste, regional_walloon_waste, regional_finds, regional_energy_papers, chain_check, weather_absences,
-                 worker_product_sheets, waste_register, version,
+                 asbestos_check, worker_product_sheets, waste_register, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -392,7 +401,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  regional_flemish_soil = ?, regional_flemish_crusher = ?,
                  regional_gas_proof = ?, federal_asbestos = ?, federal_electrical_check = ?, regional_brussels_waste = ?, regional_flemish_waste = ?, regional_walloon_waste = ?, regional_finds = ?, regional_energy_papers = ?,
                  chain_check = ?,
-                 weather_absences = ?,
+                 weather_absences = ?, asbestos_check = ?,
                  worker_product_sheets = ?, waste_register = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
@@ -421,7 +430,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'regionalGasProof', ?, 'federalAsbestos', ?,
                'federalElectricalCheck', ?, 'regionalBrusselsWaste', ?, 'regionalFlemishWaste', ?, 'regionalWalloonWaste', ?, 'regionalFinds', ?,
                'regionalEnergyPapers', ?,
-               'chainCheck', ?, 'weatherAbsences', ?,
+               'chainCheck', ?, 'weatherAbsences', ?, 'asbestosCheck', ?,
                'workerProductSheets', ?, 'wasteRegister', ?)
            WHERE changes() = 1`,
         )

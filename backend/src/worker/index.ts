@@ -75,7 +75,9 @@ import * as weatherStops from '../application/weather-stops';
 import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
 import * as weekendWork from '../application/weekend-work';
 import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
+import * as asbestosCheck from '../application/asbestos-check';
 import * as groundWorks from '../application/ground-works';
+import { D1AsbestosCheckStore } from './adapters/d1-asbestos-check-store';
 import { D1GroundWorksStore } from './adapters/d1-ground-works-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
@@ -355,6 +357,7 @@ interface Context {
     SiteDiaryDeps &
     SnagDeps &
     groundWorks.GroundWorksDeps &
+    asbestosCheck.AsbestosCheckDeps &
     weatherStops.WeatherStopDeps &
     weekendWork.WeekendNoticeDeps &
     PhotoDeps &
@@ -1222,6 +1225,27 @@ const SITE_HANDLERS = {
     const result = await groundWorks.reportFinding(c.sites, c.actor, id(c), b);
     return result.ok ? { ok: true, value: result.value.finding } : result;
   }),
+  // The asbestos check before a job and a find during it (BC48, ADR 0096): records only.
+  'workOrder.asbestos.get': siteRead(
+    (c) => asbestosCheck.readAsbestosPage(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.asbestos.put': siteMutation((c, b) =>
+    asbestosCheck.saveAsbestosAnswer(c.sites, c.actor, id(c), b),
+  ),
+  'workOrder.asbestosFinds.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await asbestosCheck.recordAsbestosFind(c.sites, c.actor, id(c), body);
+      return respond(
+        c,
+        result,
+        (value) => value.find,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'groundFinding.asbestosOutcome': siteMutation((c, b) =>
+    asbestosCheck.saveAsbestosOutcome(c.sites, c.actor, id(c), b),
+  ),
   'groundFinding.photo.put': async (c) => {
     if (demoRestricted(c.demo)) return demoDisabled(c);
     if (c.env.FILES === undefined) return noPhotoStorage(c);
@@ -4028,6 +4052,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     weekendNotices: new D1WeekendNoticeStore(env.DB),
     snags: new D1SnagStore(env.DB),
     groundWorks: new D1GroundWorksStore(env.DB),
+    asbestos: new D1AsbestosCheckStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),

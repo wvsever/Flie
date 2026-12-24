@@ -663,12 +663,12 @@ export const pagesEn = {
     'Cleaning (royal decree of 9 February 1971, art. 1): the cleaning committee is not competent for construction work.',
   'committees.help.otherTitle': 'Other staff',
   'committees.help.other':
-    'For white-collar staff of a construction company this is normally joint committee 200, the auxiliary joint committee for white-collar workers: the sector agreements for white-collar staff in construction are made there, since 1 January 2026 the pension agreement 192922/CO/200 for “PC 200 white-collar staff working in the construction business activity”. The royal decree of 4 November 1974 (art. 1, as replaced from 17 April 2014) covers employees who mainly do intellectual work and fall under no committee of their own, and does not name construction. FOD WASO (not law) says the employer’s main activity decides the committee. Your social secretariat confirms which committee applies.',
+    'For white-collar staff of a construction company this is normally joint committee 200, the auxiliary joint committee for white-collar workers: the sector agreements for white-collar staff in construction are made there, the pension agreement 192922/CO/200 until the end of 2026 and 202739/CO/200 from 1 January 2027 for “PC 200 white-collar staff working in the construction business activity”. The royal decree of 4 November 1974 (art. 1, as replaced from 17 April 2014) covers employees who mainly do intellectual work and fall under no committee of their own, and does not name construction. FOD WASO (not law) says the employer’s main activity decides the committee. Your social secretariat confirms which committee applies.',
   'committees.help.weatherTitle': 'Bad-weather wages',
   'committees.help.weather':
     'The royal decree of 16 December 1981, art. 1, covers manual workers of construction employers whose normal activity is on its list, among them ground works, foundations, roads and paving, masonry, concrete and sewers, demolition, asphalt, scaffolding, underground pipes, fences, pointing and roofing. Painting, tiling, joinery and sanitary or heating work are not listed. Flie does not compare this list with your activity.',
   'committees.source':
-    'Royal decrees of 4 March 1975, 18 May 1973, 5 July 1978, 13 March 1985, 9 February 1971, 4 November 1974 and 16 December 1981, and agreement 192922/CO/200, as read by the project; not checked by a specialist.',
+    'Royal decrees of 4 March 1975, 18 May 1973, 5 July 1978, 13 March 1985, 9 February 1971, 4 November 1974 and 16 December 1981, and agreements 192922/CO/200 and 202739/CO/200, as read by the project; not checked by a specialist.',
   'corrections.open': 'Correct',
   'corrections.entries': 'Entries this week',
   'corrections.added': 'added by a reviewer',
@@ -3309,7 +3309,10 @@ export const pagesEn = {
   'dossier.title': 'Dossier',
   'dossier.hint':
     'Documents that back up who works for whom on your sites. Flie keeps references and dates, not copies, and does not decide which documents are required.',
-  'dossier.reminder': 'Documents ending within 30 days: {ending}. Ended: {ended}.',
+  'dossier.reminder':
+    'Documents ending within 30 days (work permits: 120 days): {ending}. Ended: {ended}.',
+  'dossier.renewPermitBy':
+    'Ask for the renewal by {day}: two months before the end, the last day in Flanders and Wallonia. Some permits have one month; the time limit for Brussels was not found.',
   'dossier.own': 'our company',
   'dossier.onward':
     'Hires further subcontractors on: {projects}. In construction a subcontractor may not pass on the whole of its contract, nor keep only the coordination (Act of 15 May 2024, art. 147). Check that this company still carries out part of the work itself; the contract may limit more.',
@@ -3862,6 +3865,80 @@ export const pagesEn = {
   'siteAsbestos.health': 'Each worker has a health assessment before being exposed.',
   'siteAsbestos.source':
     'Code of well-being at work, Book VI, titles 3 and 4, as amended from 22 December 2025 and read on 23 December 2026. The regions have their own asbestos rules, which are not included here. Not validated by a specialist. Flie notifies nobody and stops no work.',
+  'asbestos.title': 'Asbestos',
+  'asbestos.workerLink': 'Suspect material? (asbestos)',
+  'asbestos.siteLink': 'Asbestos: answered',
+  'asbestos.siteLinkOpen': 'Asbestos: not looked at yet',
+  'asbestos.siteLinkDoubt': 'Asbestos: in doubt',
+  'asbestos.openFinds': '{count} not reported',
+  'asbestos.off':
+    'The asbestos question is off. An administrator can switch it on under Settings, Company choices.',
+  'asbestos.before': 'Before the job',
+  'asbestos.question': 'What is known about asbestos where you will work?',
+  'asbestos.answer.none': 'Not looked at yet',
+  'asbestos.answer.inventory': 'The customer’s asbestos inventory was received',
+  'asbestos.answer.identified': 'An earlier identification or a laboratory result is used',
+  'asbestos.answer.none-suspect': 'We touch no suspect material in this job',
+  'asbestos.answer.no-existing': 'The job touches nothing that was already there',
+  'asbestos.answer.doubt': 'In doubt',
+  'asbestos.answeredOn': 'Day',
+  'asbestos.reference': 'Reference (report or certificate number)',
+  'asbestos.noClaim':
+    'This records what your office knows. It doesn’t mean that there is no asbestos or that work may start.',
+  'asbestos.request': 'Request to the customer',
+  'asbestos.request.subject': 'Asbestos: information needed for {site}',
+  'asbestos.request.job': 'Work: {job}, planned from {date}.',
+  'asbestos.request.ask':
+    'Could you send us, before that day, the asbestos inventory or certificate for the parts where we will work, or any laboratory result you have? If you have none, please tell us, so that we can agree on who has suspect material examined.',
+  'asbestos.request.law':
+    'We ask this because a contractor must take the measures needed to identify suspect materials before starting (Code of well-being at work, art. VI.3-10, § 1).',
+  'asbestos.copy': 'Copy text',
+  'asbestos.print': 'Print',
+  'asbestos.copied': 'Copied.',
+  'asbestos.copyFailed': 'Copying didn’t work. Select the text and copy it yourself.',
+  'asbestos.finds': 'Suspect material found during the job',
+  'asbestos.noFinds': 'Nothing recorded.',
+  'asbestos.newFind': 'Record suspect material',
+  'asbestos.note': 'What and where?',
+  'asbestos.noNote': 'Suspect material',
+  'asbestos.damaged': 'Broken or cut',
+  'asbestos.damagedField': 'It was broken, drilled or cut',
+  'asbestos.record': 'Record',
+  'asbestos.recorded': 'Recorded. Also call your office: Flie warns nobody.',
+  'asbestos.notTold': 'Customer: not recorded as told',
+  'asbestos.followUp': 'Customer, analysis and restart',
+  'asbestos.toldWhom': 'Who was told? (company or role, no person’s name)',
+  'asbestos.toldAt': 'When',
+  'asbestos.saveTold': 'Save who was told',
+  'asbestos.result': 'Analysis',
+  'asbestos.result.none': 'No result yet',
+  'asbestos.result.asbestos': 'The sample contains asbestos',
+  'asbestos.result.not-in-sample': 'No asbestos found in this sample',
+  'asbestos.resultOn': 'Day of the result',
+  'asbestos.restartOn': 'Work resumed on',
+  'asbestos.restartBy': 'Who decided? (role or company, no person’s name)',
+  'asbestos.saveOutcome': 'Save analysis and restart',
+  'asbestos.restarted': 'Work resumed on {date}, decided by {by}.',
+  'asbestos.notice': 'Notice to the customer',
+  'asbestos.notice.subject': 'Suspect material found at {site}',
+  'asbestos.notice.found':
+    'During the work “{job}” we found material that may contain asbestos. Recorded on {date}.',
+  'asbestos.notice.stopped':
+    'Work must stop wherever more of it may be and in every zone that may be contaminated. Those zones must be marked and fenced off, and unauthorised people kept out.',
+  'asbestos.notice.ask':
+    'Please tell us who has the material analysed and who updates the inventory. Work there can’t resume before that is done and the workers are protected.',
+  'asbestos.notice.law': 'Code of well-being at work, art. VI.3-10, § 2.',
+  'asbestos.source':
+    'Code of well-being at work, art. VI.3-10, as in force since 22 December 2025. Whether it binds a self-employed person without staff in the same way is not known. The regions have their own rules, which are not included here. Not validated by a specialist. Flie sends nothing and stops no work.',
+  'quoteAsbestos.title': 'Asbestos on the roof or facade?',
+  'quoteAsbestos.question':
+    'Before you offer work on a roof or facade in Flanders, ask whether the cladding contains asbestos.',
+  'quoteAsbestos.fix':
+    'Fixing something on or over asbestos cladding is prohibited, for example solar panels, an over-roof or a sign (Materials Decree, art. 33/1).',
+  'quoteAsbestos.clean':
+    'Cleaning or removing moss from asbestos cement cladding is prohibited (art. 33/2).',
+  'quoteAsbestos.source':
+    'Shown because this project has a site in Flanders. You can always send the quotation. Not validated by a specialist.',
   'siteCrusher.title': 'Rubble crusher on site (Flanders)',
   'siteCrusher.scope':
     'Storing and crushing the site’s own rubble needs a notification only (class 3) if all of this is true:',
@@ -4056,7 +4133,8 @@ export const pagesEn = {
   'mySafety.title': 'My safety qualifications',
   'mySafety.hint':
     'As your company recorded them. Ask the office if something is wrong or missing.',
-  'overview.dossier': 'Dossier: {ending} documents end within 30 days and {ended} have ended.',
+  'overview.dossier':
+    'Dossier: {ending} documents end within 30 days (work permits: 120) and {ended} have ended.',
   'overview.dossierLink': 'Open the dossier',
   'ready.title': 'Ready to start',
   'ready.hint':
@@ -4093,6 +4171,11 @@ export const pagesEn = {
   'ready.noClaim':
     'Flie checks only what is recorded here. It does not check with any government service and never says that a declaration, Limosa notification or Dimona exists. Whether a declaration of works is required is shown on the Obligations page; this check does not list it yet.',
   'ready.openSite': 'Open the site',
+  'ready.openAsbestos': 'Open the asbestos question',
+  'ready.code.asbestos-open':
+    'Nobody has recorded what is known about asbestos for this job at {site}. Before maintenance, repair, removal or demolition, the contractor must take the measures needed to identify suspect materials (Code of well-being at work, art. VI.3-10, § 1). Not validated by a specialist.',
+  'ready.code.asbestos-doubt':
+    'Asbestos is recorded as in doubt for this job at {site}. At the slightest doubt, suspect material is treated as asbestos (Code of well-being at work, art. VI.3-10, § 1). Not validated by a specialist.',
   'ready.openGroundWorks': 'Open the ground works',
   'ready.code.ground-plans-missing':
     'Ground works planned at {site}, no plans recorded as received. In Flanders, ground works may start only after the KLIP plans are received (KLIP decree, art. 11, § 2, in force at least since 1 January 2016). Works done by hand and force majeure need no plan request (art. 8); Flie does not decide this. Not validated by a specialist.',
@@ -5447,7 +5530,7 @@ export const pagesEn = {
   'allowances.meals.when':
     'Credited every month. The number is corrected by the last day of the month after the quarter.',
   'allowances.meals.note':
-    'Not for students or flexi-job workers. No royal decree making these two agreements binding on everyone is known here. Read on 23 December 2026.',
+    'Not for students or flexi-job workers. The FOD WASO register shows a royal decree of 17 December 2026 for agreement 199088, not yet found in the Belgian Official Gazette; none is known for 200904. Read on 24 December 2026.',
   'allowances.kit': 'Tools, clothing, and board and lodging',
   'allowances.kit.tools':
     'Own tools, €0.04 per hour worked: marble workers and stonemasons, joiners, carpenters and stair makers in a joinery, plumbers and zinc workers, carpenters and formworkers of structural companies on site, and white-stone sawyers, carvers and sculptors.',
@@ -6668,6 +6751,14 @@ export const pagesEn = {
     'Per worker and day: the site, the kind of weather, the planned times, and whether the worker was told not to come or arrived and could not start. Never a reason about the person. The site’s supervisor and administrators record and see it, and administrators see it in the month list; it does not go into the payroll file. The days are in the worker’s data export and are deleted with the plan. If you choose No later, recorded days are hidden, not deleted.',
   'choices.weatherAbsences.law':
     'The difference can matter for the day’s wage and for temporary unemployment (Act of 3 July 1978, arts. 27 and 50; royal decree of 16 December 1981, art. 1bis). Flie decides neither and sends nothing to the RVA. Not validated by a specialist.',
+  'choices.asbestosCheck.title': 'Asbestos: ask before each job',
+  'choices.asbestosCheck.question': 'Should work orders ask what is known about asbestos?',
+  'choices.asbestosCheck.on': 'Yes: ask it, and let the crew record suspect material',
+  'choices.asbestosCheck.off': 'No: don’t ask',
+  'choices.asbestosCheck.what':
+    'A page per work order with what your office knows, a request and a notice to the customer to copy or print, and suspect material the crew finds, with photos. The Ready to start check lists orders without an answer. A quotation for a project with a Flemish site shows two bans on asbestos roofs and facades. Switching this off deletes nothing.',
+  'choices.asbestosCheck.law':
+    'Code of well-being at work, art. VI.3-10; Flemish Materials Decree, arts. 33/1 and 33/2. Flie judges no material, sends nothing and stops no work. Not validated by a specialist.',
   'choices.wasteRegister.title': 'Waste removals per site',
   'choices.wasteRegister.question':
     'Do you want to keep your waste removals and their receipts in Flie?',

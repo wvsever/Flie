@@ -41,6 +41,7 @@ export type ChoiceCard =
   | 'limosaSeen'
   | 'chainCheck'
   | 'weatherAbsences'
+  | 'asbestosCheck'
   | 'wasteRegister';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
@@ -141,6 +142,7 @@ export interface CompanyChoices {
   readonly limosaSeen?: boolean;
   /** Whether whole days not worked because of the weather are recorded (BC6); off by default. */
   readonly weatherAbsences?: boolean;
+  readonly asbestosCheck?: boolean;
   /** Whether Flie keeps the waste removals per site (BC52); off by default. */
   readonly wasteRegister?: boolean;
   readonly regionalWalloonSoil?: boolean;
@@ -218,6 +220,10 @@ const CHAIN_CHECK: readonly Option<boolean>[] = [
 const WEATHER_ABSENCES: readonly Option<boolean>[] = [
   { value: false, label: 'choices.weatherAbsences.off', isDefault: true },
   { value: true, label: 'choices.weatherAbsences.on', isDefault: false },
+];
+const ASBESTOS_CHECK: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.asbestosCheck.off', isDefault: true },
+  { value: true, label: 'choices.asbestosCheck.on', isDefault: false },
 ];
 const WASTE_REGISTER: readonly Option<boolean>[] = [
   { value: false, label: 'choices.wasteRegister.off', isDefault: true },
@@ -1022,6 +1028,37 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('weatherAbsences') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-asbestos-check">
+            <h2 id="choice-asbestos-check">{{ i18n.t('choices.asbestosCheck.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.asbestosCheck.question') }}</legend>
+              @for (option of asbestosCheck; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="asbestosCheck"
+                    [value]="option.value"
+                    [checked]="draftAsbestosCheck() === option.value"
+                    (change)="draftAsbestosCheck.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.chainCheck.shown') }}</dt>
+              <dd>{{ i18n.t('choices.asbestosCheck.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.asbestosCheck.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('asbestosCheck') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-waste-register">
             <h2 id="choice-waste-register">{{ i18n.t('choices.wasteRegister.title') }}</h2>
             <fieldset>
@@ -1126,6 +1163,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly limosaSeen = LIMOSA_SEEN;
   protected readonly chainCheck = CHAIN_CHECK;
   protected readonly weatherAbsences = WEATHER_ABSENCES;
+  protected readonly asbestosCheck = ASBESTOS_CHECK;
   protected readonly wasteRegister = WASTE_REGISTER;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
@@ -1163,6 +1201,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftLimosaSeen = signal(false);
   protected readonly draftChainCheck = signal(false);
   protected readonly draftWeatherAbsences = signal(false);
+  protected readonly draftAsbestosCheck = signal(false);
   protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
@@ -1311,6 +1350,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
     this.draftChainCheck.set(choices.chainCheck ?? false);
     this.draftWeatherAbsences.set(choices.weatherAbsences ?? false);
+    this.draftAsbestosCheck.set(choices.asbestosCheck ?? false);
     this.draftWasteRegister.set(choices.wasteRegister ?? false);
   }
 
@@ -1355,6 +1395,7 @@ export class CompanyChoicesPage implements OnInit {
           weatherListActivity: this.draftWeatherList(),
           limosaSeen: this.draftLimosaSeen(),
           weatherAbsences: this.draftWeatherAbsences(),
+          asbestosCheck: this.draftAsbestosCheck(),
           wasteRegister: this.draftWasteRegister(),
           regionalWalloonSoil: this.draftWalloonSoil(),
           regionalBrusselsSoil: this.draftBrusselsSoil(),

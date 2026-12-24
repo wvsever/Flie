@@ -16,6 +16,7 @@ import {
   readReport,
   sameFinding,
   sameGroundWorks,
+  type FindingFields,
 } from '../domain/ground-works';
 import {
   DEFAULT_PHOTO_POLICY,
@@ -27,6 +28,7 @@ import {
 } from '../domain/photos';
 import type {
   FindingPhoto,
+  FindingSubject,
   GroundFinding,
   GroundFindingChange,
   GroundWorks,
@@ -79,10 +81,10 @@ export interface FindingOutcome {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type Body = Readonly<Record<string, unknown>>;
-const asBody = (body: unknown): Body =>
+export const asBody = (body: unknown): Body =>
   typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Body) : {};
 
-const manages = (relation: Relation): boolean => relation.admin || relation.supervises;
+export const manages = (relation: Relation): boolean => relation.admin || relation.supervises;
 
 const orderView = (order: WorkOrder): GroundWorksPage['workOrder'] => ({
   id: order.id,
@@ -103,7 +105,7 @@ export async function readGroundWorksPage(
   const { order, relation } = found.value;
   const [record, findings, site] = await Promise.all([
     deps.groundWorks.get(order.id),
-    deps.groundWorks.listFindings(order.id),
+    deps.groundWorks.listFindings(order.id, 'ground'),
     manages(relation) ? deps.store.getWorksite(order.worksiteId) : Promise.resolve(null),
   ]);
   return ok({
@@ -175,19 +177,29 @@ export async function recordFinding(
 ): Promise<Result<FindingOutcome>> {
   const found = await visibleOrder(deps, actor, workOrderId);
   if (!found.ok) return found;
-  const { order, relation, actor: recorder } = found.value;
-  if (!manages(relation) && !relation.workerActive) return fail({ kind: 'not-found' });
   const body = asBody(input);
-  const id = body['id'];
-  if (typeof id !== 'string' || !UUID.test(id))
-    return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
   const fields = readFinding(body);
   if (!fields.ok) return fail({ kind: 'invalid', ...fields.refusal });
+  return storeFinding(deps, found.value, body['id'], { subject: 'ground', ...fields.value });
+}
+
+/** Stores a finding of either subject under the phone's id; see `recordFinding`. */
+export async function storeFinding(
+  deps: GroundWorksDeps,
+  found: { readonly order: WorkOrder; readonly relation: Relation; readonly actor: Actor },
+  id: unknown,
+  fields: FindingFields & { readonly subject: FindingSubject },
+): Promise<Result<FindingOutcome>> {
+  const { order, relation, actor: recorder } = found;
+  if (!manages(relation) && !relation.workerActive) return fail({ kind: 'not-found' });
+  if (typeof id !== 'string' || !UUID.test(id))
+    return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
 
   const same = (finding: GroundFinding): boolean =>
     finding.recordedBy === recorder.userId &&
     finding.workOrderId === order.id &&
-    sameFinding(finding, fields.value);
+    finding.subject === fields.subject &&
+    sameFinding(finding, fields);
   const existing = await deps.groundWorks.getFinding(id);
   if (existing !== null)
     return same(existing)
@@ -203,7 +215,7 @@ export async function recordFinding(
       id,
       workOrderId: order.id,
       worksiteId: order.worksiteId,
-      ...fields.value,
+      ...fields,
       recordedBy: recorder.userId,
       recordedAt: now,
     },
@@ -229,7 +241,7 @@ export async function recordFinding(
 }
 
 /** A finding the actor may see, with their relation to its work order. */
-async function visibleFinding(
+export async function visibleFinding(
   deps: GroundWorksDeps,
   actor: Actor | null,
   findingId: string,

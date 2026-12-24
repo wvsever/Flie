@@ -164,6 +164,15 @@ export interface ReadyGroundWorks {
   readonly plansReceived: boolean;
 }
 
+/** A work order planned that day with no settled answer on asbestos (BC48, ADR 0096). */
+export interface ReadyAsbestos {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly doubt: boolean;
+}
+
 /** Three working days, whatever weekends and public holidays fall between them (ADR 0090). */
 export const PIPELINE_LOOKAHEAD_DAYS = 14;
 
@@ -238,6 +247,8 @@ export interface ReadyCheckAnswer {
   readonly products: readonly ReadyProduct[];
   /** Whether the company wants the note on plans not recorded as received (ADR 0069). */
   readonly groundPlansNote: boolean;
+  /** Orders on Belgian sites to ask about, only while the choice asbestosCheck is on. */
+  readonly asbestos?: readonly ReadyAsbestos[];
   /** Administrators only, and only while the company switched the check on (ADR 0045). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   /**
@@ -477,8 +488,16 @@ export async function readyCheckInputs(
       order.state !== 'accepted' &&
       (scope === null || scope.has(order.worksiteId)),
   );
+  // BC48, ADR 0096: the day's orders nobody answered the asbestos question for, or in doubt.
+  const unasked = orders.filter(
+    (order) =>
+      order.asbestos !== undefined &&
+      (order.asbestos.answer === null || order.asbestos.answer === 'doubt') &&
+      order.state !== 'accepted' &&
+      (scope === null || scope.has(order.worksiteId)),
+  );
   const siteOf = new Map(worksites.map((site) => [site.id, site]));
-  const unread = [...new Set(marked.map((order) => order.worksiteId))].filter(
+  const unread = [...new Set([...marked, ...unasked].map((order) => order.worksiteId))].filter(
     (id) => !siteOf.has(id),
   );
   if (unread.length > 0)
@@ -596,6 +615,21 @@ export async function readyCheckInputs(
     })),
     products,
     groundPlansNote: choices.groundPlansNote,
+    ...(choices.asbestosCheck
+      ? {
+          asbestos: unasked
+            .filter(
+              (order) => (siteOf.get(order.worksiteId)?.country ?? HOME_COUNTRY) === HOME_COUNTRY,
+            )
+            .map((order) => ({
+              workOrderId: order.id,
+              title: order.title,
+              worksiteId: order.worksiteId,
+              worksiteLabel: order.worksiteLabel,
+              doubt: order.asbestos?.answer === 'doubt',
+            })),
+        }
+      : {}),
     ...(chainChecks === null ? {} : { chainChecks }),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({

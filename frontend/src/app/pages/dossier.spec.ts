@@ -147,7 +147,9 @@ describe('Dossier', () => {
     expect(root.querySelector('a[href="/accidents"]')).toBeNull();
     // Subcontractors first, the company itself last.
     expect(headings[0]).toBe('Roofing (synthetic)');
-    expect(text()).toContain('Documents ending within 30 days: 1. Ended: 1.');
+    expect(text()).toContain(
+      'Documents ending within 30 days (work permits: 120 days): 1. Ended: 1.',
+    );
     expect(text()).toContain('Hires further subcontractors on: Harbour Lane.');
     expect(text()).toContain('A1 certificate Ends soon');
     expect(text()).toContain('SYNTH-A1-1 · issued in Poland');

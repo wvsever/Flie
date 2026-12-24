@@ -303,6 +303,11 @@ export type RouteId =
   | 'groundFinding.report'
   | 'groundFinding.photo.get'
   | 'groundFinding.photo.put'
+  // The asbestos check before a job and a find during it (BC48, ADR 0096): records only.
+  | 'workOrder.asbestos.get'
+  | 'workOrder.asbestos.put'
+  | 'workOrder.asbestosFinds.create'
+  | 'groundFinding.asbestosOutcome'
   | 'worksite.snagLinks.list'
   | 'worksite.snagLinks.create'
   | 'snagLink.revoke'
@@ -766,6 +771,19 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { POST: 'workOrder.groundFindings.create' },
   },
   { path: '/ground-findings/:id/report', methods: { POST: 'groundFinding.report' } },
+  // The asbestos check (BC48, ADR 0096); telling the customer and photos use the finding's routes.
+  {
+    path: '/work-orders/:id/asbestos',
+    methods: { GET: 'workOrder.asbestos.get', PUT: 'workOrder.asbestos.put' },
+  },
+  {
+    path: '/work-orders/:id/asbestos-finds',
+    methods: { POST: 'workOrder.asbestosFinds.create' },
+  },
+  {
+    path: '/ground-findings/:id/asbestos-outcome',
+    methods: { PUT: 'groundFinding.asbestosOutcome' },
+  },
   {
     path: '/ground-findings/:id/photos/:photoId',
     methods: { GET: 'groundFinding.photo.get', PUT: 'groundFinding.photo.put' },

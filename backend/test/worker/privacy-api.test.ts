@@ -236,6 +236,13 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
+    // The asbestos check on the same order, with what followed a find (BC48, ADR 0096).
+    env.DB.prepare(
+      "INSERT INTO work_order_asbestos (work_order_id, answer, answered_on, reference, version, updated_by, updated_at) SELECT work_order_id, 'doubt', '2026-06-01', NULL, 1, ?, ? FROM ground_findings WHERE id = 'd0e1f2a3-0000-4000-8000-00000000f001'",
+    ).bind(DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO asbestos_finding_outcomes (finding_id, restart_on, restart_by, version, updated_by, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000f001', '2026-06-02', 'Site management (demo)', 1, ?, ?)",
+    ).bind(DEMO.employee, at),
     // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason, after an
     // earlier rejection Robin corrected (ADR 0037 amendment).
     env.DB.prepare(
@@ -343,6 +350,8 @@ describe('personal data export', () => {
         'snagsRecorded',
         'groundFindingsRecorded',
         'groundFindingReports',
+        'asbestosAnswers',
+        'asbestosOutcomes',
         'groundFindingPhotos',
         'timeAdjustments',
         'timeEvents',

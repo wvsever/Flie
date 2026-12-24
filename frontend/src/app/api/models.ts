@@ -526,6 +526,8 @@ export interface WorkOrder {
   readonly groundWorks?: boolean;
   /** Findings of unexpected cables or pipes nobody is recorded as told about yet. */
   readonly groundFindingsOpen?: number;
+  /** The asbestos check (BC48, ADR 0096); absent while the company's choice is off. */
+  readonly asbestos?: { readonly answer: string | null; readonly findsOpen: number };
 }
 
 export interface WorkOrderOutcome {

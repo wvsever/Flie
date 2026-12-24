@@ -47,6 +47,7 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
       pipelineWorks: answer.pipelineWorks ?? [],
       coordination: answer.coordination ?? [],
       chainChecks: answer.chainChecks ?? [],
+      asbestos: answer.asbestos ?? [],
       ...(answer.abroad === undefined ? {} : { abroad: answer.abroad }),
     }),
     plan: answer.plan,

@@ -4316,6 +4316,127 @@ paths:
         '413': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/asbestos:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getAsbestosCheck
+      summary: What the office knows about asbestos before a job, and suspect material found during it (BC48, ADR 0096).
+      description: >-
+        Records only: nothing is judged and nothing is blocked. Administrators, the site's supervisor today and the
+        order's assignee see it; anyone else gets 404. While the company's choice asbestosCheck is off, enabled is false,
+        record is null and finds is empty.
+      responses:
+        '200':
+          description: The page.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, workOrder, record, finds, canEdit, canReport]
+                properties:
+                  enabled: { type: boolean }
+                  workOrder:
+                    type: object
+                    required: [id, title, description, worksiteId, worksiteLabel, plannedOn, state]
+                    properties:
+                      id: { type: string, format: uuid }
+                      title: { type: string }
+                      description: { type: string }
+                      worksiteId: { type: string, format: uuid }
+                      worksiteLabel: { type: string }
+                      plannedOn: { type: string, format: date }
+                      state: { type: string }
+                      address:
+                        {
+                          type: string,
+                          description: To administrators and the site's supervisor only.,
+                        }
+                      region:
+                        type: [string, 'null']
+                        enum: [flanders, brussels, wallonia, null]
+                        description: To administrators and the site's supervisor only.
+                  record:
+                    oneOf:
+                      - $ref: '#/components/schemas/AsbestosRecord'
+                      - type: 'null'
+                  finds: { type: array, items: { $ref: '#/components/schemas/AsbestosFind' } }
+                  canEdit: { type: boolean }
+                  canReport: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveAsbestosAnswer
+      summary: Save what the office knows about asbestos before the job. Administrators only.
+      description: >-
+        version is the record's version, 0 when there is none; an older one is 409 stale-version and the same values
+        again return the record unchanged. An answer needs its day, no later than today (422 future). A null answer
+        takes an earlier one back. 409 choice-off while the company's choice is off. The audit event holds the answer
+        and whether a reference is set, never the reference.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version, answer]
+              properties:
+                version: { type: integer, minimum: 0 }
+                answer:
+                  type: [string, 'null']
+                  enum: [inventory, identified, none-suspect, no-existing, doubt, null]
+                answeredOn: { type: [string, 'null'], format: date }
+                reference: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AsbestosRecord' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/asbestos-finds:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: recordAsbestosFind
+      summary: Record material that may hold asbestos, found during the job; sent from the phone's outbox.
+      description: >-
+        Anyone who sees the work order records one. The id is chosen by the browser: the same find again answers 200,
+        different content under the same id 409 mutation-reused. Its photos and whom the office told use the
+        /ground-findings/{id} routes. 409 choice-off while the company's choice is off, too-many-findings above 50 per
+        order.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id]
+              properties:
+                id: { type: string, format: uuid }
+                damaged: { type: boolean, description: 'Broken, drilled or sawn.' }
+                note: { type: [string, 'null'], maxLength: 1000 }
+      responses:
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AsbestosFind' }
+        '200':
+          description: A replay of the same find.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AsbestosFind' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/ground-works:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -4474,6 +4595,43 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/GroundFinding' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /ground-findings/{id}/asbestos-outcome:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveAsbestosOutcome
+      summary: Record the analysis of suspect material and who decided to resume (BC48, ADR 0096). Administrators and the site's supervisor.
+      description: >-
+        version is the outcome's version, 0 when there is none; an older one is 409 stale-version and the same values
+        again return the find unchanged. A result needs its day and a restart needs who decided (422 missing); days are
+        no later than today (422 future). restartBy names a role or an organisation, never a person. 409 choice-off
+        while the company's choice is off. A finding of a cable or pipe is 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 0 }
+                result: { type: [string, 'null'], enum: [asbestos, not-in-sample, null] }
+                resultOn: { type: [string, 'null'], format: date }
+                resultReference: { type: [string, 'null'], maxLength: 200 }
+                restartOn: { type: [string, 'null'], format: date }
+                restartBy: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AsbestosFind' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -8794,7 +8952,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8852,6 +9010,7 @@ paths:
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
+                asbestosCheck: { type: boolean }
                 wasteRegister: { type: boolean }
                 regionalWalloonSoil: { type: boolean }
                 regionalBrusselsSoil: { type: boolean }
@@ -10197,6 +10356,20 @@ paths:
                   groundPlansNote:
                     type: boolean
                     description: The company's choice whether the check notes plans not recorded as received (ADR 0045, ADR 0069).
+                  asbestos:
+                    type: array
+                    description: >-
+                      Only while the company's choice asbestosCheck is on (BC48, ADR 0096): the day's work orders on
+                      sites in Belgium, not accepted, with no answer about asbestos or in doubt.
+                    items:
+                      type: object
+                      required: [workOrderId, title, worksiteId, worksiteLabel, doubt]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        doubt: { type: boolean }
                   chainChecks:
                     type: array
                     description: >-
@@ -11775,6 +11948,96 @@ components:
           type: boolean
           description: >-
             Marked as mechanical ground works with a plans-received day recorded (BC27, ADR 0069); never the day itself.
+        asbestos:
+          type: object
+          description: Only while the company's choice asbestosCheck is on (BC48, ADR 0096).
+          required: [answer, findsOpen]
+          properties:
+            answer:
+              type: [string, 'null']
+              enum: [inventory, identified, none-suspect, no-existing, doubt, null]
+            findsOpen:
+              type: integer
+              minimum: 0
+              description: Finds of suspect material with nobody recorded as told yet.
+    AsbestosRecord:
+      type: object
+      description: What the office knows about asbestos before a job, typed by hand (BC48, ADR 0096).
+      required: [workOrderId, answer, answeredOn, reference, version, updatedByName, updatedAt]
+      properties:
+        workOrderId: { type: string, format: uuid }
+        answer:
+          type: [string, 'null']
+          enum: [inventory, identified, none-suspect, no-existing, doubt, null]
+        answeredOn: { type: [string, 'null'], format: date }
+        reference: { type: [string, 'null'], maxLength: 200 }
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string }
+        updatedAt: { type: string, format: date-time }
+    AsbestosFind:
+      type: object
+      description: Material that may hold asbestos, found during a job, with what followed (BC48, ADR 0096).
+      required:
+        [
+          id,
+          workOrderId,
+          damaged,
+          note,
+          recordedByName,
+          recordedAt,
+          toldWhom,
+          toldAt,
+          toldByName,
+          version,
+          photos,
+          outcome,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workOrderId: { type: string, format: uuid }
+        damaged: { type: boolean }
+        note: { type: [string, 'null'], maxLength: 1000 }
+        recordedByName: { type: string }
+        recordedAt: { type: string, format: date-time }
+        toldWhom: { type: [string, 'null'], maxLength: 200 }
+        toldAt: { type: [string, 'null'], format: date-time }
+        toldByName: { type: [string, 'null'] }
+        version: { type: integer, minimum: 1 }
+        photos:
+          type: array
+          items:
+            type: object
+            required: [id, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              createdAt: { type: string, format: date-time }
+        outcome:
+          type: [object, 'null']
+          required:
+            [
+              findingId,
+              result,
+              resultOn,
+              resultReference,
+              restartOn,
+              restartBy,
+              version,
+              updatedByName,
+              updatedAt,
+            ]
+          properties:
+            findingId: { type: string, format: uuid }
+            result:
+              type: [string, 'null']
+              enum: [asbestos, not-in-sample, null]
+              description: not-in-sample means only that the laboratory found none in the sample it was given.
+            resultOn: { type: [string, 'null'], format: date }
+            resultReference: { type: [string, 'null'], maxLength: 200 }
+            restartOn: { type: [string, 'null'], format: date }
+            restartBy: { type: [string, 'null'], maxLength: 200 }
+            version: { type: integer, minimum: 1 }
+            updatedByName: { type: string }
+            updatedAt: { type: string, format: date-time }
     GroundWorks:
       type: object
       description: The office's ground-works record of a work order, typed by hand (BC27, ADR 0066). Not checked against KLIP.
@@ -11824,6 +12087,7 @@ components:
           id,
           workOrderId,
           worksiteId,
+          subject,
           installation,
           situation,
           offsetCm,
@@ -11842,6 +12106,10 @@ components:
         id: { type: string, format: uuid }
         workOrderId: { type: string, format: uuid }
         worksiteId: { type: string, format: uuid }
+        subject:
+          type: string
+          enum: [ground, asbestos]
+          description: A cable or pipe, or suspect material (ADR 0096), which this page's list leaves out.
         installation:
           { type: string, enum: [electricity, gas, water, sewer, telecom, other, unknown] }
         situation: { type: string, enum: [not-on-plan, elsewhere] }
@@ -13080,6 +13348,7 @@ components:
           regionalFinds,
           regionalEnergyPapers,
           chainCheck,
+          asbestosCheck,
           changes,
           version,
         ]
@@ -13247,6 +13516,12 @@ components:
             Whether the ready-to-start check names, to administrators, a direct subcontractor on a planned Flemish site
             whose statement or documents have no day recorded (ADR 0031 amendment of 23 December 2026). False by
             default; advice only.
+        asbestosCheck:
+          type: boolean
+          description: >-
+            Whether work orders ask what is known about asbestos before the job and take a find during it (BC48, ADR
+            0096). False by default: a new record is refused (409 choice-off) and stored ones are left out of every
+            answer except the person's export. Switching it off deletes nothing.
         changes:
           type: object
           required:
@@ -13269,6 +13544,7 @@ components:
               limosaSeen,
               chainCheck,
               weatherAbsences,
+              asbestosCheck,
               wasteRegister,
             ]
           properties:
@@ -13287,6 +13563,7 @@ components:
             limosaSeen: { $ref: '#/components/schemas/CompanyChoiceChange' }
             chainCheck: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherAbsences: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            asbestosCheck: { $ref: '#/components/schemas/CompanyChoiceChange' }
             wasteRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     FirstAidCard:

@@ -672,12 +672,12 @@ export const pagesNl: PageMessages = {
     'Schoonmaak (koninklijk besluit van 9 februari 1971, art. 1): het comité voor de schoonmaak is niet bevoegd voor bouwwerk.',
   'committees.help.otherTitle': 'Ander personeel',
   'committees.help.other':
-    'Voor de bedienden van een bouwbedrijf is dat normaal paritair comité 200, het aanvullend paritair comité voor de bedienden: daar worden de sectorakkoorden voor de bedienden in de bouw gesloten, sinds 1 januari 2026 de pensioenovereenkomst 192922/CO/200 voor “PC 200 Bedienden die werkzaam zijn in de Ondernemingsactiviteit Bouw”. Het koninklijk besluit van 4 november 1974 (art. 1, zoals vervangen vanaf 17 april 2014) dekt bedienden die hoofdzakelijk hoofdarbeid verrichten en onder geen eigen comité vallen, en noemt de bouw niet. FOD WASO (geen wet) zegt dat de hoofdactiviteit van de werkgever het comité bepaalt. Je sociaal secretariaat bevestigt welk comité van toepassing is.',
+    'Voor de bedienden van een bouwbedrijf is dat normaal paritair comité 200, het aanvullend paritair comité voor de bedienden: daar worden de sectorakkoorden voor de bedienden in de bouw gesloten, tot eind 2026 de pensioenovereenkomst 192922/CO/200 en vanaf 1 januari 2027 202739/CO/200, voor “PC 200 Bedienden die werkzaam zijn in de Ondernemingsactiviteit Bouw”. Het koninklijk besluit van 4 november 1974 (art. 1, zoals vervangen vanaf 17 april 2014) dekt bedienden die hoofdzakelijk hoofdarbeid verrichten en onder geen eigen comité vallen, en noemt de bouw niet. FOD WASO (geen wet) zegt dat de hoofdactiviteit van de werkgever het comité bepaalt. Je sociaal secretariaat bevestigt welk comité van toepassing is.',
   'committees.help.weatherTitle': 'Loon bij slecht weer',
   'committees.help.weather':
     'Het koninklijk besluit van 16 december 1981, art. 1, geldt voor arbeiders van bouwwerkgevers wier normale activiteit op de lijst staat, onder meer grondwerken, funderingen, wegen en bestratingen, metsel-, beton- en rioleringswerken, afbraak, asfalt, stellingbouw, ondergrondse leidingen, afsluitingen, voegwerk en dakwerken. Schilderwerk, tegelwerk, schrijnwerk en sanitair of verwarming staan er niet op. Flie vergelijkt deze lijst niet met je activiteit.',
   'committees.source':
-    'Koninklijke besluiten van 4 maart 1975, 18 mei 1973, 5 juli 1978, 13 maart 1985, 9 februari 1971, 4 november 1974 en 16 december 1981, en overeenkomst 192922/CO/200, zoals het project ze las; niet nagekeken door een specialist.',
+    'Koninklijke besluiten van 4 maart 1975, 18 mei 1973, 5 juli 1978, 13 maart 1985, 9 februari 1971, 4 november 1974 en 16 december 1981, en overeenkomsten 192922/CO/200 en 202739/CO/200, zoals het project ze las; niet nagekeken door een specialist.',
   'corrections.open': 'Corrigeren',
   'corrections.entries': 'Registraties deze week',
   'corrections.added': 'toegevoegd door een nakijker',
@@ -3362,7 +3362,10 @@ export const pagesNl: PageMessages = {
   'dossier.title': 'Dossier',
   'dossier.hint':
     'Documenten die aantonen wie voor wie werkt op je werven. Flie bewaart referenties en datums, geen kopieën, en beslist niet welke documenten verplicht zijn.',
-  'dossier.reminder': 'Documenten die binnen 30 dagen aflopen: {ending}. Afgelopen: {ended}.',
+  'dossier.reminder':
+    'Documenten die binnen 30 dagen aflopen (arbeidsvergunningen: 120 dagen): {ending}. Afgelopen: {ended}.',
+  'dossier.renewPermitBy':
+    'Vraag de hernieuwing aan uiterlijk op {day}: twee maanden voor het einde, de laatste dag in Vlaanderen en Wallonië. Voor sommige vergunningen is dat één maand; de termijn voor Brussel is niet gevonden.',
   'dossier.own': 'ons bedrijf',
   'dossier.onward':
     'Geeft verder werk in onderaanneming op: {projects}. In de bouw mag een onderaannemer niet het geheel van zijn overeenkomst doorgeven, en ook niet alleen de coördinatie behouden (wet van 15 mei 2024, art. 147). Ga na of dit bedrijf zelf een deel uitvoert; het contract kan meer beperken.',
@@ -3922,6 +3925,80 @@ export const pagesNl: PageMessages = {
   'siteAsbestos.health': 'Elke werknemer krijgt een gezondheidsbeoordeling voor de blootstelling.',
   'siteAsbestos.source':
     'Codex over het welzijn op het werk, boek VI, titels 3 en 4, zoals gewijzigd vanaf 22 december 2025 en gelezen op 23 december 2026. De gewesten hebben eigen asbestregels, die hier niet in staan. Niet gevalideerd door een specialist. Flie meldt niets en legt geen werk stil.',
+  'asbestos.title': 'Asbest',
+  'asbestos.workerLink': 'Verdacht materiaal? (asbest)',
+  'asbestos.siteLink': 'Asbest: beantwoord',
+  'asbestos.siteLinkOpen': 'Asbest: nog niet bekeken',
+  'asbestos.siteLinkDoubt': 'Asbest: twijfel',
+  'asbestos.openFinds': '{count} niet gemeld',
+  'asbestos.off':
+    'De asbestvraag staat uit. Een beheerder kan ze aanzetten bij Instellingen, Keuzes van het bedrijf.',
+  'asbestos.before': 'Voor het werk',
+  'asbestos.question': 'Wat is er bekend over asbest op de plaats waar u werkt?',
+  'asbestos.answer.none': 'Nog niet bekeken',
+  'asbestos.answer.inventory': 'De asbestinventaris van de klant is ontvangen',
+  'asbestos.answer.identified': 'Een eerdere identificatie of een labresultaat wordt gebruikt',
+  'asbestos.answer.none-suspect': 'We raken in dit werk geen verdacht materiaal',
+  'asbestos.answer.no-existing': 'Het werk raakt niets dat er al stond',
+  'asbestos.answer.doubt': 'Twijfel',
+  'asbestos.answeredOn': 'Dag',
+  'asbestos.reference': 'Referentie (nummer van verslag of attest)',
+  'asbestos.noClaim':
+    'Dit legt vast wat uw kantoor weet. Het betekent niet dat er geen asbest is of dat het werk mag starten.',
+  'asbestos.request': 'Vraag aan de klant',
+  'asbestos.request.subject': 'Asbest: informatie nodig voor {site}',
+  'asbestos.request.job': 'Werk: {job}, gepland vanaf {date}.',
+  'asbestos.request.ask':
+    'Kunt u ons voor die dag de asbestinventaris of het asbestattest bezorgen voor de delen waar we werken, of een labresultaat als u dat hebt? Laat het ons weten als u niets hebt. Dan spreken we af wie verdacht materiaal laat onderzoeken.',
+  'asbestos.request.law':
+    'We vragen dit omdat een aannemer voor de start de nodige maatregelen moet nemen om verdachte materialen te identificeren (codex over het welzijn op het werk, art. VI.3-10, § 1).',
+  'asbestos.copy': 'Tekst kopiëren',
+  'asbestos.print': 'Afdrukken',
+  'asbestos.copied': 'Gekopieerd.',
+  'asbestos.copyFailed': 'Kopiëren lukte niet. Selecteer de tekst en kopieer ze zelf.',
+  'asbestos.finds': 'Verdacht materiaal gevonden tijdens het werk',
+  'asbestos.noFinds': 'Niets geregistreerd.',
+  'asbestos.newFind': 'Verdacht materiaal registreren',
+  'asbestos.note': 'Wat en waar?',
+  'asbestos.noNote': 'Verdacht materiaal',
+  'asbestos.damaged': 'Gebroken of bewerkt',
+  'asbestos.damagedField': 'Het is gebroken, geboord of gezaagd',
+  'asbestos.record': 'Registreren',
+  'asbestos.recorded': 'Geregistreerd. Bel ook uw kantoor: Flie verwittigt niemand.',
+  'asbestos.notTold': 'Klant: niet geregistreerd als verwittigd',
+  'asbestos.followUp': 'Klant, analyse en herstart',
+  'asbestos.toldWhom': 'Wie is verwittigd? (bedrijf of functie, geen naam van een persoon)',
+  'asbestos.toldAt': 'Wanneer',
+  'asbestos.saveTold': 'Opslaan wie verwittigd is',
+  'asbestos.result': 'Analyse',
+  'asbestos.result.none': 'Nog geen resultaat',
+  'asbestos.result.asbestos': 'Het staal bevat asbest',
+  'asbestos.result.not-in-sample': 'Geen asbest gevonden in dit staal',
+  'asbestos.resultOn': 'Dag van het resultaat',
+  'asbestos.restartOn': 'Werk hervat op',
+  'asbestos.restartBy': 'Wie besliste? (functie of bedrijf, geen naam van een persoon)',
+  'asbestos.saveOutcome': 'Analyse en herstart opslaan',
+  'asbestos.restarted': 'Werk hervat op {date}, beslist door {by}.',
+  'asbestos.notice': 'Melding aan de klant',
+  'asbestos.notice.subject': 'Verdacht materiaal gevonden op {site}',
+  'asbestos.notice.found':
+    'Tijdens het werk “{job}” vonden we materiaal dat asbest kan bevatten. Geregistreerd op {date}.',
+  'asbestos.notice.stopped':
+    'Het werk moet stilliggen overal waar er nog meer kan zitten en in elke zone die besmet kan zijn. Die zones moeten aangeduid en afgebakend zijn, en onbevoegden moeten buiten blijven.',
+  'asbestos.notice.ask':
+    'Laat ons weten wie het materiaal laat analyseren en wie de inventaris bijwerkt. Het werk daar kan pas herstarten als dat gebeurd is en de werknemers beschermd zijn.',
+  'asbestos.notice.law': 'Codex over het welzijn op het werk, art. VI.3-10, § 2.',
+  'asbestos.source':
+    'Codex over het welzijn op het werk, art. VI.3-10, zoals van kracht sinds 22 december 2025. Of dit op dezelfde manier geldt voor een zelfstandige zonder personeel, is niet bekend. De gewesten hebben eigen regels, die hier niet in staan. Niet gevalideerd door een specialist. Flie verstuurt niets en legt geen werk stil.',
+  'quoteAsbestos.title': 'Asbest op het dak of de gevel?',
+  'quoteAsbestos.question':
+    'Vraag, voor u werk aan een dak of gevel in Vlaanderen aanbiedt, of de bekleding asbest bevat.',
+  'quoteAsbestos.fix':
+    'Iets bevestigen aan of over asbesthoudende bekleding is verboden, zoals zonnepanelen, een overzetdak of een reclamepaneel (Materialendecreet, art. 33/1).',
+  'quoteAsbestos.clean':
+    'Bekleding van asbestcement reinigen of ontmossen is verboden (art. 33/2).',
+  'quoteAsbestos.source':
+    'Dit staat hier omdat dit project een werf in Vlaanderen heeft. U kunt de offerte altijd versturen. Niet gevalideerd door een specialist.',
   'siteCrusher.title': 'Puinbreker op de werf (Vlaanderen)',
   'siteCrusher.scope':
     'Het eigen puin van de werf opslaan en breken vraagt enkel een melding (klasse 3) als dit allemaal klopt:',
@@ -4124,7 +4201,7 @@ export const pagesNl: PageMessages = {
   'mySafety.hint':
     'Zoals je bedrijf ze invulde. Vraag het kantoor als er iets niet klopt of ontbreekt.',
   'overview.dossier':
-    'Dossier: {ending} documenten lopen binnen 30 dagen af en {ended} zijn afgelopen.',
+    'Dossier: {ending} documenten lopen binnen 30 dagen (arbeidsvergunningen: 120) af en {ended} zijn afgelopen.',
   'overview.dossierLink': 'Het dossier openen',
   'ready.title': 'Klaar om te starten',
   'ready.hint':
@@ -4161,6 +4238,11 @@ export const pagesNl: PageMessages = {
   'ready.noClaim':
     'Flie controleert alleen wat hier is ingevuld. Het controleert niets bij een overheidsdienst en zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat. Of een aangifte van werken nodig is, staat op de pagina Verplichtingen; deze controle toont het nog niet.',
   'ready.openSite': 'De werf openen',
+  'ready.openAsbestos': 'De asbestvraag openen',
+  'ready.code.asbestos-open':
+    'Niemand heeft geregistreerd wat er bekend is over asbest voor dit werk op {site}. Voor onderhoud, herstelling, verwijdering of sloop moet de aannemer de nodige maatregelen nemen om verdachte materialen te identificeren (codex over het welzijn op het werk, art. VI.3-10, § 1). Niet gevalideerd door een specialist.',
+  'ready.code.asbestos-doubt':
+    'Voor dit werk op {site} staat asbest geregistreerd als twijfel. Bij de geringste twijfel wordt verdacht materiaal behandeld als asbest (codex over het welzijn op het werk, art. VI.3-10, § 1). Niet gevalideerd door een specialist.',
   'ready.openGroundWorks': 'De grondwerken openen',
   'ready.code.ground-plans-missing':
     'Grondwerken gepland op {site}, geen plannen geregistreerd als ontvangen. In Vlaanderen mogen grondwerken pas starten nadat de KLIP-plannen ontvangen zijn (KLIP-decreet, art. 11, § 2, minstens sinds 1 januari 2016 van kracht). Manuele grondwerken en overmacht vragen geen planaanvraag (art. 8); Flie beslist dat niet. Niet gevalideerd door een specialist.',
@@ -5548,7 +5630,7 @@ export const pagesNl: PageMessages = {
   'allowances.meals.when':
     'Elke maand gecrediteerd. Het aantal wordt rechtgezet uiterlijk de laatste dag van de maand na het kwartaal.',
   'allowances.meals.note':
-    'Niet voor studenten of flexi-jobbers. Een koninklijk besluit dat deze twee cao’s voor iedereen bindend maakt, is hier niet bekend. Gelezen op 23 december 2026.',
+    'Niet voor studenten of flexi-jobbers. Het register van FOD WASO vermeldt een koninklijk besluit van 17 december 2026 voor cao 199088, nog niet teruggevonden in het Belgisch Staatsblad; voor 200904 is er geen bekend. Gelezen op 24 december 2026.',
   'allowances.kit': 'Gereedschap, kledij, en kost en huisvesting',
   'allowances.kit.tools':
     'Eigen gereedschap, € 0,04 per gewerkt uur: marmerbewerkers en steenhouwers, schrijnwerkers, timmerlieden en trapmakers in een schrijnwerkerij, loodgieters-zinkbewerkers, timmerlieden en bekisters van ruwbouwondernemingen op de werf, en witsteenzagers, -houwers en beeldhouwers.',
@@ -6784,6 +6866,14 @@ export const pagesNl: PageMessages = {
     'Per werknemer en dag: de werf, het soort weer, de geplande uren, en of de werknemer niet moest komen of aankwam en niet kon beginnen. Nooit een reden over de persoon. De werfleider van de werf en beheerders registreren en zien het, en beheerders zien het in de maandlijst; het gaat niet naar het loonbestand. De dagen staan in de gegevensexport van de werknemer en worden samen met de planning verwijderd. Kiest u later Nee, dan worden de dagen verborgen, niet verwijderd.',
   'choices.weatherAbsences.law':
     'Het verschil kan tellen voor het dagloon en voor tijdelijke werkloosheid (wet van 3 juli 1978, art. 27 en 50; koninklijk besluit van 16 december 1981, art. 1bis). Flie beslist over geen van beide en stuurt niets naar de RVA. Niet gevalideerd door een specialist.',
+  'choices.asbestosCheck.title': 'Asbest: vragen voor elk werk',
+  'choices.asbestosCheck.question': 'Moeten werkbonnen vragen wat er bekend is over asbest?',
+  'choices.asbestosCheck.on': 'Ja: vraag het, en laat de ploeg verdacht materiaal registreren',
+  'choices.asbestosCheck.off': 'Nee: niet vragen',
+  'choices.asbestosCheck.what':
+    'Een pagina per werkbon met wat uw kantoor weet, een vraag en een melding aan de klant om te kopiëren of af te drukken, en verdacht materiaal dat de ploeg vindt, met foto’s. De controle ‘Klaar om te starten’ toont werkbonnen zonder antwoord. Een offerte voor een project met een Vlaamse werf toont twee verboden voor asbestdaken en -gevels. Uitzetten verwijdert niets.',
+  'choices.asbestosCheck.law':
+    'Codex over het welzijn op het werk, art. VI.3-10; Vlaams Materialendecreet, art. 33/1 en 33/2. Flie beoordeelt geen materiaal, verstuurt niets en legt geen werk stil. Niet gevalideerd door een specialist.',
   'choices.wasteRegister.title': 'Afvalafvoer per werf',
   'choices.wasteRegister.question':
     'Wilt u uw afvalafvoer en de ontvangstbewijzen in Flie bewaren?',
