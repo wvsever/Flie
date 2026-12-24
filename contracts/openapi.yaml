@@ -22827,6 +22827,7 @@ components:
                 approvedAt,
                 dailyMs,
                 totalMs,
+                night,
                 absences,
                 engagements,
                 pc124BlueCollar,
@@ -22843,6 +22844,16 @@ components:
                 items: { type: integer }
                 description: Worked milliseconds per day, Monday first, from the approval snapshot.
               totalMs: { type: [integer, 'null'] }
+              night:
+                type: [object, 'null']
+                required: [from20Ms, from22Ms]
+                description: >-
+                  Worked milliseconds per day, Monday first, between 20:00 and 22:00 and between
+                  22:00 and 06:00, from the approval snapshot; each session counts on the day it
+                  started. Null while not approved, and for weeks approved before Flie kept this.
+                properties:
+                  from20Ms: { type: array, items: { type: integer } }
+                  from22Ms: { type: array, items: { type: integer } }
               absences:
                 type: array
                 items:
