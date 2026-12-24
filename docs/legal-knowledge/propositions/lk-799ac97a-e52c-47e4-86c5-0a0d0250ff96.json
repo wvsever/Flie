@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-799ac97a-e52c-47e4-86c5-0a0d0250ff96",
   "kind": "obligation",
   "title": "Royal decree 11 February 2014 art. 1: presence-registration database security, traceability and evidential value",
@@ -78,6 +78,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "dit besluit."
+    },
+    {
+      "id": "e8",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "sourceSha256": "e80c0ef0262570f626686be1bd681734a2102d9bd47d7404c6ed3c59e127b29b",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Treden in werking op 1 januari 2027"
+    },
+    {
+      "id": "e9",
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c",
+      "passageId": "p-462b5b246adc111b2f362f4f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2022-11-22/05, art. 1, 002; Inwerkingtreding : 29-12-2022>"
     }
   ],
   "actor": {
@@ -121,14 +141,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "17b2e52d2919cc31dbe1a104c29ddd70441c416a79c692ab92bb7cedfb995a05",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 1 and its 2022 and 2026 amendments were read; the unquoted 'operated by RSZ' was removed and the security duty is now quoted. It tells a company that the official database, not its own records, has evidential value for presence registrations."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e8", "e9"],
+      "note": "Start date that the text itself sets, or that Justel shows for it; the archived copy shows no later amendment for the quoted parts of Art. 1, Art. 8."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

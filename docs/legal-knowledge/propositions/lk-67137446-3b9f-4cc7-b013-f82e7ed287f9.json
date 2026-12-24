@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
   "kind": "definition",
   "title": "Joint Committee for cleaning: undertakings cleaning for third parties without repair work",
@@ -65,6 +65,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "huis aan huis ophalen, inclusief de inontvangstneming, het laden en het wegbrengen tot het lospunt."
+    },
+    {
+      "id": "e7",
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "sourceSha256": "eb40c7a21e24e3160f7034f2d23fe1d7718ffe31ee28a5757792312b48e63807",
+      "passageId": "p-1efa65323f79994d3c7b4805",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 29 maart 1971"
     }
   ],
   "actor": {
@@ -92,14 +102,18 @@
     "The archived Justel HTML contains legacy-encoded characters (for example § and °) rendered as U+FFFD by the current extractor; evidence quotes keep the extracted characters exactly. Consult the original before review.",
     "No executable rule; empty collections do not imply absence of further conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the 1971 joint-committee decree; the claim matches and decides which agreements bind an employer whose activity borders construction."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "1971-03-29",
+      "evidenceIds": ["e7"],
+      "note": "Start date that the text itself sets, or that Justel shows for it; the archived copy shows no later amendment for the quoted parts of Art. 1."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

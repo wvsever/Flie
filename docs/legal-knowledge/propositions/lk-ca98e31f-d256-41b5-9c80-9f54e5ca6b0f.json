@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
   "kind": "definition",
   "title": "Royal decree of 10 June 2001 art. 16: catch-up rest, including 'construction catch-up rest' under royal decree no. 213 or a PC 124 working-time reduction agreement, kept apart from other catch-up rest",
@@ -145,6 +145,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "inhaalrust andere dan inhaalrust bouwbedrijf en inhaalrust in het kader van arbeidsduurvermindering"
+    },
+    {
+      "id": "e15",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 januari 2003 (ART. (1))"
+    },
+    {
+      "id": "e16",
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813",
+      "passageId": "p-6db6d9cfe8a30502780155aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<W 2000-08-12/62, art. 169, 2°, 008; Inwerkingtreding : 10-09-2000>"
     }
   ],
   "actor": {
@@ -211,14 +231,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "18c7e0ffd809122468b97493cb055c2a9c488790ae5a7f2a202fea9b4a7fb137",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: royal decree of 10 June 2001 art. 16 and its Report, royal decree no. 213 art. 2 and the RSZ codes 1 and 12 (guidance, labelled); quotes were added for the yearly dates set by the King and for the other catch-up rest under code 1. PC 124 rest days are a core construction working-time item, so it fits the sector rest days part of the entry."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2003-01-01",
+      "evidenceIds": ["e15", "e16"],
+      "note": "Start date that the text itself sets, or that Justel shows for it; the archived copy shows no later amendment for the quoted parts of Art. 16, Art. 2."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
