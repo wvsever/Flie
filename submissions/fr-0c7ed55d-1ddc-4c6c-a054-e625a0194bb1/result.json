@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9696b995e23f5cba888aeb99",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "startedAt": "2026-12-24T09:36:58Z",
+  "completedAt": "2026-12-24T09:43:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-public-road-code-2024",
+      "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7"
+    },
+    {
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398"
+    },
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+      "inputSha256": "67fa528eb77f0648085f01bf81d8a7a460766629b30513d0a9a3c86a10d8ef72",
+      "outputSha256": "da495ae6a2a6ed9f4bfcf0d9863d4ac9c8af99061559ba55e9539ca04d8ddb6d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says no Brussels replacement is saved, but the archive holds the Brussels government decree of 29 August 2024 on the Brussels Code of the public road (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 from 1 June 2027; it does not name the ministerial decree of 7 May 1999.",
+          "proposedCorrection": "Replace \"no Brussels replacement is saved\" with: the Brussels Public Road Code (decree of 29 August 2024, in force 1 June 2027) repeals the 1975 Road Code in Brussels from that date; whether the ministerial decree of 7 May 1999 survives there afterwards is unknown.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Read in brussels-public-road-code-2024: art. 25 'Het koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en het gebruik van de openbare weg, wordt opgeheven.' and art. 26 'Dit besluit treedt in werking op [1 1 juni 2027]1' (amended by BESL 2026-06-18/06, art. 11). No text of the decree names the ministerial decree of 7 May 1999 (searched). Limitation 1 now records this and keeps survival in Brussels after 1 June 2027 unknown.",
+          "resolutionEvidence": [
+            "p-f368821688ec54215b77d170",
+            "p-c6188d3a919beb78120e861f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-b f1] The title states the repeal for the Walloon Region as a fact, but the only evidence is the Justel consolidation note naming the Walloon government decree of 16 December 2020; the reviewer took the repealing Walloon decree itself to be unarchived.",
+          "proposedCorrection": "Add a limitation saying that the Walloon government decree of 16 December 2020 (art. 72) is not archived and that the Walloon repeal and its 1 March 2021 date rest on the Justel consolidation note.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved differently from the proposed correction, because its premise is wrong: the Walloon decree is archived (walloon-worksite-signalling-decree-2020, Justel consolidation), as claude-w25-rev-a also read. Art. 72: 'Het ministerieel besluit van 7 mei 1999 betreffende het signaleren van werken en verkeersbelemmeringen op de openbare weg wordt opgeheven.'; art. 73: 'Dit besluit treedt in werking op 1 maart 2021.' The Walloon repeal claim now cites these binding articles (new e35, e36) besides the Justel note (e21), and adds the art. 73, second paragraph, transition for authorisations issued before 1 March 2021 (e37); limitation 1 notes that exception.",
+          "resolutionEvidence": [
+            "e35",
+            "e36",
+            "e37",
+            "p-f70259084ced33af36e87607",
+            "p-70e9d5bce4b787b270be14a3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree (drawings): not captured by the text extraction; not material to the panel rule.",
+        "Any act after the archived Justel copies (1999 decree updated to 11 February 2021) that amends or repeals the ministerial decree in Flanders or Brussels: not archived; stays unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Walloon repeal now bound to arts. 72 and 73 of the archived Walloon decree with its transitional rule; Brussels limitation corrected. Twin: lk-f684bb25-24b0-442d-81e4-9f1528aacaf9 limitation 1 repeats 'no Brussels replacement is saved' (unassigned, not edited)."
+    },
+    {
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "inputSha256": "2f32b09873e5b0abb30a83a8b6242bb53fa11f4edd579b84077810fac4d69528",
+      "outputSha256": "d9767ca1249f85da5ef9f6d63bc532bad760f66c8ec767df6a86241ceb953880",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Under Materials Decree art. 32, second paragraph (version from 1 June 2012), the Flemish Government's rules for specific special waste may depart from arts. 6, 11, 13 and 26 where efficient disposal or recovery requires it. The record does not mention this power to derogate from art. 13. It is an enabling power, not a derogation in force.",
+          "proposedCorrection": "Add a limitation saying that art. 32, second paragraph, allows the Government's rules for specific special waste to depart from art. 13, and that any such derogation in VLAREMA is not stated here.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Read art. 32 (version 1185471, from 1 June 2012, no end date): 'Ze kunnen voor welbepaalde bijzondere afvalstoffen en activiteiten die gericht zijn op het beheer van de afvalstoffen, voorschriften omvatten die afwijken van de bepalingen van artikel 6, 11, 13 en 26, als dat vereist is voor de doelmatige verwijdering of de nuttige toepassing van de afvalstoffen.' A limitation now records this enabling power and that no VLAREMA departure from art. 13 was checked.",
+          "resolutionEvidence": [
+            "p-9cde51985205b3216555820c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-b f2] The archived Codex consolidation carries article versions up to at least 20 August 2026 (art. 3), and art. 13 has a single version from 1 June 2012 with no end date; the limitation saying that currency was not verified at all is more cautious than the evidence requires.",
+          "proposedCorrection": "State that the archived consolidation, which includes 2026 versions of other articles, shows art. 13 unchanged since 1 June 2012 with no end date. Note that later amendments after the archive date are not verified.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In the archived JSON, ArtikelVersies holds art. 13 only as version 1185452 (StartDatum 2012-06-01, EindDatum null), the latest version start is 2026-08-20 (art. 3), and ToekomstigeArtikelVersies holds only art. 40. Limitation 0 now states this and keeps amendments after the archive unverified.",
+          "resolutionEvidence": [
+            "e1",
+            "p-6e0b408765cfe8e106438e83",
+            "p-ad1f9981b8ee2565b67030a9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e0b408765cfe8e106438e83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cde51985205b3216555820c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREMA: not re-read for a departure from art. 13 under art. 32; stays unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 32 derogation power recorded and currency limitation updated; the registration duty is unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9463 propositions, worktree at main 752622393c7e with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9463 records, 3569 edges, 0 errors, 0 dependency cycles, 30 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-1f9a7b3f-fd35-453e-957c-20c9582f75bf and validate.history fr-6ddd42d0-b9aa-4daf-a6bc-632c7e14b14a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main 20ee02a0698d, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-9696b995e23f5cba888aeb99, fence 1776 (scope improvement:lp-79894cda9d4324dc5ecdd864), routed by improvement.plan fr-2759d3e9-b47c-46af-8275-0b5013bdb643. Findings handled: the two Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (all MINOR, both PASS); all four findings resolved, none dismissed. No split or merge. Twin not edited (outside the package): lk-f684bb25-24b0-442d-81e4-9f1528aacaf9 limitation 1 keeps 'no Brussels replacement is saved', contradicted by its own later limitation."
+}
