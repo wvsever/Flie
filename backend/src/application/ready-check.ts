@@ -46,11 +46,7 @@ import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
 import type { ChainStore } from './chain';
-import {
-  WITHDRAWAL_LOOKBACK_DAYS,
-  type ContractCheckStore,
-  type OpenWithdrawal,
-} from './contract-checks';
+import { openWithdrawals, type ContractCheckStore, type OpenWithdrawal } from './contract-checks';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import { limosaSeenDays, type DossierStore } from './dossier';
 import type { FirePermissionStore, PlannedFireWork } from './fire-permissions';
@@ -517,9 +513,7 @@ export async function readyCheckInputs(
       currentChoices(deps.choices),
       limosaSeenDays(deps),
       deps.firePermissions.plannedOn(date),
-      admin
-        ? deps.contractChecks.openWithdrawals(addDays(date, -WITHDRAWAL_LOOKBACK_DAYS))
-        : Promise.resolve(null),
+      admin ? openWithdrawals(deps.contractChecks, date) : Promise.resolve(null),
     ]);
 
   // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.

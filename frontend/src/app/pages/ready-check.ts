@@ -464,6 +464,7 @@ export class ReadyCheckSection {
         });
       case 'early-start':
       case 'early-start-uninformed':
+      case 'early-start-never-informed':
         return this.i18n.t(`ready.code.${item.code}`, {
           until: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });

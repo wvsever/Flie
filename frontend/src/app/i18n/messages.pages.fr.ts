@@ -11294,12 +11294,16 @@ export const pagesFr: PageMessages = {
     '{site}, {days} : le client peut se rétracter jusqu’au {until} et aucune demande écrite de commencer n’est enregistrée.',
   'early.planLine.information':
     '{site}, {days} : le client peut se rétracter jusqu’au {until} ou plus tard, et aucun jour n’est enregistré pour l’information sur la rétractation. Sans elle, un client qui se rétracte ne paie rien pour ces travaux, même après avoir demandé de commencer plus tôt.',
+  'early.planLine.never-informed':
+    '{site}, {days} : aucun jour n’est enregistré pour l’information sur la rétractation, donc le client peut se rétracter jusqu’au {until}. S’il le fait, il ne paie rien pour ces travaux. Donnez l’information maintenant : il reste alors quatorze jours à partir de ce jour.',
   'early.planNote':
     'Vous pouvez planifier et travailler ces jours-là. Si le client se rétracte sans avoir demandé par écrit de commencer plus tôt, il ne paie rien pour ces travaux. La page à signer se trouve dans le devis.',
   'ready.code.early-start':
     'Le client peut se rétracter jusqu’au {until} et n’a pas demandé par écrit de commencer. Imprimez la demande (Code de droit économique, art. VI.65, § 2). Non vérifié par un spécialiste.',
   'ready.code.early-start-uninformed':
     'Le client peut se rétracter jusqu’au {until} ou plus tard, et aucun jour n’est enregistré pour l’information sur la rétractation. Sans elle, un client qui se rétracte ne paie rien pour ces travaux (Code de droit économique, art. VI.71, § 4). Non vérifié par un spécialiste.',
+  'ready.code.early-start-never-informed':
+    'Aucun jour n’est enregistré pour l’information sur la rétractation, donc le client peut se rétracter jusqu’au {until} et ne paie alors rien pour ces travaux. Donnez l’information maintenant : il reste quatorze jours à partir de ce jour (Code de droit économique, art. VI.68 et VI.71, § 4). Non vérifié par un spécialiste.',
   'early.source':
     'Code de droit économique, art. VI.65, § 2, et VI.68 à VI.73. Il n’existe pas de modèle officiel pour cette demande et aucun spécialiste n’a vérifié le texte.',
   'early.paper.title': 'Demande de commencer pendant le délai de rétractation',
@@ -11880,6 +11884,9 @@ export const pagesFr: PageMessages = {
   'visitsBy.dueOn': 'Dernier jour',
   'visitsBy.doneOn': 'Fait le',
   'visitsBy.place': 'Où se trouve la preuve dans Flie',
+  'visitsBy.item.snags': 'Quelle réserve',
+  'visitsBy.item.equipment': 'Quel contrôle',
+  'visitsBy.item.none': 'Aucune en particulier',
   'visitsBy.place.none': 'Nulle part',
   'visitsBy.place.dossier': 'Le dossier d’inspection du chantier',
   'visitsBy.place.equipment': 'Contrôles du matériel',
@@ -12302,6 +12309,12 @@ export const pagesFr: PageMessages = {
     '{count} produits dangereux utilisés sans fiche de données de sécurité, ou sans réponse sur les diisocyanates',
   'officeReminder.products.one':
     '1 produit dangereux utilisé sans fiche de données de sécurité, ou sans réponse sur les diisocyanates',
+  'officeReminder.register':
+    '{site} : {count} évacuations de déchets d’un mois précédent avec des colonnes vides dans le registre flamand',
+  'officeReminder.register.one':
+    '{site} : 1 évacuation de déchets d’un mois précédent avec des colonnes vides dans le registre flamand',
+  'officeReminder.registerMore':
+    'Évacuations de déchets avec des colonnes vides dans le registre, sur d’autres chantiers : {count}',
   'officeReminder.receipts.one': '{site} : 1 évacuation de déchets sans reçu enregistré',
   'officeReminder.receiptsMore':
     'Évacuations de déchets sans reçu enregistré sur d’autres chantiers : {count}',

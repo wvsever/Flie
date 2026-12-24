@@ -59,6 +59,16 @@ export interface PlannedShift {
   readonly endsAt: string;
   readonly workerName: string;
 }
+/** A snag or an equipment inspection a line names as its proof. */
+export interface ProofItem {
+  readonly id: string;
+  readonly place: 'equipment' | 'snags';
+  /** Where a snag is; an equipment inspection is proof wherever the equipment stood. */
+  readonly worksiteId: string | null;
+  readonly label: string;
+  /** The day of the equipment inspection. */
+  readonly day: LocalDate | null;
+}
 export interface ListedVisits {
   readonly visits: readonly InspectionVisit[];
   readonly photos: readonly VisitPhotoView[];
@@ -73,6 +83,8 @@ export interface InspectionVisitStore extends RecordStore<InspectionVisitFields>
   /** The open visits, of one site or of all. */
   open(worksiteId: string | null): Promise<InspectionVisit[]>;
   hasSite(worksiteId: string): Promise<boolean>;
+  /** Those of these snags and equipment inspections that exist. */
+  proofItems(ids: readonly string[]): Promise<ProofItem[]>;
   /** Records that somebody read the visits; written before they are returned. */
   viewed(actorId: string, at: string, records: number): Promise<void>;
   /** Shifts planned at the site from a day on, at most a hundred. */
@@ -111,8 +123,13 @@ async function writer(deps: InspectionVisitDeps, actor: Actor | null): Promise<R
 
 // ---- For administrators ------------------------------------------------------
 
-export interface InspectionVisitView extends Omit<InspectionVisit, 'letters'> {
+export interface VisitLineView extends VisitLine {
+  /** What `itemId` names; both are null once that snag or inspection was deleted. */
+  readonly item: Pick<ProofItem, 'label' | 'day'> | null;
+}
+export interface InspectionVisitView extends Omit<InspectionVisit, 'letters' | 'lines'> {
   readonly siteLabel: string;
+  readonly lines: readonly VisitLineView[];
   readonly letters: readonly (VisitLetter & LetterDays)[];
   readonly stopAppealBy: LocalDate | null;
   readonly photos: readonly VisitPhotoView[];
@@ -139,12 +156,21 @@ export async function listInspectionVisits(
   if (!store.unlocked) return noKey;
   const { visits, photos, sites } = await store.list();
   if (visits.length > 0) await store.viewed(allowed.value.userId, nowIn(deps), visits.length);
+  const items = new Map((await store.proofItems(itemIds(visits))).map((item) => [item.id, item]));
   return ok({
     enabled,
     years,
     visits: visits.map((visit) => ({
       ...visit,
       siteLabel: sites.get(visit.worksiteId) ?? '',
+      lines: visit.lines.map((line) => {
+        const item = items.get(line.itemId ?? '');
+        return {
+          ...line,
+          itemId: item?.id ?? null,
+          item: item === undefined ? null : { label: item.label, day: item.day },
+        };
+      }),
       letters: visit.letters.map((letter) => ({
         ...letter,
         ...letterDays(visit.authority, letter),
@@ -155,10 +181,32 @@ export async function listInspectionVisits(
   });
 }
 
-const unknownSite =
+/** A visit stored before a line could name an item has no `itemId` in its lines. */
+const itemIds = (visits: readonly Pick<InspectionVisitFields, 'lines'>[]): string[] => [
+  ...new Set(
+    visits.flatMap(({ lines }) =>
+      lines.flatMap(({ itemId }: Partial<Pick<VisitLine, 'itemId'>>) => itemId ?? []),
+    ),
+  ),
+];
+
+/** The site must exist, and what a line names too: a snag of that site or an equipment inspection. */
+const unknownLink =
   (deps: InspectionVisitDeps) =>
-  async (fields: InspectionVisitFields): Promise<string | null> =>
-    (await deps.inspectionVisits.hasSite(fields.worksiteId)) ? null : 'worksiteId';
+  async (fields: InspectionVisitFields): Promise<string | null> => {
+    const store = deps.inspectionVisits;
+    if (!(await store.hasSite(fields.worksiteId))) return 'worksiteId';
+    const items = await store.proofItems(itemIds([fields]));
+    const known = (line: VisitLine): boolean =>
+      line.itemId === null ||
+      items.some(
+        ({ id, place, worksiteId }) =>
+          id === line.itemId &&
+          place === line.place &&
+          (place === 'equipment' || worksiteId === fields.worksiteId),
+      );
+    return fields.lines.every(known) ? null : 'lines';
+  };
 
 export async function addInspectionVisit(
   deps: InspectionVisitDeps,
@@ -172,7 +220,7 @@ export async function addInspectionVisit(
     deps.inspectionVisits,
     raw,
     (body) => readInspectionVisit(body, date),
-    unknownSite(deps),
+    unknownLink(deps),
     INSPECTION_VISITS_MAX,
     { actorId: allowed.value.userId, at: nowIn(deps) },
   );
@@ -193,7 +241,7 @@ export async function updateInspectionVisit(
     id,
     raw,
     (body) => readInspectionVisit(body, date),
-    unknownSite(deps),
+    unknownLink(deps),
     { actorId: allowed.value.userId, at: nowIn(deps) },
   );
   return saved.ok ? ok({ visit: saved.value.record }) : saved;

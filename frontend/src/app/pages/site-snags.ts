@@ -18,6 +18,7 @@ import { Outbox, type OutboxAction } from '../offline/outbox';
 import { PhotoQueue } from '../offline/photo-queue';
 import { Session } from '../session/session.service';
 import { resizeForUpload } from '../shared/photo-resize';
+import { scrollToHash } from '../shared/scroll-to-hash';
 import {
   availableActions,
   bySite,
@@ -177,7 +178,7 @@ function reasonKey(status: number, reason: string | null): MessageKey {
 
       <ul class="rows">
         @for (snag of shown(); track snag.id; let n = $index) {
-          <li class="snag">
+          <li class="snag" [id]="'snag-' + snag.id">
             <p>
               <strong>{{ n + 1 }}. {{ snag.location }}</strong>
               <span class="badge" [attr.data-status]="badge(snag.state)">{{
@@ -570,6 +571,7 @@ export class SiteSnags implements OnInit, OnDestroy {
         this.offline.set(true);
       }
     } finally {
+      if (!this.loaded()) scrollToHash('snag-');
       this.loaded.set(true);
     }
   }

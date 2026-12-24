@@ -11005,12 +11005,16 @@ export const pagesEn = {
     '{site}, {days}: the customer can withdraw until {until} and no written request to start is recorded.',
   'early.planLine.information':
     '{site}, {days}: the customer can withdraw until {until} or later, and no day is recorded for the withdrawal information. Without it, a customer who withdraws pays nothing for this work, even after asking to start early.',
+  'early.planLine.never-informed':
+    '{site}, {days}: no day is recorded for the withdrawal information, so the customer can withdraw until {until}. If they do, they pay nothing for this work. Give them the information now: they then have fourteen days left from that day.',
   'early.planNote':
     'You can plan and work these days. If the customer withdraws without having asked for the early start in writing, they pay nothing for that work. The page to sign is on the quotation.',
   'ready.code.early-start':
     'The customer can withdraw until {until} and has not asked in writing to start. Print the request (Economic Law Code, art. VI.65, § 2). Not checked by a specialist.',
   'ready.code.early-start-uninformed':
     'The customer can withdraw until {until} or later, and no day is recorded for the withdrawal information. Without it, a customer who withdraws pays nothing for this work (Economic Law Code, art. VI.71, § 4). Not checked by a specialist.',
+  'ready.code.early-start-never-informed':
+    'No day is recorded for the withdrawal information, so the customer can withdraw until {until} and then pays nothing for this work. Give the information now: fourteen days are left from that day (Economic Law Code, arts. VI.68 and VI.71, § 4). Not checked by a specialist.',
   'early.source':
     'Economic Law Code, arts. VI.65, § 2, and VI.68 to VI.73. There is no official model for this request, and no specialist has checked the wording.',
   'early.paper.title': 'Request to start during the withdrawal period',
@@ -11572,6 +11576,9 @@ export const pagesEn = {
   'visitsBy.dueOn': 'Last day',
   'visitsBy.doneOn': 'Done on',
   'visitsBy.place': 'Where the proof is in Flie',
+  'visitsBy.item.snags': 'Which snag',
+  'visitsBy.item.equipment': 'Which inspection',
+  'visitsBy.item.none': 'Not one in particular',
   'visitsBy.place.none': 'Nowhere',
   'visitsBy.place.dossier': 'The site’s inspection dossier',
   'visitsBy.place.equipment': 'Equipment inspections',
@@ -11977,6 +11984,12 @@ export const pagesEn = {
     '{count} hazardous products in use without a safety data sheet, or without an answer about diisocyanates',
   'officeReminder.products.one':
     '1 hazardous product in use without a safety data sheet, or without an answer about diisocyanates',
+  'officeReminder.register':
+    '{site}: {count} waste removals of an earlier month with empty columns in the Flemish register',
+  'officeReminder.register.one':
+    '{site}: 1 waste removal of an earlier month with empty columns in the Flemish register',
+  'officeReminder.registerMore':
+    'Waste removals with empty register columns, on other sites: {count}',
   'officeReminder.receipts.one': '{site}: 1 waste removal without a receipt recorded',
   'officeReminder.receiptsMore':
     'Waste removals without a receipt recorded on other sites: {count}',

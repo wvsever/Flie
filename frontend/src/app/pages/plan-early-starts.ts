@@ -30,7 +30,11 @@ import { earlyStarts, type EarlyShift, type OpenWithdrawal } from './early-start
             <li class="row">
               <span class="row-title">{{
                 i18n.t(
-                  line.missing === 'request' ? 'early.planLine' : 'early.planLine.information',
+                  line.missing === 'request'
+                    ? 'early.planLine'
+                    : line.missing === 'information'
+                      ? 'early.planLine.information'
+                      : 'early.planLine.never-informed',
                   {
                     site: line.worksiteLabel,
                     days: days(line.days),

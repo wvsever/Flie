@@ -1,6 +1,7 @@
 /**
  * Paperwork that is still open (ADR 0171), for the Overview and the weekly office e-mail: waste
- * removals without a receipt (BC52), privacy requests and data incidents to answer and settings
+ * removals without a receipt, or with an empty column of the Flemish register once their month is
+ * over (BC52), privacy requests and data incidents to answer and settings
  * that changed since the draft privacy papers (BC63), terms given to another party that passed
  * (BC86), last days in a private customer's contract (BC24), and hazardous products and diisocyanate trainings to look at (BC49). What belongs to a company choice that is off is left out. The callers check who asks.
  */
@@ -17,7 +18,8 @@ export const RECEIPT_AFTER_DAYS = 7;
 /** A receipt that never came is on the site's own list only after this. */
 export const RECEIPT_UNTIL_DAYS = 365;
 
-export interface SiteReceipts {
+/** Waste removals of one site. */
+export interface SiteRemovals {
   readonly worksiteId: string;
   readonly worksiteLabel: string;
   readonly count: number;
@@ -30,7 +32,12 @@ export interface OpenRequest {
 /** What the database holds, whatever the company chose. */
 export interface PaperworkFound {
   /** Sites with waste removals without a receipt recorded, the most first. */
-  readonly wasteReceipts: readonly SiteReceipts[];
+  readonly wasteReceipts: readonly SiteRemovals[];
+  /**
+   * Flemish sites with removals of an earlier month whose register columns are not all filled in:
+   * the register is completed at least monthly (VLAREMA, art. 7.2.1.1).
+   */
+  readonly wasteRegister: readonly SiteRemovals[];
   /** Privacy requests nobody finished. */
   readonly privacyRequests: readonly OpenRequest[];
   /** When the company noticed each open incident it has not decided about yet. */
@@ -68,6 +75,7 @@ export async function openPaperwork(
   const { draft, holds, ...open } = found;
   return {
     wasteReceipts: choices.wasteRegister ? open.wasteReceipts : [],
+    wasteRegister: choices.wasteRegister ? open.wasteRegister : [],
     privacyRequests: choices.privacyLog ? open.privacyRequests : [],
     privacyIncidents: choices.privacyLog ? open.privacyIncidents : [],
     termsPassed: open.termsPassed,
