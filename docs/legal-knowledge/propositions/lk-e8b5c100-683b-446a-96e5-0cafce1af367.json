@@ -208,6 +208,46 @@
       "versionStart": "2025-01-01",
       "versionEnd": "",
       "quote": "Het lekdetectiesysteem is evenmin verplicht voor houders, vermeld in paragraaf 1, die gelegen zijn buiten een waterwingebied of een beschermingszone en waarvan het individueel waterinhoudsvermogen minder dan 10.000 liter bedraagt."
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-deeabd71f8da32adc8be24fc",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§2. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit besluit."
+    },
+    {
+      "id": "e22",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-deeabd71f8da32adc8be24fc",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "Wanneer de vloeistoffen, vermeld in dit besluit, echter worden opgeslagen in opslagplaatsen die gelegen zijn in havens, langs kaden of spoorwegemplacementen en die bestemd zijn om regelmatig dergelijke vloeistoffen kortstondig op te slaan, dan zijn deze opslagplaatsen wel onderworpen aan de voorschriften van dit besluit."
+    },
+    {
+      "id": "e23",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-42198dc15b86f54f16453870",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "§6. Bij vervanging van houders, vermeld in paragraaf 1, voldoet de nieuwe houder aan alle voorschriften van dit besluit, behalve voor wat betreft de scheidingsafstanden."
+    },
+    {
+      "id": "e24",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-05f5d7c050d8ee6026d81f8c",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "§4. Bij vervanging van de houders, vermeld in paragraaf 1, voldoet de nieuwe houder aan alle voorschriften van deze afdeling, behalve voor wat betreft de afstands- en verbodsregels en de scheidingsafstanden."
     }
   ],
   "actor": {
@@ -218,7 +258,12 @@
     "text": "Equips every such tank with a permanent leak-detection system.",
     "evidenceIds": ["e2", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "A tank that replaces an existing tank meets all rules of the decree apart from the separation distances (art. 5.6.1.2.11 § 6), and a tank that replaces a tank first classified on 1 June 2015 meets all rules of the section apart from the distance and prohibition rules and the separation distances (art. 5.6.1.2.12 § 4); the existing-tank and 1 June 2015 regimes stated under the exceptions therefore do not carry over to the replacement tank.",
+      "evidenceIds": ["e23", "e24"]
+    }
+  ],
   "exceptions": [
     {
       "text": "No obligation for reinforced thermosetting plastic or stainless steel tanks built before 1 January 2025, located outside a water-catchment area or protection zone, with an individual capacity below 10,000 l; the conditions are cumulative.",
@@ -231,6 +276,10 @@
     {
       "text": "Underground tanks of flammable liquids not classified before 1 June 2015 and classified in rubric 6.4 from that date are likewise outside those construction and installation provisions (art. 5.6.1.2.12 § 1). They had to be fitted with a leak-detection system meeting annex 5.17.3 by 1 June 2016 inside a water-catchment area or protection zone and by 1 June 2018 outside (§ 2), and need none inside such a zone below 5,000 l, nor outside below 10,000 l (§ 3; see lk-da869569-47a9-4349-a4ba-d0e85838fd20).",
       "evidenceIds": ["e15", "e16", "e17", "e18", "e19", "e20"]
+    },
+    {
+      "text": "Short-term storage linked to transport by road, rail, inland or sea waterway or air, including loading, unloading and transfer to or from another mode of transport in ports, on quays or in railway yards, is not subject to the decree (art. 5.6.1.1.1 § 2); stores in ports, along quays or in railway yards meant for the regular short-term storage of such liquids remain subject to it.",
+      "evidenceIds": ["e21", "e22"]
     }
   ],
   "timing": [
@@ -253,6 +302,7 @@
     "Neither paragraph names annex 5.17.3; the link to that annex follows from art. 5.6.1.1.14 (p-c6a3338c6e1a5a4193a5d705, read as context), under which the permanent leak-detection system is made and checked according to annex 5.17.3. The dangerous-liquid counterpart (section 5.17.4) is lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca.",
     "LR5 improvement 2026-12-23 (Opus, claude-w25-imp): split from the compound record lk-1897df65-3477-4f58-8505-ffa5150911d7, which two Opus initial reviews (claude-w25-rev-a and -b) found joined separate rules; this record states the chapter 5.6 paragraphs only. The original keeps its text and history.",
     "LR5 improvement 2026-12-24 (Opus, claude-w25-imp): bounded the title to tanks that are neither existing tanks nor tanks first classified on 1 June 2015 and added the leak-detection regimes of arts. 5.6.1.2.11 §§ 2, 4 and 5 and 5.6.1.2.12 §§ 1 to 3 as exceptions, naming lk-da869569-47a9-4349-a4ba-d0e85838fd20 and lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a, as blind Opus initial reviews (claude-w25-rev-a and -b) asked; quotations re-checked against the archived VLAREM II text.",
+    "LR5 improvement 2026-12-24 (Opus, claude-w25-imp): after a blind Opus final review (claude-w25-rev-a, package lp-916572c054756b06fc397281), added the art. 5.6.1.1.1 § 2 exclusion of short-term storage linked to transport and the replacement-tank rules of arts. 5.6.1.2.11 § 6 and 5.6.1.2.12 § 4, quoted from the archived VLAREM II text.",
     "Research proposition, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of further conditions, exceptions or deadlines."
   ],
   "relationships": [

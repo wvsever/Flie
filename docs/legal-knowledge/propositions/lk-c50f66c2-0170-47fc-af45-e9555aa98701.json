@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.17.4.5.1 to 5.17.4.5.4 as they read from 12 December 2026 (Codex consolidation published 10 December 2026; new wording by arts. 16-19 of the decree of 12 September 2025): above-ground fixed rubric 17 tanks holding organic liquids with a vapour pressure above 13.3 kPa at 35 °C are checked for emissions to the atmosphere with an IR camera to EN 17628:2022, yearly (at most 16 months apart) if they hold liquids classified CMR 1A or 1B and two-yearly (at most 32 months apart) otherwise; tanks under 100 m³ (CMR) or 500 m³ (other liquids) are exempt unless part of activities under VLAREM title III chapter 3.7 or 3.9; measurements and the inspection report are by a recognised air laboratory, with an EN 15446:2008 alternative in § 6",
@@ -238,18 +238,10 @@
     "The CMR 1A and 1B definitions both list H340, H350 and H360; the category itself (1A or 1B under the CLP Regulation) is what distinguishes them.",
     "The repair duties of art. 5.17.4.5.5 are not restated here.",
     "VLAREL annex 3, 2° (wording from 7 February 2026) lists air laboratory packages L.11.1 (leak detection programmes (LDAR) and emission determination) and L.11.3 (Optical Gas Imaging in leak detection) (lk-8652cf55-7bc9-4fd3-a7af-2e8f43ed8be8); which package a laboratory must hold for this inspection was not verified.",
+    "LR5 improvement 2026-12-24: split into lk-db1690aa-5eae-4613-86c4-d91c4aecfcad, lk-05a27fda-3e87-4bd6-884f-04daff5274f9, lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a, lk-d7c9c564-1287-433b-8fe8-24cd83de62e1 (periodic IR-camera check; EN 15446:2008 alternative of § 6; recognised laboratory of art. 5.17.4.5.3; inspection report, video and retention of art. 5.17.4.5.4); this record keeps its original text, evidence and history and is no longer the current statement. The open point between art. 5.17.4.5.3 and § 6 is kept unresolved in the successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company's activity is classified, which rubric or class applies, or that it complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "bb71927dd33d2580ff9e2f7b720f5e591f90cc54bde1c103f748fd0e8fb298fa",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.17.4.5.1 to 5.17.4.5.4, 4.4.6.2.3, § 3 and the CMR definitions of art. 1.1.2 were read in the Codex consolidation of 10 December 2026 in their versions from 12 December 2026, beside the versions ending 11 December 2026 and arts. 16 to 19 and 100 of the decree of 12 September 2025; every claim has a quote that says it and the wording is stated as starting on 12 December 2026. The tension between art. 5.17.4.5.3 (recognised laboratory) and § 6 (operator's own EN 15446:2008 measurements) lies within one text, both passages are quoted as they read and neither reading is chosen, so it is a stated open point for the company's advisor and not a conflict between sources; whether a contractor's tank is in scope stays a limitation."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -263,5 +255,15 @@
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four articles with different actors and timing (periodic leak check, EN 15446:2008 alternative, recognised-laboratory rule, report and retention); two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-46c47a0159f8ab28e887432d) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-db1690aa-5eae-4613-86c4-d91c4aecfcad",
+      "lk-05a27fda-3e87-4bd6-884f-04daff5274f9",
+      "lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a",
+      "lk-d7c9c564-1287-433b-8fe8-24cd83de62e1"
+    ]
+  }
 }
