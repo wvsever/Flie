@@ -5935,6 +5935,24 @@ export const pagesNl: PageMessages = {
   'weatherMonth.none': 'Geen weerstilstand geregistreerd in deze maand.',
   'weatherMonth.note':
     'Verloren uren gaan over dagen waarop het werk begonnen was en dan stilviel. Dagen waarop iemand niet moest komen of niet kon beginnen, staan er zonder uren bij, als uw bedrijf ze registreert (Instellingen, Bedrijfskeuzes). Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
+  // The facts for the RVA's monthly bad-weather notice (BC6, ADR 0091).
+  'weatherNotice.title': 'Voor de maandelijkse mededeling aan de RVA',
+  'weatherNotice.intro':
+    'Als je bedrijf deze arbeiders tijdelijk werkloos stelt wegens slecht weer, krijgt de RVA per arbeider en per kalendermaand één elektronische mededeling, over de eerste dag. Flie stuurt niets en weet niet of je dat doet. Een dag waarop iemand al begonnen was, is nooit zo’n dag.',
+  'weatherNotice.first':
+    'Eerste volledige dag niet gewerkt: {first}. Mededeling die dag of uiterlijk op {due}.',
+  'weatherNotice.employer': 'Werkgever: {employer}',
+  'weatherNotice.noEmployer': 'niet geregistreerd',
+  'weatherNotice.place': 'Zou gewerkt hebben op: {place}',
+  'weatherNotice.weather': 'Weer: {weather}',
+  'weatherNotice.owed':
+    'Eerst nog inhaalrust te geven, voor werk op: {days}. De overeenkomst kan pas geschorst worden nadat de verschuldigde volledige inhaalrustdagen gegeven zijn (wet van 3 juli 1978, art. 51bis).',
+  'weatherNotice.missing':
+    'Zelf nog toe te voegen: adres en ondernemingsnummer van de werkgever, het rijksregisternummer van de arbeider, de aard van het werk dat bezig was en waarom dit weer het onmogelijk maakte.',
+  'weatherNotice.partial':
+    'Inhaalrust wordt berekend uit de geregistreerde tijd van de laatste zes weken, en voor deze dagen kon niet alles nagekeken worden. Kijk ouder werk op zon- en feestdagen zelf na.',
+  'weatherNotice.source':
+    'Koninklijk besluit van 14 november 2011, art. 1bis. Als je zeker weet dat het werk stilvalt, mag het ook op de werkdag ervoor. De volgende werkdag slaat zondagen, feestdagen en de rustdagen in je kalender over, zoals RVA-infoblad E21 telt voor economische redenen; op de eerste dag zelf ben je in elk geval op tijd. Er is geen mededeling nodig voor een arbeider die die maand al gemeld is wegens technische stoornis of economische redenen (wet van 3 juli 1978, art. 50). De eigen werkgever van de arbeider doet de mededeling. Ander personeel en dagen met geregistreerde tijd staan er niet bij. Niet gevalideerd door een specialist.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
   'invoices.hint':

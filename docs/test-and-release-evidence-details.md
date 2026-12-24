@@ -104,3 +104,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc"></a>[Price revision calculator (BC10)](evidence/ev-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc.md)
 - <a id="ev-51adde6d-e689-447f-b763-dbeef83b7510"></a>[Reminders on agency workers and on defects known at acceptance (BC15, BC19)](evidence/ev-51adde6d-e689-447f-b763-dbeef83b7510.md)
 - <a id="ev-12821caf-1130-4af9-92fd-3dc9991255b6"></a>[Agreements a company adds, and links from figures to their agreement (BC30)](evidence/ev-12821caf-1130-4af9-92fd-3dc9991255b6.md)
+- <a id="ev-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e"></a>[Facts for the RVA's monthly bad-weather notice, and catch-up rest owed first (BC6)](evidence/ev-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e.md)

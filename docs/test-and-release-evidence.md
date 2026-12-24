@@ -94,3 +94,4 @@
 | [EV-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc](evidence/ev-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc.md#ev-695bf2c6-0baa-45e5-9a9a-2ad32f3bb1bc) | Price revision calculator (BC10) |
 | [EV-51adde6d-e689-447f-b763-dbeef83b7510](evidence/ev-51adde6d-e689-447f-b763-dbeef83b7510.md#ev-51adde6d-e689-447f-b763-dbeef83b7510) | Reminders on agency workers and on defects known at acceptance (BC15, BC19) |
 | [EV-12821caf-1130-4af9-92fd-3dc9991255b6](evidence/ev-12821caf-1130-4af9-92fd-3dc9991255b6.md#ev-12821caf-1130-4af9-92fd-3dc9991255b6) | Agreements a company adds, and links from figures to their agreement (BC30) |
+| [EV-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e](evidence/ev-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e.md#ev-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e) | Facts for the RVA's monthly bad-weather notice, and catch-up rest owed first (BC6) |
