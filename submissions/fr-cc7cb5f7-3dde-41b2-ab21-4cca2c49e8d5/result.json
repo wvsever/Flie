@@ -1,0 +1,1487 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-44f42dcfd8352f65d68fd34d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-53"
+  },
+  "baseCommit": "ea0fef02a5414cd3f77cf9447dc9cca70f750407",
+  "startedAt": "2026-12-24T06:29:41Z",
+  "completedAt": "2026-12-24T06:39:13Z",
+  "assigned": [
+    "lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7",
+    "lk-09ecf265-ff63-4319-a40d-d952b59e93e8",
+    "lk-1644167d-c14d-4d52-9ea0-b28ba0344edd",
+    "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+    "lk-21ff0c6f-9991-4a4b-b9db-75c414fb92a3",
+    "lk-28f3c7d0-b69d-48b3-8dff-702c7f41e1b8",
+    "lk-3d6f574b-bb6d-4582-bcf9-f174026bc25a",
+    "lk-6c638511-1611-4d17-a2c1-48f80eabeaa7",
+    "lk-717a402e-0d99-4892-babf-6faaeb108460",
+    "lk-78c9a23a-d09c-4bdf-9ca7-991a8bf25e92",
+    "lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c",
+    "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7",
+    "lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad",
+    "lk-93589747-222b-4e1c-96c3-a6e0718c930f",
+    "lk-9d4b55a7-4c04-4500-bd1a-1c8a07f63f96",
+    "lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca",
+    "lk-d30cad33-827b-482b-991a-becb0cee16f4",
+    "lk-d846880d-4e4f-487e-adf1-13cabb2cd435",
+    "lk-fb32d46d-8fb5-45bc-afa3-1c717a2f3a86"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7",
+      "inputSha256": "16d62222c117d0a8c6c88669ec8517de0d763315515f78009b34555f802ea8d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names Art. 5.60.4 as a quoted article. The quoted text is annex 5.17.6; Art. 5.60.4 is only the mechanical label of the passage before the annex heading and is not a source of this wording. The annex heading shows the date the calculation should rest on; the resulting date is not affected by this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5.17.6 in the note and cite its own heading 'BIJLAGE 5.17.6. (vanaf ...)' instead of Art. 5.60.4.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": [
+            "e16",
+            "e21"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4875976d2ba53a0357235c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8841802ee237c48a06bbc856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b02e6b8ff43423a5e982793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4574510b363dd9071d29964f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04422146e65b6097f298c58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dcc8da2eb557b61ef05032b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4111dd0b48a358102b8586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58056b7286e2a3a785795fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf67269a1f3f87ae385c2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f5d7c050d8ee6026d81f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a611b130a66a7e094d9c46a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ceb0f7949bf00cb15f622ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da0278e595518f6e219a7467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27f82285e1fd336095734bd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a5bd2554a78bdd0e7f0b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75bcb3b5ae0c1632cc1f487f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9683c9433e5365c3527ece35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4de1ed23b0f3031e05cee4a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025).",
+      "attestation": {
+        "propositionSha256": "16d62222c117d0a8c6c88669ec8517de0d763315515f78009b34555f802ea8d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-09ecf265-ff63-4319-a40d-d952b59e93e8",
+      "inputSha256": "bbac4ffb08d4dd571256d18556ffe48ea4566bfbb88ebb9c9aa2a9d81941074b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d65297ed886fe814c21c2b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e7231f6be7d459387cb735e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3354a2dfe06f314e9676a50d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f16439f7fb449d4b3385dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e168ef950382a312c910573",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20f73b464d0338049121fa9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a5bd2554a78bdd0e7f0b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025). Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "bbac4ffb08d4dd571256d18556ffe48ea4566bfbb88ebb9c9aa2a9d81941074b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1644167d-c14d-4d52-9ea0-b28ba0344edd",
+      "inputSha256": "c28c8ca5872497e8589ce61102473e96b50d21cc9fa02f355efb43c102dd7ef5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5de6622e78f87d177e2373dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20c18d93c7eb9423bb9dad51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b761213e52dbe9459354ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a212a2242eb578072d9cc995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6ab68ec5b9a37883d709caf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4c56c273ebedf1806dface",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a13f0d5d316d3e7889767ba3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be34f758add79b8a9acbefd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f944a07956ca007ccff8f119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcef8027ca7ba6b9d12538aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04520f92d1dcb01a7a7d1822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d015b3353cb10402ca09004f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025).",
+      "attestation": {
+        "propositionSha256": "c28c8ca5872497e8589ce61102473e96b50d21cc9fa02f355efb43c102dd7ef5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+      "inputSha256": "d3991376f44671e390c689e93215bb751be978b2aac4eb5f86ccd59c1be324e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-201430e6108c892b7088d560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a5bd2554a78bdd0e7f0b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025). Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "d3991376f44671e390c689e93215bb751be978b2aac4eb5f86ccd59c1be324e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-21ff0c6f-9991-4a4b-b9db-75c414fb92a3",
+      "inputSha256": "8be6f46124f9b68f8c893d6f884b6eb795b91e9f1938f6f8c9b1a9b50a963492",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55d437c2e7c034ca9618721",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f270c0bb172700c3389b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e75c9b3a7d2fea8074c69f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f01e6967e8f867c828a14ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dbc311dc4377347ab0ec79d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6315285850799b5a0a4d0dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-634158af578cbcebdf4d139b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34e35e36fab786bdbe3d08f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Recorded start date: 2019-10-01. Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "8be6f46124f9b68f8c893d6f884b6eb795b91e9f1938f6f8c9b1a9b50a963492",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies move excavated soil to or run such installations; only for installations classified under rubric 61.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-28f3c7d0-b69d-48b3-8dff-702c7f41e1b8",
+      "inputSha256": "4603b51e84291c975c7e4053c7131d53a023b01c1572aae572efd6ba457a7589",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55d437c2e7c034ca9618721",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f270c0bb172700c3389b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f01e6967e8f867c828a14ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dbc311dc4377347ab0ec79d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c368ad7a33ca8426fd167809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6315285850799b5a0a4d0dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-634158af578cbcebdf4d139b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34e35e36fab786bdbe3d08f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Recorded start date: 2019-10-01. Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "4603b51e84291c975c7e4053c7131d53a023b01c1572aae572efd6ba457a7589",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies move excavated soil to or run such installations; only for installations classified under rubric 61.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3d6f574b-bb6d-4582-bcf9-f174026bc25a",
+      "inputSha256": "13d9e80db87293037219cc55011760b2584d84a09240bcc8c83b19a1deb20be1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79d652f0e63ca83410c6a23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968c4f301acbc7ed3dced8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7effc43565faaf2df9cda26a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c277a5d3b6437fbc31e032ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a5bd2554a78bdd0e7f0b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025).",
+      "attestation": {
+        "propositionSha256": "13d9e80db87293037219cc55011760b2584d84a09240bcc8c83b19a1deb20be1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6c638511-1611-4d17-a2c1-48f80eabeaa7",
+      "inputSha256": "391d2bb61a5cf6b1d742e150a3e4b5e5c04202f9062a8ec82e703e53870245e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c4111dd0b48a358102b8586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de6622e78f87d177e2373dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20c18d93c7eb9423bb9dad51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a13f0d5d316d3e7889767ba3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be34f758add79b8a9acbefd7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025).",
+      "attestation": {
+        "propositionSha256": "391d2bb61a5cf6b1d742e150a3e4b5e5c04202f9062a8ec82e703e53870245e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-717a402e-0d99-4892-babf-6faaeb108460",
+      "inputSha256": "661b820fb8597eab7712bb9ce3d4ca3c42d398bb4e077ec3d925612fc33968f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c6a3338c6e1a5a4193a5d705",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf97da3164fc5d6b797e6b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2c01143270fcbd855782fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-201430e6108c892b7088d560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2bf27b160356dc1da3af6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f44e99f616855a43b4e4b5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1464411fdb3e81d54f1ae06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1613b673160c454a794a27f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb67fe4d13f2a5facaa8497b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025).",
+      "attestation": {
+        "propositionSha256": "661b820fb8597eab7712bb9ce3d4ca3c42d398bb4e077ec3d925612fc33968f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-78c9a23a-d09c-4bdf-9ca7-991a8bf25e92",
+      "inputSha256": "335245a56f507465ba32d474c189a4820193292ffb6aa760b4f2602afef71fd2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dcc8da2eb557b61ef05032b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4111dd0b48a358102b8586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de6622e78f87d177e2373dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e7231f6be7d459387cb735e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3354a2dfe06f314e9676a50d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2bf27b160356dc1da3af6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89317f59c41315858f20f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a13f0d5d316d3e7889767ba3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f809e4d717a0251868026453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9578bb24cdca5cb7a4eb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86de77c570fa47688dc2326d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025).",
+      "attestation": {
+        "propositionSha256": "335245a56f507465ba32d474c189a4820193292ffb6aa760b4f2602afef71fd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c",
+      "inputSha256": "2d0367a3b438bf6428af4a35f079295736bd94a172dd7b150d20fd709e3ccef6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The version from 8 April 2025 comes from the decree of 21 June 2024, whose art. 47 replaces only § 5 (dewatering water) of art. 6.2.2.1.2. The record states §§ 3 and 4, which that decree did not change, so the date is later than necessary. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the date if the earlier version is not archived, but say in the note that only § 5 changed on 8 April 2025 and that §§ 3 and 4 applied earlier.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e97fbcab68be4500a9040df6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ddae99831f2ceaf0d166c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fa488ce669974468b0ae124",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fd6eb51f9a03d2f66c0ed78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe5f12546ef3572901e53383",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09787f3f20b4f9d28d51b5c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Recorded start date: 2025-04-08. Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "2d0367a3b438bf6428af4a35f079295736bd94a172dd7b150d20fd709e3ccef6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building drainage and sewer connections are construction work covered by the rule.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7",
+      "inputSha256": "0ea0a11b4833a5e0853b9e419a72d76df5075c781a335ba237a47271419ced49",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names Art. 5.60.4 as a quoted article. The quoted text is annex 5.17.6; Art. 5.60.4 is only the mechanical label of the passage before the annex heading and is not a source of this wording. The annex heading shows the date the calculation should rest on; the resulting date is not affected by this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5.17.6 in the note and cite its own heading 'BIJLAGE 5.17.6. (vanaf ...)' instead of Art. 5.60.4.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": [
+            "e1",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afcaf3bf92bf3bfb83e0bbef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36009889948c072c96281874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ceb0f7949bf00cb15f622ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da0278e595518f6e219a7467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27f82285e1fd336095734bd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4875976d2ba53a0357235c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8841802ee237c48a06bbc856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd7dc2ffd53049c7630b34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed75e5ee943caa77491675e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75bcb3b5ae0c1632cc1f487f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9683c9433e5365c3527ece35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4de1ed23b0f3031e05cee4a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025). Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "0ea0a11b4833a5e0853b9e419a72d76df5075c781a335ba237a47271419ced49",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad",
+      "inputSha256": "7b98e90f1c869499d9869235c45d8284dfe305da074bf703da8fa73517628804",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-520caf2b9b3d1fac073b4ddb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4afabf6a720482c9c46581ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5593a0901aff28677fd7f8c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Recorded start date: 2017-02-23. Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "7b98e90f1c869499d9869235c45d8284dfe305da074bf703da8fa73517628804",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The ban applies generally, so also to waste burnt on a building site or at a yard.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-93589747-222b-4e1c-96c3-a6e0718c930f",
+      "inputSha256": "727801db44ae7699e5ac83758f1dd26a2df4b48d641e8f4cd111ce00b0dba1ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-38712ff1d1888cf6e9c0c7f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5727c4816cc103089e9f2a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1820457c7641312c85cab86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-085f82ec373050ef6fec98f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06ff185623b00c193c398d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8087dcd65b95b70472648a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025). Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "727801db44ae7699e5ac83758f1dd26a2df4b48d641e8f4cd111ce00b0dba1ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9d4b55a7-4c04-4500-bd1a-1c8a07f63f96",
+      "inputSha256": "724fae2ef1bd4b72a225ddd386c3054293201b18e41462b1aca13bda52d56474",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79d652f0e63ca83410c6a23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968c4f301acbc7ed3dced8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7effc43565faaf2df9cda26a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c277a5d3b6437fbc31e032ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b3b020f55841c39f8fa13a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a5bd2554a78bdd0e7f0b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025).",
+      "attestation": {
+        "propositionSha256": "724fae2ef1bd4b72a225ddd386c3054293201b18e41462b1aca13bda52d56474",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca",
+      "inputSha256": "f1d3bf590e7ce0894d8a6e6996531cf30f8aaa90c6a416991aee1041b41c87fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf67269a1f3f87ae385c2d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f5d7c050d8ee6026d81f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a611b130a66a7e094d9c46a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4104a89df2d3248d5a143b8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-841cbaf349996066f6f0d3a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025). Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "f1d3bf590e7ce0894d8a6e6996531cf30f8aaa90c6a416991aee1041b41c87fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d30cad33-827b-482b-991a-becb0cee16f4",
+      "inputSha256": "8543a1145865423cbdeff3d09c1f944f703a4170ce93e9604c53f2aeaa1bdedc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf67269a1f3f87ae385c2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f5d7c050d8ee6026d81f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a611b130a66a7e094d9c46a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4104a89df2d3248d5a143b8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-841cbaf349996066f6f0d3a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Start date 2025-01-01 agrees with art. 72 of the archived amending decree of 6 September 2024 (in force 1 January 2025). Not blind: the record's own text mentions earlier review conclusions on it.",
+      "attestation": {
+        "propositionSha256": "8543a1145865423cbdeff3d09c1f944f703a4170ce93e9604c53f2aeaa1bdedc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d846880d-4e4f-487e-adf1-13cabb2cd435",
+      "inputSha256": "9b212421ad99c1c1906b9287a88e07e240ea05f4f7899573f9d4c4f93cc073dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-510ca9060287ff28d3f6c841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a40a1b7bbd188ce192e4be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ba36fcaf5dffc883f50f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7c8eefa9398b2695673cf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a5bd2554a78bdd0e7f0b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Recorded start date: 2017-02-23.",
+      "attestation": {
+        "propositionSha256": "9b212421ad99c1c1906b9287a88e07e240ea05f4f7899573f9d4c4f93cc073dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fb32d46d-8fb5-45bc-afa3-1c717a2f3a86",
+      "inputSha256": "439f7e31ecadf7dcb1872df28fb386d2af16898db0900c7394a4ba4436c8e3d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1328fb63b2f550b740cbe3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-510ca9060287ff28d3f6c841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d982d9f9ffcef5b6650671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a40a1b7bbd188ce192e4be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ba36fcaf5dffc883f50f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7c8eefa9398b2695673cf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a5bd2554a78bdd0e7f0b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (Codex texts read only)"
+      ],
+      "notes": "Article version markers checked in the archived text and in the table of contents of the Codex copy of 13 December 2026: same start dates, open end, no later version. Recorded start date: 2017-02-23.",
+      "attestation": {
+        "propositionSha256": "439f7e31ecadf7dcb1872df28fb386d2af16898db0900c7394a4ba4436c8e3d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install, own or remove fuel or liquid storage tanks, or run a depot with one, can meet this rule; only for installations within the stated scope.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.5,
+      "detail": "run by the remote factory executor at ea0fef02a5414cd3f77cf9447dc9cca70f750407"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.5,
+      "detail": "run by the remote factory executor at ea0fef02a5414cd3f77cf9447dc9cca70f750407"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ]
+}
