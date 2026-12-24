@@ -503,6 +503,14 @@ const SECTIONS: readonly {
           FROM accident_log WHERE worker_id = ?1 ORDER BY happened_on, happened_at`,
   },
   {
+    // Work they did on boilers and cooling in service (BC57, ADR 0116).
+    name: 'applianceVisits',
+    by: 'worker',
+    sql: `SELECT id, appliance_id AS applianceId, done_on AS doneOn, kind,
+            worker_number AS workerNumber, reason, findings, created_at AS recordedAt
+          FROM appliance_visits WHERE worker_id = ?1 ORDER BY done_on, id`,
+  },
+  {
     // Whether the company marked them a PC 124 blue-collar worker, and when they entered the
     // sector (ADR 0039, amendment of 5 December 2026).
     name: 'safetyProfile',
@@ -867,6 +875,12 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
       // reference stay as the company's own record until their retention period ends.
       this.db.prepare('UPDATE lending_notes SET worker_id = NULL WHERE worker_id = ?1').bind(w),
+      // Work on boilers and cooling (BC57, ADR 0116): the visit stays without them and their number.
+      this.db
+        .prepare(
+          'UPDATE appliance_visits SET worker_id = NULL, worker_number = NULL WHERE worker_id = ?1',
+        )
+        .bind(w),
       // The first-aid card no longer names them (BC44).
       this.db.prepare('DELETE FROM first_aid_card_workers WHERE worker_id = ?1').bind(w),
       // Their welcome and workstation sheets (BC44, ADR 0065) go with them. A welcome where they

@@ -114,6 +114,16 @@ export type RouteId =
   | 'equipmentInspections.list'
   | 'equipmentInspections.add'
   | 'equipmentInspection.remove'
+  | 'maintainedAppliances.list'
+  | 'maintainedAppliances.add'
+  | 'maintainedAppliance.update'
+  | 'maintainedAppliance.remove'
+  | 'maintainedAppliance.visits.add'
+  | 'applianceVisit.report'
+  | 'applianceVisit.remove'
+  | 'project.energyEvidence.read'
+  | 'project.energyEvidence.save'
+  | 'project.energyEvidence.remove'
   | 'accidents.list'
   | 'accidents.add'
   | 'accident.update'
@@ -612,6 +622,28 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  {
+    path: '/maintained-appliances',
+    methods: { GET: 'maintainedAppliances.list', POST: 'maintainedAppliances.add' },
+  },
+  {
+    path: '/maintained-appliances/:id',
+    methods: { PUT: 'maintainedAppliance.update', DELETE: 'maintainedAppliance.remove' },
+  },
+  {
+    path: '/maintained-appliances/:id/visits',
+    methods: { POST: 'maintainedAppliance.visits.add' },
+  },
+  { path: '/appliance-visits/:id', methods: { DELETE: 'applianceVisit.remove' } },
+  { path: '/appliance-visits/:id/report', methods: { PUT: 'applianceVisit.report' } },
+  {
+    path: '/projects/:id/energy-evidence',
+    methods: {
+      GET: 'project.energyEvidence.read',
+      PUT: 'project.energyEvidence.save',
+      DELETE: 'project.energyEvidence.remove',
+    },
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
   { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },

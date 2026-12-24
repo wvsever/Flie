@@ -84,6 +84,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
   'equipment-inspection': 'SELECT 1 FROM equipment_inspections r WHERE r.id = a.resource_id',
   accident: 'SELECT 1 FROM accident_log r WHERE r.id = a.resource_id',
+  'maintained-appliance': 'SELECT 1 FROM maintained_appliances r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'purchase-request': 'SELECT 1 FROM purchase_requests r WHERE r.id = a.resource_id',
   'purchase-order': 'SELECT 1 FROM purchase_orders r WHERE r.id = a.resource_id',
@@ -148,6 +149,8 @@ const SITE_HAS_OLD = (site: string): string => `(
 const WORKER_REFERENCED = `(
   EXISTS (SELECT 1 FROM engagements t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM accident_log t WHERE t.worker_id = w.id)
+  -- Work on a refrigerant is kept five years at least (BC57), with who did it.
+  OR EXISTS (SELECT 1 FROM appliance_visits t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
@@ -204,6 +207,8 @@ const SITE_REFERENCED = `(
   -- Purchase requests and orders (BC13) keep their site until their own period removes them.
   OR EXISTS (SELECT 1 FROM purchase_requests t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM purchase_orders t WHERE t.worksite_id = s.id)
+  -- An appliance in service (BC57) keeps its address; one that ended goes first, below.
+  OR EXISTS (SELECT 1 FROM maintained_appliances t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -397,6 +402,34 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM site_permits WHERE id IN (
      SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,
   },
+  // Appliances (BC57, ADR 0116) that ended before the cutoff day, with their visits, and never
+  // within five years: Regulation (EU) 2024/573, art. 7, keeps records of refrigerants that long.
+  // For one still in service, old visits go once two newer ones of their kind exist, so the last
+  // service and the one before it stay readable. Also while the register is switched off.
+  {
+    sql: `DELETE FROM appliance_visits WHERE appliance_id IN (
+     SELECT a.id FROM maintained_appliances a
+     WHERE a.ended_on < ?1 AND a.ended_on < date('now', '-5 years')
+       AND NOT EXISTS (SELECT 1 FROM appliance_visits n WHERE n.appliance_id = a.id
+         AND (n.done_on >= ?1 OR n.done_on >= date('now', '-5 years')))
+     ORDER BY a.ended_on, a.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM maintained_appliances WHERE id IN (
+     SELECT a.id FROM maintained_appliances a
+     WHERE a.ended_on < ?1 AND a.ended_on < date('now', '-5 years')
+       AND NOT EXISTS (SELECT 1 FROM appliance_visits n WHERE n.appliance_id = a.id
+         AND (n.done_on >= ?1 OR n.done_on >= date('now', '-5 years')))
+     ORDER BY a.ended_on, a.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM appliance_visits WHERE id IN (
+     SELECT v.id FROM appliance_visits v
+     WHERE v.done_on < ?1 AND v.done_on < date('now', '-5 years')
+       AND (SELECT COUNT(*) FROM appliance_visits n WHERE n.appliance_id = v.appliance_id
+         AND n.kind = v.kind AND n.done_on > v.done_on) >= 2
+     ORDER BY v.done_on, v.id LIMIT ?3)`,
+  },
   // A site's declarations of works go with it; the site follows once none is left.
   {
     sql: `DELETE FROM site_declarations WHERE worksite_id IN (
@@ -526,6 +559,21 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
+  // Its energy evidence (BC62, ADR 0117), links and parts first, on the same terms.
+  ...['project_energy_links', 'project_energy_parts', 'project_energy_files'].map((table) => ({
+    sql: `DELETE FROM ${table} WHERE project_id IN (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
+     ORDER BY p.id LIMIT ?3)`,
+  })),
   // Its public contract's claims, then the contract (BC25, ADR 0082), on the same terms.
   {
     sql: `DELETE FROM public_claims WHERE project_id IN (
@@ -572,6 +620,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        -- These went just before; one not reached in this run waits for the next.
        AND NOT EXISTS (SELECT 1 FROM project_chain_parties t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_certificates t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_energy_files t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
        -- A withholding check names it as the purpose of the consultation (ADR 0041 update of
        -- 5 December 2026), so the project and its chain stay until the check's own years have

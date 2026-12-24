@@ -40,7 +40,9 @@ export type ChoiceCard =
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | 'maintenanceRegister'
+  | 'energyEvidence';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -61,6 +63,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerFirstAid',
   'workerDeliveries',
   'workerVehiclePapers',
+  'workerEnergyPhoto',
 ] as const;
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 type WorkerScreenValues = Readonly<Record<WorkerScreenField, boolean>>;
@@ -74,6 +77,7 @@ const SCREEN_LABELS: Readonly<Record<WorkerScreenField, MessageKey>> = {
   workerFirstAid: 'choices.workerScreens.firstAid',
   workerDeliveries: 'choices.workerScreens.deliveries',
   workerVehiclePapers: 'choices.workerScreens.vehiclePapers',
+  workerEnergyPhoto: 'choices.workerScreens.energyPhoto',
 };
 const NO_SCREENS: WorkerScreenValues = {
   workerExpenseReceipts: false,
@@ -85,6 +89,7 @@ const NO_SCREENS: WorkerScreenValues = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerEnergyPhoto: false,
 };
 
 export interface ChoiceChange {
@@ -113,6 +118,7 @@ export interface CompanyChoices {
   readonly workerFirstAid?: boolean;
   readonly workerDeliveries?: boolean;
   readonly workerVehiclePapers?: boolean;
+  readonly workerEnergyPhoto?: boolean;
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
@@ -150,6 +156,9 @@ export interface CompanyChoices {
   readonly regionalEnergyPapers?: boolean;
   /** Whether the ready-to-start check names the Flemish chain check; off by default. */
   readonly chainCheck?: boolean;
+  /** Boilers and cooling in service (BC57), and energy evidence per project (BC62); both off by default. */
+  readonly maintenanceRegister?: boolean;
+  readonly energyEvidence?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -212,6 +221,12 @@ const WEATHER_ABSENCES: readonly Option<boolean>[] = [
   { value: false, label: 'choices.weatherAbsences.off', isDefault: true },
   { value: true, label: 'choices.weatherAbsences.on', isDefault: false },
 ];
+/** Registers the company switches on whole, one card each. */
+const REGISTERS = [
+  { field: 'maintenanceRegister', key: 'maintenance', link: '/maintenance' },
+  { field: 'energyEvidence', key: 'energy', link: '/sites' },
+] as const;
+type RegisterField = (typeof REGISTERS)[number]['field'];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
   { value: true, label: 'choices.workerFields.on', isDefault: false },
@@ -1011,6 +1026,50 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('weatherAbsences') }}</p>
           </section>
 
+          @for (register of registers; track register.field) {
+            <section class="card" [attr.aria-labelledby]="'choice-' + register.key">
+              <h2 [id]="'choice-' + register.key">
+                {{ i18n.t(registerKey(register.key, 'title')) }}
+              </h2>
+              <fieldset>
+                <legend class="field-label">
+                  {{ i18n.t(registerKey(register.key, 'question')) }}
+                </legend>
+                @for (on of [false, true]; track on) {
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      [name]="register.field"
+                      [value]="on"
+                      [checked]="draftRegisters()[register.field] === on"
+                      (change)="setRegister(register.field, on)"
+                    />
+                    <span
+                      >{{ i18n.t(registerKey(register.key, on ? 'on' : 'off')) }}
+                      @if (!on) {
+                        <span class="badge">{{ i18n.t('choices.default') }}</span>
+                      }
+                    </span>
+                  </label>
+                }
+              </fieldset>
+              <dl>
+                <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+                <dd>{{ i18n.t(registerKey(register.key, 'what')) }}</dd>
+                <dt>{{ i18n.t('choices.law') }}</dt>
+                <dd>{{ i18n.t(registerKey(register.key, 'law')) }}</dd>
+              </dl>
+              @if (stored[register.field]) {
+                <p>
+                  <a [routerLink]="register.link">{{
+                    i18n.t(registerKey(register.key, 'link'))
+                  }}</a>
+                </p>
+              }
+              <p class="muted small" data-changed>{{ changed(register.field) }}</p>
+            </section>
+          }
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -1084,6 +1143,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly limosaSeen = LIMOSA_SEEN;
   protected readonly chainCheck = CHAIN_CHECK;
   protected readonly weatherAbsences = WEATHER_ABSENCES;
+  protected readonly registers = REGISTERS;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -1120,6 +1180,10 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftLimosaSeen = signal(false);
   protected readonly draftChainCheck = signal(false);
   protected readonly draftWeatherAbsences = signal(false);
+  protected readonly draftRegisters = signal<Readonly<Record<RegisterField, boolean>>>({
+    maintenanceRegister: false,
+    energyEvidence: false,
+  });
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -1209,6 +1273,17 @@ export class CompanyChoicesPage implements OnInit {
     return SCREEN_LABELS[field];
   }
 
+  protected registerKey(
+    key: (typeof REGISTERS)[number]['key'],
+    part: 'title' | 'question' | 'on' | 'off' | 'what' | 'law' | 'link',
+  ): MessageKey {
+    return `choices.${key}.${part}`;
+  }
+
+  protected setRegister(field: RegisterField, on: boolean): void {
+    this.draftRegisters.update((registers) => ({ ...registers, [field]: on }));
+  }
+
   protected setScreen(field: WorkerScreenField, on: boolean): void {
     this.draftScreens.update((screens) => ({ ...screens, [field]: on }));
   }
@@ -1267,6 +1342,10 @@ export class CompanyChoicesPage implements OnInit {
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
     this.draftChainCheck.set(choices.chainCheck ?? false);
     this.draftWeatherAbsences.set(choices.weatherAbsences ?? false);
+    this.draftRegisters.set({
+      maintenanceRegister: choices.maintenanceRegister ?? false,
+      energyEvidence: choices.energyEvidence ?? false,
+    });
   }
 
   private text(error: unknown): string {
@@ -1323,6 +1402,7 @@ export class CompanyChoicesPage implements OnInit {
           regionalFinds: this.draftFinds(),
           regionalEnergyPapers: this.draftEnergyPapers(),
           chainCheck: this.draftChainCheck(),
+          ...this.draftRegisters(),
           version: current.version,
         }),
       );

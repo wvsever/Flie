@@ -22,6 +22,20 @@ export const ADMIN_ROUTES: Routes = [
     path: 'equipment-inspections',
     loadComponent: () => import('./equipment-inspections').then((m) => m.EquipmentInspections),
   },
+  // Boilers and cooling in service for customers, a company choice (BC57, ADR 0116).
+  {
+    path: 'maintenance',
+    loadComponent: () => import('./maintenance').then((m) => m.Maintenance),
+  },
+  {
+    path: 'maintenance/:id',
+    loadComponent: () => import('./appliance-detail').then((m) => m.ApplianceDetail),
+  },
+  // Evidence for the energy performance declaration, a company choice (BC62, ADR 0117).
+  {
+    path: 'projects/:id/energy',
+    loadComponent: () => import('./project-energy').then((m) => m.ProjectEnergy),
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112).
   {
     path: 'accidents',

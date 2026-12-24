@@ -255,6 +255,7 @@ import { MyWorkOrders } from './work-orders';
                 <flie-my-work-orders
                   [materials]="reviewer() || screens().materials"
                   [signature]="reviewer() || screens().signature"
+                  [insulationSites]="day()?.energyPhotoSites ?? []"
                 />
                 <!-- Snag lists of today's sites (BC19); each opens on request. -->
                 @if (reviewer()) {

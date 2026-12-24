@@ -391,6 +391,12 @@ export interface DemoText {
     readonly forklift: string;
     readonly inspector: string;
   };
+  /** Two invented appliances in service (BC57, ADR 0116) and a product (BC62, ADR 0117). */
+  readonly maintenance: {
+    readonly boiler: string;
+    readonly heatPump: string;
+    readonly product: string;
+  };
   /** Two invented accidents, without an injury (BC37, ADR 0112). */
   readonly accidents: {
     readonly place: string;
@@ -652,6 +658,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       forklift: 'Heftruck magazijn (demo)',
       inspector: 'Keuringen Voorbeeld (demo)',
     },
+    maintenance: {
+      boiler: 'Gasketel stookplaats (demo)',
+      heatPump: 'Warmtepomp dak (demo)',
+      product: 'Isolatieplaat Voorbeeld 100 (demo)',
+    },
     accidents: {
       place: 'Werf Mechelen, trappenhuis (demo)',
       ladder: {
@@ -904,6 +915,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       hoist: 'Monte-charge (démo)',
       forklift: 'Chariot élévateur du dépôt (démo)',
       inspector: 'Contrôles Exemple (démo)',
+    },
+    maintenance: {
+      boiler: 'Chaudière gaz, chaufferie (démo)',
+      heatPump: 'Pompe à chaleur, toit (démo)',
+      product: 'Panneau isolant Exemple 100 (démo)',
     },
     accidents: {
       place: 'Chantier de Malines, cage d’escalier (démo)',
