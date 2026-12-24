@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-76d5f678-00bd-4e93-8886-5ec0caf0b0f0",
   "kind": "obligation",
   "title": "VAT Code art. 53, § 3 (from 1 January 2026, FisconetPlus): within a VAT unit, a member supplying goods or services to another member issues a special document and draws up a copy when no invoice under § 2 or § 2bis was issued; the self-billing conditions and, where a structured e-invoice would otherwise have been due, the § 2bis format rules apply to these documents",
@@ -65,6 +65,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "als de in paragraaf 2 bedoelde factuur niet werd uitgereikt."
+    },
+    {
+      "id": "e7",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-e4fca6f1cff90b5854bc330c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 53, met ingang van 01.01.2026 [§ 2, eerste lid, inleidende zin wordt vervangen; § 2bis wordt ingevoegd en § 3 wordt vervangen"
     }
   ],
   "actor": {
@@ -108,14 +118,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "02d522c114d09cb77b46a84f4fa262b954005b35c52516f0fa52e0a6b6825b79",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read VAT Code art. 53, § 3, in the texts from 1 January 2025, 1 January 2026 and 20 February 2026; the special document, its copy and the references to §§ 2 and 2bis are as stated. It applies only to a company that is a member of a VAT unit."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e7"],
+      "note": "Start of the present wording of Art. 53 §§ 2, 2bis and 3 of the VAT Code (Act of 6 February 2024). All quotes stand in the version of 1 January 2026. A later change of 20 February 2026 concerns parts this record does not quote."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
