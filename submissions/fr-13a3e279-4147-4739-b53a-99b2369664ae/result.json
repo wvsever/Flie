@@ -1,0 +1,686 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b2ba4e4e62d857f2750004dd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-im19"
+  },
+  "baseCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "startedAt": "2026-12-24T09:45:19Z",
+  "completedAt": "2026-12-24T09:58:43Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    }
+  ],
+  "assigned": [
+    "lk-5a9bb739-d69b-4fc0-be2c-12c891a57c25",
+    "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "lk-d182e25c-1905-47a2-a28b-f9b7dea72e5a",
+    "lk-e2622962-72e8-4da8-9921-2a4aee713a81",
+    "lk-e5c56a92-deac-4cd8-b105-3338049e8dd4",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5a9bb739-d69b-4fc0-be2c-12c891a57c25",
+      "inputSha256": "a64eddb99355360d810f971046b5389dbb3d6f7ab6e22889f26312427a3e6148",
+      "outputSha256": "f1ba02f3967db83b4347f52b13e8ee3a0a78b30cbfef5d87722a11b34326d4b9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-20261224-fr19, on the sibling lk-e4b5e814; same missing definition found here by the improver; f1] The record uses 'change of use' without saying that functiewijziging is itself defined (art. 1.1.1, § 2, 113°), and its limitations say that a change of use over 800 m3 is a major energy renovation. As written, converting heated offices into dwellings looks covered, which 113° excludes. The excluded works are also defined terms without a link.",
+          "proposedCorrection": "State the definition of 113° with its quotation, qualify the limitation and link the definition records.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 1.1.1, § 2, 50°, 112° and 113°. Added all four definitions with exact quotations and DEPENDS_ON links to the existing definition records (lk-4926dc1c, lk-95b1a331, lk-00da8b81, lk-a3bae6f3); point (b) and the limitation now refer to 113°, and 50° is quoted. The archived version from 1 January 2027 has the same wording.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe04d8cfeaf9a1664b349d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata.",
+        "Definitions of art. 1.1.1, § 2 before 20 July 2026: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+      "inputSha256": "e709057b7ab8b83f0a6df0dba27d199b625343e282a3aeecf3e1d38f476f6a26",
+      "outputSha256": "5932c390ceb18b96ae051fc336ca440818803ed6c8a3d9e874a97cbc75c27f48",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-20261224-fr19, on the sibling lk-e4b5e814; same definition and same gap in this record; f1] The record defines a major energy renovation as 'a change of use with a protected volume over 800 m3, or ...' without saying that 'functiewijziging' is itself a defined term. Art. 1.1.1, § 2, 113° (passage p-395066559418d9b096c27d53) limits it to a change of function of an existing building or part after which, unlike before, energy is used to reach a specific indoor temperature, or a change from industry to a residential or non-residential building, provided it is not dismantling. As written, the condition also catches the conversion of an already heated non-industrial building (for example heated offices turned into dwellings), which 113° does not cover. The excluded terms are also defined: 'gedeeltelijke herbouw' (46/2°, p-fefdee3c1a89aaa44de7fa6c) includes a renovation in which at least 75% of the outside separating structures are new, and 'ontmantelen' (111°) applies only above 3,000 m3. The record neither states these meanings nor lists them as a limitation.",
+          "proposedCorrection": "Add the definition of functiewijziging (113°) to the condition with its quotation, and state the defined meaning of partial rebuilding (46/2°) and dismantling (111°), or at least mark all three as defined terms that must be checked. The same definition is used in sibling records (for example lk-0518e1b2-6775-45ab-9074-a2addf7558c1 and lk-70462f28-ab91-41af-a1cb-c044a60bae0c), which should be checked for the same gap.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived art. 1.1.1, § 2: 113° defines functiewijziging as the reviewer says; 111°, 46/2° and 47/2° define the excluded works. Added all four definitions with exact quotations and DEPENDS_ON links to the existing definition records (lk-4926dc1c, lk-95b1a331, lk-00da8b81, lk-a3bae6f3); the condition now says that converting an already heated non-industrial building is not a change of use in this sense. The archived version from 1 January 2027 has the same wording for the four items. In this record the gap could wrongly trigger the metering duty; the second trigger (replacement of meters or allocators) is unaffected.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42dbbf7df4e00e376d302a89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c38c5911ef6dcdbdf8e03cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f88fd5d654ada81ddcce2a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe04d8cfeaf9a1664b349d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata.",
+        "Definitions of art. 1.1.1, § 2 before 20 July 2026: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-d182e25c-1905-47a2-a28b-f9b7dea72e5a",
+      "inputSha256": "0b48361a0faefaefa3e8d3d29294cc0b9ffda78d6218d5783d3e24372dfb5a4a",
+      "outputSha256": "2fc38cd9ba42f201dd2b14107bb030c4d3f99fadfd1881ecf297170c981c28ec",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-20261224-fr19, on the sibling lk-e4b5e814; same definition and same gap in this record; f1] The record defines a major energy renovation as 'a change of use with a protected volume over 800 m3, or ...' without saying that 'functiewijziging' is itself a defined term. Art. 1.1.1, § 2, 113° (passage p-395066559418d9b096c27d53) limits it to a change of function of an existing building or part after which, unlike before, energy is used to reach a specific indoor temperature, or a change from industry to a residential or non-residential building, provided it is not dismantling. As written, the condition also catches the conversion of an already heated non-industrial building (for example heated offices turned into dwellings), which 113° does not cover. The excluded terms are also defined: 'gedeeltelijke herbouw' (46/2°, p-fefdee3c1a89aaa44de7fa6c) includes a renovation in which at least 75% of the outside separating structures are new, and 'ontmantelen' (111°) applies only above 3,000 m3. The record neither states these meanings nor lists them as a limitation.",
+          "proposedCorrection": "Add the definition of functiewijziging (113°) to the condition with its quotation, and state the defined meaning of partial rebuilding (46/2°) and dismantling (111°), or at least mark all three as defined terms that must be checked. The same definition is used in sibling records (for example lk-0518e1b2-6775-45ab-9074-a2addf7558c1 and lk-70462f28-ab91-41af-a1cb-c044a60bae0c), which should be checked for the same gap.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived art. 1.1.1, § 2: 113° defines functiewijziging as the reviewer says; 111°, 46/2° and 47/2° define the excluded works. Added all four definitions with exact quotations and DEPENDS_ON links to the existing definition records (lk-4926dc1c, lk-95b1a331, lk-00da8b81, lk-a3bae6f3); the condition now says that converting an already heated non-industrial building is not a change of use in this sense. The archived version from 1 January 2027 has the same wording for the four items.",
+          "resolutionEvidence": [
+            "e23",
+            "e24",
+            "e25",
+            "e26"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-20261223-rv3a f1] The chapter-scope condition gives only art. 9.1.1, first paragraph. The fifth paragraph of the same article deems every building in which people live, work, stay, do sport, are cared for or shop to be climate-conditioned (except industrial and non-residential farm buildings), and the sixth paragraph does the same where it is not yet known at the notification or application whether the building will be conditioned. Without them the condition can be misread as leaving out an unheated shell delivery.",
+          "proposedCorrection": "Add to the scope condition: 'Such a building, other than an industrial building or a non-residential farm building, is always considered conditioned, and so is a building for which this is not yet known at the notification or application (art. 9.1.1, fifth and sixth paragraphs)', with evidence from passage p-16488804c1df152158ee3dab.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Open finding of package lp-0fc7ed347611cece5a41be52. Verified in art. 9.1.1, fifth and sixth paragraphs; both presumptions and the exclusion of industrial and non-residential farm buildings are now in the scope condition, as in lk-0518e1b2.",
+          "resolutionEvidence": [
+            "e27",
+            "e28"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-20261223-rv3a f2] General ministerial derogations are said not to be checked, but they are archived. Ministerial decree of 28 December 2018, arts. 59 and 60 set other U-values (0.40 W/m2K for roofs and walls) for the renovation or change of use of livestock buildings and buildings for plant products. Whether such buildings are EPN units is not settled by the text.",
+          "proposedCorrection": "Mention arts. 59 and 60 as a possible special regime.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Open finding of package lp-0fc7ed347611cece5a41be52. Verified in arts. 59 and 60 of the ministerial decree of 28 December 2018. Added as an exception with quotations; whether such buildings are EPN units, and whether art. 59 covers major energy renovation, stays UNKNOWN. The limitation now excepts these two articles.",
+          "resolutionEvidence": [
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe04d8cfeaf9a1664b349d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata.",
+        "Definitions of art. 1.1.1, § 2 before 20 July 2026: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-e2622962-72e8-4da8-9921-2a4aee713a81",
+      "inputSha256": "b08c31a3d1b761dcd68b398dabecb31c067a2733463841e62798d162c955e55d",
+      "outputSha256": "2526c4f9588dc0de9f662a314405eaaa2ffdf5af72200df9227a11342d98c597",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-20261224-fr19, on the sibling lk-e4b5e814; same definition and same gap in this record; f1] The record defines a major energy renovation as 'a change of use with a protected volume over 800 m3, or ...' without saying that 'functiewijziging' is itself a defined term. Art. 1.1.1, § 2, 113° (passage p-395066559418d9b096c27d53) limits it to a change of function of an existing building or part after which, unlike before, energy is used to reach a specific indoor temperature, or a change from industry to a residential or non-residential building, provided it is not dismantling. As written, the condition also catches the conversion of an already heated non-industrial building (for example heated offices turned into dwellings), which 113° does not cover. The excluded terms are also defined: 'gedeeltelijke herbouw' (46/2°, p-fefdee3c1a89aaa44de7fa6c) includes a renovation in which at least 75% of the outside separating structures are new, and 'ontmantelen' (111°) applies only above 3,000 m3. The record neither states these meanings nor lists them as a limitation.",
+          "proposedCorrection": "Add the definition of functiewijziging (113°) to the condition with its quotation, and state the defined meaning of partial rebuilding (46/2°) and dismantling (111°), or at least mark all three as defined terms that must be checked. The same definition is used in sibling records (for example lk-0518e1b2-6775-45ab-9074-a2addf7558c1 and lk-70462f28-ab91-41af-a1cb-c044a60bae0c), which should be checked for the same gap.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e5"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived art. 1.1.1, § 2: 113° defines functiewijziging as the reviewer says; 111°, 46/2° and 47/2° define the excluded works. Added all four definitions with exact quotations and DEPENDS_ON links to the existing definition records (lk-4926dc1c, lk-95b1a331, lk-00da8b81, lk-a3bae6f3); the condition now says that converting an already heated non-industrial building is not a change of use in this sense. The archived version from 1 January 2027 has the same wording for the four items.",
+          "resolutionEvidence": [
+            "e28",
+            "e29",
+            "e30",
+            "e31"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-20261223-rv3a f1] The chapter-scope condition gives only art. 9.1.1, first paragraph. The fifth paragraph of the same article deems every building in which people live, work, stay, do sport, are cared for or shop to be climate-conditioned (except industrial and non-residential farm buildings), and the sixth paragraph does the same where it is not yet known at the notification or application whether the building will be conditioned. Without them the condition can be misread as leaving out an unheated shell delivery.",
+          "proposedCorrection": "Add to the scope condition: 'Such a building, other than an industrial building or a non-residential farm building, is always considered conditioned, and so is a building for which this is not yet known at the notification or application (art. 9.1.1, fifth and sixth paragraphs)', with evidence from passage p-16488804c1df152158ee3dab.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e3"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Open finding of package lp-0fc7ed347611cece5a41be52. Verified in art. 9.1.1, fifth and sixth paragraphs; both presumptions and the exclusion of industrial and non-residential farm buildings are now in the scope condition, as in lk-0518e1b2.",
+          "resolutionEvidence": [
+            "e32",
+            "e33"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83c75f079f03716c34475963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe04d8cfeaf9a1664b349d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata.",
+        "Definitions of art. 1.1.1, § 2 before 20 July 2026: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-e5c56a92-deac-4cd8-b105-3338049e8dd4",
+      "inputSha256": "36f094a962783a456a47e20d50e4f08aef693de3b4e671a5a5ec9716fa08e515",
+      "outputSha256": "5a2eebd4390d035795c3ff25a86d202442983ded74afbe8b4723de8b74df9d9f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-20261224-fr19, on the sibling lk-e4b5e814; same definition and same gap in this record; f1] The record defines a major energy renovation as 'a change of use with a protected volume over 800 m3, or ...' without saying that 'functiewijziging' is itself a defined term. Art. 1.1.1, § 2, 113° (passage p-395066559418d9b096c27d53) limits it to a change of function of an existing building or part after which, unlike before, energy is used to reach a specific indoor temperature, or a change from industry to a residential or non-residential building, provided it is not dismantling. As written, the condition also catches the conversion of an already heated non-industrial building (for example heated offices turned into dwellings), which 113° does not cover. The excluded terms are also defined: 'gedeeltelijke herbouw' (46/2°, p-fefdee3c1a89aaa44de7fa6c) includes a renovation in which at least 75% of the outside separating structures are new, and 'ontmantelen' (111°) applies only above 3,000 m3. The record neither states these meanings nor lists them as a limitation.",
+          "proposedCorrection": "Add the definition of functiewijziging (113°) to the condition with its quotation, and state the defined meaning of partial rebuilding (46/2°) and dismantling (111°), or at least mark all three as defined terms that must be checked. The same definition is used in sibling records (for example lk-0518e1b2-6775-45ab-9074-a2addf7558c1 and lk-70462f28-ab91-41af-a1cb-c044a60bae0c), which should be checked for the same gap.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e8"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived art. 1.1.1, § 2: 113° defines functiewijziging as the reviewer says; 111°, 46/2° and 47/2° define the excluded works. Added all four definitions with exact quotations and DEPENDS_ON links to the existing definition records (lk-4926dc1c, lk-95b1a331, lk-00da8b81, lk-a3bae6f3); the condition now says that converting an already heated non-industrial building is not a change of use in this sense. The archived version from 1 January 2027 has the same wording for the four items.",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "e26",
+            "e27"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-20261223-rv3a f1] The chapter-scope condition gives only art. 9.1.1, first paragraph. The fifth paragraph of the same article deems every building in which people live, work, stay, do sport, are cared for or shop to be climate-conditioned (except industrial and non-residential farm buildings), and the sixth paragraph does the same where it is not yet known at the notification or application whether the building will be conditioned. Without them the condition can be misread as leaving out an unheated shell delivery.",
+          "proposedCorrection": "Add to the scope condition: 'Such a building, other than an industrial building or a non-residential farm building, is always considered conditioned, and so is a building for which this is not yet known at the notification or application (art. 9.1.1, fifth and sixth paragraphs)', with evidence from passage p-16488804c1df152158ee3dab.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e5"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Open finding of package lp-0fc7ed347611cece5a41be52. Verified in art. 9.1.1, fifth and sixth paragraphs; both presumptions and the exclusion of industrial and non-residential farm buildings are now in the scope condition, as in lk-0518e1b2.",
+          "resolutionEvidence": [
+            "e28",
+            "e29"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 9.1.23, first paragraph, 2° (no ventilation requirements in existing rooms of protected monuments where windows are replaced) and art. 9.1.24, 2° (air-supply exemption for inventory heritage) derogate expressly from art. 9.1.15; the record does not say whether they can reach the ventilation requirement of art. 9.1.17, § 2/1, 2°, as the parallel U-value record lk-d182e25c does.",
+          "proposedCorrection": "Add a limitation that the heritage ventilation derogations of arts. 9.1.23 and 9.1.24 derogate from art. 9.1.15 and that their reach to art. 9.1.17 is not stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Open finding of package lp-a3653340a4cdb6e8ecf91cb3. Verified in arts. 9.1.23 and 9.1.24: both derogate from art. 9.1.15 and do not name art. 9.1.17. Whether they reach this requirement is now stated as UNKNOWN, with quotations.",
+          "resolutionEvidence": [
+            "e30",
+            "e31",
+            "e32",
+            "e33"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe04d8cfeaf9a1664b349d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata.",
+        "Definitions of art. 1.1.1, § 2 before 20 July 2026: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "00d2a286c2ae9d8e8028d1254846eaf66d4156fefeda77bcb66289610df38f57",
+      "outputSha256": "e2cb3cbfad47e28a9b8d55fc2a9d5ae4873055ac35f76a94502a283de9c257c4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-20261224-fr19, on the sibling lk-e4b5e814; same missing definition found here by the improver; f1] The record applies to 'renovation of a building that is not a major energy renovation', but does not say that renovation (112°), major energy renovation (50°) and change of use (113°) are defined terms. The definitions decide whether art. 9.1.15 or art. 9.1.17 applies, for example when heated offices over 800 m3 become dwellings.",
+          "proposedCorrection": "State the three definitions with quotations and link the records of 112° and 113°.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 1.1.1, § 2. The three definitions are now conditions with exact quotations; DEPENDS_ON links go to lk-5a9bb739 (112°, which links the excluded works) and lk-4926dc1c (113°). There is no active record of 50°, so it is quoted here.",
+          "resolutionEvidence": [
+            "e30",
+            "e31",
+            "e32"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/7/text",
+          "explanation": "[Opus run-lr5-opus-w24-g1-fb f1] 'zorgwoning' is rendered as 'care home'; in Flemish law a zorgwoning is a care dwelling (a small dwelling unit for care of an elderly or dependent person), not a residential care home.",
+          "evidenceIds": [
+            "e26"
+          ],
+          "proposedCorrection": "Render 'zorgwoning' as 'care dwelling (zorgwoning)'.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: a zorgwoning is a care dwelling. The wording now matches the sibling records.",
+          "resolutionEvidence": [
+            "e26"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT chatgpt-20261220-1725-6d3e f1] Art. 9.1.15(1) supports the default U/R requirement and the cited heritage and IER exceptions. Art. 9.1.30 additionally requires notification before work for listed exemptions and application for individual roof/floor derogations before work and at latest nine months after permit grant or notification, with dossier and decision; these are not automatic. The bundle also shows general <50 m² exemptions for specified building types. Annex VII dated numeric tables remain unresolved.",
+          "proposedCorrection": "Bind the default to applicable EPB scope and dated Annex VII; preserve separate general exemptions, heritage notification and individual derogation procedure, and distinguish EPW/EPN IER requirements.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ],
+          "missingSource": "Dated Annex VII, arts. 9.1.17 and 9.1.20–30 including complete procedure, permit cohort and later amendments.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Older digest c7d50f5b. The notification and application rules of art. 9.1.30 and the exclusions of arts. 9.1.20 to 9.1.22 are already in the exceptions since 17 December 2026. The Annex VII tables are not archived and stay a limitation and an unresolved reference.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT chatgpt-20261220-1724-c9e8 f1] General EPB scope exemptions and the separate EPN major-energy-renovation regime require checking, not only the EPW derogation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Older digest c7d50f5b. The chapter exclusions and the EPN regime of art. 9.1.17, § 2/1 are already in the exceptions since 17 December 2026.",
+          "resolutionEvidence": [
+            "e15",
+            "e20",
+            "e21",
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT chatgpt-20261220-1724-c9e8 f2] Full dated Annex VII numeric tables and footnotes are not verified; a compliance workflow must not treat generic U/R reference as sufficient to calculate a specific component requirement.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Full Annex VII applicable tables and footnotes, current EPB scope/definitions and EPN classification, authentic heritage and permit-cohort transition chain.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Older digest c7d50f5b. Still open in substance: the Annex VII tables are not archived. The record states no U- or R-value, says that numeric compliance needs the applicable table and lists Annex VII as an unresolved reference.",
+          "resolutionEvidence": [
+            "e2"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT chatgpt-20261220-1724-c9e8 f3] Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Full Annex VII applicable tables and footnotes, current EPB scope/definitions and EPN classification, authentic heritage and permit-cohort transition chain.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Older digest c7d50f5b. Still open in substance: the Gazette text and earlier versions are not archived. The limitations say that dates are publisher metadata and no conclusion on current applicability; the transitional rule of art. 68 of the decree of 29 May 2026 is stated.",
+          "resolutionEvidence": [
+            "e24"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe04d8cfeaf9a1664b349d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata.",
+        "Definitions of art. 1.1.1, § 2 before 20 July 2026: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-7d6a5e2a-aeb3-4dd4-be40-4eee8fcc74e1 (schema)",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "validate.proposition fr-7d6a5e2a-aeb3-4dd4-be40-4eee8fcc74e1 (evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-7d6a5e2a-aeb3-4dd4-be40-4eee8fcc74e1 (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-e2aa7bc9-1ff9-4d45-9f2b-d5ae487d74d8",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Follows up a finding of claude-20261224-fr19 (submission fr-d39bb7b4-bb39-4c3f-934c-5bf829d98d2b) on neighbouring records, with the wording used by claude-20261224-im18 (submission fr-9dd8ee7f-2ee5-4350-adfb-725942233717). The passages listed are those read for the change; the other quotations were kept and only machine-checked."
+}
