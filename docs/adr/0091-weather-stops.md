@@ -55,3 +55,13 @@ Status: accepted by the agent on 24 December 2026 on the same terms, for the las
 - **Nothing is decided.** Flie does not know whether a worker is put on temporary unemployment, stores nothing new, sends nothing and refuses nothing.
 
 Not built: keeping the RVA's receipt number for a bad-weather notice, and a warning when time is approved on such a day.
+
+## Amendment, 24 December 2026: bad-weather days since 1 October against the 24 days
+
+Status: accepted by the agent on 24 December 2026 on the same terms, for the count proposed in the fifth reading of [BC6](../belgian-construction-plan.md#ticket-bc6). No migration. Synthetic data only; no legal validation.
+
+- **Source.** The PC 124 allowances agreement of 5 February 2026 (199120/CO/124, 1 October 2025 to 30 September 2027), art. 12, §§ 1 and 2: once construction allowances are granted for more than 24 bad-weather days in the service year, Constructiv reclaims from the employer those for the days above 24, up to day 60. The €15 and €30 a day of § 3 are for economic days only. No binding decree is in the saved copy.
+- **Where.** A card in the month list under **Payroll**, for administrators, when whole days not worked are recorded in that month. The count is made only when asked, because it reads up to twelve months.
+- **What counts:** each recorded whole day not worked, once per worker, from 1 October to the end of the month shown. Left out: days with recorded time, days that started and were stopped (guaranteed wage, never an unemployment day), other staff, and workers recorded outside PC 124.
+- **Unknown, and said on the card:** which days were temporary unemployment or were accepted, days at other employers, and the conversion to the six-day week the 24 days are counted in. Outside the agreement's two service years the days are counted and not compared.
+- **Nothing is decided** or stored, no amount is worked out, and nothing is refused.
