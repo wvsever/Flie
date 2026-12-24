@@ -1,0 +1,648 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3aa73c15845aeade736cf917",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+  "startedAt": "2026-12-24T15:10:19Z",
+  "completedAt": "2026-12-24T15:15:06Z",
+  "assigned": [
+    "lk-24d45954-c25a-43be-bd55-89469102e827",
+    "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+    "lk-3e4e9036-e2c9-4c4c-b0e7-c09a2a156fc3",
+    "lk-4f827445-cfa9-46ce-909d-e12d940fecfd",
+    "lk-79adeec6-10f4-49f1-a575-19782ab48daa",
+    "lk-b5cdabd4-75a3-4ff2-94ce-05bf964227f4",
+    "lk-bd3fb364-fd9b-4d29-a2b1-b7217177db14",
+    "lk-de1412bd-0bdf-41b9-88a5-440a164eca17",
+    "lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-24d45954-c25a-43be-bd55-89469102e827",
+      "inputSha256": "98a077b1fb3cd8e50e31efe409f62bfb34ba2272e5124a8bbdf3a97b3ebb89bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-101938e5380559684cc1b6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c2b1df27bd60b447f7e0c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e01ee4c578d8e5093daab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921ddff437c66a860408721f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b68ae136d49e81b7e0adc18e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-798cfc84194fa35e36c7186f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26a90002650e434b19cfd856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-132dce364635ab5234b5d65d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states)."
+      ],
+      "attestation": {
+        "propositionSha256": "98a077b1fb3cd8e50e31efe409f62bfb34ba2272e5124a8bbdf3a97b3ebb89bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is the URD only for its own premises or site connection in the ORES Walloon area; otherwise the rule binds its client and reaches it only by contract, as the record states.",
+        "blind": true
+      },
+      "notes": "Checked ORES IV.k (interruption after formal notice where the connection becomes inaccessible), section II (R.T. Gaz prevails; limitative interruption/suspension cases) and R.T. Gaz arts. 20, §§ 2-4, 100, § 5, 128-131 in the archived Wallex text. Quotes and the six art. 131 situations are accurate; leaving it UNKNOWN whether mere inaccessibility suffices is justified. No other ACTIVE record states the ORES <250 IV.k interruption (lk-745c08a6 holds the >=250 regulation's equivalent)."
+    },
+    {
+      "propositionId": "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+      "inputSha256": "017f438f535d2f4af688013676a66db3ec76a85e03fac40f2ca04823bd71b153",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The ACTIVE record lk-1e2de4d7 already states the same rule (R.T. Gaz art. 105: any change in or to the room housing the connection that affects its accessibility or visibility only in consultation with the GRD; surveillance must always remain possible) for every Walloon gas connection whatever its capacity, with the >=250 m3(n)/h regulation's word-for-word repetition as a condition. ORES IV.k (<250 m3(n)/h) repeats art. 105 word for word and adds no condition, exception, deadline or actor beyond section II's statement that the URD is the party bound. This record is therefore a true duplicate of the rule in lk-1e2de4d7, not a separate obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep lk-1e2de4d7. Merge this record into it: add the ORES <250 m3(n)/h IV.k repetition (p-d8a7e5958731ad1f466a1df2) and the section II actor and subordination sentences (p-afcd98fd8fa896f903c85aaa) to lk-1e2de4d7 as a condition/limitation, as already done there for the 2015 >=250 regulation; mark this record MERGED with a MERGED_FROM edge on lk-1e2de4d7.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f4a23340793d413e2bf6c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-020ddd37f2ca2a286248df8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef29745394a5365abdde89c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f983fcf71024e6b5c5808a67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0": "ee94de64f748f9c9f566ea191e5d4bd3e44b6d8c4977011bf509f39685b4a308"
+      },
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states)."
+      ],
+      "notes": "Verified ORES IV.k and R.T. Gaz art. 105 word for word in the archived sources; the content is correct but duplicates lk-1e2de4d7 (digest checked on current main)."
+    },
+    {
+      "propositionId": "lk-3e4e9036-e2c9-4c4c-b0e7-c09a2a156fc3",
+      "inputSha256": "605a2e6303aeff9889ea033a481011996a2c54680618b39732e672d27ce13eee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48d5d9316f031b5fc9717540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states)."
+      ],
+      "attestation": {
+        "propositionSha256": "605a2e6303aeff9889ea033a481011996a2c54680618b39732e672d27ce13eee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is the URD only for its own premises or site connection in the ORES Walloon area; otherwise the rule binds its client and reaches it only by contract, as the record states.",
+        "blind": true
+      },
+      "notes": "Checked ORES IV.k (consult the GRD and follow its advice on works or constructions in the immediate vicinity of the pipes; URD bears the costs of the resulting connection changes), section II, IV.e/IV.f and R.T. Gaz art. 57. The cross-reference to art. 57, § 1 as a narrower binding duty is accurate. The >=250 regulation's equivalent (lk-95bc492c) rests on a different source and is not a duplicate."
+    },
+    {
+      "propositionId": "lk-4f827445-cfa9-46ce-909d-e12d940fecfd",
+      "inputSha256": "a774abaf007ff9fcb16a23ec8718a3653c39fb1eb205c04a1c17a0d4c43ea92f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44412462777644604ebd23b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-423f15af7c1bf536cb4432be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states)."
+      ],
+      "attestation": {
+        "propositionSha256": "a774abaf007ff9fcb16a23ec8718a3653c39fb1eb205c04a1c17a0d4c43ea92f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is the URD only for its own premises or site connection in the ORES Walloon area; otherwise the rule binds its client and reaches it only by contract, as the record states.",
+        "blind": true
+      },
+      "notes": "Checked R.T. Gaz art. 61, §§ 1-2 and ORES III.c.5 (and III.b, which applies arts. 61, § 1 and 95, § 4). Binding core and ORES operator additions (owner as obligor, GRD's choice of suitable rooms, pressure-reducing installations, free of charge where the GRD's installations serve only that building) are separated correctly. No other ACTIVE record states the art. 61, § 1 space duty as its rule (lk-0ca82e02 and lk-96a8df1d only cite it)."
+    },
+    {
+      "propositionId": "lk-79adeec6-10f4-49f1-a575-19782ab48daa",
+      "inputSha256": "9858fb2269c2d895d83a266e6eafd1ad9164e4246119c269be0d47dcb372866f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The cost-recovery consequence of a failed access sets no amount; it is a contractual consequence rather than a quantity (the parallel record lk-745c08a6 states it as a condition). ORES IV.k also has a separate cost rule where the GRD cannot reach the meter to cut off supply (including energy unduly taken), which is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Optionally move the cost recovery to conditions as a contractual consequence and add a limitation noting the separate IV.k cut-off cost rule (read, not claimed)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48d5d9316f031b5fc9717540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-404809cd50f6aa86f21300a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-becc2f06f23ac5612d6ba6b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6ac840b312bb23950c12b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c2b1df27bd60b447f7e0c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e01ee4c578d8e5093daab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921ddff437c66a860408721f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-745c08a6-6658-4489-bc10-6a69d60a40ef": "20c3cc6d422e74b701a05dcb2c86eef5b2d3d5563c2ddfb120add6af4d2a5997"
+      },
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states)."
+      ],
+      "attestation": {
+        "propositionSha256": "9858fb2269c2d895d83a266e6eafd1ad9164e4246119c269be0d47dcb372866f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is the URD only for its own premises or site connection in the ORES Walloon area; otherwise the rule binds its client and reaches it only by contract, as the record states.",
+        "blind": true
+      },
+      "notes": "Checked R.T. Gaz arts. 17, §§ 1-3 and 20, §§ 1-4 and ORES IV.k in full. Binding scope (art. 17, § 2 GRD-owned or used installations; art. 20, § 3 URD installations when safety, operation or network management require it) and the ORES operator extension are stated accurately. Overlap with lk-745c08a6 is limited to art. 17, § 2, which this record references through DEPENDS_ON; its own ORES <250 content and art. 20, § 3 are not stated elsewhere."
+    },
+    {
+      "propositionId": "lk-b5cdabd4-75a3-4ff2-94ce-05bf964227f4",
+      "inputSha256": "204bd5634b2d365426e9e146d7af1dc1f3c7925281dd0c2337c3ec13799095bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/0/note",
+          "explanation": "The SPLIT_FROM note still says 'within the transport tariff', although the record now renders 'tarif d'acheminement' as the network-use (conveyance) tariff.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Change the note to 'within the network-use (conveyance) tariff'."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "ORES IV.c separately puts the renewal of a non-residential URD's connection equipment made necessary by obsolescence on the GRD, save damage by the URD, a capacity increase or changes to its installations (stated in lk-9f3f0afc); a cross-reference would help readers reconcile the two renewal rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation referring to ORES IV.c and lk-9f3f0afc."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states).",
+        "Instrument setting Walloon gas distribution tariffs in December 2026: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "204bd5634b2d365426e9e146d7af1dc1f3c7925281dd0c2337c3ec13799095bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is the URD only for its own premises or site connection in the ORES Walloon area; otherwise the rule binds its client and reaches it only by contract, as the record states.",
+        "blind": true
+      },
+      "notes": "Checked ORES IX.a in full and IV.c. The end-of-life renewal rule, its pretext exception and the contribution invoiced to the URD are stated accurately; tariff authority correctly left unknown."
+    },
+    {
+      "propositionId": "lk-bd3fb364-fd9b-4d29-a2b1-b7217177db14",
+      "inputSha256": "14d128b28f26634d3dbf504c137f9f528d13f116929ba4a4ddf305003d46c230",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The three-month minimum designation of 'the supplier or suppliers' may be a general rule on every supplier designation rather than part of the multi-supplier arrangement; the record bounds this as not determined, which is acceptable, but a separate record would be cleaner if it is later read as general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Keep the UNKNOWN; consider a separate record for the three-month minimum if it is resolved as a general rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3a578d47db1e14c5b70071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea273380d6c8690331a0604",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-166631024b0ff3078cc79cc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f0426f0a6335e47ab987db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f49b19c48c9611ab1c0d3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6655cefb196d3755b37203f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7edf6518ff9da6e4717b9eb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41208395659463b44ba7af5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states).",
+        "Walloon gas market decree of 19 December 2002 (art. 30, limited supply licence): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "14d128b28f26634d3dbf504c137f9f528d13f116929ba4a4ddf305003d46c230",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as a non-residential URD of its own telemetered gas access point in the ORES area; the record states its low construction relevance.",
+        "blind": true
+      },
+      "notes": "Checked R.T. Gaz arts. 109, 110, §§ 1-2, 160 and 161 and ORES III.c.6. The derogation's limits (non-residential URD with telemetered profile), the limited-licence alternative and the ORES operator terms are stated accurately with R.T. Gaz precedence. Little construction relevance, as the record says."
+    },
+    {
+      "propositionId": "lk-de1412bd-0bdf-41b9-88a5-440a164eca17",
+      "inputSha256": "feb969376534e93a3fbb9d5221a0f048bd8114d3c48361f9fdc80dcbcd311f13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea273380d6c8690331a0604",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-166631024b0ff3078cc79cc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f0426f0a6335e47ab987db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0bf0196424d395c68ecc681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0fe00dca7551fa38463e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-303671e15cb9b597212357ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7db622b7fac0151615214e26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce2fbd4cd4a3dcfef548d1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-115e7aa8afd0d6ce0f771293",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states)."
+      ],
+      "attestation": {
+        "propositionSha256": "feb969376534e93a3fbb9d5221a0f048bd8114d3c48361f9fdc80dcbcd311f13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is the URD only for its own premises or site connection in the ORES Walloon area; otherwise the rule binds its client and reaches it only by contract, as the record states.",
+        "blind": true
+      },
+      "notes": "Checked R.T. Gaz arts. 96-98, 109, 110, § 1, 123 and 124 and ORES III.c.6. The binding basis (supplier contract per access point; commissioning only after access-register recording and compliance with the connection code; supply contract as access condition) and the ORES operator repetition are stated accurately. lk-49f87315 states the >=250 regulation's equivalent from a different source and is not a duplicate."
+    },
+    {
+      "propositionId": "lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5",
+      "inputSha256": "376a13b35ecee192c62eba1c6cff3458721ad7908c30cec4e261f57fa70cb876",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "IX.c holds two independently amendable rules with different actors and their own exception: (1) unless the offer provides otherwise, the URD or its agent pays the full offer amount before the connection works (first paragraph); (2) except where payment of the connection amounts to ordering it, the connection is put into service or kept in service only after full payment of the related invoices (second paragraph, a GRD-side commissioning and continuity condition covering all connection invoices, including supplements under IX.b, not only the prepayment). Recasting (2) as a 'consequence of non-payment' of (1) is not in the text, and the corpus states the identical paragraphs of the >=250 regulation as two records (lk-62283e95 and lk-6c5d6878).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into two successors: (a) prepayment of the full offer amount before the works unless the offer sets special terms (e1); (b) commissioning or keeping in service only after full payment of the related invoices, except where payment of the connection amounts to ordering it (e2, e3), with the IX.b invoicing sentence (e4) as context.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fc55b9227d923639ae1752",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current ORES connection regulation version and any replacement of the 2007 R.T. Gaz after the archived Wallex text: not archived, so in-force status on the review date stays unknown (as the record states)."
+      ],
+      "notes": "Quotations of ORES IX.b and IX.c verified in the archived PDF; the content is correct but compound."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.7,
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.8,
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe"
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW by claude-w25-rev-a (Opus, claude-opus-5-5). Sources read: archived ORES <250 m3(n)/h connection regulation PDF (full text via pdftotext) and the archived Wallex R.T. Gaz HTML (relevant articles in full); member and dependency digests recomputed on origin/main 36b21772 and unchanged. Limitations of the members contain improver summaries of reviews of earlier digests; no review conclusion on these exact digests was read."
+}
