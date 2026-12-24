@@ -4183,9 +4183,9 @@ export const pagesEn = {
   'notices.veka':
     'VEKA asks the date, the place and the installer. Second-hand boilers and boiler bodies count too.',
   'notices.sibelga':
-    'Sibelga asks a notice per job, not a list. The Brussels regulation names the installer together with the customer: solar panels and batteries before they are placed (arts. 3.25, § 7, and 3.71, § 3), and everything before it goes into service (art. 2.5). That same article also names thirty days after; which one prevails is not clear. If nothing was notified yet, do it now.',
+    'Sibelga asks a notice per job, not a list. The Brussels regulation names the installer together with the customer: solar panels, charging points and, to be safe, batteries before they are placed (arts. 3.25, § 7, and 3.71, § 3), and everything before it goes into service (art. 2.5). That same article also names thirty days after; which one prevails is not clear. If nothing was notified yet, do it now. Solar panels above 10.8 kW, a larger battery, and charging points above 25 kVA in total or that feed back need a work request first.',
   'notices.wallonia':
-    'In Wallonia the technical regulation asks the customer for the notice (art. I.15, § 1), before going into service: solar panels, batteries, charging points, and heat pumps from 4 kW of heat. We found no duty for the installer. Give the customer the work order’s paper, and record here the day the customer declared it. According to the CWaPE this text applies since 30 November 2026.',
+    'In Wallonia the technical regulation asks the customer for the notice (art. I.15, § 1), before going into service: solar panels, batteries, charging points, and heat pumps from 4 kW of heat. Above 10 kVA the network operator must first authorise the connection. We found no duty for the installer. Give the customer the work order’s paper, and record here the day the customer declared it. According to the CWaPE this text applies since 30 November 2026.',
   'notices.installer': 'Installer: {name}',
   'notices.copy': 'Copy the list',
   'notices.copied': 'Copied.',
@@ -4924,21 +4924,21 @@ export const pagesEn = {
     'VLAREM II, art. 6.4.0.1, as read on 24 December 2026. The rules for asbestos waste and the asbestos inventory are not here. Not validated by a specialist. Flie reports nothing and stops no work.',
   'siteDischarge.title': 'Discharging pumped groundwater (Flanders)',
   'siteDischarge.order':
-    'Discharge only what cannot be pumped less, returned to the ground or used. Surface water or a rainwater drain comes before the sewer.',
+    'Discharge only what cannot be pumped less, returned to the ground or used. Do not use water from on or near a possibly polluted plot. No sewer if surface water or a rainwater drain can be reached over public land with a pipe of at most 200 m, unless the permit says otherwise.',
   'siteDischarge.surface':
-    'To surface water or a rainwater drain: a pH from 6.5 to 9, or the natural pH of the groundwater, at most 60 mg/l of suspended solids and a BOD of at most 25 mg/l. A classified discharge also has at most 0.5 ml/l of settleable solids, 5 mg/l of oils and similar substances and 3 mg/l of detergents. The permit can set other values.',
+    'Every unclassified discharge, also to a sewer, and every classified discharge except to a sewer with a treatment plant: a pH from 6.5 to 9, or the natural pH of the groundwater, at most 60 mg/l of suspended solids and a BOD of at most 25 mg/l. Such a classified discharge also has at most 0.5 ml/l of settleable solids, 5 mg/l of oils and similar substances and 3 mg/l of detergents. The permit can set other values.',
   'siteDischarge.sewer':
     'Classified, to a public sewer with a treatment plant: a pH from 6 to 9.5, at most 1 g/l of suspended solids and 0.5 g/l of grease and oil, and nothing that endangers sewer staff, blocks or damages pipes, or disturbs pumps and treatment.',
   'siteDischarge.flow':
-    'More than 10 m³ an hour goes only into a public sewer with a treatment plant after the plant’s operator has expressly agreed.',
+    'To discharge more than 10 m³ an hour into a public sewer with a treatment plant, you first need the express agreement of the plant’s operator.',
   'siteDischarge.measure':
     'For a classified discharge the volume and the quality of the water are measured.',
   'siteDischarge.class':
     'Discharging has its own class beside the pumping itself (rubric 3.8). Whether it needs a notification or a permit depends among others on hazardous substances, the volume a day and the duration.',
   'siteDischarge.hazardous':
-    'Hazardous substances (annex 2C) may be discharged only within the limits of the permit, or below the value from which a discharge is classified. Have the water analysed near a polluted plot.',
+    'Hazardous substances (annex 2C) may be discharged only within the limits of the permit, or below the test value in annex 2.3.1, article 3. Have the water analysed near a polluted plot.',
   'siteDischarge.source':
-    'VLAREM II, art. 4.2.9.1 (since 8 April 2025), art. 6.2.2.1.2, § 5, and annex 1, rubric 3.8 (since 3 November 2026), as read on 24 December 2026. A selection. Not validated by a specialist. Flie measures and notifies nothing.',
+    'VLAREM II, art. 4.2.9.1 (since 8 April 2025), arts. 5.53.6.1.3 and 6.2.2.1.2, § 5, and annex 1, rubric 3.8 (version of 3 November 2026), as read on 24 December 2026. A selection. Not validated by a specialist. Flie measures and notifies nothing.',
   'siteHours.title': 'Working hours of a site (Brussels)',
   'siteHours.hours':
     'Work only from Monday to Friday between 7:00 and 19:00, and not on public holidays. This also holds for deliveries and for starting up the site.',
@@ -4954,19 +4954,20 @@ export const pagesEn = {
   'siteHours.request':
     'The client asks the mayor for other hours by registered letter, at least ten working days before. Without a decision within seven working days, the hours asked apply only if the work really is one of those cases.',
   'siteHours.permit':
-    'Some sites also need an environmental declaration to the municipality before the start (class 3): among others with more than 50 kW of installed power, or when more than 500 m² is converted or demolished in a building permitted before 1 October 1998. The list itself was not read: check with Brussels Environment.',
+    'Some sites also need an environmental declaration to the municipality before the start (class 3): among others with more than 50 kW of installed power, or when more than 500 m² is converted or demolished in a building, structure or pipe permitted before 1 October 1998. See rubric 28-1 of the Brussels list.',
   'siteHours.source':
     'Regional Urban Planning Regulation of 21 November 2006, title III, as read on 24 December 2026. The Region is preparing a new regulation: check whether it applies already. The municipality or the permit can ask more. Not validated by a specialist. Flie sends nothing.',
   'siteWaterBrussels.title': 'Lowering groundwater (Brussels)',
   'siteWaterBrussels.before':
-    'Do not start a motor pump to lower the groundwater for works before the declaration or permit is in order. No smallest volume was found.',
+    'Do not start a motor pump to lower the groundwater for works before the declaration or permit is in order. There is no minimum volume.',
   'siteWaterBrussels.follow':
     'Follow the permit: the highest volume a day, the meter readings, where the water goes, the duration and what to do at the end. Watch nearby wells, pipes and buildings.',
-  'siteWaterBrussels.meter': 'Pump through a meter that meets the rules, and keep its readings.',
+  'siteWaterBrussels.meter':
+    'Pump through a meter that meets the rules, and keep its readings. A mobile meter is checked every year by a recognised body.',
   'siteWaterBrussels.which':
-    'The file always goes to Brussels Environment, not to the municipality: a declaration (class 1C) or a permit (class 1D). Which of the two depends on a list that was not read, so ask Brussels Environment.',
+    'The file always goes to Brussels Environment, not to the municipality: a declaration (class 1C), or a permit (class 1D) in a Natura 2000 site or a nature or forest reserve. The volume makes no difference (rubric 62-1).',
   'siteWaterBrussels.outside':
-    'Outside these rules: pumping without a motor, treating polluted groundwater, and pumps that keep the cellar dry of a building that already stood on 1 April 2019.',
+    'Outside these rules: pumping without a motor, treating polluted groundwater, and pumps that keep the cellar dry of a building that already stood on 1 April 2019. Polluted groundwater has its own rules: a soil pollution expert must first prepare the file.',
   'siteWaterBrussels.file':
     'The file holds among others a plan with the exact points, the number and depth of the wells, the groundwater level measured on site, the expected lowering, the highest volume a day with its calculation, a geologist’s analysis of the subsoil, known pollution nearby, where the water goes, the measures for the surroundings and the planning.',
   'siteWaterBrussels.consent':
@@ -4976,7 +4977,7 @@ export const pagesEn = {
   'siteWaterBrussels.driller':
     'A recognised drilling company becomes compulsory only from a date the minister still has to set, according to the guidance that was read.',
   'siteWaterBrussels.source':
-    'Brussels decree of 8 November 2018 on groundwater abstraction (in force since 1 April 2019) and guidance of Brussels Environment, as read on 24 December 2026. Later changes were not checked. Not validated by a specialist. Flie records and files nothing.',
+    'Brussels decree of 8 November 2018 on groundwater abstraction (in force since 1 April 2019, its list of classes and guidance of Brussels Environment, as read on 24 December 2026. Later changes were not checked. Not validated by a specialist. Flie records and files nothing.',
   'siteFinds.jump': 'Archaeological finds',
   'siteFinds.stop':
     'Found something in the ground that may be archaeological, such as an old wall, a grave, pottery or coins? Stop at that spot and tell your supervisor at once. This advice and these examples are Flie’s; the lines below come from the text.',
@@ -8899,7 +8900,7 @@ export const pagesEn = {
   'maintenance.service.no-rule':
     'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders or Brussels. If the region is missing, record it with the site.',
   'maintenance.service.brussels':
-    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. Flie counts a full service as the periodic check and a first inspection as the EPB acceptance: record them that way only when there is a certificate. Read in the version of November 2024; later changes were not checked.',
+    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. The owner has the check done, or the tenant unless the written lease says otherwise. Flie counts a full service as the periodic check and a first inspection as the EPB acceptance: record them that way only when there is a certificate. Read in the version of November 2024; later changes were not checked.',
   'maintenance.service.unknown':
     'The interval depends on the fuel, and in Flanders also on the power. What decides here is not recorded.',
   'maintenance.service.no-interval':
@@ -8938,17 +8939,19 @@ export const pagesEn = {
   'maintenance.loss.noCharge':
     'Refrigerant was topped up in {year}, but the leak loss cannot be worked out: the appliance’s charge is not recorded.',
   'maintenance.loss.perhaps':
-    'That is above 5%. Whether that limit applies here depends on the kind of refrigerant, its CO₂ equivalent or the seal, and that is not recorded or not certain.',
+    'Above 5% in {years}. Whether that limit applies here depends on the kind of refrigerant, its CO₂ equivalent or the seal, and that is not recorded or not certain.',
   'maintenance.loss.over5':
-    'That is above 5%, the highest loss allowed per calendar year. The cooling company tells the owner so in writing.',
+    'Above 5% in {years}, the highest loss allowed per calendar year. The cooling company tells the owner or manager so in writing and proposes measures.',
+  'maintenance.loss.over5Brussels':
+    'Above 5% in {years}, the highest loss allowed per calendar year.',
   'maintenance.loss.twice':
-    'Above 10% in two calendar years in a row: the owner takes the installation out of service within 12 months of finding it, and tells the environmental enforcement division in writing within 14 days.',
+    'Above 10% in {years}, two calendar years in a row: the owner takes the installation out of service within 12 months of finding it, and tells the environmental enforcement division in writing within 14 days. That division can grant an exception on a reasoned request.',
   'maintenance.loss.twiceBrussels':
-    'Above 10% in two calendar years in a row: the installation goes out of service and is dismantled within 12 months, unless Brussels Environment grants an exception.',
+    'Above 10% in {years}, two calendar years in a row: the installation goes out of service and is dismantled within 12 months, unless Brussels Environment grants an exception. The 12 months run from the top-up that passed 10% in the second year.',
   'maintenance.loss.over100':
-    'Above 100% loss with a charge over 30 kg: the owner reports that too, in writing within 14 days, to the environmental enforcement division.',
+    'Above 100% loss in {years} with a charge over 30 kg: the owner reports that too, in writing within 14 days, to the environmental enforcement division.',
   'maintenance.loss.source':
-    'All top-ups of the calendar year divided by the nominal charge (VLAREM II, art. 1.1.2; guide of Brussels Environment of 6 March 2025). Counts only what is recorded in Flie. If the appliance has several circuits, work it out per circuit.',
+    'All top-ups of the calendar year divided by the nominal charge (VLAREM II, art. 1.1.2; guide of Brussels Environment of 6 March 2025). Counts only what is recorded in Flie. Refrigerant taken out for a repair and put back is not a leak: leave it out. If the appliance has several circuits, work it out per circuit.',
   'maintenance.plan': 'Plan a work order',
   'maintenance.plan.title': '{task}: {name}',
   'maintenance.planned': 'Work order made for {date}.',

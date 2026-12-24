@@ -129,7 +129,9 @@ function brusselsService({ fuel, visits }: Appliance): ServiceAdvice {
   if (fuel === null) return { kind: 'unknown' };
   const months = fuel === 'gas' ? 24 : 12;
   const checked = daysOf(visits, ['full-service']).at(-1);
-  const start = checked ?? daysOf(visits, ['first-inspection']).at(-1);
+  // Solid fuel has no acceptance check to count from (art. 2.1.1).
+  const accepted = fuel === 'solid' ? undefined : daysOf(visits, ['first-inspection']).at(-1);
+  const start = checked ?? accepted;
   if (start === undefined) return { kind: 'no-visit', months };
   return {
     kind: 'due',
@@ -331,14 +333,18 @@ function lossLimited(appliance: Appliance, region: 'flanders' | 'brussels'): boo
   return region === 'flanders' && sealed === true ? false : null;
 }
 
-export type LossWarning =
-  /** Above a limit, but whether it applies to this appliance is not known. */
-  | 'perhaps'
-  | 'over5'
-  /** Above 10 % in each of two calendar years in a row. */
-  | 'twice'
-  /** Flanders: above 100 % with a charge of more than 30 kg. */
-  | 'over100';
+export interface LossWarning {
+  readonly kind:
+    /** Above 5 %, but whether the limit applies to this appliance is not known. */
+    | 'perhaps'
+    | 'over5'
+    /** Above 10 % in each of two calendar years in a row. */
+    | 'twice'
+    /** Flanders: above 100 % with a charge of more than 30 kg. */
+    | 'over100';
+  /** The calendar years it is about, earliest first. */
+  readonly years: readonly string[];
+}
 export interface LossAdvice {
   /** The latest two calendar years with a top-up, newest first. */
   readonly years: readonly LeakLoss[];
@@ -349,48 +355,56 @@ export interface LossAdvice {
 export function lossAdvice(appliance: Appliance, region: SiteRegion | null): LossAdvice | null {
   if (appliance.kind === 'boiler' || (region !== 'flanders' && region !== 'brussels')) return null;
   const added = daysOf(appliance.visits, ['refrigerant-added']);
-  const years = [...new Set(added.map((day) => day.slice(0, 4)))]
-    .reverse()
-    .slice(0, 2)
-    .flatMap((year) => leakLoss(appliance, year) ?? []);
-  if (years.length === 0) return null;
-  const above = (loss: LeakLoss | undefined, limit: number): boolean =>
-    (loss?.percent ?? 0) > limit;
-  const [last, before] = years;
+  const all = [...new Set(added.map((day) => day.slice(0, 4)))].flatMap(
+    (year) => leakLoss(appliance, year) ?? [],
+  );
+  if (all.length === 0) return null;
+  const above = (losses: readonly LeakLoss[], limit: number): string[] =>
+    losses.filter(({ percent }) => (percent ?? 0) > limit).map(({ year }) => year);
+  const latest = all.slice(-2);
+  const years = [...latest].reverse();
   const limited = lossLimited(appliance, region);
-  if (!years.some((loss) => above(loss, 5)) || limited === false) return { years, warnings: [] };
-  if (limited === null) return { years, warnings: ['perhaps'] };
-  const inARow = Number(last?.year) - Number(before?.year) === 1;
-  return {
-    years,
-    warnings: [
-      'over5',
-      ...(inARow && above(last, 10) && above(before, 10) ? (['twice'] as const) : []),
-      ...(region === 'flanders' &&
-      (appliance.chargeGrams ?? 0) > 30_000 &&
-      years.some((loss) => above(loss, 100))
-        ? (['over100'] as const)
-        : []),
-    ],
-  };
+  if (limited === false) return { years, warnings: [] };
+  const over5 = above(latest, 5);
+  if (limited === null)
+    return { years, warnings: over5.length > 0 ? [{ kind: 'perhaps', years: over5 }] : [] };
+  // Every pair counts, not only the latest years: the twelve months can still be running.
+  const over10 = above(all, 10);
+  const second = over10.filter((year) => over10.includes(String(Number(year) - 1))).at(-1);
+  const over100 =
+    region === 'flanders' && (appliance.chargeGrams ?? 0) > 30_000 ? above(latest, 100) : [];
+  const warnings: LossWarning[] = [
+    { kind: 'over5', years: over5 },
+    { kind: 'twice', years: second === undefined ? [] : [String(Number(second) - 1), second] },
+    { kind: 'over100', years: over100 },
+  ];
+  return { years, warnings: warnings.filter((warning) => warning.years.length > 0) };
 }
 
 /** What the Flemish copy for the owner names (VLAREL art. 53/7) and this line does not hold. */
 export type CopyField =
   | 'refrigerant'
   | 'quantity'
+  | 'charge'
+  | 'co2e'
   | 'reason'
   | 'technician'
   | 'workerNumber'
   | 'companyNumber'
   | 'findings'
   | 'gasSource';
-export function missingOnCopy(visit: ApplianceVisit): CopyField[] {
+export function missingOnCopy(
+  visit: ApplianceVisit,
+  { chargeGrams, co2eKg }: Pick<Appliance, 'chargeGrams' | 'co2eKg'>,
+): CopyField[] {
   const filled = visit.kind === 'installed' || visit.kind === 'refrigerant-added';
   const moved = filled || visit.kind === 'refrigerant-recovered';
   const asked: readonly (readonly [CopyField, boolean, unknown])[] = [
     ['refrigerant', moved, visit.refrigerant],
     ['quantity', moved, visit.quantityGrams],
+    // The nominal charge, also in tonnes of CO2 equivalent (2°, a).
+    ['charge', visit.kind === 'installed', chargeGrams],
+    ['co2e', visit.kind === 'installed', co2eKg],
     [
       'reason',
       visit.kind === 'refrigerant-added' || visit.kind === 'refrigerant-recovered',

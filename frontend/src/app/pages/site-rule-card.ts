@@ -34,7 +34,7 @@ export const RULE_CARDS = {
   'flemish-discharge': {
     name: 'siteDischarge',
     crew: [
-      { text: 'siteDischarge.order', articles: '4.2.9.1, § 1; 6.2.2.1.2, § 5' },
+      { text: 'siteDischarge.order', articles: '4.2.9.1, § 1; 5.53.6.1.3, §§ 2-5; 6.2.2.1.2, § 5' },
       { text: 'siteDischarge.surface', articles: '4.2.9.1, § 3, 2°; 6.2.2.1.2, § 5' },
       { text: 'siteDischarge.sewer', articles: '4.2.9.1, § 3, 3°' },
       { text: 'siteDischarge.flow', articles: '4.2.9.1, § 3, 3°; 6.2.2.1.2, § 5' },
@@ -65,10 +65,10 @@ export const RULE_CARDS = {
     crew: [
       { text: 'siteWaterBrussels.before', articles: '3' },
       { text: 'siteWaterBrussels.follow', articles: '5, § 2' },
-      { text: 'siteWaterBrussels.meter', articles: '16' },
+      { text: 'siteWaterBrussels.meter', articles: '5, § 2; 16' },
     ],
     office: [
-      { text: 'siteWaterBrussels.which' },
+      { text: 'siteWaterBrussels.which', articles: '3' },
       { text: 'siteWaterBrussels.outside', articles: '1, § 3' },
       { text: 'siteWaterBrussels.file', articles: '4' },
       { text: 'siteWaterBrussels.consent', articles: '4' },

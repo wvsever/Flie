@@ -36,6 +36,8 @@ import { VisitForm, type VisitFields } from './visit-form';
 const COPY_LABELS: Readonly<Record<CopyField, MessageKey>> = {
   refrigerant: 'maintenance.refrigerant',
   quantity: 'maintenance.visit.quantity',
+  charge: 'maintenance.charge',
+  co2e: 'maintenance.co2e',
   reason: 'maintenance.visit.reason',
   technician: 'maintenance.visit.worker',
   workerNumber: 'maintenance.visit.workerNumber',
@@ -181,7 +183,7 @@ interface Fact {
                       {{ i18n.t('maintenance.visit.reported', { date: day(reportedOn) }) }}
                     </p>
                   }
-                  @if (appliance.kind !== 'boiler' && missing(visit); as missing) {
+                  @if (appliance.kind !== 'boiler' && missing(appliance, visit); as missing) {
                     <p class="small muted">
                       {{ i18n.t('maintenance.visit.copyMissing', { fields: missing }) }}
                     </p>
@@ -338,11 +340,12 @@ export class ApplianceDetail implements OnInit {
               charge: this.kilos(appliance.chargeGrams ?? 0),
             }),
       ),
-      ...advice.warnings.map((warning) =>
+      ...advice.warnings.map(({ kind, years }) =>
         this.i18n.t(
-          warning === 'twice' && region === 'brussels'
-            ? 'maintenance.loss.twiceBrussels'
-            : `maintenance.loss.${warning}`,
+          region === 'brussels' && (kind === 'over5' || kind === 'twice')
+            ? `maintenance.loss.${kind}Brussels`
+            : `maintenance.loss.${kind}`,
+          { years: years.join(' + ') },
         ),
       ),
     ];
@@ -431,6 +434,11 @@ export class ApplianceDetail implements OnInit {
       .join(' · ');
   }
 
+  /** Grams as kilograms or kilograms as tonnes, without the unit its label names. */
+  private thousands(value: number | null): string | null {
+    return value === null ? null : (value / 1000).toLocaleString(this.i18n.locale());
+  }
+
   private kilos(grams: number): string {
     return `${(grams / 1000).toLocaleString(this.i18n.locale())} kg`;
   }
@@ -471,15 +479,17 @@ export class ApplianceDetail implements OnInit {
     return reportBy(appliance, visit, this.region());
   }
 
-  protected missing(visit: ApplianceVisit): string {
-    return missingOnCopy(visit)
+  protected missing(appliance: Appliance, visit: ApplianceVisit): string {
+    return missingOnCopy(visit, appliance)
       .map((field) => this.i18n.t(COPY_LABELS[field]))
       .join(', ');
   }
 
   /** The owner's copy: what is recorded, and a marked gap for what the rule names and is not. */
   protected copy(appliance: Appliance, visit: ApplianceVisit): Fact[] {
-    const missing = new Set<MessageKey>(missingOnCopy(visit).map((field) => COPY_LABELS[field]));
+    const missing = new Set<MessageKey>(
+      missingOnCopy(visit, appliance).map((field) => COPY_LABELS[field]),
+    );
     const origin = visit.gasOrigin;
     // Worked out after each top-up, for the year so far; left to fill in when a fact is missing.
     const region = this.region();
@@ -497,6 +507,12 @@ export class ApplianceDetail implements OnInit {
       { label: 'maintenance.visit.doneOn', value: this.day(visit.doneOn) },
       { label: 'maintenance.refrigerant', value: visit.refrigerant },
       { label: 'maintenance.visit.quantity', value: this.quantity(visit) },
+      ...(visit.kind === 'installed'
+        ? [
+            { label: 'maintenance.charge' as const, value: this.thousands(appliance.chargeGrams) },
+            { label: 'maintenance.co2e' as const, value: this.thousands(appliance.co2eKg) },
+          ]
+        : []),
       {
         label: 'maintenance.copy.loss',
         value:

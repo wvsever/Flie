@@ -167,13 +167,15 @@ export function deviceGaps(device: NoticeDevice): MessageKey[] {
   const list = noticeList(device.device, device);
   if (list === null) return [];
   const gaps: MessageKey[] = [];
-  if (device.installedOn === null) gaps.push('installed.gap.installedOn');
+  // Brussels asks its notice before the placing, so no day is waited for there.
+  const dated = list !== 'sibelga';
+  if (dated && device.installedOn === null) gaps.push('installed.gap.installedOn');
   if (device.address.trim() === '') gaps.push('installed.gap.address');
   if (list === 'veka') return gaps;
   if (device.ean === null) gaps.push('installed.gap.ean');
   else if (device.ean.length !== 18) gaps.push('installed.gap.eanLength');
   if (list === 'fluvius' && device.placement === null) gaps.push('installed.gap.placement');
-  if (device.inServiceOn === null) gaps.push('installed.gap.inServiceOn');
+  if (dated && device.inServiceOn === null) gaps.push('installed.gap.inServiceOn');
   if (DEVICE_AMOUNTS[device.device].includes('powerW') && device.powerW === null)
     gaps.push('installed.gap.power');
   if (DEVICE_AMOUNTS[device.device].includes('inverterVa') && device.inverterVa === null)
@@ -189,13 +191,15 @@ export function deviceGaps(device: NoticeDevice): MessageKey[] {
 }
 
 /**
- * Whether the Overview names a list: a month or quarter that is over, and in Brussels at once,
- * because each job is told by itself. Never Wallonia, where the customer declares.
+ * Whether the Overview names a list: a month or quarter that is over, and in Brussels at once, also
+ * without a day, because each job is told by itself and before the placing. Never Wallonia, where the customer declares.
  */
 export const isDue = (group: NoticeGroup): boolean =>
-  group.open > 0 &&
-  group.period !== null &&
-  (group.list === 'sibelga' || (group.list !== 'wallonia' && group.ended));
+  group.open > 0 && (group.list === 'sibelga' || (group.list !== 'wallonia' && group.ended));
+
+/** Whether a list can be copied and marked: all but those that wait for a day of installation. */
+export const isReady = (group: NoticeGroup): boolean =>
+  group.period !== null || group.list === 'sibelga';
 
 export const isOpen = (device: InstalledDevice): boolean =>
   device.sentOn === null || device.changedAfterSent;
@@ -328,7 +332,9 @@ export function customerDuty(
     return device.device === 'heat-pump' ? 'flanders-heat-pump' : 'flanders-boiler';
   }
   if (device.device === 'oil-boiler') return 'boiler-limits';
-  if (place.region === 'brussels') return power ? 'brussels-power' : 'brussels-other';
+  // Charging points too: art. 3.71, § 3, in French; the Dutch text names a storage point there.
+  if (place.region === 'brussels')
+    return device.device === 'heat-pump' ? 'brussels-other' : 'brussels-power';
   if (power) return 'wallonia-power';
   return device.device === 'charging-point' ? 'wallonia-charger' : 'wallonia-heat-pump';
 }

@@ -4303,9 +4303,9 @@ export const pagesFr: PageMessages = {
   'notices.veka':
     'VEKA demande la date, le lieu et l’installateur. Les chaudières d’occasion et les corps de chaudière comptent aussi.',
   'notices.sibelga':
-    'Sibelga demande une annonce par chantier, pas une liste. Le règlement bruxellois cite l’installateur avec le client : panneaux solaires et batteries avant le placement (art. 3.25, § 7, et 3.71, § 3), et tout avant la mise en service (art. 2.5). Ce même article cite aussi trente jours après ; lequel prévaut n’est pas clair. Si rien n’est encore annoncé, faites-le tout de suite.',
+    'Sibelga demande une annonce par chantier, pas une liste. Le règlement bruxellois cite l’installateur avec le client : panneaux solaires, points de recharge et, par prudence, batteries avant le placement (art. 3.25, § 7, et 3.71, § 3), et tout avant la mise en service (art. 2.5). Ce même article cite aussi trente jours après ; lequel prévaut n’est pas clair. Si rien n’est encore annoncé, faites-le tout de suite. Des panneaux de plus de 10,8 kW, une batterie plus grande, et des points de recharge de plus de 25 kVA au total ou qui réinjectent demandent d’abord une demande de travaux.',
   'notices.wallonia':
-    'En Wallonie, le règlement technique demande l’annonce au client (art. I.15, § 1), avant la mise en service : panneaux solaires, batteries, points de recharge, et pompes à chaleur à partir de 4 kW de chaleur. Nous n’avons trouvé aucune obligation pour l’installateur. Donnez au client la feuille de l’ordre de travail, et notez ici le jour où il l’a déclaré. Selon la CWaPE, ce texte s’applique depuis le 30 novembre 2026.',
+    'En Wallonie, le règlement technique demande l’annonce au client (art. I.15, § 1), avant la mise en service : panneaux solaires, batteries, points de recharge, et pompes à chaleur à partir de 4 kW de chaleur. Au-delà de 10 kVA, le gestionnaire de réseau doit d’abord autoriser le raccordement. Nous n’avons trouvé aucune obligation pour l’installateur. Donnez au client la feuille de l’ordre de travail, et notez ici le jour où il l’a déclaré. Selon la CWaPE, ce texte s’applique depuis le 30 novembre 2026.',
   'notices.installer': 'Installateur : {name}',
   'notices.copy': 'Copier la liste',
   'notices.copied': 'Copié.',
@@ -5059,20 +5059,20 @@ export const pagesFr: PageMessages = {
     'VLAREM II, art. 6.4.0.1, lu le 24 décembre 2026. Les règles sur les déchets d’amiante et l’inventaire amiante ne figurent pas ici. Non validé par un spécialiste. Flie ne notifie rien et n’arrête aucun travail.',
   'siteDischarge.title': 'Rejeter l’eau pompée (Flandre)',
   'siteDischarge.order':
-    'Ne rejetez que ce que vous ne pouvez ni pomper en moins, ni rendre au sol, ni utiliser. L’eau de surface ou un égout pluvial passe avant l’égout.',
+    'Ne rejetez que ce que vous ne pouvez ni pomper en moins, ni rendre au sol, ni utiliser. N’utilisez pas l’eau pompée sur ou près d’une parcelle peut-être polluée. Pas d’égout si une eau de surface ou un égout pluvial est accessible par le domaine public avec une conduite d’au plus 200 m, sauf si le permis en dispose autrement.',
   'siteDischarge.surface':
-    'Vers une eau de surface ou un égout pluvial : un pH de 6,5 à 9, ou le pH naturel de l’eau souterraine, au plus 60 mg/l de matières en suspension et une DBO d’au plus 25 mg/l. Un rejet classé contient aussi au plus 0,5 ml/l de matières décantables, 5 mg/l d’huiles et substances semblables et 3 mg/l de détergents. Le permis peut fixer d’autres valeurs.',
+    'Tout rejet non classé, même vers un égout, et tout rejet classé sauf vers un égout relié à une station d’épuration : un pH de 6,5 à 9, ou le pH naturel de l’eau souterraine, au plus 60 mg/l de matières en suspension et une DBO d’au plus 25 mg/l. Un tel rejet classé contient aussi au plus 0,5 ml/l de matières décantables, 5 mg/l d’huiles et substances semblables et 3 mg/l de détergents. Le permis peut fixer d’autres valeurs.',
   'siteDischarge.sewer':
     'Classé, vers un égout public relié à une station d’épuration : un pH de 6 à 9,5, au plus 1 g/l de matières en suspension et 0,5 g/l de graisses et d’huiles, et rien qui mette en danger le personnel des égouts, bouche ou abîme les conduites, ou gêne les pompes et l’épuration.',
   'siteDischarge.flow':
-    'Plus de 10 m³ par heure ne peuvent aller que dans un égout public relié à une station d’épuration, après l’accord exprès de son exploitant.',
+    'Pour rejeter plus de 10 m³ par heure dans un égout public relié à une station d’épuration, il faut d’abord l’accord exprès de l’exploitant de la station.',
   'siteDischarge.measure': 'Pour un rejet classé, le volume et la qualité de l’eau sont mesurés.',
   'siteDischarge.class':
     'Le rejet a sa propre classe, en plus du pompage lui-même (rubrique 3.8). S’il faut une notification ou un permis dépend entre autres des substances dangereuses, du volume par jour et de la durée.',
   'siteDischarge.hazardous':
-    'Les substances dangereuses (annexe 2C) ne peuvent être rejetées que dans les limites du permis, ou sous la valeur à partir de laquelle un rejet est classé. Faites analyser l’eau près d’une parcelle polluée.',
+    'Les substances dangereuses (annexe 2C) ne peuvent être rejetées que dans les limites du permis, ou sous la valeur de contrôle de l’annexe 2.3.1, article 3. Faites analyser l’eau près d’une parcelle polluée.',
   'siteDischarge.source':
-    'VLAREM II, art. 4.2.9.1 (depuis le 8 avril 2025), art. 6.2.2.1.2, § 5, et annexe 1, rubrique 3.8 (depuis le 3 novembre 2026), lus le 24 décembre 2026. Une sélection. Non validé par un spécialiste. Flie ne mesure et ne notifie rien.',
+    'VLAREM II, art. 4.2.9.1 (depuis le 8 avril 2025), art. 5.53.6.1.3 et 6.2.2.1.2, § 5, et annexe 1, rubrique 3.8 (version du 3 novembre 2026), lus le 24 décembre 2026. Une sélection. Non validé par un spécialiste. Flie ne mesure et ne notifie rien.',
   'siteHours.title': 'Horaires d’un chantier (Bruxelles)',
   'siteHours.hours':
     'Travaillez seulement du lundi au vendredi entre 7 h et 19 h, et pas les jours fériés. Cela vaut aussi pour les livraisons et la mise en marche du chantier.',
@@ -5089,19 +5089,20 @@ export const pagesFr: PageMessages = {
   'siteHours.request':
     'Le maître de l’ouvrage demande d’autres horaires au bourgmestre par lettre recommandée, au moins dix jours ouvrables avant. Sans décision dans les sept jours ouvrables, les horaires demandés ne s’appliquent que si le travail est réellement un de ces cas.',
   'siteHours.permit':
-    'Certains chantiers demandent aussi une déclaration environnementale à la commune avant le début (classe 3) : entre autres avec plus de 50 kW de puissance installée, ou si plus de 500 m² sont transformés ou démolis dans un bâtiment autorisé avant le 1er octobre 1998. La liste elle-même n’a pas été lue : vérifiez auprès de Bruxelles Environnement.',
+    'Certains chantiers demandent aussi une déclaration environnementale à la commune avant le début (classe 3) : entre autres avec plus de 50 kW de puissance installée, ou si plus de 500 m² sont transformés ou démolis dans un bâtiment, un ouvrage d’art ou une conduite autorisés avant le 1er octobre 1998. Voir la rubrique 28-1 de la liste bruxelloise.',
   'siteHours.source':
     'Règlement régional d’urbanisme du 21 novembre 2006, titre III, lu le 24 décembre 2026. La Région prépare un nouveau règlement : vérifiez s’il s’applique déjà. La commune ou le permis peut demander plus. Non validé par un spécialiste. Flie n’envoie rien.',
   'siteWaterBrussels.title': 'Rabattre la nappe (Bruxelles)',
   'siteWaterBrussels.before':
-    'Ne démarrez pas de pompe à moteur pour rabattre la nappe pour des travaux avant que la déclaration ou le permis soit en ordre. Aucun volume minimal n’a été trouvé.',
+    'Ne démarrez pas de pompe à moteur pour rabattre la nappe pour des travaux avant que la déclaration ou le permis soit en ordre. Il n’y a pas de volume minimal.',
   'siteWaterBrussels.follow':
     'Suivez le permis : le volume maximal par jour, les relevés du compteur, la destination de l’eau, la durée et ce qu’il faut faire à la fin. Surveillez les puits, conduites et bâtiments proches.',
-  'siteWaterBrussels.meter': 'Pompez à travers un compteur conforme et conservez ses relevés.',
+  'siteWaterBrussels.meter':
+    'Pompez à travers un compteur conforme et conservez ses relevés. Un compteur mobile est vérifié chaque année par un organisme agréé.',
   'siteWaterBrussels.which':
-    'Le dossier va toujours à Bruxelles Environnement, pas à la commune : une déclaration (classe 1C) ou un permis (classe 1D). Lequel des deux dépend d’une liste qui n’a pas été lue. Demandez-le donc à Bruxelles Environnement.',
+    'Le dossier va toujours à Bruxelles Environnement, pas à la commune : une déclaration (classe 1C), ou un permis (classe 1D) dans un site Natura 2000 ou une réserve naturelle ou forestière. Le volume ne change rien (rubrique 62-1).',
   'siteWaterBrussels.outside':
-    'Hors de ces règles : pomper sans moteur, traiter une eau souterraine polluée, et les pompes qui gardent au sec la cave d’un bâtiment qui existait déjà le 1er avril 2019.',
+    'Hors de ces règles : pomper sans moteur, traiter une eau souterraine polluée, et les pompes qui gardent au sec la cave d’un bâtiment qui existait déjà le 1er avril 2019. L’eau souterraine polluée a ses propres règles : un expert en pollution du sol doit d’abord préparer le dossier.',
   'siteWaterBrussels.file':
     'Le dossier contient entre autres un plan avec les points exacts, le nombre et la profondeur des puits, le niveau de la nappe mesuré sur le chantier, l’abaissement attendu, le volume maximal par jour avec son calcul, l’analyse du sous-sol par un géologue, la pollution connue à proximité, la destination de l’eau, les mesures pour les environs et le planning.',
   'siteWaterBrussels.consent':
@@ -5111,7 +5112,7 @@ export const pagesFr: PageMessages = {
   'siteWaterBrussels.driller':
     'Une entreprise de forage agréée ne devient obligatoire qu’à partir d’une date que le ministre doit encore fixer, selon les explications lues.',
   'siteWaterBrussels.source':
-    'Arrêté bruxellois du 8 novembre 2018 sur les captages d’eau souterraine (en vigueur depuis le 1er avril 2019) et explications de Bruxelles Environnement, lus le 24 décembre 2026. Les modifications ultérieures n’ont pas été vérifiées. Non validé par un spécialiste. Flie n’enregistre et n’introduit rien.',
+    'Arrêté bruxellois du 8 novembre 2018 sur les captages d’eau souterraine (en vigueur depuis le 1er avril 2019, la liste des classes et explications de Bruxelles Environnement, lus le 24 décembre 2026. Les modifications ultérieures n’ont pas été vérifiées. Non validé par un spécialiste. Flie n’enregistre et n’introduit rien.',
   'siteFinds.jump': 'Découvertes archéologiques',
   'siteFinds.stop':
     'Vous avez trouvé dans le sol quelque chose qui peut être archéologique, comme un vieux mur, une tombe, de la poterie ou des monnaies ? Arrêtez à cet endroit et prévenez tout de suite votre chef de chantier. Ce conseil et ces exemples viennent de Flie ; les lignes ci-dessous viennent du texte.',
@@ -9138,7 +9139,7 @@ export const pagesFr: PageMessages = {
   'maintenance.service.no-rule':
     'Flie n’a pas de règle pour les chaudières sur ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre ou Bruxelles. Si la région manque, notez-la avec le chantier.',
   'maintenance.service.brussels':
-    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. Une chaudière au gaz ou au mazout placée ou remplacée demande aussi une réception PEB dans le mois de la mise en service (art. 2.1.1). L’attestation va à Bruxelles Environnement dans les 30 jours. Flie compte un entretien complet comme contrôle périodique et un contrôle avant la première mise en service comme réception PEB : ne les notez ainsi que s’il y a une attestation. Lu dans la version de novembre 2024 ; les modifications ultérieures n’ont pas été vérifiées.',
+    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. Une chaudière au gaz ou au mazout placée ou remplacée demande aussi une réception PEB dans le mois de la mise en service (art. 2.1.1). L’attestation va à Bruxelles Environnement dans les 30 jours. Le propriétaire fait faire le contrôle, ou le locataire si le bail écrit ne dit pas autre chose. Flie compte un entretien complet comme contrôle périodique et un contrôle avant la première mise en service comme réception PEB : ne les notez ainsi que s’il y a une attestation. Lu dans la version de novembre 2024 ; les modifications ultérieures n’ont pas été vérifiées.',
   'maintenance.service.unknown':
     'Le délai dépend du combustible, et en Flandre aussi de la puissance. Ce qui décide ici n’est pas noté.',
   'maintenance.service.no-interval':
@@ -9178,17 +9179,18 @@ export const pagesFr: PageMessages = {
   'maintenance.loss.noCharge':
     'Il y a eu un appoint en {year}, mais la perte ne peut pas être calculée : la charge de l’appareil n’est pas notée.',
   'maintenance.loss.perhaps':
-    'C’est plus de 5 %. Si cette limite s’applique ici dépend du type de fluide, de son équivalent CO₂ ou du scellement, et ce n’est pas noté ou pas certain.',
+    'Plus de 5 % en {years}. Si cette limite s’applique ici dépend du type de fluide, de son équivalent CO₂ ou du scellement, et ce n’est pas noté ou pas certain.',
   'maintenance.loss.over5':
-    'C’est plus de 5 %, la perte maximale par année civile. L’entreprise frigorifique en avertit le propriétaire par écrit.',
+    'Plus de 5 % en {years}, la perte maximale par année civile. L’entreprise frigorifique en avertit le propriétaire ou l’exploitant par écrit et propose des mesures.',
+  'maintenance.loss.over5Brussels': 'Plus de 5 % en {years}, la perte maximale par année civile.',
   'maintenance.loss.twice':
-    'Plus de 10 % pendant deux années civiles de suite : le propriétaire met l’installation hors service dans les 12 mois du constat, et l’annonce par écrit dans les 14 jours à la division flamande du maintien environnemental (afdeling milieuhandhaving).',
+    'Plus de 10 % en {years}, deux années civiles de suite : le propriétaire met l’installation hors service dans les 12 mois du constat, et l’annonce par écrit dans les 14 jours à la division flamande du maintien environnemental (afdeling milieuhandhaving). Cette division peut accorder une dérogation sur demande motivée.',
   'maintenance.loss.twiceBrussels':
-    'Plus de 10 % pendant deux années civiles de suite : l’installation est mise hors service et démantelée dans les 12 mois, sauf dérogation de Bruxelles Environnement.',
+    'Plus de 10 % en {years}, deux années civiles de suite : l’installation est mise hors service et démantelée dans les 12 mois, sauf dérogation de Bruxelles Environnement. Les 12 mois courent à partir de l’appoint qui a dépassé 10 % la deuxième année.',
   'maintenance.loss.over100':
-    'Plus de 100 % de perte avec une charge de plus de 30 kg : le propriétaire l’annonce aussi par écrit dans les 14 jours à la division flamande du maintien environnemental.',
+    'Plus de 100 % de perte en {years} avec une charge de plus de 30 kg : le propriétaire l’annonce aussi par écrit dans les 14 jours à la division flamande du maintien environnemental.',
   'maintenance.loss.source':
-    'Tous les appoints de l’année civile divisés par la charge nominale (VLAREM II, art. 1.1.2 ; guide de Bruxelles Environnement du 6 mars 2025). Ne compte que ce qui est noté dans Flie. Si l’appareil a plusieurs circuits, calculez par circuit.',
+    'Tous les appoints de l’année civile divisés par la charge nominale (VLAREM II, art. 1.1.2 ; guide de Bruxelles Environnement du 6 mars 2025). Ne compte que ce qui est noté dans Flie. Le fluide retiré pour une réparation puis remis n’est pas une fuite : ne le comptez pas. Si l’appareil a plusieurs circuits, calculez par circuit.',
   'maintenance.plan': 'Planifier un bon de travail',
   'maintenance.plan.title': '{task} : {name}',
   'maintenance.planned': 'Bon de travail créé pour le {date}.',

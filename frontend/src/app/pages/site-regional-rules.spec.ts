@@ -186,7 +186,7 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
       'flanders',
       'flemish-discharge',
       'Discharging pumped groundwater (Flanders)',
-      ['a pH from 6.5 to 9', 'at most 60 mg/l', 'a pH from 6 to 9.5', 'More than 10 m³ an hour'],
+      ['a pH from 6.5 to 9', 'at most 60 mg/l', 'a pH from 6 to 9.5', 'more than 10 m³ an hour'],
     ],
     [
       'brussels',
@@ -205,7 +205,7 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
       'Lowering groundwater (Brussels)',
       [
         'before the declaration or permit',
-        'a list that was not read',
+        'There is no minimum volume',
         'written consent',
         '(art. 3)',
       ],

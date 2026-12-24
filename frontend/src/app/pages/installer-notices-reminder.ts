@@ -73,7 +73,10 @@ export class InstallerNoticesReminder implements OnInit {
       .flatMap((group) => {
         const key = DUE_KEYS[group.list];
         if (key === null) return [];
-        const period = periodLabel(this.i18n, group.period ?? '');
+        const period =
+          group.period === null
+            ? this.i18n.t('notices.period.none')
+            : periodLabel(this.i18n, group.period);
         return [this.i18n.t(key, { period, count: group.open })];
       }),
   );

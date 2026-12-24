@@ -4261,9 +4261,9 @@ export const pagesNl: PageMessages = {
   'notices.veka':
     'VEKA vraagt de datum, de plaats en de installateur. Tweedehandse ketels en ketellichamen tellen ook mee.',
   'notices.sibelga':
-    'Sibelga vraagt een melding per opdracht, geen lijst. Het Brusselse reglement noemt de installateur samen met de klant: zonnepanelen en batterijen vóór de plaatsing (art. 3.25, § 7, en 3.71, § 3), en alles vóór de indienststelling (art. 2.5). Datzelfde artikel noemt ook dertig dagen erna; wat voorgaat, is niet duidelijk. Is er nog niets gemeld, doe het dan meteen.',
+    'Sibelga vraagt een melding per opdracht, geen lijst. Het Brusselse reglement noemt de installateur samen met de klant: zonnepanelen, laadpunten en voor de zekerheid batterijen vóór de plaatsing (art. 3.25, § 7, en 3.71, § 3), en alles vóór de indienststelling (art. 2.5). Datzelfde artikel noemt ook dertig dagen erna; wat voorgaat, is niet duidelijk. Is er nog niets gemeld, doe het dan meteen. Zonnepanelen boven 10,8 kW, een grotere batterij, en laadpunten boven 25 kVA samen of die terugleveren, vragen eerst een werkaanvraag.',
   'notices.wallonia':
-    'In Wallonië vraagt het technisch reglement de melding aan de klant (art. I.15, § 1), vóór de ingebruikname: zonnepanelen, batterijen, laadpunten, en warmtepompen vanaf 4 kW warmtevermogen. Wij vonden geen plicht voor de installateur. Geef de klant het blad van de werkopdracht, en noteer hier de dag waarop de klant het aangaf. Volgens de CWaPE geldt deze tekst sinds 30 november 2026.',
+    'In Wallonië vraagt het technisch reglement de melding aan de klant (art. I.15, § 1), vóór de ingebruikname: zonnepanelen, batterijen, laadpunten, en warmtepompen vanaf 4 kW warmtevermogen. Boven 10 kVA moet de netbeheerder de aansluiting eerst toestaan. Wij vonden geen plicht voor de installateur. Geef de klant het blad van de werkopdracht, en noteer hier de dag waarop de klant het aangaf. Volgens de CWaPE geldt deze tekst sinds 30 november 2026.',
   'notices.installer': 'Installateur: {name}',
   'notices.copy': 'Lijst kopiëren',
   'notices.copied': 'Gekopieerd.',
@@ -5012,21 +5012,21 @@ export const pagesNl: PageMessages = {
     'VLAREM II, art. 6.4.0.1, zoals gelezen op 24 december 2026. De regels voor asbestafval en de asbestinventaris staan hier niet. Niet gevalideerd door een specialist. Flie meldt niets en legt geen werk stil.',
   'siteDischarge.title': 'Opgepompt grondwater lozen (Vlaanderen)',
   'siteDischarge.order':
-    'Loos alleen wat u niet minder kunt oppompen, niet weer in de grond kunt brengen en niet kunt gebruiken. Oppervlaktewater of een regenwaterafvoer gaat voor op de riolering.',
+    'Loos alleen wat u niet minder kunt oppompen, niet weer in de grond kunt brengen en niet kunt gebruiken. Gebruik geen water van op of bij een mogelijk vervuild perceel. Niet in de riolering als oppervlaktewater of een regenwaterafvoer via openbaar domein bereikbaar is met een leiding van hoogstens 200 m, tenzij de vergunning anders bepaalt.',
   'siteDischarge.surface':
-    'In oppervlaktewater of een regenwaterafvoer: een pH van 6,5 tot 9, of de natuurlijke pH van het grondwater, hoogstens 60 mg/l zwevende stoffen en een BZV van hoogstens 25 mg/l. Een ingedeelde lozing bevat ook hoogstens 0,5 ml/l bezinkbare stoffen, 5 mg/l oliën en gelijkaardige stoffen en 3 mg/l detergenten. De vergunning kan andere waarden opleggen.',
+    'Elke niet-ingedeelde lozing, ook in een riolering, en elke ingedeelde lozing behalve in een riolering met een zuiveringsinstallatie: een pH van 6,5 tot 9, of de natuurlijke pH van het grondwater, hoogstens 60 mg/l zwevende stoffen en een BZV van hoogstens 25 mg/l. Zo’n ingedeelde lozing bevat ook hoogstens 0,5 ml/l bezinkbare stoffen, 5 mg/l oliën en gelijkaardige stoffen en 3 mg/l detergenten. De vergunning kan andere waarden opleggen.',
   'siteDischarge.sewer':
     'Ingedeeld, in een openbare riolering met een zuiveringsinstallatie: een pH van 6 tot 9,5, hoogstens 1 g/l zwevende stoffen en 0,5 g/l vet en olie, en niets dat rioolpersoneel in gevaar brengt, leidingen verstopt of beschadigt, of pompen en zuivering stoort.',
   'siteDischarge.flow':
-    'Meer dan 10 m³ per uur mag alleen in een openbare riolering met een zuiveringsinstallatie nadat de exploitant daarvan uitdrukkelijk akkoord ging.',
+    'Wilt u meer dan 10 m³ per uur lozen in een openbare riolering met een zuiveringsinstallatie, dan moet de exploitant daarvan eerst uitdrukkelijk akkoord gaan.',
   'siteDischarge.measure':
     'Bij een ingedeelde lozing worden het volume en de kwaliteit van het water gemeten.',
   'siteDischarge.class':
     'Lozen heeft een eigen klasse naast het oppompen zelf (rubriek 3.8). Of er een melding of vergunning nodig is, hangt onder meer af van gevaarlijke stoffen, het volume per dag en de duur.',
   'siteDischarge.hazardous':
-    'Gevaarlijke stoffen (bijlage 2C) mag u alleen lozen binnen de grenzen van de vergunning, of onder de waarde vanaf waar een lozing ingedeeld is. Laat het water analyseren in de buurt van een vervuild perceel.',
+    'Gevaarlijke stoffen (bijlage 2C) mag u alleen lozen binnen de grenzen van de vergunning, of onder de toetsingswaarde in bijlage 2.3.1, artikel 3. Laat het water analyseren in de buurt van een vervuild perceel.',
   'siteDischarge.source':
-    'VLAREM II, art. 4.2.9.1 (sinds 8 april 2025), art. 6.2.2.1.2, § 5, en bijlage 1, rubriek 3.8 (sinds 3 november 2026), zoals gelezen op 24 december 2026. Een selectie. Niet gevalideerd door een specialist. Flie meet en meldt niets.',
+    'VLAREM II, art. 4.2.9.1 (sinds 8 april 2025), art. 5.53.6.1.3 en 6.2.2.1.2, § 5, en bijlage 1, rubriek 3.8 (versie van 3 november 2026), zoals gelezen op 24 december 2026. Een selectie. Niet gevalideerd door een specialist. Flie meet en meldt niets.',
   'siteHours.title': 'Werkuren van een werf (Brussel)',
   'siteHours.hours':
     'Werk alleen van maandag tot vrijdag tussen 7 en 19 uur, en niet op feestdagen. Dat geldt ook voor leveringen en voor het opstarten van de werf.',
@@ -5043,20 +5043,20 @@ export const pagesNl: PageMessages = {
   'siteHours.request':
     'De bouwheer vraagt andere uren met een aangetekende brief aan de burgemeester, minstens tien werkdagen vooraf. Komt er binnen zeven werkdagen geen beslissing, dan gelden de gevraagde uren alleen als het werk echt een van die gevallen is.',
   'siteHours.permit':
-    'Sommige werven vragen vóór de start ook een milieuaangifte bij de gemeente (klasse 3): onder meer met meer dan 50 kW geïnstalleerd vermogen, of als meer dan 500 m² wordt verbouwd of gesloopt in een gebouw met een vergunning van vóór 1 oktober 1998. De lijst zelf is niet gelezen: vraag het na bij Leefmilieu Brussel.',
+    'Sommige werven vragen vóór de start ook een milieuaangifte bij de gemeente (klasse 3): onder meer met meer dan 50 kW geïnstalleerd vermogen, of als meer dan 500 m² wordt verbouwd of gesloopt in een gebouw, kunstwerk of leiding met een vergunning van vóór 1 oktober 1998. Zie rubriek 28-1 van de Brusselse lijst.',
   'siteHours.source':
     'Gewestelijke Stedenbouwkundige Verordening van 21 november 2006, titel III, zoals gelezen op 24 december 2026. Het Gewest werkt aan een nieuwe verordening: ga na of die al geldt. De gemeente of de vergunning kan meer vragen. Niet gevalideerd door een specialist. Flie verstuurt niets.',
   'siteWaterBrussels.title': 'Grondwater verlagen (Brussel)',
   'siteWaterBrussels.before':
-    'Start geen motorpomp om het grondwater voor werken te verlagen voordat de aangifte of vergunning in orde is. Een kleinste volume werd niet gevonden.',
+    'Start geen motorpomp om het grondwater voor werken te verlagen voordat de aangifte of vergunning in orde is. Er is geen minimumvolume.',
   'siteWaterBrussels.follow':
     'Volg de vergunning: het hoogste volume per dag, de meterstanden, waar het water naartoe gaat, de duur en wat er op het einde moet gebeuren. Let op putten, leidingen en gebouwen in de buurt.',
   'siteWaterBrussels.meter':
-    'Pomp via een meter die aan de regels voldoet, en houd de standen bij.',
+    'Pomp via een meter die aan de regels voldoet, en houd de standen bij. Een mobiele meter wordt elk jaar gekeurd door een erkende instelling.',
   'siteWaterBrussels.which':
-    'Het dossier gaat altijd naar Leefmilieu Brussel, niet naar de gemeente: een aangifte (klasse 1C) of een vergunning (klasse 1D). Welke van de twee, hangt af van een lijst die niet gelezen is. Vraag het dus aan Leefmilieu Brussel.',
+    'Het dossier gaat altijd naar Leefmilieu Brussel, niet naar de gemeente: een aangifte (klasse 1C), of een vergunning (klasse 1D) in een Natura 2000-gebied of een natuur- of bosreservaat. Het volume maakt geen verschil (rubriek 62-1).',
   'siteWaterBrussels.outside':
-    'Buiten deze regels vallen: oppompen zonder motor, vervuild grondwater behandelen, en pompen die de kelder droog houden van een gebouw dat er op 1 april 2019 al stond.',
+    'Buiten deze regels vallen: oppompen zonder motor, vervuild grondwater behandelen, en pompen die de kelder droog houden van een gebouw dat er op 1 april 2019 al stond. Voor vervuild grondwater gelden eigen regels: een bodemverontreinigingsdeskundige moet eerst het dossier opstellen.',
   'siteWaterBrussels.file':
     'Het dossier bevat onder meer een plan met de exacte punten, het aantal putten en hun diepte, het grondwaterpeil dat op de werf gemeten is, de verwachte verlaging, het hoogste volume per dag met de berekening, de analyse van de ondergrond door een geoloog, gekende vervuiling in de buurt, waar het water naartoe gaat, de maatregelen voor de omgeving en de planning.',
   'siteWaterBrussels.consent':
@@ -5066,7 +5066,7 @@ export const pagesNl: PageMessages = {
   'siteWaterBrussels.driller':
     'Een erkend boorbedrijf wordt pas verplicht vanaf een datum die de minister nog moet bepalen, volgens de uitleg die gelezen is.',
   'siteWaterBrussels.source':
-    'Brussels besluit van 8 november 2018 over grondwaterwinning (van kracht sinds 1 april 2019) en uitleg van Leefmilieu Brussel, zoals gelezen op 24 december 2026. Latere wijzigingen zijn niet nagekeken. Niet gevalideerd door een specialist. Flie legt niets vast en dient niets in.',
+    'Brussels besluit van 8 november 2018 over grondwaterwinning (van kracht sinds 1 april 2019, de lijst van klassen en uitleg van Leefmilieu Brussel, zoals gelezen op 24 december 2026. Latere wijzigingen zijn niet nagekeken. Niet gevalideerd door een specialist. Flie legt niets vast en dient niets in.',
   'siteFinds.jump': 'Archeologische vondsten',
   'siteFinds.stop':
     'Iets in de grond gevonden dat archeologisch kan zijn, zoals een oude muur, een graf, aardewerk of munten? Stop op die plek en verwittig meteen uw werfleider. Dit advies en deze voorbeelden zijn van Flie; de regels hieronder komen uit de tekst.',
@@ -9060,7 +9060,7 @@ export const pagesNl: PageMessages = {
   'maintenance.service.no-rule':
     'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen of Brussel genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
   'maintenance.service.brussels':
-    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Een gas- of stookolieketel die geplaatst of vervangen wordt, heeft ook een EPB-oplevering nodig binnen een maand na de ingebruikname (art. 2.1.1). Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Flie telt een volledige onderhoudsbeurt als periodieke controle en een eerste keuring als EPB-oplevering: noteer ze alleen zo als er een attest is. Gelezen in de versie van november 2024; latere wijzigingen zijn niet nagekeken.',
+    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Een gas- of stookolieketel die geplaatst of vervangen wordt, heeft ook een EPB-oplevering nodig binnen een maand na de ingebruikname (art. 2.1.1). Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. De eigenaar laat de controle doen, of de huurder als het schriftelijke huurcontract niets anders zegt. Flie telt een volledige onderhoudsbeurt als periodieke controle en een eerste keuring als EPB-oplevering: noteer ze alleen zo als er een attest is. Gelezen in de versie van november 2024; latere wijzigingen zijn niet nagekeken.',
   'maintenance.service.unknown':
     'De termijn hangt af van de brandstof, en in Vlaanderen ook van het vermogen. Wat hier beslist, is niet genoteerd.',
   'maintenance.service.no-interval':
@@ -9099,17 +9099,18 @@ export const pagesNl: PageMessages = {
   'maintenance.loss.noCharge':
     'Er is bijgevuld in {year}, maar het lekverlies is niet te berekenen: de vulling van het toestel is niet genoteerd.',
   'maintenance.loss.perhaps':
-    'Dat is meer dan 5%. Of die grens hier geldt, hangt af van het soort koelmiddel, het CO₂-equivalent of de afdichting, en dat is niet genoteerd of niet zeker.',
+    'Meer dan 5% in {years}. Of die grens hier geldt, hangt af van het soort koelmiddel, het CO₂-equivalent of de afdichting, en dat is niet genoteerd of niet zeker.',
   'maintenance.loss.over5':
-    'Dat is meer dan 5%, het hoogste verlies per kalenderjaar. Het koeltechnisch bedrijf laat de eigenaar dat schriftelijk weten.',
+    'Meer dan 5% in {years}, het hoogste verlies per kalenderjaar. Het koeltechnisch bedrijf laat dat de eigenaar of beheerder schriftelijk weten en stelt maatregelen voor.',
+  'maintenance.loss.over5Brussels': 'Meer dan 5% in {years}, het hoogste verlies per kalenderjaar.',
   'maintenance.loss.twice':
-    'Twee kalenderjaren na elkaar meer dan 10%: de eigenaar neemt de installatie buiten bedrijf binnen 12 maanden na de vaststelling, en meldt het binnen 14 dagen schriftelijk aan de afdeling milieuhandhaving.',
+    'Meer dan 10% in {years}, twee kalenderjaren na elkaar: de eigenaar neemt de installatie buiten bedrijf binnen 12 maanden na de vaststelling, en meldt het binnen 14 dagen schriftelijk aan de afdeling milieuhandhaving. Die afdeling kan op gemotiveerde aanvraag een afwijking toestaan.',
   'maintenance.loss.twiceBrussels':
-    'Twee kalenderjaren na elkaar meer dan 10%: de installatie gaat binnen 12 maanden buiten dienst en wordt ontmanteld, tenzij Leefmilieu Brussel een afwijking geeft.',
+    'Meer dan 10% in {years}, twee kalenderjaren na elkaar: de installatie gaat binnen 12 maanden buiten dienst en wordt ontmanteld, tenzij Leefmilieu Brussel een afwijking geeft. De 12 maanden lopen vanaf de bijvulling die in het tweede jaar boven 10% uitkwam.',
   'maintenance.loss.over100':
-    'Meer dan 100% verlies bij een vulling boven 30 kg: ook dat meldt de eigenaar binnen 14 dagen schriftelijk aan de afdeling milieuhandhaving.',
+    'Meer dan 100% verlies in {years} bij een vulling boven 30 kg: ook dat meldt de eigenaar binnen 14 dagen schriftelijk aan de afdeling milieuhandhaving.',
   'maintenance.loss.source':
-    'Alle bijvullingen van het kalenderjaar gedeeld door de nominale vulling (VLAREM II, art. 1.1.2; gids van Leefmilieu Brussel van 6 maart 2025). Telt alleen wat in Flie genoteerd is. Heeft het toestel meer kringen, reken dan per kring.',
+    'Alle bijvullingen van het kalenderjaar gedeeld door de nominale vulling (VLAREM II, art. 1.1.2; gids van Leefmilieu Brussel van 6 maart 2025). Telt alleen wat in Flie genoteerd is. Koelmiddel dat voor een herstelling is afgetapt en teruggezet, is geen lek: tel het niet mee. Heeft het toestel meer kringen, reken dan per kring.',
   'maintenance.plan': 'Een werkbon plannen',
   'maintenance.plan.title': '{task}: {name}',
   'maintenance.planned': 'Werkbon gemaakt voor {date}.',

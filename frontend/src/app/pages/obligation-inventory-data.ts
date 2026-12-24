@@ -2234,7 +2234,9 @@ export const INVENTORY: readonly Obligation[] = [
       'Opgepompt grondwater lozen binnen de grenzen (Vlaanderen)',
       'Rejeter l’eau pompée dans les limites (Flandre)',
     ),
-    instruments: ['VLAREM II, arts. 4.2.9.1 and 6.2.2.1.2, § 5, and annex 1, rubric 3.8'],
+    instruments: [
+      'VLAREM II, arts. 4.2.9.1, 5.53.6.1.3 and 6.2.2.1.2, § 5, and annex 1, rubric 3.8',
+    ],
     from: null,
     until: null,
     region: 'flanders',
@@ -2327,9 +2329,9 @@ export const INVENTORY: readonly Obligation[] = [
     service: null,
     coverage: 'advice',
     note: text(
-      'Once the company switches it on, Flie shows this on an active site in Brussels. It files nothing. Which class applies depends on a list that was not read.',
-      'Zodra het bedrijf het aanzet, toont Flie dit op een actieve werf in Brussel. Het dient niets in. Welke klasse geldt, hangt af van een lijst die niet gelezen is.',
-      'Une fois activé par l’entreprise, Flie le montre sur un chantier actif à Bruxelles. Il n’introduit rien. La classe applicable dépend d’une liste qui n’a pas été lue.',
+      'Once the company switches it on, Flie shows this on an active site in Brussels. It files nothing.',
+      'Zodra het bedrijf het aanzet, toont Flie dit op een actieve werf in Brussel. Het dient niets in.',
+      'Une fois activé par l’entreprise, Flie le montre sur un chantier actif à Bruxelles. Il n’introduit rien.',
     ),
     rules: [],
     registers: ['REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c'],

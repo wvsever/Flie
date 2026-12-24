@@ -17,6 +17,7 @@ import {
   deviceGaps,
   fluviusCsv,
   isOpen,
+  isReady,
   kilo,
   noticeGroups,
   type Device,
@@ -71,14 +72,17 @@ type LinkedList = keyof typeof LINKS;
           @for (group of groups(); track group.key) {
             <section class="card" [attr.aria-labelledby]="'notice-' + group.key" data-notice-list>
               <h2 [id]="'notice-' + group.key">{{ title(group) }}</h2>
-              @if (group.period === null) {
+              @if (!ready(group)) {
                 <p class="small">{{ i18n.t('notices.noDay') }}</p>
               } @else if (group.open === 0) {
                 <p class="small">{{ i18n.t('notices.allSent') }}</p>
               } @else {
                 <p class="small">
                   {{
-                    i18n.t(group.ended ? 'notices.open' : 'notices.running', { count: group.open })
+                    i18n.t(
+                      group.ended || group.list === 'sibelga' ? 'notices.open' : 'notices.running',
+                      { count: group.open }
+                    )
                   }}
                 </p>
               }
@@ -86,7 +90,7 @@ type LinkedList = keyof typeof LINKS;
                 @for (row of rows(group); track row.device.id) {
                   <li class="row">
                     <div>
-                      @if (group.period !== null && row.open) {
+                      @if (ready(group) && row.open) {
                         <label class="choice">
                           <input
                             type="checkbox"
@@ -131,7 +135,7 @@ type LinkedList = keyof typeof LINKS;
                   </li>
                 }
               </ul>
-              @if (group.period !== null) {
+              @if (ready(group)) {
                 <p class="small">{{ i18n.t(explanation(group.list)) }}</p>
                 @if (group.list === 'fluvius' && inFile(group) > 0) {
                   <p class="small">{{ i18n.t('notices.fileHint') }}</p>
@@ -201,6 +205,7 @@ export default class InstallerNoticesPage implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  protected readonly ready = isReady;
   protected readonly links = LINKS;
   protected readonly linkKeys: Readonly<Record<LinkedList, MessageKey>> = {
     fluvius: 'notices.linkFluvius',

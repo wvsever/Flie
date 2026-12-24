@@ -225,7 +225,7 @@ describe('ApplianceDetail', () => {
     });
     const { root } = await detail(unit);
     expect(root.textContent).toContain('leak loss in 2026: 7.5%');
-    expect(root.textContent).toContain('above 5%');
+    expect(root.textContent).toContain('Above 5% in 2026');
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],

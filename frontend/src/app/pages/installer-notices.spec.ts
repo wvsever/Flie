@@ -136,6 +136,13 @@ describe('installer notice rules', () => {
       'installed.gap.power',
     ]);
     expect(deviceGaps(device({ ...heatPump, region: 'brussels', powerW: 8000 }))).toEqual([]);
+    // Brussels asks its notice before the placing, so no day is missing there.
+    const undated = { installedOn: null, inServiceOn: null } as const;
+    expect(deviceGaps(device({ ...undated, region: 'brussels' }))).toEqual([]);
+    expect(
+      noticeGroups([device({ ...undated, region: 'brussels' })], '2026-12-01').map(isDue),
+    ).toEqual([true]);
+    expect(noticeGroups([device(undated)], '2026-12-01').map(isDue)).toEqual([false]);
     expect(deviceGaps(device({ region: null, ean: null }))).toEqual([]);
   });
 
@@ -181,7 +188,7 @@ describe('installer notice rules', () => {
     expect(duty('battery', 'flanders', 'in-customer-name')).toBe('flanders-done');
     expect(duty('charging-point', 'flanders')).toBe('flanders-charger');
     expect(duty('heat-pump', 'brussels')).toBe('brussels-other');
-    expect(duty('charging-point', 'brussels')).toBe('brussels-other');
+    expect(duty('charging-point', 'brussels')).toBe('brussels-power');
     expect(duty('battery', 'brussels')).toBe('brussels-power');
     expect(duty('solar', 'wallonia', 'in-customer-name')).toBe('wallonia-power');
     expect(duty('charging-point', 'wallonia')).toBe('wallonia-charger');

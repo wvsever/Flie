@@ -146,6 +146,8 @@ describe('maintenance rules', () => {
     expect(due({ fuel: 'liquid', powerWatts: 10_000, visits: [check] })).toMatchObject({
       due: '2027-03-10',
     });
+    // Solid fuel has no acceptance check to count from.
+    expect(due({ fuel: 'solid', visits: [acceptance] })).toEqual({ kind: 'no-visit', months: 12 });
     expect(due({ fuel: null, visits: [check] })).toEqual({ kind: 'unknown' });
     expect(due({})).toEqual({ kind: 'no-visit', months: 24 });
   });
@@ -232,8 +234,20 @@ describe('maintenance rules', () => {
     ],
     ['no charge', { chargeGrams: null, visits: [topUp('2026-01-02', 401)] }, [], []],
   ])('leak loss limits: %s', (_, over, flanders, brussels) => {
-    expect(lossAdvice(cooling(over), 'flanders')?.warnings).toEqual(flanders);
-    expect(lossAdvice(cooling(over), 'brussels')?.warnings).toEqual(brussels);
+    expect(lossAdvice(cooling(over), 'flanders')?.warnings.map(({ kind }) => kind)).toEqual(
+      flanders,
+    );
+    expect(lossAdvice(cooling(over), 'brussels')?.warnings.map(({ kind }) => kind)).toEqual(
+      brussels,
+    );
+  });
+
+  it('keeps naming two years above 10 % after a later, smaller top-up', () => {
+    const visits = [topUp('2026-01-02', 120), topUp('2025-01-02', 480), topUp('2024-01-02', 480)];
+    expect(lossAdvice(cooling({ visits }), 'flanders')?.warnings).toEqual([
+      { kind: 'over5', years: ['2025'] },
+      { kind: 'twice', years: ['2024', '2025'] },
+    ]);
   });
 
   it('works out no leak loss where Flie holds no such rule', () => {
@@ -298,7 +312,10 @@ describe('maintenance rules', () => {
       companyNumber: 'C-1',
       gasOrigin: 'reclaimed',
     });
-    expect(missingOnCopy(topUp)).toEqual(['reason', 'gasSource']);
+    expect(missingOnCopy(topUp, cooling())).toEqual(['reason', 'gasSource']);
+    // A first filling names the nominal charge in tonnes of CO2 equivalent as well.
+    const filled = { ...topUp, kind: 'installed', gasOrigin: 'new' } as const;
+    expect(missingOnCopy(filled, cooling({ co2eKg: null }))).toEqual(['co2e']);
   });
 
   it('lists what is to do, earliest first and unknown last', () => {
