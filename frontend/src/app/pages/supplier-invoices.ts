@@ -15,6 +15,7 @@ import { holdFocus } from '../shared/focus';
 import { InvoicePrefills } from '../shared/payment-prefill';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { formatCompanyNumber } from './chain';
+import { ClaimWarning } from './claim-warning';
 import { isDay } from './payment-advice-rules';
 import {
   INVOICE_FILE_MAX_BYTES,
@@ -53,7 +54,7 @@ interface SupplierInvoiceListing {
  */
 @Component({
   selector: 'flie-supplier-invoices',
-  imports: [RouterLink],
+  imports: [ClaimWarning, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -201,6 +202,7 @@ interface SupplierInvoiceListing {
             }
           </select>
         </div>
+        <flie-claim-warning [companyNumber]="typedNumber()" />
         <div class="row-actions">
           <button type="submit" class="btn btn-primary" [disabled]="busy() || body() === null">
             {{ i18n.t('supplierInvoices.save') }}
@@ -361,6 +363,8 @@ export class SupplierInvoicesPage implements OnInit {
       ),
     );
   });
+
+  protected readonly typedNumber = computed(() => readCompanyNumber(this.texts().companyNumber));
 
   /** The facts as they would be sent, or null while one is missing or can't be read. */
   protected readonly body = computed(() => {

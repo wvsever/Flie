@@ -28,11 +28,14 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
   dossier: ['dossier_documents', 'lending_notes'],
   attendance: ['official_submissions'],
   customers: ['customers'],
+  invoices: ['invoices'],
+  installedDevices: ['installed_devices'],
   counterparties: ['withholding_checks', 'counterparty_payments', 'supplier_invoices'],
   messages: ['crew_messages'],
   agents: ['agents'],
   privacyLog: ['privacy_log'],
   sickPay: ['sick_pay_claims'],
+  signs: ['sign_records'],
   trainings: ['training_attendance'],
 };
 

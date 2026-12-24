@@ -156,10 +156,12 @@ describe('installer notice rules', () => {
     expect(duty('solar', 'flanders', 'own-list')).toBe('flanders-power');
     expect(duty('battery', 'flanders', 'in-customer-name')).toBe('flanders-done');
     expect(duty('charging-point', 'flanders')).toBe('flanders-charger');
-    expect(duty('heat-pump', 'brussels')).toBe('brussels-power');
+    expect(duty('heat-pump', 'brussels')).toBe('brussels-other');
+    expect(duty('charging-point', 'brussels')).toBe('brussels-other');
+    expect(duty('battery', 'brussels')).toBe('brussels-power');
     expect(duty('solar', 'wallonia', 'in-customer-name')).toBe('wallonia-power');
     expect(duty('charging-point', 'wallonia')).toBe('wallonia-charger');
-    expect(duty('oil-boiler', 'wallonia')).toBe('not-recorded');
+    expect(duty('oil-boiler', 'wallonia')).toBe('boiler-limits');
     expect(duty('solar', null)).toBe('no-region');
     expect(customerDuty(device(), { region: null, country: 'FR' })).toBe('abroad');
   });

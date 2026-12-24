@@ -141,6 +141,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 <span id="equipment-next-hint" class="muted small">{{
                   i18n.t('equipment.nextHint')
                 }}</span>
+                @if (draft().kind === 'lifting') {
+                  <p class="muted small" data-lifting>{{ i18n.t('equipment.liftingHint') }}</p>
+                }
               </div>
             </div>
             <div class="form-row">

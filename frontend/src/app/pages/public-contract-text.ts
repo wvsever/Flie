@@ -38,6 +38,8 @@ export function claimLines(
   processingDays: number,
   today: string,
   i18n: I18n,
+  /** False when the estimate says that the decree, and so its art. 69, does not apply. */
+  decree = true,
 ): { readonly lines: readonly string[]; readonly late: boolean } {
   const day = (date: string): string => i18n.formatLocalDate(date);
   const periods = claimPeriods(claim, processingDays, today);
@@ -56,6 +58,11 @@ export function claimLines(
     }),
   );
   const late = periods.lateDays > 0;
-  if (late) lines.push(i18n.t('publicContract.lateBy', { count: periods.lateDays }));
+  if (late)
+    lines.push(
+      i18n.t(decree ? 'publicContract.lateBy' : 'publicContract.lateCount', {
+        count: periods.lateDays,
+      }),
+    );
   return { lines, late };
 }

@@ -4,7 +4,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 ## Context
 
-[BC8](../belgian-construction-plan.md#ticket-bc8) and [BC37](../belgian-construction-plan.md#ticket-bc37) ask for an equipment inspection register. The saved Codex (`wellbeing-at-work-code-2017`) asks that certain inspection reports are kept available for the inspection, such as those on personal fall protection by an external technical inspection body, and refers to the general regulation (ARAB) for the periodic inspection of lifting equipment. The periods in that regulation are not recorded in the project, so Flie states none.
+[BC8](../belgian-construction-plan.md#ticket-bc8) and [BC37](../belgian-construction-plan.md#ticket-bc37) ask for an equipment inspection register. The saved Codex (`wellbeing-at-work-code-2017`) asks that certain inspection reports are kept available for the inspection, such as those on personal fall protection by an external technical inspection body, and refers to the general regulation (ARAB) for the periodic inspection of lifting equipment. The periods in that regulation were not recorded in the project then, so Flie stated none. Since the [review of 24 December 2026](../legal-review-2026-12-24/11-new-texts.md) the form names them for lifting equipment (ARAB, arts. 280 and 281); Flie still works out no day.
 
 ## Decision
 

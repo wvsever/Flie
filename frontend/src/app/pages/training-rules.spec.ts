@@ -65,7 +65,7 @@ describe('trainingRemarks', () => {
     expect(winter('2026-02-02', '2026-12-04')).toEqual(['winter-dates']);
   });
 
-  it('adds up a worker’s hours within Constructiv’s year, over all refunded trainings', () => {
+  it('adds up a worker’s hours within Constructiv’s year, over weekday and in-company trainings', () => {
     const lines = (month: string, days: number) =>
       Array.from({ length: days }, (_, day) => ({
         workerId: 'an',
@@ -78,6 +78,25 @@ describe('trainingRemarks', () => {
     expect(kinds(one, [one, august, october])).toEqual(['over-most']);
     expect(kinds(one, [one, august, { ...october, kind: 'other' }])).toEqual([]);
     expect(kinds(august, [one, august, october])).toEqual([]);
+    // Winter, evening and Saturday hours have their own limits.
+    expect(kinds(one, [one, { ...october, kind: 'in-company' }])).toEqual(['over-most']);
+    for (const kind of ['winter', 'evening', 'saturday'] as const)
+      expect(kinds(one, [one, { ...october, kind }])).toEqual([]);
+  });
+
+  it('caps winter at 160 hours, evenings at 40 and Saturdays not at all', () => {
+    const of = (kind: Training['kind'], hours: number): string[] =>
+      kinds(
+        training({
+          kind,
+          startsOn: '2026-12-01',
+          endsOn: '2026-12-22',
+          attendance: [{ workerId: 'an', date: '2026-12-01', minutes: hours * 60 }],
+        }),
+      );
+    expect([of('winter', 160), of('winter', 161)]).toEqual([[], ['over-winter']]);
+    expect([of('evening', 40), of('evening', 41)]).toEqual([[], ['over-evening']]);
+    expect(of('saturday', 200)).toEqual([]);
   });
 });
 
@@ -85,11 +104,12 @@ it('starts Constructiv’s year on 1 September', () => {
   expect([sectorYear('2026-08-31'), sectorYear('2026-09-01')]).toEqual([2025, 2026]);
 });
 
-it('works out the claim at the published rate, and none for evening courses', () => {
+it('works out the claim at the published rate, and none for other training', () => {
   const attendance = [{ workerId: 'an', date: '2026-11-02', minutes: 435 }];
   expect(claimAmount(training({ attendance }))).toEqual({ rate: 25, euro: 181.25 });
   expect(claimAmount(training({ kind: 'saturday' }))).toEqual({ rate: 10, euro: 80 });
-  expect(claimAmount(training({ kind: 'evening' }))).toBeNull();
+  expect(claimAmount(training({ kind: 'evening' }))).toEqual({ rate: 10, euro: 80 });
+  expect(claimAmount(training({ kind: 'other' }))).toBeNull();
 });
 
 it('puts each day of a training over the turn of the year in its own year', () => {

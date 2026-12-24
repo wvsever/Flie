@@ -2,6 +2,7 @@ import type { Engagement } from '../api/models';
 import {
   lendingQuestions,
   lentOn,
+  longerThanAllowed,
   notesFor,
   projectsToRead,
   type LendingShift,
@@ -115,6 +116,14 @@ describe('lending rules', () => {
         '2026-12-10',
       ).map((n) => n.startsOn),
     ).toEqual(['2026-12-01', '2026-12-10']);
+  });
+
+  it('finds a note longer than the three months of the PC 124 agreement', () => {
+    const long = (startsOn: string, endsOn: string) => longerThanAllowed({ startsOn, endsOn });
+    expect(long('2027-01-01', '2027-03-31')).toBe(false);
+    expect(long('2027-01-01', '2027-04-01')).toBe(true);
+    expect(long('2026-11-30', '2027-02-27')).toBe(false);
+    expect(long('2026-12-08', '2027-06-08')).toBe(true);
   });
 
   it('says nothing once the own company is in the chain, or when no chain is recorded or read', () => {

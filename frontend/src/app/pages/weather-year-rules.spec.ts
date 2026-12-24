@@ -41,9 +41,9 @@ it('compares only the service years the agreement covers', () => {
 });
 
 describe('weatherYearCounts', () => {
-  it('says above only from the 25th day', () => {
-    expect(weatherYearCounts(days(24), () => false)[0]).toMatchObject({ days: 24, above: false });
-    expect(weatherYearCounts(days(25), () => false)[0]).toMatchObject({ days: 25, above: true });
+  it('says above only from the 21st day, 25 in the agreement’s six-day week', () => {
+    expect(weatherYearCounts(days(20), () => false)[0]).toMatchObject({ days: 20, above: false });
+    expect(weatherYearCounts(days(21), () => false)[0]).toMatchObject({ days: 21, above: true });
   });
 
   it('counts a day once and leaves out worked days, other staff and workers outside PC 124', () => {

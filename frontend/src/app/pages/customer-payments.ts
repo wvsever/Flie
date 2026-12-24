@@ -20,6 +20,7 @@ import {
   ENTRY_KINDS,
   GROUPS,
   groupOf,
+  letterTerm,
   openCents,
   remindersOf,
   type Channel,
@@ -107,6 +108,9 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                 <p class="amount">
                   {{ i18n.t('customerPayments.total', { amount: euro(group.cents) }) }}
                 </p>
+              }
+              @if (group.name === 'no-day') {
+                <p class="muted small">{{ i18n.t('customerPayments.noDayHint') }}</p>
               }
               <ul class="rows">
                 @for (invoice of group.invoices; track invoice.id) {
@@ -294,6 +298,24 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                               </p>
                             }
                             <p class="muted small">{{ i18n.t('customerPayments.letterHint') }}</p>
+                            @if (asksClause(invoice)) {
+                              <div class="field">
+                                <label class="field-label" for="letter-clause">{{
+                                  i18n.t('customerPayments.clause')
+                                }}</label>
+                                <input
+                                  id="letter-clause"
+                                  maxlength="160"
+                                  autocomplete="off"
+                                  aria-describedby="letter-clause-hint"
+                                  [value]="clause()"
+                                  (input)="clause.set($any($event.target).value)"
+                                />
+                                <span id="letter-clause-hint" class="muted small">{{
+                                  i18n.t('customerPayments.clauseHint')
+                                }}</span>
+                              </div>
+                            }
                             <flie-office-paper
                               [label]="i18n.t('customerPayments.letter')"
                               [paragraphs]="letter()"
@@ -334,6 +356,8 @@ export class CustomerPaymentsPage implements OnInit {
   protected readonly day = signal('');
   protected readonly amount = signal('');
   protected readonly channel = signal<Channel>('post');
+  /** What the company's terms claim after the first reminder; printed in it and never sent. */
+  protected readonly clause = signal('');
   /** Kept until the entry is saved or edited, so sending the same one again adds it once. */
   private sendId: string = crypto.randomUUID();
 
@@ -389,6 +413,7 @@ export class CustomerPaymentsPage implements OnInit {
 
   protected toggle(invoice: CollectedInvoice): void {
     this.message.set(null);
+    this.clause.set('');
     this.opened.update((id) => (id === invoice.id ? null : invoice.id));
     this.fresh(invoice);
   }
@@ -444,6 +469,11 @@ export class CustomerPaymentsPage implements OnInit {
     )}`;
   }
 
+  /** Only a first reminder with a term has to name the amount of the penalty clause. */
+  protected asksClause(invoice: CollectedInvoice): boolean {
+    return letterTerm(invoice, this.today()) !== null;
+  }
+
   protected entryText(entry: PaymentEntry): string {
     const day = this.i18n.formatLocalDate(entry.happenedOn);
     return entry.kind === 'reminder'
@@ -463,8 +493,8 @@ export class CustomerPaymentsPage implements OnInit {
     const earlier = remindersOf(invoice);
     const open = this.euro(openCents(invoice));
     const paid = invoice.grossCents - openCents(invoice);
-    const { until } = consumerTerm(today, 'post');
-    const consumer = invoice.customerKind === 'consumer' || invoice.customerKind === 'unknown';
+    const until = letterTerm(invoice, today);
+    const clause = this.clause().trim();
     return [
       lines(
         invoice.sellerName,
@@ -497,9 +527,10 @@ export class CustomerPaymentsPage implements OnInit {
               days: earlier.map((entry) => day(entry.happenedOn)).join(', '),
             }),
           ]),
-      consumer && earlier.length === 0
-        ? i18n.t('customerPayments.doc.term', { day: day(until) })
-        : i18n.t('customerPayments.doc.now'),
+      until === null
+        ? i18n.t('customerPayments.doc.now')
+        : i18n.t('customerPayments.doc.term', { day: day(until) }),
+      until === null || clause === '' ? '' : i18n.t('customerPayments.doc.clause', { clause }),
       ...(invoice.sellerBankAccount === null
         ? []
         : [

@@ -14,6 +14,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { formatEuro } from '../shared/expense-receipts';
+import { FormField } from '../shared/form-field';
 import { holdFocus } from '../shared/focus';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
@@ -30,7 +31,7 @@ import {
   type ItemState,
 } from './contract-check-rules';
 
-type Fact = 'architectRequired' | 'breyne' | 'offPremises' | 'newOrConverted';
+type Fact = 'architectRequired' | 'breyne' | 'offPremises' | 'newOrConverted' | 'urgentRepair';
 type Amount = 'depositCents' | 'worksDoneCents' | 'askedCents';
 type Day =
   | 'certificateGivenOn'
@@ -40,7 +41,10 @@ type Day =
   | 'provisionalOn'
   | 'firstReleaseOn'
   | 'finalOn'
-  | 'secondReleaseOn';
+  | 'secondReleaseOn'
+  | 'withdrawalInfoOn'
+  | 'earlyStartAskedOn'
+  | 'withdrawnOn';
 
 const AMOUNTS: readonly Amount[] = ['depositCents', 'worksDoneCents', 'askedCents'];
 
@@ -52,7 +56,7 @@ const AMOUNTS: readonly Amount[] = ['depositCents', 'worksDoneCents', 'askedCent
  */
 @Component({
   selector: 'flie-contract-checks',
-  imports: [RouterLink],
+  imports: [FormField, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .contract-notes {
@@ -205,6 +209,18 @@ const AMOUNTS: readonly Amount[] = ['depositCents', 'worksDoneCents', 'askedCent
               }
             </div>
           }
+          @if (draft.offPremises === 'yes' && draft.withdrawnOn !== null) {
+            <flie-form-field
+              name="contract-done"
+              kind="number"
+              [min]="0"
+              [max]="100"
+              [label]="i18n.t('contract.fact.donePercent')"
+              [hint]="i18n.t('contract.hint.donePercent')"
+              [value]="draft.donePercent === null ? '' : '' + draft.donePercent"
+              (valueChange)="setShare($event)"
+            />
+          }
           <button type="submit" class="btn btn-secondary" [disabled]="busy()">
             {{ i18n.t('contract.save') }}
           </button>
@@ -235,12 +251,12 @@ export class ContractChecksCard implements OnInit {
   protected readonly busy = signal(false);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
 
-  /** The new-building question only matters for a contract signed away from the premises. */
+  /** The questions on a new building and an urgent repair only matter for a contract signed away from the premises. */
   protected readonly facts = computed<Fact[]>(() => [
     'architectRequired',
     'breyne',
     'offPremises',
-    ...(this.draft()?.offPremises === 'yes' ? (['newOrConverted'] as const) : []),
+    ...(this.draft()?.offPremises === 'yes' ? (['newOrConverted', 'urgentRepair'] as const) : []),
   ]);
 
   /** The dates the answers given make relevant, in the order they happen. */
@@ -249,8 +265,12 @@ export class ContractChecksCard implements OnInit {
     if (draft === null) return [];
     const breyne = draft.breyne === 'yes';
     const deposit = breyne && draft.guarantee === 'deposit';
+    const away = draft.offPremises === 'yes';
     const shown: readonly (readonly [Day, boolean])[] = [
-      ['signedOn', breyne || draft.offPremises === 'yes'],
+      ['signedOn', breyne || away],
+      ['withdrawalInfoOn', away],
+      ['earlyStartAskedOn', away],
+      ['withdrawnOn', away],
       ['conditionMetOn', breyne],
       ['guaranteeProofOn', breyne],
       ['certificateGivenOn', draft.architectRequired === 'yes'],
@@ -320,6 +340,11 @@ export class ContractChecksCard implements OnInit {
 
   protected set(field: Fact | Day | 'guarantee', value: string | null): void {
     this.draft.update((draft) => (draft === null ? null : { ...draft, [field]: value }));
+  }
+
+  protected setShare(value: string): void {
+    const donePercent = value.trim() === '' ? null : Number(value);
+    this.draft.update((draft) => (draft === null ? null : { ...draft, donePercent }));
   }
 
   protected setItem(item: BreyneItem, state: ItemState | ''): void {
