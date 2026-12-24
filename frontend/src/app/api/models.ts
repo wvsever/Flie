@@ -1,6 +1,4 @@
 /** Types of the JSON contract in contracts/openapi.yaml. */
-import type { DossierLine } from '../pages/handover-rules';
-
 export type Role = 'employee' | 'supervisor' | 'admin';
 export type MemberStatus = 'active' | 'deactivated';
 export type InvitationStatus = 'pending' | 'accepted' | 'revoked' | 'expired';
@@ -1860,6 +1858,17 @@ export interface CustomerExtra {
   };
   readonly answer: { readonly answer: 'approved' | 'refused'; readonly answeredOn: string } | null;
   readonly digest: string;
+}
+
+/** One line of a project's handover dossier (BC40, ADR 0085). */
+export interface DossierLine {
+  readonly section: 'certificates' | 'work' | 'signatures' | 'photos' | 'materials' | 'snags';
+  /** Stable over time within a section. */
+  readonly key: string;
+  /** What a person named it, or the code of a listed certificate. */
+  readonly name: string;
+  readonly state: string;
+  readonly detail: string;
 }
 
 /** The handover file shared with a project's customers (BC40, BC18, ADR 0164). */

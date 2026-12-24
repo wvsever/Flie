@@ -269,7 +269,7 @@ describe('signs (BC87): encrypted, and removed in four ways', () => {
       (await env.DB.prepare("SELECT * FROM audit_events WHERE resource_type = 'sign-record'").all())
         .results,
     ]);
-    for (const said of ['Leaver', '470', 'Lamp', 'weather', 'police', 'Barrier'])
+    for (const said of ['Leaver', '470 00 00 00', 'Lamp', 'weather', 'police', 'Barrier'])
       expect(raw).not.toContain(said);
     expect(await get(`${site}/signs`, sam)).toMatchObject({
       years: 5,

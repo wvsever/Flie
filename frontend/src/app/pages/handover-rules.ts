@@ -3,7 +3,7 @@
  * serves. Each line has a stable key, so an earlier download can be compared with today's. The
  * file holds stable English codes whatever the interface language, and no person's name.
  */
-import type { Worksite, WorkOrder } from '../api/models';
+import type { DossierLine, Worksite, WorkOrder } from '../api/models';
 import type { Snag } from '../shared/snags';
 import { quantityText } from '../shared/quantity-text';
 import { csvField } from '../shared/trip-csv';
@@ -16,18 +16,10 @@ export const SECTIONS = [
   'photos',
   'materials',
   'snags',
-] as const;
-export type Section = (typeof SECTIONS)[number];
+] as const satisfies readonly DossierLine['section'][];
+export type Section = DossierLine['section'];
 
-export interface DossierLine {
-  readonly section: Section;
-  /** Stable over time within a section. */
-  readonly key: string;
-  /** What a person named it, or the code of a listed certificate. */
-  readonly name: string;
-  readonly state: string;
-  readonly detail: string;
-}
+export type { DossierLine };
 
 export interface BookedMaterial {
   readonly item: string;
