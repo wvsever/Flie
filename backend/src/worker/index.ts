@@ -67,6 +67,7 @@ import {
 import { recordSealer } from './adapters/record-cipher';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
+import { myCatchUpRest } from '../application/catch-up-rest';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
@@ -1105,6 +1106,10 @@ const SITE_HANDLERS = {
   ),
   'me.time': siteRead(
     (c) => timesheets.myTimeWithWeek(c.sites, c.actor),
+    (value) => value,
+  ),
+  'me.catchUpRest': siteRead(
+    (c) => myCatchUpRest(c.sites, c.actor),
     (value) => value,
   ),
   'me.timeEvents.create': (context) =>

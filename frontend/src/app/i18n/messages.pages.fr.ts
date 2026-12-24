@@ -10434,6 +10434,17 @@ export const pagesFr: PageMessages = {
   'choices.leaveBalance.law':
     'Les congés se prennent dans l’année (arrêté royal du 30 mars 1967, art. 64). Votre secrétariat social ou la caisse de vacances connaît le nombre de jours.',
   'choices.leaveBalance.link': 'Ouvrir l’aperçu des congés',
+  'choices.workerCatchUp.title': 'Repos compensatoire sur la page Aujourd’hui du travailleur',
+  'choices.workerCatchUp.question':
+    'Les travailleurs peuvent-ils voir leur propre repos compensatoire sur Aujourd’hui ?',
+  'choices.workerCatchUp.on': 'Oui, seulement le leur',
+  'choices.workerCatchUp.what':
+    'Rien. Flie le calcule à partir du temps enregistré et des jours de repos planifiés.',
+  'choices.workerCatchUp.law':
+    'Un jour de repos dans les six jours après un travail du dimanche, et dans les six semaines après un travail un jour férié ; une demi-journée pour quatre heures ou moins (loi sur le travail, art. 16 ; loi sur les jours fériés, art. 11). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.workerCatchUp.link': 'Ouvrir la liste des repos compensatoires',
+  'myCatchUp.planned': 'Jour de repos prévu le {date}.',
+  'myCatchUp.hint': 'Calculé à partir de vos heures enregistrées. Une erreur ? Demandez au bureau.',
   'choices.trainingRecords.title': 'Formations',
   'choices.trainingRecords.question':
     'Voulez-vous suivre dans Flie les formations et le remboursement par Constructiv ?',

@@ -21,6 +21,7 @@ import { CrewPermits } from './crew-permits';
 import { FirstAidCard } from './first-aid-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
+import { MyCatchUpRest } from './my-catch-up-rest';
 import { MyProductSheets } from './my-product-sheets';
 import { MySafety } from './my-safety';
 import { MySchedule } from './my-schedule';
@@ -54,6 +55,7 @@ import { MyWorkOrders } from './work-orders';
     MySafety,
     MyDuties,
     MySchedule,
+    MyCatchUpRest,
     MyWorkOrders,
     OfficialRegistration,
     Overview,
@@ -287,6 +289,7 @@ import { MyWorkOrders } from './work-orders';
             <div class="col today-plan">
               <flie-my-schedule [compact]="!reviewer()" />
               <flie-my-absences [canAsk]="reviewer() || screens().timeOff" />
+              <flie-my-catch-up-rest />
               <flie-my-safety />
               <flie-my-product-sheets />
               @if (reviewer()) {

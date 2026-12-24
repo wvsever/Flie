@@ -3087,6 +3087,8 @@ async function companyChoices(): Promise<{
     pumpingLog: true,
     // What supervisors record on site on public works; on in the demo only (ADR 0097).
     publicSiteEvents: true,
+    // A worker's own catch-up rest on Today; on in the demo only (ADR 0044).
+    workerCatchUp: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
     // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).

@@ -346,7 +346,10 @@ export interface CompanyChoiceValues {
    * Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167).
    */
   readonly signalChecklist: boolean;
+  /** Whether supervisors record events on public works from the site (BC43, ADR 0097). */
   readonly publicSiteEvents: boolean;
+  /** Whether workers see their own catch-up rest on Today (BC22, ADR 0044). */
+  readonly workerCatchUp: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -470,6 +473,7 @@ export type ChoiceCard =
   | 'pumpingLog'
   | 'signalChecklist'
   | 'publicSiteEvents'
+  | 'workerCatchUp'
   | 'recoveryYear';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
@@ -523,6 +527,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'pumpingLog',
   'signalChecklist',
   'publicSiteEvents',
+  'workerCatchUp',
   'recoveryYear',
 ];
 
@@ -638,6 +643,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   pumpingLog: false,
   signalChecklist: false,
   publicSiteEvents: false,
+  workerCatchUp: false,
   recoveryYearJuly: false,
 };
 
@@ -695,6 +701,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     pumpingLog: null,
     signalChecklist: null,
     publicSiteEvents: null,
+    workerCatchUp: null,
     recoveryYear: null,
   },
   version: 0,
@@ -757,6 +764,7 @@ type Added = Pick<
   | SiteLogField
   | 'signalChecklist'
   | 'publicSiteEvents'
+  | 'workerCatchUp'
   | 'recoveryYearJuly'
 >;
 
@@ -846,6 +854,8 @@ function readAddedChoices(
   if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
   const publicSiteEvents = sent('publicSiteEvents');
   if (typeof publicSiteEvents !== 'boolean') return { field: 'publicSiteEvents' };
+  const workerCatchUp = sent('workerCatchUp');
+  if (typeof workerCatchUp !== 'boolean') return { field: 'workerCatchUp' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   return {
@@ -880,6 +890,7 @@ function readAddedChoices(
       pumpingLog,
       signalChecklist,
       publicSiteEvents,
+      workerCatchUp,
       recoveryYearJuly,
     },
   };
@@ -1254,6 +1265,7 @@ export function changedCards(
   if (differs('pumpingLog')) changed.push('pumpingLog');
   if (differs('signalChecklist')) changed.push('signalChecklist');
   if (differs('publicSiteEvents')) changed.push('publicSiteEvents');
+  if (differs('workerCatchUp')) changed.push('workerCatchUp');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   return changed;
 }

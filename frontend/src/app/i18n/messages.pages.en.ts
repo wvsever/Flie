@@ -10171,6 +10171,16 @@ export const pagesEn = {
   'choices.leaveBalance.law':
     'Holiday is taken within the year (royal decree of 30 March 1967, art. 64). Your payroll office or the holiday fund knows how many days somebody has.',
   'choices.leaveBalance.link': 'Open the leave overview',
+  'choices.workerCatchUp.title': 'Catch-up rest on the worker’s Today',
+  'choices.workerCatchUp.question': 'May workers see their own catch-up rest on Today?',
+  'choices.workerCatchUp.on': 'Yes, their own only',
+  'choices.workerCatchUp.what':
+    'Nothing. Flie works it out from the recorded time and the planned rest days.',
+  'choices.workerCatchUp.law':
+    'A day’s rest within six days after Sunday work, and within six weeks after work on a public holiday; half a day for four hours or less (Labour Act, art. 16; Public Holidays Act, art. 11). An AI reading; no lawyer checked it.',
+  'choices.workerCatchUp.link': 'Open the catch-up rest list',
+  'myCatchUp.planned': 'Rest day planned on {date}.',
+  'myCatchUp.hint': 'Worked out from your recorded hours. Is something wrong? Ask the office.',
   'choices.trainingRecords.title': 'Trainings',
   'choices.trainingRecords.question':
     'Do you want to keep trainings and Constructiv’s refunds in Flie?',

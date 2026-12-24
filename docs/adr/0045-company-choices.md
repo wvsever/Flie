@@ -203,3 +203,7 @@ Accepted by the agent on 24 December 2026 with [ADR 0167](0167-permit-file-and-s
 ## Amendment: events on public works, recorded on site (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with the amendment of [ADR 0097](0097-public-works-events.md). One more card, off by default: whether supervisors record on site what may cost time or money on a public works contract (`publicSiteEvents`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: a worker's own catch-up rest (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with the amendment of [ADR 0044](0044-working-time-advice.md). One more card, off by default: whether workers see their own catch-up rest for Sunday and public-holiday work on Today (`workerCatchUp`, a row of `company_choice_values`). A body without the field keeps its stored value.

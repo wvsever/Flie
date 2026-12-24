@@ -10339,6 +10339,17 @@ export const pagesNl: PageMessages = {
   'choices.leaveBalance.law':
     'Verlof wordt binnen het jaar genomen (koninklijk besluit van 30 maart 1967, art. 64). Hoeveel dagen iemand heeft, weet je sociaal secretariaat of de vakantiekas.',
   'choices.leaveBalance.link': 'Open het verlofoverzicht',
+  'choices.workerCatchUp.title': 'Inhaalrust op Vandaag van de werknemer',
+  'choices.workerCatchUp.question': 'Mogen werknemers hun eigen inhaalrust zien op Vandaag?',
+  'choices.workerCatchUp.on': 'Ja, alleen die van henzelf',
+  'choices.workerCatchUp.what':
+    'Niets. Flie berekent het uit de geregistreerde tijd en de geplande rustdagen.',
+  'choices.workerCatchUp.law':
+    'Een dag rust binnen zes dagen na zondagswerk, en binnen zes weken na werk op een feestdag; een halve dag bij vier uur of minder (Arbeidswet, art. 16; Feestdagenwet, art. 11). Een AI-lezing; geen jurist keek ze na.',
+  'choices.workerCatchUp.link': 'Open de lijst met inhaalrust',
+  'myCatchUp.planned': 'Rustdag gepland op {date}.',
+  'myCatchUp.hint':
+    'Berekend uit je geregistreerde uren. Klopt er iets niet? Vraag het aan het kantoor.',
   'choices.trainingRecords.title': 'Opleidingen',
   'choices.trainingRecords.question':
     'Wil je opleidingen en de terugbetaling door Constructiv in Flie bijhouden?',
