@@ -1,0 +1,418 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T00:12:52Z",
+  "executorCommit": "e77274e2426cf29f49879b9ecd2681e7b545ecfb",
+  "requestCommit": "b730c4877a40048df66d04dd26961d9973e91553",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1053807568,
+   "processPeakRssBytes": 721625088,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1053807731,
+   "waitedChildCpuNanoseconds": 1163475000,
+   "waitedChildPeakRssBytes": 721625088
+  },
+  "runAttempt": "1",
+  "runId": "51470600951",
+  "startedAt": "2026-12-24T00:12:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-88856ca5-4f8d-4414-bdd3-0187a5ccd4a8",
+ "requestSha256": "9296ab5ea4b42c5e38ab5a88207a654cc16f56864a592b76428b142d1adadb8a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "f725e5ef54a164785d994670e5b1c42ba6d7e6f5e70fc5ec5ba70de36074e049",
+   "digestVersion": "2",
+   "executorCommit": "e77274e2426cf29f49879b9ecd2681e7b545ecfb",
+   "mainCommit": "e77274e2426cf29f49879b9ecd2681e7b545ecfb",
+   "propositionDigests": {
+    "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a": "d3254cd3052a63685e43574ee6fafaf3529601f02fce3395e6d8509016b0b46e",
+    "lk-99f839a8-a882-40be-ae63-1b2d08ed4c06": "eafbca91b66abc0b32816e4ca5354f5a04290f4198a6658feb5dee4a584949a8"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "1acb383eae1eeb139b5a9cc20efa9d5b904a691b983aae79a52dd602957797d9",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "eb21d9218592ef9d657f3eaadfce8a978950d6869b15e5c9fce10fec9a198d53"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "b0c67ab71af3882855f4182eb0f63721ea840bbdc49dd37516eaba99273a4a87",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b0c67ab71af3; this record has eafbca91b66a",
+      "propositionId": "lk-99f839a8-a882-40be-ae63-1b2d08ed4c06",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "eafbca91b66abc0b32816e4ca5354f5a04290f4198a6658feb5dee4a584949a8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-aec36169b0562a76aa9daf1f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aec36169b0562a76aa9daf1f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aec36169b0562a76aa9daf1f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aec36169b0562a76aa9daf1f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c6cc145a980745bb25482c9a",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c974e5fde47e9bc3520e1887",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c974e5fde47e9bc3520e1887",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c974e5fde47e9bc3520e1887",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c5514d32db427c235288039b",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-4c42de263b20eef7e80a0c15",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-99f839a8-a882-40be-ae63-1b2d08ed4c06",
+    "valid": true
+   },
+   {
+    "currentDigest": "a860ac1f60ddddf8d464a584e9ba14976575b86665d4d36136419fbf9d17cfeb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a860ac1f60dd; this record has d3254cd3052a",
+      "propositionId": "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d3254cd3052a63685e43574ee6fafaf3529601f02fce3395e6d8509016b0b46e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-14f1576c7bf586a06a2c96fe",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-14f1576c7bf586a06a2c96fe",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-14f1576c7bf586a06a2c96fe",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-14f1576c7bf586a06a2c96fe",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-132c33e1951d9c7e51a577ba",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-132c33e1951d9c7e51a577ba",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2cded81e6f95a7d0fdb0b6fe",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2cded81e6f95a7d0fdb0b6fe",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-14f1576c7bf586a06a2c96fe",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-14f1576c7bf586a06a2c96fe",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b00b697c73e5c88ab1c28501",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ec8a77e04073ce27ced9c91a",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-8e1686134e6ec20da0b19ef3",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0ecc13c86707b7afdf25a327",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0ecc13c86707b7afdf25a327",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-0ecc13c86707b7afdf25a327",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-0ecc13c86707b7afdf25a327",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-0ecc13c86707b7afdf25a327",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-ec8a77e04073ce27ced9c91a",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-207cc40094fed988e22b6f34",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-207cc40094fed988e22b6f34",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-207cc40094fed988e22b6f34",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-207cc40094fed988e22b6f34",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-b26-im4",
+ "status": "OK"
+}
