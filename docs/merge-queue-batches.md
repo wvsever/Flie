@@ -12,7 +12,8 @@ The queue may combine up to eight existing ready, owner-authored source PRs (con
   twelve incompatible PRs (12 and three before 23 December 2026, when four application PRs at the front kept later legal
   PRs out of every group). Before creating a group, the bot records each overtaking in a durable comment on the skipped
   PR. Batches may overtake a PR at most three times (once before 23 December 2026), even after worker restart or
-  source-head change; `queue:priority` PRs are never overtaken.
+  source-head change; `queue:priority` PRs are never overtaken. This includes older PRs still behind main that a group
+  passes after its own members were synchronized; the group goes ahead, and the count applies to the next preparation.
 - Normal added/modified Markdown, authored legal records, and application files are eligible. Application files are
   frontend/backend source, backend and end-to-end tests, the API contract, new migrations, the demo seeds and the demo
   data scripts. Application changes require full combined CI.
