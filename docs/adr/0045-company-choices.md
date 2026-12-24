@@ -211,3 +211,7 @@ Accepted by the agent on 24 December 2026 with [ADR 0176](0176-technicians-job-p
 ## Amendment: a worker's own catch-up rest (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with the amendment of [ADR 0044](0044-working-time-advice.md). One more card, off by default: whether workers see their own catch-up rest for Sunday and public-holiday work on Today (`workerCatchUp`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: letters by e-mail (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0190](0190-letters-by-email.md). One more card, off by default: whether administrators e-mail letters from Flie (`letterMails`, a row of `company_choice_values`). A body without the field keeps its stored value.

@@ -62,6 +62,7 @@ export class ResendSender implements MailSender {
 function failure(status: number): MailFailure {
   if (status === 401 || status === 403) return 'unauthorized';
   if (status === 429) return 'rate-limited';
-  if (status >= 500) return 'unavailable';
+  // The same id is still being sent, or went before with other details: it may be on its way.
+  if (status === 409 || status >= 500) return 'unavailable';
   return 'rejected';
 }

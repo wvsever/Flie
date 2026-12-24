@@ -9416,7 +9416,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.disputedSince': 'Contestée depuis',
   'customerPayments.letter': 'Texte du rappel',
   'customerPayments.letterHint':
-    'Relisez le texte et envoyez-le vous-même. Le délai suppose une lettre postée aujourd’hui. Notez ensuite ci-dessus que le rappel est envoyé.',
+    'Relisez le texte et envoyez-le vous-même. Le délai suppose une lettre postée aujourd’hui. Notez ensuite ci-dessus que le rappel est envoyé. Celui que vous envoyez par e-mail depuis Flie est noté pour vous.',
   'customerPayments.clause': 'Clause pénale de vos conditions : montant et intérêts (facultatif)',
   'customerPayments.clauseHint':
     'Si vos conditions contiennent une clause pénale, le premier rappel à un particulier n’est complet qu’avec le montant que vous exigerez s’il ne paie pas à temps. Il décrit aussi les travaux et indique l’échéance : complétez ce qui manque (art. XIX.2, § 3). L’art. XIX.4 limite le montant ; en cas de doute, demandez à votre conseiller. Flie ne conserve pas ce que vous saisissez ici.',
@@ -9488,7 +9488,8 @@ export const pagesFr: PageMessages = {
   'followUps.save': 'Enregistrer',
   'followUps.saved': 'Enregistré.',
   'followUps.message': 'Question au client',
-  'followUps.messageHint': 'Copiez le texte dans un e-mail ou un message. Flie n’envoie rien.',
+  'followUps.messageHint':
+    'Copiez le texte dans un e-mail ou un message. Flie n’envoie rien de lui-même.',
   'followUps.none': 'Aucun devis en attente de réponse.',
   'followUps.stale': 'Quelqu’un d’autre l’a modifié entre-temps. Ouvrez-le à nouveau.',
   'followUps.failed': 'Cela n’a pas fonctionné. Réessayez.',
@@ -12368,4 +12369,60 @@ export const pagesFr: PageMessages = {
   'worksheet.unreadable': 'Remplissez chaque champ avec un nombre d’heures, comme 12:30 ou 12,5.',
   'worksheet.source':
     'Conseil uniquement : rien n’est refusé, déclaré ou payé sur cette base. Lecture par IA des textes officiels tels que conservés jusqu’au 1er juin 2026 ; aucun juriste ne l’a vérifiée.',
+  'letterMail.title': 'Envoyer par e-mail',
+  'letterMail.notConfigured':
+    'Cette installation n’a pas de service d’e-mail : Flie ne peut pas envoyer cette lettre.',
+  'letterMail.write': 'Envoyer par e-mail',
+  'letterMail.from': 'Part de {address}.',
+  'letterMail.to': 'Adresse e-mail',
+  'letterMail.subject': 'Objet',
+  'letterMail.text': 'Texte',
+  'letterMail.openPlaces': 'Complétez ou retirez d’abord les endroits en pointillés.',
+  'letterMail.send': 'Envoyer…',
+  'letterMail.confirm': 'Envoyer cette lettre à {address} ? Un e-mail ne peut pas être repris.',
+  'letterMail.yes': 'Oui, envoyer',
+  'letterMail.back': 'Pas encore',
+  'letterMail.close': 'Fermer',
+  'letterMail.earlier': 'Déjà envoyés par e-mail',
+  'letterMail.retry': 'Réessayer',
+  'letterMail.remove': 'Supprimer',
+  'letterMail.removeNamed': 'Supprimer l’e-mail : {mail}',
+  'letterMail.confirmRemove':
+    'Supprimer cet e-mail de Flie ? Il reste dans la boîte de la personne qui l’a reçu : {mail}',
+  'letterMail.removed': 'Supprimé de Flie.',
+  'letterMail.state.unconfirmed':
+    'Pas de réponse du service d’e-mail. La lettre est peut-être partie, peut-être pas.',
+  'letterMail.state.sent': 'Envoyé.',
+  'letterMail.failed.unauthorized':
+    'Non envoyé : le service d’e-mail n’accepte pas la clé de cette installation.',
+  'letterMail.failed.rejected': 'Non envoyé : le service d’e-mail l’a refusé. Vérifiez l’adresse.',
+  'letterMail.failed.rate-limited':
+    'Non envoyé : le service d’e-mail demande d’attendre. Réessayez plus tard.',
+  'letterMail.failed.unavailable': 'Non envoyé : le service d’e-mail n’a pas répondu.',
+  'letterMail.error.unread': 'Flie n’a pas pu lire quels e-mails ont été envoyés.',
+  'letterMail.error.general': 'Cela n’a pas fonctionné. Réessayez.',
+  'letterMail.error.recipient': 'Indiquez une seule adresse e-mail valable.',
+  'letterMail.error.switched-off': 'L’entreprise a désactivé ceci dans les Choix de l’entreprise.',
+  'letterMail.error.mail-not-configured': 'Cette installation n’a pas de service d’e-mail.',
+  'letterMail.error.site-archived': 'Ce chantier est archivé.',
+  'letterMail.error.not-waiting': 'Cette version du devis n’attend plus de réponse.',
+  'letterMail.error.disputed': 'Le client conteste cette facture : aucun rappel ne part.',
+  'letterMail.error.nothing-open': 'Il n’y a plus rien d’ouvert sur cette facture.',
+  'letterMail.error.too-many-records': 'Cette facture n’a plus de place pour une note.',
+  'letterMail.error.too-many-mails': 'La limite de 50 lettres en 24 heures est atteinte.',
+  'letterMail.error.other-day':
+    'Cette lettre date d’un autre jour. Rechargez la page et écrivez-la à la date d’aujourd’hui.',
+  'letterMail.error.other-provider':
+    'L’installation utilise maintenant un autre service d’e-mail. Écrivez la lettre à nouveau.',
+  'choices.letterMails.title': 'Lettres par e-mail',
+  'choices.letterMails.question':
+    'Les administrateurs peuvent-ils envoyer des lettres par e-mail depuis Flie ?',
+  'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
+  'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
+  'choices.letterMails.what':
+    'L’invitation à regarder la rue, les documents sur une plainte, le rappel d’une facture et la question sur un devis. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les rappels et invitations aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+  'choices.letterMails.law':
+    'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
+  'choices.letterMails.link': 'Ouvrir les devis sans réponse',
+  'followUps.mailSubject': 'Notre devis : {title}',
 };

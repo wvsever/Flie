@@ -35,8 +35,12 @@ describe('CustomerPaymentsPage', () => {
         {
           provide: Api,
           useValue: {
-            get: () =>
-              Promise.resolve({ enabled: true, years: 7, truncated: false, invoices: [INVOICE] }),
+            get: (path: string) =>
+              Promise.resolve(
+                path === '/customer-payments'
+                  ? { enabled: true, years: 7, truncated: false, invoices: [INVOICE] }
+                  : { enabled: false, from: null, suggested: null, mails: [] },
+              ),
           },
         },
       ],

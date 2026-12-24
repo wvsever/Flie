@@ -9330,7 +9330,7 @@ export const pagesNl: PageMessages = {
   'customerPayments.disputedSince': 'Betwist sinds',
   'customerPayments.letter': 'Tekst van de herinnering',
   'customerPayments.letterHint':
-    'Kijk de tekst na en verstuur hem zelf. De termijn rekent met een brief die vandaag gepost wordt. Noteer daarna hierboven dat je de herinnering verstuurde.',
+    'Kijk de tekst na en verstuur hem zelf. De termijn rekent met een brief die vandaag gepost wordt. Noteer daarna hierboven dat je de herinnering verstuurde. Mail je ze vanuit Flie, dan wordt dat vanzelf genoteerd.',
   'customerPayments.clause': 'Schadebeding in je voorwaarden: bedrag en rente (optioneel)',
   'customerPayments.clauseHint':
     'Hebben je voorwaarden een schadebeding, dan is de eerste herinnering aan een particulier pas volledig met het bedrag dat je eist als hij niet op tijd betaalt. Ze noemt ook het werk en de vervaldag: vul aan wat ontbreekt (art. XIX.2, § 3). Art. XIX.4 beperkt het bedrag; vraag bij twijfel je adviseur. Flie bewaart niet wat je hier typt.',
@@ -9402,7 +9402,8 @@ export const pagesNl: PageMessages = {
   'followUps.save': 'Bewaren',
   'followUps.saved': 'Bewaard.',
   'followUps.message': 'Vraag aan de klant',
-  'followUps.messageHint': 'Kopieer de tekst naar een mail of bericht. Flie verstuurt niets.',
+  'followUps.messageHint':
+    'Kopieer de tekst naar een mail of bericht. Flie verstuurt niets vanzelf.',
   'followUps.none': 'Geen offertes die op antwoord wachten.',
   'followUps.stale': 'Iemand anders wijzigde dit intussen. Open het opnieuw.',
   'followUps.failed': 'Dat lukte niet. Probeer opnieuw.',
@@ -12251,4 +12252,59 @@ export const pagesNl: PageMessages = {
   'worksheet.unreadable': 'Vul in elk veld een aantal uren in, zoals 12:30 of 12,5.',
   'worksheet.source':
     'Alleen advies: op basis hiervan wordt niets geweigerd, ingediend of betaald. Een AI-lezing van de officiële teksten zoals bewaard tot 1 juni 2026; geen jurist keek ze na.',
+  'letterMail.title': 'Versturen per e-mail',
+  'letterMail.notConfigured':
+    'Deze installatie heeft geen e-maildienst, dus Flie kan deze brief niet versturen.',
+  'letterMail.write': 'Versturen per e-mail',
+  'letterMail.from': 'Vertrekt van {address}.',
+  'letterMail.to': 'E-mailadres',
+  'letterMail.subject': 'Onderwerp',
+  'letterMail.text': 'Tekst',
+  'letterMail.openPlaces': 'Vul eerst de plaatsen met puntjes in of haal ze weg.',
+  'letterMail.send': 'Versturen…',
+  'letterMail.confirm': 'Deze brief versturen naar {address}? Een e-mail kun je niet terughalen.',
+  'letterMail.yes': 'Ja, versturen',
+  'letterMail.back': 'Nog niet',
+  'letterMail.close': 'Sluiten',
+  'letterMail.earlier': 'Eerder gemaild',
+  'letterMail.retry': 'Opnieuw proberen',
+  'letterMail.remove': 'Verwijderen',
+  'letterMail.removeNamed': 'De e-mail verwijderen: {mail}',
+  'letterMail.confirmRemove':
+    'Deze e-mail uit Flie verwijderen? In de mailbox van wie hem kreeg, blijft hij staan: {mail}',
+  'letterMail.removed': 'Verwijderd uit Flie.',
+  'letterMail.state.unconfirmed':
+    'Geen antwoord van de e-maildienst. De brief is misschien wel, misschien niet verstuurd.',
+  'letterMail.state.sent': 'Verstuurd.',
+  'letterMail.failed.unauthorized':
+    'Niet verstuurd: de e-maildienst aanvaardt de sleutel van deze installatie niet.',
+  'letterMail.failed.rejected': 'Niet verstuurd: de e-maildienst weigerde hem. Kijk het adres na.',
+  'letterMail.failed.rate-limited':
+    'Niet verstuurd: de e-maildienst vraagt om te wachten. Probeer later.',
+  'letterMail.failed.unavailable': 'Niet verstuurd: de e-maildienst antwoordde niet.',
+  'letterMail.error.unread': 'Flie kon niet lezen welke e-mails verstuurd zijn.',
+  'letterMail.error.general': 'Dit lukte niet. Probeer opnieuw.',
+  'letterMail.error.recipient': 'Vul één geldig e-mailadres in.',
+  'letterMail.error.switched-off': 'Het bedrijf zette dit uit bij Bedrijfskeuzes.',
+  'letterMail.error.mail-not-configured': 'Deze installatie heeft geen e-maildienst.',
+  'letterMail.error.site-archived': 'Deze werf is gearchiveerd.',
+  'letterMail.error.not-waiting': 'Deze versie van de offerte wacht niet meer op een antwoord.',
+  'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen herinnering.',
+  'letterMail.error.nothing-open': 'Op deze factuur staat niets meer open.',
+  'letterMail.error.too-many-records': 'Op deze factuur is geen plaats meer voor een notitie.',
+  'letterMail.error.too-many-mails': 'De grens van 50 brieven in 24 uur is bereikt.',
+  'letterMail.error.other-day':
+    'Deze brief is op een andere dag geschreven. Laad de pagina opnieuw en schrijf hem met de datum van vandaag.',
+  'letterMail.error.other-provider':
+    'De installatie gebruikt nu een andere e-maildienst. Schrijf de brief opnieuw.',
+  'choices.letterMails.title': 'Brieven per e-mail',
+  'choices.letterMails.question': 'Mogen beheerders brieven mailen vanuit Flie?',
+  'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
+  'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
+  'choices.letterMails.what':
+    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur en de vraag over een offerte. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, herinneringen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+  'choices.letterMails.law':
+    'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
+  'choices.letterMails.link': 'Offertes zonder antwoord openen',
+  'followUps.mailSubject': 'Onze offerte: {title}',
 };

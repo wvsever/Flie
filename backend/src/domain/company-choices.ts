@@ -243,6 +243,8 @@ export interface CompanyChoiceValues {
   readonly workerItems: boolean;
   /** Whether a weekly e-mail says how much office work is due, as counts (BC67, ADR 0137). */
   readonly officeMail: boolean;
+  /** Whether administrators e-mail letters to customers and others from Flie (ADR 0190). */
+  readonly letterMails: boolean;
   /**
    * Whether the office records what customers paid and which reminders it sent (BC66, ADR 0133). Off
    * by default; private customers' payments are personal data, kept as many years as `paymentYears`.
@@ -459,6 +461,7 @@ export type ChoiceCard =
   | 'renovationLoans'
   | 'workerItems'
   | 'officeMail'
+  | 'letterMails'
   | 'sickPay'
   | 'partTime'
   | 'teamWork'
@@ -513,6 +516,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'renovationLoans',
   'workerItems',
   'officeMail',
+  'letterMails',
   'sickPay',
   'partTime',
   'teamWork',
@@ -619,6 +623,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   renovationLoans: false,
   workerItems: false,
   officeMail: false,
+  letterMails: false,
   sickPaySize: null,
   sickPaySizeOn: null,
   sickPayOffice: null,
@@ -688,6 +693,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     renovationLoans: null,
     workerItems: null,
     officeMail: null,
+    letterMails: null,
     sickPay: null,
     partTime: null,
     teamWork: null,
@@ -908,7 +914,7 @@ function readAddedChoices(
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
- * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, the equipment register, the
+ * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, `letterMails`, the equipment register, the
  * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, 0150 to 0152, 0167 and 0168, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -1094,6 +1100,8 @@ export function readChoiceValues(
   if (typeof workerItems !== 'boolean') return { ok: false, field: 'workerItems' };
   const officeMail = body['officeMail'] ?? current.officeMail;
   if (typeof officeMail !== 'boolean') return { ok: false, field: 'officeMail' };
+  const letterMails = body['letterMails'] ?? current.letterMails;
+  if (typeof letterMails !== 'boolean') return { ok: false, field: 'letterMails' };
   const added = readAddedChoices(body, current);
   if ('field' in added) return { ok: false, field: added.field };
   const installerNotices = body['installerNotices'] ?? current.installerNotices;
@@ -1166,6 +1174,7 @@ export function readChoiceValues(
       renovationLoans,
       workerItems,
       officeMail,
+      letterMails,
       ...added.values,
       installerNotices,
       installerNoticeYears,
@@ -1244,6 +1253,7 @@ export function changedCards(
   if (before.renovationLoans !== after.renovationLoans) changed.push('renovationLoans');
   if (before.workerItems !== after.workerItems) changed.push('workerItems');
   if (before.officeMail !== after.officeMail) changed.push('officeMail');
+  if (before.letterMails !== after.letterMails) changed.push('letterMails');
   const differs = (...fields: readonly Field[]): boolean =>
     fields.some((field) => before[field] !== after[field]);
   if (differs('sickPaySize', 'sickPaySizeOn', 'sickPayOffice', 'sickPayOfficeUrl', 'sickPaySender'))
