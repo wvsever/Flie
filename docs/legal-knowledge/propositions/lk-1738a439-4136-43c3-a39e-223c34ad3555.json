@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1738a439-4136-43c3-a39e-223c34ad3555",
   "kind": "threshold",
-  "title": "Walloon government decree of 16 December 2020 on signalling works, art. 21, § 1, fourth to eighth paragraphs: a physical barrier is mandatory at the central reservation where a motorway carries two-way traffic, and over 100 m on either side; temporary barriers reach at least level T3 of NBN EN 1317-2, and level H2 upstream and downstream of works of more than 7 days, and their ends facing traffic may not be left free",
+  "title": "Walloon government decree of 16 December 2020 on signalling works, art. 21, § 1, fourth to eighth paragraphs, and art. 26: for category 1 works that strongly hinder traffic, a physical barrier is mandatory at the central reservation where a motorway carries two-way traffic, and over 100 m on either side; temporary barriers used at these works reach at least level T3 of NBN EN 1317-2, and level H2 upstream and downstream of works of more than 7 days, and their ends facing traffic may not be left free",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -135,6 +135,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor inrichtingen die langer zijn dan een kilometer wordt elke kilometer een kantelbeveiliging geïnstalleerd."
+    },
+    {
+      "id": "e14",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-f646fb03753ac6d9fda60492",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De zijdelingse signalisatie van werken van 1e categorie op een autosnelweg die het verkeer sterk hinderen, wordt uitgevoerd hetzij:"
+    },
+    {
+      "id": "e15",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-9f0564062b04625a8c7e15c3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 26. De in de artikelen 21 tot 23 bedoelde zijdelingse signalisatie is van toepassing op werken van 1e categorie op de andere openbare wegen die het verkeer sterk hinderen."
     }
   ],
   "actor": {
@@ -147,8 +167,12 @@
   },
   "conditions": [
     {
-      "text": "Applies where two-way traffic is set up on one carriageway.",
-      "evidenceIds": ["e5"]
+      "text": "The article concerns the side signalling of category 1 works that strongly hinder traffic on a motorway; art. 26 applies it to such works on the other public roads. Other works are not covered by this record.",
+      "evidenceIds": ["e14", "e15"]
+    },
+    {
+      "text": "The barrier is mandatory where two-way traffic is set up on one carriageway; the levels and the rule on the ends apply to the temporary barriers used at these works, whether or not they are mandatory.",
+      "evidenceIds": ["e5", "e1", "e3", "e4"]
     },
     {
       "text": "The barrier runs along the whole two-way section where at least two lanes are kept in each direction.",
@@ -196,6 +220,7 @@
     "The article was amended by the Walloon government decree of 6 June 2024, in force 28 November 2024 according to the Justel note; that decree is not archived and the earlier wording was not compared.",
     "The authorisation of the 2007 decree, art. 10, § 2, may add signs or adapt the speed limit; it was not possible to read any individual authorisation or municipal rule.",
     "LR5 improvement 2026-12-24: the table by duration and position and the one-kilometre rule added; the earlier title suggested that T3 is always enough.",
+    "LR5 improvement 2026-12-24: the scope (category 1 works that strongly hinder traffic, arts. 21 and 26) was added, and the two-way-traffic condition now concerns only the mandatory barrier.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "legalValidity": {
