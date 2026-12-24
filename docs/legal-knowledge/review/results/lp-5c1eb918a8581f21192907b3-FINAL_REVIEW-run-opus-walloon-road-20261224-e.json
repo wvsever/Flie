@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5c1eb918a8581f21192907b3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-walloon-road-20261224-e",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ad9904970296e356c01620332ae2a6420dccfc2",
+  "startedAt": "2026-12-24T18:38:59Z",
+  "completedAt": "2026-12-24T18:40:04Z",
+  "assigned": [
+    "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be",
+    "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be",
+      "inputSha256": "5df86ec58f7b6cbe115ed86708f216a4cdb2ba204bc8e0a418fe27f5a79a06de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4113d48b9b397997514ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5215386e08d8b3f5dca046e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5c15fea1221fd771bef5dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f004dccb03670c2ec929bfe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-01a22645-431c-489b-84c2-1437b1cba919": "a04d4153225ffdd9679cfe030b56d3c691ddd52b44cbb8ee37281b20bb7165f7"
+      },
+      "unreadSources": [
+        "Moniteur belge of 18 June 2009, p. 42597 (original text of the decree)",
+        "Amending decrees of 28 November 2013, 21 December 2016, 30 November 2017, 21 June 2018 and 17 December 2020 (only the Wallex consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5df86ec58f7b6cbe115ed86708f216a4cdb2ba204bc8e0a418fe27f5a79a06de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that acts as pilot coordinator for coordinated works on a Walloon road or watercourse receives the list or acknowledgement and plans from it; the duty itself is on the manager.",
+        "blind": true
+      },
+      "notes": "Read with arts. 1, 16 to 24 and 52 of the decree and arts. 8, 9 and 11 of the regulation of 20 March 2015. The two outcomes are alternatives within one period of one actor, so no split is needed. The request for opinions from other managers (art. 21, second paragraph, and art. 22) is a separate step and is not claimed. Not triggered: a simplified file under art. 17, or works exempt from authorisation under art. 19."
+    },
+    {
+      "propositionId": "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+      "inputSha256": "74a35d20a3c2ff972cf22162a9b920197b5956a79d248cfa542f7e7f4228647e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two duties of two actors with different triggers and periods: the manager notifies the decision within thirty days of the acknowledgement or of the end of the art. 22 periods, and the pilot coordinator sends a registered reminder within seven days after that period expires. The second duty, with the deemed refusal that follows it, is the one a construction company may have to carry out itself. The protocol asks for one main actor, trigger and consequence per record, and the record gives no reason for keeping them together.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the manager notifies the decision within thirty days, with the school-holiday extension of paragraph 3 (e1, e4, e5); and (b) if no decision is notified in that period, the pilot coordinator sends the manager a registered letter within seven days asking for the decision within fifteen days of receipt, and without an answer the authorisation is deemed refused (e2, e3, e5), DEPENDS_ON (a). Keep the dependency on the art. 21 record at (a).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The title and action apply the periods to every authorisation. Art. 17 leaves, for a simplified file (no coordination required, or no positive answer to the coordination request), both the handling of the file and the arrangements for notifying the decision of art. 23 to a regulation. Art. 24 governs that same notification and starts from the acknowledgement of art. 21, whose period is tied to the common file. The archived regulation of 20 March 2015 (arts. 9 and 11) gives only the content of the simplified file and of the decision, no period. Whether the thirty days and the deemed refusal apply to a simplified file is therefore not settled by the archived texts. The limitation mentions only the unknown sender of the reminder and so suggests that the rest applies. The art. 21 record already states the corresponding limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace the first limitation, in both successor records, by: 'Art. 17 leaves the handling of a simplified file (a site without coordination) and the notification of the decision on it to a regulation; the archived regulation of 20 March 2015 gives no period. Whether the periods and the deemed refusal of art. 24 apply to such a file is not settled here. For the reminder the article names only the pilot coordinator.' Do not state the opposite, that art. 24 is excluded, as a fact.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Paragraph 3 extends 'le délai visé au § 1er' (singular), while paragraph 1 contains periods of thirty, seven and fifteen days. The title attaches the extension to the thirty days, which is the natural reading, but the exception says only 'the period' and no limitation records that this is a reading. The title says 'in the school holidays', while the text requires that the period starts or ends in the school-holiday months, which the decree does not define.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Exception: 'The thirty-day period is fifteen days longer when it starts or ends in the school-holiday months.' Title: 'extended by fifteen days when that period starts or ends in the school-holiday months'. Add the limitation: 'Paragraph 3 speaks of the period of paragraph 1 in the singular; it is read here as the thirty-day period. The decree does not define the school-holiday months.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2dea38022a6c79513532be44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cad1700d1f0ebf47248893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d5df10078e56ca83bd12b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d19aa3ae462c528f8a594f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13679b2f331635db0ae9e18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be": "5df86ec58f7b6cbe115ed86708f216a4cdb2ba204bc8e0a418fe27f5a79a06de"
+      },
+      "unreadSources": [
+        "Moniteur belge of 18 June 2009, p. 42597 (original text of the decree)",
+        "Amending decrees of 28 November 2013, 21 December 2016, 30 November 2017, 21 June 2018 and 17 December 2020 (only the Wallex consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "74a35d20a3c2ff972cf22162a9b920197b5956a79d248cfa542f7e7f4228647e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that acts as pilot coordinator for works on a Walloon road or watercourse has to send the reminder and must not treat silence as an authorisation.",
+        "blind": true
+      },
+      "notes": "The thirty, seven and fifteen days, their starting points, the deemed refusal and the entry into force on 1 April 2018 match the archived text. Read with arts. 16 to 23, 25, 26 and 52 and the regulation of 20 March 2015. Not triggered: works exempt from authorisation under art. 19, or a decision notified in time."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 24.4,
+      "detail": "run once by the orchestrator at 0ad9904970296e356c01620332ae2a6420dccfc2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.3,
+      "detail": "run once by the orchestrator at 0ad9904970296e356c01620332ae2a6420dccfc2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 9
+  }
+}
