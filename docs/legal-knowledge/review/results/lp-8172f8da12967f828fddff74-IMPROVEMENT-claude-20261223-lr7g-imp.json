@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8172f8da12967f828fddff74",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "0427e0f3ba18044fcd77215c9537a8a3541df57a",
+  "startedAt": "2026-12-23T23:59:17Z",
+  "completedAt": "2026-12-23T23:59:17Z",
+  "assigned": ["lk-20cffc52-5887-45ff-84c7-ec9fce35f550"],
+  "items": [
+    {
+      "propositionId": "lk-20cffc52-5887-45ff-84c7-ec9fce35f550",
+      "inputSha256": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+      "outputSha256": "afe1b786c71de1e49cdcbc9ddd607150f3f6d804fe3a06699a9d5c247ba840fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "No sourced start date was recorded, so default search does not show the record.",
+          "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+          "resolutionEvidence": [
+            "p-b5b30a3430e48f925edb56d3",
+            "p-4ebbb5d030129a22cc5405a5",
+            "p-39fcd8bccb18fe1c8f5a7e0f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5b30a3430e48f925edb56d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ebbb5d030129a22cc5405a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-06288dba-362c-4678-beff-aa1a79063af2 and validate.history fr-0ea6c9ce-a0e2-4e53-a663-5a5b1ab0521e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Dates were derived by script from the entry-into-force notes and clauses of the archived texts and read through by the improver. Each date needs one independent review."
+}
