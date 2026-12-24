@@ -32,9 +32,10 @@ import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { PhotoStore } from './photo-ports';
-import type { ObjectStore, StoredObject } from './ports';
+import type { ObjectStore } from './ports';
 import { addRecord, administrator, updateRecord, type Recorded, type RecordStore } from './records';
 import { fail, ok, type Result } from './result';
+import type { PhotoSealer } from './sealed-photos';
 import { NO_RECORD_KEY, UnreadableRecord } from './sealed-records';
 import { today, type SiteDeps } from './sites';
 
@@ -89,6 +90,8 @@ export interface InspectionVisitDeps extends SiteDeps, Pick<CompanyChoicesDeps, 
   /** For the storage budget shared with the other photos. */
   readonly photos: PhotoStore;
   readonly objects: ObjectStore;
+  /** Null without the installation's key: then no photo is stored or read. */
+  readonly photoSealer: PhotoSealer | null;
   readonly sha256Hex: (bytes: Uint8Array) => Promise<string>;
 }
 
@@ -363,7 +366,7 @@ const photoView = ({ id, visitId, lineId }: VisitPhoto): VisitPhotoView => ({
 /**
  * An administrator adds a photo to a line or, without one, of a paper; a supervisor only to a
  * repair at the own site. Reserved first and marked stored once the object is written; a repeat
- * completes or replays.
+ * completes or replays. The photo is encrypted before it is written.
  */
 export async function uploadVisitPhoto(
   deps: InspectionVisitDeps,
@@ -391,6 +394,8 @@ export async function uploadVisitPhoto(
     if (!allowed.ok) return allowed;
     ({ userId } = allowed.value.actor);
   }
+  const { photoSealer } = deps;
+  if (photoSealer === null) return noKey;
   if (!UUID.test(photoId)) return notFound;
   if (bytes.byteLength === 0 || bytes.byteLength > PHOTO_MAX_BYTES)
     return fail({ kind: 'invalid', field: 'body', reason: 'size' });
@@ -400,7 +405,8 @@ export async function uploadVisitPhoto(
 
   const sha256 = await deps.sha256Hex(bytes);
   const write = async (photo: VisitPhoto, replayed: boolean): Promise<PhotoOutcome> => {
-    await deps.objects.put(photo.objectKey, bytes, { contentType: photo.contentType });
+    const sealed = await photoSealer.seal(photo.id, bytes);
+    await deps.objects.put(photo.objectKey, sealed, { contentType: 'application/octet-stream' });
     await store.markPhotoStored(photo, userId, nowIn(deps));
     return ok({ photo: photoView(photo), replayed });
   };
@@ -439,7 +445,7 @@ export async function readVisitPhoto(
   actor: Actor | null,
   visitId: string,
   photoId: string,
-): Promise<Result<{ readonly photo: VisitPhoto; readonly object: StoredObject }>> {
+): Promise<Result<{ readonly photo: VisitPhoto; readonly bytes: Uint8Array }>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   const photo = UUID.test(photoId) ? await deps.inspectionVisits.getPhoto(photoId) : null;
   if (!hasPermission(actor.role, 'sites:manage')) {
@@ -447,8 +453,13 @@ export async function readVisitPhoto(
     if (!allowed.ok) return allowed;
   }
   if (photo?.visitId !== visitId || photo.state !== 'stored') return notFound;
+  if (deps.photoSealer === null) return noKey;
   const object = await deps.objects.get(photo.objectKey);
-  return object === null ? notFound : ok({ photo, object });
+  if (object === null) return notFound;
+  const sealed = new Uint8Array(await new Response(object.body).arrayBuffer());
+  const bytes = await deps.photoSealer.open(photo.id, sealed);
+  if (bytes === null) throw new UnreadableRecord();
+  return ok({ photo, bytes });
 }
 
 export async function removeVisitPhoto(

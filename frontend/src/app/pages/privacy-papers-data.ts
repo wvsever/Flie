@@ -828,9 +828,9 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Visits by an inspector',
     },
     data: {
-      nl: 'Het bezoek, wat gevraagd is, brieven aan het bedrijf en hun dagen, een stakingsbevel, foto’s van herstellingen; geen namen van werknemers gevraagd; de tekst versleuteld bewaard',
-      fr: 'La visite, ce qui est demandé, lettres à l’entreprise et leurs jours, un ordre d’arrêt, photos de réparations ; aucun nom de travailleur demandé ; texte conservé chiffré',
-      en: 'The visit, what was asked, letters to the company and their days, a stop order, photos of repairs; no workers’ names are asked; the text is stored encrypted',
+      nl: 'Het bezoek, wat gevraagd is, brieven aan het bedrijf en hun dagen, een bevel om het werk stil te leggen, foto’s van herstellingen; geen namen van werknemers gevraagd; tekst en foto’s versleuteld bewaard',
+      fr: 'La visite, ce qui est demandé, lettres à l’entreprise et leurs jours, un ordre d’arrêter le travail, photos de réparations ; aucun nom de travailleur demandé ; texte et photos conservés chiffrés',
+      en: 'The visit, what was asked, letters to the company and their days, a stop order, photos of repairs; no workers’ names are asked; text and photos are stored encrypted',
     },
     purpose: {
       nl: 'Een inspectie op tijd beantwoorden en gebreken herstellen',

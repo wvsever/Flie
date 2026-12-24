@@ -10014,7 +10014,7 @@ export const pagesNl: PageMessages = {
     'Wil je bijhouden wat een inspecteur vroeg, de brieven en een stakingsbevel?',
   'choices.inspectionVisits.on': 'Ja, versleuteld',
   'choices.inspectionVisits.what':
-    'Het bezoek, wat je moet opsturen of herstellen, brieven aan het bedrijf en hun dagen, een stakingsbevel. Versleuteld bewaard; foto’s blijven in de private opslag. Geen namen van werknemers en geen inbreuk in woorden. Een werfleider ziet alleen wat op de eigen werf te herstellen is.',
+    'Het bezoek, wat je moet opsturen of herstellen, brieven aan het bedrijf en hun dagen, een stakingsbevel. Tekst en foto’s worden versleuteld bewaard. Geen namen van werknemers en geen inbreuk in woorden. Een werfleider ziet alleen wat op de eigen werf te herstellen is.',
   'choices.inspectionVisits.law':
     'Gegevens over inbreuken vragen extra zorg (AVG, art. 10; wet van 30 juli 2018, art. 10). Leg eerst met je adviseur de grond, de toegang en de jaren vast.',
   'choices.inspectionVisits.link': 'Open de bezoeken',
@@ -10207,7 +10207,7 @@ export const pagesNl: PageMessages = {
   'visitsBy.photo': 'Foto {number}',
   'visitsBy.addPhoto': 'Foto van het papier toevoegen',
   'visitsBy.photoPrivacy':
-    'Vermijd gezichten en namen op een foto. Foto’s zijn privé, maar niet versleuteld.',
+    'Vermijd gezichten en namen op een foto. Foto’s zijn privé en worden versleuteld bewaard.',
   'visitsBy.confirmRemove':
     'Het bezoek aan {name} met de foto’s verwijderen? Dit kan niet ongedaan gemaakt worden.',
   'visitsBy.confirmPhoto': 'Deze foto verwijderen?',
@@ -10222,4 +10222,6 @@ export const pagesNl: PageMessages = {
   'records.error.notLifted': 'Noteer eerst wanneer de stopzetting is opgeheven.',
   'officeReminder.inspection': 'Inspectie: iets moet klaar zijn tegen {day}',
   'officeReminder.inspectionPassed': 'Inspectie: iets moest klaar zijn tegen {day}',
+  'visitsBy.confirmOpen':
+    'Er loopt nog een laatste dag: {day}. Het bezoek aan {name} met de foto’s toch verwijderen? Dit kan niet ongedaan gemaakt worden.',
 };

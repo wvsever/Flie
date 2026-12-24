@@ -9855,7 +9855,7 @@ export const pagesEn = {
     'Do you want to keep what an inspector asked, the letters and a stop order?',
   'choices.inspectionVisits.on': 'Yes, encrypted',
   'choices.inspectionVisits.what':
-    'The visit, what to send or repair, letters to the company and their days, a stop order. Stored encrypted; photos stay in the private storage. No names of workers and no offence in words. A supervisor sees only what to repair at the own site.',
+    'The visit, what to send or repair, letters to the company and their days, a stop order. Text and photos are stored encrypted. No names of workers and no offence in words. A supervisor sees only what to repair at the own site.',
   'choices.inspectionVisits.law':
     'Data about offences need extra care (GDPR, art. 10; Act of 30 July 2018, art. 10). Agree the ground, the access and the years with your adviser first.',
   'choices.inspectionVisits.link': 'Open the visits',
@@ -10045,7 +10045,7 @@ export const pagesEn = {
   'visitsBy.photo': 'Photo {number}',
   'visitsBy.addPhoto': 'Add a photo of the paper',
   'visitsBy.photoPrivacy':
-    'Avoid faces and names on a photo. Photos are private, but not encrypted.',
+    'Avoid faces and names on a photo. Photos are private and stored encrypted.',
   'visitsBy.confirmRemove': 'Remove the visit to {name} with its photos? This cannot be undone.',
   'visitsBy.confirmPhoto': 'Remove this photo?',
   'visitsBy.law':
@@ -10059,4 +10059,6 @@ export const pagesEn = {
   'records.error.notLifted': 'First note when the order to stop the work was lifted.',
   'officeReminder.inspection': 'Inspection: something is due by {day}',
   'officeReminder.inspectionPassed': 'Inspection: something was due by {day}',
+  'visitsBy.confirmOpen':
+    'A last day is still open: {day}. Remove the visit to {name} with its photos anyway? This cannot be undone.',
 } as const;

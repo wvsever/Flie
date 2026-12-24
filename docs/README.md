@@ -146,6 +146,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Quotation follow-up decision | [docs/adr/0134-quotation-follow-up.md](adr/0134-quotation-follow-up.md) |
 | Supplier invoices to pay decision | [docs/adr/0135-supplier-invoices-to-pay.md](adr/0135-supplier-invoices-to-pay.md) |
 | Bankruptcy claim files decision | [docs/adr/0136-bankruptcy-claim-files.md](adr/0136-bankruptcy-claim-files.md) |
+| Advance on a public contract decision | [docs/adr/0157-public-contract-advance.md](adr/0157-public-contract-advance.md) |
+| Claims on a payment decision | [docs/adr/0158-claims-on-a-payment.md](adr/0158-claims-on-a-payment.md) |
+| Visits by an inspectorate decision | [docs/adr/0159-inspection-visits.md](adr/0159-inspection-visits.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

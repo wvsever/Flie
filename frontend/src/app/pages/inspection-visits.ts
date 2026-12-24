@@ -18,6 +18,7 @@ import { resizeForUpload } from '../shared/photo-resize';
 import { localToday } from '../shared/today';
 import { InspectionVisitForm } from './inspection-visit-form';
 import {
+  openLetterDay,
   visitState,
   type InspectionVisit,
   type InspectionVisitFields,
@@ -408,7 +409,12 @@ export class InspectionVisitsPage implements OnInit {
   }
 
   protected remove(visit: InspectionVisit): void {
-    if (!window.confirm(this.i18n.t('visitsBy.confirmRemove', { name: visit.siteLabel }))) return;
+    const open = openLetterDay(visit, this.today());
+    const question = this.i18n.t(
+      open === null ? 'visitsBy.confirmRemove' : 'visitsBy.confirmOpen',
+      { name: visit.siteLabel, day: open === null ? '' : this.i18n.formatLocalDate(open) },
+    );
+    if (!window.confirm(question)) return;
     void this.run.do(
       () => this.api.send('DELETE', `/inspection-visits/${visit.id}`),
       'records.removed',

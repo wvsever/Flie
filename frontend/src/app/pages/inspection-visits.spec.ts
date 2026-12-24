@@ -7,6 +7,7 @@ import { settle } from '../testing/settle';
 import {
   confirmBy,
   dueState,
+  openLetterDay,
   visitState,
   workingDaysAfter,
   type InspectionVisit,
@@ -86,6 +87,11 @@ describe('inspection visit rules (BC92)', () => {
     expect(visitState({ ...VISIT, lines: [], letters: [FINE] }, '2027-03-02')).toBe('open');
     expect(visitState({ ...VISIT, lines: [], letters: [FINE] }, '2027-03-03')).toBe('overdue');
     expect(visitState({ ...VISIT, stop: STOP }, '2027-01-12')).toBe('stopped');
+    const fined = { ...VISIT, letters: [FINE] };
+    expect(openLetterDay(fined, '2027-03-02')).toBe('2027-03-02');
+    expect(openLetterDay(fined, '2027-03-03')).toBeNull();
+    const sent = { ...FINE, answeredOn: '2027-02-10' };
+    expect(openLetterDay({ ...VISIT, letters: [sent] }, '2027-02-11')).toBeNull();
     expect(visitState({ ...VISIT, lines: [] }, '2027-01-12')).toBe('done');
   });
 });

@@ -9441,7 +9441,7 @@ paths:
     get:
       operationId: getInspectionVisitPhoto
       summary: A photo's bytes (administrators; a supervisor for an open repair at the own site).
-      description: Served with Cache-Control private, no-store and nosniff.
+      description: Stored encrypted (ADR 0159). Served with Cache-Control private, no-store and nosniff.
       responses:
         '200':
           description: The image.
@@ -9451,6 +9451,7 @@ paths:
             image/png: { schema: { type: string, format: binary } }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
     put:
       operationId: putInspectionVisitPhoto
       summary: Upload a photo of a line, or of a paper, under the work-order photo rules (ADR 0010).

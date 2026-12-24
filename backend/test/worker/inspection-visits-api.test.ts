@@ -235,7 +235,19 @@ describe('visits by an inspectorate', () => {
     expect(await repairs()).toEqual([{ ...open, doneOn: today, photoIds: [PHOTO] }]);
     const picture = `/inspection-visits/${VISIT}/photos/${PHOTO}`;
     const read = await send('GET', picture, undefined, supervisor);
+    expect(read.headers.get('content-type')).toBe('image/jpeg');
     expect(new Uint8Array(await read.arrayBuffer())).toEqual(jpeg());
+    // The bucket holds it encrypted, and nothing opens it without the key.
+    const row = await env.DB.prepare('SELECT object_key FROM inspection_visit_photos').first<{
+      object_key: string;
+    }>();
+    const kept = await env.FILES.get(row?.object_key ?? '');
+    const raw = new Uint8Array((await kept?.arrayBuffer()) ?? new ArrayBuffer(0));
+    expect(raw.byteLength).toBe(64 + 1 + 12 + 16);
+    expect(Array.from(raw).join()).not.toContain('1,1,1,1,1,1');
+    expect((await send('GET', picture, undefined, admin, {})).status).toBe(503);
+    const wrong = { OFFICIAL_ID_KEY: btoa('k'.repeat(32)) };
+    expect((await send('GET', picture, undefined, admin, wrong)).status).toBe(503);
 
     // Another site, and everything the office keeps, does not exist for them.
     const yard = `/worksites/${YARD}/inspection-repairs`;

@@ -283,6 +283,7 @@ import { D1FollowUpStore } from './adapters/d1-follow-up-store';
 import * as paymentHolds from '../application/payment-holds';
 import { D1PaymentHoldStore } from './adapters/d1-payment-hold-store';
 import * as inspectionVisits from '../application/inspection-visits';
+import { photoSealer } from './adapters/photo-cipher';
 import { D1InspectionVisitStore } from './adapters/d1-inspection-visit-store';
 import { recordSealer } from './adapters/record-cipher';
 import * as bankruptcyFiles from '../application/bankruptcy-files';
@@ -649,7 +650,7 @@ function photoResponse(
   context: Context,
   contentType: string,
   sizeBytes: number,
-  body: ReadableStream<Uint8Array>,
+  body: ReadableStream<Uint8Array> | Uint8Array,
 ): Response {
   return new Response(body, {
     headers: {
@@ -3148,7 +3149,7 @@ async function paymentHoldDeps(c: Context): Promise<paymentHolds.PaymentHoldDeps
 
 async function inspectionVisitDeps(c: Context): Promise<inspectionVisits.InspectionVisitDeps> {
   const visitStore = new D1InspectionVisitStore(c.env.DB, await recordSealer(c.env));
-  return { ...c.sites, inspectionVisits: visitStore };
+  return { ...c.sites, inspectionVisits: visitStore, photoSealer: await photoSealer(c.env) };
 }
 
 /** Visits by an inspectorate (BC92, ADR 0159): administrators, and repairs for a supervisor. */
@@ -3194,8 +3195,8 @@ const INSPECTION_VISIT_HANDLERS = {
       c.params['photoId'] ?? '',
     );
     if (!result.ok) return respond(c, result, () => null);
-    const { photo, object } = result.value;
-    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+    const { photo, bytes } = result.value;
+    return photoResponse(c, photo.contentType, bytes.byteLength, bytes);
   },
   'inspectionVisitPhoto.put': async (c) => {
     const upload = await photoUpload(c);

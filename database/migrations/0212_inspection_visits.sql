@@ -19,7 +19,9 @@ CREATE INDEX inspection_visits_site ON inspection_visits (worksite_id);
 CREATE INDEX inspection_visits_closed ON inspection_visits (closed_on);
 
 -- Photos of a repair or of the paper follow the work-order photo rules (ADR 0010) and count in the
--- same storage budget, but stay as long as their visit. They are private and not encrypted.
+-- same storage budget, but stay as long as their visit. Each is encrypted before it is
+-- written to the bucket, since it can show a person or the paper of an order; size_bytes and sha256
+-- are those of the photo itself.
 CREATE TABLE inspection_visit_photos (
   id TEXT PRIMARY KEY,
   visit_id TEXT NOT NULL REFERENCES inspection_visits (id),

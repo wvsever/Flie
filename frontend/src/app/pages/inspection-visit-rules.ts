@@ -109,6 +109,18 @@ export function dueState(
   return line.dueOn < today ? 'overdue' : 'day';
 }
 
+/** The first last day for a defence, an appeal or a payment that is not over yet, if any. */
+export function openLetterDay(visit: InspectionVisit, today: string): string | null {
+  const days = visit.letters.flatMap((letter) => [
+    letter.answeredOn === null ? letter.defenceBy : null,
+    letter.answeredOn === null && letter.paidOn === null ? letter.appealBy : null,
+    letter.paidOn === null ? letter.payBy : null,
+    letter.answeredOn === null && letter.paidOn === null ? letter.dueOn : null,
+  ]);
+  const order = visit.stop?.liftedOn === null ? visit.stopAppealBy : null;
+  return [...days, order].filter((day) => day !== null && day >= today).sort()[0] ?? null;
+}
+
 export type VisitState = 'closed' | 'stopped' | 'overdue' | 'open' | 'done';
 export function visitState(visit: InspectionVisit, today: string): VisitState {
   if (visit.closedOn !== null) return 'closed';

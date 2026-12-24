@@ -211,7 +211,8 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM team_work_members t WHERE t.worker_id = w.id))`;
-const SITE_REFERENCED = `(
+/* In two groups: one row of OR lines this long passes the depth of 100 that D1 allows. */
+const SITE_REFERENCED = `((
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worksite_id = s.id)
@@ -247,9 +248,9 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM condition_rounds t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM site_access_notices t WHERE t.worksite_id = s.id)
   -- Ground findings (BC27) go with their work order, which keeps the site already.
-  OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)) OR (
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.
-  OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
+  EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
   -- An earlier rejection may name another site than its receipt does now (ADR 0037 amendment).
   OR EXISTS (SELECT 1 FROM expense_receipt_rejections t WHERE t.worksite_id = s.id)
   -- Purchase requests and orders (BC13) keep their site until their own period removes them.
@@ -269,7 +270,7 @@ const SITE_REFERENCED = `(
     WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0)
   OR EXISTS (SELECT 1 FROM schedule_revision_parts p
     WHERE p.revision_number >= (SELECT max(number) - 1 FROM schedule_revisions)
-      AND instr(p.shifts, s.id) > 0))`;
+      AND instr(p.shifts, s.id) > 0)))`;
 /** Days of team work before a date that have no member left. */
 const EMPTY_TEAM_DAYS = `SELECT d.id FROM team_work_days d WHERE d.work_date < ?1
   AND NOT EXISTS (SELECT 1 FROM team_work_members m WHERE m.team_work_id = d.id)`;

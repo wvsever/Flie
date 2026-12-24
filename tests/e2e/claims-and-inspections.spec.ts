@@ -135,8 +135,9 @@ test('the office works out the advance on a public contract', async ({ page }) =
   await page.getByLabel('Length in months').fill('18');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('status').first()).toContainText('Saved.');
+  // The project has no contract value yet, so Flie says what is missing instead of guessing.
   await expect(page.getByRole('region', { name: 'Is an advance due?' })).toContainText(
-    'An advance is due by the Act.',
+    'Missing: the contract value',
   );
   await expect(page.getByRole('article')).toContainText('Town (synthetic)');
   await expectNoAxeViolations(page);

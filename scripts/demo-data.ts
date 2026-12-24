@@ -1531,6 +1531,20 @@ async function publicContract(): Promise<void> {
     provisionalOn: null,
     finalOn: null,
   });
+  // The advance of a small company on eighteen months of work (BC81, ADR 0157): asked and received.
+  await api('admin', 'PUT', `/projects/${project}/public-advance`, {
+    version: 0,
+    authorityKind: 'public',
+    procedure: 'published',
+    excludedKind: false,
+    durationTenths: 180,
+    documentsBasisPoints: null,
+    vat: '21',
+    ownSetOff: false,
+    askedOn: addDays(today, -110),
+    receivedOn: addDays(today, -80),
+    receivedCents: 3_226_667,
+  });
   const received = { projectId: project, version: 0, suspendedDays: 0 };
   const [paid, open] = [randomUUID(), randomUUID()];
   await api('admin', 'PUT', `/public-claims/${paid}`, {
@@ -3063,6 +3077,8 @@ async function companyChoices(): Promise<{
     regionalWalloonWaste: true,
     regionalFinds: true,
     regionalEnergyPapers: true,
+    // The size the advance on a public contract follows (BC81, ADR 0157); unknown at first.
+    companySize: 'small',
     // The refund page (BC50), part-time work (BC55) and team work on site (BC51); all empty or off
     // in a new installation (ADRs 0123 to 0125).
     sickPaySize: 'below-20',

@@ -10112,7 +10112,7 @@ export const pagesFr: PageMessages = {
     'Voulez-vous suivre ce qu’un inspecteur a demandé, les lettres et un ordre d’arrêt ?',
   'choices.inspectionVisits.on': 'Oui, chiffré',
   'choices.inspectionVisits.what':
-    'La visite, ce qu’il faut envoyer ou réparer, les lettres à l’entreprise et leurs jours, un ordre d’arrêt. Conservé chiffré ; les photos restent dans le stockage privé. Ni noms de travailleurs ni infraction en toutes lettres. Un chef de chantier ne voit que ce qui est à réparer sur son chantier.',
+    'La visite, ce qu’il faut envoyer ou réparer, les lettres à l’entreprise et leurs jours, un ordre d’arrêt. Texte et photos sont conservés chiffrés. Ni noms de travailleurs ni infraction en toutes lettres. Un chef de chantier ne voit que ce qui est à réparer sur son chantier.',
   'choices.inspectionVisits.law':
     'Les données relatives aux infractions exigent une attention particulière (RGPD, art. 10 ; loi du 30 juillet 2018, art. 10). Fixez d’abord avec votre conseiller la base, l’accès et la durée.',
   'choices.inspectionVisits.link': 'Ouvrir les visites',
@@ -10307,7 +10307,7 @@ export const pagesFr: PageMessages = {
   'visitsBy.photo': 'Photo {number}',
   'visitsBy.addPhoto': 'Ajouter une photo du papier',
   'visitsBy.photoPrivacy':
-    'Évitez les visages et les noms sur une photo. Les photos sont privées, mais pas chiffrées.',
+    'Évitez les visages et les noms sur une photo. Les photos sont privées et conservées chiffrées.',
   'visitsBy.confirmRemove': 'Supprimer la visite de {name} et ses photos ? C’est irréversible.',
   'visitsBy.confirmPhoto': 'Supprimer cette photo ?',
   'visitsBy.law':
@@ -10321,4 +10321,6 @@ export const pagesFr: PageMessages = {
   'records.error.notLifted': 'Notez d’abord quand l’arrêt des travaux a été levé.',
   'officeReminder.inspection': 'Inspection : une échéance le {day}',
   'officeReminder.inspectionPassed': 'Inspection : une échéance est passée le {day}',
+  'visitsBy.confirmOpen':
+    'Un dernier jour est encore ouvert : {day}. Supprimer quand même la visite de {name} et ses photos ? C’est irréversible.',
 };
