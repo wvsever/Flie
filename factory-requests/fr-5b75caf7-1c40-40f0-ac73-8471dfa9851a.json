@@ -1,0 +1,959 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5b75caf7-1c40-40f0-ac73-8471dfa9851a",
+  "sessionId": "claude-20261224-fr16",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1635,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-11a9685b766a8ea6f1bead4a",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-fr16"
+      },
+      "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+      "startedAt": "2026-12-24T07:41:31Z",
+      "completedAt": "2026-12-24T07:48:44Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+          "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+        }
+      ],
+      "assigned": [
+        "lk-26809330-af43-4a4c-b272-767107832885",
+        "lk-293147fe-0140-4e15-a59b-0b1cadbc3ef6",
+        "lk-2d59dacc-316d-43b8-8aa5-df50206d408b",
+        "lk-40423d4c-9992-40cc-b2ca-c46e00cc2277",
+        "lk-430d450d-63c6-4e58-9715-1b398f8f9153",
+        "lk-505b76f4-eb0b-42fc-83c2-148af3a5acf6",
+        "lk-5c5e4f08-f7a9-4553-bc96-6b40fe19682f",
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75",
+        "lk-62477b7a-ac87-437d-ba62-9c869c834b7e",
+        "lk-8f74b0b6-b6c4-45a6-ab58-fbf306989d1b",
+        "lk-b3026116-c061-444b-84a1-b66763b364d5",
+        "lk-cdfcdcda-2342-4dff-979c-70e4b6a7f125",
+        "lk-fb285b2c-3574-4bed-a872-14eec54696c1",
+        "lk-ffb708ce-fe48-483e-b9d1-c824323f996f"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-26809330-af43-4a4c-b272-767107832885",
+          "inputSha256": "f945bab6949620fd8241251a44cea269d36e1ca685e8955acba1e590f3ea1c72",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor text gives VEKA the power for expertise files only. That is right for ground 1 (third paragraph), but the fifth paragraph (ground 2) lets VEKA apply the estimate for 'een productie-installatie' whose data the network operator supplies under art. 6.1.9, without limiting it to expertise files. Art. 6.1.9, § 2 lets the network operator report to VEKA in standard files too.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Actor: for ground 1 the network operator (standard files) or VEKA (expertise files); for ground 2 VEKA, whatever the type of file.",
+              "rootCause": "MISREAD_TEXT",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title summarises ground 2 as 'the metering is not impartial'. The text concerns the partiality of the operator that supplies the data and also covers every case in which the certificate holder supplies the data directly to VEKA, whether partial or not. The conditions state this correctly.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Title: '... or the operator supplying the data is not impartial, or the certificate holder supplies the data itself, ...'",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-90dfdb131f812d849c0c7bc2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e23a406631f1739405a0ee7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2390aefe683dad093559bc8c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bda6599e6e61399f0d633584",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62ba0e626f5e7bac1944ca34",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d54157b112d0dc647eec92f4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "Checked against the whole of art. 6.1.3/2 in both versions, art. 6.1.9 and the definitions. Formula and factors 4, 1 and 0.5 are correct. Negative case: a 300 kW wind turbine commissioned in 2025 is excluded; a 300 kW one commissioned in 2026 is not.",
+          "dependencyDigests": {
+            "lk-2d59dacc-316d-43b8-8aa5-df50206d408b": "733aff4cb3701500432c06ee8a7e93550444e075e6e68cbb88ff47f7df89a429"
+          },
+          "attestation": {
+            "propositionSha256": "f945bab6949620fd8241251a44cea269d36e1ca685e8955acba1e590f3ea1c72",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-293147fe-0140-4e15-a59b-0b1cadbc3ef6",
+          "inputSha256": "f37fb2bd76301565cdd169341e38293abddce8cdc832afd888f02f61ef394070",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3e5e2bf23a491936487cd332",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-374f6cc4ad1defdd99195159",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1de5fa48c4eec2ea16d5d680",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-825cb6ff052f0bb67672f56b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dda0a1446e55b24081bdce2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8c6cbadcf78e14c89a474212",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73e8e46e11c177dc7d3e54b6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "Boundary 200 kW, one year from the report, receipt, fallback to the application date and the two-year limit are correct. Negative case: a solar installation of 50 kW follows the fourth paragraph.",
+          "attestation": {
+            "propositionSha256": "f37fb2bd76301565cdd169341e38293abddce8cdc832afd888f02f61ef394070",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-2d59dacc-316d-43b8-8aa5-df50206d408b",
+          "inputSha256": "733aff4cb3701500432c06ee8a7e93550444e075e6e68cbb88ff47f7df89a429",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-90dfdb131f812d849c0c7bc2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e780fc308fad666b0da5cca4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e23a406631f1739405a0ee7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2390aefe683dad093559bc8c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45ebfb52dac74f3e4ba5991a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cddfc91c6c86e121c0db5633",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d54157b112d0dc647eec92f4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "All seven paragraphs read and compared with the version to 2026. Negative case: an installation of 390 kW commissioned in 2024 is excluded; exactly 400 kW is not.",
+          "attestation": {
+            "propositionSha256": "733aff4cb3701500432c06ee8a7e93550444e075e6e68cbb88ff47f7df89a429",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-40423d4c-9992-40cc-b2ca-c46e00cc2277",
+          "inputSha256": "749a0187ab9f737a5108349a23f179270bbd089bbf07fba55cdff3eee2ce7993",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2ccf0f2c11504991d30384d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2264b0a8f9bcc7887243e3cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b0ecf220fce6f2e52390380",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60e95df92bd870a64fb4c941",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-89cc54a119fd4c59eeeedd30",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06f4d578e3d588ce1f8c0c03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06a986db7a9d962551d406e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "Both periods and the appeal period are correct. Negative case: a combined certificate application follows art. 6.1.2, not this paragraph.",
+          "attestation": {
+            "propositionSha256": "749a0187ab9f737a5108349a23f179270bbd089bbf07fba55cdff3eee2ce7993",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-430d450d-63c6-4e58-9715-1b398f8f9153",
+          "inputSha256": "f0e8f08c6b74010fef8f0efc246842e4de1e762e2f5de4c5db13ef3961e48e10",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/3",
+              "explanation": "The record names VEKA as registrar for renewable heat and cold and states an eligibility threshold, but only the one for electricity (more than 10 kW, art. 6.2/3.10). Art. 6.2/3.16, § 1 (Codex version 1424855, from 7 June 2021) says that installations generating heat or cold from a renewable source qualify for guarantees of origin only with a nominal thermal power of 300 kW or more. Neither the conditions nor the limitations mention it, so an owner of, for example, a 100 kW renewable heat installation is told to file an application that cannot succeed.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a condition: 'An installation generating heat or cold from a renewable source qualifies only with a nominal thermal power of 300 kW or more (art. 6.2/3.16, § 1)', with a quote from passage p-06f4d578e3d588ce1f8c0c03: 'Installaties die warmte of koude opwekken uit een hernieuwbare energiebron komen alleen in aanmerking voor de toekenning van garanties van oorsprong als ze een nominaal thermisch vermogen van 300 kW of meer hebben.'",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e11",
+                "e15"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fd036a002dc25f85d10f86db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-540e0d6393a737e5f0f406c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2264b0a8f9bcc7887243e3cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b0ecf220fce6f2e52390380",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-457de11212980c75a50da413",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-89cc54a119fd4c59eeeedd30",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-06f4d578e3d588ce1f8c0c03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-28ef6e411f6d3d5f86a1011c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-60e95df92bd870a64fb4c941",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states.",
+            "Model forms of the production registrars and OVAM (not archived); effect: the documents the forms ask for are unknown."
+          ],
+          "notes": "Contents of the file are complete and correct; only the heat and cold threshold is missing.",
+          "dependencyDigests": {
+            "lk-5b0ecf22-0fce-4f2e-a239-0380d4e5f6a7": "03b6a67bcc9af1f91e67ba0f8c27f977231d388b4021b0bcd16347dad49a5b48"
+          }
+        },
+        {
+          "propositionId": "lk-505b76f4-eb0b-42fc-83c2-148af3a5acf6",
+          "inputSha256": "1bf134885cd012bd56410d80eca297866da64de913572140fee5113398b05bbd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6f9939da64e95115f261b736",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8f633f162ebc2d7d6ae10c35",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd036a002dc25f85d10f86db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b0ecf220fce6f2e52390380",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2264b0a8f9bcc7887243e3cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-457de11212980c75a50da413",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80daba76da2b568ac35fdec2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3e5e2bf23a491936487cd332",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "The derogation, its boundary and the absence of a fallback are read correctly. Negative case: a 250 kW installation follows art. 6.2/3.5.",
+          "attestation": {
+            "propositionSha256": "1bf134885cd012bd56410d80eca297866da64de913572140fee5113398b05bbd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5c5e4f08-f7a9-4553-bc96-6b40fe19682f",
+          "inputSha256": "7cc047d93f5d97a5e79613828cb7ce1342166975afec0ac8e75cd54a59f59f5d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "The record covers both the version to 31 December 2026 and the version from 1 January 2027, but depends only on lk-62477b7a-ac87-437d-ba62-9c869c834b7e, the award rule that ends on 31 December 2026. From 2027 the reported periods are those of lk-2d59dacc-316d-43b8-8aa5-df50206d408b, which is only mentioned in the limitations.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add DEPENDS_ON lk-2d59dacc-316d-43b8-8aa5-df50206d408b with evidence e5 and e6.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6ed129b25d42fd3032830cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90dfdb131f812d849c0c7bc2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-891ed3edc4e3fb3cafc42768",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bda6599e6e61399f0d633584",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "Both versions compared; thresholds and reporting period correct. Negative case: a standard (solar) file has no report under this paragraph.",
+          "dependencyDigests": {
+            "lk-62477b7a-ac87-437d-ba62-9c869c834b7e": "4005b441c07bc613f61f36a7222d7d44f6b05a691d04e305f8b751ab8116156e"
+          },
+          "attestation": {
+            "propositionSha256": "7cc047d93f5d97a5e79613828cb7ce1342166975afec0ac8e75cd54a59f59f5d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Duty of the grid operator, not of a construction company; the record says so. It matters only for a company that owns an installation in an expertise file.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-617c5a95-e480-4251-a691-d0cf1f90ff75",
+          "inputSha256": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The record lists the conditions and exclusions of arts. 7.4.1 to 7.4.3 and gives biomass above 300 kWth as its main example, but omits art. 7.4.2, § 1, twelfth paragraph (version from 20 July 2026): for biomass projects support is granted only if the biomass used meets the sustainability criteria of art. 6.1.16, § 1/1 to § 1/10. This applies to every biomass project, also above 1 MWth, where the four linked records on installations of 300 kWth to 1 MWth do not apply. The limitations do not mention the omission.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a condition with a quote from passage p-3ec77b9b75785b49446d8701: 'De steun wordt in geval van projecten met biomassa alleen toegekend als de biomassa die in de installatie wordt gebruikt, voldoet aan de duurzaamheidscriteria, vermeld in artikel 6.1.16, § 1/1 tot en met § 1/10.'",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The duty of art. 7.4.2, § 2 to equip the installation with meters that permanently measure the useful green heat, used residual heat or transported heat, and the limit of one application per installation per call (art. 7.4.1, § 3), are neither stated nor listed as left out.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name both in the limitations as conditions that are not restated.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e23"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-73e7b55c3a718991135bcb3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1fa2eb22347a7cbad616ec55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-44bdbc86c199ac6dd5693ae1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab2b0e34da3ebb44e6484acf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0b569ef6c80341f0b276a9de",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-974534895b6a2ab570e698d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a546f225990619ec7dfc4e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be174fea3a41d39f414581e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c698927b6a683a18b47eb8f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e352485538108b0c28858893",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c55b435e55e9b3072164e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-750a400ee87af92494dc31b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-19944b368dc21bf0493f05d2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d84a7bb7426075f8018c92e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-45ed40b516554c3a2e3e9314",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce4b2e41040c208f05563fbb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4c1b17f3920475d6ff06b0f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states.",
+            "General Block Exemption Regulation (EU) No 651/2014, arts. 1-12, 38, 41 and 46 (not read; the record says so); effect: eligibility under it stays unknown.",
+            "Ministerial call decisions and rules on eligible technologies and costs (not archived); effect: whether a call is open is unknown."
+          ],
+          "notes": "All other conditions and exclusions agree with arts. 7.4.1 to 7.4.3, the definitions and art. 67 of the decree of 29 May 2026."
+        },
+        {
+          "propositionId": "lk-62477b7a-ac87-437d-ba62-9c869c834b7e",
+          "inputSha256": "4005b441c07bc613f61f36a7222d7d44f6b05a691d04e305f8b751ab8116156e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-974534895b6a2ab570e698d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ef28a7bf54b006eec38006f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6ed129b25d42fd3032830cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90dfdb131f812d849c0c7bc2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-891ed3edc4e3fb3cafc42768",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d54157b112d0dc647eec92f4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "All four paragraphs read. Negative case: five consecutive hours of negative prices, or an installation of 499 kW, does not trigger the rule.",
+          "attestation": {
+            "propositionSha256": "4005b441c07bc613f61f36a7222d7d44f6b05a691d04e305f8b751ab8116156e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-8f74b0b6-b6c4-45a6-ab58-fbf306989d1b",
+          "inputSha256": "d742964931b26a2301eab5089f8d1325e1c31e081178a61914fe1402bb5123c5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The limitation says that the start date from which new solar projects lose certificates was not established. The archived Codex copy has a publisher's note ('Commentaar') on version 1526506 of art. 6.2/1.2: the first paragraph, as amended by art. 3 of the Government decree of 2 May 2025, applies for the first time to new projects with a start date from 1 January 2026 (art. 16 of that decree). So the date of the list without a solar category is recorded, although the amending decree itself is not archived. Art. 6.2/1.7, § 1 (project-specific categories, version from 20 May 2025) names no solar category either.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say: according to the publisher's note the amended list applies to new projects with a start date from 1 January 2026; art. 6.2/1.7 names no solar category either; the decree of 2 May 2025 is not archived, so the deleted wording is not verified.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e5e2bf23a491936487cd332",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-825cb6ff052f0bb67672f56b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-374f6cc4ad1defdd99195159",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1de5fa48c4eec2ea16d5d680",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-df06c31563050a9c97aa46ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9308ba908fd21305a20a4a3e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states.",
+            "Government decree of 2 May 2025 (not archived); effect: the solar category deleted from art. 6.2/1.2 is not verified."
+          ],
+          "notes": "Two start points and the 10 kW inverter boundary are correct. Negative case: a wind turbine follows the third paragraph.",
+          "dependencyDigests": {
+            "lk-293147fe-0140-4e15-a59b-0b1cadbc3ef6": "f37fb2bd76301565cdd169341e38293abddce8cdc832afd888f02f61ef394070",
+            "lk-cdfcdcda-2342-4dff-979c-70e4b6a7f125": "a82407e4d010713f21df752eecab519bef7f02a5cba64f3bfe11c0601f948d5f"
+          },
+          "attestation": {
+            "propositionSha256": "d742964931b26a2301eab5089f8d1325e1c31e081178a61914fe1402bb5123c5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b3026116-c061-444b-84a1-b66763b364d5",
+          "inputSha256": "a71166fe419bf76d45a2ce0ff2a2e42a1ce409709d0b9d6840fcbd19df7789f4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6f9939da64e95115f261b736",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8f633f162ebc2d7d6ae10c35",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd036a002dc25f85d10f86db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b0ecf220fce6f2e52390380",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2264b0a8f9bcc7887243e3cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-457de11212980c75a50da413",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3e5e2bf23a491936487cd332",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfd81941c1d947bf39ad8a2a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "Correct; the open point on the reference in art. 6.2/3.9 to the third paragraph is shown as open. Negative case: a combined certificate application.",
+          "attestation": {
+            "propositionSha256": "a71166fe419bf76d45a2ce0ff2a2e42a1ce409709d0b9d6840fcbd19df7789f4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-cdfcdcda-2342-4dff-979c-70e4b6a7f125",
+          "inputSha256": "a82407e4d010713f21df752eecab519bef7f02a5cba64f3bfe11c0601f948d5f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3e5e2bf23a491936487cd332",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dda0a1446e55b24081bdce2d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bb1975b01d992c64b96452a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-374f6cc4ad1defdd99195159",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1de5fa48c4eec2ea16d5d680",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-825cb6ff052f0bb67672f56b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c6cbadcf78e14c89a474212",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "The limit to installations above 200 kW other than solar follows from the rest of the third paragraph, the fourth paragraph and art. 6.1.4, § 1 and § 3. Negative case: a 150 kW biogas installation.",
+          "dependencyDigests": {
+            "lk-59a17a7d-5a42-47c1-a152-b150c669aa3e": "9bccad758564fa8c26cced6bbf6eab2893dceccf9285cd19d23af0677d4f16e2"
+          },
+          "attestation": {
+            "propositionSha256": "a82407e4d010713f21df752eecab519bef7f02a5cba64f3bfe11c0601f948d5f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-fb285b2c-3574-4bed-a872-14eec54696c1",
+          "inputSha256": "62268a308304291052e65c273b21dde94a0faee353cafdc69b675605f03321ff",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "explanation": "Art. 7.6.4, § 3, 1° sets two conditions for the first 30%: a) the applicant asks for payment of the instalment, and b) 30% of the investment has been carried out. The record gives only b).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add 'and the applicant asks for payment'.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e12",
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-df53b8c1acd97f139a5681ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-03ce4666a49d29792e47c1ce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-748597dc7674d9b6163404bf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-759878b865dc8db7c23eb41e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ab20cb64e178140d6501f0e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bcf7a13431b684978a53163f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6b14946d87ca6856d7e5e7d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c1fb54c628cdb674adb4f28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9527490786ed7c1d1e5804b6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states.",
+            "General Block Exemption Regulation (EU) No 651/2014, arts. 1-12 and 41 (not read; the record says so); effect: eligibility under it stays unknown.",
+            "Ministerial call decisions and rules on renewed installations (not archived)."
+          ],
+          "notes": "Fifth paragraph and the mismatched cross-references checked against art. 7.6.3. Negative case: a building invoice dated before the decision in principle excludes support for that project.",
+          "dependencyDigests": {
+            "lk-bcf7a134-31b6-4497-aa53-163fd4e5f6a7": "b7bc48dd9a35a129b1c288cf26ed46968eb9eac53ef12e940405db872150db2c"
+          },
+          "attestation": {
+            "propositionSha256": "62268a308304291052e65c273b21dde94a0faee353cafdc69b675605f03321ff",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to the applicant for biomethane support; it affects a building contractor only through the date on which works can be ordered, as the record says.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-ffb708ce-fe48-483e-b9d1-c824323f996f",
+          "inputSha256": "b68e2ccfe7b84bbf84c8ab7f5236c60d4be6a29197b0835a7c3fb53cba690909",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a06a986db7a9d962551d406e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-540e0d6393a737e5f0f406c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd036a002dc25f85d10f86db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b0ecf220fce6f2e52390380",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ccf0f2c11504991d30384d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-374f6cc4ad1defdd99195159",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publication and the amending decrees behind the article version (not archived); effect: start dates are the publisher's dates and earlier wordings and transition rules are unknown, as the record states."
+          ],
+          "notes": "Period, form, reasons and lapse are correct. Negative case: a complete file goes straight to the decision under § 5.",
+          "dependencyDigests": {
+            "lk-430d450d-63c6-4e58-9715-1b398f8f9153": "f0e8f08c6b74010fef8f0efc246842e4de1e762e2f5de4c5db13ef3961e48e10"
+          },
+          "attestation": {
+            "propositionSha256": "b68e2ccfe7b84bbf84c8ab7f5236c60d4be6a29197b0835a7c3fb53cba690909",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The article applies to the owner or applicant of an installation in the Flemish Region, which can be a construction company for its own installation; the record says it does not address the installer.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 12.6,
+          "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 5.2,
+          "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+        }
+      ]
+    }
+  },
+  "baseCommit": "aaad9489cb23323323a0edfc5d46c90da4b4a775",
+  "createdAt": "2026-12-24T07:48:45Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
