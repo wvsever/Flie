@@ -75,7 +75,7 @@ export class FormField {
   readonly name = input.required<string>();
   readonly label = input.required<string>();
   readonly value = input.required<string>();
-  readonly kind = input<'text' | 'date' | 'number' | 'area' | 'select'>('text');
+  readonly kind = input<'text' | 'date' | 'time' | 'number' | 'area' | 'select'>('text');
   readonly options = input<readonly FieldOption[]>([]);
   readonly hint = input('');
   readonly required = input(false);

@@ -646,7 +646,10 @@ export async function removeSignLog(
 // Pumping (BC88)
 
 export type ReadingFields = PumpingReading & { readonly jobId: string };
-export type SiteJob = ShownRecord<PumpingJob> & { readonly siteLabel: string };
+export type SiteJob = ShownRecord<PumpingJob> & {
+  readonly siteLabel: string;
+  readonly region: SiteRegion | null;
+};
 export interface PumpingStores {
   readonly jobs: LogStore<PumpingJob>;
   readonly readings: LogStore<ReadingFields>;

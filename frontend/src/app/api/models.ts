@@ -237,6 +237,7 @@ export type SafetyKind =
   | 'crane'
   | 'first-aid'
   | 'diisocyanate-training'
+  | 'road-signs'
   | 'other';
 /** The level a diisocyanate training's certificate names (BC49, ADR 0114). */
 export type TrainingLevel = 'general' | 'intermediate' | 'advanced';

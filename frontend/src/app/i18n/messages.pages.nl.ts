@@ -9887,4 +9887,288 @@ export const pagesNl: PageMessages = {
   'choices.apprentices.law':
     'De arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Flie waarschuwt alleen en houdt niets tegen.',
   'choices.apprentices.link': 'Open de leerlingen en jonge werknemers',
+  'siteLog.onSite': 'Wat over deze werf wordt bijgehouden',
+  'siteLog.offline':
+    'Geen signaal. Je ziet wat deze telefoon bewaarde; wat je toevoegt, wordt later één keer verstuurd.',
+  'siteLog.refused': 'Niet geregistreerd: {reason}',
+  'siteLog.confirmRemove': 'Dit verwijderen? Dit kan niet ongedaan worden gemaakt.',
+  'siteLog.time': 'Uur, indien bekend',
+  'siteLog.error.photos': 'Hier passen hoogstens vijf foto’s.',
+  'pollution.title': 'Verontreiniging op de werf',
+  'pollution.hint':
+    'Een brandstof- of olielek, of slechte grond bij het graven: wat er gebeurde en wie is ingelicht. Stop eerst het lek. Flie verwittigt niemand in jouw plaats.',
+  'pollution.add': 'Verontreiniging noteren',
+  'pollution.change': 'Aanpassen wat genoteerd is',
+  'pollution.cause': 'Wat er gebeurde',
+  'pollution.cause.caused': 'Veroorzaakt door ons werk',
+  'pollution.cause.found': 'Gevonden in de grond',
+  'pollution.day': 'Dag',
+  'pollution.place': 'Plaats op de werf',
+  'pollution.placeHint': 'Bijvoorbeeld: achter de loods, naast de graafmachine.',
+  'pollution.product': 'Product, indien bekend',
+  'pollution.litres': 'Ongeveer hoeveel liter',
+  'pollution.about': 'ongeveer {litres} liter',
+  'pollution.measures': 'Eerste maatregelen',
+  'pollution.decision': 'Beslissing van de overheid ontvangen op',
+  'pollution.decisionHint': 'In Vlaanderen duurt de sanering daarna hoogstens 180 dagen.',
+  'pollution.told': 'Wie is ingelicht',
+  'pollution.toldNobody': 'Nog niemand genoteerd.',
+  'pollution.tellAdd': 'Noteren wie is ingelicht',
+  'pollution.party': 'Wie',
+  'pollution.party.authority': 'Overheid',
+  'pollution.party.client': 'Opdrachtgever',
+  'pollution.party.operator': 'Exploitant of eigenaar van de grond',
+  'pollution.party.insurer': 'Verzekeraar',
+  'pollution.party.soil-expert': 'Bodemdeskundige',
+  'pollution.party.other': 'Iemand anders',
+  'pollution.whom': 'Organisatie',
+  'pollution.whomHint': 'Bijvoorbeeld de gemeente. Een naam van een persoon is niet nodig.',
+  'pollution.toldOn': 'Ingelicht op',
+  'pollution.how': 'Hoe',
+  'pollution.how.phone': 'Telefonisch',
+  'pollution.how.email': 'Per e-mail',
+  'pollution.how.in-person': 'Persoonlijk',
+  'pollution.how.form': 'Met een officieel formulier',
+  'pollution.how.other': 'Op een andere manier',
+  'pollution.tell.flanders.caused':
+    'Vlaanderen: de exploitant, gebruiker of eigenaar van de grond meldt het meteen aan de overheid. Dat is de burgemeester, of OVAM voor grond van een gemeente, een inrichting van klasse 1 of een lopend bodemonderzoek. Spreek met de opdrachtgever af wie meldt.',
+  'pollution.tell.flanders.found':
+    'Vlaanderen: licht de opdrachtgever in en spreek af wie de gemeente of OVAM vraagt wat nodig is.',
+  'pollution.tell.brussels.caused':
+    'Brussel: wie het veroorzaakte, meldt het zo snel mogelijk aan Leefmilieu Brussel.',
+  'pollution.tell.brussels.found': 'Brussel: licht de eigenaar of exploitant van de grond in.',
+  'pollution.tell.wallonia.caused':
+    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Vraag wie de overheid belt.',
+  'pollution.tell.wallonia.found':
+    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in.',
+  'pollution.reportBy':
+    'Vlaanderen: meld meteen, wacht niet op deze dag. {date} is dag 30, de laatste dag voor de korte procedure.',
+  'pollution.askAuthority':
+    'Vlaanderen: dag 30 was {date} en er is nog geen overheid genoteerd als ingelicht. Meld het nu en vraag de overheid welke procedure geldt.',
+  'pollution.cleanBy':
+    'Vlaanderen: dag 180 na de beslissing, voor de sanering in de korte procedure, is {date}.',
+  'pollution.paper': 'Feiten op één blad',
+  'pollution.paperTitle': 'Verontreiniging op de werf: de feiten',
+  'pollution.none': 'Geen verontreiniging genoteerd op deze werf.',
+  'pollution.law':
+    'Bronnen: Vlaams Bodemdecreet van 27 oktober 2006 (schadegevallen), Brusselse ordonnantie van 5 maart 2009, art. 4, Waals besluit van 5 juli 2018, art. 28. Flie beslist niet of iets gemeld moet worden. Geen specialist heeft deze lezing nagekeken.',
+  'signs.title': 'Signalisatie rond ons werk',
+  'signs.hint':
+    'Wie verantwoordelijk is voor de signalisatie, de controlerondes en de oproepen. Flie vraagt geen locatie en zegt nooit dat de signalisatie in orde is met de regels.',
+  'signs.error.noPermit':
+    'Dit is voor een werf met een vergunning op de openbare weg. Noteer die eerst op de werfpagina.',
+  'signs.error.noKey':
+    'Deze installatie heeft geen sleutel om persoonsgegevens te versleutelen, dus hier kan niets genoteerd worden. Vraag het aan wie Flie installeerde.',
+  'signs.round': 'Controleronde',
+  'signs.madeToday': 'Vandaag is een ronde genoteerd.',
+  'signs.noneToday': 'Vandaag nog geen ronde genoteerd.',
+  'signs.noPermitToday': 'Geen vergunning geldt vandaag, dus er wordt geen ronde gevraagd.',
+  'signs.reason': 'Waarom',
+  'signs.reason.daily': 'Dagelijkse ronde',
+  'signs.reason.weather': 'Na slecht weer',
+  'signs.reason.weekend': 'Voor het weekend',
+  'signs.remark': 'Opmerking',
+  'signs.remarkHint': 'Schrijf wat niet in orde was en wat je deed. Geen namen van personen.',
+  'signs.inOrder': 'In orde',
+  'signs.notInOrder': 'Niet in orde',
+  'signs.law.daily':
+    'Wallonië: de wet vraagt elke dag een controle van de signalisatie, en na slecht weer (besluit van 16 december 2020, art. 4). Een schriftelijk verslag vraagt ze niet.',
+  'signs.law.decree':
+    'Buiten Wallonië: de signalisatie blijft proper en op haar plaats tijdens de hele duur van de werken, en wat buiten de uren niet nodig is, wordt afgedekt of weggenomen (ministerieel besluit van 7 mei 1999). Flie vond geen regel over een dagelijkse controle.',
+  'signs.law.after-code':
+    'Buiten Wallonië: het verkeersreglement achter het besluit van 7 mei 1999 eindigde op 1 juni 2027. Vraag de wegbeheerder welke regels nu gelden.',
+  'signs.law.ghent':
+    'In Gent, voor infrastructuurwerken: een naam en nummer dag en nacht bereikbaar, en herstel binnen 1 uur als de veiligheid in gevaar is, anders binnen 24 uur (reglement van 2021, art. 21). Lees je vergunning voor andere gemeenten.',
+  'signs.contacts': 'Wie verantwoordelijk is voor de signalisatie',
+  'signs.noContact': 'Nog niemand genoteerd.',
+  'signs.worker': 'Een van onze werknemers',
+  'signs.outside': 'Iemand van buiten het bedrijf',
+  'signs.name': 'Naam',
+  'signs.phone': 'Telefoonnummer',
+  'signs.phoneHint': 'Een werknummer, bereikbaar zolang de signalisatie er staat.',
+  'signs.firm': 'Signalisatiebedrijf',
+  'signs.addContact': 'Deze persoon toevoegen',
+  'signs.rounds': 'Controlerondes',
+  'signs.noRounds': 'Nog geen rondes genoteerd.',
+  'signs.calls': 'Oproepen over de signalisatie',
+  'signs.noCalls': 'Geen oproepen genoteerd.',
+  'signs.addCall': 'Deze oproep noteren',
+  'signs.call.received': 'Oproep ontvangen',
+  'signs.call.onSite': 'Iemand ter plaatse',
+  'signs.call.repaired': 'Hersteld',
+  'signs.caller': 'Wie belde',
+  'signs.caller.police': 'Politie',
+  'signs.caller.city': 'Gemeente of wegbeheerder',
+  'signs.caller.client': 'Opdrachtgever',
+  'signs.caller.other': 'Iemand anders',
+  'signs.callRemark': 'Waarover het ging',
+  'signs.callRemarkHint': 'Geen namen van personen.',
+  'signs.sheet': 'Blad om af te drukken',
+  'signs.sheetHint': 'Alleen dagen met een vergunning. Een dag zonder ronde blijft leeg.',
+  'signs.sheetTitle': 'Signalisatie rond het werk: controlerondes',
+  'signs.day': 'Dag',
+  'signs.keep': 'Hoe lang dit bewaard blijft',
+  'signs.keepText':
+    'Namen, nummers, rondes en oproepen worden versleuteld bewaard en na {years} jaar gewist, of vroeger als iemand ze verwijdert. Foto’s zijn niet versleuteld: zet er geen mensen op.',
+  'signs.removeAll': 'Alles over de signalisatie van deze werf verwijderen',
+  'pumping.title': 'Grondwater bemalen',
+  'pumping.hint':
+    'De melding, de pompen, waar het water naartoe gaat en de meterstanden. Flie berekent geen heffing en dient niets in.',
+  'pumping.otherRegion':
+    'Dit zijn de Vlaamse regels. Flie las de Brusselse en Waalse regels over bemaling niet: vraag het aan het gewest.',
+  'pumping.regionUnknown':
+    'Het gewest van deze werf is niet genoteerd. Het advies hieronder gaat over Vlaanderen.',
+  'pumping.yearLink': 'Volumes per jaar op alle werven',
+  'pumping.readings': 'Meterstanden',
+  'pumping.noReadings': 'Nog geen meterstanden.',
+  'pumping.lower':
+    'Deze stand is lager dan de vorige. Klopt dat, of is de meter vervangen? Geef de nieuwe meter dan een eigen nummer.',
+  'pumping.meter': 'Meternummer',
+  'pumping.meterHint': 'Een nieuwe meter krijgt een eigen nummer.',
+  'pumping.readOn': 'Afgelezen op',
+  'pumping.volume': 'Stand in m³',
+  'pumping.addReading': 'Meterstand toevoegen',
+  'pumping.none': 'Geen bemaling genoteerd op deze werf.',
+  'pumping.add': 'Bemaling noteren',
+  'pumping.change': 'Bemaling aanpassen',
+  'pumping.formHint': 'Laat leeg wat je nog niet weet.',
+  'pumping.label': 'Naam, zoals de kelder',
+  'pumping.reference': 'Kenmerk van de melding of vergunning',
+  'pumping.holder': 'Houder',
+  'pumping.driller': 'Boorbedrijf',
+  'pumping.capacity': 'Capaciteit van alle pompen samen, m³ per uur',
+  'pumping.capacityHint': 'De hoogste capaciteit op de plaatjes van de pompen.',
+  'pumping.perHour': '{volume} m³ per uur',
+  'pumping.route': 'Waar het water naartoe gaat',
+  'pumping.route.sewer-plant': 'Openbare riolering naar een zuiveringsinstallatie',
+  'pumping.route.sewer': 'Openbare riolering, andere of niet bekend',
+  'pumping.route.surface': 'Gracht of waterloop',
+  'pumping.route.soil': 'Terug in de bodem',
+  'pumping.route.reuse': 'Hergebruikt',
+  'pumping.route.other': 'Ergens anders',
+  'pumping.consentReference': 'Kenmerk van de toelating om te lozen',
+  'pumping.acknowledgedOn': 'Akte of vergunning van',
+  'pumping.startedOn': 'Bemaling gestart op',
+  'pumping.stoppedOn': 'Bemaling gestopt op',
+  'pumping.consentOn': 'Toelating om te lozen gegeven op',
+  'pumping.asked.today':
+    'Vandaag geen meterstand. Op elk van de eerste vijf werkdagen na de start wordt er een gevraagd.',
+  'pumping.asked.week':
+    'Deze week geen meterstand. Na de eerste vijf werkdagen wordt er elke week een gevraagd.',
+  'pumping.firstDays': 'Lees de meter af op {days}, daarna elke week.',
+  'pumping.outsideRhythm':
+    'Akte van voor 1 juli 2025 en gestart uiterlijk op 31 december 2026: dit ritme van meterstanden geldt niet. Lees de voorwaarden van je vergunning.',
+  'pumping.consentMissing':
+    'Meer dan 10 m³ per uur in een riolering met zuiveringsinstallatie: alleen met de uitdrukkelijke toelating van de exploitant van die installatie. Er is er geen genoteerd.',
+  'pumping.consentOf': 'Toelating om te lozen van {date}, kenmerk {reference}.',
+  'pumping.return':
+    'Meer dan 10 m³ per uur in de openbare riolering: mogelijk moet er voor 15 maart van het volgende jaar een aangifte bij de Vlaamse Milieumaatschappij. Ga na wie die indient.',
+  'pumping.law':
+    'Bronnen: VLAREM II, art. 5.53.6.1.2 en 5.53.6.1.3, en het decreet integraal waterbeleid, art. 4.2.1.1.6 en 4.2.4.1. Geen specialist heeft deze lezing nagekeken.',
+  'pumping.error.number': 'Typ een getal in m³, zoals 12,5.',
+  'pumping.yearTitle': 'Opgepompt grondwater per jaar',
+  'pumping.yearHint':
+    'Volume per bemaling en waar het water naartoe ging, berekend uit de meterstanden.',
+  'pumping.year': 'Kalenderjaar',
+  'pumping.yearNone': 'Geen bemaling genoteerd in dit jaar.',
+  'pumping.yearEndMissing':
+    'De meterstand op het einde van het jaar ontbreekt. Het volume rond nieuwjaar kan niet gesplitst worden en telt niet mee.',
+  'pumping.single':
+    'Een meter met één stand meet nog niets. Voeg de stand bij het begin en op het einde toe.',
+  'pumping.returnBefore':
+    'Mogelijk moet er voor {date} een aangifte gebeuren. Ga na wie die indient.',
+  'pumping.returnChecked': 'Iemand heeft de aangifte voor dit jaar nagekeken.',
+  'pumping.markChecked': 'Aangifte nagekeken: {site}, {job}',
+  'facilities.title': 'Toiletten, wasplaats, refter en eerste hulp',
+  'facilities.hint':
+    'Wat de sector-cao vraagt voor de mensen die samen gepland zijn, en wie ervoor zorgt. Plannen blijft mogelijk, wat er ook ontbreekt.',
+  'facilities.numbers': 'De aantallen',
+  'facilities.otherCommittee':
+    'Je arbeiders vallen niet onder paritair comité 124. Het koninklijk besluit van 25 januari 2001 vraagt toiletten, wasplaatsen en een plaats om te eten, zonder aantallen. Kijk in de cao van je eigen sector.',
+  'facilities.committeeUnknown':
+    'Deze aantallen gelden voor paritair comité 124. Je comité is nog niet genoteerd.',
+  'facilities.notCounted': 'Niet geteld: vanaf vandaag is niemand op deze werf gepland.',
+  'facilities.from': 'Vanaf',
+  'facilities.people': 'Mensen samen',
+  'facilities.canteenArea': 'Oppervlakte refter',
+  'facilities.othersMissing':
+    'Mensen van andere bedrijven zijn nog niet geteld. Vul hun aantal hieronder in.',
+  'facilities.small':
+    'Met 5 mensen of minder, of bij zeer korte werken, kan een andere regeling: vraag het eerst aan de arbeidsarts. Tot dan blijven de aantallen.',
+  'facilities.urinals': 'Toiletten mogen urinoirs vervangen.',
+  'facilities.washbasins': 'Eén wastafel per 4 toiletten of urinoirs (art. 27).',
+  'facilities.chemical': 'Chemische toiletten: één per 10 mensen (art. 31).',
+  'facilities.showersFor': 'Douches zijn geteld omdat je antwoordde dat het werk ze nodig maakt.',
+  'facilities.showersUnknown':
+    'Douches worden alleen gevraagd voor het werk dat art. 24 opsomt. Antwoord hieronder.',
+  'facilities.moving':
+    'Op een verplaatsbare werf mag een kleine gecombineerde unit, maar toiletten en douches blijven verplicht (art. 30bis).',
+  'facilities.law':
+    'Bronnen: cao van 10 maart 2016 van paritair comité 124 (art. 3, 17, 23, 24, 27, 30 en 31), gewijzigd op 9 november 2017, en het koninklijk besluit van 25 januari 2001. Geen specialist heeft deze lezing nagekeken.',
+  'facilities.who': 'Wie zorgt waarvoor',
+  'facilities.copy': 'Overnemen van {site}',
+  'facilities.others': 'Mensen van andere bedrijven die er tegelijk zijn',
+  'facilities.othersHint': 'Laat leeg zolang niemand ze telde.',
+  'facilities.showerWork': 'Zijn er douches nodig voor dit werk?',
+  'facilities.showerWorkHint': 'Art. 24 van de cao somt de soorten werk op.',
+  'facilities.item.toilets': 'Toiletten',
+  'facilities.item.urinals': 'Urinoirs',
+  'facilities.item.taps': 'Kranen',
+  'facilities.item.showers': 'Douches',
+  'facilities.item.canteen': 'Refter',
+  'facilities.item.firstAid': 'Eerste hulp',
+  'facilities.by': 'Wie zorgt ervoor',
+  'facilities.by.nobody': 'Nog niet afgesproken',
+  'facilities.by.own': 'Ons bedrijf',
+  'facilities.by.main-contractor': 'Hoofdaannemer',
+  'facilities.by.subcontractor': 'Onderaannemer',
+  'facilities.by.client': 'Opdrachtgever',
+  'facilities.by.other': 'Iemand anders',
+  'facilities.kept': 'Waar de schriftelijke afspraak bewaard wordt',
+  'facilities.firstAidNote':
+    'Als niemand van de geplande mensen een geldig attest eerste hulp heeft, vraagt de startcontrole wie eerste hulp geeft. Een ander bedrijf hier aanduiden is een antwoord.',
+  'facilities.paper': 'Afspraak met een onderaannemer',
+  'facilities.paperHint':
+    'Druk af en laat beiden tekenen. Flie bewaart de naam die je hier typt niet.',
+  'facilities.subcontractor': 'Naam van de onderaannemer',
+  'facilities.doc.title': 'Afspraak over de voorzieningen op de werf',
+  'facilities.doc.site': 'Werf: {site}',
+  'facilities.doc.main': 'Aannemer: {name}',
+  'facilities.doc.sub': 'Onderaannemer: {name}',
+  'facilities.doc.cleaning': '(schoongemaakt door: {name})',
+  'facilities.doc.terms':
+    'Beide partijen mogen de voorzieningen gebruiken, houden ze proper en in goede staat, en verwittigen elkaar als iets ontbreekt of stuk is. Zorgt de onderaannemer niet voor wat is afgesproken, dan doet de aannemer het op kosten van de onderaannemer.',
+  'facilities.doc.signMain': 'Datum, naam en handtekening voor de aannemer:',
+  'facilities.doc.signSub': 'Datum, naam en handtekening voor de onderaannemer:',
+  'ready.code.first-aid-open':
+    '{site}: wie geeft hier eerste hulp? Niemand van de geplande mensen heeft een geldig attest eerste hulp. Doet een ander bedrijf het, noteer dat op de pagina over toiletten, refter en eerste hulp.',
+  'officeReminder.pumping':
+    '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
+  'officeReminder.pumping.one':
+    '1 bemaling van vorig jaar: ga na wie voor 15 maart de aangifte indient',
+  'safety.kind.road-signs': 'Signalisatie plaatsen',
+  'choices.pollutionLog.title': 'Verontreiniging op de werf',
+  'choices.pollutionLog.question': 'Noteer je een lek of slechte grond in Flie?',
+  'choices.pollutionLog.on': 'Ja, kantoor en werfleiders noteren het per werf.',
+  'choices.pollutionLog.what':
+    'Wat er gebeurde, foto’s, en wie wanneer is ingelicht. Namen van personen zijn niet nodig.',
+  'choices.pollutionLog.law':
+    'Elk gewest bepaalt wie je hoe snel inlicht. Geen gelezen regel vraagt deze lijst.',
+  'choices.signRounds.title': 'Controlerondes van de signalisatie',
+  'choices.signRounds.question': 'Noteer je rondes en oproepen over de signalisatie in Flie?',
+  'choices.signRounds.on': 'Ja, op werven met een vergunning op de openbare weg.',
+  'choices.signRounds.years': 'Aantal jaren bewaren',
+  'choices.signRounds.yearsHint':
+    'Van 1 tot 10. Flie wist oudere ’s nachts, ook als dit uit staat. Geen gelezen wet geeft een termijn: vraag het aan je verzekeraar.',
+  'choices.signRounds.what':
+    'Naam en nummer van wie verantwoordelijk is, wie een ronde deed, en oproepen. Versleuteld bewaard. Geen locatie.',
+  'choices.signRounds.law':
+    'Alleen in de Waalse regels is een dagelijkse controle gevonden, en die vragen geen schriftelijk verslag.',
+  'choices.pumpingLog.title': 'Grondwater bemalen',
+  'choices.pumpingLog.question': 'Hou je de meterstanden van bemalingen bij in Flie?',
+  'choices.pumpingLog.on': 'Ja, per werf, met een lijst per jaar.',
+  'choices.pumpingLog.what':
+    'De melding, de pompen, waar het water naartoe gaat en de meterstanden. Er wordt geen heffing berekend.',
+  'choices.pumpingLog.law':
+    'VLAREM II vraagt in Vlaanderen meterstanden op de eerste vijf werkdagen en daarna wekelijks. De andere gewesten zijn niet gelezen.',
 };

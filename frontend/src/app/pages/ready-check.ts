@@ -392,6 +392,8 @@ export class ReadyCheckSection {
             (item.parts ?? []).map((part) => this.i18n.t(`ready.chain.${part}`)),
           ),
         });
+      case 'first-aid-open':
+        return this.i18n.t('ready.code.first-aid-open', { site: item.name });
       case 'diisocyanate-training':
       case 'diisocyanates-unknown':
         return this.i18n.t(`ready.code.${item.code}`, {

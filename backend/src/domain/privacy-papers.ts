@@ -22,6 +22,7 @@ export const PRIVACY_KINDS = [
   'safety',
   'accidents',
   'sick-pay',
+  'signs',
   'dossier',
   'attendance',
   'customers',

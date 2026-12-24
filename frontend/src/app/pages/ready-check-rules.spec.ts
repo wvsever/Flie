@@ -1124,3 +1124,50 @@ describe('readyCheck for diisocyanates', () => {
     ]);
   });
 });
+
+// BC80, ADR 0149: who gives first aid on a temporary or mobile site.
+describe('readyCheck for first aid', () => {
+  const record = (over: object = {}) => ({
+    id: 'q1',
+    workerId: 'w1',
+    kind: 'first-aid' as const,
+    label: null,
+    issuer: null,
+    reference: null,
+    obtainedOn: '2026-01-10',
+    validUntil: null,
+    exemptionReason: null,
+    exemptionGround: null,
+    withdrawnOn: null,
+    version: 1,
+    ...over,
+  });
+  const safety = (qualifications: ReturnType<typeof record>[] = []) => ({
+    requirements: [],
+    qualifications,
+    temporaryMobile: [{ worksiteId: 's1', answer: 'yes' as const }],
+  });
+  const codes = (over: Partial<ReadyInputs>): string[] =>
+    readyCheck(inputs({ firstAid: [], safety: safety(), ...over })).items.map(({ code }) => code);
+
+  it('asks when nobody planned holds a valid record, and never as a gap', () => {
+    expect(codes({})).toEqual(['first-aid-open']);
+    expect(codes({ safety: safety([record({ validUntil: shiftDays(DAY, -1) })]) })).toEqual([
+      'first-aid-open',
+    ]);
+    expect(codes({ safety: safety([record()]) })).toEqual([]);
+  });
+
+  it('is answered by somebody else’s first-aider from that day on, not by “our company”', () => {
+    const by = (provider: string, from: string | null = null) => ({
+      firstAid: [{ worksiteId: 's1', by: provider, from }],
+    });
+    expect(codes(by('main-contractor'))).toEqual([]);
+    expect(codes(by('main-contractor', shiftDays(DAY, 1)))).toEqual(['first-aid-open']);
+    expect(codes(by('own'))).toEqual(['first-aid-open']);
+  });
+
+  it('is silent where the site is not recorded as temporary or mobile', () => {
+    expect(codes({ safety: { requirements: [], qualifications: [] } })).toEqual([]);
+  });
+});

@@ -18,6 +18,8 @@ interface OfficeReminders {
   readonly quotationsToAsk: number;
   readonly supplierInvoicesDue: number;
   readonly claimDays: readonly string[];
+  /** Absent in an answer from before BC88. */
+  readonly pumpingReturns?: number;
 }
 
 interface Line {
@@ -26,7 +28,8 @@ interface Line {
 }
 
 /**
- * The Overview's lines about money in and out (BC66, BC69, BC70 and BC77; ADRs 0133 to 0136), for
+ * The Overview's lines about money in and out (BC66, BC69, BC70 and BC77; ADRs 0133 to 0136) and
+ * the yearly return for pumped groundwater (BC88, ADR 0152), for
  * administrators: counts and the first day to enter a claim, never a customer, a supplier or an
  * amount. Shown only when there is something to do; a failure leaves them out.
  */
@@ -83,6 +86,7 @@ export class OfficeReminder implements OnInit {
         found.supplierInvoicesDue,
         '/withholding-checks/supplier-invoices/to-pay',
       ),
+      ...counted('officeReminder.pumping', found.pumpingReturns ?? 0, '/pumping-years'),
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),
     ];
   });

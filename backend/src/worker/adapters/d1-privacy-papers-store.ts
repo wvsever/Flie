@@ -33,6 +33,7 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
   agents: ['agents'],
   privacyLog: ['privacy_log'],
   sickPay: ['sick_pay_claims'],
+  signs: ['sign_records'],
   trainings: ['training_attendance'],
 };
 

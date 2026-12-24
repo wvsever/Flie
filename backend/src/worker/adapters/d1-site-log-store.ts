@@ -163,7 +163,7 @@ export function d1PumpingStores(db: D1Database): PumpingStores {
       const [found, read] = await db.batch<Row>([
         db
           .prepare(
-            `SELECT r.*, ${BY_NAME}, s.label AS site_label
+            `SELECT r.*, ${BY_NAME}, s.label AS site_label, s.region AS site_region
              FROM pumping_jobs r JOIN worksites s ON s.id = r.worksite_id
              WHERE r.id IN (SELECT j.id FROM pumping_jobs j WHERE ${inYear})
              ORDER BY s.label, r.started_on, r.id`,
@@ -181,6 +181,7 @@ export function d1PumpingStores(db: D1Database): PumpingStores {
         jobs: (found?.results ?? []).map((row): SiteJob => ({
           ...jobs.shown(row),
           siteLabel: String(row['site_label']),
+          region: row['site_region'] as SiteJob['region'],
         })),
         readings: (read?.results ?? []).map((row) => readings.shown(row)),
       };
