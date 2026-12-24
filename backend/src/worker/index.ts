@@ -149,7 +149,13 @@ import * as purchases from '../application/purchases';
 import { D1PurchaseInvoiceStore } from './adapters/d1-purchase-invoice-store';
 import { D1PurchaseStore } from './adapters/d1-purchase-store';
 import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
-import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
+import {
+  addChainParty,
+  getSiteWorksDeclarations,
+  listChain,
+  updateChainParty,
+  type ChainDeps,
+} from '../application/chain';
 import { readCatena } from '../application/catena';
 import { D1ChainStore } from './adapters/d1-chain-store';
 import { catenaReader } from './catena-reader';
@@ -3862,6 +3868,10 @@ const PUBLIC_CONTRACT_HANDLERS = {
   ),
   'project.publicContract.remove': siteRead(
     (c) => publicContracts.removePublicContract(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.worksDeclarations.get': siteRead(
+    (c) => getSiteWorksDeclarations(c.sites, c.actor, id(c)),
     (value) => value,
   ),
   'worksite.publicContract.get': siteRead(

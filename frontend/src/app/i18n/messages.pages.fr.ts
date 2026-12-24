@@ -1506,6 +1506,15 @@ export const pagesFr: PageMessages = {
   'certificates.kind.demolition': 'Attestation de démolition',
   'certificates.kind.warranty': 'Garantie',
   'certificates.kind.other': 'Autre document',
+  'worksCopy.title': 'Copie de la déclaration de travaux',
+  'worksCopy.own':
+    'Votre entreprise a déclaré les travaux. Gardez une copie sur le chantier, à un endroit facilement accessible au personnel et aux autres personnes intéressées, du premier au dernier jour.',
+  'worksCopy.other':
+    '{name} a déclaré les travaux. Si la déclaration mentionne votre entreprise comme première entreprise de construction (commission paritaire 124) à travailler ici, vous recevez une copie et la gardez sur le chantier, à un endroit facilement accessible au personnel et aux autres personnes intéressées.',
+  'worksCopy.reference': 'Référence : {reference}.',
+  'worksCopy.day': 'Déclaré le {day}.',
+  'worksCopy.source':
+    'Convention du 4 décembre 2014 de la commission paritaire 124, art. 4, obligatoire par arrêté royal du 2 juillet 2015. Pour les entreprises de cette commission. Une IA a lu ce texte ; aucun juriste ne l’a vérifié. Flie n’enregistre pas si la copie s’y trouve.',
   'claimStatement.open': 'État détaillé',
   'claimStatement.openOne': 'État détaillé : {name}',
   'claimStatement.back': 'Projets et chantiers',
@@ -1522,6 +1531,15 @@ export const pagesFr: PageMessages = {
   'claimStatement.quantity': 'Quantité dans cette déclaration ({unit})',
   'claimStatement.toDate': 'À ce jour : {quantity} · cette déclaration : {amount}',
   'claimStatement.above': 'Au-delà de la quantité présumée : {quantity}',
+  'claimStatement.recorded': 'Enregistré sur les bons de travail',
+  'claimStatement.recordedNone': 'Choisissez un matériau',
+  'claimStatement.recordedLeft':
+    'Enregistré à ce jour : {total}. Pas dans les déclarations précédentes : {left}.',
+  'claimStatement.recordedUse': 'Reprendre {quantity}',
+  'claimStatement.recordedHint':
+    'Vos équipes ont enregistré des matériaux sur les bons de travail de ce projet. Ce qu’elles ont utilisé n’est pas toujours ce qui a été exécuté : vérifiez une quantité avant de la reprendre.',
+  'claimStatement.recordedCut':
+    'Seuls les 500 enregistrements les plus récents comptent ici. Ajoutez vous-même les plus anciens.',
   'claimStatement.others': 'Autres lignes',
   'claimStatement.kind': 'Type de ligne',
   'claimStatement.kind.item': 'Poste du métré',
@@ -2183,7 +2201,24 @@ export const pagesFr: PageMessages = {
   'publicContract.processing.60':
     '60 jours, pour les soins de santé ou si les documents du marché le prévoient avec motivation',
   'publicContract.careTerm':
-    'Une autorité reconnue pour les soins de santé peut aussi prévoir dans les documents du marché 30 jours de vérification au plus, puis 60 jours de paiement (art. 9, § 3/1). Flie ne suit pas ce cas.',
+    'Si vos documents du marché prévoient un délai de vérification distinct, de 30 jours au plus, indiquez-le. Les 60 jours de paiement commencent alors après la vérification. Seule une autorité reconnue pour les soins de santé peut le faire, pour cette activité (art. 9, § 3/1).',
+  'publicContract.careTermSet':
+    'L’autorité a son propre délai pour vérifier une déclaration de créance, en jours : {count}. Ensuite, elle a 60 jours pour payer. Si la vérification dure plus longtemps, le délai de paiement est réduit d’autant de jours (art. 9, § 3/1).',
+  'publicContract.checkBy':
+    'L’autorité vérifie la déclaration de créance au plus tard le {day} ; ensuite commencent ses 60 jours de paiement.',
+  'publicContract.badCheck':
+    'Un délai de vérification distinct n’est possible qu’avec un délai de paiement de 60 jours.',
+  'publicContract.siteNoDecree':
+    'L’arrêté royal du 14 janvier 2013 ne s’applique pas d’office à ce marché. Les délais ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
+  'publicContract.postBy':
+    'Constituez le cautionnement au plus tard le {day}, trente jours après la conclusion du marché.',
+  'publicContract.postPassed':
+    'Les trente jours pour constituer le cautionnement ont pris fin le {day}. S’il est constitué, indiquez ce jour. Sinon, faites-le maintenant.',
+  'publicContract.guaranteePosted': 'Cautionnement constitué le {day}.',
+  'publicContract.field.verificationDays':
+    'Délai de vérification distinct, en jours (soins de santé uniquement, 30 au plus, facultatif)',
+  'publicContract.field.concludedOn': 'Marché conclu le (facultatif)',
+  'publicContract.field.guaranteePostedOn': 'Cautionnement constitué le (facultatif)',
   'publicContract.field.label': 'Numéro ou nom de la déclaration de créance',
   'publicContract.field.amount': 'Montant hors TVA (€)',
   'publicContract.field.receivedOn': 'Reçue par l’autorité, avec l’état détaillé',
@@ -11385,7 +11420,7 @@ export const pagesFr: PageMessages = {
   'facilities.moving':
     'Exceptionnellement, sur des chantiers mobiles ou très étendus, une petite unité combinée avec vestiaire et réfectoire peut suffire, après avis du médecin du travail. Toilettes et douches restent obligatoires, à proximité ou à un endroit central (art. 30bis).',
   'facilities.changing':
-    'Des vestiaires sont obligatoires aussi, séparés pour hommes et femmes, avec des armoires (art. 2, 14 et 15). Flie n’enregistre pas qui s’en charge : écrivez-le sur l’accord.',
+    'Les vestiaires doivent être séparés pour hommes et femmes, avec des armoires (art. 2, 14 et 15).',
   'facilities.law':
     'Sources : CCT du 10 mars 2016 de la commission paritaire 124 (art. 2, 3, 14, 15, 17, 23, 24, 27, 30 et 31), modifiée le 9 novembre 2017, et arrêté royal du 25 janvier 2001. Aucun spécialiste n’a vérifié cette lecture.',
   'facilities.who': 'Qui fournit quoi',
@@ -11399,6 +11434,7 @@ export const pagesFr: PageMessages = {
   'facilities.item.taps': 'Robinets',
   'facilities.item.showers': 'Douches',
   'facilities.item.canteen': 'Réfectoire',
+  'facilities.item.changing': 'Vestiaires',
   'facilities.item.firstAid': 'Premiers secours',
   'facilities.by': 'Fourni par',
   'facilities.by.nobody': 'Pas encore convenu',
@@ -11421,7 +11457,6 @@ export const pagesFr: PageMessages = {
   'facilities.doc.cleaning': '(nettoyé par : {name})',
   'facilities.doc.terms':
     'Les deux parties peuvent utiliser les installations, les gardent propres et en bon état, et se préviennent si quelque chose manque ou est cassé. Si le sous-traitant ne fournit pas ce qui est convenu, l’entrepreneur le fait aux frais du sous-traitant.',
-  'facilities.doc.changing': 'Vestiaires',
   'facilities.doc.signMain': 'Date, nom et signature pour l’entrepreneur :',
   'facilities.doc.signSub': 'Date, nom et signature pour le sous-traitant :',
   'ready.code.first-aid-open':

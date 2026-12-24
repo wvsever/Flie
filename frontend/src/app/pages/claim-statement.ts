@@ -16,6 +16,7 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { afterPaint, holdFocus } from '../shared/focus';
 import { QUOTATION_UNITS } from '../shared/quotations';
+import { ClaimRecorded } from './claim-recorded';
 import { ClaimStatementPrint } from './claim-statement-print';
 import {
   aboveListed,
@@ -25,9 +26,11 @@ import {
   lineCents,
   LINES_PER_STATEMENT,
   quantitiesOf,
+  recordedMaterials,
   statementCents,
   type ClaimLine,
   type ClaimLineKind,
+  type RecordedMaterial,
   type StatementItem,
   type StoredStatement,
 } from './claim-statement-rules';
@@ -61,6 +64,9 @@ interface Draft {
   readonly others: readonly OtherDraft[];
 }
 
+/** The most bookings `/projects/{id}/billable` lists. */
+const BOOKINGS_LISTED = 500;
+
 const parseQuantity = (text: string): number | null => parseDecimal(text, 3, true);
 
 /**
@@ -70,7 +76,7 @@ const parseQuantity = (text: string): number | null => parseDecimal(text, 3, tru
  */
 @Component({
   selector: 'flie-claim-statement',
-  imports: [ClaimStatementPrint, RouterLink],
+  imports: [ClaimRecorded, ClaimStatementPrint, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .line {
@@ -121,6 +127,12 @@ const parseQuantity = (text: string): number | null => parseDecimal(text, 3, tru
                 i18n.t(items().length === 0 ? 'claimStatement.noItems' : 'claimStatement.itemsHint')
               }}
             </p>
+            @if (recorded().length > 0) {
+              <p class="small muted">{{ i18n.t('claimStatement.recordedHint') }}</p>
+            }
+            @if (recordedCut()) {
+              <p class="notice small">{{ i18n.t('claimStatement.recordedCut') }}</p>
+            }
             @for (row of rows(); track row.item.key) {
               <div class="line" data-item>
                 <p>
@@ -142,6 +154,12 @@ const parseQuantity = (text: string): number | null => parseDecimal(text, 3, tru
                     (input)="setQuantity(row.item.key, $event)"
                   />
                 </div>
+                <flie-claim-recorded
+                  [item]="row.item"
+                  [materials]="recorded()"
+                  [earlier]="row.before"
+                  (use)="take(row.item.key, $event)"
+                />
                 @if (row.result) {
                   <p class="small">{{ row.result }}</p>
                 }
@@ -293,6 +311,10 @@ export class ClaimStatementPage implements OnInit {
   protected readonly busy = signal(false);
   private readonly quoted = signal<BillableSources['quotationLines']>([]);
   private readonly before = signal<readonly StoredStatement[]>([]);
+  /** Material recorded on the project's work orders up to this claim. */
+  protected readonly recorded = signal<readonly RecordedMaterial[]>([]);
+  /** The server lists the newest 500 bookings; with that many, an older one can be missing. */
+  protected readonly recordedCut = signal(false);
   /** The lines as last saved. */
   protected readonly stored = signal<readonly ClaimLine[]>([]);
   protected readonly draft = signal<Draft>({ quantities: {}, others: [] });
@@ -312,6 +334,7 @@ export class ClaimStatementPage implements OnInit {
       const above = aboveListed(toDate, item.listedThousandths);
       return {
         item,
+        before,
         label: this.i18n.t('claimStatement.quantity', { unit }),
         listed: this.i18n.t('claimStatement.listed', {
           quantity: quantity(item.listedThousandths),
@@ -375,6 +398,15 @@ export class ClaimStatementPage implements OnInit {
       ...draft,
       quantities: { ...draft.quantities, [key]: value },
     }));
+  }
+
+  /** Takes a recorded quantity over as if it were typed. */
+  protected take(key: string, thousandths: number): void {
+    this.draft.update((draft) => ({
+      ...draft,
+      quantities: { ...draft.quantities, [key]: plainQuantity(thousandths) },
+    }));
+    afterPaint(() => document.getElementById(`claim-item-${key}`)?.focus());
   }
 
   protected setOther(id: string, name: Exclude<keyof OtherDraft, 'id'>, event: Event): void {
@@ -574,6 +606,10 @@ export class ClaimStatementPage implements OnInit {
       this.project.set(billable.project.label);
       this.contract.set(contract);
       this.quoted.set(billable.quotationLines);
+      this.recorded.set(
+        recordedMaterials(billable.materials, claim.receivedOn, this.company.timeZone()),
+      );
+      this.recordedCut.set(billable.materials.length >= BOOKINGS_LISTED);
       this.before.set(earlierStatements(claim, claims, statements));
       this.reset(statements.find((each) => each.claimId === claim.id)?.lines ?? []);
       this.claim.set(claim);

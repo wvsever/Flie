@@ -25,3 +25,7 @@ The sector agreement of joint committee 124 sets numbers of toilets, urinals, ta
 ## Consequences
 
 Not built: a reminder when a later plan passes a step, supervisors reading the card, and facilities near a site. For a specialist: which level of first-aid training counts, whether a customer's own toilet is enough, and the reading of the two sector agreements, which have no reviewed proposition. The Dutch and French texts need a native speaker's review.
+
+## Amendment, 24 December 2026
+
+Changing rooms are a seventh item on the card (migration 0216; sector agreement of 10 March 2016, arts. 2, 14 and 15; [second check](../legal-review-2026-12-24/04-second-check.md), F11): who provides them, from which day and where the agreement is kept. The printed agreement takes them from the card. Flie counts no number for them, and the page says that they must be separate for men and women, with lockers.
