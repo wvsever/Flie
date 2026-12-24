@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9b1e1b9d-4fb9-4428-ac1b-0a417258f5bd",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1889,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-f577d3b4463ae2aba55f18b8",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+      "startedAt": "2026-12-24T11:44:26Z",
+      "completedAt": "2026-12-24T11:53:02Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "ghent-public-domain-works-tax-2026",
+          "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a"
+        },
+        {
+          "sourceId": "ghent-works-execution-police-regulation",
+          "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e"
+        },
+        {
+          "sourceId": "flemish-housing-codex-decree-2020-07-17",
+          "sourceSha256": "a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96"
+        }
+      ],
+      "assigned": [
+        "lk-56288edb-65e4-4c4a-948f-8244ef2620bf",
+        "lk-893616b6-6385-4a72-b7c5-30ab4510e8de",
+        "lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d",
+        "lk-92142b5f-e688-4514-bacd-51d31fdf34b4",
+        "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+        "lk-f48c9d03-4b3e-489c-b8b2-957176d15830"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-56288edb-65e4-4c4a-948f-8244ef2620bf",
+          "inputSha256": "2dcaf1212c379730b82f4b438613fd4eae726ce18a1aeb6e2efc6b07babf1425",
+          "outputSha256": "41c3e6150c42f6632f1c6371caf2eb2dcd4dbd865ff64189316a96082bc0ea43",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 1 of the 2026 tax regulation excludes from the regulation every occupation for works in or on the public domain itself and every occupation on waterways; the record does not mention these scope exclusions, which matter for a contractor doing road or public-domain works.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation: 'Art. 1: occupations for works in or on the public domain itself, and occupations on waterways, are excluded from this tax regulation.'",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e6 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "e6",
+                "p-60272f386187ece97cbba5d6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 1 of the 2026 regulation excludes from the tax every occupation for works in or on the public domain itself and every occupation on waterways; no active record of the 2026 regulation states these exclusions, and this basis record does not mention them, although they matter for road and quay contractors.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation quoting the two art. 1 exclusions (passage p-60272f386187ece97cbba5d6).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e6 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "e6",
+                "p-60272f386187ece97cbba5d6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e07410383b2dc4ba49bb2f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab7d065d548b1916e576fd23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d5a9580fdd441b95fc96f25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60272f386187ece97cbba5d6",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-24: added the art. 1 scope exclusions as a condition with evidence (SCOPE, MINOR, both final reviews)."
+        },
+        {
+          "propositionId": "lk-893616b6-6385-4a72-b7c5-30ab4510e8de",
+          "inputSha256": "2bc55ccb8cfcc392dfa72e32b71381c37ab44e6030cd8a45f6c14ace32e56f4a",
+          "outputSha256": "e18975be49758b6f10d5bf6fd511aff42f4a675de5c98155b3efa3ea971ce05a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 1 of the 2026 tax regulation excludes from the regulation every occupation for works in or on the public domain itself and every occupation on waterways; the record does not mention these scope exclusions, which matter for a contractor doing road or public-domain works.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation: 'Art. 1: occupations for works in or on the public domain itself, and occupations on waterways, are excluded from this tax regulation.'",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e4 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "e4",
+                "p-60272f386187ece97cbba5d6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-78d7b7494c6d3380331c8693",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-187f29a3b8ad3a108e64514a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab7d065d548b1916e576fd23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60272f386187ece97cbba5d6",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-24: added the art. 1 scope exclusions as a condition with evidence (SCOPE, MINOR, final review claude-w25-rev-a)."
+        },
+        {
+          "propositionId": "lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d",
+          "inputSha256": "a9f477e73f9afbe427f915c5c8cbc5df462f7de186472f8f3420b6dd1714eb1a",
+          "outputSha256": "d684476bda508fd4d5fe673cbbf45f56f9a4324cf440ec4e45cc0152f8ed9d95",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 1 of the 2026 tax regulation excludes from the regulation every occupation for works in or on the public domain itself and every occupation on waterways; the record does not mention these scope exclusions, which matter for a contractor doing road or public-domain works.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation: 'Art. 1: occupations for works in or on the public domain itself, and occupations on waterways, are excluded from this tax regulation.'",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e6 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "e6",
+                "p-60272f386187ece97cbba5d6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-b f1] The presumption that start, end and area match the permit operates together with the later art. 3 paragraphs that a later start or earlier end counts only from a request to the administration and that the permit's calendar days count only on written notification of start and end (stated in lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d and lk-314f8d31-a053-4599-8b8d-ff6dac47de10); the record does not point to them.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation naming the sibling records for the later-start/earlier-end request and the written start/end notification paragraphs of art. 3.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 3 (p-3e07410383b2dc4ba49bb2f4) continues after the presumption with 'Met het later starten van de werf kan slechts rekening worden gehouden vanaf het verzoek aan de bevoegde administratie ...' and 'Met het op de vergunning vermelde aantal kalenderdagen kan slechts rekening worden gehouden op voorwaarde van de schriftelijke melding van de start en het einde van de inname ...'; these are held in the ACTIVE records lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d and lk-314f8d31-a053-4599-8b8d-ff6dac47de10. A dated limitation now names them. No typed edge was added, because the text does not make the presumption depend on those paragraphs.",
+              "resolutionEvidence": [
+                "e1",
+                "p-3e07410383b2dc4ba49bb2f4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e07410383b2dc4ba49bb2f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8df0d2472e57c4da48909bc8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab7d065d548b1916e576fd23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60272f386187ece97cbba5d6",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-24: added the art. 1 scope exclusions as a condition with evidence (SCOPE, MINOR, rev-a) and a limitation naming the sibling art. 3 records lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d and lk-314f8d31-a053-4599-8b8d-ff6dac47de10 (GRAPH, MINOR, rev-b); no typed edge added."
+        },
+        {
+          "propositionId": "lk-92142b5f-e688-4514-bacd-51d31fdf34b4",
+          "inputSha256": "e02c9fa57bafa9f34fea792367ddfe984d970a981cbc8fc3812253f3a744664c",
+          "outputSha256": "f141768cdf5e1a489e82c58c11d62c5417c6b90601df5545be8691eb7949df27",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "[Opus claude-w25-rev-b f1] The door requirements (no outward opening, locks, closed daily at the end of the working day) are further duties of the same paragraph, not a condition of the hoarding duty; filing them under conditions blurs the trigger (new building or major renovation) with the content of the duty.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Move the door requirements into the action text (or keep them only under timing/quantities) and leave the works type as the only condition.",
+              "rootCause": "OTHER",
+              "resolutionNote": "Accepted. Art. 1, second paragraph (p-4882cf8abb994123fc980afb) states the trigger 'Bij nieuwbouw en belangrijke verbouwingswerken' and then, as further duties, 'De deuren aangebracht in de afsluiting mogen niet naar buiten opengaan; ze moeten voorzien zijn van sloten en worden iedere dag gesloten bij het be\u00ebindigen van de werkdag.' The door requirements were moved into the action (evidence e1 and e2); the works type is the only condition; the daily closing stays under timing.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "p-4882cf8abb994123fc980afb"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4882cf8abb994123fc980afb",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-24: door requirements moved from conditions into the action (LOGIC, MINOR, rev-b)."
+        },
+        {
+          "propositionId": "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+          "inputSha256": "009d9b7b5a70cae95bb232291d918bc0cc28c22af0babe0a73e8dbf65297abf5",
+          "outputSha256": "0ca7ec4825a084c652c9d48d0bd7bc9ce79b50b5b7c2158cd865a9ca7eef4a07",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 1 of the 2026 tax regulation excludes from the regulation every occupation for works in or on the public domain itself and every occupation on waterways; the record does not mention these scope exclusions, which matter for a contractor doing road or public-domain works.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation: 'Art. 1: occupations for works in or on the public domain itself, and occupations on waterways, are excluded from this tax regulation.'",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e5 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "e5",
+                "p-60272f386187ece97cbba5d6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-a f2] In the archived PDF layout the sentence on a mixed building project ('gemengd bouwproject') is indented under item c (social housing project), so the pro rata rule most plausibly qualifies the social-housing exemption only; the record states it as applying to the exemptions generally.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Say that the pro rata rule follows item c (social housing) in the text and is read as qualifying that exemption; note that the text does not say so expressly.",
+              "rootCause": "EXTRACTION",
+              "resolutionNote": "Accepted on the layout. In the archived PDF (pdftotext -layout, page 3) the sentence 'Wanneer de inname om een gemengd bouwproject gaat, is de vrijstelling pro rata van toepassing in verhouding tot de bruto vloeroppervlakte.' is indented under item c, aligned with its text, while 'Deze vrijstellingen zijn beperkt tot de eerste drie aanslagjaren ...' stands at the level of the item letters. Condition 0 now says the sentence follows item c and is read as qualifying that exemption, that the text does not say so expressly, and that 'gemengd bouwproject' is not defined in the regulation.",
+              "resolutionEvidence": [
+                "e2",
+                "p-78d7b7494c6d3380331c8693"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/1",
+              "explanation": "[Opus claude-w25-rev-b f1] The record says the Vlaamse Codex Wonen is not archived and was not read, but it is archived (flemish-housing-codex-decree-2020-07-17, art. 1.3, \u00a7 1, 70\u00b0, version from 8 September 2026). That provision defines 'woonproject' with exactly the words art. 2 of the tax regulation uses for 'sociaal woonproject' ('een sociaal woonproject of een ander woonproject ...'), and then says a housing project is social only when it realises social rental dwellings, social purchase dwellings or social plots (including common facilities and modest rental dwellings), with its own notion of a mixed social project. Read alone, the record's condition lets exemption (c) cover any housing project; the referenced definition indicates it is limited to social projects. The scope of a tax exemption is thus misstated or at least left unflagged on archived binding evidence.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "proposedCorrection": "Add evidence from the archived Codex art. 1.3, \u00a7 1, 70\u00b0 (passage p-c6b3de1aea68a81ae666bc24) quoting the sentence 'Een woonproject is sociaal wanneer ...', state that art. 2 of the tax regulation copies the Codex definition of 'woonproject' and that whether exemption (c) covers only social housing projects in the Codex sense or every housing project is not settled by the regulation's text (keep UNKNOWN, company decides), remove the claim that the Codex is not archived, and note that only the Codex version from 8 September 2026 is archived (earlier 2026 versions not read).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted; the finding is supported by the archived Codex. The Vlaamse Codex Wonen is archived (flemish-housing-codex-decree-2020-07-17, SHA-256 a3643875\u20260a96); art. 1.3, \u00a7 1, 70\u00b0 (p-c6b3de1aea68a81ae666bc24, version 1544698 from 8 September 2026, the only archived version of art. 1.3) reads '70\u00b0 woonproject: een sociaal woonproject of een ander woonproject dat wordt opgezet om te voorzien in de huisvesting van gezinnen of alleenstaanden of om hun woonsituatie te verbeteren.' followed by 'Een woonproject is sociaal wanneer het de realisatie van sociale huurwoningen, sociale koopwoningen of sociale kavels, met inbegrip van de eventuele gemeenschappelijke voorzieningen en bescheiden huurwoningen betreft.' Art. 2 of the regulation (e3) copies the first sentence as its definition of 'Sociaal woonproject'. New evidence e6 quotes both Codex sentences; condition 1 now states that the regulation does not settle whether exemption (c) covers only social housing projects in the Codex sense or every housing project within the copied words (UNKNOWN, company decides with its adviser); the statement that the Codex is not archived was replaced by the archived version and the note that earlier versions were not read. The decree on recognised worship remains not archived.",
+              "resolutionEvidence": [
+                "e3",
+                "e6",
+                "p-c6b3de1aea68a81ae666bc24",
+                "p-4d5a9580fdd441b95fc96f25"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-b f2] Art. 1 excludes occupations for works in or on the public domain itself and on waterways from the whole regulation; the exemption record does not mention this scope limit.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation quoting the art. 1 exclusions.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e5 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "e5",
+                "p-60272f386187ece97cbba5d6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-78d7b7494c6d3380331c8693",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d5a9580fdd441b95fc96f25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab7d065d548b1916e576fd23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6b3de1aea68a81ae666bc24",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60272f386187ece97cbba5d6",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Decree on the material organisation and functioning of the recognised worship institutions: not archived.",
+            "Vlaamse Codex Wonen art. 1.3 versions before 8 September 2026 (in force when the regulation was adopted and earlier in 2026): not archived."
+          ],
+          "notes": "LR5 improvement 2026-12-24: added Codex art. 1.3, \u00a7 1, 70\u00b0 evidence and an UNKNOWN on whether exemption (c) is limited to social projects in the Codex sense; removed the claim that the Codex is not archived (CONDITIONS, MAJOR, rev-b); tied the pro rata sentence to item c per the layout (LOGIC, MINOR, rev-a); added the art. 1 scope exclusions (SCOPE, MINOR, both)."
+        },
+        {
+          "propositionId": "lk-f48c9d03-4b3e-489c-b8b2-957176d15830",
+          "inputSha256": "5ac227dbca3d62dd81a2f06bed89568a61c7e14fa49ea92a7761506902a2f11a",
+          "outputSha256": "37c32fe27339a9651049421cbb79fa0de276a477fc1a54428c2a64cd65d82561",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 1 of the 2026 tax regulation excludes from the regulation every occupation for works in or on the public domain itself and every occupation on waterways; the record does not mention these scope exclusions, which matter for a contractor doing road or public-domain works.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation: 'Art. 1: occupations for works in or on the public domain itself, and occupations on waterways, are excluded from this tax regulation.'",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e4 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "e4",
+                "p-60272f386187ece97cbba5d6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-78d7b7494c6d3380331c8693",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab7d065d548b1916e576fd23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60272f386187ece97cbba5d6",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-24: added the art. 1 scope exclusions as a condition with evidence (SCOPE, MINOR, final review claude-w25-rev-a)."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9482 propositions; worktree at main 625fe0f89e60 with the 6 corrected records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-d856eb02-c9d0-462f-b2e4-5857bcfcdf55; validate.history fr-4971f50e-202d-4a4f-a7c5-aff3142c94fe",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 6 records at main 625fe0f89e60, no errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-f577d3b4463ae2aba55f18b8, fence 1889 (scope improvement:lp-faff0ee2b335db8a1884c4a0), routed by improvement.plan fr-cdb71664-6ca8-4268-b18f-3b5f426486fd. Findings handled: the two final reviews claude-w25-rev-a and claude-w25-rev-b; the one MAJOR and all MINOR findings resolved, none dismissed; no split or merge. Twins with the same missing art. 1 scope exclusions (unassigned, not edited): lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d, lk-314f8d31-a053-4599-8b8d-ff6dac47de10, lk-b1190254-123a-41c3-8971-97d0eed7b8d9, lk-820a49f4-642a-4c98-a6ad-842f80a8a872 and lk-af587f13-cd21-415c-bd39-e9da32ec55ab."
+    },
+    "propositions": {
+      "lk-56288edb-65e4-4c4a-948f-8244ef2620bf": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-56288edb-65e4-4c4a-948f-8244ef2620bf",
+        "kind": "financial",
+        "title": "Ghent public-domain works occupation tax 2026, art. 3, first paragraph: the tax is computed from the duration and area of the occupation of the public domain, the parking strip taken and the traffic-flow hindrance; successive overlapping occupations of the public domain by the same or different contractors at the same location or address count as one site",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-3e07410383b2dc4ba49bb2f4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De belasting wordt berekend in functie van de duur en de oppervlakte van de inname van het\nopenbaar domein, de ingenomen parkeerstrook en de doorstromingshinder."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-3e07410383b2dc4ba49bb2f4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De\nopeenvolgende overlappende inname van het openbaar domein door eenzelfde of\nverschillende aannemers op eenzelfde locatie of adres wordt beschouwd als \u00e9\u00e9n werf."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-4d5a9580fdd441b95fc96f25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Doorstromingshinder: hinder voor de normale doorstroming van het verkeer, veroorzaakt door\nde werf, in de vorm van een omleiding voor \u00e9\u00e9n of meedere verkeersmodi."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-ab7d065d548b1916e576fd23",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "OPGELET: DIT REGLEMENT IS NIET MEER GELDIG VANAF 1 JANUARI 2027"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-ab7d065d548b1916e576fd23",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geldig van 1 februari 2026 tot en met 31 december 2026"
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-60272f386187ece97cbba5d6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de\ntoepassing van dit belastingreglement.\nElke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement."
+          }
+        ],
+        "actor": {
+          "text": "The City of Ghent assessing the tax on occupation of the public domain for works (2026 regulation).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Computes the tax from the duration and area of the occupation of the public domain, the parking strip taken and the traffic-flow hindrance, treating successive overlapping occupations by the same or different contractors at the same location or address as one site.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "'Doorstromingshinder' (art. 2): hindrance to the normal flow of traffic caused by the site, in the form of a diversion for one or more transport modes.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Scope (art. 1): the regulation excludes from its application every occupation in connection with works in or on the public domain itself and every occupation on the waterways.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The copy states validity from 1 February 2026 to 31 December 2026 and no validity from 1 January 2027.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, tax regulation 'Belasting op de inname van het openbaar domein voor het uitvoeren van werken' (council 17 December 2025, amended 27 January 2026, published 18 December 2025 and 29 January 2026), PDF archived with SHA-256 0d537877\u20261885a, no version IDs. The copy's header says it is valid from 1 February 2026 to 31 December 2026 and 'niet meer geldig vanaf 1 januari 2027', while art. 1 still levies the tax for the assessment years 2026 to 2031 and art. 4 lists rates to 2031; the header and the 2027-2031 regulation (`ghent-public-domain-works-tax-2027-2031`, art. 9) indicate that this text governs only 2026. Follow-up 10 December 2026: settled without an open question: the same council's later regulation levies the same tax for the assessment years 2027 to 2031 and its art. 9 treats occupations running past 31 December 2026 as starting on 1 January 2027, so from 1 January 2027 the later regulation governs those years; the city's regulation page (`ghent-public-domain-works-tax-page`, guidance, quoted in lk-d965db7c-0945-4d40-b518-c5db7d3d450e) lists this regulation as valid from 1 February to 31 December 2026. Neither copy has an express repeal clause, and the council decision of 27 October 2026 itself was not archived.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-aee653a9-f834-468a-9715-51efc863e3ad, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found joined independently amendable rules (ATOMICITY, MAJOR). This record states the tax basis and the one-site rule of the first paragraph of art. 3 only. Quotations re-checked against the archived text.",
+          "LR5 improvement 2026-12-24: added the art. 1 scope exclusions (occupations for works in or on the public domain itself, occupations on the waterways) as a condition with evidence from art. 1 (SCOPE, MINOR, final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-faff0ee2b335db8a1884c4a0).",
+          "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-aee653a9-f834-468a-9715-51efc863e3ad",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 3, first paragraph (tax basis and one-site rule)."
+          }
+        ]
+      },
+      "lk-893616b6-6385-4a72-b7c5-30ab4510e8de": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-893616b6-6385-4a72-b7c5-30ab4510e8de",
+        "kind": "exception",
+        "title": "Ghent public-domain works occupation tax 2026, art. 6, last paragraph (version from 1 February 2026): occupations included and delimited in a cooperation agreement or an addendum to it are exempt from the tax, provided the agreement expressly grants the exemption as the city's share in the cooperation, against exceptional, concrete efforts or investments of the contractor or client for the MinderHinder policy or other city policy objectives",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-78d7b7494c6d3380331c8693",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Er is een vrijstelling van de belasting voor innames die zijn opgenomen en afgebakend in een\nsamenwerkingsovereenkomst of addendum aan een dergelijke samenwerkingsovereenkomst,\nvoor zover daarin uitdrukkelijk de vrijstelling van deze belasting is voorzien als aandeel van de\nStad Gent in de samenwerking, en dit tegenover de uitzonderlijke, concrete inspanningen of\ninvesteringen van de aannemer of bouwheer in functie van het MinderHinder-beleid of andere"
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-187f29a3b8ad3a108e64514a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "beleidsdoelstellingen van Stad Gent."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-78d7b7494c6d3380331c8693",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6. Vrijstellingen [gewijzigd gemeenteraad januari 2026; treedt in werking 01/02/2026]"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-60272f386187ece97cbba5d6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de\ntoepassing van dit belastingreglement.\nElke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement."
+          }
+        ],
+        "actor": {
+          "text": "Taxpayers whose occupation is included and delimited in a cooperation agreement with the City of Ghent or an addendum to it (2026 regulation).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Are exempt from the tax for those occupations.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The agreement or addendum expressly provides the exemption from this tax as the city's share in the cooperation, against exceptional, concrete efforts or investments of the contractor or client for the MinderHinder policy or other policy objectives of the City of Ghent.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Scope (art. 1): the regulation excludes from its application every occupation in connection with works in or on the public domain itself and every occupation on the waterways.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Art. 6 is marked as amended by the council in January 2026, in force 1 February 2026.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, tax regulation 'Belasting op de inname van het openbaar domein voor het uitvoeren van werken' (council 17 December 2025, amended 27 January 2026, published 18 December 2025 and 29 January 2026), PDF archived with SHA-256 0d537877\u20261885a, no version IDs. The copy's header says it is valid from 1 February 2026 to 31 December 2026 and 'niet meer geldig vanaf 1 januari 2027', while art. 1 still levies the tax for the assessment years 2026 to 2031 and art. 4 lists rates to 2031; the header and the 2027-2031 regulation (`ghent-public-domain-works-tax-2027-2031`, art. 9) indicate that this text governs only 2026. Follow-up 10 December 2026: settled without an open question: the same council's later regulation levies the same tax for the assessment years 2027 to 2031 and its art. 9 treats occupations running past 31 December 2026 as starting on 1 January 2027, so from 1 January 2027 the later regulation governs those years; the city's regulation page (`ghent-public-domain-works-tax-page`, guidance, quoted in lk-d965db7c-0945-4d40-b518-c5db7d3d450e) lists this regulation as valid from 1 February to 31 December 2026. Neither copy has an express repeal clause, and the council decision of 27 October 2026 itself was not archived.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-93cf6fce-dd0b-434a-b3f2-215023fbc526, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found joined independently amendable rules (ATOMICITY, MAJOR). This record states the cooperation-agreement exemption of the last paragraph of art. 6 only. Quotations re-checked against the archived text. The three-year limit of the second paragraph ('Deze vrijstellingen') is placed before this paragraph and is not stated as applying to it.",
+          "LR5 improvement 2026-12-24: added the art. 1 scope exclusions (occupations for works in or on the public domain itself, occupations on the waterways) as a condition with evidence from art. 1 (SCOPE, MINOR, final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-faff0ee2b335db8a1884c4a0).",
+          "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-93cf6fce-dd0b-434a-b3f2-215023fbc526",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 6, last paragraph (cooperation-agreement exemption)."
+          }
+        ]
+      },
+      "lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d",
+        "kind": "financial",
+        "title": "Ghent public-domain works occupation tax 2026, art. 3: start, end and area of the occupation are presumed, unless the contrary is proven, to match the site permit(s); where a larger area is occupied than the permit states, or the occupation takes place without a valid city permit, the area in the official report (proces-verbaal) is taken into account",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-3e07410383b2dc4ba49bb2f4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Er wordt vermoed \u2013 tenzij het tegendeel bewezen wordt \u2013 dat het begin, het einde en de\noppervlakte van de inname overeenkomen met wat in de werfvergunning(en) is vastgelegd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-8df0d2472e57c4da48909bc8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien een grotere oppervlakte wordt ingenomen dan in de vergunning wordt vermeld, dan\nwordt bij de berekening van de belasting de oppervlakte in aanmerking genomen die in het\nproces-verbaal staat vermeld."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-8df0d2472e57c4da48909bc8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de inname zonder geldige stedelijke vergunning gebeurt wordt de oppervlakte in\naanmerking genomen die in het betreffend proces-verbaal staat vermeld."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-ab7d065d548b1916e576fd23",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "OPGELET: DIT REGLEMENT IS NIET MEER GELDIG VANAF 1 JANUARI 2027"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-ab7d065d548b1916e576fd23",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geldig van 1 februari 2026 tot en met 31 december 2026"
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-60272f386187ece97cbba5d6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de\ntoepassing van dit belastingreglement.\nElke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement."
+          }
+        ],
+        "actor": {
+          "text": "The City of Ghent assessing the tax, and the taxpayer who may rebut the presumption (2026 regulation).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Takes the start, end and area of the occupation to be those set in the site permit(s), unless the contrary is proven.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Scope (art. 1): the regulation excludes from its application every occupation in connection with works in or on the public domain itself and every occupation on the waterways.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Where a larger area is occupied than the permit states, the tax is computed on the area stated in the official report.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Where the occupation takes place without a valid city permit, the area stated in the official report concerned is taken into account.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The copy states validity from 1 February 2026 to 31 December 2026 and no validity from 1 January 2027.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, tax regulation 'Belasting op de inname van het openbaar domein voor het uitvoeren van werken' (council 17 December 2025, amended 27 January 2026, published 18 December 2025 and 29 January 2026), PDF archived with SHA-256 0d537877\u20261885a, no version IDs. The copy's header says it is valid from 1 February 2026 to 31 December 2026 and 'niet meer geldig vanaf 1 januari 2027', while art. 1 still levies the tax for the assessment years 2026 to 2031 and art. 4 lists rates to 2031; the header and the 2027-2031 regulation (`ghent-public-domain-works-tax-2027-2031`, art. 9) indicate that this text governs only 2026. Follow-up 10 December 2026: settled without an open question: the same council's later regulation levies the same tax for the assessment years 2027 to 2031 and its art. 9 treats occupations running past 31 December 2026 as starting on 1 January 2027, so from 1 January 2027 the later regulation governs those years; the city's regulation page (`ghent-public-domain-works-tax-page`, guidance, quoted in lk-d965db7c-0945-4d40-b518-c5db7d3d450e) lists this regulation as valid from 1 February to 31 December 2026. Neither copy has an express repeal clause, and the council decision of 27 October 2026 itself was not archived.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-aee653a9-f834-468a-9715-51efc863e3ad, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found joined independently amendable rules (ATOMICITY, MAJOR). This record states the presumption from the permit and the official-report area of art. 3 only. Quotations re-checked against the archived text. The sentence on occupations without a valid city permit was added (COVERAGE, MINOR).",
+          "LR5 improvement 2026-12-24: added the art. 1 scope exclusions (occupations for works in or on the public domain itself, occupations on the waterways) as a condition with evidence from art. 1 (SCOPE, MINOR, final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-faff0ee2b335db8a1884c4a0).",
+          "LR5 improvement 2026-12-24: cross-reference added (GRAPH, MINOR, final review claude-w25-rev-b): the presumption operates together with the later paragraphs of art. 3 that a later start or earlier end is taken into account only from a request to the competent administration (lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d) and that the permit's number of calendar days is taken into account only on written notification of start and end (lk-314f8d31-a053-4599-8b8d-ff6dac47de10).",
+          "Art. 3 does not say how the contrary is proven or who draws up the official report; art. 4 separately doubles the rates for a site without a permit or the part not provided in the permit.",
+          "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-aee653a9-f834-468a-9715-51efc863e3ad",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 3 (presumption from the permit; official-report area)."
+          }
+        ]
+      },
+      "lk-92142b5f-e688-4514-bacd-51d31fdf34b4": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-92142b5f-e688-4514-bacd-51d31fdf34b4",
+        "kind": "obligation",
+        "title": "Ghent police regulation on the execution of works, art. 1, second paragraph: for new buildings and major renovation works a hoarding at least 2.40 m high is erected, if possible sloping outward at the top at an angle of 45\u00b0; its doors do not open outward, have locks and are closed every day at the end of the working day",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-works-execution-police-regulation",
+            "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+            "passageId": "p-4882cf8abb994123fc980afb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij nieuwbouw en belangrijke verbouwingswerken moet een afsluiting van tenminste\n2m40 hoog opgericht worden, zo mogelijk bovenaan naar buiten hellend in een hoek\nvan 45\u00b0."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-works-execution-police-regulation",
+            "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+            "passageId": "p-4882cf8abb994123fc980afb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De deuren aangebracht in de afsluiting mogen niet naar buiten opengaan;\nze moeten voorzien zijn van sloten en worden iedere dag gesloten bij het be\u00ebindigen\nvan de werkdag."
+          }
+        ],
+        "actor": {
+          "text": "Whoever carries out new building works or major renovation works in Ghent.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Erects a hoarding at least 2.40 m high, if possible sloping outward at the top at an angle of 45\u00b0; the doors in the hoarding do not open outward, have locks and are closed every day at the end of the working day.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The works are new building ('nieuwbouw') or major renovation works ('belangrijke verbouwingswerken').",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The doors are closed every day at the end of the working day.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Hoarding height at least 2.40 m; top sloping outward at 45\u00b0 where possible.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94\u202685e, no version IDs and no per-article dates; later amendments not verified.",
+          "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-75bfcb40-92bc-4b9c-959c-ed57b1714d15, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found joined independently amendable rules (ATOMICITY, MAJOR). This record states the hoarding duty of the second paragraph of art. 1 for new buildings and major renovations only. Quotations re-checked against the archived text.",
+          "LR5 improvement 2026-12-24: the door requirements were moved from the conditions into the action, as further duties of the same paragraph; the works type is the only condition (LOGIC, MINOR, final review claude-w25-rev-b, package lp-faff0ee2b335db8a1884c4a0).",
+          "What counts as 'belangrijke verbouwingswerken' is not defined.",
+          "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-75bfcb40-92bc-4b9c-959c-ed57b1714d15",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 1, second paragraph (hoarding for new buildings and major renovations)."
+          }
+        ]
+      },
+      "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+        "kind": "exception",
+        "title": "Ghent public-domain works occupation tax 2026, art. 6, second paragraph (version from 1 February 2026): occupations by members of Groep Gent, by recognised worship institutions whose deficits the city must cover under the decree on recognised worship, and in the context of a social housing project (as defined in art. 2 by reference to art. 1.3, \u00a7 1, 70\u00b0 of the Vlaamse Codex Wonen) are exempt from the tax, pro rata to gross floor area for a mixed building project, for the first three assessment years in which the site runs",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-78d7b7494c6d3380331c8693",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Er is een vrijstelling van de belasting voor de innames:\na. door leden van Groep Gent\nb. door de erkende erediensten waar Stad Gent verplicht is de tekorten bij te passen conform\nhet Decreet betreffende de materi\u00eble organisatie en werking van de erkende erediensten,\nc. die plaatsvinden in het kader van een sociaal woonproject zoals bedoeld in Artikel 2.\u00a7 5."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-78d7b7494c6d3380331c8693",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de inname om een gemengd bouwproject gaat, is de vrijstelling pro rata van\ntoepassing in verhouding tot de bruto vloeroppervlakte.\nDeze vrijstellingen zijn beperkt tot de eerste drie aanslagjaren waarin de werf loopt."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-4d5a9580fdd441b95fc96f25",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Sociaal woonproject: een sociaal woonproject of een ander woonproject dat wordt opgezet\nom te voorzien in de huisvesting van gezinnen of alleenstaanden of om hun woonsituatie te\nverbeteren, zoals bedoeld in artikel 1.3 \u00a71. 70\u00b0 van het Vlaamse Codex Wonen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-78d7b7494c6d3380331c8693",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6. Vrijstellingen [gewijzigd gemeenteraad januari 2026; treedt in werking 01/02/2026]"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-60272f386187ece97cbba5d6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de\ntoepassing van dit belastingreglement.\nElke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-housing-codex-decree-2020-07-17",
+            "sourceSha256": "a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96",
+            "passageId": "p-c6b3de1aea68a81ae666bc24",
+            "versionId": "1544698",
+            "versionStart": "2026-09-08",
+            "versionEnd": "",
+            "quote": "70\u00b0 woonproject: een sociaal woonproject of een ander woonproject dat wordt opgezet om te voorzien in de huisvesting van gezinnen of alleenstaanden of om hun woonsituatie te verbeteren.\nEen woonproject is sociaal wanneer het de realisatie van sociale huurwoningen, sociale koopwoningen of sociale kavels, met inbegrip van de eventuele gemeenschappelijke voorzieningen en bescheiden huurwoningen betreft."
+          }
+        ],
+        "actor": {
+          "text": "Members of Groep Gent, recognised worship institutions whose deficits the City of Ghent must cover, and taxpayers whose occupation takes place in the context of a social housing project (2026 regulation).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Are exempt from the tax for those occupations.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "For a mixed building project ('gemengd bouwproject') the exemption applies pro rata to the gross floor area. In the archived copy this sentence is indented under item c (social housing project) and is read as qualifying that exemption; the text does not say so expressly, and 'gemengd bouwproject' is not defined in the regulation.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "'Sociaal woonproject' (art. 2): a social housing project or another housing project set up to house families or single persons or to improve their housing situation, as referred to in art. 1.3, \u00a7 1, 70\u00b0 of the Vlaamse Codex Wonen. That Codex provision gives these words as its definition of 'woonproject' and then says that a housing project is social when it concerns the realisation of social rental dwellings, social purchase dwellings or social plots, including any common facilities and modest rental dwellings. Whether exemption (c) covers only social housing projects in that Codex sense or every housing project within the words copied into art. 2 is not settled by the regulation's text: UNKNOWN, the company decides with its own adviser.",
+            "evidenceIds": [
+              "e3",
+              "e6"
+            ]
+          },
+          {
+            "text": "Scope (art. 1): the regulation excludes from its application every occupation in connection with works in or on the public domain itself and every occupation on the waterways.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "These exemptions are limited to the first three assessment years in which the site runs.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Art. 6 is marked as amended by the council in January 2026, in force 1 February 2026.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, tax regulation 'Belasting op de inname van het openbaar domein voor het uitvoeren van werken' (council 17 December 2025, amended 27 January 2026, published 18 December 2025 and 29 January 2026), PDF archived with SHA-256 0d537877\u20261885a, no version IDs. The copy's header says it is valid from 1 February 2026 to 31 December 2026 and 'niet meer geldig vanaf 1 januari 2027', while art. 1 still levies the tax for the assessment years 2026 to 2031 and art. 4 lists rates to 2031; the header and the 2027-2031 regulation (`ghent-public-domain-works-tax-2027-2031`, art. 9) indicate that this text governs only 2026. Follow-up 10 December 2026: settled without an open question: the same council's later regulation levies the same tax for the assessment years 2027 to 2031 and its art. 9 treats occupations running past 31 December 2026 as starting on 1 January 2027, so from 1 January 2027 the later regulation governs those years; the city's regulation page (`ghent-public-domain-works-tax-page`, guidance, quoted in lk-d965db7c-0945-4d40-b518-c5db7d3d450e) lists this regulation as valid from 1 February to 31 December 2026. Neither copy has an express repeal clause, and the council decision of 27 October 2026 itself was not archived.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-93cf6fce-dd0b-434a-b3f2-215023fbc526, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found joined independently amendable rules (ATOMICITY, MAJOR). This record states the Groep Gent, recognised worship and social housing exemption of the second paragraph of art. 6, with its three-year limit only. Quotations re-checked against the archived text. The art. 2 definition of 'sociaal woonproject' was added (MINOR finding).",
+          "LR5 improvement 2026-12-24: added the art. 1 scope exclusions (occupations for works in or on the public domain itself, occupations on the waterways) as a condition with evidence from art. 1 (SCOPE, MINOR, final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-faff0ee2b335db8a1884c4a0).",
+          "LR5 improvement 2026-12-24: added evidence from the archived Vlaamse Codex Wonen, art. 1.3, \u00a7 1, 70\u00b0, flagged as UNKNOWN whether exemption (c) is limited to social housing projects in the Codex sense, and removed the statement that the Codex is not archived (CONDITIONS, MAJOR, final review claude-w25-rev-b); the pro rata sentence is now tied to item c as the layout shows, without stating it as settled (LOGIC, MINOR, final review claude-w25-rev-a).",
+          "Art. 6(c) refers to 'Artikel 2.\u00a7 5', but art. 2 is an unnumbered list of definitions; the reference is read as the art. 2 definition of 'sociaal woonproject'. The decree on recognised worship is not archived and was not read; who belongs to 'Groep Gent' is not defined in the copy. The Vlaamse Codex Wonen is archived (`flemish-housing-codex-decree-2020-07-17`) only with the version of art. 1.3 from 8 September 2026 (version 1544698); the versions in force when the regulation was adopted and earlier in 2026 were not read.",
+          "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-93cf6fce-dd0b-434a-b3f2-215023fbc526",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 6, second paragraph (Groep Gent, worship and social housing exemption)."
+          }
+        ]
+      },
+      "lk-f48c9d03-4b3e-489c-b8b2-957176d15830": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f48c9d03-4b3e-489c-b8b2-957176d15830",
+        "kind": "exception",
+        "title": "Ghent public-domain works occupation tax 2026, art. 6, first paragraph (version from 1 February 2026): the first calendar day counted from the site start date in the permit, or from a later start date notified under art. 3, is exempt from the base tax and the parking-strip surcharge; a site that starts without a permit cannot benefit, even if it obtains a permit later, and for the same location the exemption applies again only when the last occupation ended at least 3 months earlier",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-78d7b7494c6d3380331c8693",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Er is een vrijstelling van de basisbelasting en de toeslag ingenomen parkeerstrook voor de\neerste kalenderdag te rekenen vanaf de aanvangsdatum van de werf voorzien in de\nvergunning, of vanaf de latere startdatum indien deze conform Artikel 3 werd gemeld."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-78d7b7494c6d3380331c8693",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De werf\ndie start zonder vergunning kan niet genieten van deze vrijstelling, zelfs al zou zij later alsnog\neen vergunning verkrijgen. Om opnieuw voor eenzelfde locatie van deze vrijstelling te genieten,\nmoet de laatste inname reeds 3 maanden be\u00ebindigd zijn."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-78d7b7494c6d3380331c8693",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6. Vrijstellingen [gewijzigd gemeenteraad januari 2026; treedt in werking 01/02/2026]"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-public-domain-works-tax-2026",
+            "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+            "passageId": "p-60272f386187ece97cbba5d6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de\ntoepassing van dit belastingreglement.\nElke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement."
+          }
+        ],
+        "actor": {
+          "text": "Taxpayers for occupations of the public domain for works in Ghent (2026 regulation).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Are exempt from the base tax and the parking-strip surcharge for the first calendar day counted from the site start date set in the permit, or from the later start date if it was notified in accordance with art. 3.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A site that starts without a permit cannot benefit, even if it later obtains a permit.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "To benefit again for the same location, the last occupation must have ended at least 3 months earlier.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Scope (art. 1): the regulation excludes from its application every occupation in connection with works in or on the public domain itself and every occupation on the waterways.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Art. 6 is marked as amended by the council in January 2026, in force 1 February 2026.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "One calendar day; 3 months since the end of the last occupation at the same location.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: City of Ghent, tax regulation 'Belasting op de inname van het openbaar domein voor het uitvoeren van werken' (council 17 December 2025, amended 27 January 2026, published 18 December 2025 and 29 January 2026), PDF archived with SHA-256 0d537877\u20261885a, no version IDs. The copy's header says it is valid from 1 February 2026 to 31 December 2026 and 'niet meer geldig vanaf 1 januari 2027', while art. 1 still levies the tax for the assessment years 2026 to 2031 and art. 4 lists rates to 2031; the header and the 2027-2031 regulation (`ghent-public-domain-works-tax-2027-2031`, art. 9) indicate that this text governs only 2026. Follow-up 10 December 2026: settled without an open question: the same council's later regulation levies the same tax for the assessment years 2027 to 2031 and its art. 9 treats occupations running past 31 December 2026 as starting on 1 January 2027, so from 1 January 2027 the later regulation governs those years; the city's regulation page (`ghent-public-domain-works-tax-page`, guidance, quoted in lk-d965db7c-0945-4d40-b518-c5db7d3d450e) lists this regulation as valid from 1 February to 31 December 2026. Neither copy has an express repeal clause, and the council decision of 27 October 2026 itself was not archived.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-93cf6fce-dd0b-434a-b3f2-215023fbc526, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found joined independently amendable rules (ATOMICITY, MAJOR). This record states the one-day exemption of the first paragraph of art. 6 only. Quotations re-checked against the archived text.",
+          "LR5 improvement 2026-12-24: added the art. 1 scope exclusions (occupations for works in or on the public domain itself, occupations on the waterways) as a condition with evidence from art. 1 (SCOPE, MINOR, final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-faff0ee2b335db8a1884c4a0).",
+          "The exemption covers the base tax and the parking-strip surcharge only; the text does not extend it to the traffic-flow hindrance surcharge of art. 4.",
+          "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-93cf6fce-dd0b-434a-b3f2-215023fbc526",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 6, first paragraph (one-day exemption)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "createdAt": "2026-12-24T11:54:19Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
