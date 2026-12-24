@@ -242,6 +242,12 @@ export type RouteId =
   | 'travelDays.add'
   | 'travelYear.read'
   | 'travelDay.remove'
+  | 'teamWork.read'
+  | 'teamWork.add'
+  | 'teamWork.remove'
+  | 'partTime.read'
+  | 'partTime.records'
+  | 'engagement.partTime.set'
   | 'payrollPolicy.get'
   // Company choices (ADR 0045).
   | 'companyChoices.get'
@@ -523,6 +529,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },
   { path: '/engagements/:id/limosa-seen', methods: { PUT: 'engagement.limosaSeen.set' } },
+  { path: '/engagements/:id/part-time', methods: { PUT: 'engagement.partTime.set' } },
   // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026).
   {
     path: '/engagements/:id/worker-category',
@@ -930,6 +937,10 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/payroll/travel-year', methods: { GET: 'travelYear.read' } },
   { path: '/payroll/travel-days/:id', methods: { DELETE: 'travelDay.remove' } },
+  { path: '/payroll/team-work', methods: { GET: 'teamWork.read', POST: 'teamWork.add' } },
+  { path: '/payroll/team-work/:id', methods: { DELETE: 'teamWork.remove' } },
+  { path: '/part-time', methods: { GET: 'partTime.read' } },
+  { path: '/part-time/records', methods: { GET: 'partTime.records' } },
   {
     path: '/company-choices',
     methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },

@@ -77,6 +77,16 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, '2026-01-05', 'own', 425, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
+    // Confirmed team work and part-time terms (BC51 and BC55).
+    env.DB.prepare(
+      "INSERT INTO team_work_days (id, worksite_id, work_date, outcome, task, confirmed_by, confirmed_at) VALUES (?, ?, '2026-01-05', 'team', 'Formwork (demo)', ?, ?)",
+    ).bind(ROBIN, HARBOUR, DEMO.employee, at),
+    env.DB.prepare(
+      'INSERT INTO team_work_members (team_work_id, worker_id, minutes) VALUES (?1, ?1, 480)',
+    ).bind(ROBIN),
+    env.DB.prepare(
+      "UPDATE engagements SET part_time_schedule = 'variable', part_time_weekly_minutes = 1440 WHERE worker_id = ?",
+    ).bind(ROBIN),
     env.DB.prepare(
       "INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, version, requested_by, created_at, updated_at) VALUES (?, ?, 'holiday', '2026-06-04', '2026-06-04', 1440, 'pending', 1, ?, ?, ?)",
     ).bind(ROBIN, ROBIN, DEMO.employee, at, at),
@@ -353,6 +363,8 @@ describe('personal data export', () => {
         'workingTimeAgreements',
         'wageCategories',
         'travelDays',
+        'teamWork',
+        'teamWorkConfirmed',
         'vehicleAssignments',
         'trips',
         'tripCorrections',

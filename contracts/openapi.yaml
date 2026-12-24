@@ -8455,7 +8455,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8525,6 +8525,16 @@ paths:
                 regionalFinds: { type: boolean }
                 regionalEnergyPapers: { type: boolean }
                 chainCheck: { type: boolean }
+                sickPaySize: { type: [string, 'null'], enum: [below-20, 20-or-more, null] }
+                sickPaySizeOn: { type: [string, 'null'], format: date }
+                sickPayOffice: { type: [string, 'null'], maxLength: 120 }
+                sickPayOfficeUrl: { type: [string, 'null'], maxLength: 300, pattern: '^https://' }
+                sickPaySender: { type: [string, 'null'], enum: [company, social-secretariat, null] }
+                partTime: { type: boolean }
+                partTimeNoticeDays: { type: integer, minimum: 3, maximum: 30 }
+                partTimeAgreement: { type: [string, 'null'], maxLength: 120 }
+                partTimeAppNotice: { type: [string, 'null'], enum: ['yes', 'no', null] }
+                teamWork: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -12538,6 +12548,16 @@ components:
           regionalFinds,
           regionalEnergyPapers,
           chainCheck,
+          sickPaySize,
+          sickPaySizeOn,
+          sickPayOffice,
+          sickPayOfficeUrl,
+          sickPaySender,
+          partTime,
+          partTimeNoticeDays,
+          partTimeAgreement,
+          partTimeAppNotice,
+          teamWork,
           changes,
           version,
         ]
@@ -12695,6 +12715,51 @@ components:
             Whether the ready-to-start check names, to administrators, a direct subcontractor on a planned Flemish site
             whose statement or documents have no day recorded (ADR 0031 amendment of 23 December 2026). False by
             default; advice only.
+        sickPaySize:
+          type: [string, 'null']
+          enum: [below-20, 20-or-more, null]
+          description: >-
+            The company's RSZ size class for the sick-pay refund of PC 124 (BC50, ADR 0123); null when not known.
+        sickPaySizeOn:
+          type: [string, 'null']
+          format: date
+          description: The day from which the company knows that class; null without a class.
+        sickPayOffice:
+          type: [string, 'null']
+          maxLength: 120
+          description: The compensation office the company joined.
+        sickPayOfficeUrl:
+          type: [string, 'null']
+          maxLength: 300
+          description: The office's web page, over https.
+        sickPaySender:
+          type: [string, 'null']
+          enum: [company, social-secretariat, null]
+          description: Who sends the certificates to the office.
+        partTime:
+          type: boolean
+          description: >-
+            Whether administrators record part-time engagements and see their notice days and deviations (BC55, ADR
+            0124). False by default: a new record is refused (409 choice-off). Switching it off deletes nothing.
+        partTimeNoticeDays:
+          type: integer
+          minimum: 3
+          maximum: 30
+          description: Working days of notice for a variable schedule, as the company's work rules say; 7 by default.
+        partTimeAgreement:
+          type: [string, 'null']
+          maxLength: 120
+          description: The generally binding agreement that shortens the seven days, as the company typed it.
+        partTimeAppNotice:
+          type: [string, 'null']
+          enum: ['yes', 'no', null]
+          description: Whether the work rules name Flie as the way the notice is given; null when not known.
+        teamWork:
+          type: boolean
+          description: >-
+            Whether administrators confirm who worked as a team on site, for the list the wage-tax exemption asks
+            (BC51, ADR 0125). False by default: a new record is refused (409 choice-off). Switching it off deletes
+            nothing.
         changes:
           type: object
           required:
@@ -12717,6 +12782,9 @@ components:
               limosaSeen,
               chainCheck,
               weatherAbsences,
+              sickPay,
+              partTime,
+              teamWork,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -12734,6 +12802,9 @@ components:
             limosaSeen: { $ref: '#/components/schemas/CompanyChoiceChange' }
             chainCheck: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherAbsences: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            sickPay: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            partTime: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            teamWork: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     FirstAidCard:
       type: object

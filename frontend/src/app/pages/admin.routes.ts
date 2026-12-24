@@ -12,6 +12,8 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // Part-time workers: notice and deviations, a company choice (BC55, ADR 0124).
+  { path: 'part-time', loadComponent: () => import('./part-time').then((m) => m.PartTimePage) },
   // The register of equipment inspections, a company choice (BC37, ADR 0111).
   {
     path: 'equipment-inspections',

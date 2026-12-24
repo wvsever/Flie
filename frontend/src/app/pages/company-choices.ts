@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   signal,
+  viewChild,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -12,6 +13,11 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import type { AgencyPayrollChoice } from '../shared/payroll';
 import type { WeatherListActivity } from '../shared/weather-stops';
+import {
+  CompanyChoicesPayroll,
+  type PayrollChoiceCard,
+  type PayrollChoices,
+} from './company-choices-payroll';
 
 export type SubcontractorCounting = 'every-level' | 'direct-only';
 export type AgencyAttendance = 'rsz-service' | 'flie';
@@ -40,7 +46,8 @@ export type ChoiceCard =
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | PayrollChoiceCard;
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -93,7 +100,7 @@ export interface ChoiceChange {
 }
 
 /** The company's choices as the server stores them (ADR 0045). */
-export interface CompanyChoices {
+export interface CompanyChoices extends Partial<PayrollChoices> {
   readonly subcontractorCounting: SubcontractorCounting;
   readonly agencyAttendance: AgencyAttendance;
   readonly withholdingYears: number;
@@ -226,7 +233,7 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
  */
 @Component({
   selector: 'flie-company-choices',
-  imports: [RouterLink],
+  imports: [RouterLink, CompanyChoicesPayroll],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .cards {
@@ -1011,6 +1018,8 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('weatherAbsences') }}</p>
           </section>
 
+          <flie-company-choices-payroll [stored]="stored" [changed]="changedOf" />
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -1149,6 +1158,8 @@ export class CompanyChoicesPage implements OnInit {
       ? this.i18n.t('choices.payments.deletesNone', { years })
       : this.i18n.t('choices.payments.deletes', { years, year, count });
   });
+  private readonly payrollCards = viewChild(CompanyChoicesPayroll);
+  protected readonly changedOf = (card: ChoiceCard): string => this.changed(card);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -1156,7 +1167,8 @@ export class CompanyChoicesPage implements OnInit {
     () =>
       this.validYears(this.draftYears()) &&
       this.validYears(this.draftPaymentYears()) &&
-      this.validYears(this.draftAccidentYears()),
+      this.validYears(this.draftAccidentYears()) &&
+      (this.payrollCards()?.valid() ?? true),
   );
 
   ngOnInit(): void {
@@ -1323,6 +1335,7 @@ export class CompanyChoicesPage implements OnInit {
           regionalFinds: this.draftFinds(),
           regionalEnergyPapers: this.draftEnergyPapers(),
           chainCheck: this.draftChainCheck(),
+          ...this.payrollCards()?.values(),
           version: current.version,
         }),
       );

@@ -6765,4 +6765,310 @@ export const pagesNl: PageMessages = {
   'choices.weather.law':
     'Het besluit gaat over arbeiders die door slecht weer moeten stoppen nadat ze begonnen zijn. Op de lijst staan bijvoorbeeld grondwerken, funderingen, wegen, metsel- en betonwerk, afbraak, steigerbouw en dakwerken. Schilderen, tegelwerk, pleisterwerk en schrijnwerk staan er niet op. Bij “Nee” laat Flie de verloren uren uit het loonbestand.',
   'choices.weather.who': 'Uw sociaal secretariaat.',
+  'sickPay.title': 'Terugbetaling gewaarborgd loon: laatste dag om het attest te sturen',
+  'sickPay.intro':
+    'Een klein bouwbedrijf (PC 124, minder dan 20 werknemers volgens de RSZ) kan 94,81% van het gewaarborgd maandloon van een zieke arbeider terugkrijgen, als het attest op tijd bij de patronale vereveningsdienst is.',
+  'sickPay.notKept':
+    'Niets van wat u hier typt, wordt verstuurd of bewaard. Het is weg zodra u de pagina verlaat.',
+  'sickPay.tooLarge':
+    'Uw bedrijf registreerde 20 of meer werknemers als belangrijkheidscode bij de RSZ. De overeenkomst geldt dan niet, dus voor deze terugbetaling hoeft u geen attest te sturen.',
+  'sickPay.sizeUnknown':
+    'De terugbetaling bestaat alleen voor bedrijven met minder dan 20 werknemers volgens hun belangrijkheidscode bij de RSZ. Die van u is niet geregistreerd: vraag ze na bij uw sociaal secretariaat.',
+  'sickPay.settings': 'Registreer uw grootteklasse en vereveningsdienst bij Bedrijfskeuzes',
+  'sickPay.absence': 'De afwezigheid',
+  'sickPay.first': 'Eerste dag van de ziekte',
+  'sickPay.case': 'Wat hebt u?',
+  'sickPay.case.certificate': 'Een medisch attest',
+  'sickPay.case.specialist': 'Een attest van een ziekenhuisarts of een specialist',
+  'sickPay.case.one-day': 'Eén dag, zonder attest',
+  'sickPay.when': 'Wanneer versturen',
+  'sickPay.safe': 'Verstuur het uiterlijk op {date}. Die dag is veilig.',
+  'sickPay.latest':
+    'In de ruimste lezing van de overeenkomst is de laatste dag {date}. Reken daar niet op.',
+  'sickPay.passed': 'Weekenddagen en feestdagen ertussen: {days}.',
+  'sickPay.whyDays':
+    'De overeenkomst zegt niet of de eerste dag of een zaterdag als werkdag telt. De veilige dag telt beide; de laatste dag geen van beide. Zondagen en feestdagen tellen hier nooit. De eigen vrije dagen van uw bedrijf tellen wel.',
+  'sickPay.whyMonth':
+    'Met zo’n attest is de termijn één maand vanaf de eerste dag. De veilige dag is de dag voor de maand om is.',
+  'sickPay.oneDayNote':
+    'Sinds 1 januari 2026 heeft een werknemer twee keer per kalenderjaar geen attest nodig voor de eerste ziektedag (wet van 3 juli 1978, art. 31). De overeenkomst spreekt nog van drie meldingen per jaar, en of afwezigheden van één dag nog worden terugbetaald, zou in april 2024 worden bekeken. Vraag beide na bij uw dienst.',
+  'sickPay.sizeBefore':
+    'Uw grootteklasse is geregistreerd vanaf {date}, na deze eerste dag. De klasse op de eerste ziektedag telt.',
+  'sickPay.safeOver':
+    'De veilige dag is voorbij. Verstuur het vandaag en vraag uw dienst of het nog op tijd is.',
+  'sickPay.latestOver':
+    'Beide dagen zijn voorbij. Bel uw dienst: alleen die kan zeggen of ze het attest nog aanvaardt.',
+  'sickPay.calendar': 'Zet de veilige dag in mijn agenda (.ics)',
+  'sickPay.calendarNote': 'Het agendabestand noemt niemand en vermeldt geen ziekte.',
+  'sickPay.calendarSummary': 'Document naar de vereveningsdienst sturen',
+  'sickPay.calendarText':
+    'Herinnering gemaakt met Flie. Verstuur het vandaag en bewaar de bevestiging.',
+  'sickPay.noticeTitle': 'De melding voor één dag zonder attest',
+  'sickPay.noticeIntro':
+    'De melding gebeurt schriftelijk. Kopieer de tekst en vul zelf het rijksregisternummer van de werknemer in: Flie vraagt er niet om. Uw dienst kan een eigen formulier hebben.',
+  'sickPay.name': 'Naam van de werknemer',
+  'sickPay.time': 'De hoeveelste keer dit kalenderjaar',
+  'sickPay.time.first': 'Eerste keer',
+  'sickPay.time.second': 'Tweede keer',
+  'sickPay.text': 'Tekst om te kopiëren',
+  'sickPay.noticeText':
+    'Melding van een ziekteperiode van één dag, zonder medisch attest\n(cao van 20 april 2023, 179607/CO/124, art. 6, § 4)\n\nWerkgever: {company}\nWerknemer: {name}\nRijksregisternummer: …\nZiektedag: {date}\nDit kalenderjaar: {time}',
+  'sickPay.copy': 'Kopieer de tekst',
+  'sickPay.copied': 'Gekopieerd. Flie bewaart geen kopie.',
+  'sickPay.copyFailed': 'Kopiëren lukte niet. Selecteer de tekst en kopieer die zelf.',
+  'sickPay.where': 'Waarheen en wat u nakijkt',
+  'sickPay.office': 'Uw vereveningsdienst: {office}',
+  'sickPay.officeUnknown':
+    'Uw vereveningsdienst is niet geregistreerd. Werkgevers die er geen kozen, kunnen aansluiten bij de eigen dienst van Constructiv.',
+  'sickPay.officeLink': 'Open de pagina van de dienst',
+  'sickPay.sender.unknown':
+    'Wie het attest verstuurt, is niet geregistreerd. Meestal doet het bedrijf dat zelf, niet het sociaal secretariaat.',
+  'sickPay.sender.company': 'Uw bedrijf verstuurt het attest zelf.',
+  'sickPay.sender.secretariat':
+    'Uw sociaal secretariaat verstuurt het: geef het attest meteen door.',
+  'sickPay.checks': 'Kijk zelf na',
+  'sickPay.check.joined': 'Het bedrijf was al vóór deze ziekte aangesloten bij de dienst.',
+  'sickPay.check.contributions':
+    'De bijdragen voor de RSZ en Constructiv zijn betaald en er zijn geen sociale schulden op de dag van de terugbetaling.',
+  'sickPay.check.unaltered':
+    'Op het attest is niets gewijzigd of geschrapt. Is dat wel zo, vraag dan een duplicaat.',
+  'sickPay.check.extensions':
+    'Elke verlenging of herval heeft een eigen attest, en ook dat is verstuurd.',
+  'sickPay.check.confirmed': 'U kreeg een bevestiging van de dienst en bewaart die.',
+  'sickPay.june':
+    'Van dienst veranderen? Zeg op ten laatste op 30 juni. De verandering gaat in op 1 januari.',
+  'sickPay.source':
+    'Cao van 20 april 2023 (179607/CO/124), algemeen verbindend verklaard bij koninklijk besluit van 21 juli 2023. Alleen advies: Flie verstuurt niets en zegt niet dat u recht hebt op een terugbetaling. Niet gevalideerd door een specialist.',
+  'choices.sickPay.title': 'Terugbetaling gewaarborgd loon (PC 124)',
+  'choices.sickPay.question': 'Wat is de belangrijkheidscode van uw bedrijf bij de RSZ?',
+  'choices.sickPay.size.unknown': 'Niet bekend',
+  'choices.sickPay.size.below-20': 'Minder dan 20 werknemers',
+  'choices.sickPay.size.20-or-more': '20 of meer werknemers',
+  'choices.sickPay.sizeOn': 'Klasse bekend vanaf',
+  'choices.sickPay.office': 'Patronale vereveningsdienst',
+  'choices.sickPay.url': 'Webpagina van de dienst',
+  'choices.sickPay.urlHint': 'Begint met https://. Dit wordt een link op de pagina.',
+  'choices.sickPay.sender': 'Wie verstuurt de attesten?',
+  'choices.sickPay.sender.unknown': 'Niet geregistreerd',
+  'choices.sickPay.sender.company': 'Wij versturen ze zelf',
+  'choices.sickPay.sender.social-secretariat': 'Ons sociaal secretariaat',
+  'choices.sickPay.law':
+    'De terugbetaling bestaat voor bedrijven van PC 124 met minder dan 20 werknemers volgens de belangrijkheidscode van de RSZ op de eerste ziektedag, die vooraf aangesloten zijn bij een vereveningsdienst (cao 179607/CO/124, art. 1 en 4). Deze gegevens gaan alleen over uw bedrijf. Flie bewaart niets over een zieke werknemer.',
+  'choices.sickPay.who': 'Uw sociaal secretariaat voor de grootteklasse, en uw vereveningsdienst.',
+  'choices.sickPay.link': 'Open de pagina met de laatste dag om te versturen',
+  'choices.partTime.title': 'Deeltijdse werknemers: bericht en afwijkingen',
+  'choices.partTime.question': 'Wilt u deeltijdse werkroosters opvolgen in Flie?',
+  'choices.partTime.on': 'Ja: registreer wie deeltijds werkt en toon berichtdagen en afwijkingen',
+  'choices.partTime.off': 'Nee',
+  'choices.partTime.days': 'Werkdagen vooraf voor een variabel werkrooster',
+  'choices.partTime.daysHint':
+    'Neem het aantal over uit uw arbeidsreglement. De wet zegt zeven; een algemeen verbindend verklaarde cao kan tot drie gaan.',
+  'choices.partTime.agreement': 'Cao die de zeven dagen verkort (nummer)',
+  'choices.partTime.short':
+    'Voor minder dan zeven dagen is een algemeen verbindend verklaarde cao nodig. Vul het nummer in, of vraag het uw sociaal secretariaat.',
+  'choices.partTime.app':
+    'Noemt uw arbeidsreglement Flie als de manier waarop werknemers hun rooster krijgen?',
+  'choices.partTime.app.unknown': 'Niet bekend',
+  'choices.partTime.app.yes': 'Ja',
+  'choices.partTime.app.no': 'Nee: wij geven een gedateerd bericht op papier',
+  'choices.partTime.what':
+    'Per tewerkstelling: deeltijds met een vast of variabel rooster, de wekelijkse uren en de referteperiode. Alleen beheerders registreren en zien het. Het staat in de gegevensexport van de werknemer en wordt samen met de tewerkstelling verwijderd. Kiest u later Nee, dan wordt het verborgen, niet verwijderd.',
+  'choices.partTime.law':
+    'Een variabel werkrooster wordt minstens zeven werkdagen vooraf schriftelijk meegedeeld (wet van 8 april 1965, art. 6, § 1, 1°), en afwijkingen op een deeltijds rooster worden opgetekend (programmawet van 22 december 1989, art. 160 tot 164). Flie geeft alleen advies en weigert geen planning. Niet gevalideerd door een specialist.',
+  'choices.partTime.link': 'Open de pagina Deeltijds',
+  'choices.teamWork.title': 'Ploegverband op de werf (vrijstelling bedrijfsvoorheffing)',
+  'choices.teamWork.question': 'Wilt u in Flie bevestigen wie op de werf in ploegverband werkte?',
+  'choices.teamWork.on': 'Ja: bevestig ploegen en maak de maandlijst',
+  'choices.teamWork.off': 'Nee',
+  'choices.teamWork.what':
+    'Per werf en dag: wie samenwerkte, aan welke taak, hoeveel uur, of iemand student of leerling is, wie het bevestigde en wanneer. Geen loon en geen belasting. Alleen beheerders registreren en zien het. Het staat in de gegevensexport van de werknemer en wordt samen met de goedgekeurde uren van die week verwijderd. Kiest u later Nee, dan wordt het verborgen, niet verwijderd.',
+  'choices.teamWork.law':
+    'Een werkgever met ploegen van minstens twee personen op de werf mag een deel van de bedrijfsvoorheffing behouden, en houdt een lijst bij per maand en werknemer (WIB 1992, art. 275/5, § 5; koninklijk besluit, bijlage IIIter, V/3). Gelijktijdig op de werf zijn bewijst geen ploegverband (hof van beroep Antwerpen, 6 mei 2025). Flie maakt een ontwerp, beslist niets en berekent geen bedrag. Niet gevalideerd door een specialist.',
+  'choices.teamWork.who': 'Uw loonsecretariaat en uw boekhouder.',
+  'choices.teamWork.link': 'Open de pagina Ploegverband op de werf',
+  'partTime.back': 'Uren',
+  'partTime.title': 'Deeltijdse werknemers',
+  'partTime.intro':
+    'Wat het contract zegt, of een variabel rooster op tijd gepubliceerd is, en waar de geregistreerde uren van de planning afwijken.',
+  'partTime.off': 'Uw bedrijf volgt deeltijdse roosters niet op in Flie.',
+  'partTime.settings': 'Wijzig dit bij Keuzes van het bedrijf',
+  'partTime.terms': 'Wie deeltijds werkt',
+  'partTime.termsHint':
+    'Neem dit over uit de arbeidsovereenkomst. Zonder dit verschijnt er niets voor de werknemer.',
+  'partTime.nobody': 'In deze periode staat niemand als deeltijds genoteerd.',
+  'partTime.clear': 'Verwijderen',
+  'partTime.clearOne': 'Verwijder het deeltijdse contract van {name}',
+  'partTime.worker': 'Werknemer',
+  'partTime.choose': 'Kies een werknemer',
+  'partTime.schedule': 'Rooster in het contract',
+  'partTime.schedule.fixed': 'Vast rooster',
+  'partTime.schedule.variable': 'Variabel rooster',
+  'partTime.hours': 'Uren per week',
+  'partTime.hoursHint': 'Bijvoorbeeld 24 of 19:20. Hoogstens 40.',
+  'partTime.months': 'Maanden waarover de uren gemiddeld worden (niet verplicht)',
+  'partTime.monthsHint': 'Zoals uw arbeidsreglement of een cao zegt. Hoogstens 12.',
+  'partTime.save': 'Bewaren',
+  'partTime.saved': 'Bewaard voor {name}.',
+  'partTime.cleared': 'Verwijderd voor {name}.',
+  'partTime.badHours': 'Typ de uren per week als 24, 24,5 of 24:30, hoogstens 40.',
+  'partTime.badPeriod': 'Kies een periode van hoogstens 31 dagen die eindigt na het begin.',
+  'partTime.described': '{schedule}, {hours} uur per week.',
+  'partTime.average': 'Gemiddeld over {months} maanden.',
+  'partTime.period': 'Periode',
+  'partTime.from': 'Van',
+  'partTime.to': 'Tot en met',
+  'partTime.show': 'Toon rooster en uren van',
+  'partTime.given': 'Is het rooster op tijd bezorgd?',
+  'partTime.rule':
+    'Termijn: {days} volle werkdagen voor de shift, maandag tot vrijdag. Feestdagen en uw vrije dagen tellen niet mee. Dit is een voorzichtige telling.',
+  'partTime.ruleAgreement':
+    'Termijn: {days} volle werkdagen voor de shift, maandag tot vrijdag, volgens de cao die u noteerde ({agreement}). Feestdagen en uw vrije dagen tellen niet mee. Dit is een voorzichtige telling.',
+  'partTime.app.yes':
+    'U noteerde dat uw arbeidsreglement Flie noemt als de manier waarop werknemers hun rooster krijgen.',
+  'partTime.app.no':
+    'U noteerde dat uw arbeidsreglement Flie niet noemt. De planning publiceren is geen kennisgeving: geef het gedateerde bericht hieronder.',
+  'partTime.app.unknown':
+    'Ga na of uw arbeidsreglement Flie noemt als de manier waarop werknemers hun rooster krijgen. Zo niet, geef het gedateerde bericht hieronder.',
+  'partTime.history':
+    'Oudere gepubliceerde planningen zijn verwijderd. De eerste data hier kunnen later zijn dan de echte.',
+  'partTime.lastDay': 'Laatste dag voor de kennisgeving: {date}',
+  'partTime.step.planned': 'Gepubliceerd op {date}: {hours}.',
+  'partTime.step.changed': 'Gewijzigd op {date} naar {hours}.',
+  'partTime.step.cancelled': 'Van de planning gehaald op {date}.',
+  'partTime.late': 'Na de laatste dag voor de kennisgeving.',
+  'partTime.lateNote':
+    'Een werknemer mag uren weigeren die niet op tijd zijn aangekondigd. Schrapt u uren te laat, dan worden ze volgens de FOD Werkgelegenheid toch betaald. Vraag het uw sociaal secretariaat.',
+  'partTime.noPlan': 'Geen gepubliceerde planning in deze periode.',
+  'partTime.printNotice': 'Druk het gedateerde bericht af',
+  'partTime.deviations': 'Waar de uren van de planning afwijken',
+  'partTime.compare': 'Gepland: {planned}. Geregistreerd: {recorded}.',
+  'partTime.nothing': 'niets',
+  'partTime.noDeviations': 'Geen afwijkingen in deze periode.',
+  'partTime.kind.same': 'Zelfde uren als gepland.',
+  'partTime.kind.differs': 'Een ander aantal werkperiodes dan gepland.',
+  'partTime.kind.not-planned': 'Gewerkt zonder gepubliceerde uren.',
+  'partTime.kind.not-recorded': 'Geen uren geregistreerd. Was de werknemer afwezig?',
+  'partTime.kind.running': 'Nog aan het werk, of geen einde geregistreerd.',
+  'partTime.startLater': '{minutes} minuten later begonnen.',
+  'partTime.startEarlier': '{minutes} minuten vroeger begonnen.',
+  'partTime.endLater': '{minutes} minuten later gestopt.',
+  'partTime.endEarlier': '{minutes} minuten vroeger gestopt.',
+  'partTime.origin.later': 'Een registratie kwam later in Flie aan dan het moment zelf.',
+  'partTime.origin.correction':
+    'Een registratie is bij een controle toegevoegd, niet op het moment zelf.',
+  'partTime.voided': 'Registraties die bij een controle geschrapt zijn: {count}.',
+  'partTime.printPeriod': 'Druk het overzicht van deze periode af',
+  'partTime.form': 'Papieren document of tijdregistratie?',
+  'partTime.formIntro':
+    'Elke afwijking van het rooster moet op een controledocument staan. Een tijdregistratie mag het document vervangen als dit alles klopt. Ga het na met uw adviseur.',
+  'partTime.condition.times': 'Het noemt de werknemer en toont per dag begin, einde en pauzes.',
+  'partTime.condition.moment': 'Elke registratie gebeurt op het moment zelf.',
+  'partTime.condition.consult': 'De werknemer en de inspecteur kunnen het inkijken.',
+  'partTime.condition.kept': 'Het wordt bewaard zolang de wet vraagt: ongeveer vijf jaar.',
+  'partTime.condition.union': 'De vakbondsafvaardiging kan het controleren, als u er een hebt.',
+  'partTime.keepNone':
+    'Voor tijdregistraties is in Flie geen bewaartermijn ingesteld. Stel minstens zes jaar in om boven de wettelijke termijn te blijven.',
+  'partTime.keepShort':
+    'Flie verwijdert tijdregistraties na {years} jaar. Stel minstens zes jaar in om boven de wettelijke termijn te blijven.',
+  'partTime.keepLink': 'Open Instellingen',
+  'partTime.printBlank': 'Druk een leeg controledocument af',
+  'partTime.source':
+    'Arbeidsreglementenwet van 8 april 1965, art. 6; programmawet van 22 december 1989, art. 157 tot 169. Niet nagekeken door een specialist. Flie weigert geen planning en beoordeelt de kennisgeving niet.',
+  'partTime.print.noticeTitle': 'Kennisgeving van het werkrooster',
+  'partTime.print.head': '{company}. Voor {name}. Datum van dit bericht: {date}.',
+  'partTime.print.date': 'Datum',
+  'partTime.print.hours': 'Werkuren',
+  'partTime.print.sign': 'Handtekening van de werkgever: ____________________',
+  'partTime.print.periodTitle': 'Deeltijds rooster en geregistreerde uren',
+  'partTime.print.periodHead':
+    '{company}. Werknemer: {name}. Periode: {from} tot en met {to}. Afgedrukt op {date}.',
+  'partTime.print.planned': 'Gepland',
+  'partTime.print.recorded': 'Geregistreerd',
+  'partTime.print.breaks': 'Pauzes',
+  'partTime.print.difference': 'Afwijking',
+  'partTime.print.periodFoot':
+    'Gepland: de laatste planning die voor het begin van de dag gepubliceerd was. Gemaakt met Flie uit de eigen gegevens van het bedrijf.',
+  'partTime.print.blankTitle': 'Afwijkingen van het deeltijdse rooster',
+  'partTime.print.blankHead': 'Werkgever: {company}. Werknemer: ____________________',
+  'partTime.print.start': 'Begin',
+  'partTime.print.end': 'Einde',
+  'partTime.print.signature': 'Handtekening werknemer',
+  'partTime.print.blankFoot':
+    'Noteer elke afwijking op het moment zelf. De werknemer tekent bij elke regel.',
+  'planPartTime.title': 'Deeltijdse werknemers met een variabel rooster',
+  'planPartTime.before': '{name}, {date}: publiceer uiterlijk op {last} om op tijd te verwittigen.',
+  'planPartTime.late':
+    '{name}, {date}: de laatste dag voor de kennisgeving was {last}. De werknemer mag deze wijziging weigeren.',
+  'planPartTime.note': 'U kunt nog altijd publiceren. Termijnen en afwijkingen:',
+  'teamWork.title': 'Ploegwerk op de werf',
+  'teamWork.intro':
+    'Geef aan wie op een werf samenwerkte en aan welke taak. Flie maakt dan de maandlijst voor uw loonadministratie.',
+  'teamWork.draft':
+    'Ontwerp, geen bewijs. Tegelijk op een werf zijn toont geen ploegwerk aan. Uw loonadministratie beslist over de vrijstelling, vult de lonen aan en doet de aangifte.',
+  'teamWork.off': 'Uw bedrijf bevestigt ploegwerk niet in Flie.',
+  'teamWork.open': 'Werkten zij als ploeg?',
+  'teamWork.openHint':
+    'Alleen goedgekeurde weken staan hier. Pas namen en minuten aan als de dag anders was.',
+  'teamWork.noneOpen': 'Niets meer te beantwoorden voor deze maand.',
+  'teamWork.alone': 'Alleen op een werf volgens Flie: {count}',
+  'teamWork.aloneHint':
+    'Beantwoord deze alleen als iemand zonder uren in Flie bij de ploeg hoorde.',
+  'teamWork.answerTitle': '{date}, {site}',
+  'teamWork.minutes': 'Minuten in de ploeg (hoogstens {max})',
+  'teamWork.isLearner': 'Student, of leerling in alternerende opleiding',
+  'teamWork.partner': 'Hoorde iemand zonder uren in Flie bij de ploeg?',
+  'teamWork.partner.nobody': 'Nee',
+  'teamWork.partner.manager': 'Ja: de zaakvoerder werkte mee',
+  'teamWork.partner.subcontractor': 'Ja: een werknemer van een onderaannemer',
+  'teamWork.whichTask': 'Welke taak deden zij samen?',
+  'teamWork.outcome.team': 'Zij werkten als ploeg',
+  'teamWork.outcome.separate': 'Aparte taken',
+  'teamWork.outcome.unsure': 'Niet zeker',
+  'teamWork.needs':
+    'Voor een ploeg: minstens twee personen, minuten binnen de goedgekeurde tijd, en de taak.',
+  'teamWork.answers': 'Uw antwoorden',
+  'teamWork.noAnswers': 'Nog geen antwoorden voor deze maand.',
+  'teamWork.task': 'Ploeg: {task}',
+  'teamWork.member': '{name}, {hours} uur',
+  'teamWork.learner': 'student of leerling',
+  'teamWork.employer.agency': 'uitzendkracht',
+  'teamWork.employer.other': 'ander bedrijf',
+  'teamWork.confirmed': 'Beantwoord door {name} op {date}',
+  'teamWork.removeOne': 'Verwijder het antwoord voor {date}, {site}',
+  'teamWork.removed': 'Antwoord voor {date}, {site} verwijderd.',
+  'teamWork.saved.team': 'Ploeg genoteerd voor {date}, {site}.',
+  'teamWork.saved.separate': 'Genoteerd als aparte taken voor {date}, {site}.',
+  'teamWork.saved.unsure':
+    'Genoteerd als niet zeker voor {date}, {site}. Deze uren tellen niet mee.',
+  'teamWork.verdict.unclear':
+    'Niet meegeteld: de enige tweede persoon werkt voor een ander bedrijf of een uitzendkantoor. Vraag het uw loonadministratie.',
+  'teamWork.verdict.too-small':
+    'Niet meegeteld: een student of leerling telt niet als een van de twee.',
+  'teamWork.verdict.changed':
+    'Niet meegeteld: de goedgekeurde uren zijn gewijzigd of de week is heropend. Verwijder dit antwoord en geef het opnieuw na goedkeuring.',
+  'teamWork.notApproved': 'De week van een werknemer is niet meer goedgekeurd. Keur ze eerst goed.',
+  'teamWork.moreThanWorked': 'De minuten zijn meer dan de goedgekeurde tijd op deze werf.',
+  'teamWork.noTime': 'Een werknemer heeft die dag geen goedgekeurde tijd op deze werf.',
+  'teamWork.list': 'De maandlijst',
+  'teamWork.listHint':
+    'Alleen bevestigde ploeguren tellen. De toets: minstens een derde van de arbeidstijd van de maand in ploeg op de werf.',
+  'teamWork.hours': 'Ploeg op de werf: {team} uur van {total} geregistreerde uren',
+  'teamWork.third': 'Minstens een derde van de geregistreerde uren.',
+  'teamWork.belowThird': 'Minder dan een derde van de geregistreerde uren.',
+  'teamWork.unconfirmed': 'Samen op een werf, niet bevestigd: {hours} uur. Niet meegeteld.',
+  'teamWork.unclearHours':
+    'Ploeg met een onduidelijke tweede persoon: {hours} uur. Niet meegeteld.',
+  'teamWork.waiting': 'Wacht op goedkeuring: {hours} uur. Niet opgenomen.',
+  'teamWork.noTimeMonth': 'Geen geregistreerde uren in deze maand.',
+  'teamWork.download': 'Download de ontwerplijst (CSV)',
+  'teamWork.downloadNote':
+    'De kolommen voor betaalde uren zonder werk, loon, voorheffing en uurloon zijn leeg voor uw loonadministratie.',
+  'teamWork.sites': 'Bewijs per werf',
+  'teamWork.proof.declared': 'Aangifte van werken: {reference}',
+  'teamWork.proof.notRequired': 'Genoteerd als niet verplicht: {reason}',
+  'teamWork.proof.none': 'Geen bewijs genoteerd. Voeg de aangifte toe op de pagina van de werf.',
+  'teamWork.agency':
+    'Voor uitzendkrachten vraagt het uitzendkantoor de vrijstelling. Zij staan niet in deze lijst.',
+  'teamWork.source':
+    'WIB 92, art. 275/5, § 5; KB/WIB 92, bijlage IIIter, V/3; hof van beroep Antwerpen, 6 mei 2025, 2023/AR/1570. Niet nagekeken door een specialist. Het minimumuurloon voor 2027 is nog niet gepubliceerd.',
 };

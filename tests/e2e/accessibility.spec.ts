@@ -18,6 +18,10 @@ const SCREENS: Readonly<
       '/plan/calendar',
       // Economic unemployment in PC 124 (BC42 Part A, ADR 0064).
       '/plan/economic-unemployment',
+      // BC50, BC55 and BC51 (ADR 0123, ADR 0124, ADR 0125).
+      '/plan/sick-pay-refund',
+      '/part-time',
+      '/payroll/team-work',
       '/obligations/inventory',
       '/settings/agreements',
       '/settings/agreements/allowances',

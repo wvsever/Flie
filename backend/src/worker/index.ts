@@ -229,6 +229,8 @@ import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-s
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import * as wageCategories from '../application/wage-categories';
 import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
+import * as partTime from '../application/part-time';
+import * as teamWork from '../application/team-work';
 import * as travelDays from '../application/travel-days';
 import * as projectCertificates from '../application/project-certificates';
 import * as publicContracts from '../application/public-contracts';
@@ -240,6 +242,8 @@ import * as recognitions from '../application/recognitions';
 import { D1CompanyAgreementStore } from './adapters/d1-company-agreement-store';
 import { D1RecognitionStore } from './adapters/d1-recognition-store';
 import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
+import { D1PartTimeStore } from './adapters/d1-part-time-store';
+import { D1TeamWorkStore } from './adapters/d1-team-work-store';
 import { D1TravelDayStore } from './adapters/d1-travel-day-store';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
@@ -2493,6 +2497,67 @@ const TRAVEL_DAY_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Team work on site, confirmed by the office (BC51, ADR 0125). */
+function teamWorkDeps(c: Context): teamWork.TeamWorkDeps {
+  return {
+    ...c.sites,
+    teamWork: new D1TeamWorkStore(c.env.DB),
+    choices: new D1CompanyChoicesStore(c.env.DB),
+  };
+}
+
+const TEAM_WORK_HANDLERS = {
+  'teamWork.read': siteRead(
+    (c) => teamWork.readTeamWork(teamWorkDeps(c), c.actor, c.url.searchParams.get('month')),
+    (value) => value,
+  ),
+  'teamWork.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await teamWork.addTeamWork(teamWorkDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'teamWork.remove': siteRead(
+    (c) => teamWork.removeTeamWork(teamWorkDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Part-time contracts, their published plans and recorded time (BC55, ADR 0124). */
+function partTimeDeps(c: Context): partTime.PartTimeDeps {
+  return {
+    partTime: new D1PartTimeStore(c.env.DB),
+    planning: c.sites.planning,
+    time: c.sites.time,
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+  };
+}
+
+const PART_TIME_HANDLERS = {
+  'partTime.read': siteRead(
+    (c) =>
+      partTime.readPartTime(partTimeDeps(c), c.actor, {
+        from: c.url.searchParams.get('from'),
+        to: c.url.searchParams.get('to'),
+      }),
+    (value) => value,
+  ),
+  'partTime.records': siteRead(
+    (c) =>
+      partTime.readPartTimeRecords(partTimeDeps(c), c.actor, {
+        workerId: c.url.searchParams.get('workerId'),
+        from: c.url.searchParams.get('from'),
+        to: c.url.searchParams.get('to'),
+      }),
+    (value) => value,
+  ),
+  'engagement.partTime.set': siteMutation((c, b) =>
+    partTime.setPartTimeTerms(partTimeDeps(c), c.actor, id(c), b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** The hours the company's work rules state, from a date (BC41, ADR 0063). */
 function workRulesDeps(c: Context): workRulesHours.WorkRulesHoursDeps {
   return { workRules: new D1WorkRulesHoursStore(c.env.DB), clock: c.sites.clock };
@@ -3766,6 +3831,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...WAGE_CATEGORY_HANDLERS,
   ...TRAVEL_DAY_HANDLERS,
+  ...TEAM_WORK_HANDLERS,
+  ...PART_TIME_HANDLERS,
   ...PROJECT_CERTIFICATE_HANDLERS,
   ...PUBLIC_CONTRACT_HANDLERS,
   ...COMPANY_AGREEMENT_HANDLERS,

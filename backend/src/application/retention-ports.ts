@@ -191,6 +191,8 @@ export interface DeletedTime {
   readonly agencyInvoiceLines: number;
   /** Daily travel of the weeks that went (BC35, ADR 0077). */
   readonly travelDays: number;
+  /** Confirmed team work of the weeks that went, per member (BC51, ADR 0125). */
+  readonly teamWork: number;
   readonly auditEvents: number;
 }
 

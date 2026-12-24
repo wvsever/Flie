@@ -122,6 +122,9 @@ describe('CompanyChoicesPage', () => {
       'Limosa receipt seen',
       'Flemish subcontractors: statement and documents',
       'Weather: told not to come or could not start',
+      'Sick-pay refund (PC 124)',
+      'Part-time workers: notice and deviations',
+      'Team work on site (wage-tax exemption)',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -286,6 +289,16 @@ describe('CompanyChoicesPage', () => {
       federalAsbestos: true,
       federalElectricalCheck: true,
       chainCheck: false,
+      sickPaySize: null,
+      sickPaySizeOn: null,
+      sickPayOffice: null,
+      sickPayOfficeUrl: null,
+      sickPaySender: null,
+      partTime: false,
+      partTimeNoticeDays: 7,
+      partTimeAgreement: null,
+      partTimeAppNotice: null,
+      teamWork: false,
       version: 0,
     });
     request.flush({
@@ -419,6 +432,57 @@ describe('CompanyChoicesPage', () => {
     request.flush({ ...DEFAULTS, weatherAbsences: true, version: 1 });
     await settle(fixture);
     expect(radio('weatherAbsences', 'true').checked).toBe(true);
+  });
+
+  it('saves the choices of the sick-pay refund, part-time work and team work', async () => {
+    await render();
+    const input = (id: string, value: string): void => {
+      const field = root.querySelector<HTMLInputElement>(`#${id}`);
+      if (field === null) throw new Error(`no ${id}`);
+      field.value = value;
+      field.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    const submit = (): HTMLButtonElement | null =>
+      root.querySelector<HTMLButtonElement>('button[type="submit"]');
+    expect(radio('sickPaySize', 'unknown').checked).toBe(true);
+    expect(radio('partTime', 'false').checked).toBe(true);
+    expect(radio('teamWork', 'false').checked).toBe(true);
+    radio('sickPaySize', 'below-20').click();
+    fixture.detectChanges();
+    input('sick-pay-size-on', '2027-01-01');
+    input('sick-pay-url', 'http://office.example.invalid');
+    expect(submit()?.disabled).toBe(true);
+    input('sick-pay-url', 'https://office.example.invalid');
+    radio('partTime', 'true').click();
+    fixture.detectChanges();
+    input('part-time-days', '2');
+    expect(submit()?.disabled).toBe(true);
+    input('part-time-days', '3');
+    expect(root.querySelector('[data-short]')).not.toBeNull();
+    input('part-time-agreement', '999999/CO/124');
+    expect(root.querySelector('[data-short]')).toBeNull();
+    radio('teamWork', 'true').click();
+    submit()?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    const saved = {
+      sickPaySize: 'below-20',
+      sickPaySizeOn: '2027-01-01',
+      sickPayOffice: null,
+      sickPayOfficeUrl: 'https://office.example.invalid',
+      sickPaySender: null,
+      partTime: true,
+      partTimeNoticeDays: 3,
+      partTimeAgreement: '999999/CO/124',
+      partTimeAppNotice: null,
+      teamWork: true,
+    };
+    expect(request.request.body).toMatchObject(saved);
+    request.flush({ ...DEFAULTS, ...saved, version: 1 });
+    await settle(fixture);
+    expect(root.querySelector('a[href="/part-time"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/payroll/team-work"]')).not.toBeNull();
   });
 
   it('does not save a period outside 1 to 30 years', async () => {
