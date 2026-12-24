@@ -1,0 +1,553 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-19683bd49b2b9f61b317c70d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-walloon-road-20261224-c",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c03c363e1c049805d24fdba674914ef5e6ddf26d",
+  "startedAt": "2026-12-24T18:29:51Z",
+  "completedAt": "2026-12-24T18:32:15Z",
+  "assigned": [
+    "lk-1738a439-4136-43c3-a39e-223c34ad3555",
+    "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+    "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+    "lk-5a21c094-f348-4287-8f60-c611ea678f77",
+    "lk-c6fb3598-cf5f-4ccb-8b69-67b9e880d572",
+    "lk-aa861ba6-a95f-46ae-8710-87a3d9beef61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1738a439-4136-43c3-a39e-223c34ad3555",
+      "inputSha256": "5d1e536c5f4d0006e239f4270d6f975ece14de220983eb210ea8839a6791416f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 21 sets level T3 \"volgens NBN EN 1317-2 of gelijkwaardig\" and a terminal tested under \"NBN ENV 1317-4 of een gelijkwaardige inrichting\". The title, condition 4 and the quantities state the level or test without the \"or equivalent\" alternative.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Title: \"at least level T3 of NBN EN 1317-2 or equivalent\"; condition 4: \"a terminal tested under NBN ENV 1317-4 or an equivalent device\".",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 57 applies the signalling of chapters 2 and 3, which contain arts. 21 and 26, to daytime-only category 5 works that strongly hinder traffic on motorways and other roads above 90 km/h, with its own derogations. \"Other works are not covered by this record\" is true as a boundary but hides that extension; lk-22ba23b0-8b33-429b-8d3e-38d9599d0891 holds art. 57.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Add to the condition or limitations that art. 57 extends chapters 2 and 3 to those category 5 works with derogations, and refer to lk-22ba23b0-8b33-429b-8d3e-38d9599d0891.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The text says only \"Wanneer een autoweg met tweerichtingsverkeer wordt aangelegd\". That the two-way traffic is on \"one carriageway\" (contraflow) is a sensible reading, but an inference that the record does not mark. Separately, the limitation that the table has no cell borders is outdated: the archived HTML has table cells, and they confirm the recorded reading (>7 days: X H2, no working width, ASI A; Y T3 minimum, W5 maximum, A or B; up to 7 days: X and Y T3 minimum, W5 maximum, A or B).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e9", "e10"],
+          "proposedCorrection": "Mark \"on one carriageway\" as a reading of the Dutch wording to be compared with the French text, and replace the table limitation by a statement that the cells of the archived HTML were checked.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af6dc1d5055a69b1f4426d3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f646fb03753ac6d9fda60492",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9659deda3af54a13987af3c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f770d9ad156f3b4409033270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f0564062b04625a8c7e15c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64908e6d6c793104815fdcca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French version of the decree of 16 December 2020: not archived; the Dutch wording was read.",
+        "Walloon government decree of 6 June 2024 (art. 12): not archived; earlier wording not compared.",
+        "NBN EN 1317-2 and NBN ENV 1317-4: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "5d1e536c5f4d0006e239f4270d6f975ece14de220983eb210ea8839a6791416f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 10, § 2, of the 2007 decree puts site signalling on whoever carries out the works, so a road contractor working on a Walloon motorway or other road above 90 km/h must provide these barriers; a building firm without such sites is not concerned.",
+        "blind": true
+      },
+      "notes": "Paragraph count, art. 26 extension, table by duration and position, dates and the exclusion of category 1 works from the art. 73 transition were checked. Non-trigger: works that take less than one lane (arts. 1, 2°, and 29)."
+    },
+    {
+      "propositionId": "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+      "inputSha256": "eadb4941df2dcf221f03204f5c412f655184f61c428a8b01762985735092db3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the duty and its fifteen-day deadline without the condition that somebody else wants to coordinate. Under art. 17, first paragraph, an applicant who receives no reply or only negative replies, or whose site is not subject to coordination, draws up a simplified file; art. 20, second paragraph, has that file sent directly to the manager; art. 1, 8°, ties the pilot coordinator to several persons announcing a site at the same place. Read together, the meeting and the pilot coordinator presuppose at least one positive reply, although art. 15 does not say so itself. As written, the record would announce a meeting deadline in the frequent case where nobody replies positively.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: \"Where the request brought no reply or only negative replies, or the site is not subject to coordination, art. 17 provides for a simplified file instead; the meeting therefore concerns the case of at least one positive reply (reading of arts. 1, 8°, 15, 17 and 20 together; art. 15 does not say it expressly)\". Cite p-43815c8fc0ebb159aa223641 (art. 17), reflect it in the title and link lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Three steps with different actors are combined: the applicant calls the meeting (§ 1), those present appoint the pilot coordinator by agreement with the applicant as fallback (§ 3), and the pilot coordinator draws up the agreement (§ 2 with art. 7 of the regulation). The actor field names only the applicant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e8"],
+          "proposedCorrection": "Split § 3 (appointment and fallback) into its own record, to which the art. 16 record can then point, or state in the limitations why the course of one meeting is kept together and who acts in each step.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"The meeting settles the works, their order, plans and an agreement\" is stronger than § 2, under which the meeting notably provides for presenting the works and their order, exchanging preliminary plans and drawing up an agreement. The plans have no quoted evidence, and who must be invited (the art. 8 persons and the managers) is missing from action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Title: \"at the meeting the works and their order are presented, preliminary plans exchanged and an agreement drawn up\"; quote \"échanger les plans d'avant-projet\" and add the invitees to the action.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34453acff173564971644064",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d557be8766d1c3a75a0ff3be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e0c850813dd9e7db861392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34731178fb78d8a50bd4d55c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fafd1356013c9139ed25bfe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8baac9dd8e35121898ff39e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-212eee2cde0f322f2fbae593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c21f739dbb4955677e838be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-185273ad-c016-4d49-ad9a-b95154c7ca43": "56ccbeb0ae6cf2111fa4b239d3ec083bb83c52c5b607a5865b48b99e25890c2c"
+      },
+      "unreadSources": [
+        "Moniteur belge publication and the amending decrees (28 November 2013, 21 December 2016, 26 October 2017, 30 November 2017, 21 June 2018, 17 December 2020): not archived; only the Wallex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "eadb4941df2dcf221f03204f5c412f655184f61c428a8b01762985735092db3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Calling this meeting falls on the art. 8 person who wants the site, mostly a network operator or road manager; a construction company is concerned when it holds the right to use the road itself, acts as pilot coordinator or has its planning depend on the outcome.",
+        "blind": true
+      },
+      "notes": "Fifteen days, starting point, due-date rule, fallback and art. 7 of the regulation are correct. Non-trigger: a request with only negative replies (art. 17)."
+    },
+    {
+      "propositionId": "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+      "inputSha256": "86fe9f0165178ed1cf3425dd99d36ff589457356dfdf496cf113d5de28ccf862",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Two deadlines with different actors and triggers are combined: the appellant has thirty days from receipt (art. 26), and the Commission sixty or seventy-five days from receipt of the appeal, with deemed confirmation (art. 27). Both are stated correctly and form one procedure, but the actor field names only the art. 8 persons.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split art. 27, §§ 1 and 2, into its own record, or name the Commission as actor of the second period and note why the procedure is kept together.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 27 counts notification, not decision: the Commission \"notifie sa décision\" within the period, and confirmation follows \"à défaut de notification\". Title, condition 3 and timing say \"decide\" or \"decision\", so a decision taken in time but notified late would be misread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Use \"if the Commission does not notify its decision within sixty days (seventy-five when the parties are heard), the manager's decision is deemed confirmed\", also in condition 3 and timing.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "\"Silence on the application\" is wider than \"défaut de réponse prévue à l'article 24\". Under art. 24, § 1, the authorisation is deemed refused only when the registered reminder also stays unanswered for fifteen days; the dependency covers this but the condition does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Condition 2: \"also against the lack of an answer under art. 24, that is after the registered reminder has stayed unanswered for fifteen days\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65953c242ab51f985c9aaa21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87425f423ad5e19401b9687a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83b3ddbf6652c4453f253090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee5af9a4dfcf2c6ae09c7d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2403c56ef088d374ecd3aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25d4c729ed8ccd3aa5c3d8d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3daa29fc4e1793c3b8d9d56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a87e54ccd66d3c942662c86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7691b57f7e3d09b617c473e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cbd260c92c66eeb64556dff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc1e8970bf3f3f996c1e4f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f5e202213309991187fe091",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d": "74a35d20a3c2ff972cf22162a9b920197b5956a79d248cfa542f7e7f4228647e",
+        "lk-a0c5dd3a-2f00-4ac2-889c-fb8db4abb23e": "ffb28e825e2d07d5bae502c3d2ea62aa04bae2fdf1b7b3a65bdef3acc6812c3c"
+      },
+      "unreadSources": [
+        "Moniteur belge publication and the amending decrees (28 November 2013, 21 December 2016, 26 October 2017, 30 November 2017, 21 June 2018, 17 December 2020): not archived; only the Wallex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "86fe9f0165178ed1cf3425dd99d36ff589457356dfdf496cf113d5de28ccf862",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The appeal belongs to art. 8 persons; it matters to a contractor that itself has the right to use the road and otherwise as information, because a refused or tacitly refused authorisation holds up the site it is to build.",
+        "blind": true
+      },
+      "notes": "The art. 9 route to the Government and the telecommunications referral of § 3 match the text, and the tension between arts. 9 and 26 is disclosed. Non-trigger: the three-year ban of art. 9."
+    },
+    {
+      "propositionId": "lk-5a21c094-f348-4287-8f60-c611ea678f77",
+      "inputSha256": "e7c80b33d402607bf61cc09fe35a270d8a2291ca526c10b45267edf6c0e0e92c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-caf10d43940fcf158ebac4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a7d691934f5e41cc71f70f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ace0dbe1dc846348ebbc010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3000ca45-8060-4e8e-be2d-b10253976ad8": "11ffc635831cd714e642d50358202337e8631cb842100f3b74c1703fefb7fb0f",
+        "lk-524b45f3-15a3-4da1-860f-6085edc46408": "eadb4941df2dcf221f03204f5c412f655184f61c428a8b01762985735092db3f"
+      },
+      "unreadSources": [
+        "Moniteur belge publication and the amending decrees (28 November 2013, 21 December 2016, 26 October 2017, 30 November 2017, 21 June 2018, 17 December 2020): not archived; only the Wallex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "e7c80b33d402607bf61cc09fe35a270d8a2291ca526c10b45267edf6c0e0e92c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The minutes fix phasing and constraints of coordinated road works; the duty concerns a construction company only when it is itself the coordination applicant, while as an invited or present party it receives them.",
+        "blind": true
+      },
+      "notes": "Title, actor, recipients, seven days from the meeting and dates match § 7. The due-date rule of § 1 refers only to the period of § 1 and is rightly not transferred. Non-trigger: no coordination meeting was held."
+    },
+    {
+      "propositionId": "lk-c6fb3598-cf5f-4ccb-8b69-67b9e880d572",
+      "inputSha256": "ef1bf910707db5ad4eaa29ccfa855fd530ddcccf6e880581a10d87a325a700a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-98b2aa9939672cc2a3a59824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a449a3ecb89331befd74e9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8bd88afe0af768955f986bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91b5bee9ca7c40c75163ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43815c8fc0ebb159aa223641",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-524b45f3-15a3-4da1-860f-6085edc46408": "eadb4941df2dcf221f03204f5c412f655184f61c428a8b01762985735092db3f"
+      },
+      "unreadSources": [
+        "Moniteur belge publication and the amending decrees (28 November 2013, 21 December 2016, 26 October 2017, 30 November 2017, 21 June 2018, 17 December 2020): not archived; only the Wallex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "ef1bf910707db5ad4eaa29ccfa855fd530ddcccf6e880581a10d87a325a700a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or engineering firm may be appointed pilot coordinator and then has to send this file; for other contractors on a coordinated site it determines when the authorisation can be applied for.",
+        "blind": true
+      },
+      "notes": "Starting point (appointment), recipients, extension by fifteen days limited to the period of § 1 and the priority of an agreement between the parties match §§ 1 and 3. Non-trigger: a simplified file under art. 17."
+    },
+    {
+      "propositionId": "lk-aa861ba6-a95f-46ae-8710-87a3d9beef61",
+      "inputSha256": "b798b5ec0b0f5f4efcb01fe7a566cccb80ce2e307dcfbc94d164e4b6beb30489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 28, second paragraph, has the Commission set the terms of this appeal in a regulation approved by the Government. The record does not mention it; the archived technical regulation of 20 March 2015 covers arts. 8, 11, 14 to 17, 23 and 29, not art. 28, so further formalities may exist.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or limitation: \"The Commission sets the terms of this appeal in a regulation (art. 28, second paragraph); no such regulation is archived and further formalities were not checked\".",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Art. 9, third paragraph, sends the appeal against the three-year ban for failure to register to the Government in application of art. 28. The record does not mention this second use of the route, although lk-0a178ba0-0920-48af-bbe0-d95680b21948 does.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing p-dbc1e8970bf3f3f996c1e4f2 and a relationship to lk-a0c5dd3a-2f00-4ac2-889c-fb8db4abb23e.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3daa29fc4e1793c3b8d9d56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3686ec04047e88aadf3ce25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-596ddc6366f88d14d01a0f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0a178ba0-0920-48af-bbe0-d95680b21948": "86fe9f0165178ed1cf3425dd99d36ff589457356dfdf496cf113d5de28ccf862"
+      },
+      "unreadSources": [
+        "Moniteur belge publication and the amending decrees (28 November 2013, 21 December 2016, 26 October 2017, 30 November 2017, 21 June 2018, 17 December 2020): not archived; only the Wallex consolidation was read.",
+        "Regulation of the Commission on the terms of the appeal to the Government (art. 28, second paragraph): not found in the archive."
+      ],
+      "attestation": {
+        "propositionSha256": "b798b5ec0b0f5f4efcb01fe7a566cccb80ce2e307dcfbc94d164e4b6beb30489",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This second appeal matters to a construction company only when it is itself party to a Commission decision, for example as holder of a right to use the road whose authorisation stayed refused; ordinary subcontracted road work does not trigger it.",
+        "blind": true
+      },
+      "notes": "Route, registered post, thirty days from receipt and entry into force match arts. 28 and 52. Non-trigger: a decision of the manager, which goes to the Commission first (art. 26)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 24.4,
+      "detail": "run once by the orchestrator at c03c363e1c049805d24fdba674914ef5e6ddf26d for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.3,
+      "detail": "run once by the orchestrator at c03c363e1c049805d24fdba674914ef5e6ddf26d for the wave"
+    }
+  ],
+  "notes": "Blind: no other review conclusion was opened. The limitations of three records carry LR5 improvement notes that say what was edited; they contain no reviewer disposition on the present digests."
+}
