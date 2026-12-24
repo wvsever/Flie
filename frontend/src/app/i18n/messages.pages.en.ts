@@ -4172,6 +4172,12 @@ export const pagesEn = {
   'dossier.cancel': 'Cancel',
   'dossier.askAdviser':
     'Posted to Belgium, with no current {kinds} recorded. A Limosa declaration is due before a posted worker starts unless an exemption applies, and your company must report a worker who cannot show the receipt (the L-1 form). For an A1, ask your adviser.',
+  'dossier.longPosting':
+    'More Belgian pay and working terms apply from {from}, when this posting passes twelve months. If the posting employer sends a reasoned notice by {notice}, that becomes {later}. Ask them what they plan.',
+  'dossier.longPostingPassed':
+    'This posting passed twelve months: more Belgian pay and working terms apply since {from}, or from {later} if the posting employer sent a reasoned notice by {notice}. Ask them which it is.',
+  'dossier.longPostingLimit':
+    'Counted from the start recorded here. An earlier posting counts too, and so do the months of a posted colleague this worker replaced for the same task at the same place (Act of 5 March 2002, art. 5, § 2).',
   'dossier.limosaSeen': 'Limosa receipt seen on',
   'dossier.limosaToday': 'Seen today',
   'dossier.limosaOf': 'Limosa receipt of {name}',

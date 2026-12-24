@@ -4250,6 +4250,12 @@ export const pagesNl: PageMessages = {
   'dossier.cancel': 'Annuleren',
   'dossier.askAdviser':
     'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Een Limosa-melding moet gebeuren vóór een gedetacheerde werknemer start, tenzij een vrijstelling geldt, en je bedrijf moet melden wie het ontvangstbewijs (het formulier L-1) niet kan tonen. Vraag voor een A1 je adviseur.',
+  'dossier.longPosting':
+    'Vanaf {from}, als deze detachering langer dan twaalf maanden duurt, gelden meer Belgische loon- en arbeidsvoorwaarden. Stuurt de detacherende werkgever uiterlijk op {notice} een gemotiveerde kennisgeving, dan wordt dat {later}. Vraag wat die van plan is.',
+  'dossier.longPostingPassed':
+    'Deze detachering duurt langer dan twaalf maanden: sinds {from} gelden meer Belgische loon- en arbeidsvoorwaarden, of vanaf {later} als de detacherende werkgever uiterlijk op {notice} een gemotiveerde kennisgeving stuurde. Vraag welke van de twee het is.',
+  'dossier.longPostingLimit':
+    'Geteld vanaf de start die hier geregistreerd is. Een eerdere detachering telt ook mee, net als de maanden van een gedetacheerde collega die deze persoon vervangt voor dezelfde taak op dezelfde plaats (wet van 5 maart 2002, art. 5, § 2).',
   'dossier.limosaSeen': 'Limosa-ontvangstbewijs gezien op',
   'dossier.limosaToday': 'Vandaag gezien',
   'dossier.limosaOf': 'Limosa-ontvangstbewijs van {name}',

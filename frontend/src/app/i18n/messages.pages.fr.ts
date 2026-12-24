@@ -4294,6 +4294,12 @@ export const pagesFr: PageMessages = {
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
     'Détaché en Belgique, sans {kinds} valable renseigné. Une déclaration Limosa est due avant le début du travail d’un travailleur détaché, sauf dispense, et votre entreprise doit signaler un travailleur qui ne peut pas montrer l’accusé de réception (le formulaire L-1). Pour un A1, demandez à votre conseiller.',
+  'dossier.longPosting':
+    'À partir du {from}, quand ce détachement dépasse douze mois, davantage de conditions belges de salaire et de travail s’appliquent. Si l’employeur qui détache envoie une notification motivée au plus tard le {notice}, ce sera à partir du {later}. Demandez-lui ce qu’il prévoit.',
+  'dossier.longPostingPassed':
+    'Ce détachement dépasse douze mois : davantage de conditions belges de salaire et de travail s’appliquent depuis le {from}, ou à partir du {later} si l’employeur qui détache a envoyé une notification motivée au plus tard le {notice}. Demandez-lui ce qu’il en est.',
+  'dossier.longPostingLimit':
+    'Compté depuis le début enregistré ici. Un détachement antérieur compte aussi, tout comme les mois d’un collègue détaché que cette personne remplace pour la même tâche au même endroit (loi du 5 mars 2002, art. 5, § 2).',
   'dossier.limosaSeen': 'Récépissé Limosa vu le',
   'dossier.limosaToday': 'Vu aujourd’hui',
   'dossier.limosaOf': 'Récépissé Limosa de {name}',

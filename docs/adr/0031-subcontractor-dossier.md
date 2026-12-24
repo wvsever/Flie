@@ -202,3 +202,11 @@ Accepted by the agent and built locally for [BC36](../belgian-construction-plan.
 - **The text** is printed in Dutch, French or English for both to sign. It names `www.minimumlonen.be`, the site the federal employment service gives for this statement (read on 24 December 2026). Flie sends and stores no text. A clause in the contract may do the same; the office can record its day here too.
 - **Data.** The day both signed, never in the future, and where the statement is kept (40 characters). No worker, wage or copy. Administrators only. The audit trail says that a day is recorded, never the day.
 - **What it says about its limits.** Liability returns for work done from 14 working days after the company learns that wages are not fully paid. Flie does not decide whether works fall under art. 35/6/1, and knows of no unpaid wage. No text read says whether Saturday counts, so no date is worked out here.
+
+## Amendment, 24 December 2026: a posting that passes twelve months
+
+Accepted by the agent and built locally for [BC36](../belgian-construction-plan.md#ticket-bc36), without a migration. An AI reading, not validated by a lawyer.
+
+- **The rule.** After twelve months of posting in Belgium the posting employer owes more Belgian terms, or after eighteen when it sent a reasoned notice before the twelfth month ended (Act of 5 March 2002, art. 5, § 2, `posting-act-2002`).
+- **What shows.** From 90 days before the thirteenth month, a posted worker's part of the dossier names the last day for that notice and both days, and suggests asking the posting employer. After that day it says that the posting passed twelve months. The 90 days are Flie's choice.
+- **What Flie does not know.** It counts from the engagement's start. An earlier posting, and the months of a posted worker who was replaced for the same task at the same place, count too; the page says so. Whether a notice was sent is not recorded.
