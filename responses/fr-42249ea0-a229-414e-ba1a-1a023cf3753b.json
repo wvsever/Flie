@@ -1,0 +1,179 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T22:18:52Z",
+  "executorCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+  "requestCommit": "6d0a3ad85b36c01970345a69060f139e1dbd7230",
+  "resourceUsage": {
+   "processCpuNanoseconds": 519389430,
+   "processPeakRssBytes": 907476992,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 519389658,
+   "waitedChildCpuNanoseconds": 8780000,
+   "waitedChildPeakRssBytes": 907476992
+  },
+  "runAttempt": "1",
+  "runId": "51676882471",
+  "startedAt": "2026-12-24T22:18:51Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-42249ea0-a229-414e-ba1a-1a023cf3753b",
+ "requestSha256": "ed90a341e75b5003c291ec181b3e64871873642f11ab5999818ef4124f7b87ba",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "86180eb67c21a5a2551a12ba691e212328d20d8a204875163235bdf1795e1f52",
+   "digestVersion": "2",
+   "executorCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+   "mainCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+   "propositionDigests": {
+    "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873": "59cdfdfde70188a033eca6a7a6aea137d9605602ba6ee752a0bad27cb34c1ecc"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "fbaef587fc6c50963a9c758cf22c0810fc6fc75ef8fe7e810de73d7f587aa196",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 53460f639680; main is f8fae55dc4b5",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "ce32f3bacc81a5545b00d2fc53cd8b5cb176b921bce25a404069f640805de544",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ce32f3bacc81; this record has 59cdfdfde701",
+      "propositionId": "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "59cdfdfde70188a033eca6a7a6aea137d9605602ba6ee752a0bad27cb34c1ecc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3330610e7c3435e8e8bf56fe",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3330610e7c3435e8e8bf56fe",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3330610e7c3435e8e8bf56fe",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-af27bb28aad58c5b5bf51d65",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-af27bb28aad58c5b5bf51d65",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-af27bb28aad58c5b5bf51d65",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-34ea0f2769bf9db3863bb059",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-34ea0f2769bf9db3863bb059",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-34ea0f2769bf9db3863bb059",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-34ea0f2769bf9db3863bb059",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-54296e676f09d4a8ced7b778",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-69e15485620553d69be40e91",
+      "sourceId": "road-discs-ministerial-decree-1975-12-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-69e15485620553d69be40e91",
+      "sourceId": "road-discs-ministerial-decree-1975-12-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-89f154081b20a7f9345592f3",
+      "sourceId": "road-discs-ministerial-decree-1975-12-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
