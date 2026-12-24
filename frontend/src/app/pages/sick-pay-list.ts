@@ -71,7 +71,7 @@ interface Draft {
             />
             <flie-select-field
               fieldId="sick-kind"
-              [label]="i18n.t('sickPay.case')"
+              [label]="i18n.t('sickList.kind')"
               [options]="kinds()"
               [value]="draft().kind"
               (valueChange)="set({ kind: $any($event) })"

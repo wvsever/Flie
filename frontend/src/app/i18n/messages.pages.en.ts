@@ -8418,6 +8418,7 @@ export const pagesEn = {
   'sickList.add': 'Add a sick note',
   'sickList.change': 'Change a line',
   'sickList.firstHint': 'An extension is a new line, with the first day of the new certificate.',
+  'sickList.kind': 'Kind of certificate',
   'sickList.sentOn': 'Sent on',
   'sickList.confirmedOn': 'Receipt confirmed on',
   'sickList.outcome': 'How did it end?',

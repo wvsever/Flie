@@ -8563,6 +8563,7 @@ export const pagesNl: PageMessages = {
   'sickList.change': 'Een lijn wijzigen',
   'sickList.firstHint':
     'Een verlenging is een nieuwe lijn, met de eerste dag van het nieuwe briefje.',
+  'sickList.kind': 'Soort briefje',
   'sickList.sentOn': 'Verstuurd op',
   'sickList.confirmedOn': 'Ontvangst bevestigd op',
   'sickList.outcome': 'Hoe liep het af?',
@@ -8592,7 +8593,7 @@ export const pagesNl: PageMessages = {
   'leaveDays.intro':
     'Jij vult per werknemer de verlofdagen van het jaar in. Flie trekt er het goedgekeurde verlof en het bouwverlof af.',
   'leaveDays.yearEnd':
-    'Verlof van {year} wordt genomen vóór 31 december. Is dat door ziekte of een ander geval uit de wet onmogelijk, dan kan een deel later: vraag je sociaal secretariaat.',
+    'Verlof van {year} wordt ten laatste op 31 december genomen. Is dat door ziekte of een ander geval uit de wet onmogelijk, dan kan een deel later: vraag je sociaal secretariaat.',
   'leaveDays.add': 'Verlofdagen van {year}',
   'leaveDays.days': 'Aantal dagen in dit jaar',
   'leaveDays.daysHint':
@@ -8692,7 +8693,7 @@ export const pagesNl: PageMessages = {
     'Flie telt 8 uur als een dag. Heeft je bedrijf minstens 20 werknemers, dan heeft een voltijdse werknemer recht op 5 dagen per jaar; met 10 tot 19 werknemers is dat 1 dag. Vraag je sociaal secretariaat wat voor jou geldt.',
   'trainings.plan': 'Ontwerp van het jaarplan',
   'trainings.planIntro':
-    'Vanaf 20 werknemers maakt een bedrijf elk jaar vóór 31 maart een opleidingsplan, met advies van de ondernemingsraad of de vakbondsafvaardiging, of anders van de werknemers. Het ontwerp noemt aantallen, geen namen.',
+    'Vanaf 20 werknemers maakt een bedrijf elk jaar ten laatste op 31 maart een opleidingsplan, met advies van de ondernemingsraad of de vakbondsafvaardiging, of anders van de werknemers. Het ontwerp noemt aantallen, geen namen.',
   'trainings.printPlan': 'Druk het ontwerp voor {year} af',
   'trainings.planTitle': 'Opleidingsplan {year} (ontwerp)',
   'trainings.planGroups': 'Aandacht voor risicogroepen, zoals werknemers vanaf 50 jaar:',

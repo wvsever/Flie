@@ -8650,6 +8650,7 @@ export const pagesFr: PageMessages = {
   'sickList.change': 'Modifier une ligne',
   'sickList.firstHint':
     'Une prolongation est une nouvelle ligne, avec le premier jour du nouveau certificat.',
+  'sickList.kind': 'Type de certificat',
   'sickList.sentOn': 'Envoyé le',
   'sickList.confirmedOn': 'Réception confirmée le',
   'sickList.outcome': 'Quelle est l’issue ?',
@@ -8680,7 +8681,7 @@ export const pagesFr: PageMessages = {
   'leaveDays.intro':
     'Vous indiquez les jours de congé de l’année par travailleur. Flie en déduit les congés approuvés et les congés du bâtiment.',
   'leaveDays.yearEnd':
-    'Les congés de {year} se prennent avant le 31 décembre. Si c’est impossible à cause d’une maladie ou d’un autre cas prévu par la loi, une partie peut être reportée : demandez à votre secrétariat social.',
+    'Les congés de {year} se prennent au plus tard le 31 décembre. Si c’est impossible à cause d’une maladie ou d’un autre cas prévu par la loi, une partie peut être reportée : demandez à votre secrétariat social.',
   'leaveDays.add': 'Jours de congé de {year}',
   'leaveDays.days': 'Nombre de jours pour cette année',
   'leaveDays.daysHint':
@@ -8784,7 +8785,7 @@ export const pagesFr: PageMessages = {
     'Flie compte 8 heures pour un jour. Si votre entreprise compte au moins 20 travailleurs, un travailleur à temps plein a droit à 5 jours par an ; de 10 à 19 travailleurs, c’est 1 jour. Demandez à votre secrétariat social ce qui s’applique.',
   'trainings.plan': 'Projet de plan annuel',
   'trainings.planIntro':
-    'À partir de 20 travailleurs, l’entreprise établit chaque année un plan de formation avant le 31 mars, après avis du conseil d’entreprise ou de la délégation syndicale, ou à défaut des travailleurs. Le projet indique des nombres, pas de noms.',
+    'À partir de 20 travailleurs, l’entreprise établit chaque année un plan de formation au plus tard le 31 mars, après avis du conseil d’entreprise ou de la délégation syndicale, ou à défaut des travailleurs. Le projet indique des nombres, pas de noms.',
   'trainings.printPlan': 'Imprimer le projet pour {year}',
   'trainings.planTitle': 'Plan de formation {year} (projet)',
   'trainings.planGroups':
