@@ -133,3 +133,4 @@
 | [EV-3a1b94b5-1d45-4928-92a0-979011066f41](evidence/ev-3a1b94b5-1d45-4928-92a0-979011066f41.md#ev-3a1b94b5-1d45-4928-92a0-979011066f41) | Public contract terms and changing rooms (BC25, BC80) |
 | [EV-7a512602-003e-4839-afd8-6a0ccbeab238](evidence/ev-7a512602-003e-4839-afd8-6a0ccbeab238.md#ev-7a512602-003e-4839-afd8-6a0ccbeab238) | What a supervisor records on site on public works (BC43) |
 | [EV-e6674cba-979f-483a-b7f0-9a570063af09](evidence/ev-e6674cba-979f-483a-b7f0-9a570063af09.md#ev-e6674cba-979f-483a-b7f0-9a570063af09) | A worker's own catch-up rest on Today (BC22) |
+| [EV-25e511ff-737e-4410-8156-34159c6ad825](evidence/ev-25e511ff-737e-4410-8156-34159c6ad825.md#ev-25e511ff-737e-4410-8156-34159c6ad825) | VAT rates for special buildings, the suggestion on quotations, and deposits without an invoice (BC10, BC83) |

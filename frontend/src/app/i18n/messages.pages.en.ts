@@ -7629,6 +7629,10 @@ export const pagesEn = {
     'Renovation of a home at 6%: these words on the invoice are a condition of the rate (royal decree no. 20, table A, heading XXXI, § 1, 5°). Also state why the rate applies. Other rules apply to other work at 6%.',
   'invoices.statement.heat-pump':
     'Heat pump at 6% in a home of less than ten years: these words on the invoice are a condition of the rate (royal decree no. 20, art. 1quater/1, § 2, 5°). Also state why the rate applies. For a home nobody has lived in yet, ask your accountant which words to use.',
+  'invoices.statement.adapted-home':
+    'Home adapted for a person with a disability at 6%: these words on the invoice are a condition of the rate (royal decree no. 20, table A, heading XXXII, § 1, 4°). Also state why the rate applies.',
+  'invoices.statement.disability-housing':
+    'Residential building for people with a disability at 6%: these words on the invoice are a condition of the rate (royal decree no. 20, table A, heading XXXIII, § 1, 3°). Also state why the rate applies.',
   'invoices.statement.copy':
     'Copy the text to the note on the invoice. When in doubt, ask your accountant.',
   'invoiceVat.title': 'VAT treatment per line',
@@ -7649,6 +7653,37 @@ export const pagesEn = {
   'invoiceVat.job.special':
     'A school, boarding school, rest home, shelter, social housing or housing for people with a disability',
   'invoiceVat.job.other': 'Another building, such as an office or a workshop',
+  'invoiceVat.special': 'Which building is it?',
+  'invoiceVat.special.school': 'A school, university or pupil guidance centre',
+  'invoiceVat.special.social': 'A home of a social housing company or a housing fund',
+  'invoiceVat.special.adapted': 'A rented home adapted for a person with a disability',
+  'invoiceVat.special.disability':
+    'A residential building of an institution for people with a disability',
+  'invoiceVat.special.public': 'A home that a municipality, province or public welfare centre lets',
+  'invoiceVat.special.care':
+    'A rest home, assisted living, boarding school, youth home, shelter or psychiatric home',
+  'invoiceVat.special.letting':
+    'A home of a private owner, let to a social rental agency or a public body',
+  'invoiceVat.special.let-care': 'A care building of a private owner, let to the body that runs it',
+  'invoiceVat.specialHelp':
+    'Each of these has its own conditions. They appear here once you choose.',
+  'invoiceVat.specialHelp.school':
+    'The building serves mainly for education that is exempt from VAT, whoever pays for the work. A boarding school that depends on a school and is itself exempt as education belongs here too. Ask the customer to confirm in writing what the building is and what it is used for: that protects you (circular 2018/C/6).',
+  'invoiceVat.specialHelp.social':
+    'A private home for housing under social policy, which the company or fund lets or sells. You invoice a regional housing company, a social housing company it or the government recognises, the Vlaams Woningfonds, or the Walloon or Brussels housing fund. If it only rents the home from a private owner, choose the private owner. Ask it to confirm the use in writing.',
+  'invoiceVat.specialHelp.adapted':
+    'After the work the home is specially adapted. A social housing company, province, municipality, public welfare centre, intermunicipal body, recognised non-profit, foundation of public utility or cooperative recognised as a social enterprise lets it to a person with a disability who gets support from a recognised fund or agency, and you invoice that body. For someone’s own home, choose an existing or a new home instead.',
+  'invoiceVat.specialHelp.disability':
+    'You invoice the institution. The tax administration also accepts an owner who lets the building to it; the fixed statement does not fit an owner, so ask your accountant. The institution houses people with a disability in a lasting way, by day or night, and gets support for that from a recognised fund or agency.',
+  'invoiceVat.specialHelp.public':
+    'You invoice the province, municipality, public welfare centre, intermunicipal body or a mixed holding company with a public majority, and it lets the private home for housing under social policy, not as ordinary letting: for that, choose an existing or a new home. A public welfare centre may also sell it. A home of at least ten years is at 6%. Ask the customer to confirm the use in writing.',
+  'invoiceVat.specialHelp.care':
+    'You invoice the body that runs the home. A rest home, a recognised group of assisted-living flats, youth home, shelter, psychiatric care home or sheltered housing is recognised by the government; a boarding school depends on a school or university; student rooms of a private owner do not count. If you invoice an owner who lets the building to that body, choose the care building of a private owner. A building of at least ten years is at 6%. If a boarding school is itself exempt as education, choose the school. Ask the customer to confirm the use in writing.',
+  'invoiceVat.specialHelp.letting':
+    'You invoice the owner or, for smaller work, the main tenant. The owner lets the home, or gives it to manage, to a social rental agency, social housing company, municipality, public welfare centre or another recognised body, which lets it on. The term ends no earlier than 31 December of the fifteenth year after the year in which the lease or the management takes effect (circular 2022/C/73), and is fixed from the start. A home of at least ten years is at 6%. After demolition, form 111/2 can give 6%: then choose demolished and rebuilt.',
+  'invoiceVat.specialHelp.let-care':
+    'You invoice the owner or, for smaller work, the main tenant. The owner lets the building, or gives it to manage, to the body that runs it: a recognised rest home, group of assisted-living flats, youth home, shelter, psychiatric care home or sheltered housing, or a boarding school of a school or university. The term ends no earlier than 31 December of the fifteenth year after the year in which the lease or the management takes effect (circular 2022/C/73), and is fixed from the start. A building of at least ten years is at 6%. For housing for people with a disability, choose their institution.',
+  'invoiceVat.notOccupied': 'Nobody has lived there yet, or the work makes it a new building',
   'invoiceVat.existingHelp':
     'An extension only counts as an existing home if the old part stays larger than half of the total area and the new part cannot be used on its own. Rebuilding behind a front wall that stays is a new home. In a heavy conversion the bearing walls that stay must together be clearly longer than the new ones; otherwise it is a new home.',
   'invoiceVat.rebuildHelp':
@@ -7656,6 +7691,8 @@ export const pagesEn = {
   'invoiceVat.year': 'Year in which the home was first occupied',
   'invoiceVat.yearHelp':
     'Compared with {year}, the year of this invoice. The law names the first invoice for the work; the examples of the tax administration look at each invoice. Ask your accountant if the two differ. If another building becomes a home, take the year in which that building was first in use. For shared parts of an apartment building, the first occupied apartment counts.',
+  'invoiceVat.yearHelpQuotation':
+    'Compared with {year}, this year. The rate follows the invoice, so in a later year it can differ. If another building becomes a home, take the year in which that building was first in use. For shared parts of an apartment building, the first occupied apartment counts.',
   'invoiceVat.use': 'How is the home used after the work?',
   'invoiceVat.use.private': 'Only or mainly to live in',
   'invoiceVat.use.mixed':
@@ -7674,7 +7711,7 @@ export const pagesEn = {
     'No work on a building: goods only, kitchen appliances, lamps, an inspection or another service',
   'invoiceVat.workHelp': 'Which work goes where?',
   'invoiceVat.workHelp.fossil':
-    'Heating on gas, oil or coal: the boiler with its controls, built-in pump and hot-water tank, the burner, the flue, the fuel pipe, the fuel tank or the stove. Replacing one of those parts, or taking the old boiler away, belongs here too. Repairs, servicing, radiators and water pipes are work on the building. One price for everything together is at 21%, so split it.',
+    'Heating on gas, oil or coal: the boiler with its controls, built-in pump and hot-water tank, the burner, the flue, the fuel pipe, the fuel tank or the stove. Replacing one of those parts, or taking the old boiler away, belongs here too. For a stove on its own in a building with a rate of its own, choose “No work on a building”. Repairs, servicing, radiators and water pipes are work on the building. One price for everything together is at 21%, so split it.',
   'invoiceVat.workHelp.pump':
     'Heat pump: you supply and place it, it does not share its water circuit with a heater that uses anything but electricity, it does more than heat a pool or only cool, and the installer confirms that its energy label meets the rules. In a home of less than ten years, radiators, pipes and repairs are work on the building.',
   'invoiceVat.workHelp.outside':
@@ -7690,6 +7727,13 @@ export const pagesEn = {
   'invoiceVat.treatment.renovation': '6%, home of at least ten years',
   'invoiceVat.treatment.rebuild': '6%, demolition and rebuilding',
   'invoiceVat.treatment.heat-pump': '6%, heat pump',
+  'invoiceVat.treatment.education': '6%, building for education',
+  'invoiceVat.treatment.social-housing': '6%, home of a social housing company',
+  'invoiceVat.treatment.adapted-home': '6%, rented home adapted for a disability',
+  'invoiceVat.treatment.disability-housing': '6%, institution for people with a disability',
+  'invoiceVat.treatment.public-housing': '12%, housing of a public body or care home',
+  'invoiceVat.treatment.social-letting':
+    '12%, private home or care building let under social policy',
   'invoiceVat.reason.missing':
     'Answer the questions above for a suggestion. The normal rate is 21%.',
   'invoiceVat.reason.not-works':
@@ -7701,15 +7745,14 @@ export const pagesEn = {
   'invoiceVat.reason.outside':
     'The lower rates leave out gardens, fences, parking spaces, pools and saunas.',
   'invoiceVat.reason.cleaning': 'The lower rates leave out ordinary cleaning.',
-  'invoiceVat.reason.business-rooms': 'The lower rates are only for the private home.',
-  'invoiceVat.reason.special':
-    'A lower rate may apply under rules Flie does not check. Ask your accountant.',
+  'invoiceVat.reason.business-rooms': 'The lower rates are only for housing.',
   'invoiceVat.reason.rebuild':
     'Demolition and rebuilding with the customer’s declaration (royal decree no. 20, table A, heading XXXVII).',
   'invoiceVat.reason.customer-other': 'The lower rates for a home are only for the end user.',
-  'invoiceVat.reason.job-other': 'The lower rates are only for a private home.',
+  'invoiceVat.reason.job-other':
+    'The lower rates are only for a private home and for the buildings with a rate of their own.',
   'invoiceVat.reason.new-home':
-    'A new home has no lower rate without the declaration for demolition and rebuilding.',
+    'A new home has no lower rate without the declaration for demolition and rebuilding, unless it is one of the buildings with a rate of their own.',
   'invoiceVat.reason.heat-pump-new-home':
     'For a new home this rests on a circular of the tax administration (2026/C/19), under a contract for works and not a sale. It runs to the end of 2030.',
   'invoiceVat.reason.split':
@@ -7719,9 +7762,37 @@ export const pagesEn = {
   'invoiceVat.reason.heat-pump':
     'A heat pump in a home of less than ten years, when the VAT falls due from 2026 to 2030 (royal decree no. 20, art. 1quater/1).',
   'invoiceVat.reason.young-home': 'The home was first occupied less than ten calendar years ago.',
+  'invoiceVat.reason.education':
+    'Work on a building for education or pupil guidance (royal decree no. 20, table A, heading XL).',
+  'invoiceVat.reason.social-housing':
+    'Work on a home of a social housing company or housing fund, invoiced to it (royal decree no. 20, table A, heading XXXVI).',
+  'invoiceVat.reason.adapted-home':
+    'Work on a rented home adapted for a person with a disability, invoiced to the body that lets it (royal decree no. 20, table A, heading XXXII).',
+  'invoiceVat.reason.disability-housing':
+    'Work on a residential building for people with a disability, invoiced to the institution (royal decree no. 20, table A, heading XXXIII).',
+  'invoiceVat.reason.public-housing':
+    'Housing under social policy, invoiced to the public body or the care home (royal decree no. 20, table B, heading X).',
+  'invoiceVat.reason.social-letting':
+    'A private home or care building let under social policy, with the customer’s papers (royal decree no. 20, table B, heading XI).',
+  'invoiceVat.reason.school-outside':
+    'The tax administration counts the grounds of a school and what is fixed there as part of it, such as a playground, a fence or parking (circular 2018/C/6). A pool or sports hall that someone else runs and the school may only enter does not count.',
+  'invoiceVat.reason.split-care':
+    'Only the rooms for the residents’ stay can have a lower rate. Split the price: one line for those rooms (choose “Work on the private part only”), one for the reception, administrative offices, meeting rooms or workshop (choose “Work on business rooms only”).',
+  'invoiceVat.careUse': 'What are the rooms of the building used for after the work?',
+  'invoiceVat.careUse.private':
+    'All for the residents’ stay, with its kitchens, dining rooms care rooms and rooms for the care staff',
+  'invoiceVat.careUse.mixed':
+    'Also for a reception, administrative offices, meeting rooms or a workshop',
+  'invoiceVat.reason.split-heating':
+    'Only the part to live in can have a lower rate. Split the price: the rest is at 21%. For the rate of the part to live in, answer above that the whole building is for living in and see what Flie suggests. Do not choose “Work on the private part only” for heating: that hides its own rules.',
+  'invoiceVat.reason.special-fossil':
+    'For a stove on its own, choose “No work on a building”: it is at 21%. The law leaves out heating on gas, oil or coal only for renovation and for demolition and rebuilding, not for this building. The tax administration explains it for those two only (circular 2025/C/47).',
+  'invoiceVat.reason.special-unclear':
+    'The texts Flie read do not settle this for this building. The normal rate is 21%; ask your accountant whether a lower rate applies.',
   'invoiceVat.noCode.normal': 'You have no active tax code of 21%.',
   'invoiceVat.noCode.reverse-charge': 'You have no active tax code of 0%.',
   'invoiceVat.noCode.reduced': 'You have no active tax code of 6%.',
+  'invoiceVat.noCode.twelve': 'You have no active tax code of 12%.',
   'invoiceVat.addCode': 'Add one on the invoices page',
   'invoiceVat.confirmed': '{treatment}, confirmed on {date}',
   'invoiceVat.confirm': 'Confirm for all lines',
@@ -7738,8 +7809,19 @@ export const pagesEn = {
   'invoiceVat.reason.demolition': 'The 6% rate for renovation does not cover demolition alone.',
   'invoiceVat.earlierYear':
     'Confirmed in an earlier year. The rate can depend on the year of the invoice, so answer the questions and confirm again.',
+  'invoiceVat.lettingDuty':
+    'This rate needs papers from the customer. For a new building or a heavy conversion: a copy of declaration 110/1, signed by the customer and the body that rents or manages the building, and filed before the VAT falls due. Do not invoice 12% before it is filed. For other work: a certified copy of the lease. State on the invoice the date and number of the declaration, or the date of the lease, and the VAT office where the customer files. Send a copy of the invoice to your own VAT office by the last working day of the month after the invoice.',
   'invoiceVat.issueEarlierYear':
     'The VAT treatment was confirmed in an earlier year and may have changed. Issue the invoice anyway?',
+  'quoteVat.title': 'VAT rate per line',
+  'quoteVat.intro':
+    'Not sure which rate to quote? Answer a few questions and Flie suggests a tax code for each line.',
+  'quoteVat.open': 'Show the questions',
+  'quoteVat.keep': 'Leave the line as it is',
+  'quoteVat.apply': 'Put these tax codes on the lines',
+  'quoteVat.applied': 'The lines have these tax codes. Save the quotation to keep them.',
+  'quoteVat.notStored':
+    'Flie does not keep your answers. The rate follows the invoice, so you confirm the VAT treatment again there.',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',
   'invoices.noLines': 'No lines yet.',
@@ -10668,9 +10750,9 @@ export const pagesEn = {
   'choices.renovationLoans.question':
     'Does the office mark on a quotation that a private customer applies for a renovation loan?',
   'choices.renovationLoans.off': 'No: the office follows it elsewhere',
-  'choices.renovationLoans.on': 'Yes: administrators record the lender and up to three days',
+  'choices.renovationLoans.on': 'Yes: administrators record the lender and up to four days',
   'choices.renovationLoans.what':
-    'The lender and the days of application, approval and signing: this says something about a customer’s finances. Never an income or an amount. It is stored encrypted and deleted after three whole calendar years without a change, when the customer is erased, or when you remove it. Switching it off hides everything and deletes nothing.',
+    'The lender, the days of application, approval and signing, and the day of a deposit received without an invoice: this says something about a customer’s finances. Never an income or an amount. It is stored encrypted and deleted after three whole calendar years without a change, when the customer is erased, or when you remove it. Switching it off hides everything and deletes nothing.',
   'choices.renovationLoans.law':
     'Some lenders refuse work that was signed, paid, invoiced or started too early. Flie shows their rule and the days, blocks nothing and never says that a loan is safe. A specialist has not reviewed this.',
   'choices.renovationLoans.link': 'Open the quotations',
@@ -10686,6 +10768,9 @@ export const pagesEn = {
   'loan.appliedOn': 'Applied for the loan on',
   'loan.approvedOn': 'Project approved by the lender on',
   'loan.signedOn': 'Loan signed on',
+  'loan.depositOn': 'Deposit received without an invoice on',
+  'loan.depositHint':
+    'Only the day, never the amount. An advance needs an invoice by the 15th of the next month (royal decree no. 1, art. 4).',
   'loan.rule.swcs':
     'SWCS says on its site: before the loan is signed, the work may not begin and no deposit may be paid (30 September 2026; guidance, not law). Its credit rules also ask that no contract was made, without saying until which day: ask SWCS when the works contract may be signed. All work is done within two years after the loan is signed. Documents given with the application are less than six months old. Source: SWCS credit rules, decree of 8 October 2026: general rules, arts. III-5, III-9 and IV-5; specific rules, art. III-7.',
   'loan.rule.flw':
@@ -10696,16 +10781,17 @@ export const pagesEn = {
     'Flie does not know this lender’s rules. Ask the lender what may be signed, paid or started before the loan is granted.',
   'loan.event.accepted': 'quotation accepted on {day}',
   'loan.event.signed': 'contract signed on {day}',
+  'loan.event.paid': 'deposit received without an invoice on {day}',
   'loan.event.invoiced': 'first invoice of the project dated {day}',
   'loan.event.planned': 'first shift on the project’s sites on {day}',
   'loan.note.before-application':
-    'Signed, invoiced or planned before the loan application: {events}. Ask the lender what this means for the loan before going on.',
+    'Signed, paid, invoiced or planned before the loan application: {events}. Ask the lender what this means for the loan before going on.',
   'loan.note.before-approval':
     'Planned before the lender approved the project: {events}. Ask the lender when work may start.',
   'loan.note.before-signature':
-    'Invoiced or planned before the loan was signed, or no signature is recorded: {events}. SWCS wants no deposit and no work before that day. Ask SWCS before going on.',
+    'Paid, invoiced or planned before the loan was signed, or no signature is recorded: {events}. SWCS wants no deposit and no work before that day. Ask SWCS before going on.',
   'loan.note.apply-first':
-    'No day of application is recorded yet. Ask the customer whether the application is in before you let them sign, send an invoice or plan the work.',
+    'No day of application is recorded yet. Ask the customer whether the application is in before you let them sign, take a deposit, send an invoice or plan the work.',
   'loan.note.old-6':
     'The quotation sent on {day} was more than 6 months old at the application. That is only accepted for an association of co-owners. Ask the lender whether a new quotation is needed.',
   'loan.note.old-12':

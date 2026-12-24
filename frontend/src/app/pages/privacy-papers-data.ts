@@ -888,9 +888,9 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Customers’ renovation loans',
     },
     data: {
-      nl: 'Per offerte bij welke kredietgever de klant een verbouwlening aanvraagt, en de dagen van aanvraag, goedkeuring en ondertekening; nooit een inkomen of bedrag. Versleuteld bewaard',
-      fr: 'Par devis, le prêteur auprès duquel le client demande un prêt à la rénovation et les dates de demande, d’accord et de signature ; jamais un revenu ni un montant. Conservé chiffré',
-      en: 'Per quotation, the lender the customer applies to for a renovation loan, and the days of application, approval and signing; never an income or an amount. Stored encrypted',
+      nl: 'Per offerte bij welke kredietgever de klant een verbouwlening aanvraagt, en de dagen van aanvraag, goedkeuring, ondertekening en een voorschot zonder factuur; nooit een inkomen of bedrag. Versleuteld bewaard',
+      fr: 'Par devis, le prêteur auprès duquel le client demande un prêt à la rénovation et les dates de demande, d’accord, de signature et d’un acompte sans facture ; jamais un revenu ni un montant. Conservé chiffré',
+      en: 'Per quotation, the lender the customer applies to for a renovation loan, and the days of application, approval, signing and a deposit without an invoice; never an income or an amount. Stored encrypted',
     },
     purpose: {
       nl: 'De klant niet te vroeg laten tekenen of betalen',

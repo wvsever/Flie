@@ -49,6 +49,7 @@ import {
   type TypedPremium,
 } from './quotation-premium';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
+import { QuotationVat } from './quotation-vat';
 import { RenovationLoanCard } from './renovation-loan';
 import { TenderCard } from './tender';
 
@@ -90,6 +91,7 @@ type Parsed = TotalsLine & {
     EarlyStartCard,
     QuotationAsbestos,
     QuotationPremium,
+    QuotationVat,
     ContractCopy,
     SafetyPlanForm,
     SafetyPlanPapers,
@@ -395,6 +397,17 @@ type Parsed = TotalsLine & {
               }
             </form>
           </section>
+          @if (lines().length > 0) {
+            <!-- Kept per version, so answers about another version are not used here. -->
+            @for (each of [shown]; track each.id) {
+              <flie-quotation-vat
+                [lines]="lines()"
+                [codes]="taxCodes()"
+                [busy]="busy()"
+                (codesChosen)="setTaxCodes($event)"
+              />
+            }
+          }
         } @else {
           <section class="card" [attr.aria-label]="i18n.t('quotes.linesTitle')">
             <h2>{{ i18n.t('quotes.linesTitle') }}</h2>
@@ -757,6 +770,13 @@ export class QuotationPage implements OnInit {
   ): void {
     this.lines.update((lines) =>
       lines.map((line, at) => (at === index ? { ...line, [field]: value } : line)),
+    );
+    this.dirty.set(true);
+  }
+
+  protected setTaxCodes(codes: Readonly<Record<string, string>>): void {
+    this.lines.update((lines) =>
+      lines.map((line) => ({ ...line, taxCodeId: codes[line.id] ?? line.taxCodeId })),
     );
     this.dirty.set(true);
   }
