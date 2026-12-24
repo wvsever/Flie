@@ -1491,6 +1491,15 @@ async function publicContract(): Promise<void> {
     },
   ])
     await api('admin', 'POST', '/prevention-documents', { id: randomUUID(), ...document });
+  // An invented agreement of the company itself (BC30, ADR 0074), ending within 90 days.
+  await api('admin', 'POST', '/company-agreements', {
+    id: randomUUID(),
+    title: text.companyAgreement,
+    number: 'SYNTH-0001/CO',
+    concludedOn: addDays(today, -320),
+    startsOn: addDays(today, -300),
+    endsOn: addDays(today, 60),
+  });
   await own({
     category: 'D8',
     recognitionClass: 2,
@@ -4515,6 +4524,11 @@ const DATE_COLUMNS = new Set([
   'trip_date',
   // Daily travel (BC35).
   'travel_date',
+  // Collective agreements the company adds (BC30).
+  'concluded_on',
+  'notice_on',
+  'decree_signed_on',
+  'decree_published_on',
   // Expense receipts (BC14): the day of the expense.
   'spent_on',
   // Purchases (BC13): when material is needed, ordered, expected and delivered.

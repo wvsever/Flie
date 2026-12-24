@@ -92,6 +92,9 @@ test('the office switches on whole days not worked, and the site records one', a
   await expect(admin.getByRole('region', { name: 'Robin Worker (demo)' })).toContainText(
     'told not to come',
   );
+  const facts = admin.getByRole('region', { name: 'For the monthly notice to the RVA' });
+  await expect(facts).toContainText('Royal decree of 14 November 2011, art. 1bis');
+  await expectNoAxeViolations(admin);
 
   // Leave the demo as it was: withdrawn, and the choice off again, which hides the day.
   await admin.goto(`/sites/${HARBOUR_SITE}/weather-stop`);
