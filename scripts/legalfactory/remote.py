@@ -2792,6 +2792,15 @@ def op_submit_result(ex, request, given):
                 raise Refusal("FAILED", "PROPOSITION_INVALID", f"{pid}: " + "; ".join(problems)[:1500],
                               {"id": pid, "problems": problems})
             files[f"/submissions/{request['requestId']}/propositions/{pid}.json"] = pretty(prop)
+        overreach = {i["propositionId"]: problems for i in result["items"] if i["propositionId"] in changed
+                     for problems in [start_date_scope_problems(i, snap["raw"].get(i["propositionId"]),
+                                                                 corrections[i["propositionId"]])] if problems}
+        if overreach:
+            raise Refusal("INVALID", "CHANGE_OUTSIDE_FINDINGS",
+                          "a correction whose findings all target /legalValidity may change only the start date, "
+                          "its quotations, limitations and review metadata; rebuild the record from the current "
+                          "main version",
+                          {"records": overreach})
     # Long evidence validation must not turn a once-live fence into a valid late submission.
     ex.require_live_claim(request, result["packageId"], p["fence"], role)
     files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
@@ -2806,6 +2815,43 @@ def op_submit_result(ex, request, given):
             "next": ("Complete the claim; leave the accepted result staged for scheduled bulk publication "
                      "unless bulk is disabled or an urgent explicit publication is needed." if bulk_candidate else
                      "publish.prepare with submissionRequestIds to open a pull request branch")}, files
+
+
+# Fields a start-date correction may touch: the date, its quotations, review metadata and the
+# limitations that explain it (improvers record what was checked there).
+START_DATE_FIELDS = frozenset({"legalValidity", "evidence", "review", "schemaVersion", "limitations"})
+
+
+def _evidence_refs(value):
+    """Evidence IDs named by evidenceIds lists anywhere in value."""
+    if isinstance(value, dict):
+        found = set(value.get("evidenceIds") or []) if isinstance(value.get("evidenceIds"), list) else set()
+        for child in value.values():
+            found |= _evidence_refs(child)
+        return found
+    if isinstance(value, list):
+        return set().union(*map(_evidence_refs, value)) if value else set()
+    return set()
+
+
+def start_date_scope_problems(item, before, after):
+    """A correction that names only /legalValidity findings must leave the rest of the record as main has it.
+
+    Guards against a lost update: a correction built from an older copy of the record carries the current
+    input digest yet silently restores fields that a later correction changed. Quotations that the rest of
+    the record cites must stay byte-for-byte; quotations only the old start date cited may go."""
+    paths = [f.get("path") or "" for f in item.get("findings", [])]
+    if not isinstance(before, dict) or not paths or not all(
+            p == "/legalValidity" or p.startswith("/legalValidity/") for p in paths):
+        return []
+    problems = [f"/{key} changed" for key in sorted(set(before) | set(after))
+                if key not in START_DATE_FIELDS and before.get(key) != after.get(key)]
+    cited = _evidence_refs({k: v for k, v in before.items() if k not in {"legalValidity", "evidence"}})
+    old = {e.get("id"): e for e in before.get("evidence") or [] if isinstance(e, dict)}
+    new = {e.get("id"): e for e in after.get("evidence") or [] if isinstance(e, dict)}
+    problems += [f"/evidence {ident} changed or removed" for ident in sorted(cited & set(old))
+                 if new.get(ident) != old[ident]]
+    return problems
 
 
 def assessment_list(value, name):

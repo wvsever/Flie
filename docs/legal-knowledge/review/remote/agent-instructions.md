@@ -76,6 +76,7 @@ Use `action: "REPORT"` (default) to find existing issues and file an issue or ap
 
 **When something goes wrong.**
 - `STALE`: a record changed since you read it. Re-read the current revision; never submit findings for an old digest as if they were current.
+- `CHANGE_OUTSIDE_FINDINGS`: every finding of a correction names `/legalValidity`, but the corrected record also changes other fields (the answer lists them). Build each corrected record from main's current version and change only the start date, its quotations, limitations and review metadata; quotations that other fields cite must stay. If a field really needs another change, add a finding for it.
 - `CONFLICT` with `STALE_FENCE`, `LEASE_EXPIRED` or `NO_LIVE_CLAIM`: your claim is gone. Claim again and re-check your work against the current digests.
 - `CONFLICT` with `DUPLICATE_SUBMISSION`: that result already exists. Results are append-only; do not try to replace one.
 - `INVALID`: fix the request or result as the message says, and send it as a new request with a new `requestId`.

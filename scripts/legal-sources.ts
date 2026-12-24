@@ -13145,6 +13145,21 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499',
   },
+  {
+    id: 'limosa-royal-decree-2007-03-20-gazette-extract',
+    title:
+      'Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa prior notice), original wording, French and Dutch, with the report to the King, NUMAC 2007022443, as published in the Belgian Official Gazette of 28 March 2007 (excerpt: PDF pages 1 to 12 of a copy hosted by the social security portal)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/documents/pdf/ar_28032007.pdf#page=1',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
+    excerptOf: {
+      originalSha256: '5ce3bd11292173bff0c26635e4f4b04552325e578e46c735ecb2a150f0c83cc6',
+      pages: '1-12',
+    },
+    ext: 'pdf',
+    sha256: '2f4e99da00951b847be8e53a348d110cc6fe4fb19a7fd3ba2710b946e57f6983',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
