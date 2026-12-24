@@ -1092,6 +1092,7 @@ export const pagesFr: PageMessages = {
   'quotes.costsPrivate':
     'Les coûts et marges ne sont visibles que par les administrateurs, jamais sur l’exemplaire du client.',
   'quotes.copyTitle': 'Devis',
+  'quotes.holdsHint': 'Figure sur cet exemplaire. Un jour vide n’est pas imprimé.',
   'quotes.print': 'Imprimer l’exemplaire du client',
   'quotes.saved': 'Brouillon enregistré.',
   'quotes.moved.in-review': 'Envoyée pour examen.',
@@ -1427,6 +1428,7 @@ export const pagesFr: PageMessages = {
     'Absents de Flie : les plans et dessins as-built, les documents des produits et le dossier d’intervention ultérieure du coordinateur. Ajoutez-les vous-même.',
   'handover.open': 'Ouvrir le dossier de réception',
   'handover.photos': 'Photos : {count}',
+  'handover.proofs': 'Livraisons, matériaux et photos liés : {count}',
   'handover.file.not-a-dossier': 'Ce n’est pas un fichier de réception de Flie.',
   'handover.file.other-project': 'Ce fichier concerne un autre projet.',
   'handover.section.certificates': 'Certificats et garanties',
@@ -1434,6 +1436,7 @@ export const pagesFr: PageMessages = {
   'handover.section.signatures': 'Signature du client sur les travaux acceptés',
   'handover.section.photos': 'Photos des travaux',
   'handover.section.materials': 'Matériaux utilisés',
+  'handover.section.energy': 'Preuves pour la déclaration de performance énergétique',
   'handover.section.snags': 'Réserves',
   'handover.state.present': 'Présent',
   'handover.state.not-applicable': 'Sans objet',
@@ -9241,12 +9244,14 @@ export const pagesFr: PageMessages = {
   'customerPayments.group.not-due': 'Pas encore échues',
   'customerPayments.group.no-day': 'Sans échéance',
   'customerPayments.group.disputed': 'Contestées par le client',
+  'customerPayments.group.held': 'Uniquement de l’argent retenu',
   'customerPayments.group.overpaid': 'Trop payées',
   'customerPayments.group.settled': 'Payées',
   'customerPayments.noDayHint':
     'Sans accord entre vous, une entreprise paie dans les 30 jours de la réception de la facture, ou de la livraison ou des travaux s’ils sont venus après. Un accord peut aller jusqu’à 60 jours (loi du 2 août 2002, art. 4).',
   'customerPayments.total': 'Total {amount}',
   'customerPayments.stillOpen': '{amount} à payer',
+  'customerPayments.held': '{amount} de ce montant est retenu jusqu’à la libération.',
   'customerPayments.over': '{amount} en trop',
   'customerPayments.settled': 'Payée',
   'customerPayments.issued': 'envoyée le {day}',
@@ -9318,6 +9323,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.doc.due': 'Échéance : {day}',
   'customerPayments.doc.gross': 'Montant de la facture : {amount}',
   'customerPayments.doc.paid': 'Déjà payé ou crédité : {amount}',
+  'customerPayments.doc.held': 'Retenu jusqu’à la libération, non demandé maintenant : {amount}',
   'customerPayments.doc.left': 'Reste à payer : {amount}',
   'customerPayments.doc.reference': 'Votre référence : {reference}',
   'customerPayments.doc.earlier': 'Rappel précédent : {days}.',
@@ -9459,6 +9465,15 @@ export const pagesFr: PageMessages = {
   'bankruptcy.invoicesFull':
     'Avec le montant total : Flie ne suit pas ici les paiements des clients. Déduisez ce qui est déjà payé.',
   'bankruptcy.invoiceLine': 'Facture {number}',
+  'bankruptcy.addRemarks':
+    'Ajouter les plaintes ouvertes sur le travail de ce sous-traitant ({count})',
+  'bankruptcy.addRemarksHint':
+    'Elles sont ajoutées sans montant : indiquez ce que la réparation vous coûte, ou laissez vide.',
+  'bankruptcy.remarkLine': 'plainte du {day} : {text}',
+  'bankruptcy.remarks.subcontractor':
+    'Plaintes ouvertes sur le travail de ce sous-traitant : {count}. Modifiez le dossier pour les ajouter.',
+  'bankruptcy.remarks.customer':
+    'Plaintes ouvertes sur les projets de ce client : {count}. Elles ne sont pas dans la déclaration. Signalez-les à votre avocat.',
   'bankruptcy.save': 'Enregistrer',
   'bankruptcy.saved': 'Enregistré.',
   'bankruptcy.edit': 'Modifier',
@@ -9708,6 +9723,11 @@ export const pagesFr: PageMessages = {
   'held.form.deposit': 'Somme déposée',
   'held.amount': 'Montant en euros',
   'held.amountWrong': 'Saisissez un montant comme 1250,50.',
+  'held.invoice': 'Retenu sur la facture',
+  'held.invoiceHint':
+    'La facture émise qui n’est pas payée en entier. Flie laisse alors ce montant hors du rappel.',
+  'held.invoice.none': 'Aucune facture',
+  'held.fromInvoice': 'Retenu sur la facture {number}',
   'held.rule': 'Quand il est libéré',
   'held.rule.contract': 'Comme le contrat le prévoit',
   'held.rule.breyne': 'Loi Breyne : la moitié à chaque réception',
@@ -9750,6 +9770,7 @@ export const pagesFr: PageMessages = {
   'held.doc.to': 'À : {name}',
   'held.doc.works': 'Travaux : {name}',
   'held.doc.reference': 'Référence : {reference}',
+  'held.doc.invoice': 'Facture : {number}',
   'held.doc.ask': 'Nous vous demandons de libérer {amount} de la garantie.',
   'held.doc.ask.provisional':
     'La réception provisoire a eu lieu le {date}. Nous vous demandons de libérer {amount} de la garantie.',
@@ -9786,6 +9807,30 @@ export const pagesFr: PageMessages = {
   'contracts.notice': 'Préavis après un renouvellement, en mois',
   'contracts.endedOn': 'Arrêté le',
   'contracts.endedOnHint': 'Seulement si le contrat est définitivement arrêté.',
+  'contracts.billingMonths': 'Facturé tous les … mois',
+  'contracts.billingHint':
+    'Compté depuis le début du contrat. Laissez vide si vous ne faites pas de factures ici.',
+  'contracts.price': 'Prix par période, hors TVA',
+  'contracts.invoices': 'Factures par période',
+  'contracts.invoices.noPrice':
+    'Indiquez ci-dessous la fréquence de facturation et le prix d’une période. Vous pourrez alors faire les factures ici.',
+  'contracts.invoices.hint':
+    'Les douze dernières périodes et la suivante. Flie fait un brouillon ; vous le vérifiez et l’émettez.',
+  'contracts.invoices.noProject':
+    'Une facture appartient à un projet. Placez d’abord ce chantier sous un projet.',
+  'contracts.invoices.noCustomer': 'Indiquez d’abord le client.',
+  'contracts.invoices.short':
+    'Le contrat s’arrête avant la fin de cette période : vérifiez le prix.',
+  'contracts.invoices.period': '{from} au {to} inclus',
+  'contracts.invoices.draft': 'Brouillon',
+  'contracts.invoices.open': 'Pas de facture',
+  'contracts.invoices.make': 'Faire un brouillon',
+  'contracts.invoices.makeFor': 'Faire un brouillon pour {period}',
+  'contracts.invoices.prepare': 'Faire une facture',
+  'contracts.invoices.taxHint': 'Une période coûte {price} hors TVA.',
+  'draftInvoice.tax': 'Taux de TVA',
+  'draftInvoice.chooseTax': 'Choisissez un taux de TVA',
+  'draftInvoice.customer': 'Client sur la facture',
   'contracts.next.none': 'Aucune date de fin notée',
   'contracts.next.remind': 'Prévenir le client pour le {date}',
   'contracts.next.object': 'Le client peut s’opposer jusqu’au {date}',
@@ -10945,6 +10990,24 @@ export const pagesFr: PageMessages = {
   'stop.doc.undecided': 'Articles sans réponse sur le retour, non comptés : {count}',
   'stop.source':
     'Non vérifié par un spécialiste. Une clause du contrat peut fixer un autre montant et, pour un consommateur, une telle clause peut être abusive. Ce que l’équipe gagne ailleurs pendant ce temps doit peut-être être déduit. Consultez votre conseiller avant d’envoyer ceci.',
+  'stop.invoice': 'Facture à partir de cette feuille',
+  'stop.invoice.hint':
+    'Flie fait un brouillon avec le travail exécuté, les marchandises que vous gardez et le bénéfice perdu, et déduit ce que vous avez déjà facturé. L’argent reçu sans facture n’est pas déduit. Vérifiez le brouillon avant de l’émettre.',
+  'stop.invoice.prepare': 'Préparer la facture',
+  'stop.invoice.make': 'Faire le brouillon',
+  'stop.invoice.draft': 'Un brouillon a été fait à partir de cette feuille',
+  'stop.invoice.made': 'La facture {number} a été faite à partir de cette feuille',
+  'stop.invoice.tax': 'Taux de TVA pour les marchandises et le bénéfice perdu',
+  'stop.invoice.taxHint': 'Le travail exécuté garde le taux du devis.',
+  'stop.invoice.vat':
+    'La Cour de justice européenne considère ce qu’un client doit après avoir arrêté des travaux commencés, que l’entrepreneur était prêt à terminer, comme le prix d’un service, donc avec TVA (C-622/23, 28 novembre 2024). Flie n’a trouvé aucune page de l’administration fiscale belge à ce sujet. Demandez à votre comptable quel taux s’applique.',
+  'stop.invoice.total': 'Total hors TVA : {amount}',
+  'stop.invoice.nothing':
+    'Il ne reste rien à facturer. Si vous avez trop facturé, faites une note de crédit sur cette facture.',
+  'stop.invoice.tooMany': 'Une facture compte au plus {max} lignes. Faites celle-ci à la main.',
+  'stop.invoice.done': '{line} ({percent} % exécuté)',
+  'stop.invoice.margin': 'Bénéfice perdu sur la partie non exécutée',
+  'stop.invoice.before': 'Déjà facturé',
   'choices.renovationLoans.title': 'Prêts à la rénovation des clients',
   'choices.renovationLoans.question':
     'Le bureau note-t-il sur un devis qu’un client particulier demande un prêt à la rénovation ?',

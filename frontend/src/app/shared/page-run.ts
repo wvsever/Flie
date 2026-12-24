@@ -25,6 +25,8 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'too-large': 'handoverShare.error.size',
   'too-many-lines': 'handoverShare.error.size',
   'site-archived': 'afterSales.error.archived',
+  'already-billed': 'invoices.refused.already-billed',
+  'tax-code-inactive': 'invoices.refused.tax-code-inactive',
   'project-archived': 'afterSales.error.archived',
 };
 

@@ -2862,6 +2862,18 @@ paths:
                 customerReference: { type: [string, 'null'], maxLength: 80 }
                 note: { type: [string, 'null'], maxLength: 1000 }
                 paymentTermDays: { type: [integer, 'null'], minimum: 0, maximum: 365 }
+                origin:
+                  description: >-
+                    What an invoice is started from (BC76, BC93, ADR 0173): a period of a maintenance contract at a site
+                    of the project, or the project's recorded stop. 409 already-billed while a draft, or an issued
+                    invoice not credited in full, covers a day of that period or settles that stop.
+                  type: [object, 'null']
+                  required: [kind]
+                  properties:
+                    kind: { type: string, enum: [contract-period, project-stop] }
+                    contractId: { type: string, format: uuid }
+                    from: { type: string, format: date }
+                    to: { type: string, format: date }
       responses:
         '200':
           description: A replay.
@@ -13245,6 +13257,27 @@ paths:
   /quotation-revisions/{id}/follow-up:
     parameters:
       - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getQuotationFollowUp
+      summary: Until when one version's price holds, when to ask again and why it was lost (administrators).
+      description: The customer copy prints the last day (BC69, ADR 0172). Version 0 while nothing was saved.
+      responses:
+        '200':
+          description: What is stored, or empty.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [revisionId, validUntil, askAgainOn, lostReason, version]
+                properties:
+                  revisionId: { type: string, format: uuid }
+                  validUntil: { type: [string, 'null'], format: date }
+                  askAgainOn: { type: [string, 'null'], format: date }
+                  lostReason: { type: [string, 'null'] }
+                  version: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
     put:
       operationId: saveQuotationFollowUp
       summary: Save until when the price holds, when to ask again and why it was lost (administrators).
@@ -19958,6 +19991,7 @@ components:
           dueOn,
           grossCents,
           creditedCents,
+          heldCents,
           sellerName,
           sellerAddress,
           sellerVatNumber,
@@ -19980,6 +20014,12 @@ components:
         grossCents: { type: integer }
         creditedCents:
           { type: integer, minimum: 0, description: What issued credit notes took off. }
+        heldCents:
+          {
+            type: integer,
+            minimum: 0,
+            description: Money the customer holds back from it and has not released yet.,
+          }
         sellerName: { type: string }
         sellerAddress: { type: string }
         sellerVatNumber: { type: [string, 'null'] }
@@ -20743,6 +20783,18 @@ components:
         reference: { type: [string, 'null'], maxLength: 60 }
         heldOn: { type: [string, 'null'], format: date }
         endsOn: { type: [string, 'null'], format: date }
+        invoiceId:
+          {
+            type: [string, 'null'],
+            format: uuid,
+            description: The company's own issued invoice of that project the customer paid less of. Only for money on side ours.,
+          }
+        supplierInvoiceId:
+          {
+            type: [string, 'null'],
+            format: uuid,
+            description: The subcontractor's invoice the company paid less of. Only for money on side theirs.,
+          }
     HeldAmount:
       allOf:
         - $ref: '#/components/schemas/HeldAmountFields'
@@ -20771,11 +20823,12 @@ components:
       allOf:
         - $ref: '#/components/schemas/HeldAmount'
         - type: object
-          required: [projectLabel, provisionalOn, finalOn, releases]
+          required: [projectLabel, provisionalOn, finalOn, invoiceNumber, releases]
           properties:
             projectLabel: { type: string }
             provisionalOn: { type: [string, 'null'], format: date }
             finalOn: { type: [string, 'null'], format: date }
+            invoiceNumber: { type: [string, 'null'] }
             releases: { type: array, items: { $ref: '#/components/schemas/HeldRelease' } }
     MaintenanceContractFields:
       type: object
@@ -20793,6 +20846,20 @@ components:
         noticeMonths: { type: [integer, 'null'], minimum: 0, maximum: 24 }
         remindedOn: { type: [string, 'null'], format: date }
         endedOn: { type: [string, 'null'], format: date }
+        billingMonths:
+          {
+            type: [integer, 'null'],
+            minimum: 1,
+            maximum: 60,
+            description: Months one invoice covers. Together with priceCents or not at all.,
+          }
+        priceCents:
+          {
+            type: [integer, 'null'],
+            minimum: 1,
+            maximum: 10000000000,
+            description: The price of one such period without VAT.,
+          }
     MaintenanceContract:
       allOf:
         - $ref: '#/components/schemas/MaintenanceContractFields'
@@ -20805,10 +20872,21 @@ components:
       allOf:
         - $ref: '#/components/schemas/MaintenanceContract'
         - type: object
-          required: [siteLabel, siteAddress]
+          required: [siteLabel, siteAddress, invoices]
           properties:
             siteLabel: { type: string }
             siteAddress: { type: string }
+            invoices:
+              description: Drafts and invoices for a period, without those credited in full.
+              type: array
+              items:
+                type: object
+                required: [invoiceId, number, from, to]
+                properties:
+                  invoiceId: { type: string, format: uuid }
+                  number: { type: [string, 'null'] }
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
     MaintainedAppliance:
       allOf:
         - $ref: '#/components/schemas/ApplianceFields'
@@ -22456,7 +22534,8 @@ components:
       type: object
       required: [section, key, name, state, detail]
       properties:
-        section: { type: string, enum: [certificates, work, signatures, photos, materials, snags] }
+        section:
+          { type: string, enum: [certificates, work, signatures, photos, materials, energy, snags] }
         key: { type: string, minLength: 1, maxLength: 260, description: Unique within its section. }
         name: { type: string, minLength: 1, maxLength: 2300 }
         state: { type: string, minLength: 1, maxLength: 40 }
@@ -22469,7 +22548,11 @@ components:
         sections:
           type: array
           minItems: 1
-          items: { type: string, enum: [certificates, work, signatures, photos, materials, snags] }
+          items:
+            {
+              type: string,
+              enum: [certificates, work, signatures, photos, materials, energy, snags],
+            }
         lines:
           type: array
           minItems: 1
@@ -25285,14 +25368,31 @@ components:
           type: array
           items:
             type: object
-            required: [id, quotationTitle, description, netCents, costCents]
+            required: [id, quotationTitle, description, netCents, costCents, taxCodeId]
             properties:
               id: { type: string, format: uuid }
               quotationTitle: { type: string }
               description: { type: string }
               netCents: { type: integer }
               costCents: { type: [integer, 'null'] }
+              taxCodeId: { type: string, format: uuid }
         invoicedCents: { type: integer }
+        invoicedByTax:
+          description: What issued invoices less credit notes hold, per tax code.
+          type: array
+          items:
+            type: object
+            required: [taxCodeId, netCents]
+            properties:
+              taxCodeId: { type: [string, 'null'], format: uuid }
+              netCents: { type: integer }
+        invoice:
+          description: The draft or invoice made from this sheet, unless it was credited in full.
+          type: [object, 'null']
+          required: [id, number]
+          properties:
+            id: { type: string, format: uuid }
+            number: { type: [string, 'null'] }
         orders:
           type: array
           items:

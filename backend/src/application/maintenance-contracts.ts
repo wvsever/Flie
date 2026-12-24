@@ -10,6 +10,7 @@ import {
   type ContractFields,
   type MaintenanceContract,
 } from '../domain/maintenance-contracts';
+import type { LocalDate } from '../domain/dates';
 import { UUID } from '../domain/record-fields';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
@@ -17,9 +18,19 @@ import { addRecord, administrator, updateRecord, type RecordStore } from './reco
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
+/** An invoice for a period of a contract; one whose lines were all credited is not listed. */
+export interface PeriodInvoice {
+  readonly invoiceId: string;
+  /** Null while it is a draft. */
+  readonly number: string | null;
+  readonly from: LocalDate;
+  readonly to: LocalDate;
+}
 export interface ContractView extends MaintenanceContract {
   readonly siteLabel: string;
   readonly siteAddress: string;
+  /** Earliest period first. */
+  readonly invoices: readonly PeriodInvoice[];
 }
 export interface MaintenanceContractStore extends RecordStore<ContractFields> {
   /** Every contract, by site and name. */

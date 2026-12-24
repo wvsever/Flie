@@ -1,5 +1,5 @@
 import type { OfficeReminderStore } from '../../application/office-reminders';
-import { OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
+import { HELD_INVOICE_CENTS, OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
 import { UNANSWERED } from './d1-follow-up-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
@@ -19,7 +19,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
            (SELECT count(*) FROM invoices i LEFT JOIN invoice_collections c ON c.invoice_id = i.id
             WHERE i.kind = 'invoice' AND i.state = 'issued' AND i.due_on < ?1
               AND i.issued_on >= ?2 AND c.disputed_since IS NULL
-              AND ${OPEN_INVOICE_CENTS} > 0) AS lateInvoices,
+              AND ${OPEN_INVOICE_CENTS} > ${HELD_INVOICE_CENTS}) AS lateInvoices,
            (SELECT count(*) FROM quotation_follow_ups f
             JOIN quotation_revisions r ON r.id = f.revision_id
             WHERE f.ask_again_on <= ?1 AND r.state = 'in-review' AND ${UNANSWERED})

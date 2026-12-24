@@ -23,3 +23,7 @@ An automatic message, the validity on the printed quotation, and a day filled in
 
 - **Refusing an answer after the last day.** Rejected: whether a late answer binds is for the company and its customer.
 - **Free text for the reason.** Rejected: it invites notes about a customer and cannot be counted.
+
+## Amendment: on the printed quotation (24 December 2026)
+
+The customer's copy shows the last day of the price when one was recorded ([ADR 0172](0172-links-between-papers.md)).

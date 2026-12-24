@@ -75,6 +75,7 @@ describe('CustomerPaymentsPage', () => {
     dueOn: shiftDays(TODAY, -20),
     grossCents: 100_000,
     creditedCents: 0,
+    heldCents: 0,
     sellerName: 'Company Example',
     sellerAddress: 'Example Street 2',
     sellerVatNumber: 'BE 0000.000.000',

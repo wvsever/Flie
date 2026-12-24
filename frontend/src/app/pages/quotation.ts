@@ -42,6 +42,7 @@ import { parseQuantity } from './materials';
 import type { PremiumLine } from './premium-rules';
 import { QuotationAsbestos } from './quotation-asbestos';
 import { QuotationExtraCard } from './quotation-extra';
+import { QuotationHolds } from './quotation-holds';
 import {
   QuotationPremium,
   readTypedPremium,
@@ -96,6 +97,7 @@ type Parsed = TotalsLine & {
     RenovationLoanCard,
     TenderCard,
     QuotationExtraCard,
+    QuotationHolds,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -545,6 +547,7 @@ type Parsed = TotalsLine & {
               }
             </p>
             <p class="small">{{ versionLabel(shown) }}</p>
+            <flie-quotation-holds [revisionId]="shown.id" />
             <!-- A wide table scrolls inside its box, never the page. -->
             <div
               class="table-scroll"

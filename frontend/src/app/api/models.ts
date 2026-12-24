@@ -1870,7 +1870,8 @@ export interface CustomerExtra {
 
 /** One line of a project's handover dossier (BC40, ADR 0085). */
 export interface DossierLine {
-  readonly section: 'certificates' | 'work' | 'signatures' | 'photos' | 'materials' | 'snags';
+  readonly section:
+    'certificates' | 'work' | 'signatures' | 'photos' | 'materials' | 'energy' | 'snags';
   /** Stable over time within a section. */
   readonly key: string;
   /** What a person named it, or the code of a listed certificate. */

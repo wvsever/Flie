@@ -40,6 +40,8 @@ export interface CollectedInvoice {
   readonly grossCents: number;
   /** What issued credit notes took off, as a positive amount. */
   readonly creditedCents: number;
+  /** Money the customer holds back from it and has not released yet (BC68, ADR 0172). */
+  readonly heldCents: number;
   readonly sellerName: string;
   readonly sellerAddress: string;
   readonly sellerVatNumber: string | null;

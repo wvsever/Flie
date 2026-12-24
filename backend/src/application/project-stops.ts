@@ -33,6 +33,7 @@ export interface StopLine {
   readonly netCents: number;
   /** The planned cost of the whole line; null when the quotation holds none. */
   readonly costCents: number | null;
+  readonly taxCodeId: string;
 }
 /** Material booked at the sites, or goods delivered there, added up per item and unit. */
 export interface StopGoods {
@@ -65,6 +66,13 @@ export interface StopOffice {
   readonly lines: readonly StopLine[];
   /** Issued invoices less issued credit notes, without VAT. */
   readonly invoicedCents: number;
+  /** The same per tax code, so an invoice from the sheet takes off what was invoiced (ADR 0173). */
+  readonly invoicedByTax: readonly {
+    readonly taxCodeId: string | null;
+    readonly netCents: number;
+  }[];
+  /** The draft or invoice made from this sheet, unless it was credited in full. */
+  readonly invoice: { readonly id: string; readonly number: string | null } | null;
   /** Orders to suppliers not closed yet. */
   readonly orders: readonly StopOrder[];
   /** The contract's day where another page holds it. */

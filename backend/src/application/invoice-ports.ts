@@ -108,6 +108,16 @@ export interface InvoiceSettings {
   readonly version: number;
 }
 
+/** What a draft was started from, so that it is invoiced once (BC76, BC93, ADR 0173). */
+export type InvoiceOrigin =
+  | {
+      readonly kind: 'contract-period';
+      readonly contractId: string;
+      readonly from: string;
+      readonly to: string;
+    }
+  | { readonly kind: 'project-stop' };
+
 /** The project facts an invoice needs: its label and the contract value progress is claimed of. */
 export interface BillingProject {
   readonly id: string;
@@ -286,7 +296,18 @@ export interface InvoiceStore {
   approvedWeek(workerId: string, weekStart: string): Promise<ApprovedWeekFacts | null>;
   billable(projectId: string): Promise<Omit<BillableSources, 'project'>>;
 
-  create(actorId: string, invoice: Invoice, now: string): Promise<'created' | 'duplicate'>;
+  /** Whether the contract is for a site of that project, or a stop is recorded for the project. */
+  hasOrigin(origin: InvoiceOrigin, projectId: string): Promise<boolean>;
+  /**
+   * Stores a draft with what it was started from, or neither: `already-billed` when a draft, or an
+   * issued invoice not credited in full, covers a day of that period or settles that project's stop.
+   */
+  create(
+    actorId: string,
+    invoice: Invoice,
+    origin: InvoiceOrigin | null,
+    now: string,
+  ): Promise<'created' | 'duplicate' | 'already-billed'>;
   /** Header changes of a draft; false when the version moved on or it is no longer a draft. */
   update(actorId: string, invoice: Invoice, expectedVersion: number, now: string): Promise<boolean>;
   /** Deletes a draft and its lines; false when the version moved on or it was issued. */

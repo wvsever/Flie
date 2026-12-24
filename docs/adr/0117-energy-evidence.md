@@ -25,3 +25,7 @@ A next slice of the handover dossier ([ADR 0085](0085-handover-dossier.md)): tha
 ## Consequences
 
 Photos of a delivery note can show a supplier's prices or a name: the office sees the sheet before it prints it. Not built: product data sheets as files, a link from the handover dossier, and a supervisor's view. For a specialist: whether a contractor who does not answer risks a fine, and the Walloon text, read in its Dutch translation. The Dutch and French texts need a native speaker's review.
+
+## Amendment: in the handover dossier (24 December 2026)
+
+The parts are a section of the handover dossier ([ADR 0172](0172-links-between-papers.md)).

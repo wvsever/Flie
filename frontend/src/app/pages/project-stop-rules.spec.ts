@@ -1,4 +1,4 @@
-import { stopRule, stopSheet, type StopLine } from './project-stop-rules';
+import { stopInvoiceLines, stopRule, stopSheet, type StopLine } from './project-stop-rules';
 
 // BC93, ADR 0147. The ticket's synthetic roof: €20,000 at a planned cost of €15,000.
 const roof: StopLine = {
@@ -7,6 +7,7 @@ const roof: StopLine = {
   description: 'Roof',
   netCents: 2_000_000,
   costCents: 1_500_000,
+  taxCodeId: 'six',
 };
 const tiles = { description: 'Tiles', amountCents: 180_000, returnable: 'no' } as const;
 
@@ -62,5 +63,42 @@ describe('stopRule', () => {
     expect(stopRule(stop, true).noClaim).toBe('public');
     expect(stopRule({ ...stop, fixedPrice: 'no' }, false).noClaim).toBe('price');
     expect(stopRule({ ...stop, fixedPrice: null }, false).noClaim).toBe('price');
+  });
+});
+
+describe('stopInvoiceLines (ADR 0173)', () => {
+  const words = {
+    done: (line: string, percent: number) => `${line} ${String(percent)}%`,
+    margin: 'margin',
+    invoiced: 'before',
+  };
+
+  it('bills the sheet less what was invoiced, never less what was paid', () => {
+    const stop = { done: { l1: 30 }, materials: [tiles], receivedCents: 400_000 };
+    const gutter = { ...roof, id: 'l2', description: 'Gutter' };
+    const undecided = { ...tiles, returnable: null };
+    const lines = stopInvoiceLines(
+      stopSheet([roof], stop),
+      [tiles, undecided],
+      [
+        { taxCodeId: 'six', netCents: 500_000 },
+        { taxCodeId: null, netCents: 1 },
+        { taxCodeId: 'old', netCents: 0 },
+      ],
+      'chosen',
+      words,
+    );
+    expect(lines).toEqual([
+      { description: 'Roof 30%', amountCents: 600_000, taxCodeId: 'six' },
+      { description: 'Tiles', amountCents: 180_000, taxCodeId: 'chosen' },
+      { description: 'margin', amountCents: 350_000, taxCodeId: 'chosen' },
+      { description: 'before', amountCents: -500_000, taxCodeId: 'six' },
+      { description: 'before', amountCents: -1, taxCodeId: 'chosen' },
+    ]);
+    // A line nobody started leaves no line on the invoice.
+    const untouched = stopSheet([gutter], { ...stop, materials: [] });
+    expect(
+      stopInvoiceLines(untouched, [], [], 'chosen', words).map(({ description }) => description),
+    ).toEqual(['margin']);
   });
 });

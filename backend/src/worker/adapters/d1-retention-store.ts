@@ -1921,6 +1921,14 @@ export class D1RetentionStore implements RetentionStore {
     const matches = ['supplier_invoice_order_lines', 'supplier_invoice_orders'].map((table) =>
       this.db.prepare(`DELETE FROM ${table} WHERE invoice_id IN (${old})`).bind(beforeDay, limit),
     );
+    // An amount held back from one keeps standing without the link (BC68, ADR 0172).
+    matches.push(
+      this.db
+        .prepare(
+          `UPDATE held_amounts SET supplier_invoice_id = NULL WHERE supplier_invoice_id IN (${old})`,
+        )
+        .bind(beforeDay, limit),
+    );
     // Customers' payments go once the invoice and its last entry are that old (BC66, ADR 0133), and
     // a bankruptcy file once it was closed before it (BC77, ADR 0136): the same years and the same
     // call, as a run may make fewer than 50 to D1.
@@ -1937,8 +1945,8 @@ export class D1RetentionStore implements RetentionStore {
       ORDER BY f.closed_on, f.id LIMIT ?2`;
     const statement = (sql: string): D1PreparedStatement =>
       this.db.prepare(sql).bind(beforeDay, limit);
-    const [, , , auditEvents, invoices, , entries, , , files, , shortcomings] = await this.db.batch(
-      [
+    const [, , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
+      await this.db.batch([
         ...matches,
         statement(`DELETE FROM supplier_invoice_settlements
         WHERE invoice_id IN (${old}) OR credit_note_id IN (${old})`),
@@ -1961,8 +1969,7 @@ export class D1RetentionStore implements RetentionStore {
         statement(`DELETE FROM audit_events
         WHERE resource_type = 'shortcoming' AND resource_id IN (${settled})`),
         statement(`DELETE FROM shortcomings WHERE id IN (${settled})`),
-      ],
-    );
+      ]);
     return {
       invoices: changes(invoices),
       auditEvents: changes(auditEvents),
