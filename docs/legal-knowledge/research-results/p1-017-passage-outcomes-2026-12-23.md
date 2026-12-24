@@ -31,6 +31,14 @@ All are PROPOSED with `review: null` and need an independent reviewer. lk-124625
 - [lk-408360ec](../propositions/lk-408360ec-33dc-4ca9-8f79-21bea130a36a.json): VLAREBO Annex I (version from 1 April 2019): historical rubric 29.5.7, degreasing of metals or metal objects with organic solvents, categories O and B
 - [lk-93d6699c](../propositions/lk-93d6699c-aee8-4ae7-842a-cbe73005e3b0.json): VLAREBO Annex I (version from 1 April 2019): historical rubric 17.3.3, storage of oxidising, harmful, corrosive and irritating substances, categories A and B
 
+## Closing state, 24 December 2026
+
+At main `533b3c5160`, 119 of the 200 assigned passages are cited by at least one record and the other 81 have an outcome in this report without a record of their own. All 6 gap passages have a record.
+
+176 active records cite an assigned passage. For 140 of them the latest published review of the current text passes. The other 36 have no published review of their current text yet, or one that asks for a change. They are older records from other work, or records that other work changed after their review; they stay in the Factory's review queue. A passing review is not a RESEARCH_REVIEWED status, and policy can ask for a second review.
+
+Not established: whether every claim in a passage that a record cites is recorded.
+
 ## Notes and unknowns
 
 - The Annex I list covers only operations that began before 1 June 2015. A row classifies; the duties are in arts. 21, 61 and 62, which have records.
