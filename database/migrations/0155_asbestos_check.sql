@@ -54,8 +54,8 @@ CREATE TABLE asbestos_finding_outcomes (
 -- the values before it writes them. Both follow the version of the row in company_choices.
 CREATE TABLE company_choice_values (
   name TEXT PRIMARY KEY CHECK (length(name) BETWEEN 1 AND 60),
-  -- A yes or no as 1 or 0, or a number of years.
-  value INTEGER NOT NULL
+  -- A yes or no as 1 or 0, a number or a text; null for an answer taken back.
+  value ANY
 ) STRICT;
 CREATE TABLE company_choice_cards (
   card TEXT PRIMARY KEY CHECK (length(card) BETWEEN 1 AND 60),

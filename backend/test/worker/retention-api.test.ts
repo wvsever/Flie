@@ -244,6 +244,13 @@ describe('nightly time-record sweep', () => {
         env.DB.prepare(
           "INSERT INTO supplement_hours (id, worker_id, work_date, supplement, case_no, minutes, created_at) VALUES (?, ?, ?, 'trenches', 0, 60, ?)",
         ).bind(id, ROBIN, monday, at),
+        // Confirmed team work of the same weeks (BC51).
+        env.DB.prepare(
+          "INSERT INTO team_work_days (id, worksite_id, work_date, outcome, task, confirmed_by, confirmed_at) VALUES (?, ?, ?, 'team', 'Formwork (demo)', ?, ?)",
+        ).bind(id, HARBOUR, monday, DEMO.admin, at),
+        env.DB.prepare(
+          'INSERT INTO team_work_members (team_work_id, worker_id, minutes) VALUES (?, ?, 480)',
+        ).bind(id, ROBIN),
       ]),
     ]);
     await setYears(admin, 1);
@@ -253,6 +260,8 @@ describe('nightly time-record sweep', () => {
     expect(await count('travel_days', 'id = ?', keptLine)).toBe(1);
     expect(await count('supplement_hours', 'id = ?', oldLine)).toBe(0);
     expect(await count('supplement_hours', 'id = ?', keptLine)).toBe(1);
+    expect(await count('team_work_days', 'id = ?', oldLine)).toBe(0);
+    expect(await count('team_work_members', 'team_work_id = ?', keptLine)).toBe(1);
     expect(await count('agency_invoice_lines', 'id = ?', oldLine)).toBe(0);
     expect(await count('agency_invoice_lines', 'id = ?', keptLine)).toBe(1);
     expect(await count('audit_events', 'resource_id = ?', oldLine)).toBe(0);
@@ -264,6 +273,7 @@ describe('nightly time-record sweep', () => {
       agencyInvoiceLines: 1,
       travelDays: 1,
       supplementHours: 1,
+      teamWork: 1,
     });
   });
 

@@ -132,6 +132,8 @@ export async function resetDatabase(): Promise<void> {
       'own_tools',
       'privacy_log',
       'privacy_papers',
+      'team_work_members',
+      'team_work_days',
       'joint_committees',
       'work_rules_hours',
       'absences',

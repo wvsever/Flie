@@ -104,6 +104,15 @@ const SECTIONS: readonly {
           WHERE n.recorded_by = ?1 ORDER BY n.work_date, n.letter_id`,
   },
   {
+    // Teams the person confirmed as an administrator (BC51, ADR 0125), without the members.
+    name: 'teamWorkConfirmed',
+    by: 'user',
+    sql: `SELECT d.id, s.label AS worksite, d.work_date AS date, d.outcome, d.task,
+            d.confirmed_at AS confirmedAt
+          FROM team_work_days d JOIN worksites s ON s.id = d.worksite_id
+          WHERE d.confirmed_by = ?1 ORDER BY d.work_date, d.confirmed_at`,
+  },
+  {
     name: 'rateLimitRefusals',
     by: 'user',
     sql: `SELECT minute FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1 ORDER BY minute`,
@@ -118,9 +127,13 @@ const SECTIONS: readonly {
     name: 'engagements',
     by: 'worker',
     // Manual or not (BC29, ADR 0050 amendment of 16 December 2026) goes with the engagement, as
-    // does the day the company saw the Limosa receipt (ADR 0031 amendment of 23 December 2026).
+    // does the day the company saw the Limosa receipt (ADR 0031 amendment of 23 December 2026)
+    // and what the company recorded of a part-time contract (BC55, ADR 0124).
     sql: `SELECT e.id, m.display_name AS employer, e.starts_on AS startsOn, e.ends_on AS endsOn,
-            e.worker_category AS workerCategory, e.limosa_seen_on AS limosaSeenOn
+            e.worker_category AS workerCategory, e.limosa_seen_on AS limosaSeenOn,
+            e.part_time_schedule AS partTimeSchedule,
+            e.part_time_weekly_minutes AS partTimeWeeklyMinutes,
+            e.part_time_reference_months AS partTimeReferenceMonths
           FROM engagements e JOIN employers m ON m.id = e.employer_id WHERE e.worker_id = ?1 ORDER BY e.starts_on`,
   },
   {
@@ -341,6 +354,17 @@ const SECTIONS: readonly {
     by: 'worker',
     sql: `SELECT id, trade, starts_on AS startsOn, created_at AS createdAt
           FROM own_tools WHERE worker_id = ?1 ORDER BY starts_on`,
+  },
+  {
+    // The teams they were confirmed in, or not (BC51, ADR 0125), without who else was in them.
+    name: 'teamWork',
+    by: 'worker',
+    sql: `SELECT d.id, s.label AS worksite, d.work_date AS date, d.outcome, d.task, m.minutes,
+            json(CASE m.learner WHEN 1 THEN 'true' ELSE 'false' END) AS learner,
+            d.confirmed_at AS confirmedAt
+          FROM team_work_members m JOIN team_work_days d ON d.id = m.team_work_id
+          JOIN worksites s ON s.id = d.worksite_id
+          WHERE m.worker_id = ?1 ORDER BY d.work_date, d.confirmed_at`,
   },
   {
     // Holiday and absence requests (E2, ADR 0024): reason category, days and decisions.
@@ -1012,14 +1036,32 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
              SELECT 1 FROM economic_unemployment_notice_workers w WHERE w.notice_id = id)`,
         )
         .bind(),
-      // Manual or not (BC29, ADR 0050 amendment) and the day the Limosa receipt was seen: the
-      // engagement stays until ended-record retention removes it, without what the company
+      // Confirmed team work (BC51, ADR 0125): their part goes, and a day nobody is left in.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'team-work-day' AND resource_id IN (
+             SELECT m.team_work_id FROM team_work_members m WHERE m.worker_id = ?1
+               AND NOT EXISTS (SELECT 1 FROM team_work_members o
+                 WHERE o.team_work_id = m.team_work_id AND o.worker_id <> ?1))`,
+        )
+        .bind(w),
+      this.db.prepare('DELETE FROM team_work_members WHERE worker_id = ?1').bind(w),
+      this.db
+        .prepare(
+          `DELETE FROM team_work_days WHERE NOT EXISTS (
+             SELECT 1 FROM team_work_members m WHERE m.team_work_id = team_work_days.id)`,
+        )
+        .bind(),
+      // Manual or not (BC29, ADR 0050 amendment), the day the Limosa receipt was seen and the
+      // part-time terms (BC55, ADR 0124): the engagement stays until ended-record retention removes it, without what the company
       // recorded about the worker.
       this.db
         .prepare(
           `UPDATE engagements SET worker_category = 'unknown', limosa_seen_on = NULL,
-             version = version + 1, updated_at = ?2
-           WHERE worker_id = ?1 AND (worker_category <> 'unknown' OR limosa_seen_on IS NOT NULL)`,
+             part_time_schedule = NULL, part_time_weekly_minutes = NULL,
+             part_time_reference_months = NULL, version = version + 1, updated_at = ?2
+           WHERE worker_id = ?1 AND (worker_category <> 'unknown' OR limosa_seen_on IS NOT NULL
+             OR part_time_schedule IS NOT NULL)`,
         )
         .bind(w, at),
     ];

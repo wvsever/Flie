@@ -68,6 +68,16 @@ describe('company choices', () => {
       chainCheck: false,
       maintenanceRegister: false,
       energyEvidence: false,
+      sickPaySize: null,
+      sickPaySizeOn: null,
+      sickPayOffice: null,
+      sickPayOfficeUrl: null,
+      sickPaySender: null,
+      partTime: false,
+      partTimeNoticeDays: 7,
+      partTimeAgreement: null,
+      partTimeAppNotice: null,
+      teamWork: false,
     });
   });
 
@@ -108,6 +118,60 @@ describe('company choices', () => {
     ] as const)
       expect(readChoiceValues({ ...older, [field]: value })).toEqual({ ok: false, field });
     expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['accidentLog']);
+  });
+
+  it('reads the choices of BC50, BC55 and BC51, each kept when a body leaves it out', () => {
+    const set = {
+      ...DEFAULT_CHOICES,
+      sickPaySize: 'below-20',
+      sickPaySizeOn: '2027-01-01',
+      sickPayOffice: 'Example PVD',
+      sickPayOfficeUrl: 'https://office.example.invalid/certificates',
+      sickPaySender: 'company',
+      partTime: true,
+      partTimeNoticeDays: 5,
+      partTimeAgreement: '999999/CO/124',
+      partTimeAppNotice: 'yes',
+      teamWork: true,
+    } as const;
+    const fields = [
+      'sickPaySize',
+      'sickPaySizeOn',
+      'sickPayOffice',
+      'sickPayOfficeUrl',
+      'sickPaySender',
+      'partTime',
+      'partTimeNoticeDays',
+      'partTimeAgreement',
+      'partTimeAppNotice',
+      'teamWork',
+    ];
+    const older = Object.fromEntries(
+      Object.entries(DEFAULT_CHOICES).filter(([field]) => !fields.includes(field)),
+    );
+    expect(readChoiceValues(older, set)).toEqual({ ok: true, values: set });
+    expect(changedCards(DEFAULT_CHOICES, set)).toEqual(['sickPay', 'partTime', 'teamWork']);
+    for (const [field, value] of [
+      ['sickPaySize', 'small'],
+      ['sickPaySizeOn', '2027-02-30'],
+      ['sickPayOffice', 'x'.repeat(121)],
+      ['sickPayOfficeUrl', 'http://office.example.invalid'],
+      ['sickPayOfficeUrl', 'javascript:alert(1)'],
+      ['sickPayOfficeUrl', 'https://user@office.example.invalid'],
+      ['sickPaySender', 'agency'],
+      ['partTime', 1],
+      ['partTimeNoticeDays', 2],
+      ['partTimeNoticeDays', 31],
+      ['partTimeAgreement', 5],
+      ['partTimeAppNotice', 'maybe'],
+      ['teamWork', null],
+    ] as const)
+      expect(readChoiceValues({ ...set, [field]: value })).toEqual({ ok: false, field });
+    // A day without a class says nothing, and an empty text is none.
+    expect(readChoiceValues({ ...set, sickPaySize: null, sickPayOffice: ' ' })).toMatchObject({
+      ok: true,
+      values: { sickPaySize: null, sickPaySizeOn: null, sickPayOffice: null },
+    });
   });
 
   it('keeps the equipment register as it is when a body leaves the choice out', () => {

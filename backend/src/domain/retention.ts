@@ -257,6 +257,7 @@ export const AUDIT_RECORD_TYPES = [
   // The log of privacy requests and incidents (BC63, ADR 0119).
   'privacy-log',
   'own-tools',
+  'team-work-day',
   // The work rules' hours (BC41, ADR 0063): their events go once the value is removed and the
   // audit period has passed.
   'work-rules-hours',

@@ -202,6 +202,8 @@ export interface DeletedTime {
   readonly travelDays: number;
   /** Hours with a supplement of the weeks that went (BC35, ADR 0118). */
   readonly supplementHours: number;
+  /** Confirmed team work of the weeks that went, per member (BC51, ADR 0125). */
+  readonly teamWork: number;
   readonly auditEvents: number;
 }
 

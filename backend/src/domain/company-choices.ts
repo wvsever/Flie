@@ -4,6 +4,7 @@
  * reading. A choice changes advice, wording and defaults only; nothing reads one to refuse a
  * user's action. Pure functions, no I/O.
  */
+import { isLocalDate, type LocalDate } from './dates';
 
 /** Who counts for the "one single subcontractor" exemption of the declaration of works. */
 export type SubcontractorCounting = 'every-level' | 'direct-only';
@@ -43,6 +44,22 @@ export type WeatherListActivity = 'yes' | 'no';
 export const WEATHER_LIST_ACTIVITIES: readonly WeatherListActivity[] = ['yes', 'no'];
 export const WITHHOLDING_YEARS_MIN = 1;
 export const WITHHOLDING_YEARS_MAX = 30;
+
+/** The RSZ size class that decides whether PC 124's sick-pay refund exists for the company (BC50). */
+export type SickPaySize = 'below-20' | '20-or-more';
+/** Who sends the certificates to the compensation office. */
+export type SickPaySender = 'company' | 'social-secretariat';
+export const SICK_PAY_SIZES: readonly SickPaySize[] = ['below-20', '20-or-more'];
+export const SICK_PAY_SENDERS: readonly SickPaySender[] = ['company', 'social-secretariat'];
+/** Whether the work rules name Flie as the way a variable schedule is notified (BC55). */
+export type PartTimeAppNotice = 'yes' | 'no';
+export const PART_TIME_APP_NOTICES: readonly PartTimeAppNotice[] = ['yes', 'no'];
+/** Working days of notice for a variable schedule: never under three (Work Rules Act, art. 6). */
+export const PART_TIME_NOTICE_MIN = 3;
+export const PART_TIME_NOTICE_MAX = 30;
+/** Longest office name or agreement number, and longest web address. */
+export const CHOICE_TEXT_MAX = 120;
+export const CHOICE_URL_MAX = 300;
 
 /** The values an administrator chooses. */
 export interface CompanyChoiceValues {
@@ -184,6 +201,31 @@ export interface CompanyChoiceValues {
    * declaration (BC62, ADR 0117). Off by default, on the same terms.
    */
   readonly energyEvidence: boolean;
+  /**
+   * The sick-pay refund page's own facts about the company (BC50, ADR 0123): the size class and
+   * the day it is known from, the compensation office and who sends the certificates. Null is not
+   * known. Nothing about a worker or an absence is stored.
+   */
+  readonly sickPaySize: SickPaySize | null;
+  readonly sickPaySizeOn: LocalDate | null;
+  readonly sickPayOffice: string | null;
+  readonly sickPayOfficeUrl: string | null;
+  readonly sickPaySender: SickPaySender | null;
+  /**
+   * Whether administrators record part-time engagements and see their notice days and deviations
+   * (BC55, ADR 0124). Off by default: nothing is recorded or shown.
+   */
+  readonly partTime: boolean;
+  /** Working days of notice for a variable schedule, copied from the work rules. */
+  readonly partTimeNoticeDays: number;
+  /** The generally binding agreement that shortens the seven days, as the company typed it. */
+  readonly partTimeAgreement: string | null;
+  readonly partTimeAppNotice: PartTimeAppNotice | null;
+  /**
+   * Whether administrators confirm who worked as a team on site, for the list the wage-tax
+   * exemption asks (BC51, ADR 0125). Off by default: nothing is recorded or shown.
+   */
+  readonly teamWork: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -253,7 +295,10 @@ export type ChoiceCard =
   | 'payRecords'
   | 'privacyLog'
   | 'maintenanceRegister'
-  | 'energyEvidence';
+  | 'energyEvidence'
+  | 'sickPay'
+  | 'partTime'
+  | 'teamWork';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -278,6 +323,9 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'privacyLog',
   'maintenanceRegister',
   'energyEvidence',
+  'sickPay',
+  'partTime',
+  'teamWork',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -346,6 +394,16 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   asbestosCheck: false,
   maintenanceRegister: false,
   energyEvidence: false,
+  sickPaySize: null,
+  sickPaySizeOn: null,
+  sickPayOffice: null,
+  sickPayOfficeUrl: null,
+  sickPaySender: null,
+  partTime: false,
+  partTimeNoticeDays: 7,
+  partTimeAgreement: null,
+  partTimeAppNotice: null,
+  teamWork: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -374,18 +432,107 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     privacyLog: null,
     maintenanceRegister: null,
     energyEvidence: null,
+    sickPay: null,
+    partTime: null,
+    teamWork: null,
   },
   version: 0,
 };
 
 type Field = keyof CompanyChoiceValues;
 
+/** A trimmed text, null when empty, or undefined when it is no text or too long. */
+function choiceText(value: unknown, max: number): string | null | undefined {
+  if (value === null) return null;
+  if (typeof value !== 'string') return undefined;
+  const text = value.trim();
+  if (text === '') return null;
+  return text.length <= max ? text : undefined;
+}
+
+/** A web address over https without a user name or password. */
+function isHttpsUrl(value: string): boolean {
+  if (!value.startsWith('https://') || /\s/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.hostname !== '' && url.username === '' && url.password === '';
+  } catch {
+    return false;
+  }
+}
+
+type Added = Pick<
+  CompanyChoiceValues,
+  | 'sickPaySize'
+  | 'sickPaySizeOn'
+  | 'sickPayOffice'
+  | 'sickPayOfficeUrl'
+  | 'sickPaySender'
+  | 'partTime'
+  | 'partTimeNoticeDays'
+  | 'partTimeAgreement'
+  | 'partTimeAppNotice'
+  | 'teamWork'
+>;
+
+/** The values of BC50, BC55 and BC51; one a body leaves out keeps its current value. */
+function readAddedChoices(
+  body: Readonly<Record<string, unknown>>,
+  current: CompanyChoiceValues,
+): { readonly values: Added } | { readonly field: Field } {
+  const sent = (field: keyof Added): unknown => (field in body ? body[field] : current[field]);
+  const size = sent('sickPaySize');
+  if (size !== null && !(SICK_PAY_SIZES as readonly unknown[]).includes(size))
+    return { field: 'sickPaySize' };
+  const sizeOn = sent('sickPaySizeOn');
+  if (sizeOn !== null && !isLocalDate(sizeOn)) return { field: 'sickPaySizeOn' };
+  const office = choiceText(sent('sickPayOffice'), CHOICE_TEXT_MAX);
+  if (office === undefined) return { field: 'sickPayOffice' };
+  const url = choiceText(sent('sickPayOfficeUrl'), CHOICE_URL_MAX);
+  if (url === undefined || (url !== null && !isHttpsUrl(url))) return { field: 'sickPayOfficeUrl' };
+  const sender = sent('sickPaySender');
+  if (sender !== null && !(SICK_PAY_SENDERS as readonly unknown[]).includes(sender))
+    return { field: 'sickPaySender' };
+  const partTime = sent('partTime');
+  if (typeof partTime !== 'boolean') return { field: 'partTime' };
+  const days = sent('partTimeNoticeDays');
+  if (
+    typeof days !== 'number' ||
+    !Number.isInteger(days) ||
+    days < PART_TIME_NOTICE_MIN ||
+    days > PART_TIME_NOTICE_MAX
+  )
+    return { field: 'partTimeNoticeDays' };
+  const agreement = choiceText(sent('partTimeAgreement'), CHOICE_TEXT_MAX);
+  if (agreement === undefined) return { field: 'partTimeAgreement' };
+  const appNotice = sent('partTimeAppNotice');
+  if (appNotice !== null && !(PART_TIME_APP_NOTICES as readonly unknown[]).includes(appNotice))
+    return { field: 'partTimeAppNotice' };
+  const teamWork = sent('teamWork');
+  if (typeof teamWork !== 'boolean') return { field: 'teamWork' };
+  return {
+    values: {
+      sickPaySize: size as SickPaySize | null,
+      // A day without a class says nothing.
+      sickPaySizeOn: size === null ? null : sizeOn,
+      sickPayOffice: office,
+      sickPayOfficeUrl: url,
+      sickPaySender: sender as SickPaySender | null,
+      partTime,
+      partTimeNoticeDays: days,
+      partTimeAgreement: agreement,
+      partTimeAppNotice: appNotice as PartTimeAppNotice | null,
+      teamWork,
+    },
+  };
+}
+
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, `asbestosCheck`, the pay records, the
  * privacy log or its years, `maintenanceRegister`, `energyEvidence`, the equipment register, the
- * accident log or its years or the weather-list answer, from a page saved before that choice existed,
+ * accident log or its years, the weather-list answer or a choice of BC50, BC51 or BC55, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -518,6 +665,8 @@ export function readChoiceValues(
   if (typeof maintenanceRegister !== 'boolean') return { ok: false, field: 'maintenanceRegister' };
   const energyEvidence = body['energyEvidence'] ?? current.energyEvidence;
   if (typeof energyEvidence !== 'boolean') return { ok: false, field: 'energyEvidence' };
+  const added = readAddedChoices(body, current);
+  if ('field' in added) return { ok: false, field: added.field };
   return {
     ok: true,
     values: {
@@ -564,6 +713,7 @@ export function readChoiceValues(
       asbestosCheck,
       maintenanceRegister,
       energyEvidence,
+      ...added.values,
     },
   };
 }
@@ -620,6 +770,13 @@ export function changedCards(
     changed.push('privacyLog');
   if (before.maintenanceRegister !== after.maintenanceRegister) changed.push('maintenanceRegister');
   if (before.energyEvidence !== after.energyEvidence) changed.push('energyEvidence');
+  const differs = (...fields: readonly Field[]): boolean =>
+    fields.some((field) => before[field] !== after[field]);
+  if (differs('sickPaySize', 'sickPaySizeOn', 'sickPayOffice', 'sickPayOfficeUrl', 'sickPaySender'))
+    changed.push('sickPay');
+  if (differs('partTime', 'partTimeNoticeDays', 'partTimeAgreement', 'partTimeAppNotice'))
+    changed.push('partTime');
+  if (differs('teamWork')) changed.push('teamWork');
   return changed;
 }
 

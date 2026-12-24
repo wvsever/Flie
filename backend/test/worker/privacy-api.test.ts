@@ -84,6 +84,16 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, '2026-01-05', 'own', 425, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
+    // Confirmed team work and part-time terms (BC51 and BC55).
+    env.DB.prepare(
+      "INSERT INTO team_work_days (id, worksite_id, work_date, outcome, task, confirmed_by, confirmed_at) VALUES (?, ?, '2026-01-05', 'team', 'Formwork (demo)', ?, ?)",
+    ).bind(ROBIN, HARBOUR, DEMO.employee, at),
+    env.DB.prepare(
+      'INSERT INTO team_work_members (team_work_id, worker_id, minutes) VALUES (?1, ?1, 480)',
+    ).bind(ROBIN),
+    env.DB.prepare(
+      "UPDATE engagements SET part_time_schedule = 'variable', part_time_weekly_minutes = 1440 WHERE worker_id = ?",
+    ).bind(ROBIN),
     env.DB.prepare(
       "INSERT INTO supplement_hours (id, worker_id, work_date, supplement, case_no, minutes, created_at) VALUES (?, ?, '2026-01-05', 'high-rise', 1, 90, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
@@ -381,6 +391,8 @@ describe('personal data export', () => {
         'travelDays',
         'supplementHours',
         'ownTools',
+        'teamWork',
+        'teamWorkConfirmed',
         'vehicleAssignments',
         'trips',
         'tripCorrections',

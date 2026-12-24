@@ -113,6 +113,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Accident and first-aid log decision | [docs/adr/0112-accident-log.md](adr/0112-accident-log.md) |
 | Boilers and cooling in service decision | [docs/adr/0116-maintenance-register.md](adr/0116-maintenance-register.md) |
 | Energy performance evidence decision | [docs/adr/0117-energy-evidence.md](adr/0117-energy-evidence.md) |
+| Sick-pay refund dates decision | [docs/adr/0123-sick-pay-refund-dates.md](adr/0123-sick-pay-refund-dates.md) |
+| Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
+| Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
 | Regional site rules as company choices decision | [docs/adr/0093-regional-rules-as-choices.md](adr/0093-regional-rules-as-choices.md) |

@@ -826,6 +826,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     en: 'Hours in shifts, at night or with the tide',
   },
   'choice.payOwnTools': { nl: 'Eigen gereedschap', fr: 'Outils personnels', en: 'Own tools' },
+  'choice.partTime': {
+    nl: 'Deeltijdse contracten en afwijkingen van het rooster',
+    fr: 'Contrats à temps partiel et dérogations à l’horaire',
+    en: 'Part-time contracts and deviations from the schedule',
+  },
+  'choice.teamWork': {
+    nl: 'Lijst van ploegwerk op de werf',
+    fr: 'Liste du travail en équipe sur chantier',
+    en: 'List of team work on site',
+  },
   'choice.maintenanceRegister': {
     nl: 'Onderhoud van ketels en koeling, met wie het deed',
     fr: 'Entretien des chaudières et du froid, avec qui l’a fait',

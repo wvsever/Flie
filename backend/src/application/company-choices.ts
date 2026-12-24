@@ -104,6 +104,16 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   asbestosCheck: view.asbestosCheck,
   maintenanceRegister: view.maintenanceRegister,
   energyEvidence: view.energyEvidence,
+  sickPaySize: view.sickPaySize,
+  sickPaySizeOn: view.sickPaySizeOn,
+  sickPayOffice: view.sickPayOffice,
+  sickPayOfficeUrl: view.sickPayOfficeUrl,
+  sickPaySender: view.sickPaySender,
+  partTime: view.partTime,
+  partTimeNoticeDays: view.partTimeNoticeDays,
+  partTimeAgreement: view.partTimeAgreement,
+  partTimeAppNotice: view.partTimeAppNotice,
+  teamWork: view.teamWork,
 });
 
 export async function getCompanyChoices(

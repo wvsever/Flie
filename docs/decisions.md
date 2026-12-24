@@ -153,3 +153,4 @@
 | [D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](decisions/d-95f0c843-acdb-4f1d-833b-f4830b14a1e8.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8) | The owner wants all sixteen proposed tickets, after-sales included |
 | [D-1bfbf80b-1dd2-4dd8-970f-b28f698dc017](decisions/d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017.md#d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017) | Boilers and cooling in service, as a company choice (BC57) |
 | [D-893a0911-4651-4eba-821c-17be861549dc](decisions/d-893a0911-4651-4eba-821c-17be861549dc.md#d-893a0911-4651-4eba-821c-17be861549dc) | Energy performance evidence per project, as a company choice (BC62) |
+| [D-5773c983-aa2f-476d-ad49-356f6653f692](decisions/d-5773c983-aa2f-476d-ad49-356f6653f692.md#d-5773c983-aa2f-476d-ad49-356f6653f692) | BC50, BC55 and BC51: refund dates without storing anything, part-time notice and team-work lists as company choices, off by default |

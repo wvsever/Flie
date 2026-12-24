@@ -7374,4 +7374,316 @@ export const pagesFr: PageMessages = {
     'Conseil : photographiez l’isolation et son étiquette avant qu’elle soit recouverte. Aucune règle dans Flie ne le demande, mais après, plus personne ne la voit.',
   'energy.workerPhoto':
     'Ce travail recouvre-t-il de l’isolation ? Photographiez-la d’abord, avec son étiquette.',
+  'sickPay.title': 'Remboursement du salaire garanti : dernier jour pour envoyer le certificat',
+  'sickPay.intro':
+    'Une petite entreprise de construction (CP 124, moins de 20 travailleurs selon l’ONSS) peut récupérer 94,81 % du salaire mensuel garanti d’un ouvrier malade, si le certificat parvient à temps à son office patronal de compensation.',
+  'sickPay.notKept':
+    'Rien de ce que vous tapez ici n’est envoyé ni conservé. Tout disparaît quand vous quittez la page.',
+  'sickPay.tooLarge':
+    'Votre entreprise a enregistré 20 travailleurs ou plus comme code d’importance ONSS. La convention ne s’applique pas : il n’y a pas de certificat à envoyer pour ce remboursement.',
+  'sickPay.sizeUnknown':
+    'Le remboursement n’existe que pour les entreprises de moins de 20 travailleurs selon leur code d’importance ONSS. Le vôtre n’est pas enregistré : vérifiez-le auprès de votre secrétariat social.',
+  'sickPay.settings':
+    'Enregistrer votre classe de taille et votre office dans les choix de l’entreprise',
+  'sickPay.absence': 'L’absence',
+  'sickPay.first': 'Premier jour de la maladie',
+  'sickPay.case': 'De quoi disposez-vous ?',
+  'sickPay.case.certificate': 'Un certificat médical',
+  'sickPay.case.specialist': 'Un certificat d’un médecin hospitalier ou d’un spécialiste',
+  'sickPay.case.one-day': 'Un jour, sans certificat',
+  'sickPay.when': 'Quand l’envoyer',
+  'sickPay.safe': 'Envoyez-le au plus tard le {date}. Ce jour est sûr.',
+  'sickPay.latest':
+    'Selon la lecture la plus large de la convention, le dernier jour est le {date}. N’y comptez pas.',
+  'sickPay.passed': 'Week-ends et jours fériés entre les deux : {days}.',
+  'sickPay.whyDays':
+    'La convention ne dit pas si le premier jour ou un samedi compte comme jour ouvrable. Le jour sûr compte les deux ; le dernier jour n’en compte aucun. Les dimanches et jours fériés ne comptent jamais ici. Les jours de fermeture propres à votre entreprise comptent.',
+  'sickPay.whyMonth':
+    'Avec un tel certificat, le délai est d’un mois à partir du premier jour. Le jour sûr est la veille de la fin du mois.',
+  'sickPay.oneDayNote':
+    'Depuis le 1er janvier 2026, un travailleur n’a pas besoin de certificat pour le premier jour de maladie deux fois par année civile (loi du 3 juillet 1978, art. 31). La convention parle encore de trois notifications par an, et le remboursement des absences d’un jour devait être réévalué en avril 2024. Vérifiez les deux auprès de votre office.',
+  'sickPay.sizeBefore':
+    'Votre classe de taille est enregistrée à partir du {date}, après ce premier jour. C’est la classe au premier jour de la maladie qui compte.',
+  'sickPay.safeOver':
+    'Le jour sûr est passé. Envoyez-le aujourd’hui et demandez à votre office si c’est encore à temps.',
+  'sickPay.latestOver':
+    'Les deux jours sont passés. Appelez votre office : lui seul peut dire s’il accepte encore le certificat.',
+  'sickPay.calendar': 'Mettre le jour sûr dans mon agenda (.ics)',
+  'sickPay.calendarNote': 'Le fichier d’agenda ne nomme personne et ne mentionne pas de maladie.',
+  'sickPay.calendarSummary': 'Envoyer le document à l’office de compensation',
+  'sickPay.calendarText':
+    'Rappel créé avec Flie. Envoyez-le aujourd’hui et conservez la confirmation.',
+  'sickPay.noticeTitle': 'La notification pour un jour sans certificat',
+  'sickPay.noticeIntro':
+    'La notification se fait par écrit. Copiez le texte et ajoutez vous-même le numéro national du travailleur : Flie ne le demande pas. Votre office peut avoir son propre formulaire.',
+  'sickPay.name': 'Nom du travailleur',
+  'sickPay.time': 'Combientième fois cette année civile',
+  'sickPay.time.first': 'Première fois',
+  'sickPay.time.second': 'Deuxième fois',
+  'sickPay.text': 'Texte à copier',
+  'sickPay.noticeText':
+    'Notification d’une période de maladie d’un jour, sans certificat médical\n(CCT du 20 avril 2023, 179607/CO/124, art. 6, § 4)\n\nEmployeur : {company}\nTravailleur : {name}\nNuméro national : …\nJour de maladie : {date}\nCette année civile : {time}',
+  'sickPay.copy': 'Copier le texte',
+  'sickPay.copied': 'Copié. Flie n’en garde pas de copie.',
+  'sickPay.copyFailed':
+    'La copie n’a pas fonctionné. Sélectionnez le texte et copiez-le vous-même.',
+  'sickPay.where': 'Où l’envoyer et ce qu’il faut vérifier',
+  'sickPay.office': 'Votre office de compensation : {office}',
+  'sickPay.officeUnknown':
+    'Votre office de compensation n’est pas enregistré. Les employeurs qui n’en ont pas choisi peuvent s’affilier au service propre de Constructiv.',
+  'sickPay.officeLink': 'Ouvrir la page de l’office',
+  'sickPay.sender.unknown':
+    'Qui envoie le certificat n’est pas enregistré. En général, l’entreprise le fait elle-même, pas le secrétariat social.',
+  'sickPay.sender.company': 'Votre entreprise envoie elle-même le certificat.',
+  'sickPay.sender.secretariat':
+    'Votre secrétariat social l’envoie : transmettez-lui le certificat sans attendre.',
+  'sickPay.checks': 'À vérifier vous-même',
+  'sickPay.check.joined': 'L’entreprise était affiliée à l’office avant cette maladie.',
+  'sickPay.check.contributions':
+    'Les cotisations ONSS et Constructiv sont payées, sans dettes sociales, au moment du remboursement.',
+  'sickPay.check.unaltered':
+    'Rien n’est modifié ni barré sur le certificat. Sinon, demandez un duplicata.',
+  'sickPay.check.extensions':
+    'Chaque prolongation ou rechute a son propre certificat, envoyé lui aussi.',
+  'sickPay.check.confirmed': 'Vous avez reçu une confirmation de l’office et vous la conservez.',
+  'sickPay.june':
+    'Pour changer d’office, donnez votre préavis au plus tard le 30 juin. Le changement prend effet le 1er janvier.',
+  'sickPay.source':
+    'CCT du 20 avril 2023 (179607/CO/124), rendue obligatoire par arrêté royal du 21 juillet 2023. Simple conseil : Flie n’envoie rien et ne dit pas qu’un remboursement est dû. Non validé par un spécialiste.',
+  'choices.sickPay.title': 'Remboursement du salaire garanti (CP 124)',
+  'choices.sickPay.question': 'Quel est le code d’importance ONSS de votre entreprise ?',
+  'choices.sickPay.size.unknown': 'Inconnu',
+  'choices.sickPay.size.below-20': 'Moins de 20 travailleurs',
+  'choices.sickPay.size.20-or-more': '20 travailleurs ou plus',
+  'choices.sickPay.sizeOn': 'Classe connue à partir du',
+  'choices.sickPay.office': 'Office patronal de compensation',
+  'choices.sickPay.url': 'Page web de l’office',
+  'choices.sickPay.urlHint': 'Commence par https://. Elle devient un lien sur la page.',
+  'choices.sickPay.sender': 'Qui envoie les certificats ?',
+  'choices.sickPay.sender.unknown': 'Non enregistré',
+  'choices.sickPay.sender.company': 'Nous les envoyons nous-mêmes',
+  'choices.sickPay.sender.social-secretariat': 'Notre secrétariat social',
+  'choices.sickPay.law':
+    'Le remboursement existe pour les entreprises de la CP 124 de moins de 20 travailleurs selon le code d’importance ONSS au premier jour de la maladie, affiliées au préalable à un office de compensation (CCT 179607/CO/124, art. 1 et 4). Ces données ne concernent que votre entreprise. Flie ne conserve rien sur un travailleur malade.',
+  'choices.sickPay.who':
+    'Votre secrétariat social pour la classe de taille, et votre office de compensation.',
+  'choices.sickPay.link': 'Ouvrir la page avec le dernier jour pour envoyer',
+  'choices.partTime.title': 'Travailleurs à temps partiel : avis et dérogations',
+  'choices.partTime.question': 'Voulez-vous suivre les horaires à temps partiel dans Flie ?',
+  'choices.partTime.on':
+    'Oui : enregistrer qui travaille à temps partiel et afficher les jours d’avis et les dérogations',
+  'choices.partTime.off': 'Non',
+  'choices.partTime.days': 'Jours ouvrables d’avis pour un horaire variable',
+  'choices.partTime.daysHint':
+    'Reprenez le nombre de votre règlement de travail. La loi dit sept ; une CCT rendue obligatoire peut descendre à trois.',
+  'choices.partTime.agreement': 'CCT qui raccourcit les sept jours (numéro)',
+  'choices.partTime.short':
+    'Moins de sept jours suppose une CCT rendue obligatoire. Indiquez son numéro ou demandez à votre secrétariat social.',
+  'choices.partTime.app':
+    'Votre règlement de travail désigne-t-il Flie comme moyen de communiquer l’horaire ?',
+  'choices.partTime.app.unknown': 'Inconnu',
+  'choices.partTime.app.yes': 'Oui',
+  'choices.partTime.app.no': 'Non : nous remettons un avis daté sur papier',
+  'choices.partTime.what':
+    'Par occupation : temps partiel à horaire fixe ou variable, heures hebdomadaires et période de référence. Seuls les administrateurs l’enregistrent et le voient. Cela figure dans l’export des données du travailleur et est supprimé avec l’occupation. Si vous choisissez Non plus tard, c’est masqué, pas supprimé.',
+  'choices.partTime.law':
+    'Un horaire variable est communiqué par écrit au moins sept jours ouvrables à l’avance (loi du 8 avril 1965, art. 6, § 1er, 1°), et les dérogations à un horaire à temps partiel sont consignées (loi-programme du 22 décembre 1989, art. 160 à 164). Flie conseille seulement et ne refuse aucun planning. Non validé par un spécialiste.',
+  'choices.partTime.link': 'Ouvrir la page Temps partiel',
+  'choices.teamWork.title': 'Travail en équipe sur chantier (dispense de précompte)',
+  'choices.teamWork.question':
+    'Voulez-vous confirmer dans Flie qui a travaillé en équipe sur chantier ?',
+  'choices.teamWork.on': 'Oui : confirmer les équipes et établir la liste du mois',
+  'choices.teamWork.off': 'Non',
+  'choices.teamWork.what':
+    'Par chantier et par jour : qui a travaillé ensemble, à quelle tâche, combien d’heures, si quelqu’un est étudiant ou apprenti, qui l’a confirmé et quand. Ni salaire ni impôt. Seuls les administrateurs l’enregistrent et le voient. Cela figure dans l’export des données du travailleur et est supprimé avec les heures approuvées de la semaine. Si vous choisissez Non plus tard, c’est masqué, pas supprimé.',
+  'choices.teamWork.law':
+    'Un employeur dont des équipes d’au moins deux personnes travaillent sur chantier peut conserver une partie du précompte professionnel et tient une liste par mois et par travailleur (CIR 1992, art. 275/5, § 5 ; arrêté royal, annexe IIIter, V/3). Être présents en même temps sur le chantier ne prouve pas le travail en équipe (cour d’appel d’Anvers, 6 mai 2025). Flie établit un projet, ne décide rien et ne calcule aucun montant. Non validé par un spécialiste.',
+  'choices.teamWork.who': 'Votre secrétariat social et votre comptable.',
+  'choices.teamWork.link': 'Ouvrir la page Travail en équipe sur chantier',
+  'partTime.back': 'Heures',
+  'partTime.title': 'Travailleurs à temps partiel',
+  'partTime.intro':
+    'Ce que dit le contrat, si un horaire variable a été publié à temps, et où les heures enregistrées diffèrent du planning.',
+  'partTime.off': 'Votre entreprise ne suit pas les horaires à temps partiel dans Flie.',
+  'partTime.settings': 'Modifiez ceci dans Choix de l’entreprise',
+  'partTime.terms': 'Qui travaille à temps partiel',
+  'partTime.termsHint':
+    'Recopiez ceci du contrat de travail. Sans cela, rien ne s’affiche pour le travailleur.',
+  'partTime.nobody': 'Personne n’est noté à temps partiel pour cette période.',
+  'partTime.clear': 'Supprimer',
+  'partTime.clearOne': 'Supprimer le contrat à temps partiel de {name}',
+  'partTime.worker': 'Travailleur',
+  'partTime.choose': 'Choisissez un travailleur',
+  'partTime.schedule': 'Horaire dans le contrat',
+  'partTime.schedule.fixed': 'Horaire fixe',
+  'partTime.schedule.variable': 'Horaire variable',
+  'partTime.hours': 'Heures par semaine',
+  'partTime.hoursHint': 'Par exemple 24 ou 19:20. Au maximum 40.',
+  'partTime.months': 'Mois sur lesquels la moyenne des heures est calculée (facultatif)',
+  'partTime.monthsHint': 'Selon votre règlement de travail ou une convention. Au maximum 12.',
+  'partTime.save': 'Enregistrer',
+  'partTime.saved': 'Enregistré pour {name}.',
+  'partTime.cleared': 'Supprimé pour {name}.',
+  'partTime.badHours': 'Tapez les heures par semaine comme 24, 24,5 ou 24:30, au maximum 40.',
+  'partTime.badPeriod': 'Choisissez une période de 31 jours au maximum, dont la fin suit le début.',
+  'partTime.described': '{schedule}, {hours} heures par semaine.',
+  'partTime.average': 'En moyenne sur {months} mois.',
+  'partTime.period': 'Période',
+  'partTime.from': 'Du',
+  'partTime.to': 'Au',
+  'partTime.show': 'Afficher l’horaire et les heures de',
+  'partTime.given': 'L’horaire a-t-il été communiqué à temps ?',
+  'partTime.rule':
+    'Délai : {days} jours ouvrables complets avant le service, du lundi au vendredi. Les jours fériés et vos jours de congé ne comptent pas. C’est un calcul prudent.',
+  'partTime.ruleAgreement':
+    'Délai : {days} jours ouvrables complets avant le service, du lundi au vendredi, selon la convention que vous avez notée ({agreement}). Les jours fériés et vos jours de congé ne comptent pas. C’est un calcul prudent.',
+  'partTime.app.yes':
+    'Vous avez noté que votre règlement de travail désigne Flie pour communiquer l’horaire.',
+  'partTime.app.no':
+    'Vous avez noté que votre règlement de travail ne désigne pas Flie. Publier le planning ne suffit pas : remettez l’avis daté ci-dessous.',
+  'partTime.app.unknown':
+    'Vérifiez si votre règlement de travail désigne Flie pour communiquer l’horaire. Sinon, remettez l’avis daté ci-dessous.',
+  'partTime.history':
+    'D’anciens plannings publiés ont été supprimés. Les premières dates affichées peuvent être postérieures aux dates réelles.',
+  'partTime.lastDay': 'Dernier jour pour l’avis : {date}',
+  'partTime.step.planned': 'Publié le {date} : {hours}.',
+  'partTime.step.changed': 'Modifié le {date} en {hours}.',
+  'partTime.step.cancelled': 'Retiré du planning le {date}.',
+  'partTime.late': 'Après le dernier jour pour l’avis.',
+  'partTime.lateNote':
+    'Un travailleur peut refuser des heures qui n’ont pas été annoncées à temps. Si vous annulez des heures trop tard, elles restent dues selon le SPF Emploi. Demandez à votre secrétariat social.',
+  'partTime.noPlan': 'Aucun planning publié pour cette période.',
+  'partTime.printNotice': 'Imprimer l’avis daté',
+  'partTime.deviations': 'Où les heures diffèrent du planning',
+  'partTime.compare': 'Prévu : {planned}. Enregistré : {recorded}.',
+  'partTime.nothing': 'rien',
+  'partTime.noDeviations': 'Aucune différence pour cette période.',
+  'partTime.kind.same': 'Mêmes heures que prévu.',
+  'partTime.kind.differs': 'Un autre nombre de périodes de travail que prévu.',
+  'partTime.kind.not-planned': 'Travail sans heures publiées.',
+  'partTime.kind.not-recorded': 'Aucune heure enregistrée. Le travailleur était-il absent ?',
+  'partTime.kind.running': 'Encore au travail, ou fin non enregistrée.',
+  'partTime.startLater': 'Commencé {minutes} minutes plus tard.',
+  'partTime.startEarlier': 'Commencé {minutes} minutes plus tôt.',
+  'partTime.endLater': 'Terminé {minutes} minutes plus tard.',
+  'partTime.endEarlier': 'Terminé {minutes} minutes plus tôt.',
+  'partTime.origin.later': 'Un enregistrement est arrivé dans Flie après le moment même.',
+  'partTime.origin.correction':
+    'Un enregistrement a été ajouté lors d’un contrôle, pas au moment même.',
+  'partTime.voided': 'Enregistrements retirés lors d’un contrôle : {count}.',
+  'partTime.printPeriod': 'Imprimer le relevé de cette période',
+  'partTime.form': 'Document papier ou enregistrement du temps ?',
+  'partTime.formIntro':
+    'Chaque écart par rapport à l’horaire doit figurer sur un document de contrôle. Un enregistrement du temps peut le remplacer si tout ceci est vrai. Vérifiez-le avec votre conseiller.',
+  'partTime.condition.times':
+    'Il identifie le travailleur et indique par jour le début, la fin et les pauses.',
+  'partTime.condition.moment': 'Chaque enregistrement se fait au moment même.',
+  'partTime.condition.consult': 'Le travailleur et l’inspecteur peuvent le consulter.',
+  'partTime.condition.kept':
+    'Il est conservé aussi longtemps que la loi l’exige : environ cinq ans.',
+  'partTime.condition.union': 'La délégation syndicale peut le contrôler, si vous en avez une.',
+  'partTime.keepNone':
+    'Aucune durée de conservation n’est fixée pour les heures dans Flie. Fixez au moins six ans pour dépasser la durée légale.',
+  'partTime.keepShort':
+    'Flie supprime les heures après {years} ans. Fixez au moins six ans pour dépasser la durée légale.',
+  'partTime.keepLink': 'Ouvrir Paramètres',
+  'partTime.printBlank': 'Imprimer un document de contrôle vierge',
+  'partTime.source':
+    'Loi du 8 avril 1965 instituant les règlements de travail, art. 6 ; loi-programme du 22 décembre 1989, art. 157 à 169. Non vérifié par un spécialiste. Flie ne refuse aucun planning et ne juge pas l’avis.',
+  'partTime.print.noticeTitle': 'Avis relatif à l’horaire de travail',
+  'partTime.print.head': '{company}. Pour {name}. Date de cet avis : {date}.',
+  'partTime.print.date': 'Date',
+  'partTime.print.hours': 'Heures de travail',
+  'partTime.print.sign': 'Signature de l’employeur : ____________________',
+  'partTime.print.periodTitle': 'Horaire à temps partiel et heures enregistrées',
+  'partTime.print.periodHead':
+    '{company}. Travailleur : {name}. Période : du {from} au {to}. Imprimé le {date}.',
+  'partTime.print.planned': 'Prévu',
+  'partTime.print.recorded': 'Enregistré',
+  'partTime.print.breaks': 'Pauses',
+  'partTime.print.difference': 'Écart',
+  'partTime.print.periodFoot':
+    'Prévu : le dernier planning publié avant le début de la journée. Établi avec Flie à partir des données de l’entreprise.',
+  'partTime.print.blankTitle': 'Dérogations à l’horaire à temps partiel',
+  'partTime.print.blankHead': 'Employeur : {company}. Travailleur : ____________________',
+  'partTime.print.start': 'Début',
+  'partTime.print.end': 'Fin',
+  'partTime.print.signature': 'Signature du travailleur',
+  'partTime.print.blankFoot':
+    'Notez chaque dérogation au moment même. Le travailleur signe chaque ligne.',
+  'planPartTime.title': 'Travailleurs à temps partiel à horaire variable',
+  'planPartTime.before': '{name}, {date} : publiez au plus tard le {last} pour avertir à temps.',
+  'planPartTime.late':
+    '{name}, {date} : le dernier jour pour l’avis était le {last}. Le travailleur peut refuser ce changement.',
+  'planPartTime.note': 'Vous pouvez toujours publier. Délais et dérogations :',
+  'teamWork.title': 'Travail en équipe sur chantier',
+  'teamWork.intro':
+    'Indiquez qui a travaillé ensemble sur un chantier et à quelle tâche. Flie établit alors la liste du mois pour votre service de paie.',
+  'teamWork.draft':
+    'Projet, pas une preuve. Être sur un chantier en même temps ne démontre pas un travail en équipe. Votre service de paie décide de la dispense, ajoute les salaires et fait la déclaration.',
+  'teamWork.off': 'Votre entreprise ne confirme pas le travail en équipe dans Flie.',
+  'teamWork.open': 'Ont-ils travaillé en équipe ?',
+  'teamWork.openHint':
+    'Seules les semaines approuvées figurent ici. Modifiez les noms et les minutes si la journée s’est passée autrement.',
+  'teamWork.noneOpen': 'Plus rien à répondre pour ce mois.',
+  'teamWork.alone': 'Seul sur un chantier selon Flie : {count}',
+  'teamWork.aloneHint':
+    'Répondez seulement si une personne sans heures dans Flie faisait partie de l’équipe.',
+  'teamWork.answerTitle': '{date}, {site}',
+  'teamWork.minutes': 'Minutes dans l’équipe (au maximum {max})',
+  'teamWork.isLearner': 'Étudiant ou apprenti en formation en alternance',
+  'teamWork.partner': 'Une personne sans heures dans Flie faisait-elle partie de l’équipe ?',
+  'teamWork.partner.nobody': 'Non',
+  'teamWork.partner.manager': 'Oui : le gérant a travaillé avec l’équipe',
+  'teamWork.partner.subcontractor': 'Oui : un travailleur d’un sous-traitant',
+  'teamWork.whichTask': 'Quelle tâche ont-ils réalisée ensemble ?',
+  'teamWork.outcome.team': 'Ils ont travaillé en équipe',
+  'teamWork.outcome.separate': 'Tâches séparées',
+  'teamWork.outcome.unsure': 'Pas certain',
+  'teamWork.needs':
+    'Pour une équipe : au moins deux personnes, des minutes dans le temps approuvé, et la tâche.',
+  'teamWork.answers': 'Vos réponses',
+  'teamWork.noAnswers': 'Pas encore de réponses pour ce mois.',
+  'teamWork.task': 'Équipe : {task}',
+  'teamWork.member': '{name}, {hours} heures',
+  'teamWork.learner': 'étudiant ou apprenti',
+  'teamWork.employer.agency': 'intérimaire',
+  'teamWork.employer.other': 'autre entreprise',
+  'teamWork.confirmed': 'Répondu par {name} le {date}',
+  'teamWork.removeOne': 'Supprimer la réponse pour {date}, {site}',
+  'teamWork.removed': 'Réponse pour {date}, {site} supprimée.',
+  'teamWork.saved.team': 'Équipe notée pour {date}, {site}.',
+  'teamWork.saved.separate': 'Noté comme tâches séparées pour {date}, {site}.',
+  'teamWork.saved.unsure': 'Noté comme incertain pour {date}, {site}. Ces heures ne comptent pas.',
+  'teamWork.verdict.unclear':
+    'Non compté : la seule deuxième personne travaille pour une autre entreprise ou une agence d’intérim. Demandez à votre service de paie.',
+  'teamWork.verdict.too-small':
+    'Non compté : un étudiant ou un apprenti ne compte pas parmi les deux.',
+  'teamWork.verdict.changed':
+    'Non compté : les heures approuvées ont changé ou la semaine a été rouverte. Supprimez cette réponse et donnez-la à nouveau après approbation.',
+  'teamWork.notApproved': 'La semaine d’un travailleur n’est plus approuvée. Approuvez-la d’abord.',
+  'teamWork.moreThanWorked': 'Les minutes dépassent le temps approuvé sur ce chantier.',
+  'teamWork.noTime': 'Un travailleur n’a pas de temps approuvé sur ce chantier ce jour-là.',
+  'teamWork.list': 'La liste du mois',
+  'teamWork.listHint':
+    'Seules les heures d’équipe confirmées comptent. Le critère : au moins un tiers du temps de travail du mois en équipe sur chantier.',
+  'teamWork.hours': 'Équipe sur chantier : {team} heures sur {total} heures enregistrées',
+  'teamWork.third': 'Au moins un tiers des heures enregistrées.',
+  'teamWork.belowThird': 'Moins d’un tiers des heures enregistrées.',
+  'teamWork.unconfirmed': 'Ensemble sur un chantier, non confirmé : {hours} heures. Non compté.',
+  'teamWork.unclearHours':
+    'Équipe avec une deuxième personne incertaine : {hours} heures. Non compté.',
+  'teamWork.waiting': 'En attente d’approbation : {hours} heures. Non repris.',
+  'teamWork.noTimeMonth': 'Aucune heure enregistrée ce mois-ci.',
+  'teamWork.download': 'Télécharger le projet de liste (CSV)',
+  'teamWork.downloadNote':
+    'Les colonnes des heures payées sans travail, du salaire, du précompte et du salaire horaire restent vides pour votre service de paie.',
+  'teamWork.sites': 'Preuve par chantier',
+  'teamWork.proof.declared': 'Déclaration de travaux : {reference}',
+  'teamWork.proof.notRequired': 'Noté comme non requis : {reason}',
+  'teamWork.proof.none': 'Aucune preuve notée. Ajoutez la déclaration sur la page du chantier.',
+  'teamWork.agency':
+    'Pour les intérimaires, c’est l’agence qui demande la dispense. Ils ne figurent pas dans cette liste.',
+  'teamWork.source':
+    'CIR 92, art. 275/5, § 5 ; AR/CIR 92, annexe IIIter, V/3 ; cour d’appel d’Anvers, 6 mai 2025, 2023/AR/1570. Non vérifié par un spécialiste. Le salaire horaire minimum pour 2027 n’est pas encore publié.',
 };

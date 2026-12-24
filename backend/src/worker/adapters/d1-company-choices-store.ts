@@ -117,14 +117,33 @@ const ROW_FLAGS = [
   'maintenanceRegister',
   'energyEvidence',
   'workerEnergyPhoto',
+  'partTime',
+  'teamWork',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
-const ROW_NUMBERS = ['privacyLogYears'] as const satisfies readonly (keyof CompanyChoiceValues)[];
+const ROW_NUMBERS = [
+  'privacyLogYears',
+  'partTimeNoticeDays',
+] as const satisfies readonly (keyof CompanyChoiceValues)[];
+/** Texts and answers from a list; the server checks each before it is stored. */
+const ROW_TEXTS = [
+  'sickPaySize',
+  'sickPaySizeOn',
+  'sickPayOffice',
+  'sickPayOfficeUrl',
+  'sickPaySender',
+  'partTimeAgreement',
+  'partTimeAppNotice',
+] as const satisfies readonly (keyof CompanyChoiceValues)[];
+type RowTexts = Pick<CompanyChoiceValues, (typeof ROW_TEXTS)[number]>;
 const ROW_CARDS = [
   'asbestosCheck',
   'payRecords',
   'privacyLog',
   'maintenanceRegister',
   'energyEvidence',
+  'sickPay',
+  'partTime',
+  'teamWork',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>
@@ -232,7 +251,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
     if (row === null) return null;
     const { results: stored } = await this.db
       .prepare('SELECT name, value FROM company_choice_values')
-      .all<{ name: string; value: number }>();
+      .all<{ name: string; value: number | string | null }>();
     const value = new Map(stored.map((one) => [one.name, one.value]));
     const { results: cards } = await this.db
       .prepare(
@@ -244,7 +263,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
     // The table's checks allow only known values; anything else reads as the default.
     return {
       ...record(ROW_FLAGS, (name) => (value.get(name) ?? Number(DEFAULT_CHOICES[name])) === 1),
-      ...record(ROW_NUMBERS, (name) => value.get(name) ?? DEFAULT_CHOICES[name]),
+      ...record(ROW_NUMBERS, (name) => Number(value.get(name) ?? DEFAULT_CHOICES[name])),
+      ...(record(ROW_TEXTS, (name) => value.get(name) ?? null) as RowTexts),
       subcontractorCounting:
         row.subcontractor_counting === 'direct-only'
           ? 'direct-only'
@@ -439,7 +459,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            ON CONFLICT (name) DO UPDATE SET value = excluded.value`,
         )
         .bind(
-          JSON.stringify(record([...ROW_FLAGS, ...ROW_NUMBERS], (name) => Number(values[name]))),
+          JSON.stringify({
+            ...record([...ROW_FLAGS, ...ROW_NUMBERS], (name) => Number(values[name])),
+            ...record(ROW_TEXTS, (name) => values[name]),
+          }),
           now,
           expectedVersion + 1,
         ),

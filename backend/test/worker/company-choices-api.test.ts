@@ -60,6 +60,16 @@ const DEFAULTS = {
   chainCheck: false,
   maintenanceRegister: false,
   energyEvidence: false,
+  sickPaySize: null,
+  sickPaySizeOn: null,
+  sickPayOffice: null,
+  sickPayOfficeUrl: null,
+  sickPaySender: null,
+  partTime: false,
+  partTimeNoticeDays: 7,
+  partTimeAgreement: null,
+  partTimeAppNotice: null,
+  teamWork: false,
 };
 
 let admin = '';
@@ -106,6 +116,9 @@ describe('company choices (ADR 0045)', () => {
         privacyLog: null,
         maintenanceRegister: null,
         energyEvidence: null,
+        sickPay: null,
+        partTime: null,
+        teamWork: null,
       },
       version: 0,
     });
@@ -149,6 +162,41 @@ describe('company choices (ADR 0045)', () => {
     expect(await problem(await choices(admin, { ...DEFAULTS }))).toMatchObject({
       status: 422,
       field: 'version',
+    });
+  });
+
+  it('stores the choices of BC50, BC55 and BC51 and stamps their cards', async () => {
+    const values = {
+      sickPaySize: 'below-20',
+      sickPaySizeOn: '2027-01-01',
+      sickPayOffice: 'Example PVD',
+      sickPayOfficeUrl: 'https://office.example.invalid/',
+      sickPaySender: 'social-secretariat',
+      partTime: true,
+      partTimeNoticeDays: 4,
+      partTimeAgreement: '999999/CO/124',
+      partTimeAppNotice: 'no',
+      teamWork: true,
+    };
+    const first = await choices(admin, { ...DEFAULTS, ...values, version: 0 });
+    expect(first.status).toBe(200);
+    // Saved again over the first row, so both the insert and the update carry every value.
+    const second = await choices(admin, {
+      ...DEFAULTS,
+      ...values,
+      partTimeNoticeDays: 5,
+      version: 1,
+    });
+    expect(await json(second)).toMatchObject({
+      ...values,
+      partTimeNoticeDays: 5,
+      changes: {
+        sickPay: { byName: expect.any(String) as unknown },
+        partTime: { byName: expect.any(String) as unknown },
+        teamWork: { byName: expect.any(String) as unknown },
+        weatherAbsences: null,
+      },
+      version: 2,
     });
   });
 
@@ -251,6 +299,16 @@ describe('company choices (ADR 0045)', () => {
         chainCheck: 0,
         maintenanceRegister: 0,
         energyEvidence: 0,
+        sickPaySize: null,
+        sickPaySizeOn: null,
+        sickPayOffice: null,
+        sickPayOfficeUrl: null,
+        sickPaySender: null,
+        partTime: 0,
+        partTimeNoticeDays: 7,
+        partTimeAgreement: null,
+        partTimeAppNotice: null,
+        teamWork: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -305,6 +363,16 @@ describe('company choices (ADR 0045)', () => {
         chainCheck: 0,
         maintenanceRegister: 0,
         energyEvidence: 0,
+        sickPaySize: null,
+        sickPaySizeOn: null,
+        sickPayOffice: null,
+        sickPayOfficeUrl: null,
+        sickPaySender: null,
+        partTime: 0,
+        partTimeNoticeDays: 7,
+        partTimeAgreement: null,
+        partTimeAppNotice: null,
+        teamWork: 0,
       },
     ]);
   });

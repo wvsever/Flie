@@ -34,4 +34,9 @@ export default [
     path: 'weather-stops',
     loadComponent: () => import('./weather-month').then((m) => m.WeatherMonth),
   },
+  // Who worked as a team on site, confirmed by the office (BC51, ADR 0125).
+  {
+    path: 'team-work',
+    loadComponent: () => import('./team-work').then((m) => m.TeamWork),
+  },
 ] satisfies Routes;

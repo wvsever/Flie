@@ -77,6 +77,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
   'wage-category': 'SELECT 1 FROM wage_categories r WHERE r.id = a.resource_id',
+  'team-work-day': 'SELECT 1 FROM team_work_days r WHERE r.id = a.resource_id',
   'travel-day': 'SELECT 1 FROM travel_days r WHERE r.id = a.resource_id',
   'supplement-hours': 'SELECT 1 FROM supplement_hours r WHERE r.id = a.resource_id',
   'own-tools': 'SELECT 1 FROM own_tools r WHERE r.id = a.resource_id',
@@ -144,6 +145,8 @@ const WORKER_HAS_OLD = (worker: string): string => `(
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = ${worker} AND t.week_start < ?1)
   OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = ${worker} AND t.travel_date < ?1)
   OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = ${worker} AND t.work_date < ?1)
+  OR EXISTS (SELECT 1 FROM team_work_members m JOIN team_work_days d ON d.id = m.team_work_id
+    WHERE m.worker_id = ${worker} AND d.work_date < ?1)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = ${worker} AND t.planned_on < ?1))`;
 const SITE_HAS_OLD = (site: string): string => `(
   EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = ${site} AND t.occurred_at < ?2)
@@ -172,11 +175,12 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id)
   -- Economic-unemployment notices (BC42 Part B) go under plan retention first.
   OR EXISTS (SELECT 1 FROM economic_unemployment_notice_workers t WHERE t.worker_id = w.id)
-  -- Agency invoice lines (BC15), daily travel and hours with a supplement (BC35) go with the
+  -- Agency invoice lines (BC15), daily travel and hours with a supplement (BC35) and confirmed team work (BC51) go with the
   -- worker's time under time-record retention.
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM team_work_members t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -184,6 +188,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM time_corrections t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM shifts t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.worksite_id = s.id)
+  -- Confirmed team work (BC51) goes with its members' time records first.
+  OR EXISTS (SELECT 1 FROM team_work_days t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM compliance_evidence t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
@@ -223,6 +229,9 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM schedule_revision_parts p
     WHERE p.revision_number >= (SELECT max(number) - 1 FROM schedule_revisions)
       AND instr(p.shifts, s.id) > 0))`;
+/** Days of team work before a date that have no member left. */
+const EMPTY_TEAM_DAYS = `SELECT d.id FROM team_work_days d WHERE d.work_date < ?1
+  AND NOT EXISTS (SELECT 1 FROM team_work_members m WHERE m.team_work_id = d.id)`;
 /*
  * Customers (BC18, ADR 0029 amendment): deactivated before the cutoff instant. The same ordered
  * query picks them in every statement of the batch, so their rows go first and the customer last.
@@ -947,7 +956,9 @@ export class D1RetentionStore implements RetentionStore {
             OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id AND t.week_start < ?2 AND t.state = 'approved')
             OR EXISTS (SELECT 1 FROM agency_invoice_lines l WHERE l.worker_id = w.id AND l.week_start < ?2)
             OR EXISTS (SELECT 1 FROM travel_days d WHERE d.worker_id = w.id AND d.travel_date < ?2)
-            OR EXISTS (SELECT 1 FROM supplement_hours h WHERE h.worker_id = w.id AND h.work_date < ?2))
+            OR EXISTS (SELECT 1 FROM supplement_hours h WHERE h.worker_id = w.id AND h.work_date < ?2)
+            OR EXISTS (SELECT 1 FROM team_work_members m JOIN team_work_days k ON k.id = m.team_work_id
+              WHERE m.worker_id = w.id AND k.work_date < ?2))
          ORDER BY random() LIMIT ?3`,
       )
       .bind(beforeIso, firstKeptWeek, limit, crypto.randomUUID(), TIME_WORKER_WINDOW)
@@ -1060,6 +1071,23 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare('DELETE FROM supplement_hours WHERE worker_id = ?1 AND work_date < ?3')
         .bind(workerId, through, beforeWeek),
+      // Confirmed team work of the same weeks (BC51, ADR 0125): this worker's part, then a day
+      // that has nobody left, with its audit events.
+      this.db
+        .prepare(
+          `DELETE FROM team_work_members WHERE worker_id = ?1 AND team_work_id IN (
+             SELECT id FROM team_work_days WHERE work_date < ?2)`,
+        )
+        .bind(workerId, beforeWeek),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'team-work-day' AND resource_id IN (
+             ${EMPTY_TEAM_DAYS})`,
+        )
+        .bind(beforeWeek),
+      this.db
+        .prepare(`DELETE FROM team_work_days WHERE id IN (${EMPTY_TEAM_DAYS})`)
+        .bind(beforeWeek),
     ]);
     const [
       audit,
@@ -1071,9 +1099,11 @@ export class D1RetentionStore implements RetentionStore {
       invoiceLines,
       travel,
       supplementHours,
+      teamWork,
+      teamAudit,
     ] = results.map(changes);
     return {
-      auditEvents: audit ?? 0,
+      auditEvents: (audit ?? 0) + (teamAudit ?? 0),
       corrections: corrections ?? 0,
       adjustments: adjustments ?? 0,
       events: events ?? 0,
@@ -1082,6 +1112,7 @@ export class D1RetentionStore implements RetentionStore {
       agencyInvoiceLines: invoiceLines ?? 0,
       travelDays: travel ?? 0,
       supplementHours: supplementHours ?? 0,
+      teamWork: teamWork ?? 0,
     };
   }
 

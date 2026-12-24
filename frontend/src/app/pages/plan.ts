@@ -28,6 +28,7 @@ import { PlanZones } from './plan-zones';
 import { ReadyCheckSection } from './ready-check';
 import { SitePermitGaps } from './site-permit-gaps';
 import { PlanVehiclePapers } from './plan-vehicle-papers';
+import { PlanPartTime } from './plan-part-time';
 import { PlanWorkRules } from './plan-work-rules';
 import { PlanWorkingTime } from './plan-working-time';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
@@ -80,6 +81,7 @@ interface Plan {
     PlanLending,
     PlanSafety,
     PlanVehiclePapers,
+    PlanPartTime,
     PlanWorkRules,
     PlanWorkingTime,
     PlanZones,
@@ -431,10 +433,18 @@ interface Plan {
             <p class="small calendar-link">
               <a routerLink="/economic-unemployment">{{ i18n.t('plan.economicDaysLink') }}</a>
             </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/sick-pay-refund">{{ i18n.t('sickPay.title') }}</a>
+            </p>
           </section>
 
           <flie-ready-check />
           <flie-plan-work-rules [shifts]="plan()?.shifts ?? []" [week]="week()" />
+          <flie-plan-part-time
+            [shifts]="plan()?.shifts ?? []"
+            [week]="week()"
+            [revision]="plan()?.latestRevision?.number ?? null"
+          />
           <flie-plan-working-time [plan]="plan()" [sites]="sites()" [week]="week()" />
           <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
           <flie-absence-review [workers]="workers()" (changed)="reload()" />
