@@ -1,0 +1,507 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import { yearsBefore } from '../../src/domain/retention';
+import { addDays } from '../../src/domain/timesheets';
+import worker from '../../src/worker/index';
+import {
+  call,
+  DEMO,
+  json,
+  ORIGIN,
+  resetDatabase,
+  signIn,
+  workerEnv,
+  type EnvOverrides,
+} from '../support/api';
+
+// BC67, BC72, BC73 and BC78 (ADRs 0137 to 0140): the office's plain registers.
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const NOWHERE = '00000000-0000-4000-8000-000000000000';
+const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array<number>(60).fill(7)]);
+const today = localDateIn(new Date(), 'Europe/Brussels');
+const year = Number(today.slice(0, 4));
+
+type Fields = Record<string, unknown>;
+interface Stored extends Fields {
+  id: string;
+  version: number;
+}
+
+let admin = '';
+let supervisor = '';
+let employee = '';
+let workerId = '';
+beforeEach(async () => {
+  await resetDatabase();
+  [admin, supervisor, employee] = await Promise.all([
+    signIn(DEMO.admin),
+    signIn(DEMO.supervisor),
+    signIn(DEMO.employee),
+  ]);
+  ({ id: workerId } = await row<{ id: string }>('SELECT id FROM workers ORDER BY id LIMIT 1'));
+});
+
+const api = (method: string, path: string, body?: unknown, cookie = admin) =>
+  call(`/api/v1${path}`, { method, cookie, ...(body === undefined ? {} : { body }) });
+const list = async (path: string) =>
+  json<{ enabled: boolean; records: Stored[] }>(await api('GET', path));
+const reasonOf = async (response: Response): Promise<unknown[]> => {
+  const problem = await json<{ field?: string; reason?: string }>(response);
+  return [response.status, problem.field, problem.reason];
+};
+async function add(path: string, fields: Fields): Promise<Stored> {
+  const response = await api('POST', path, { id: crypto.randomUUID(), ...fields });
+  expect(response.status, await response.clone().text()).toBe(201);
+  return (await json<{ record: Stored }>(response)).record;
+}
+async function choose(choices: Record<string, boolean>): Promise<void> {
+  const current = await json<Fields>(await api('GET', '/company-choices'));
+  expect((await api('PUT', '/company-choices', { ...current, ...choices })).status).toBe(200);
+}
+async function van(): Promise<string> {
+  const made = await api('POST', '/vehicles', { label: 'Van 1 (demo)', unit: 'km' });
+  return (await json<{ id: string }>(made)).id;
+}
+async function product(over: Fields = {}): Promise<string> {
+  const id = crypto.randomUUID();
+  const made = await api('POST', '/hazardous-products', {
+    id,
+    name: 'PU foam (demo)',
+    diisocyanates: 'yes',
+    ...over,
+  });
+  expect(made.status, await made.clone().text()).toBe(201);
+  return id;
+}
+const due = async () => json<Record<string, number>>(await api('GET', '/office-due'));
+/** The first row of a query that must have one. */
+async function row<T>(sql: string): Promise<T> {
+  const found = await env.DB.prepare(sql).first<T>();
+  if (found === null) throw new Error(sql);
+  return found;
+}
+const count = async (table: string): Promise<number> =>
+  (await row<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`)).n;
+const nightly = (overrides: EnvOverrides = {}): Promise<void> =>
+  worker.scheduled(
+    { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+    workerEnv(overrides),
+  );
+async function keepYears(endedRecordYears: number): Promise<void> {
+  const { version } = await json<{ version: number }>(await api('GET', '/retention-policy'));
+  const saved = await api('PUT', '/retention-policy', { endedRecordYears, version });
+  expect(saved.status).toBe(200);
+}
+
+const PAPER = { kind: 'insurance', name: 'Fleet policy (demo)' };
+const DRILL = { kind: 'tool', name: 'Core drill (demo)', ownership: 'own', conformity: 'unknown' };
+const HIRED = {
+  ...DRILL,
+  kind: 'machine',
+  name: 'Mini digger (demo)',
+  ownership: 'hired',
+  owner: 'Example Hire (demo)',
+};
+const DAMAGE = {
+  kind: 'theft',
+  happenedOn: addDays(today, -2),
+  place: 'Harbour site (demo)',
+  description: 'Two drills gone.\nLock broken.',
+};
+const item = () => ({
+  workerId,
+  kind: 'protective',
+  name: 'Harness (demo)',
+  quantity: 1,
+  givenOn: addDays(today, -20),
+});
+
+describe('office registers', () => {
+  it('adds, replays, changes against the version read, removes, and audits without the text', async () => {
+    const one = {
+      id: crypto.randomUUID(),
+      ...PAPER,
+      name: ' Fleet  policy ',
+      endsOn: '2027-06-30',
+    };
+    expect((await api('POST', '/company-papers', one)).status).toBe(201);
+    expect((await api('POST', '/company-papers', one)).status).toBe(200);
+    expect(await reasonOf(await api('POST', '/company-papers', { ...one, name: 'Other' }))).toEqual(
+      [409, undefined, 'mutation-reused'],
+    );
+    const [stored] = (await list('/company-papers')).records;
+    expect(stored).toMatchObject({ name: 'Fleet policy', version: 1, noticeBy: null });
+    const path = `/company-papers/${one.id}`;
+    const changed = { ...stored, noticeBy: '2027-03-31' };
+    expect(await json(await api('PUT', path, changed))).toMatchObject({ record: { version: 2 } });
+    // The retried save that arrived changes nothing; another one on the old version is refused.
+    expect((await api('PUT', path, changed)).status).toBe(200);
+    expect(await reasonOf(await api('PUT', path, stored))).toEqual([
+      409,
+      undefined,
+      'stale-version',
+    ]);
+    expect((await api('DELETE', path)).status).toBe(200);
+    expect((await api('DELETE', path)).status).toBe(404);
+    expect((await api('PUT', path, changed)).status).toBe(404);
+    const audit = await env.DB.prepare(
+      "SELECT action, metadata FROM audit_events WHERE resource_type = 'company-paper' ORDER BY rowid",
+    ).all<{ action: string; metadata: string }>();
+    expect(audit.results.map((r) => r.action)).toEqual([
+      'company-paper.added',
+      'company-paper.changed',
+      'company-paper.removed',
+    ]);
+    expect(JSON.parse(audit.results[1]?.metadata ?? '{}')).toEqual({
+      kind: 'insurance',
+      endsOn: '2027-06-30',
+      noticeBy: '2027-03-31',
+    });
+  });
+
+  it.each([
+    '/company-papers',
+    '/office-tasks',
+    '/office-ticks',
+    '/tools',
+    '/worker-items',
+    '/damage-files',
+    '/vehicle-loads',
+  ])('%s is for administrators only', async (path) => {
+    for (const [cookie, status] of [
+      [supervisor, 403],
+      [employee, 403],
+      ['', 401],
+    ] as const) {
+      expect((await api('GET', path, undefined, cookie)).status).toBe(status);
+      expect((await api('POST', path, {}, cookie)).status).toBe(status);
+      expect((await api('PUT', `${path}/${NOWHERE}`, {}, cookie)).status).toBe(status);
+      expect((await api('DELETE', `${path}/${NOWHERE}`, undefined, cookie)).status).toBe(status);
+    }
+    expect((await api('GET', '/office-due', undefined, supervisor)).status).toBe(403);
+  });
+
+  it.each([
+    ['/company-papers', { ...PAPER, id: 'x' }, 'id', 'uuid'],
+    ['/company-papers', { ...PAPER, name: ' ' }, 'name', 'required'],
+    ['/company-papers', { ...PAPER, name: 'x'.repeat(101) }, 'name', 'length'],
+    ['/company-papers', { ...PAPER, kind: 'boat' }, 'kind', 'unknown'],
+    [
+      '/company-papers',
+      { ...PAPER, startsOn: '2027-02-01', endsOn: '2027-01-31' },
+      'endsOn',
+      'order',
+    ],
+    [
+      '/company-papers',
+      { ...PAPER, noticeBy: '2027-02-01', endsOn: '2027-01-31' },
+      'endsOn',
+      'order',
+    ],
+    ['/company-papers', { ...PAPER, endsOn: '2027-02-30' }, 'endsOn', 'date'],
+    ['/company-papers', { ...PAPER, sentOn: addDays(today, 1) }, 'sentOn', 'not-after-today'],
+    ['/company-papers', { ...PAPER, replacesId: NOWHERE }, 'reference', 'unknown'],
+    ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2 }, 'dueDay', 'required'],
+    ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2, dueDay: 30 }, 'dueDay', 'date'],
+    ['/office-tasks', { name: 'A', firstYear: 2026, lastYear: 2025 }, 'lastYear', 'order'],
+    ['/office-ticks', { year, outcome: 'done', doneOn: today }, 'line', 'one-of'],
+    ['/tools', { ...DRILL, dayCostCents: 100 }, 'dayCostCents', 'not-allowed'],
+    ['/tools', { ...DRILL, worksiteId: HARBOUR, vehicleId: NOWHERE }, 'vehicleId', 'one-of'],
+    ['/tools', { ...HIRED, dayCostCents: 1.5 }, 'dayCostCents', 'range'],
+    ['/tools', { ...HIRED, hiredOn: today, hireEndsOn: addDays(today, -1) }, 'hireEndsOn', 'order'],
+    ['/damage-files', { ...DAMAGE, happenedAt: '24:00' }, 'happenedAt', 'time'],
+    [
+      '/damage-files',
+      { ...DAMAGE, happenedOn: addDays(today, 1) },
+      'happenedOn',
+      'not-after-today',
+    ],
+    ['/damage-files', { ...DAMAGE, reportBy: addDays(today, -3) }, 'reportBy', 'order'],
+    ['/damage-files', { ...DAMAGE, paperId: NOWHERE }, 'reference', 'unknown'],
+  ])('%s refuses %j', async (path, body, field, reason) => {
+    expect(await reasonOf(await api('POST', path, { id: crypto.randomUUID(), ...body }))).toEqual([
+      422,
+      field,
+      reason,
+    ]);
+  });
+});
+
+describe('company papers and the office year', () => {
+  it('counts a paper by its notice day before its end, not one without an end or renewed', async () => {
+    const paper = (over: Fields) => add('/company-papers', { ...PAPER, ...over });
+    await paper({ name: 'No end' });
+    await paper({ name: 'Later', endsOn: addDays(today, 31) });
+    expect(await due()).toEqual({ papers: 0, tasks: 0, tools: 0, damage: 0 });
+    const ending = await paper({ name: 'Ends', endsOn: addDays(today, 30) });
+    const lease = await paper({ endsOn: addDays(today, 200), noticeBy: addDays(today, 5) });
+    expect((await due())['papers']).toBe(2);
+    await paper({ endsOn: addDays(today, 395), replacesId: ending.id });
+    expect((await due())['papers']).toBe(1);
+    // One renewal per paper, and never of itself.
+    expect(
+      await reasonOf(
+        await api('POST', '/company-papers', {
+          ...PAPER,
+          id: crypto.randomUUID(),
+          replacesId: ending.id,
+        }),
+      ),
+    ).toEqual([409, undefined, 'already-recorded']);
+    const path = `/company-papers/${lease.id}`;
+    expect(await reasonOf(await api('PUT', path, { ...lease, replacesId: lease.id }))).toEqual([
+      422,
+      'reference',
+      'unknown',
+    ]);
+    expect((await api('PUT', path, { ...lease, closedOn: today })).status).toBe(200);
+    expect((await due())['papers']).toBe(0);
+  });
+
+  it('ticks a line once a year, and a task of the company stops asking once ticked', async () => {
+    const task = await add('/office-tasks', {
+      name: 'Annual accounts (demo)',
+      firstYear: year,
+      dueMonth: Number(today.slice(5, 7)),
+      dueDay: Number(today.slice(8)),
+    });
+    await add('/office-tasks', { name: 'Without a day (demo)', firstYear: year });
+    expect((await due())['tasks']).toBe(1);
+    const tick = { year, outcome: 'done', doneOn: today };
+    await add('/office-ticks', { ...tick, taskId: task.id, proof: 'Green binder' });
+    expect((await due())['tasks']).toBe(0);
+    await add('/office-ticks', { ...tick, line: 'action-plan' });
+    await add('/office-ticks', { ...tick, year: year - 1, line: 'action-plan' });
+    expect(
+      await reasonOf(
+        await api('POST', '/office-ticks', {
+          ...tick,
+          id: crypto.randomUUID(),
+          line: 'action-plan',
+        }),
+      ),
+    ).toEqual([409, undefined, 'already-recorded']);
+    await api('DELETE', `/office-tasks/${task.id}`);
+    expect((await list('/office-ticks')).records).toHaveLength(2);
+  });
+
+  it('e-mails counts once a week, only while the choice is on', async () => {
+    const mail: EnvOverrides = {
+      MAIL_PROVIDER: 'mock',
+      MAIL_FROM: 'Synthetic office <office@example.invalid>',
+    };
+    await add('/company-papers', { ...PAPER, endsOn: today });
+    await nightly(mail);
+    expect(await count('office_mails')).toBe(0);
+    await choose({ officeMail: true });
+    await nightly();
+    expect(await count('office_mails')).toBe(0);
+    await nightly(mail);
+    await nightly(mail);
+    const rows = await env.DB.prepare(
+      'SELECT week_start, state, attempts, provider FROM office_mails',
+    ).all<{ week_start: string }>();
+    expect(rows.results).toEqual([
+      { week_start: expect.any(String) as string, state: 'sent', attempts: 1, provider: 'mock' },
+    ]);
+    expect(new Date(rows.results[0]?.week_start ?? '').getUTCDay()).toBe(1);
+  });
+
+  it('e-mails nothing while nothing is due', async () => {
+    await choose({ officeMail: true });
+    await nightly({ MAIL_PROVIDER: 'mock', MAIL_FROM: 'Office <office@example.invalid>' });
+    expect(await count('office_mails')).toBe(0);
+  });
+});
+
+describe('tools and things handed to workers', () => {
+  it('counts a hire about to end and keeps one place when a tool moves', async () => {
+    const digger = await add('/tools', {
+      ...HIRED,
+      worksiteId: HARBOUR,
+      hiredOn: addDays(today, -5),
+      hireEndsOn: addDays(today, 7),
+      dayCostCents: 14_500,
+    });
+    await add('/tools', { ...DRILL, nextInspectionOn: addDays(today, 31) });
+    expect((await due())['tools']).toBe(1);
+    const moved = { ...digger, worksiteId: null, vehicleId: await van(), placedOn: today };
+    expect((await api('PUT', `/tools/${digger.id}`, moved)).status).toBe(200);
+    expect((await list('/tools')).records[1]).toMatchObject({ worksiteId: null, version: 2 });
+    await api('PUT', `/tools/${digger.id}`, { ...moved, version: 2, goneOn: today });
+    expect((await due())['tools']).toBe(0);
+  });
+
+  it('is off until the company chooses it, and hides but keeps what is there', async () => {
+    const path = '/worker-items';
+    expect(await list(path)).toEqual({ enabled: false, records: [] });
+    const post = () => api('POST', path, { id: crypto.randomUUID(), ...item() });
+    expect(await reasonOf(await post())).toEqual([409, undefined, 'switched-off']);
+    await choose({ workerItems: true });
+    const harness = await add(path, item());
+    await choose({ workerItems: false });
+    expect(await list(path)).toEqual({ enabled: false, records: [] });
+    expect((await api('PUT', `${path}/${harness.id}`, harness)).status).toBe(409);
+    await choose({ workerItems: true });
+    expect((await list(path)).records).toHaveLength(1);
+    // Returned also after the worker left; never before it was given.
+    await env.DB.prepare('UPDATE engagements SET ends_on = ? WHERE worker_id = ?')
+      .bind(addDays(today, -10), workerId)
+      .run();
+    const back = (returnedOn: string) =>
+      api('PUT', `${path}/${harness.id}`, { ...harness, returnedOn });
+    expect(await reasonOf(await back(addDays(today, -21)))).toEqual([422, 'returnedOn', 'order']);
+    expect((await back(today)).status).toBe(200);
+    await choose({ workerItems: false });
+    expect((await api('DELETE', `${path}/${harness.id}`)).status).toBe(200);
+  });
+});
+
+describe('damage files', () => {
+  const photo = (file: string, id: string, bytes = JPEG, cookie = admin, type = 'image/jpeg') =>
+    worker.fetch(
+      new Request(`${ORIGIN}/api/v1/damage-files/${file}/photos/${id}`, {
+        method: 'PUT',
+        headers: { cookie, origin: ORIGIN, 'content-type': type },
+        body: bytes,
+      }),
+      workerEnv(),
+    );
+  const photos = async (file: string) =>
+    (await json<{ photos: string[] }>(await api('GET', `/damage-files/${file}/photos`))).photos;
+  const stored = async () => (await env.FILES.list({ prefix: 'damage/' })).objects.length;
+
+  it('keeps a file without a policy, and counts the insurer’s days while it is open', async () => {
+    const file = await add('/damage-files', { ...DAMAGE, reportBy: addDays(today, 14) });
+    expect(file).toMatchObject({ paperId: null, description: 'Two drills gone.\nLock broken.' });
+    expect((await due())['damage']).toBe(1);
+    const told = { ...file, reportedOn: today };
+    await api('PUT', `/damage-files/${file.id}`, told);
+    expect((await due())['damage']).toBe(0);
+    await api('PUT', `/damage-files/${file.id}`, { ...told, version: 2, answerBy: today });
+    expect((await due())['damage']).toBe(1);
+  });
+
+  it('stores, serves, replays and removes photos, for administrators only', async () => {
+    const before = await stored();
+    const file = await add('/damage-files', DAMAGE);
+    const other = await add('/damage-files', DAMAGE);
+    const id = crypto.randomUUID();
+    expect((await photo(file.id, id, JPEG, supervisor)).status).toBe(403);
+    expect(await reasonOf(await photo(file.id, id, JPEG, admin, 'image/webp'))).toEqual([
+      422,
+      'image',
+      'type',
+    ]);
+    expect((await photo(NOWHERE, id)).status).toBe(404);
+    expect((await photo(file.id, id)).status).toBe(200);
+    expect((await photo(file.id, id)).status).toBe(200);
+    expect(await reasonOf(await photo(other.id, id))).toEqual([409, undefined, 'mutation-reused']);
+    expect(await photos(file.id)).toEqual([id]);
+    expect(await stored()).toBe(before + 1);
+    const path = `/damage-files/${file.id}/photos/${id}`;
+    const image = await api('GET', path);
+    expect(new Uint8Array(await image.arrayBuffer())).toEqual(JPEG);
+    expect((await api('GET', `/damage-files/${other.id}/photos/${id}`)).status).toBe(404);
+    expect((await api('GET', path, undefined, employee)).status).toBe(403);
+    expect((await api('DELETE', path)).status).toBe(200);
+    expect(await photos(file.id)).toEqual([]);
+    // Removing the file takes what is left with it.
+    await photo(file.id, crypto.randomUUID());
+    expect((await api('DELETE', `/damage-files/${file.id}`)).status).toBe(200);
+    expect(await stored()).toBe(before);
+    expect(await count('damage_photos')).toBe(0);
+  });
+
+  it('keeps photos after the period of photos of work, and all of it until the file closed long ago', async () => {
+    const before = await stored();
+    const old = addDays(yearsBefore(today, 1), -1);
+    const open = await add('/damage-files', { ...DAMAGE, happenedOn: '2020-01-06' });
+    const closed = await add('/damage-files', {
+      ...DAMAGE,
+      happenedOn: '2020-01-06',
+      closedOn: old,
+    });
+    await photo(open.id, crypto.randomUUID());
+    await photo(closed.id, crypto.randomUUID());
+    await env.DB.prepare("UPDATE damage_photos SET created_at = '2020-01-06T08:00:00.000Z'").run();
+    await nightly();
+    expect(await stored()).toBe(before + 2);
+    await keepYears(1);
+    await nightly();
+    expect((await list('/damage-files')).records.map((one) => one.id)).toEqual([open.id]);
+    expect(await stored()).toBe(before + 1);
+  });
+});
+
+describe('loads of dangerous products', () => {
+  it('lists products per van, without a sheet and in mixed units, and none for an empty van', async () => {
+    const [vehicleId, empty] = [await van(), await van()];
+    const line = 'UN 1950 AEROSOLS, 2.1 (demo)';
+    const foam = await product({ transportLine: ` ${line} ` });
+    const fuel = await product({ name: 'Fuel mix (demo)', diisocyanates: 'no' });
+    const products = await json<{ products: Fields[] }>(await api('GET', '/hazardous-products'));
+    expect(products.products.map((one) => one['transportLine'])).toEqual([null, line]);
+    const load = { vehicleId, packages: 6, amountThousandths: 750, unit: 'l', countedOn: today };
+    await add('/vehicle-loads', { ...load, productId: foam });
+    await add('/vehicle-loads', { ...load, productId: fuel, unit: 'kg' });
+    const { records } = await list('/vehicle-loads');
+    expect(records.map((one) => one['unit'])).toEqual(['l', 'kg']);
+    expect(records.filter((one) => one['vehicleId'] === empty)).toEqual([]);
+    expect(
+      await reasonOf(
+        await api('POST', '/hazardous-products', {
+          id: crypto.randomUUID(),
+          name: 'X',
+          diisocyanates: 'no',
+          transportLine: 'x'.repeat(161),
+        }),
+      ),
+    ).toEqual([422, 'transportLine', 'length']);
+  });
+});
+
+describe('the period of ended records', () => {
+  it('removes what ended before it, and keeps what is open or still named', async () => {
+    await choose({ workerItems: true });
+    const old = addDays(yearsBefore(today, 1), -1);
+    const start = '2020-01-06';
+    const policy = await add('/company-papers', { ...PAPER, startsOn: start, endsOn: old });
+    await add('/company-papers', { ...PAPER, name: 'Ended', startsOn: start, endsOn: old });
+    await add('/company-papers', { ...PAPER, name: 'Open' });
+    const saw = await add('/tools', { ...DRILL, name: 'Saw', goneOn: old });
+    await add('/tools', { ...DRILL, name: 'Gone', goneOn: old });
+    await add('/tools', DRILL);
+    await add('/damage-files', {
+      ...DAMAGE,
+      happenedOn: start,
+      paperId: policy.id,
+      toolId: saw.id,
+    });
+    await add('/office-ticks', {
+      year: 2020,
+      line: 'action-plan',
+      outcome: 'done',
+      doneOn: '2020-10-01',
+    });
+    await add('/worker-items', { ...item(), givenOn: start, returnedOn: old });
+    const kept = await add('/worker-items', { ...item(), name: 'Still out', givenOn: start });
+    await nightly();
+    expect(await count('company_papers')).toBe(3);
+    await keepYears(1);
+    await nightly();
+    const names = async (path: string) =>
+      (await list(path)).records.map((one) => one['name']).sort();
+    expect(await names('/company-papers')).toEqual(['Fleet policy (demo)', 'Open']);
+    expect(await names('/tools')).toEqual(['Core drill (demo)', 'Saw']);
+    expect(await count('office_ticks')).toBe(0);
+    expect((await list('/worker-items')).records.map((one) => one.id)).toEqual([kept.id]);
+    // Never returned by somebody who left before the period.
+    await env.DB.prepare('UPDATE engagements SET starts_on = ?1, ends_on = ?2 WHERE worker_id = ?3')
+      .bind(start, old, workerId)
+      .run();
+    await nightly();
+    expect(await count('worker_items')).toBe(0);
+  });
+});

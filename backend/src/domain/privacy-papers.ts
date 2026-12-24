@@ -90,6 +90,8 @@ export const PRIVACY_CHOICES = {
   teamWork: true,
   maintenanceRegister: true,
   energyEvidence: false,
+  workerItems: true,
+  officeMail: false,
   workerEnergyPhoto: true,
   paySpecialWork: true,
   payShiftHours: true,

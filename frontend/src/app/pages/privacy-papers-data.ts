@@ -133,6 +133,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           en: 'the day the company saw the Limosa receipt',
         },
       },
+      {
+        when: 'choice.workerItems',
+        data: {
+          nl: 'wat het bedrijf meegaf, zoals beschermingsmiddelen en sleutels, en wat terugkwam',
+          fr: 'ce que l’entreprise a remis, comme des équipements de protection et des clés, et ce qui est revenu',
+          en: 'what the company handed over, such as protective equipment and keys, and what came back',
+        },
+      },
     ],
   },
   identifiers: {
@@ -913,6 +921,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Bewaartermijn van brieven over boetes',
     fr: 'Conservation des lettres sur les amendes',
     en: 'How long letters about fines are kept',
+  },
+  'choice.workerItems': {
+    nl: 'Materiaal aan werknemers',
+    fr: 'Matériel remis aux travailleurs',
+    en: 'Things handed to workers',
   },
   'choice.maintenanceRegister': {
     nl: 'Onderhoud van ketels en koeling, met wie het deed',

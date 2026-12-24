@@ -55,6 +55,8 @@ export type ChoiceCard =
   | 'privacyLog'
   | 'maintenanceRegister'
   | 'energyEvidence'
+  | 'workerItems'
+  | 'officeMail'
   | PayrollChoiceCard
   | 'wasteRegister';
 /**
@@ -196,6 +198,8 @@ export interface CompanyChoices extends Partial<PayrollChoices> {
   /** Boilers and cooling in service (BC57), and energy evidence per project (BC62); both off by default. */
   readonly maintenanceRegister?: boolean;
   readonly energyEvidence?: boolean;
+  readonly workerItems?: boolean;
+  readonly officeMail?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -278,6 +282,8 @@ const ASBESTOS_CHECK: readonly Option<boolean>[] = [
 const REGISTERS = [
   { field: 'maintenanceRegister', key: 'maintenance', link: '/maintenance' },
   { field: 'energyEvidence', key: 'energy', link: '/sites' },
+  { field: 'workerItems', key: 'workerItems', link: '/worker-items' },
+  { field: 'officeMail', key: 'officeMail', link: '/company-papers' },
 ] as const;
 type RegisterField = (typeof REGISTERS)[number]['field'];
 const WASTE_REGISTER: readonly Option<boolean>[] = [
@@ -1597,6 +1603,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftRegisters = signal<Readonly<Record<RegisterField, boolean>>>({
     maintenanceRegister: false,
     energyEvidence: false,
+    workerItems: false,
+    officeMail: false,
   });
   protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
@@ -1786,6 +1794,8 @@ export class CompanyChoicesPage implements OnInit {
     this.draftRegisters.set({
       maintenanceRegister: choices.maintenanceRegister ?? false,
       energyEvidence: choices.energyEvidence ?? false,
+      workerItems: choices.workerItems ?? false,
+      officeMail: choices.officeMail ?? false,
     });
     this.draftWasteRegister.set(choices.wasteRegister ?? false);
   }

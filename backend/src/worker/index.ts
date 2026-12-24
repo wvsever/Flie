@@ -219,6 +219,13 @@ import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
 import * as equipmentInspections from '../application/equipment-inspections';
+import * as damagePhotos from '../application/damage-photos';
+import { sendOfficeMail } from '../application/office-mail';
+import * as officeRegisters from '../application/office-registers';
+import { REGISTERS, type RegisterSpec } from '../domain/office-registers';
+import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
+import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
+import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
@@ -2070,6 +2077,120 @@ function equipmentDeps(c: Context): equipmentInspections.EquipmentInspectionDeps
     equipment: new D1EquipmentInspectionStore(c.env.DB),
   };
 }
+
+/** The routes of one office register: list, add, change and remove. */
+const registerRoutes = (
+  spec: RegisterSpec,
+): Readonly<Record<'list' | 'add' | 'update' | 'remove', Handler>> => ({
+  list: siteRead(
+    (c) => officeRegisters.listRegister(officeDeps(c), c.actor, spec),
+    (value) => value,
+  ),
+  add: ((c) =>
+    withJson(c, async (body) => {
+      const result = await officeRegisters.addToRegister(officeDeps(c), c.actor, spec, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    })) satisfies Handler,
+  update: siteMutation((c, b) =>
+    officeRegisters.changeInRegister(officeDeps(c), c.actor, spec, id(c), b),
+  ),
+  remove: siteRead(
+    (c) => officeRegisters.removeFromRegister(officeDeps(c), c.actor, spec, id(c)),
+    (value) => value,
+  ),
+});
+
+function officeDeps(c: Context): officeRegisters.OfficeRegisterDeps {
+  return { ...c.sites, registers: new D1OfficeRegisterStore(c.env.DB) };
+}
+const damageDeps = (c: Context): damagePhotos.DamagePhotoDeps => ({
+  ...officeDeps(c),
+  ...c.sites,
+  damage: new D1DamagePhotoStore(c.env.DB),
+});
+
+const companyPapersRoutes = registerRoutes(REGISTERS.companyPapers);
+const officeTasksRoutes = registerRoutes(REGISTERS.officeTasks);
+const officeTicksRoutes = registerRoutes(REGISTERS.officeTicks);
+const toolsRoutes = registerRoutes(REGISTERS.tools);
+const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
+const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
+const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
+
+/** The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140). */
+const OFFICE_HANDLERS = {
+  'companyPapers.list': companyPapersRoutes.list,
+  'companyPapers.add': companyPapersRoutes.add,
+  'companyPaper.update': companyPapersRoutes.update,
+  'companyPaper.remove': companyPapersRoutes.remove,
+  'officeTasks.list': officeTasksRoutes.list,
+  'officeTasks.add': officeTasksRoutes.add,
+  'officeTask.update': officeTasksRoutes.update,
+  'officeTask.remove': officeTasksRoutes.remove,
+  'officeTicks.list': officeTicksRoutes.list,
+  'officeTicks.add': officeTicksRoutes.add,
+  'officeTick.update': officeTicksRoutes.update,
+  'officeTick.remove': officeTicksRoutes.remove,
+  'tools.list': toolsRoutes.list,
+  'tools.add': toolsRoutes.add,
+  'tool.update': toolsRoutes.update,
+  'tool.remove': toolsRoutes.remove,
+  'workerItems.list': workerItemsRoutes.list,
+  'workerItems.add': workerItemsRoutes.add,
+  'workerItem.update': workerItemsRoutes.update,
+  'workerItem.remove': workerItemsRoutes.remove,
+  'damageFiles.list': damageFilesRoutes.list,
+  'damageFiles.add': damageFilesRoutes.add,
+  'damageFile.update': damageFilesRoutes.update,
+  'vehicleLoads.list': vehicleLoadsRoutes.list,
+  'vehicleLoads.add': vehicleLoadsRoutes.add,
+  'vehicleLoad.update': vehicleLoadsRoutes.update,
+  'vehicleLoad.remove': vehicleLoadsRoutes.remove,
+  // Its photos go first.
+  'damageFile.remove': siteRead(
+    (c) => damagePhotos.removeDamageFile(damageDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'damageFile.photos': siteRead(
+    (c) => damagePhotos.listDamagePhotos(damageDeps(c), c.actor, id(c)),
+    (photos) => ({ photos }),
+  ),
+  'damageFile.photo.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, PHOTO_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await damagePhotos.storeDamagePhoto(
+      damageDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value);
+  },
+  'damageFile.photo.get': async (c) => {
+    const result = await damagePhotos.readDamagePhoto(
+      damageDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { photo, object } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+  },
+  'damageFile.photo.remove': siteRead(
+    (c) => damagePhotos.removeDamagePhoto(damageDeps(c), c.actor, id(c), c.params['photoId'] ?? ''),
+    (value) => value,
+  ),
+  'officeDue.get': siteRead(
+    (c) => officeRegisters.officeDue(officeDeps(c), c.actor),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
 
 function accidentDeps(c: Context): accidentLog.AccidentDeps {
   return {
@@ -4394,6 +4515,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...ENERGY_EVIDENCE_HANDLERS,
   ...INSTALLED_DEVICE_HANDLERS,
   ...VEHICLE_LETTER_HANDLERS,
+  ...OFFICE_HANDLERS,
   ...CONDITION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
@@ -4723,27 +4845,31 @@ export default {
       console.log(JSON.stringify({ level: 'info', message: 'demo reset', ...reset }));
       return;
     }
+    // The run makes a limited number of database calls, so the company, the retention periods and
+    // the choices are read once for all steps.
+    const company = await new D1IdentityStore(env.DB).getCompany();
     const deps: IdentityDeps = {
-      store: new D1IdentityStore(env.DB),
+      store: Object.assign(new D1IdentityStore(env.DB), {
+        getCompany: () => Promise.resolve(company),
+      }),
       clock: { now: () => new Date().toISOString() },
       random: webRandom,
       hash: sha256Hex,
     };
     const now = deps.clock.now();
-    // The run makes a limited number of database calls, so the time zone and the retention periods
-    // are read once for all steps.
     const sites = siteDeps(env, deps);
-    const timeZone = await sites.companyTimeZone();
     const periods = await sites.retention.getPolicy();
-    // So are the periods under Company choices.
     const choices = await sites.choices.get();
+    const photoPolicy = await sites.photos.getPolicy();
     const nightlySites = {
       ...sites,
-      companyTimeZone: () => Promise.resolve(timeZone),
       retention: Object.assign(new D1RetentionStore(env.DB), {
         getPolicy: () => Promise.resolve(periods),
       }),
       choices: { get: () => Promise.resolve(choices) },
+      photos: Object.assign(new D1PhotoStore(env.DB), {
+        getPolicy: () => Promise.resolve(photoPolicy),
+      }),
     };
     const result = await photos.photoMaintenance(nightlySites, now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
@@ -4789,6 +4915,12 @@ export default {
       now,
     );
     console.log(JSON.stringify({ level: 'info', message: 'waste maintenance', wasteLines }));
+    // Damage and theft files (BC73, ADR 0139): the period of ended records, with their photos.
+    const damageFiles = await damagePhotos.damageMaintenance(
+      { ...nightlySites, damage: new D1DamagePhotoStore(env.DB) },
+      now,
+    );
+    console.log(JSON.stringify({ level: 'info', message: 'damage maintenance', damageFiles }));
     const oauthRecords = await deleteExpiredOAuthRecords(
       env.DB,
       Math.floor(Date.parse(now) / 1000),
@@ -4835,6 +4967,19 @@ export default {
     console.log(
       JSON.stringify({ level: 'info', message: 'vehicle paper reminders', ...paperReminders }),
     );
+    // The weekly e-mail about the office's own dates (BC67, ADR 0137), after the other reminders.
+    const paperMails =
+      paperReminders.run === 'done' ? paperReminders.sent + paperReminders.failed : 0;
+    const officeMail = await sendOfficeMail({
+      choices: nightlySites.choices,
+      log: new D1OfficeMailLog(env.DB),
+      mail: nightlySites.mail,
+      company: () => deps.store.getCompany(),
+      clock: deps.clock,
+      random: webRandom,
+      limit: Math.max(0, REMINDERS_PER_NIGHT - permitMails - paperMails),
+    });
+    console.log(JSON.stringify({ level: 'info', message: 'office mail', ...officeMail }));
     const kept = await retention.retentionMaintenance(nightlySites, now);
     console.log(
       JSON.stringify({

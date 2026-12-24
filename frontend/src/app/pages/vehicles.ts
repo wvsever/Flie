@@ -81,7 +81,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
         <p class="muted">{{ i18n.t('vehicles.hint') }}</p>
         <p>
           <a routerLink="/trips">{{ i18n.t('trips.title') }}</a> ·
-          <a routerLink="/vehicle-letters">{{ i18n.t('vehicleLetters.title') }}</a>
+          <a routerLink="/vehicle-letters">{{ i18n.t('vehicleLetters.title') }}</a> ·
+          <a routerLink="/tools">{{ i18n.t('tools.title') }}</a> ·
+          <a routerLink="/vehicle-loads">{{ i18n.t('loads.title') }}</a>
         </p>
       </header>
 

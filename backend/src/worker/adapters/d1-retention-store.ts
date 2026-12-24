@@ -88,6 +88,13 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
   'equipment-inspection': 'SELECT 1 FROM equipment_inspections r WHERE r.id = a.resource_id',
+  'company-paper': 'SELECT 1 FROM company_papers r WHERE r.id = a.resource_id',
+  'office-task': 'SELECT 1 FROM office_tasks r WHERE r.id = a.resource_id',
+  'office-tick': 'SELECT 1 FROM office_ticks r WHERE r.id = a.resource_id',
+  tool: 'SELECT 1 FROM tools r WHERE r.id = a.resource_id',
+  'worker-item': 'SELECT 1 FROM worker_items r WHERE r.id = a.resource_id',
+  'damage-file': 'SELECT 1 FROM damage_files r WHERE r.id = a.resource_id',
+  'vehicle-load': 'SELECT 1 FROM vehicle_loads r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   accident: 'SELECT 1 FROM accident_log r WHERE r.id = a.resource_id',
@@ -167,6 +174,8 @@ const WORKER_REFERENCED = `(
   -- Work on a refrigerant is kept five years at least (BC57), with who did it.
   OR EXISTS (SELECT 1 FROM appliance_visits t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.worker_id = w.id)
+  -- Things handed to them (BC72) go first, once returned or once they left before the cutoff.
+  OR EXISTS (SELECT 1 FROM worker_items t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
@@ -301,6 +310,16 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      SELECT e.id FROM engagements e
      WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
      LIMIT ?3)`,
+  },
+  // Things handed to a worker (BC72, ADR 0138): returned before the cutoff day, or never returned
+  // by somebody whose last engagement ended before it; also while the choice is off.
+  {
+    sql: `DELETE FROM worker_items WHERE id IN (
+     SELECT i.id FROM worker_items i
+     WHERE i.returned_on < ?1 OR (i.given_on < ?1 AND NOT EXISTS (
+       SELECT 1 FROM engagements e WHERE e.worker_id = i.worker_id
+         AND (e.ends_on IS NULL OR e.ends_on >= ?1)))
+     ORDER BY i.given_on, i.id LIMIT ?3 * 5)`,
   },
   // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
   // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
@@ -678,6 +697,31 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = a.vehicle_id
          AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
      LIMIT ?3)`,
+  },
+  // The company's papers (BC67, ADR 0137) closed, ended or renewed before the cutoff day, unless a
+  // damage file still names them; the ticks and e-mails of those years; and tools gone by then.
+  {
+    sql: `DELETE FROM company_papers WHERE id IN (
+     SELECT p.id FROM company_papers p
+     WHERE (COALESCE(p.closed_on, p.ends_on) < ?1
+         OR EXISTS (SELECT 1 FROM company_papers n WHERE n.replaces_id = p.id AND n.starts_on < ?1))
+       AND NOT EXISTS (SELECT 1 FROM damage_files d WHERE d.paper_id = p.id)
+     ORDER BY p.created_at, p.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM office_ticks WHERE id IN (
+     SELECT k.id FROM office_ticks k WHERE k.done_on < ?1 AND k.year < CAST(substr(?1, 1, 4) AS INTEGER)
+     ORDER BY k.done_on, k.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM office_mails WHERE id IN (
+     SELECT m.id FROM office_mails m WHERE m.week_start < ?1 ORDER BY m.week_start LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM tools WHERE id IN (
+     SELECT t.id FROM tools t
+     WHERE t.gone_on < ?1 AND NOT EXISTS (SELECT 1 FROM damage_files d WHERE d.tool_id = t.id)
+     ORDER BY t.gone_on, t.id LIMIT ?3)`,
   },
   // Equipment inspections (BC37, ADR 0111) whose next day, or own day when none is named, is
   // before the cutoff day; also while the register is switched off.

@@ -8416,6 +8416,770 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /office-due:
+    get:
+      operationId: getOfficeDue
+      summary: How many papers, yearly tasks, tools and damage files ask for a look (administrators, ADR 0137).
+      responses:
+        '200':
+          description: Counts only.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [papers, tasks, tools, damage]
+                properties:
+                  papers: { type: integer }
+                  tasks: { type: integer }
+                  tools: { type: integer }
+                  damage: { type: integer }
+        '403': { $ref: '#/components/responses/Problem' }
+  /company-papers:
+    get:
+      operationId: listCompanyPapers
+      summary: The company's own papers with an end or notice day (administrators, BC67, ADR 0137).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/CompanyPaper' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addCompanyPaper
+      summary: Add a company paper.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 1000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompanyPaperFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaper' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaper' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /company-papers/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateCompanyPaper
+      summary: Change a company paper against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompanyPaperFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaper' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeCompanyPaper
+      summary: Remove a company paper.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /office-tasks:
+    get:
+      operationId: listOfficeTasks
+      summary: Yearly tasks the company added to the office year (administrators, BC67, ADR 0137).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/OfficeTask' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addOfficeTask
+      summary: Add a yearly task.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 200 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/OfficeTaskFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeTask' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeTask' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /office-tasks/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateOfficeTask
+      summary: Change a yearly task against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/OfficeTaskFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeTask' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeOfficeTask
+      summary: Remove a yearly task.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /office-ticks:
+    get:
+      operationId: listOfficeTicks
+      summary: What was done about a line of the office year (administrators, BC67, ADR 0137).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/OfficeTick' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addOfficeTick
+      summary: Add a tick.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 5000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/OfficeTickFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeTick' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeTick' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /office-ticks/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateOfficeTick
+      summary: Change a tick against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/OfficeTickFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeTick' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeOfficeTick
+      summary: Remove a tick.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /tools:
+    get:
+      operationId: listTools
+      summary: Tools and hired machines, and where they stand (administrators, BC72, ADR 0138).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/Tool' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addTool
+      summary: Add a tool.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 2000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ToolFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/Tool' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/Tool' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /tools/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateTool
+      summary: Change a tool against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ToolFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/Tool' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeTool
+      summary: Remove a tool.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worker-items:
+    get:
+      operationId: listWorkerItems
+      summary: Things handed to workers (administrators, BC72, ADR 0138).
+      responses:
+        '200':
+          description: Its lines; enabled is false and the list empty while the company choice is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkerItem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkerItem
+      summary: Add an item handed over.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 5000 lines, switched-off while the company choice is off. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkerItemFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkerItem' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkerItem' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worker-items/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkerItem
+      summary: Change an item handed over against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkerItemFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkerItem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkerItem
+      summary: Remove an item handed over, also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /damage-files:
+    get:
+      operationId: listDamageFiles
+      summary: A file per damage or theft, for the insurer (administrators, BC73, ADR 0139).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/DamageFile' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addDamageFile
+      summary: Add a damage file.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 1000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DamageFileFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/DamageFile' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/DamageFile' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /damage-files/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateDamageFile
+      summary: Change a damage file against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DamageFileFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/DamageFile' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeDamageFile
+      summary: Remove a damage file, its photos first.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /vehicle-loads:
+    get:
+      operationId: listVehicleLoads
+      summary: Which hazardous products are on board of a vehicle (administrators, BC78, ADR 0140).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/VehicleLoad' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addVehicleLoad
+      summary: Add a line of a load.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 2000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/VehicleLoadFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/VehicleLoad' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/VehicleLoad' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-loads/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateVehicleLoad
+      summary: Change a line of a load against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/VehicleLoadFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/VehicleLoad' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeVehicleLoad
+      summary: Remove a line of a load.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /damage-files/{id}/photos:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listDamagePhotos
+      summary: The ids of a damage file's photos, oldest first (administrators, BC73).
+      responses:
+        '200':
+          description: The photos that are stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [photos]
+                properties:
+                  photos: { type: array, items: { type: string, format: uuid } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /damage-files/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - { name: photoId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      operationId: getDamagePhoto
+      summary: One photo of a damage file (administrators).
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putDamagePhoto
+      summary: Store a photo under the id the browser chose; a repeat changes nothing.
+      description: >-
+        At most 2 MiB, WebP or JPEG matching the Content-Type header, 20 a file (409 too-many-photos). It counts towards
+        the photo budget (409 storage-budget) but stays as long as its file, not the period of photos of work. A demo
+        installation answers 403 demo-disabled; one without file storage 503.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: Stored. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeDamagePhoto
+      summary: Remove a photo (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /maintained-appliances:
     get:
       operationId: listMaintainedAppliances
@@ -10244,7 +11008,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, workerItems, officeMail, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -10333,6 +11097,8 @@ paths:
                 chainCheck: { type: boolean }
                 maintenanceRegister: { type: boolean }
                 energyEvidence: { type: boolean }
+                workerItems: { type: boolean }
+                officeMail: { type: boolean }
                 sickPaySize: { type: [string, 'null'], enum: [below-20, 20-or-more, null] }
                 sickPaySizeOn: { type: [string, 'null'], format: date }
                 sickPayOffice: { type: [string, 'null'], maxLength: 120 }
@@ -14322,6 +15088,170 @@ components:
           required: [recordedAt]
           properties:
             recordedAt: { type: string, format: date-time }
+    CompanyPaperFields:
+      type: object
+      description: Days are typed by the office; Flie knows no term. replacesId names the paper this one renews, which is then not reminded of any more.
+      required: [kind, name]
+      properties:
+        kind: { type: string, enum: [insurance, lease, recognition, contract, permit, other] }
+        name: { type: string, maxLength: 100 }
+        otherParty: { type: [string, 'null'], maxLength: 100 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        startsOn: { type: [string, 'null'], format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        noticeBy: { type: [string, 'null'], format: date }
+        keptAt: { type: [string, 'null'], maxLength: 100 }
+        sentTo: { type: [string, 'null'], maxLength: 160 }
+        sentOn: { type: [string, 'null'], format: date, description: Not after today. }
+        closedOn: { type: [string, 'null'], format: date, description: Not after today. }
+        replacesId: { type: [string, 'null'], format: uuid }
+    CompanyPaper:
+      allOf:
+        - $ref: '#/components/schemas/CompanyPaperFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    OfficeTaskFields:
+      type: object
+      description: dueMonth and dueDay go together; both null means no day.
+      required: [name, firstYear]
+      properties:
+        name: { type: string, maxLength: 100 }
+        dueMonth: { type: [integer, 'null'], minimum: 1, maximum: 12 }
+        dueDay: { type: [integer, 'null'], minimum: 1, maximum: 31 }
+        firstYear: { type: integer, minimum: 2020, maximum: 2100 }
+        lastYear: { type: [integer, 'null'], minimum: 2020, maximum: 2100 }
+    OfficeTask:
+      allOf:
+        - $ref: '#/components/schemas/OfficeTaskFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    OfficeTickFields:
+      type: object
+      description: Exactly one of line and taskId. One tick per line and year (409 already-recorded). proof says where the proof is kept, never the proof itself.
+      required: [year, outcome, doneOn]
+      properties:
+        year: { type: integer, minimum: 2020, maximum: 2100 }
+        line:
+          {
+            type: [string, 'null'],
+            enum: [replacement-days, training-plan, action-plan, prevention-report, null],
+          }
+        taskId: { type: [string, 'null'], format: uuid }
+        outcome: { type: string, enum: [done, not-needed] }
+        doneOn: { type: string, format: date, description: Not after today. }
+        proof: { type: [string, 'null'], maxLength: 160 }
+    OfficeTick:
+      allOf:
+        - $ref: '#/components/schemas/OfficeTickFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    ToolFields:
+      type: object
+      description: At a site, in a vehicle or neither, never with a person. The hire facts belong to a hired or leased one (422 not-allowed).
+      required: [kind, name, ownership, conformity]
+      properties:
+        kind: { type: string, enum: [machine, tool, scaffold, container, other] }
+        name: { type: string, maxLength: 80 }
+        identifier: { type: [string, 'null'], maxLength: 40 }
+        ownership: { type: string, enum: [own, hired, leased] }
+        owner: { type: [string, 'null'], maxLength: 80 }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        vehicleId: { type: [string, 'null'], format: uuid }
+        placedOn: { type: [string, 'null'], format: date, description: Not after today. }
+        hiredOn: { type: [string, 'null'], format: date }
+        hireEndsOn: { type: [string, 'null'], format: date }
+        dayCostCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000 }
+        goneOn: { type: [string, 'null'], format: date, description: Not after today. }
+        conformity: { type: string, enum: ['yes', 'no', unknown] }
+        conformityPlace: { type: [string, 'null'], maxLength: 100 }
+        nextInspectionOn: { type: [string, 'null'], format: date }
+    Tool:
+      allOf:
+        - $ref: '#/components/schemas/ToolFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    WorkerItemFields:
+      type: object
+      description: Personal data, only while the company choice workerItems is on.
+      required: [workerId, kind, name, quantity, givenOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        kind: { type: string, enum: [protective, clothing, key, phone, tool, badge, other] }
+        name: { type: string, maxLength: 80 }
+        identifier: { type: [string, 'null'], maxLength: 40 }
+        quantity: { type: integer, minimum: 1, maximum: 999 }
+        givenOn: { type: string, format: date, description: Not after today. }
+        returnedOn: { type: [string, 'null'], format: date, description: Not after today. }
+    WorkerItem:
+      allOf:
+        - $ref: '#/components/schemas/WorkerItemFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    DamageFileFields:
+      type: object
+      description: Suspects and health do not belong here and have no field. Flie knows no term of a policy.
+      required: [kind, happenedOn, place, description]
+      properties:
+        kind: { type: string, enum: [damage, theft, vandalism, weather, other] }
+        happenedOn: { type: string, format: date, description: Not after today. }
+        happenedAt: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        place: { type: string, maxLength: 160 }
+        description: { type: string, maxLength: 1500 }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        vehicleId: { type: [string, 'null'], format: uuid }
+        toolId: { type: [string, 'null'], format: uuid }
+        paperId: { type: [string, 'null'], format: uuid }
+        policeReference: { type: [string, 'null'], maxLength: 60 }
+        claimNumber: { type: [string, 'null'], maxLength: 60 }
+        reportBy: { type: [string, 'null'], format: date }
+        reportedOn: { type: [string, 'null'], format: date, description: Not after today. }
+        answerBy: { type: [string, 'null'], format: date }
+        estimatedCents: { type: [integer, 'null'], minimum: 0, maximum: 10000000000 }
+        ownShareCents: { type: [integer, 'null'], minimum: 0, maximum: 10000000000 }
+        paidCents: { type: [integer, 'null'], minimum: 0, maximum: 10000000000 }
+        closedOn: { type: [string, 'null'], format: date, description: Not after today. }
+    DamageFile:
+      allOf:
+        - $ref: '#/components/schemas/DamageFileFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    VehicleLoadFields:
+      type: object
+      description: amountThousandths is what one package holds. Flie compares nothing with a limit and claims no exemption.
+      required: [vehicleId, productId, packages, amountThousandths, unit, countedOn]
+      properties:
+        vehicleId: { type: string, format: uuid }
+        productId: { type: string, format: uuid }
+        packages: { type: integer, minimum: 1, maximum: 9999 }
+        amountThousandths: { type: integer, minimum: 1, maximum: 100000000 }
+        unit: { type: string, enum: [l, kg] }
+        countedOn: { type: string, format: date, description: Not after today. }
+    VehicleLoad:
+      allOf:
+        - $ref: '#/components/schemas/VehicleLoadFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
     ApplianceFields:
       type: object
       description: >-
@@ -14469,6 +15399,10 @@ components:
           type: string
           enum: ['yes', 'no', unknown]
           description: What a person read on the label or the sheet; Flie derives it from nothing.
+        transportLine:
+          type: [string, 'null']
+          maxLength: 160
+          description: What section 14 of the sheet says about transport, as a person copied it (BC78).
     HazardousProduct:
       allOf:
         - $ref: '#/components/schemas/HazardousProductFields'
@@ -15206,6 +16140,8 @@ components:
           asbestosCheck,
           maintenanceRegister,
           energyEvidence,
+          workerItems,
+          officeMail,
           sickPaySize,
           sickPaySizeOn,
           sickPayOffice,
@@ -15456,6 +16392,16 @@ components:
           description: >-
             Whether the company keeps the boilers, heat pumps and cooling it has in service in Flie (BC57, ADR 0116).
             False by default; switching it off hides the register and deletes nothing.
+        workerItems:
+          type: boolean
+          description: >-
+            Whether the company records what it handed to each worker (BC72, ADR 0138). False by default: none is
+            listed, added or changed; what was recorded stays.
+        officeMail:
+          type: boolean
+          description: >-
+            Whether one e-mail a week tells the company's own mailbox how many papers, yearly tasks, tools and damage
+            files ask for a look (BC67, ADR 0137), as counts only. False by default.
         energyEvidence:
           type: boolean
           description: >-
@@ -15536,6 +16482,8 @@ components:
               privacyLog,
               maintenanceRegister,
               energyEvidence,
+              workerItems,
+              officeMail,
               sickPay,
               partTime,
               teamWork,
@@ -15562,6 +16510,8 @@ components:
             privacyLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             maintenanceRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
             energyEvidence: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workerItems: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            officeMail: { $ref: '#/components/schemas/CompanyChoiceChange' }
             sickPay: { $ref: '#/components/schemas/CompanyChoiceChange' }
             partTime: { $ref: '#/components/schemas/CompanyChoiceChange' }
             teamWork: { $ref: '#/components/schemas/CompanyChoiceChange' }

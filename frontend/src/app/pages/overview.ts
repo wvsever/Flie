@@ -24,6 +24,7 @@ import { TenderReminder } from './tender-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
 import { VehicleLetterReminder } from './vehicle-letter-reminder';
+import { OfficeReminder } from './office-reminder';
 import { VehiclePaperReminder } from './vehicle-paper-reminder';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
@@ -41,6 +42,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     RouterLink,
     SitePermitReminder,
     VehicleLetterReminder,
+    OfficeReminder,
     VehiclePaperReminder,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -180,6 +182,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <flie-site-permit-reminder />
         <flie-vehicle-paper-reminder />
         <flie-vehicle-letter-reminder />
+        <flie-office-reminder />
         <flie-recognition-reminder />
         <flie-installer-notices-reminder />
         <flie-tender-reminder />
