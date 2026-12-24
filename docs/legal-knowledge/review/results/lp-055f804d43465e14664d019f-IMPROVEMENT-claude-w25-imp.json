@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-055f804d43465e14664d019f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "startedAt": "2026-12-24T09:36:56Z",
+  "completedAt": "2026-12-24T09:47:24Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    }
+  ],
+  "assigned": [
+    "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+    "lk-d6c12e1c-9674-46c8-829e-599379e9cec3"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+      "inputSha256": "37f85fca350ae4d08e2db0719d4107f4d011f98a0134e3f6bf81f42bcd763306",
+      "outputSha256": "973086a9929ffdb30164ca922d08228d44a2a2446869db2373ec67059bd4bdfb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] The new art. 2.5.2.3.4, third paragraph (Codex consolidation of 13 December 2026, version from 11 December 2026) requires that, where an alert threshold is exceeded or forecast, the emergency measures of the short-term action plans of art. 2.5.2.4.2 are carried out without undue delay; this link to execution is not mentioned. For ozone, annex 2.5.3.1 section 4 A adds that for art. 2.5.2.4.2 an exceedance is measured or forecast over three consecutive hours.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally add a limitation pointing to art. 2.5.2.3.4, third paragraph, and the ozone three-hour rule; no change to the claims needed.",
+          "resolutionNote": "Verified in the archived decree of 1 October 2026: art. 16 replaces art. 2.5.2.3.4, whose third paragraph reads 'worden de noodmaatregelen, als dat toepasselijk is, die zijn vermeld in de kortetermijnactieplannen, vermeld in artikel 2.5.2.4.2, uitgevoerd zonder onnodige vertraging' (passage p-36dbc07950e690083be5c090, quoted as e13 and added as a timing entry with e11, in force 11 December 2026); annex 2.5.3.1, afdeling 4, A reads 'Meting gedurende 1 uur voor ozon. Voor de toepassing van artikel 2.5.2.4.2 wordt gedurende drie opeenvolgende uren een overschrijding van de drempelwaarde gemeten of voorspeld.' (passage p-ab77e3acc6ab7d98fb1a54c2, quoted as e14 and added to the trigger condition). The cross-reference 'afdeling 4, 1°' in the third paragraph is quoted as written and noted in a limitation.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e11",
+            "p-36dbc07950e690083be5c090",
+            "p-ab77e3acc6ab7d98fb1a54c2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b notes] Small simplification: under art. 2.5.2.1.3 the VMM proposes plans to the minister, who submits them to the Government that adopts them; the limitation said only that the VMM proposes and the Government adopts.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-110626bfcf463d37c64188e0 (new art. 2.5.2.1.3): 1°, h) 'het voorstellen aan de Vlaamse minister van kortetermijnactieplannen', 3°, a) the minister submits ('voorleggen') short-term action plans to the Flemish Government, 4°, a) the Government adopts ('vaststellen') them. The limitation now states the three steps.",
+          "resolutionEvidence": ["p-110626bfcf463d37c64188e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36dbc07950e690083be5c090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77e3acc6ab7d98fb1a54c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110626bfcf463d37c64188e0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "roles of VMM, minister and Government"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 1 October 2026 (numac 2026008291); only the Codex copy is archived",
+        "Any adopted Flemish short-term action plan (none archived)"
+      ],
+      "notes": "Added the execution duty of art. 2.5.2.3.4, third paragraph (timing, e13) and the ozone three-hour rule of annex 2.5.3.1, afdeling 4, A (condition, e14); stated the art. 2.5.2.1.3 roles precisely. Claims otherwise unchanged.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+      "inputSha256": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34",
+      "outputSha256": "f48f53d8d3b47d24103396af5242237bcad1add762d507c0fca40cfbf6e30830",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e10"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three separately numbered title exceptions of rubric 2 with different triggers (1: mechanical treatment at the place of production before collection; 2: temporary storage and sorting at the place of production, with the external-locations rule; 3: storage and sorting at one operating seat of waste from several seats, with its own carve-outs for processors, collectors, dealers, brokers and animal by-products), and files the parallel cases 1 and 3 under 'exceptions' to exception 2, although they widen rather than limit it, so the structured Boolean logic is wrong for a reader of the exceptions array.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as SPLIT history and create three successors: (a) title exception 1 (e1, e2, e3); (b) title exception 2 with the rule that a producer working at external locations has its operating seat or head office as place of production (e1, e2, e4, e5); (c) title exception 3 with its carve-outs for waste processors, collectors, dealers and brokers and for animal by-products of processors of animal by-products (e1, e2, e6, e7, e10), each with the condition 'unless the annex provides otherwise' and the organised regular removal condition.",
+          "resolutionNote": "Verified in passage p-450bcef7eaa7ec2123293f4e (annex 1, rubrics 1 to 2.3.4.1, version 1553161 from 3 November 2026): the rubric 2 title exceptions are separately numbered items '1. het demonteren, klieven, knippen, persen of zagen ...' (e3), '2. de voorlopige opslag en het sorteren van afvalstoffen op hun plaats van productie ...' with the external-location sentence 'voor toepassing van deze bepaling' (e4, e5) and '3. de voorlopige opslag en het sorteren, op een exploitatiezetel, ...' (e6) followed, within item 3, by 'Deze uitzondering geldt evenwel niet ...' (e7) and 'Deze uitzondering geldt ook niet ...' (e10); the common chapeau (e2) applies to all. Split into lk-c0f5a1e9-08ae-4acd-bb5e-870239f3f739 (title exception 1; e1, e2, e3), lk-47cfa132-54e2-4510-8a22-6715b4219c8b (title exception 2 with the external-location rule; e1, e2, e4, e5) and lk-dcdaabfd-a186-4f24-8838-e01288f25b68 (title exception 3 with both carve-outs as its exceptions; e1, e2, e6, e7, e10); each keeps 'unless the annex provides otherwise' and the organised-regular-removal condition, and carries SPLIT_FROM. The original is SPLIT with successorIds and keeps its text, evidence and history. The reviewers agree; the order of the three successors follows the text's numbering.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e10",
+            "p-450bcef7eaa7ec2123293f4e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "[Opus claude-w25-rev-a f2] 'The operating-seat exception' is ambiguous: e7 ('Deze uitzondering geldt evenwel niet...') belongs to exception 3 (storage at one operating seat of waste from several seats), not to the operating-seat rule for producers working at external locations in exception 2.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name it 'exception 3 (storage at one operating seat of waste from several operating seats)'.",
+          "resolutionNote": "Verified: e7 ('Deze uitzondering geldt evenwel niet ...') and e10 follow item 3 and qualify title exception 3 only. In the successors the carve-outs are stated as exceptions of lk-dcdaabfd-a186-4f24-8838-e01288f25b68 ('This exception ...'), and lk-47cfa132-54e2-4510-8a22-6715b4219c8b says that they are placed in exception 3; the original, kept as history, has a dated limitation saying that its 'operating-seat exception' means title exception 3.",
+          "resolutionEvidence": ["e6", "e7", "e10", "p-450bcef7eaa7ec2123293f4e"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e10"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three parallel, independently amendable title exceptions of rubric 2 with different triggers (1: mechanical treatment at the place of production before collection; 2: temporary storage and sorting at the place of production, with the external-location rule; 3: storage and sorting at one operating seat of business waste from several seats of the same person) and puts exceptions 1 and 3 in the exceptions array of exception 2 although they are not exceptions to it; the carve-outs for waste processors, collectors, dealers and brokers and for processors of animal by-products ('Deze uitzondering geldt evenwel niet ...', within item 3) qualify exception 3 only.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as SPLIT history and create three successors: (a) exception 2 with the rule that a producer working at external locations (such as a contractor) treats its operating seat or head office as the place of production; (b) exception 1, mechanical dismantling, cutting, pressing or sawing at the place of production before collection; (c) exception 3 with its two carve-outs (waste processors, collectors, dealers, brokers; processors of animal by-products, with the counter-rule for collectors, dealers and brokers of animal by-products). Each keeps the 'unless otherwise provided in this annex' and 'organised regular removal' conditions and the original evidence IDs.",
+          "resolutionNote": "Verified in passage p-450bcef7eaa7ec2123293f4e (annex 1, rubrics 1 to 2.3.4.1, version 1553161 from 3 November 2026): the rubric 2 title exceptions are separately numbered items '1. het demonteren, klieven, knippen, persen of zagen ...' (e3), '2. de voorlopige opslag en het sorteren van afvalstoffen op hun plaats van productie ...' with the external-location sentence 'voor toepassing van deze bepaling' (e4, e5) and '3. de voorlopige opslag en het sorteren, op een exploitatiezetel, ...' (e6) followed, within item 3, by 'Deze uitzondering geldt evenwel niet ...' (e7) and 'Deze uitzondering geldt ook niet ...' (e10); the common chapeau (e2) applies to all. Split into lk-c0f5a1e9-08ae-4acd-bb5e-870239f3f739 (title exception 1; e1, e2, e3), lk-47cfa132-54e2-4510-8a22-6715b4219c8b (title exception 2 with the external-location rule; e1, e2, e4, e5) and lk-dcdaabfd-a186-4f24-8838-e01288f25b68 (title exception 3 with both carve-outs as its exceptions; e1, e2, e6, e7, e10); each keeps 'unless the annex provides otherwise' and the organised-regular-removal condition, and carries SPLIT_FROM. The original is SPLIT with successorIds and keeps its text, evidence and history. The reviewers agree; the order of the three successors follows the text's numbering.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e10",
+            "p-450bcef7eaa7ec2123293f4e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree setting the annex 1 version of 3 November 2026 (only the Codex consolidation is archived)"
+      ],
+      "notes": "Compound record of three parallel rubric 2 title exceptions split into three atomic successors; the original keeps its text and history. Five ACTIVE records keep a DEPENDS_ON edge to the original (graph warning DEPENDENCY_ON_INACTIVE, not edited: unassigned).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-c0f5a1e9-08ae-4acd-bb5e-870239f3f739",
+        "lk-47cfa132-54e2-4510-8a22-6715b4219c8b",
+        "lk-dcdaabfd-a186-4f24-8838-e01288f25b68"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 96,
+      "detail": "exit 0; 9466 propositions (worktree at main 752622393c79 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9466 records, 3572 edges: 0 error(s), 35 warning(s), 0 dependency cycle(s), 35 unresolved dependenc(ies); register {'errors': 0, 'warnings': 0}; the only warnings naming a changed record are DEPENDENCY_ON_INACTIVE on unassigned records that DEPENDS_ON the split original"
+    },
+    {
+      "command": "validate.proposition fr-59e0d451-de07-45f1-a575-0a5dd3820b81 and validate.history fr-57af6d73-73cf-4fc4-90d5-2ff29b1a611b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main 20ee02a0698d (expectedDigests matched, 0 errors, only INFO DIFFERS_FROM_MAIN/NEW_RECORD); history requires an IMPROVEMENT chain from the two starting digests; 3 new successor records"
+    }
+  ],
+  "notes": "lk-d6c12e1c split into three successors (title exceptions 1, 2 and 3 of rubric 2); lk-2093728b corrected for the reviewer's MINOR coverage point. Records with a DEPENDS_ON edge to the split original (unassigned, not edited): lk-061d26a7-f566-4256-8da1-4f08c1e81c6a, lk-1092ff93-de3f-4628-9dae-57cba45d6352, lk-6920ef08-db52-4e52-8b30-ff63560f004e, lk-6dacfecb-7b9b-45d6-9995-9f88e62f2967, lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a."
+}
