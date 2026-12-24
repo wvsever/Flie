@@ -1,0 +1,951 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-775a0802-d0ab-4dab-a32c-76a8a5b96902",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1496,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-18493bb1370811e8a3187a79",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "02ea781060a160ec0b2bf41bf8e1c1491d13f4c7",
+      "startedAt": "2026-12-24T05:24:57Z",
+      "completedAt": "2026-12-24T05:38:11Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+          "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+          "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-architect-amendment-decree-2026-07-10",
+          "sourceSha256": "e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+          "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+          "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+        },
+        {
+          "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+          "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43"
+        }
+      ],
+      "assigned": [
+        "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+        "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+        "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+        "lk-db736c56-3905-4760-ae71-413eda225edd"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9235 propositions, worktree at main a8baa6d61782 with the four corrections (records and cited sources unchanged on main 02ea781060a1)"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9235 records, 3313 edges, 0 errors, 0 dependency cycles, 32 warnings (unchanged; none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-3e537f53-1d07-4150-8beb-f56e5b4d350b and validate.history fr-47df0302-f9ad-473a-9ddc-c3a70b1c750b",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 4 records at main 02ea781060a1, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-18493bb1370811e8a3187a79, fence 1496 (scope improvement:lp-f65e1615d0b11a456402e6d7). Findings handled: FINAL_REVIEW claude-w25-rev-a and claude-w25-rev-b of lp-f65e1615d0b11a456402e6d7; both MAJOR findings and all three MINOR findings on the four IMPROVE records resolved, none dismissed. No split or merge. lk-e5e86b49 (EXCLUDED, SPLIT history) and lk-5eeea191 (NO_EDIT) not edited.",
+      "items": [
+        {
+          "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+          "inputSha256": "f7b313f3f4617e7039a87a7c0ad173de5a6b5d17074ddb1bbe6dc36114bdfe0a",
+          "outputSha256": "39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "id": "f1",
+              "evidenceIds": [
+                "e5",
+                "e8"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f1] The first limitation says it was not verified whether the quoted text is the one in force on 9 December 2026. The archived Codex consolidation shows art. 13.2 only in its version from 24 August 2024 without an end date (with the same wording as the Justel text), and the Justel text, updated to 26 November 2026, carries no later footnote on art. 13.2; the 2026-02-06 and 2026-07-10 amending decrees archived locally do not amend art. 13.2 or art. 1.6.",
+              "proposedCorrection": "State that the Codex version from 24 August 2024 without an end date and the Justel text updated to 26 November 2026 show this wording, with no later amendment of art. 13.2 found in the archived amending decrees; keep that the Official Gazette texts were not read.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Verified: the archived Codex consolidation lists art. 13.2 only as '13.2. (24/08/2024 - ...)' and its first paragraph has the same wording as the Justel text (bracket markers aside); the Justel footnotes of art. 13.2 end with (5) BVR 2024-06-07/26, in force 24-08-2024, and the Justel list of amending acts gives the decrees of 16-10-2026 (art. 12/1.6), 10-07-2026 (arts. 2.1 and 3.1) and 06-02-2026 (arts. 1.1 to 12/1.5) without art. 13.2. The archived amending decrees of 6 February 2026 and 10 July 2026 do not amend art. 13.2 or 1.6, and the archived decree of 16 October 2026 (chapter 7, art. 34) only inserts art. 12/1.6. Limitation 0 now states this and keeps that the Gazette texts were not read.",
+              "resolutionEvidence": [
+                "p-19f86fb107ea7c7278daba5d",
+                "p-0887e8391b47c67ebce7d3c6",
+                "p-d9939fc293e447dd3ba1e66c",
+                "p-4f33ac842f40692cd6bb8cfe"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-19f86fb107ea7c7278daba5d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0887e8391b47c67ebce7d3c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d9939fc293e447dd3ba1e66c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-413f6dff82de3eb96e2d2524",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f33ac842f40692cd6bb8cfe",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of art. 13.2 and its amending decrees: not read; the archived Justel and Codex consolidations and the archived 2026 amending decrees were used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: currency note of limitation 0 updated; no claim changed."
+        },
+        {
+          "propositionId": "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+          "inputSha256": "495aed3fa04f203ebc320411630b6d495b47fde829ce616ab860e2ae706063a6",
+          "outputSha256": "1a1697588a6c0ec1f3ecadbe8ba8b487d75621cb3c049f6f9c7e2f91c85f1dd1",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "id": "f1",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] The actor says the timetable rule applies 'whatever the type of discharge (permanent, temporary, emergency or dewatering)'. Art. 10 is in chapter 3 of the decree, 'Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen' (Codex table of contents); emergency discharges have their own chapter 4 (arts. 13-21) with their own type contract (art. 18), and art. 14 lets an emergency-discharge contract be concluded up to ninety days after the emergency discharge ended, so a timetable drawn up before the discharge cannot apply to them. The record extends the rule to emergency-discharge contracts that the text does not cover.",
+              "proposedCorrection": "Limit the actor (and title if needed) to nv Aquafin and the operator concluding a sanitation contract under chapter 3 of the decree, i.e. for a permanent discharge, a temporary discharge or dewatering; add a limitation that emergency-discharge contracts (chapter 4, arts. 13-21; art. 14: contract up to 90 days after the end of the emergency discharge) are not covered by art. 10, citing p-9ae8d9c6bae4f9e1e1ec266f and p-6e12565affd7b1d05a268dc0 and the chapter 3 heading.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; claude-w25-rev-b passed this digest without addressing the point, and the text supports rev-a. Art. 10 stands in chapter 3 of the decree ('Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen', arts. 5 to 12 in the archived Codex table of contents); emergency-discharge contracts are in chapter 4 ('Saneringscontracten voor noodlozingen', arts. 13 to 21), with a separate type contract (art. 18: 'Er is een typecontract beschikbaar voor noodlozingen.') and conclusion up to ninety days after the end of the emergency discharge (art. 14). The title and actor now name chapter 3 contracts only (permanent discharge, temporary discharge, dewatering) and a new limitation records that emergency-discharge contracts are not covered.",
+              "resolutionEvidence": [
+                "p-eafafcd57f1d64287f5463ef",
+                "p-9ae8d9c6bae4f9e1e1ec266f",
+                "p-6e12565affd7b1d05a268dc0",
+                "p-022a43be5b3b959dfcef0457"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eafafcd57f1d64287f5463ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ae8d9c6bae4f9e1e1ec266f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e12565affd7b1d05a268dc0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-022a43be5b3b959dfcef0457",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-95666e9fc9634b467beaf73c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic text of the decree of 21 February 2014: not read; the archived Codex consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: scope limited to chapter 3 contracts."
+        },
+        {
+          "propositionId": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+          "inputSha256": "89925910fcbff69defcb4b1418d7752a17a3370bbc0d3370730cad2b65a48b2f",
+          "outputSha256": "17f594ccbb98c56e788c6de9dcc2db6031c9a7f66ab5ea52bc9eff428b1140a7",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "id": "f1",
+              "evidenceIds": [
+                "e3"
+              ],
+              "missingSource": "flemish-sewage-plant-discharge-decree-2014 art. 33 (p-79642991730e931e857f2d18)",
+              "explanation": "[Opus claude-w25-rev-a f1] The appeal derogation states that the operator signs the proposal confirmed or adjusted on appeal within 28 days, and the limitations say that art. 25, second paragraph, does not say from when those 28 days run, that the record does not choose a starting point and that the appeal procedure beyond art. 29, first paragraph, was not assessed. Art. 33 of the same decree (Codex version 1380034 from 1 January 2019, no end date), in the appeal chapter 6, settles this: within 28 days after receiving the minister's decision (art. 32) nv Aquafin signs the reasoned contract proposal that accords with the decision and submits it to the operator; at the latest 28 days after receiving that proposal the operator signs it and submits the signed sanitation contract to Aquafin by notification, on pain of nullity; Aquafin sends a copy to the VMM within 14 days, and if Aquafin misses its own 28 days it compensates the operator's extra costs. A deadline record that leaves the starting point of the appeal-case deadline open while the linked provision fixes it is materially incomplete.",
+              "proposedCorrection": "Cite art. 33, first and second paragraphs (p-79642991730e931e857f2d18), in the appeal exception: after the minister's appeal decision Aquafin signs the proposal in line with the decision within 28 days of receiving the decision and submits it to the operator, who signs and submits it to Aquafin by notification at the latest 28 days after receiving it, on pain of nullity. Remove the limitation that the starting point is not stated, and mention that arts. 28 and 30-32 govern the appeal (lodged with the minister, filed with the VMM).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted (both reviewers agree and the text supports them). Art. 33 (Codex version 1380034 from 1 January 2019, no end date) reads: 'Binnen achtentwintig dagen na de ontvangst van de beslissing van de minister, vermeld in artikel 32, ondertekent de nv Aquafin het gemotiveerde contractvoorstel, dat in overeenstemming is met de beslissing van de minister, en legt het voor aan de exploitant.' and 'Uiterlijk achtentwintig dagen na de ontvangst van het contractvoorstel, vermeld in het eerste lid, ondertekent de exploitant het contractvoorstel en legt het ondertekende saneringscontract voor aan de nv Aquafin via een kennisgeving, op straffe van nietigheid.' Added these as e10 and e11, art. 28 (appeal to the minister) as e12 and art. 32, second paragraph (minister communicates the decision within 14 days) as e13, to the appeal exception, a new appeal-case timing item and the quantities; title and version list updated; the limitation that no starting point is stated was replaced, and the VMM copy and art. 33, third to fifth paragraphs, cost rules are named as not assessed.",
+              "resolutionEvidence": [
+                "p-79642991730e931e857f2d18",
+                "p-e6a07380db50180000467241",
+                "p-487bdff6dc56cdae14c76092",
+                "p-2329699ea5fd59e361793797"
+              ]
+            },
+            {
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "id": "f2",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f1] The record says that art. 25, second paragraph, does not say from when the 28 days for signing the proposal confirmed or adjusted on appeal run, that it chooses no starting point and that the appeal procedure beyond art. 29, first paragraph, was not assessed. The same decree settles this: art. 33 (Codex version 1380034 from 1 January 2019, no end date, p-79642991730e931e857f2d18) provides that within 28 days after receipt of the minister's decision on the appeal (art. 32) nv Aquafin signs the reasoned contract proposal that conforms to that decision and submits it to the operator, and that the operator signs that proposal at the latest 28 days after receiving it and submits the signed sanitation contract to Aquafin by notification, on pain of nullity (art. 33, first and second paragraphs; the third to fifth paragraphs set Aquafin's extra-cost compensation if it misses its own 28 days). The appeal branch of this nullity deadline is therefore left open although binding text in the same instrument fixes its trigger.",
+              "proposedCorrection": "Add art. 33, first and second paragraphs (version from 1 January 2019), as evidence for the appeal branch: the 28 days for the operator run from receipt of the proposal Aquafin signs and submits within 28 days after receiving the minister's appeal decision, and the signed contract is submitted by notification on pain of nullity; replace the limitation that no starting point is stated, and list art. 33 among the 2019 versions.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted (both reviewers agree and the text supports them). Art. 33 (Codex version 1380034 from 1 January 2019, no end date) reads: 'Binnen achtentwintig dagen na de ontvangst van de beslissing van de minister, vermeld in artikel 32, ondertekent de nv Aquafin het gemotiveerde contractvoorstel, dat in overeenstemming is met de beslissing van de minister, en legt het voor aan de exploitant.' and 'Uiterlijk achtentwintig dagen na de ontvangst van het contractvoorstel, vermeld in het eerste lid, ondertekent de exploitant het contractvoorstel en legt het ondertekende saneringscontract voor aan de nv Aquafin via een kennisgeving, op straffe van nietigheid.' Added these as e10 and e11, art. 28 (appeal to the minister) as e12 and art. 32, second paragraph (minister communicates the decision within 14 days) as e13, to the appeal exception, a new appeal-case timing item and the quantities; title and version list updated; the limitation that no starting point is stated was replaced, and the VMM copy and art. 33, third to fifth paragraphs, cost rules are named as not assessed.",
+              "resolutionEvidence": [
+                "p-79642991730e931e857f2d18",
+                "p-e6a07380db50180000467241",
+                "p-487bdff6dc56cdae14c76092",
+                "p-2329699ea5fd59e361793797"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2329699ea5fd59e361793797",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-79642991730e931e857f2d18",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e6a07380db50180000467241",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-487bdff6dc56cdae14c76092",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9be97cacc692c948a4775e23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ee8901224f57ad2248b262d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bf86df9e30137c79dad65803",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5acd2f6eded469442d4994c6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic text of the decree of 21 February 2014 and its 2019 amendment: not read; the archived Codex consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: appeal-case starting point added from art. 33."
+        },
+        {
+          "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+          "inputSha256": "1122652b318e43fc28a9c61d66592a1153e923b19dce35e4845d92fb3dfea0a4",
+          "outputSha256": "929e10eebedac173bf9d42f76de19f231cc287ec9b2fc7056aac81ed3c6ee56f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "id": "f1",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 10 is in chapter 3 (sanitation contracts for permanent and temporary discharges and dewatering); the actor 'operator of a discharge under a sanitation contract ..., including dewatering' does not say that emergency-discharge contracts (chapter 4) are outside art. 10.",
+              "proposedCorrection": "State in the actor or a limitation that art. 10 applies to chapter 3 contracts (permanent, temporary discharge, dewatering), not to emergency-discharge contracts of chapter 4.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 10 stands in chapter 3 of the decree ('Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen', arts. 5 to 12 in the archived Codex table of contents); emergency-discharge contracts are in chapter 4 ('Saneringscontracten voor noodlozingen', arts. 13 to 21), with a separate type contract (art. 18: 'Er is een typecontract beschikbaar voor noodlozingen.') and conclusion up to ninety days after the end of the emergency discharge (art. 14). The actor now names chapter 3 contracts only and a new limitation records that emergency-discharge contracts are not covered.",
+              "resolutionEvidence": [
+                "p-eafafcd57f1d64287f5463ef",
+                "p-9ae8d9c6bae4f9e1e1ec266f",
+                "p-6e12565affd7b1d05a268dc0"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "id": "f2",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f1] The action states, besides the art. 10, third paragraph, nullity rule, the separate art. 7, 5°, contract-content requirement for contracts with specific investment measures. That is an independently amendable rule with its own trigger; it already appears correctly as context in the second limitation.",
+              "proposedCorrection": "Keep the action to the art. 10, third paragraph, consequence (void by law if the discharge starts without a valid timetable; the termination fee remains due) and leave art. 7, 5°, only in the limitation.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The action now states only the art. 10, third paragraph, consequence ('Het saneringscontract is van rechtswege nietig als de lozing aangevat wordt zonder een geldig tijdschema. In elk geval blijft de verbrekingsvergoeding verschuldigd.'). The art. 7, 5°, contract-content rule stays as context in limitation 1, which now quotes its two sentences from p-8c09f0add4ebabaaf3d0438d; the evidence items e3 and e4, which only supported the removed action sentence, were removed because the validator requires every evidence item to support a claim.",
+              "resolutionEvidence": [
+                "p-eafafcd57f1d64287f5463ef",
+                "p-8c09f0add4ebabaaf3d0438d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eafafcd57f1d64287f5463ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c09f0add4ebabaaf3d0438d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ae8d9c6bae4f9e1e1ec266f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e12565affd7b1d05a268dc0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic text of the decree of 21 February 2014: not read; the archived Codex consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: actor limited to chapter 3 contracts; art. 7, 5°, moved out of the action."
+        }
+      ]
+    },
+    "propositions": {
+      "lk-074fa834-efef-4f51-ada5-749c9b279c7e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+        "kind": "exception",
+        "title": "Permit-free acts decree art. 13.2, first paragraph (Justel text updated to 26 November 2026): no environmental permit for urban-development acts is needed for the complete demolition of free-standing structures or constructions if all four requirements are met: they are not small elements of value for the living environment or local identity (fountains, wayside chapels, enclosure walls, bake houses, ice cellars and the like); not buildings or constructions in the established inventory of architectural heritage or in areas designated on the regional plans or in comparable urban-development prescriptions as of cultural, historical or aesthetic value; not the demolition of non-residential buildings with a total building volume greater than 1,000 m³ or of mainly residential buildings greater than 5,000 m³, single-family houses being excepted from this volume limit only; and not demolition in the context of infrastructure works with a volume greater than 250 m³",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+            "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+            "passageId": "p-0887e8391b47c67ebce7d3c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "is niet nodig voor de volledige afbraak van vrijstaande bouwwerken of constructies, op voorwaarde dat aan al de volgende vereisten voldaan is :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+            "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+            "passageId": "p-0887e8391b47c67ebce7d3c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1� het betreft geen kleine elementen en constructies, ge�soleerd of deel uitmakend van een geheel, die van belang zijn voor de kwaliteit van de leefomgeving, een volkskundige, historische of esthetische waarde hebben, als referentie dienen voor de bevolking van een buurt of wijk, of bijdragen tot het gevoel van een plaatselijke bevolking tot een bepaalde plek te behoren, zoals fonteinen, kiosken, pompen, putten, kruisen, calvaries, veldkapellen, standbeelden, wegwijzers, schandpalen, grenspalen, mijlpalen, lantaarnpalen, uurwerken, klokkenspelen, zonnewijzers, hekkens, omheiningsmuren, luifels, graven, herkenningstekens van merkwaardige gebeurtenissen uit het verleden, balies, straatmeubilair, waterkunstwerkjes, bakhuizen, houtskeletbouw, koetshuizen, oranjerie�n, pri�len, ijskelders;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+            "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+            "passageId": "p-0887e8391b47c67ebce7d3c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2� het betreft geen gebouwen of constructies die opgenomen zijn in de inventaris van het bouwkundig erfgoed, [2 vastgesteld]2 met toepassing van artikel [1 4.1.1 van het decreet van 12 juli 2013 betreffende het onroerend erfgoed]1 [5 of die liggen in gebieden die op de gewestplannen of in vergelijkbare stedenbouwkundige voorschriften aangewezen zijn als gebieden met culturele, historische of esthetische waarde]5 ;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+            "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+            "passageId": "p-0887e8391b47c67ebce7d3c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3� [4 het betreft geen afbraak van gebouwen waarvan het totale bouwvolume groter is dan 1000 kubieke meter voor alle niet-residenti�le gebouwen, of groter dan 5000 kubieke meter voor alle in hoofdzaak residenti�le gebouwen, met uitzondering van eengezinswoningen;]4\n[4 4� het betreft geen afbraak in het kader van infrastructuurwerken waarvan het volume groter is dan 250 kubieke meter.]4"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+            "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+            "passageId": "p-0887e8391b47c67ebce7d3c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(4)<BVR 2022-11-25/07, art. 22, 018; Inwerkingtreding : 01-01-2023>\n(5)<BVR 2024-06-07/26, art. 21, 021; Inwerkingtreding : 24-08-2024>"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+            "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+            "passageId": "p-413f6dff82de3eb96e2d2524",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "van toepassing op handelingen, uitgevoerd door [5 , in opdracht van of na goedkeuring of machtiging van]5 de beheerder van de waterloop of gracht, of op stedenbouwkundige handelingen met betrekking tot afbraak, vermeld in hoofdstuk 13]4"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+            "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688",
+            "passageId": "p-0887e8391b47c67ebce7d3c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<BVR 2014-01-17/15, art. 11, 004; Inwerkingtreding : onbepaald >"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+            "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a",
+            "passageId": "p-19f86fb107ea7c7278daba5d",
+            "versionId": "1512654",
+            "versionStart": "2024-08-24",
+            "versionEnd": "",
+            "quote": "2° het betreft geen gebouwen of constructies die opgenomen zijn in de inventaris van het bouwkundig erfgoed, vastgesteld met toepassing van artikel 4.1.1 van het decreet van 12 juli 2013 betreffende het onroerend erfgoed"
+          }
+        ],
+        "actor": {
+          "text": "Demolition contractor and the owner ordering the demolition.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May completely demolish free-standing structures or constructions without an environmental permit for urban-development acts, if all four requirements are met.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Complete demolition (volledige afbraak) of a free-standing (vrijstaand) structure or construction; partial demolition is not covered by this paragraph. All four requirements (the exceptions below) must be met.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Art. 1.6, second paragraph: the decree applies to urban-development acts concerning demolition in chapter 13 also where the acts lie in the watercourse strips that art. 1.6, first paragraph, otherwise excludes.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Not for small elements of value for the living environment or local identity (fountains, kiosks, pumps, crosses, wayside chapels, enclosure walls, bake houses and similar).",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Not for buildings or constructions in the established inventory of architectural heritage, or in areas designated on the regional plans or in comparable urban-development prescriptions as of cultural, historical or aesthetic value.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Not for demolition of non-residential buildings with a total building volume greater than 1,000 m³ or of mainly residential buildings greater than 5,000 m³ (the 5,000 m³ limit does not apply to single-family houses; the other requirements still do), nor for demolition in the context of infrastructure works with a volume greater than 250 m³.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Requirements 3° and 4° in their current wording since 1 January 2023; the exclusion of areas designated on the regional plans or in comparable prescriptions in 2° since 24 August 2024.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "The reference in 2° to art. 4.1.1 of the Immovable Heritage Decree of 12 July 2013 has an undetermined entry into force in the Justel footnote (BVR 2014-01-17/15, art. 11); the Codex version of art. 13.2 from 24 August 2024, without an end date, contains it.",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Greater than 1,000 m³ for non-residential buildings; greater than 5,000 m³ for mainly residential buildings other than single-family houses; greater than 250 m³ for demolition in infrastructure works (the text excludes only volumes greater than these values).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Justel consolidation of the Flemish Government decree of 16 July 2010 on urban-development acts for which no environmental permit is needed (vrijstellingsbesluit, SHA-256 6a35a78a…); its header states text updates up to 26 November 2026. The passages carry no version dates and the extraction replaces the degree sign and accented letters with a replacement character. The archived Codex consolidation (flemish-permit-free-acts-decree-2010-07-16-codex) shows art. 13.2 only in its version from 24 August 2024, without an end date, with the same wording of the first paragraph (p-19f86fb107ea7c7278daba5d, e8); the Justel footnotes of art. 13.2 end with BVR 2024-06-07/26 (in force 24 August 2024), and the Justel list of amending acts names the decrees of 6 February 2026, 10 July 2026 and 16 October 2026 as amending other articles, not art. 13.2 (p-d9939fc293e447dd3ba1e66c). The archived amending decrees of 6 February 2026 (flemish-permit-free-acts-amendment-decree-2026-02-06) and 10 July 2026 (flemish-permit-free-acts-architect-amendment-decree-2026-07-10) do not amend art. 13.2 or art. 1.6, and chapter 7 (art. 34) of the archived decree of 16 October 2026 (flemish-environment-technical-amending-decree-2026-10-16) only inserts art. 12/1.6 in this decree. The Official Gazette texts were not read.",
+          "Whether a building is 'free-standing' (vrijstaand) was not researched. Art. 13.2, first paragraph, was also amended from 1 January 2016 ('vastgesteld') and 23 February 2017 (environmental permit for urban-development acts); those footnotes are in the same passage.",
+          "Justel footnote (1) of art. 13.2 (e7) gives the entry into force of the bracketed reference to art. 4.1.1 of the Immovable Heritage Decree of 12 July 2013 in requirement 2°, inserted by BVR 2014-01-17/15, art. 11, as 'onbepaald' (undetermined). The archived Codex consolidation shows art. 13.2 in its version from 24 August 2024, without an end date, with that reference in the text (e8). The commencement provisions of BVR 2014-01-17/15 were not read; the exact legal basis of the inventory cited in 2° is therefore not verified, while the exclusion of buildings in the established inventory of architectural heritage is not affected in substance.",
+          "A demolition can still require other steps not researched here: asbestos inventory and removal rules, a demolition-waste management plan or tracking (Materials Decree, VLAREMA), a notification of works to the social-security services, archaeology and road-occupation permits. This exemption from the urban-development permit is not a permission under heritage, waste or asbestos rules.",
+          "Art. 1.6, first paragraph, makes the decree inapplicable to acts wholly or partly in the five-metre strip along classified watercourses or their bed, the easement zone along ditches of general interest or a delimited bank zone; its second paragraph (inserted from 1 January 2023, amended from 1 January 2025) makes the decree applicable in derogation to urban-development acts concerning demolition in chapter 13, so this chapter 13 exemption is not excluded in those strips (p-413f6dff82de3eb96e2d2524).",
+          "The general limits of arts. 1.2 to 1.6 apply to every exemption in this decree (other legislation such as heritage and archaeology, conflicting permit conditions, plans and recent subdivision permits, acts needing an EIA, appropriate assessment or mobility study, watercourse strips); see the companion proposition on those articles.",
+          "Demolishing or removing installations or constructions that fall under the decree (art. 13.1) is in lk-157f3d82-019d-4e3e-af49-f944c8683f3c; the demolition of pavements (art. 13.2, second paragraph), with its own condition only, is in lk-0bff45f5-37b0-44f5-9420-81454ef21e62.",
+          "For Flie: whether a job is permit-free depends on facts Flie cannot verify (zoning, whether the building is mainly permitted or deemed permitted, heritage status, distances, plans). Flie may at most record the company's own assessment for a site as unvalidated office data; it must not decide that no permit is needed.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5, which blind Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-8b87a5b6375810d5dfcfca4e) and a GPT-6.2 review (gpt62-lr7c-20261220-1723) found joined three independent exemptions of chapter 13; this record states art. 13.2, first paragraph, with its four requirements. Added the art. 1.6 water-strip derogation for chapter 13 demolitions. Quotations re-checked against the archived Justel text. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the blind Opus INITIAL_REVIEW claude-w25-rev-b of package lp-209c899219fc96b02a949969 (finding f1), recorded the undetermined Justel entry into force of the reference to art. 4.1.1 of the Immovable Heritage Decree in 2° and the Codex version from 24 August 2024 that shows it.",
+          "LR5 improvement 2026-12-24: after the Opus FINAL_REVIEW claude-w25-rev-b of package lp-f65e1615d0b11a456402e6d7 (finding f1, MINOR, CURRENCY), replaced the note that the version in force was not verified with what the archived Codex and Justel texts and amending decrees show.",
+          "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound chapter 13 demolition record: art. 13.2, first paragraph."
+          }
+        ],
+        "review": null
+      },
+      "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+        "kind": "obligation",
+        "title": "Flemish Government decree of 21 February 2014 on discharging industrial waste water onto a public sewage treatment plant, art. 10, first paragraph, first and second sentences, and second paragraph (Codex version from 19 April 2014): a sanitation contract under chapter 3 of the decree (permanent discharge, temporary discharge or dewatering) contains a timetable stating at least the start and end dates of the discharge and, for a temporary discharge, the times at which the waste water may be discharged; the contract states the validity period of the timetable and the procedure for setting a renewed timetable; the timetable is in any case drawn up before the discharge in consultation between nv Aquafin and the operator",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-eafafcd57f1d64287f5463ef",
+            "versionId": "1237948",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Het saneringscontract bevat een tijdschema waarop minstens de begin- en einddatum van de lozing vermeld zijn. In geval van een tijdelijke lozing vermeldt het tijdschema ook de tijdstippen waarop het afvalwater geloosd kan worden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-eafafcd57f1d64287f5463ef",
+            "versionId": "1237948",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Het saneringscontract vermeldt de geldigheidsduur van het tijdschema en de procedure voor het vastleggen van een hernieuwd tijdschema. Het tijdschema wordt in elk geval voorafgaand aan de lozing in overleg tussen de nv Aquafin en de exploitant opgesteld."
+          }
+        ],
+        "actor": {
+          "text": "nv Aquafin and the operator ('exploitant') who conclude a sanitation contract under chapter 3 of the decree for a discharge onto a public sewage treatment plant, that is for a permanent discharge, a temporary discharge or a discharge resulting from dewatering ('bronbemaling'); emergency-discharge contracts (chapter 4) are not covered.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Include in the sanitation contract a timetable with at least the start and end dates of the discharge (for a temporary discharge also the times at which waste water may be discharged), state in the contract the validity period of the timetable and the procedure for setting a renewed timetable, and draw up the timetable in consultation before the discharge.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The timetable is in any case drawn up before the discharge.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: flemish-sewage-plant-discharge-decree-2014 (Codex Vlaanderen WetgevingDocument 1023994, the Flemish Government decree of 21 February 2014), archived from Codex on 9 December 2026; Codex shows arts. 6, 10, 23, 25 and 29 in versions from 19 April 2014 and arts. 1, 9 and 22 in versions from 1 January 2019, all without an end date. A consolidation is not the Official Gazette: the Gazette texts were not read.",
+          "For a discharge resulting from dewatering ('bronbemaling') art. 10, first paragraph, third sentence, allows the start and end dates to be given as indicative, with a report of the actual dates within 48 hours; that rule is recorded in lk-5eeea191-519c-437c-8d76-832016aeb6f5. The nullity of the contract when the discharge starts without a valid timetable (art. 10, third paragraph) is recorded in lk-db736c56-3905-4760-ae71-413eda225edd. Art. 11 allows the permitted loads, composition and flow to be time-bound in addition to the timetable; it is not assessed here.",
+          "The decree does not say who drafts the timetable or how disagreement in the consultation is resolved; what makes a timetable 'valid' beyond art. 10 is not stated.",
+          "Art. 10 stands in chapter 3 of the decree, headed 'Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen' (arts. 5 to 12 in the table of contents of the archived Codex consolidation). Sanitation contracts for emergency discharges ('noodlozingen') are dealt with in chapter 4, headed 'Saneringscontracten voor noodlozingen' (arts. 13 to 21): art. 18 provides a separate type contract for emergency discharges (p-6e12565affd7b1d05a268dc0) and art. 14 allows such a contract to be concluded up to ninety days after the end of the emergency discharge (p-9ae8d9c6bae4f9e1e1ec266f), both in versions from 19 April 2014 without an end date. This record therefore does not cover emergency-discharge contracts.",
+          "The other rules of the original record lk-4d4b032b-5974-42d5-acf8-3308a46ce843 are held in its successors lk-24398a0f-d212-4645-adcd-7583cb2141a2, lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b, lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c, lk-db736c56-3905-4760-ae71-413eda225edd, lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (contract scope, application, timetable and 48-hour report, nullity, 28-day signature); lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c is itself split into lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6 (timetable content and its drawing up before the discharge) and lk-5eeea191-519c-437c-8d76-832016aeb6f5 (48-hour report of the actual dates for dewatering). The VLAREM II art. 5.53.6.1.3, § 5, consent rule for more than 10 m³ per hour and the sub-rubric 53.2 classification are recorded in lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd and lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d (see also lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac) and are not repeated here.",
+          "Who is the 'exploitant' of site dewatering (the contractor, the developer or the client) is not settled by the passages; which dewatering discharges need a sanitation contract is for the company to confirm with Aquafin.",
+          "LR5 improvement 2026-12-24: split from lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c after the blind Opus INITIAL_REVIEW claude-w25-rev-b of package lp-209c899219fc96b02a949969 (finding f1, ATOMICITY) found that it joined the timetable rule for every sanitation contract with the 48-hour report for dewatering and narrowed the actor to dewatering; this record holds the timetable content and its drawing up before the discharge (art. 10, first paragraph, first and second sentences, and second paragraph), including the validity period and renewal procedure that the original omitted.",
+          "LR5 improvement 2026-12-24: after the Opus FINAL_REVIEW claude-w25-rev-a of package lp-f65e1615d0b11a456402e6d7 (finding f1, SCOPE), limited the title and actor to chapter 3 contracts (permanent discharge, temporary discharge, dewatering) and recorded that emergency-discharge contracts of chapter 4 (arts. 14 and 18) are not covered; the earlier actor wrongly included emergency discharges.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor (art. 10, first paragraph, first and second sentences, and second paragraph) of the compound record, from the same archived text."
+          }
+        ],
+        "review": null
+      },
+      "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+        "kind": "deadline",
+        "title": "Flemish Government decree of 21 February 2014 on discharging industrial waste water onto a public sewage treatment plant, art. 25 (Codex version from 19 April 2014), read with arts. 23, 24, second and fourth paragraphs, 28, 29, first paragraph, 32, second paragraph, and 33, first and second paragraphs (Codex version from 1 January 2019): the operator signs nv Aquafin's contract proposal and submits the signed sanitation contract to Aquafin by notification at the latest 28 days after receiving the proposal, on pain of nullity; if the operator appeals against the proposal within the art. 29 period, the unsigned proposal counts as the sanitation contract until the appeal is decided, and the operator then signs the proposal confirmed on appeal, or adjusted after the decision and signed by Aquafin, on pain of nullity and sends it to Aquafin within 28 days; under art. 33 Aquafin signs the proposal that accords with the minister's decision and submits it to the operator within 28 days after receiving that decision, and the operator signs it and submits the signed contract to Aquafin by notification at the latest 28 days after receiving it, on pain of nullity",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-2329699ea5fd59e361793797",
+            "versionId": "1237963",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Uiterlijk achtentwintigdagen na de ontvangst van het contractvoorstel, vermeld in artikel 23, tweede lid, en in artikel 24, tweede en vierde lid, ondertekent de exploitant het contractvoorstel en legt het ondertekende saneringscontract voor aan de nv Aquafin via een kennisgeving, op straffe van nietigheid."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-2329699ea5fd59e361793797",
+            "versionId": "1237963",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Als de exploitant binnen de termijn, vermeld in artikel 29, eerste lid, beroep instelt tegen het contractvoorstel van de nv Aquafin, geldt het door de exploitant niet-ondertekende contractvoorstel als saneringscontract tot de datum waarop over het beroep uitspraak wordt gedaan."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-2329699ea5fd59e361793797",
+            "versionId": "1237963",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid, ondertekent de exploitant in voorkomend geval het in beroep bevestigde of het na de uitspraak in beroep aangepaste en door de nv Aquafin ondertekende contractvoorstel op straffe van nietigheid en stuurt het naar de nv Aquafin binnen achtentwintig dagen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+            "versionId": "1237961",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Voor de aanvragen, vermeld in artikel 22, vierde lid, legt de nv Aquafin, uiterlijk achtentwintig dagen na de aanvraagdatum, een door haar ondertekend contractvoorstel via een kennisgeving voor aan de exploitant."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-9be97cacc692c948a4775e23",
+            "versionId": "1237967",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Op straffe van onontvankelijkheid wordt het beroep binnen achtentwintig dagen die volgen op de ontvangst van het contractvoorstel van de nv Aquafin, vermeld in artikel 23, tweede lid, en in artikel 24, tweede en vierde lid, samen met het gemotiveerde contractvoorstel via een kennisgeving ingediend bij de VMM."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+            "versionId": "1237961",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Voor de aanvragen, vermeld in artikel 22, tweede en derde lid, legt de nv Aquafin, uiterlijk eenentwintigdagen na de aanvraagdatum, een gemotiveerd contractvoorstel ter advisering voor aan de VMM."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-5ee8901224f57ad2248b262d",
+            "versionId": "1237962",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Als het advies van de VMM gunstig is, deelt de nv Aquafin, uiterlijk veertiendagen na de ontvangst van het advies van de VMM, het door haar ondertekende contractvoorstel via een kennisgeving mee aan de exploitant."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-5ee8901224f57ad2248b262d",
+            "versionId": "1237962",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "De nv Aquafin deelt het door haar ondertekende en aangepaste contractvoorstel, binnen veertien dagen na de ontvangst van de beslissing van de minister of na het verstrijken van de gestelde termijn, via een kennisgeving mee aan de exploitant."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-5ee8901224f57ad2248b262d",
+            "versionId": "1237962",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Bij gebrek aan een advies binnen de gestelde termijn wordt de VMM geacht een gunstig advies te hebben uitgebracht."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-79642991730e931e857f2d18",
+            "versionId": "1380034",
+            "versionStart": "2019-01-01",
+            "versionEnd": "",
+            "quote": "Binnen achtentwintig dagen na de ontvangst van de beslissing van de minister, vermeld in artikel 32, ondertekent de nv Aquafin het gemotiveerde contractvoorstel, dat in overeenstemming is met de beslissing van de minister, en legt het voor aan de exploitant."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-79642991730e931e857f2d18",
+            "versionId": "1380034",
+            "versionStart": "2019-01-01",
+            "versionEnd": "",
+            "quote": "Uiterlijk achtentwintig dagen na de ontvangst van het contractvoorstel, vermeld in het eerste lid, ondertekent de exploitant het contractvoorstel en legt het ondertekende saneringscontract voor aan de nv Aquafin via een kennisgeving, op straffe van nietigheid."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-e6a07380db50180000467241",
+            "versionId": "1237966",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Tegen het contractvoorstel van de nv Aquafin, vermeld in artikel 23, tweede lid, en in artikel 24, tweede en vierde lid, kan de exploitant beroep instellen bij de minister."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-487bdff6dc56cdae14c76092",
+            "versionId": "1237970",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Binnen veertien dagen die volgen op de datum van de uitspraak over het ingediende beroep, deelt de minister de beslissing mee aan de exploitant, de nv Aquafin en de VMM."
+          }
+        ],
+        "actor": {
+          "text": "The operator ('exploitant') who receives a sanitation contract proposal from nv Aquafin under art. 23, second paragraph (dewatering), or art. 24, second or fourth paragraph (permanent, temporary or emergency discharge).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Signs the contract proposal and submits the signed sanitation contract to Aquafin by notification within 28 days of receiving it, on pain of nullity.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Dewatering route: for a dewatering application (art. 22, fourth paragraph) Aquafin sends the operator, by notification, a contract proposal it has signed, at the latest 28 days after the application date (art. 23, second paragraph).",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Route after VMM advice: for an application for a permanent or temporary discharge or an emergency discharge (art. 22, second and third paragraphs) Aquafin first submits a reasoned proposal to the VMM for advice (art. 23, first paragraph); it then sends the operator, by notification, the proposal it has signed within 14 days after receipt of a favourable VMM advice, an advice not given within the VMM's 21-day period counting as favourable (art. 24, first and second paragraphs), or, after an unfavourable advice, the proposal it has signed and adjusted within 14 days after the minister's decision or the expiry of the minister's period (art. 24, fourth paragraph). The 28-day signature period also runs from receipt of that proposal.",
+            "evidenceIds": [
+              "e1",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the operator appeals to the minister against Aquafin's contract proposal (art. 28) within the period of art. 29, first paragraph (28 days after receiving the proposal, lodged with the VMM by notification together with the reasoned proposal, on pain of inadmissibility), the unsigned proposal counts as the sanitation contract until the appeal is decided; by derogation from the 28-day rule the operator then signs the proposal confirmed on appeal, or adjusted after the decision and signed by Aquafin, on pain of nullity and sends it to Aquafin within 28 days. Art. 33, first and second paragraphs, fixes those steps: the minister communicates the decision to the operator, Aquafin and the VMM within 14 days after it is given (art. 32, second paragraph); within 28 days after receiving the minister's decision Aquafin signs the reasoned contract proposal that accords with the decision and submits it to the operator; the operator signs that proposal and submits the signed sanitation contract to Aquafin by notification at the latest 28 days after receiving it, on pain of nullity.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e5",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At the latest 28 days after receipt of the contract proposal, on pain of nullity.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Appeal case: at the latest 28 days after receipt of the proposal that Aquafin, within 28 days after receiving the minister's decision, signs and submits to the operator (art. 33, first and second paragraphs), on pain of nullity.",
+            "evidenceIds": [
+              "e3",
+              "e10",
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "28 days to sign; in the appeal case, 28 days for Aquafin to sign and submit the proposal after receiving the minister's decision, then 28 days for the operator to sign and submit it after receiving that proposal.",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e10",
+              "e11"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: flemish-sewage-plant-discharge-decree-2014 (Codex Vlaanderen WetgevingDocument 1023994, the Flemish Government decree of 21 February 2014), archived from Codex on 9 December 2026; Codex shows arts. 6, 10, 23, 24, 25, 28, 29 and 32 in versions from 19 April 2014 and arts. 1, 9, 22 and 33 in versions from 1 January 2019, all without an end date. A consolidation is not the Official Gazette: the Gazette texts were not read.",
+          "Days are calendar days (art. 1, 2°, not quoted). Art. 25, second paragraph, does not itself say from when the 28 days for signing the confirmed or adjusted proposal run; art. 33, second paragraph, of the same decree sets them from receipt of the proposal that Aquafin submits under art. 33, first paragraph. Art. 33, second paragraph, second sentence (Aquafin sends a copy of the signed contract to the VMM within 14 days), and art. 33, third to fifth paragraphs (which costs Aquafin compensates or which are accepted as reasonable, depending on whether it met its own 28 days), are not assessed here. The intermediate steps of the appeal (art. 29, second to fourth paragraphs, and arts. 30, 31 and 32, first paragraph: VMM admissibility decision, Aquafin's remarks, VMM advice and the minister's decision period) are not stated here.",
+          "The other rules of the original record lk-4d4b032b-5974-42d5-acf8-3308a46ce843 are held in its successors lk-24398a0f-d212-4645-adcd-7583cb2141a2, lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b, lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c, lk-db736c56-3905-4760-ae71-413eda225edd, lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (contract scope, application, timetable and 48-hour report, nullity, 28-day signature); lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c is itself split into lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6 (timetable content and its drawing up before the discharge) and lk-5eeea191-519c-437c-8d76-832016aeb6f5 (48-hour report of the actual dates for dewatering). The VLAREM II art. 5.53.6.1.3, § 5, consent rule for more than 10 m³ per hour and the sub-rubric 53.2 classification are recorded in lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd and lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d (see also lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac) and are not repeated here.",
+          "Who is the 'exploitant' of site dewatering (the contractor, the developer or the client) is not settled by the passages; which dewatering discharges need a sanitation contract is for the company to confirm with Aquafin.",
+          "LR5 improvement 2026-12-23: split from lk-4d4b032b-5974-42d5-acf8-3308a46ce843, which the blind Opus reviews claude-w25-rev-a and claude-w25-rev-b of packages lp-e650922b9c3e07e9c7ce253c, lp-5bfde4cae4baa1a4d9535071 and lp-6a98f951f92a63f3366e6dcf (23 December 2026) found joined separately amendable rules of four instruments; this record holds the 28-day signature on pain of nullity with the art. 25, second paragraph, appeal derogation, which the original omitted.",
+          "LR5 improvement 2026-12-24: after the blind Opus INITIAL_REVIEW claude-w25-rev-a and claude-w25-rev-b of package lp-209c899219fc96b02a949969 (finding f1 of each), added the art. 24, second and fourth paragraphs, route as a condition, labelled the existing condition as the dewatering route and named art. 24 in the title and actor; the cross-reference names the successors of the split lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c.",
+          "LR5 improvement 2026-12-24: after the Opus FINAL_REVIEW claude-w25-rev-a and claude-w25-rev-b of package lp-f65e1615d0b11a456402e6d7 (finding f1 of each, TIME), added art. 33, first and second paragraphs (version from 1 January 2019), art. 28 and art. 32, second paragraph, to the appeal derogation and timing: the operator's 28 days in the appeal case run from receipt of the proposal Aquafin signs and submits within 28 days after receiving the minister's decision; the limitation that no starting point is stated was replaced.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-4d4b032b-5974-42d5-acf8-3308a46ce843",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor (art. 25 signature deadline) of the compound original, from the same archived text; the appeal derogation is added from the same passage."
+          }
+        ],
+        "review": null
+      },
+      "lk-db736c56-3905-4760-ae71-413eda225edd": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-db736c56-3905-4760-ae71-413eda225edd",
+        "kind": "obligation",
+        "title": "Flemish Government decree of 21 February 2014 on discharging industrial waste water onto a public sewage treatment plant, art. 10, third paragraph (Codex version from 19 April 2014): the sanitation contract is void by law if the discharge is started without a valid timetable; the termination fee remains due in any case",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-eafafcd57f1d64287f5463ef",
+            "versionId": "1237948",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Het saneringscontract is van rechtswege nietig als de lozing aangevat wordt zonder een geldig tijdschema. In elk geval blijft de verbrekingsvergoeding verschuldigd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+            "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+            "passageId": "p-eafafcd57f1d64287f5463ef",
+            "versionId": "1237948",
+            "versionStart": "2014-04-19",
+            "versionEnd": "",
+            "quote": "Het tijdschema wordt in elk geval voorafgaand aan de lozing in overleg tussen de nv Aquafin en de exploitant opgesteld."
+          }
+        ],
+        "actor": {
+          "text": "The operator ('exploitant') of a discharge under a sanitation contract with nv Aquafin concluded under chapter 3 of the decree, that is for a permanent discharge, a temporary discharge or a discharge resulting from dewatering ('bronbemaling'); emergency-discharge contracts (chapter 4) are not covered.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "If the discharge is started without a valid timetable, the sanitation contract is void by law; the termination fee remains due in any case.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The timetable is drawn up before the discharge in consultation between Aquafin and the operator (art. 10, second paragraph; see lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: flemish-sewage-plant-discharge-decree-2014 (Codex Vlaanderen WetgevingDocument 1023994, the Flemish Government decree of 21 February 2014), archived from Codex on 9 December 2026; Codex shows arts. 6, 10, 23, 25 and 29 in versions from 19 April 2014 and arts. 1, 9 and 22 in versions from 1 January 2019, all without an end date. A consolidation is not the Official Gazette: the Gazette texts were not read.",
+          "Art. 7, 5° (p-8c09f0add4ebabaaf3d0438d, version from 19 April 2014: 'Als de verwerking van het bedrijfsafvalwater van de exploitant specifieke investeringsmaatregelen vereist, worden de specifieke investeringskosten expliciet opgenomen in het saneringscontract.' and '5° de verbrekingsvergoeding ingeval van vroegtijdige stopzetting van de overeenkomst.'), requires the sanitation contract, where processing the operator's waste water requires specific investment measures, to describe at least the termination fee ('verbrekingsvergoeding') in case of early termination of the agreement; the fee is therefore set in the contract, not in the decree. Which fee is meant by art. 10, third paragraph, for a contract without specific investment measures is not stated in the articles read and stays unknown. What makes a timetable 'valid' beyond art. 10, first and second paragraphs, is not stated.",
+          "Art. 10 stands in chapter 3 of the decree, headed 'Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen' (arts. 5 to 12 in the table of contents of the archived Codex consolidation). Sanitation contracts for emergency discharges ('noodlozingen') are dealt with in chapter 4, headed 'Saneringscontracten voor noodlozingen' (arts. 13 to 21): art. 18 provides a separate type contract for emergency discharges (p-6e12565affd7b1d05a268dc0) and art. 14 allows such a contract to be concluded up to ninety days after the end of the emergency discharge (p-9ae8d9c6bae4f9e1e1ec266f), both in versions from 19 April 2014 without an end date. This record therefore does not cover emergency-discharge contracts.",
+          "The other rules of the original record lk-4d4b032b-5974-42d5-acf8-3308a46ce843 are held in its successors lk-24398a0f-d212-4645-adcd-7583cb2141a2, lk-61bd4112-aed0-4a5e-af71-b7db78fadd6b, lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c, lk-db736c56-3905-4760-ae71-413eda225edd, lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869 (contract scope, application, timetable and 48-hour report, nullity, 28-day signature); lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c is itself split into lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6 (timetable content and its drawing up before the discharge) and lk-5eeea191-519c-437c-8d76-832016aeb6f5 (48-hour report of the actual dates for dewatering). The VLAREM II art. 5.53.6.1.3, § 5, consent rule for more than 10 m³ per hour and the sub-rubric 53.2 classification are recorded in lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd and lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d (see also lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac) and are not repeated here.",
+          "Who is the 'exploitant' of site dewatering (the contractor, the developer or the client) is not settled by the passages; which dewatering discharges need a sanitation contract is for the company to confirm with Aquafin.",
+          "LR5 improvement 2026-12-23: split from lk-4d4b032b-5974-42d5-acf8-3308a46ce843, which the blind Opus reviews claude-w25-rev-a and claude-w25-rev-b of packages lp-e650922b9c3e07e9c7ce253c, lp-5bfde4cae4baa1a4d9535071 and lp-6a98f951f92a63f3366e6dcf (23 December 2026) found joined separately amendable rules of four instruments; this record holds the nullity without a valid timetable (art. 10, third paragraph).",
+          "LR5 improvement 2026-12-24: after the blind Opus INITIAL_REVIEW claude-w25-rev-b of package lp-209c899219fc96b02a949969 (finding f1), added art. 7, 5°, on the termination fee, limited to contracts with specific investment measures as art. 7 states; the timetable cross-reference now points to lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6, successor of the split lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c.",
+          "LR5 improvement 2026-12-24: after the Opus FINAL_REVIEW claude-w25-rev-a and claude-w25-rev-b of package lp-f65e1615d0b11a456402e6d7 (finding f1 of each, MINOR), limited the actor to chapter 3 contracts and recorded that emergency-discharge contracts of chapter 4 are not covered; the separate art. 7, 5°, contract-content rule was taken out of the action and is kept, with its quotations, only as context in the limitation, so its two evidence items were removed from the record.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-4d4b032b-5974-42d5-acf8-3308a46ce843",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor (art. 10, third paragraph) of the compound original, from the same archived text."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "0855939e098cc3e90d5c4421a56ea1e4082fa455",
+  "createdAt": "2026-12-24T05:38:42Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
