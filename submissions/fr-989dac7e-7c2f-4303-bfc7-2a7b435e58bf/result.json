@@ -1,0 +1,604 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f7ede6ded05f2d157f72566e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a8baa6d61782358c9633202355ac846f644d9b3a",
+  "startedAt": "2026-12-24T05:24:58Z",
+  "completedAt": "2026-12-24T05:37:23Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    },
+    {
+      "sourceId": "brussels-roadworks-decree-2019-annexes-ocr",
+      "sourceSha256": "7fcd0094847a48d55535b99e41d3debc497af36d1489bdd674b684aefc09f4ed"
+    },
+    {
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4"
+    }
+  ],
+  "assigned": [
+    "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+    "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+    "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+    "lk-4417537f-e4be-4711-af21-026b962bd593",
+    "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+    "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9235 propositions, worktree at main a8baa6d61782 with the six corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9235 records, 3313 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-6b55af6b-ed0f-4280-be91-d6d0aab969e7 and validate.history fr-0b3def31-2a00-4f45-b784-0ef54a860bd7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main 02ea781060a1, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-f7ede6ded05f2d157f72566e, fence 1495 (scope improvement:lp-0d8e838e5ef33719da7b32ed), routed by improvement.plan fr-20b9dee3-87ba-46ce-8fb1-62dd9be10ba4. Findings handled: the blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b and the Opus FINAL_REVIEW results claude-20261223-rr1341a for packages lp-1bd2c66ca8d908638bef8a11 and lp-1169283c0b6a46ded3fef518; both MAJOR findings (lk-02ce0e79: art. 53 scope; ten-day counting unit) and all MINOR and INFO findings resolved, none dismissed; no split, merge or supersession. Twins not edited (outside the package): 14 ACTIVE records citing the ordinance still say 'SHA-256 4b17bfff…' with 'Justel records no amendments' (lk-08a129cf, lk-0e1c6e85, lk-1d94110c, lk-217578b3, lk-3952a88c, lk-582adf48, lk-5c098515, lk-7aa7d70c, lk-80d6c81f, lk-8aea765c, lk-b162e4bb, lk-d8636ea6, lk-ef39a076, lk-f456eb77); lk-5c098515 and lk-ec2d91ea state the art. 54 lead verzoeker in the actor without the deferred coordination title.",
+  "items": [
+    {
+      "propositionId": "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+      "inputSha256": "c79dcdf1d38f7d3379ad072100ebc9422a93194a7838bf63a651404e4102ef2e",
+      "outputSha256": "8a8741af4472baab4d6b26bb00ba109c6d6d728054a8f79a310822b0a831dcd3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The actor puts the duty on a coordinated site on the lead impétrant under ordinance art. 54 without saying, as lk-4417537f and lk-3008a560 do, that Book II, title 4 on coordination has not entered into force (decree art. 49, para. 1, 1°, read in the archived text); the limitations mention the deferral only in the commencement note.",
+          "proposedCorrection": "Add to the actor that the art. 54 lead-impétrant rule presupposes a coordination procedure, which is not yet in force (decree art. 49, para. 1, 1°).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e21"
+          ],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 49, § 1, 1° of the archived decree of 4 April 2019 (p-3545b53a685f09a3a77e9b16) defers 'Dans le livre II, le titre 4, relatif à la coordination des chantiers'. The actor now says that the art. 54 lead-impétrant rule presupposes a coordination procedure that is not yet in force, with two new quotations from that passage, as in lk-4417537f and lk-3008a560.",
+          "resolutionEvidence": [
+            "e26",
+            "e27",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: actor states that the coordination title (art. 54 lead impétrant) is not in force (decree art. 49, § 1, 1°)."
+    },
+    {
+      "propositionId": "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+      "inputSha256": "355ced2cb3f74728e1e3c0b494ae3a5b2bab21379c6bd2849b44efb3298acab9",
+      "outputSha256": "85a215747d07e8d2f2e080f117e22317d90eef4170a7167cecf17cfd341034dc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 57 is in Book III of the ordinance. Art. 53 says Book III does not apply, unless stated otherwise, to sites exempt from both the execution permit and particular execution conditions. Art. 57 has no such statement, while art. 59 does ('Dit artikel is ook van toepassing op bouwplaatsen die zijn vrijgesteld van uitvoeringsvergunning en van bijzondere uitvoeringsvoorwaarden'). So the 'day before' indent for permit-exempt sites can only reach sites that are exempt from the permit but still subject to particular execution conditions (decree arts. 10 and 24). The title, actor and timing state the duty for every Brussels worksite and every permit-exempt worksite, and the limitation leaves the art. 53 question open even though the archived text answers it.",
+          "proposedCorrection": "State the art. 53 scope in the actor and conditions, citing passage p-0cffdbec3f23f698ee8e3028 and art. 59 in contrast: the duty applies to sites that need an execution permit or are subject to particular execution conditions, not to sites exempt from both (decree arts. 10 and 24). Limit the third indent to permit-exempt sites that are subject to particular execution conditions, and add the art. 54 lead-verzoeker and art. 55 joint-liability rules as in the twin Book III records.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after re-reading the binding text. Art. 53 (p-0cffdbec3f23f698ee8e3028): 'Behoudens andersluidende vermelding zijn de bepalingen van dit Boek niet toepasselijk op de bouwplaatsen die zijn vrijgesteld van uitvoeringsvergunning en van bijzondere uitvoeringsvoorwaarden.' Art. 59, second paragraph (p-22678cf9c041b49c760bdd54) has the express statement 'Dit artikel is ook van toepassing op bouwplaatsen die zijn vrijgesteld van uitvoeringsvergunning en van bijzondere uitvoeringsvoorwaarden', art. 57 has none. The title, actor and a new scope condition now exclude sites exempt from both (decree arts. 10 and 24 cited) and limit the third deadline indent to permit-exempt sites still subject to particular execution conditions, stated as a reading of the wording; art. 54 (with the deferred coordination title, decree art. 49, § 1, 1°) and art. 55 are added to the actor; the open art. 53 limitation is removed.",
+          "resolutionEvidence": [
+            "e12",
+            "e15",
+            "e3",
+            "e24",
+            "e25",
+            "e13",
+            "e14",
+            "e17",
+            "e18"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] 'Applicant' does not render the defined term verzoeker (art. 2, 6°), which covers anyone who intends to carry out, carries out or has carried out the worksite, or for whose account it is carried out. The executing contractor is therefore itself a verzoeker, not only a possible delegate.",
+          "proposedCorrection": "Use the art. 2, 6° definition of verzoeker in the actor, as lk-3008a560 does.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The actor now renders verzoeker by the art. 2, 6° definition (p-b51de4c08855bebdeffe11ad, quoted as e10), covering the contractor that carries out the works as well as the person for whose account they are carried out.",
+          "resolutionEvidence": [
+            "e10"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f3] The implementing decree of 4 April 2019 is archived. Its art. 27 requires the impétrant to put up the display panels of annex 5 within the art. 57, second paragraph, deadline, and its art. 49 § 1 shows that art. 57 came into force on 1 October 2019 and is not deferred. The limitations still say the implementing decree and the entry into force were not read. The fourth indent of art. 57 (any additional information required by the permit or the particular execution conditions) is left out of the action. The fine in art. 81, § 3, 1° (100 to 12,500 euro for starting a site without informing under art. 57) is not mentioned.",
+          "proposedCorrection": "Add the 1 October 2019 entry into force (decree art. 49 § 1), the fourth indent, a pointer to decree art. 27 and annex 5 (the annex image is not archived), and a cross-reference to lk-96cad648 for the art. 81, § 3, 1° fine.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Added the 1 October 2019 entry into force with art. 57 not deferred (decree art. 49, § 1, e17), the fourth item of information (e7), decree arts. 27 and 28 in a new form condition (e19, e20; annex 5 noted as archived only in the Gazette PDF and an unproofread OCR, not summarised) and a limitation pointing to lk-96cad648 for the art. 81, § 3, 1° fine of 100 to 12,500 euro (re-read in p-e0c237156d1c4842af08d0c8).",
+          "resolutionEvidence": [
+            "e17",
+            "e7",
+            "e19",
+            "e20",
+            "p-e0c237156d1c4842af08d0c8"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 57, first paragraph lists four minimum items; the record omits the fourth: 'desgevallend, de aanvullende informatie zoals bedoeld in de uitvoeringsvergunning of in de bijzondere uitvoeringsvoorwaarden' (where applicable, the additional information required by the execution permit or the particular execution conditions).",
+          "proposedCorrection": "Add the fourth item to the action and title.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The fourth indent ('desgevallend, de aanvullende informatie zoals bedoeld in de uitvoeringsvergunning of in de bijzondere uitvoeringsvoorwaarden') is quoted as e7 and added to the title and action.",
+          "resolutionEvidence": [
+            "e7"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The forty-working-day advance notice sentence continues: 'Die bepaling heeft geen betrekking op de mogelijkheden voorzien in het derde streepje van het eerste lid', so the advance notice need not cover the complaint channels; the record does not say so.",
+          "proposedCorrection": "Add that the forty-working-day notice does not concern the third indent of the first paragraph (complaint options).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e4"
+          ],
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The sentence 'Die bepaling heeft geen betrekking op de mogelijkheden voorzien in het derde streepje van het eerste lid.' is quoted as e8 and timing[2] now says that the forty-working-day notice does not concern the complaint channels.",
+          "resolutionEvidence": [
+            "e8"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f3] The limitations say entry into force and the implementing decree were not verified or read, but both are archived: decree art. 49, para. 1 puts the ordinance in force on 1 October 2019 and art. 57 is not deferred; decree art. 27 sets the form (display panels under annex 5, placed within the art. 57, second paragraph deadline) and art. 28 lets the permit impose leaflets and an information meeting.",
+          "proposedCorrection": "Replace the 'not verified/not read' statements with the archived decree arts. 27, 28 and 49 (annex 5 itself is a Gazette image).",
+          "rootCause": "STALE_NOTE",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The 'not verified/not read' limitations are replaced by decree art. 49, § 1 (e17, e18), arts. 27 and 28 (e19, e20, in conditions[2]) and a note that annex 5 is archived only as Gazette PDF and unproofread OCR.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-20261223-rr1341a (final review lp-1bd2c66ca8d908638bef8a11) f1] The Dutch text of art. 57 gives \"tien dagen\" for programmed worksites and \"drie werkdagen\" for permit worksites. Art. 4 of the same ordinance provides that periods count in working days unless provided otherwise. The record states a bare \"ten days\" without the art. 4 default and without saying that the unit is unsettled. A late notice is punishable (art. 81 § 3, 1°), so a reader who counts calendar days can be late.",
+          "proposedCorrection": "State the period as ten days in the text, add that art. 4 makes working days the default counting unit, and mark the unit as unsettled if the contrast with \"drie werkdagen\" is considered a contrary provision. Cite art. 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f7",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4 (p-bf1e836742e6b8e9d9425bc1, quoted as e16): 'Bij gebrek aan andersluidende bepaling, worden de door de huidige ordonnantie voorziene termijnen berekend in werkdagen ...'. timing[1] now states that art. 57 says 'tien dagen' against 'drie werkdagen' in the next indent, that art. 4 makes working days (art. 2, 10°, e26) the default, that whether the contrast is a contrary provision is not settled by the text, so the unit stays unknown, and that ten working days never fall later than ten calendar days; the title marks the unit as unsettled.",
+          "resolutionEvidence": [
+            "e16",
+            "e26",
+            "e3"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-20261223-rr1341a (final review lp-1bd2c66ca8d908638bef8a11) f2] A limitation still says that the entry into force or the implementing decree was not verified, although art. 49 § 1 of the archived implementing decree of 4 April 2019 puts the ordinance in force on 1 October 2019 with listed exceptions. Arts. 27 and 28 and annex 5 of that decree also bear on the notice.",
+          "proposedCorrection": "Replace the limitation by the commencement rule of art. 49 § 1 of the archived implementing decree. Refer to arts. 27 and 28 and annex 5.",
+          "rootCause": "STALE_NOTE",
+          "id": "f8",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Limitation 1 now states the commencement rule of decree art. 49, § 1 (1 October 2019, listed exceptions, art. 57 not among them); arts. 27 and 28 are in conditions[2] and annex 5 is named in limitation 2.",
+          "resolutionEvidence": [
+            "e17",
+            "e19",
+            "e20"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[Opus claude-20261223-rr1341a (final review lp-1bd2c66ca8d908638bef8a11) f3] A limitation gives the SHA-256 of the superseded file (4b17bfff...) and says that Justel records no amendments. The fresh copy lists the decree of 4 April 2019 under \"Wijziging(en)\". It concerns the commencement; no change of the quoted text was seen.",
+          "proposedCorrection": "Give the hash of the fresh copy and mention the listed decree.",
+          "rootCause": "STALE_NOTE",
+          "id": "f9",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Limitation 0 now gives the hash of the fresh copy (657295a9…) and the decrees its Justel header lists ('MODIFIE PAR' decree of 4 April 2019; 'INWERKINGTREDING DOOR' decree of 14 February 2019, articles 84, 85, 86, 91, 2° and 95); the quotations validate against that copy.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22678cf9c041b49c760bdd54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d5c034c47412483c9ad0af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-164e0e36f17cf03645e38fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9be9591df91abc1fd930a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-021edcfc3de4b0053de8b77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018: not archived.",
+        "Annex 5 of the decree of 4 April 2019: archived only as Gazette PDF and unproofread OCR transcription; not summarised.",
+        "Case law or guidance on art. 53 and the counting unit of art. 57: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: actor (art. 2, 6°, arts. 54 and 55), art. 53 scope, fourth item, art. 4 counting unit (unsettled), forty-day exclusion, decree arts. 27, 28 and 49, art. 81, § 3, 1° cross-reference; stale limitations replaced."
+    },
+    {
+      "propositionId": "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+      "inputSha256": "19549142f7f1c06027a62ab36ae17476f2b1b2adff258be135064da6369b8ea4",
+      "outputSha256": "626ce772af4c949af907bd6cbbebe268398f677010af1248e51dff218c337d4c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The actor puts the duty on a coordinated site on the lead impétrant under ordinance art. 54 without saying, as lk-4417537f and lk-3008a560 do, that Book II, title 4 on coordination has not entered into force (decree art. 49, para. 1, 1°, read in the archived text); the limitations mention the deferral only in the commencement note.",
+          "proposedCorrection": "Add to the actor that the art. 54 lead-impétrant rule presupposes a coordination procedure, which is not yet in force (decree art. 49, para. 1, 1°).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e21"
+          ],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 49, § 1, 1° of the archived decree of 4 April 2019 (p-3545b53a685f09a3a77e9b16) defers 'Dans le livre II, le titre 4, relatif à la coordination des chantiers'. The actor now says that the art. 54 lead-impétrant rule presupposes a coordination procedure that is not yet in force, with two new quotations from that passage, as in lk-4417537f and lk-3008a560.",
+          "resolutionEvidence": [
+            "e25",
+            "e26",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: actor states that the coordination title (art. 54 lead impétrant) is not in force (decree art. 49, § 1, 1°)."
+    },
+    {
+      "propositionId": "lk-4417537f-e4be-4711-af21-026b962bd593",
+      "inputSha256": "29d89f0cd007d0002ec18091558eccc89f846ea9337d2b0a9b424e84bf4a3d84",
+      "outputSha256": "c61293a026d55d567af213306f24b4941bb4a87d8df97a4281449be6c44bfc53",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[Opus claude-20261223-rr1341a (final review lp-1169283c0b6a46ded3fef518) f1] A limitation gives the SHA-256 of the superseded file (4b17bfff...) and says that Justel records no amendments. The fresh copy lists the decree of 4 April 2019 under \"Wijziging(en)\". It concerns the commencement; no change of the quoted text was seen.",
+          "proposedCorrection": "Give the hash of the fresh copy and mention the listed decree.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The fresh copy brussels-public-road-works-ordinance-2018-recopy-2026-12 (SHA-256 657295a9…) was re-read: its Justel header lists the decree of 4 April 2019 ('MODIFIE PAR') and a decree of 14 February 2019 ('INWERKINGTREDING DOOR', 'BETROKKEN ART. : 84; 85; 86; 91,2°; 95'). Limitation 0 now gives that hash and these entries; the record's art. 64 quotations validate against the fresh copy.",
+          "resolutionEvidence": [
+            "e1",
+            "p-4b4b4352cffcf2d6be29d10a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: stale source limitation (hash of the superseded copy, 'no amendments') updated from the fresh copy."
+    },
+    {
+      "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+      "inputSha256": "06df2b28d08cde9b40c9c47d9fd5b30c345bf1cdf7c7f733ce1c4d37962d7f6a",
+      "outputSha256": "25ea6f0b3a912013eaaab78c77508964d75b2bf95e162ba2da045090ce7a0349",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "[Opus claude-w25-rev-a f1] Both archived consolidations, the Dutch text and the French text (brussels-air-climate-energy-code-2013-fr, also read, with the same wording of art. 2.5.7), are updated only to 28 March 2025. The recast Energy Efficiency Directive (EU) 2023/1791 had to be transposed after that date. A later Brussels amendment of art. 2.5.7 is therefore not archived and cannot be excluded. OPEN_ENDED overstates what the archive shows.",
+          "proposedCorrection": "Set applicationUntil to UNKNOWN, noting that the consolidation runs to 28 March 2025, and note that the French text was compared. Optionally cross-reference the administrative fine for breach of art. 2.5.7 § 1 in the sanctions provisions of the Code.",
+          "evidenceIds": [
+            "e11"
+          ],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Both archived consolidations, Dutch (p-18c42f0ca0528422d5005130) and French (brussels-air-climate-energy-code-2013-fr, p-23d30ae2ca6dc6084c8739d3), are updated to 28 March 2025 and give art. 2.5.7 with the same content and Justel notes. applicationUntil is now UNKNOWN with that note, and limitation 0 records the French comparison. The optional cross-reference to the Code's administrative fine was not added: the sanctions provisions were not read for this record.",
+          "resolutionEvidence": [
+            "e11",
+            "p-18c42f0ca0528422d5005130",
+            "p-23d30ae2ca6dc6084c8739d3"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "[Opus claude-w25-rev-b f1] The French text is archived (brussels-air-climate-energy-code-2013-fr, same update to 28 March 2025) and matches the Dutch text, so the limitation that it was not compared can go; but because the archived consolidation stops at 28 March 2025 and the record itself notes that the transposition of Directive (EU) 2023/1791 was not checked, applicationUntil OPEN_ENDED overstates what is known after that date.",
+          "proposedCorrection": "Set applicationUntil to UNKNOWN after 28 March 2025 (consolidation date) and update the French-text limitation.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": [
+            "e11"
+          ],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Both archived consolidations, Dutch (p-18c42f0ca0528422d5005130) and French (brussels-air-climate-energy-code-2013-fr, p-23d30ae2ca6dc6084c8739d3), are updated to 28 March 2025 and give art. 2.5.7 with the same content and Justel notes. applicationUntil is now UNKNOWN with that note, and limitation 0 records the French comparison. The optional cross-reference to the Code's administrative fine was not added: the sanctions provisions were not read for this record.",
+          "resolutionEvidence": [
+            "e11",
+            "p-18c42f0ca0528422d5005130",
+            "p-23d30ae2ca6dc6084c8739d3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18c42f0ca0528422d5005130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23d30ae2ca6dc6084c8739d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels amendments to art. 2.5.7 after 28 March 2025 (consolidation date): not archived.",
+        "Sanctions provisions of the Code for art. 2.5.7: not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-24: applicationUntil set to UNKNOWN after the 28 March 2025 consolidation; French text compared."
+    },
+    {
+      "propositionId": "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+      "inputSha256": "d3a87151c4c975dffed52b86e83f43728d08137ba205c37850bc58d9a7d45fb6",
+      "outputSha256": "7ccf8942fc0bf9f2ef390f83e3871e524acbf897cf72a3f86a02058b6de47729",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Ordinance art. 85 (archived) defines level 1 and level 2 only for coordinated sites ('gecoördineerde werven'), for each phase that interrupts car or public-transport traffic in at least one direction for at least 15 consecutive calendar days (level 1) or 29 days (level 2), as specified in the permit. The record says the levels were not verified.",
+          "proposedCorrection": "Add the art. 85 definition (coordinated sites, per phase, 15 or 29 consecutive calendar days, as specified in the permit) to the limitation on level 1 and 2 sites.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Ordinance art. 85 (p-2e84ba9eb92ad5172f43d09f, archived) defines level 1 and level 2 as coordinated sites ('gecoördineerde werven') with at least one phase interrupting car or public-transport traffic in at least one direction for at least fifteen or twenty-nine consecutive calendar days, for the phase(s) concerned, as the permit specifies. conditions[0] now states this with three new quotations (e27 to e29) and notes that, with the coordination title not in force, whether any site currently is such a site was not established; the 'not verified' wording in the limitation is replaced.",
+          "resolutionEvidence": [
+            "e27",
+            "e28",
+            "e29",
+            "p-2e84ba9eb92ad5172f43d09f"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The actor puts the duty on a coordinated site on the lead impétrant under ordinance art. 54 without saying, as lk-4417537f and lk-3008a560 do, that Book II, title 4 on coordination has not entered into force (decree art. 49, para. 1, 1°, read in the archived text); the limitations mention the deferral only in the commencement note.",
+          "proposedCorrection": "Add to the actor that the art. 54 lead-impétrant rule presupposes a coordination procedure, which is not yet in force (decree art. 49, para. 1, 1°).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e21"
+          ],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 49, § 1, 1° of the archived decree of 4 April 2019 (p-3545b53a685f09a3a77e9b16) defers 'Dans le livre II, le titre 4, relatif à la coordination des chantiers'. The actor now says that the art. 54 lead-impétrant rule presupposes a coordination procedure that is not yet in force, with two new quotations from that passage, as in lk-4417537f and lk-3008a560.",
+          "resolutionEvidence": [
+            "e25",
+            "e26",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Level 1 and 2 sites are said to be unverified, but ordinance art. 85 is archived: they are coordinated sites with at least one phase interrupting car or public-transport traffic in at least one direction for at least 15 (level 1) or 29 (level 2) consecutive calendar days, for the phase(s) concerned, as the permit specifies; because coordination (Book II, title 4) is not yet in force, the category may currently be empty.",
+          "proposedCorrection": "State the art. 85 definition (phase-based, coordinated sites only) in the condition and note the link with the deferred coordination title.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e3"
+          ],
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Ordinance art. 85 (p-2e84ba9eb92ad5172f43d09f, archived) defines level 1 and level 2 as coordinated sites ('gecoördineerde werven') with at least one phase interrupting car or public-transport traffic in at least one direction for at least fifteen or twenty-nine consecutive calendar days, for the phase(s) concerned, as the permit specifies. conditions[0] now states this with three new quotations (e27 to e29) and notes that, with the coordination title not in force, whether any site currently is such a site was not established; the 'not verified' wording in the limitation is replaced.",
+          "resolutionEvidence": [
+            "e27",
+            "e28",
+            "e29",
+            "p-2e84ba9eb92ad5172f43d09f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018: not archived.",
+        "Annex 1 of the decree of 4 April 2019 (road classes): Gazette image, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 85 definition of level 1 and 2 sites added to conditions[0]; actor states the deferred coordination title."
+    }
+  ]
+}
