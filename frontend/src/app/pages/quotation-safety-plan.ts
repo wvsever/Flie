@@ -310,6 +310,10 @@ export class SafetyPlanForm {
       body.printing-safety-plan * {
         visibility: hidden;
       }
+      /* What is neither around nor in the paper takes no room, so no empty page follows. */
+      body.printing-safety-plan :not(:has(.plan-papers), .plan-papers, .plan-papers *) {
+        display: none;
+      }
       body.printing-safety-plan .plan-papers,
       body.printing-safety-plan .plan-papers * {
         visibility: visible;

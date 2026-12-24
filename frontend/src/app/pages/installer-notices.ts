@@ -40,6 +40,11 @@ const LINKS = {
   selector: 'flie-installer-notices',
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    form {
+      margin-top: 1rem;
+    }
+  `,
   template: `
     <div class="page">
       <header class="page-header">
@@ -84,8 +89,10 @@ const LINKS = {
                             [checked]="!left().has(row.device.id)"
                             (change)="toggle(row.device.id)"
                           />
-                          <strong>{{ i18n.t(deviceKey(row.device.device)) }}</strong>
-                          · {{ row.device.address || row.device.worksiteLabel }}
+                          <span
+                            ><strong>{{ i18n.t(deviceKey(row.device.device)) }}</strong> ·
+                            {{ row.device.address || row.device.worksiteLabel }}</span
+                          >
                         </label>
                       } @else {
                         <p>

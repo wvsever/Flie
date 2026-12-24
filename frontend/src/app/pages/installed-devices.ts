@@ -161,7 +161,7 @@ const amountsOf = (fields: DeviceFields): Amounts => ({
                       } @else {
                         <button
                           type="button"
-                          class="btn btn-quiet"
+                          class="btn btn-secondary"
                           (click)="removing.set(row.device.id)"
                         >
                           {{ i18n.t('installed.remove') }}

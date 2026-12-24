@@ -60,6 +60,10 @@ import { SHEET_LANGUAGES, SHEET_TEXT, type SheetLanguage } from './fire-permissi
       body.printing-fire * {
         visibility: hidden;
       }
+      /* What is neither around nor in the paper takes no room, so no empty page follows. */
+      body.printing-fire :not(:has(.fire-sheet), .fire-sheet, .fire-sheet *) {
+        display: none;
+      }
       body.printing-fire .fire-sheet,
       body.printing-fire .fire-sheet * {
         visibility: visible;

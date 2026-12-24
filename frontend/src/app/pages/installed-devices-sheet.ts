@@ -65,6 +65,10 @@ import {
       body.printing-installed * {
         visibility: hidden;
       }
+      /* What is neither around nor in the paper takes no room, so no empty page follows. */
+      body.printing-installed :not(:has(.installed-sheet), .installed-sheet, .installed-sheet *) {
+        display: none;
+      }
       body.printing-installed .installed-sheet,
       body.printing-installed .installed-sheet * {
         visibility: visible;
