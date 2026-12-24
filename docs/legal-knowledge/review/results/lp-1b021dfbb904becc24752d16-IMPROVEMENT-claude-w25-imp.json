@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b021dfbb904becc24752d16",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:40:32Z",
+  "completedAt": "2026-12-24T15:50:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    }
+  ],
+  "assigned": [
+    "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+    "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+    "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+    "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+      "inputSha256": "15552e9fb3d02b65c8784081164283a515b37102b0514395c35c8b57f23ae6f1",
+      "outputSha256": "8f9794dbf42a7a93fac58a13ba352c7db8181dd63eb9a8fa8cbb3b5374e37acd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins the effect of the authorisation (it gives no priority over other occupations; the holder can check conflicts via GIPOD, the portal or the IPR) with a separate power of a different actor: the competent service (IPR) may at any time refuse the use at a given place or date because of conflict with other occupations or other hindrance risks and ask the holder to remove signalling already placed immediately. Different actor, trigger and consequence; independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep as SPLIT history; create one successor for the no-priority effect with the holder's means of checking conflicts (e1, e2) and one for the IPR's power to refuse a use and request immediate removal of signalling (e3), each with the chapter III commencement limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The reviewers disagreed (a: SPLIT; b: PASS with a minor finding). The text supports a split: art. 66, § 2, third paragraph states the effect of the authorisation ('De jaartoelating verleent als zodanig geen prioriteit ...'), the fourth paragraph gives a different actor a power ('De bevoegde dienst (IPR) kan het gebruik ... steeds weigeren ... en de houder ... verzoeken om reeds geplaatste signalisatie onmiddellijk te verwijderen') (p-a40fdfe94250776da4819ed5). Split into lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643, lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa (no priority, with the holder's means of checking conflicts; IPR refusal and removal power), each with the chapter III commencement limitation; original kept as SPLIT.",
+          "resolutionEvidence": ["p-a40fdfe94250776da4819ed5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The sentence that the holder can check via GIPOD, the portal or the IPR whether a planned occupation conflicts with others is an information statement without its own legal consequence; listed as a condition it reads as a prerequisite of the IPR's refusal power, which art. 66 § 2 does not make it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the GIPOD/portal check from conditions to a limitation or note; keep the no-priority effect and the IPR refusal and removal power as the record's content.",
+          "resolutionNote": "The GIPOD/portal/IPR check is no longer a condition of the refusal power: it is stated as information in the no-priority successor lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643 (action text, with a limitation that it is neither a condition nor a duty); the refusal power successor lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa keeps only the refusal grounds as its condition.",
+          "resolutionEvidence": ["p-a40fdfe94250776da4819ed5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643",
+        "lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643, lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa; original kept as SPLIT. No typed edges to this record exist in the corpus at main ece1a45c (only the lifecycle successorIds of its own SPLIT predecessor name it)."
+    },
+    {
+      "propositionId": "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+      "inputSha256": "a0ac108eaf1caae69d481c51eb18b4a3ecda2808415c9293619e3f010d4361c7",
+      "outputSha256": "41982bbbb851beb440106b6577a6b0e55ffd91f2b8cde8ff8ded8b77efa40225",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins separately amendable art. 28 principles with different triggers and actors: (1) all site transport uses the higher road network as far as possible (impersonal, every site); (2) for projects requiring large logistic movements transport over water must always be considered; (3) for a water-bound site the client (opdrachtgever) must show that water transport (or site set-up) is factually impossible. Rule 1 has no link to the water-transport trigger, and the record gives no reason for keeping them together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: one for the higher-road-network principle (e1), and one (or two) for the water-transport consideration for large logistic projects and the client proof for a water-bound site (e2, e3), each with the shared art. 28 context (e4-e6) and art. 69 timing.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 28, Ghent supplementary provision (p-7ef260ef3c287ae5df51e714): 'Het werftransport maakt zoveel mogelijk gebruik van het hoger wegennet', 'Bij projecten die grote logistieke bewegingen vereisen, moet steeds de mogelijkheid van transport over water overwogen worden' and 'Als het om een watergebonden werf gaat, toont de opdrachtgever de feitelijke onmogelijkheid ... aan' have different triggers and, for the last, an own actor. Split into three successors lk-ad28743a-bd60-4ce7-b726-547b8dbb1920, lk-eff50574-7e9a-459e-aaac-defb1baf0ce1, lk-f438df9f-53d0-40df-a12a-7260e61dddcb, each with the art. 28 permit and hindrance-policy reservation and the art. 69 timing; original kept as SPLIT.",
+          "resolutionEvidence": ["p-7ef260ef3c287ae5df51e714", "p-71377f919189b37521664418"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] The Flie note speaks of 'these windows', wording copied from the time-window records; this rule sets no time window.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Reword the Flie note for this rule (for example: a planner could see the company's own note of this Ghent site-transport principle).",
+          "resolutionNote": "The successors carry a Flie note for a site-transport principle (or, for the water-bound site, a proof requirement) instead of the copied 'these windows' wording; the original keeps its text as history.",
+          "resolutionEvidence": ["p-7ef260ef3c287ae5df51e714"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins three separately amendable art. 28 principles with different triggers and actors: (1) all site transport uses the higher road network as far as possible; (2) for projects requiring large logistic movements the possibility of water transport must always be considered; (3) for a water-bound site the client (opdrachtgever) must show the factual impossibility of water transport or site set-up. The protocol requires a distinct trigger or actor to get its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: higher road network for site transport (e1); consideration of water transport for projects with large logistic movements (e2); client's burden to show impossibility of water transport for a water-bound site (e3, actor opdrachtgever). Each keeps the art. 28 permit/hindrance-policy reservation (e5, e6) and art. 69 timing (e7).",
+          "resolutionNote": "Same three-way split as for the other reviewer's atomicity finding: successors lk-ad28743a-bd60-4ce7-b726-547b8dbb1920, lk-eff50574-7e9a-459e-aaac-defb1baf0ce1, lk-f438df9f-53d0-40df-a12a-7260e61dddcb; the water-bound-site successor names the client (opdrachtgever) as actor.",
+          "resolutionEvidence": ["p-7ef260ef3c287ae5df51e714", "p-71377f919189b37521664418"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920",
+        "lk-eff50574-7e9a-459e-aaac-defb1baf0ce1",
+        "lk-f438df9f-53d0-40df-a12a-7260e61dddcb"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-ad28743a-bd60-4ce7-b726-547b8dbb1920, lk-eff50574-7e9a-459e-aaac-defb1baf0ce1, lk-f438df9f-53d0-40df-a12a-7260e61dddcb; original kept as SPLIT. No typed edges to this record exist in the corpus at main ece1a45c (only the lifecycle successorIds of its own SPLIT predecessor name it)."
+    },
+    {
+      "propositionId": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+      "inputSha256": "d03bd502d487afda5cf4d7730aa241076b13564b69c976fce62e37103212dfa1",
+      "outputSha256": "97fdfdb2ebc90f6886fad962cb0220f48b49594070fb5b4277185d2ab4f78d08",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins separately amendable rules of art. 66 § 2 with different triggers and deadlines: (1) each planned use is notified via GIPOD or the City portal within the term the college sets in the authorisation; (2) urgent works are registered via GIPOD or the portal at the latest the day after the works, without prejudice to arts. 26.2 and 26.3; (3) if the holder cannot meet those terms, the occupation may go ahead only with the competent service's prior e-mail consent; (4) a portal technical problem preventing timely notification is reported to the IPR without delay. The urgent-works registration has its own trigger and deadline, and the record does not explain keeping them together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Keep as SPLIT history; create successors for the planned-use notification (e1), the urgent-works registration by the day after (e2), and the fallback rules when the terms cannot be met (prior e-mail consent, e3) and for a portal technical problem (e4), each with the chapter III commencement limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 66, § 2, first and second paragraphs (p-a40fdfe94250776da4819ed5): four sentences with their own trigger (each planned use; urgent works; inability to meet 'voormelde termijnen'; a technical portal problem) and deadline or consequence. Split into lk-2f038ede-36d4-4e02-af32-f5804280a7f0, lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, lk-52992ebc-e294-4b31-a252-7d25d6976a12 (planned-use notification within the college-set term; urgent-works registration at the latest the day after, without prejudice to arts. 26.2-26.3; prior e-mail consent; report of a portal failure to the IPR without delay), each with the chapter III commencement limitation; original kept as SPLIT.",
+          "resolutionEvidence": ["p-a40fdfe94250776da4819ed5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins four separately amendable rules of art. 66 § 2, first and second paragraphs, with different triggers: (1) each planned use is notified via the portal unless via GIPOD, within the term the college sets; (2) urgent works are registered via GIPOD or the portal at the latest the day after the works, without prejudice to arts. 26.2-26.3; (3) if the holder cannot meet these terms for any reason the planned occupation may go ahead only with the competent service's prior consent by e-mail; (4) a technical portal problem preventing timely notification is reported to the IPR without delay. Different triggers (planned use, urgent works, inability to meet the term, portal failure) and consequences call for separate records under the protocol.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors for: planned-use notification within the college-set term (e1); next-day registration of urgent works (e2); prior e-mail consent where the terms cannot be met (e3); immediate report of a portal failure to the IPR (e4). Each keeps the chapter III commencement unknown (art. 69).",
+          "resolutionNote": "Same four-way split as for the other reviewer's atomicity finding: successors lk-2f038ede-36d4-4e02-af32-f5804280a7f0, lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, lk-52992ebc-e294-4b31-a252-7d25d6976a12.",
+          "resolutionEvidence": ["p-a40fdfe94250776da4819ed5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-2f038ede-36d4-4e02-af32-f5804280a7f0",
+        "lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08",
+        "lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8",
+        "lk-52992ebc-e294-4b31-a252-7d25d6976a12"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-2f038ede-36d4-4e02-af32-f5804280a7f0, lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, lk-52992ebc-e294-4b31-a252-7d25d6976a12; original kept as SPLIT. No typed edges to this record exist in the corpus at main ece1a45c (only the lifecycle successorIds of its own SPLIT predecessor name it)."
+    },
+    {
+      "propositionId": "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb",
+      "inputSha256": "12b3cd4346ff70efa8c724d50ee33152ceb9c47f92d0708b1f2270298257b96b",
+      "outputSha256": "0261cbeb35a2ec8e854a3c363919088e5bff41f5d8a8bdfdeae9a4aaa49677e2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] Art. 66 § 1, first paragraph, holds two separately amendable rules with different triggers and consequences: a use restriction (the authorisation may be used only for the permitted works or signalling within the holder's own activities) and a liability rule triggered by using subcontractors (the holder stays directly liable towards the City for compliance with the regulation). The record joins them in one action without a reason for not splitting.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep as SPLIT history; create one successor for the use restriction (e1) and one for the holder's direct liability when it uses subcontractors (e2), each with the chapter III commencement limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 66, § 1, first paragraph (p-8a6e7707ab7cc4c4298a5711): the first sentence limits the use of the authorisation, the second makes the holder that uses subcontractors directly liable towards the City; different trigger and consequence. Split into lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f (use restriction; liability when using subcontractors, kind reference), each with the chapter III commencement limitation; original kept as SPLIT with successorIds, successors carry SPLIT_FROM.",
+          "resolutionEvidence": ["p-8a6e7707ab7cc4c4298a5711"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins two separately amendable rules of art. 66 § 1, first paragraph: the use restriction (the annual authorisation may be used only for the permitted works/signalling within the holder's own activities) and the liability rule triggered by subcontracting (a holder that uses subcontractors stays directly liable towards the City for compliance with the regulation). The trigger and the legal consequence differ, so the protocol requires separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep this record as SPLIT history and create two successors: the use restriction (e1, kind obligation/prohibition) and the holder's direct liability towards the City when using subcontractors (e2), each with the chapter III commencement unknown (art. 69).",
+          "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f.",
+          "resolutionEvidence": ["p-8a6e7707ab7cc4c4298a5711"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-3a859c30-447f-41b4-bc85-cb7560b1c07f",
+        "lk-6f17797d-58d0-4de1-b5e9-549d63554e4f"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f; original kept as SPLIT. No typed edges to this record exist in the corpus at main ece1a45c (only the lifecycle successorIds of its own SPLIT predecessor name it)."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9656 propositions, no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9656 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-a950211d-0eed-4f4e-917e-330f308ee728; validate.history fr-45498379-32d4-4f01-aa1c-c31d4cae9349",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true for 15 records; no ERROR diagnostics"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/claude-w25-imp-lp-1b021dfbb904becc24752d16/result",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Redo of the corrections first made in lp-67e79f9a0982553ca05635d3 (PR 1507), rebuilt on main ece1a45c and re-verified against the archived NINF regulation (arts. 28, 62, 66, 67, 69); the successor limitation of lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643 and lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa now says only claude-w25-rev-a asked for the split and claude-w25-rev-b passed the record with a minor finding. Successor records: lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5 -> lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643, lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa; lk-306e2eb3-3238-4099-8f24-a636c58d4a90 -> lk-ad28743a-bd60-4ce7-b726-547b8dbb1920, lk-eff50574-7e9a-459e-aaac-defb1baf0ce1, lk-f438df9f-53d0-40df-a12a-7260e61dddcb; lk-667bf021-c292-4914-8aaa-ac74f96982d0 -> lk-2f038ede-36d4-4e02-af32-f5804280a7f0, lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, lk-52992ebc-e294-4b31-a252-7d25d6976a12; lk-7ff0d588-464f-4cf9-bed6-64443aee17bb -> lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f. No typed edges point to any split original. Twins, not edited (unassigned): the copied 'these windows' Flie note in lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb (tractor ban) and lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f (clean site routes), which set no time window; the garbled clause 'and dates the office types stay the company's own records' in the Flie limitation of unassigned chapter III records such as lk-148fdf4b-7510-4720-b31f-e4df6862da01 and lk-43f2f1b0-24a0-4b20-983a-9f331671229f (dropped in the new successors)."
+}

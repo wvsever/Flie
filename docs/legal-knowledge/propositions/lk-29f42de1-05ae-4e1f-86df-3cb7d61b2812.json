@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-29f42de1-05ae-4e1f-86df-3cb7d61b2812",
+  "kind": "prohibition",
+  "title": "Ghent police regulation on the execution of works, art. 11, § 2, first and second sentences: the public road may not be occupied earlier than one working day before the works begin; in duly justified circumstances the mayor may allow an exception",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. De openbare weg mag niet vroeger worden ingenomen dan één werkdag voor\nde aanvang van de werken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In behoorlijk verantwoorde omstandigheden kan de\nburgemeester hierop een uitzondering toestaan."
+    }
+  ],
+  "actor": {
+    "text": "Whoever occupies the public road in Ghent for works (the sentence is impersonal); the mayor for the exception.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Does not occupy the public road earlier than one working day before the works begin.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "In duly justified circumstances the mayor may allow an exception to the one-working-day limit.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Start of the occupation: at the earliest one working day before the works begin.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
+    "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
+    "LR5 improvement 2026-12-24: split from lk-d44ee91a-4d52-4852-b440-7f36c259b3b5, which a blind Opus final review (claude-w25-rev-b, package lp-aa0cf1501daa2e4e676f8913) found joined the start and end limits of art. 11, § 2 (ATOMICITY, MAJOR). This record states the first and second sentences of § 2 (start limit and the mayor's exception) only; the end of the occupation is stated in lk-1fa09e80-8fa8-4619-801d-4812c6606b43. Quotations re-checked against the archived text.",
+    "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 11, § 2, first and second sentences (start limit and the mayor's exception)."
+    }
+  ]
+}

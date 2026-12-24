@@ -6,6 +6,7 @@ claim ledger, the response branch and publication branches are real git branches
 propositions only; no network, no model, no corpus reads."""
 import argparse
 import base64
+import concurrent.futures
 import copy
 import datetime
 import hashlib
@@ -18,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import uuid
 from unittest import mock
@@ -648,6 +650,41 @@ class PreparedPoolTest(Fixture):
                                                 "origin/main", lane="serialized", pending_rows=rows), 1)
         self.assertEqual(output.read_text(), "pool_refill=1\n")
         self.assertEqual(len(fresh.ledger_factory().load()["claims"]), 1)
+
+    def test_first_formatter_run_is_exclusive_and_later_runs_are_parallel(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        lock, running, seen = threading.Lock(), [], []
+        together = threading.Barrier(3, timeout=20)
+
+        def fake_run(command, **_):
+            with lock:
+                running.append(command)
+                call = len(seen)
+                seen.append((command[-1], len(running)))
+            try:
+                if call == 0:
+                    time.sleep(0.2)  # the other workers are waiting by now
+                    raise subprocess.CalledProcessError(217, command)
+                if call == 1:
+                    time.sleep(0.2)
+                else:
+                    together.wait()  # passes only when the three remaining runs overlap
+            finally:
+                with lock:
+                    running.remove(command)
+
+        with mock.patch.dict(os.environ, {"LEGAL_FACTORY_FORMATTER": "npx --yes example-formatter"}), \
+                mock.patch.object(cli.subprocess, "run", side_effect=fake_run), \
+                concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+            # As in a sweep, every worker builds its own executor and formatter.
+            futures = [pool.submit(cli.formatter_from_env(), [f"{n}.json"], self.base) for n in range(5)]
+            errors = [future.exception() for future in futures]
+        # The failed install is reported and does not count as installed: the next run is exclusive again.
+        self.assertEqual([type(e) for e in errors if e], [subprocess.CalledProcessError])
+        self.assertEqual([count for _, count in seen[:2]], [1, 1])
+        self.assertEqual(sorted(path for path, _ in seen), [f"{n}.json" for n in range(5)])
 
     def test_live_pool_claim_refreshes_context_after_main_changes(self):
         old = self.runner()
