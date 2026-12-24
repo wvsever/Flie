@@ -1,0 +1,2839 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d17fb1de-90bb-4061-802f-872fb1354886",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1887,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-973e21e792e1823a20c73f21",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+      "startedAt": "2026-12-24T11:44:27Z",
+      "completedAt": "2026-12-24T11:56:53Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "ghent-infrastructure-works-regulation-2021",
+          "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+        }
+      ],
+      "assigned": [
+        "lk-981ff420-40eb-4599-8f7f-ba902eda61a9",
+        "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+        "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+        "lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-981ff420-40eb-4599-8f7f-ba902eda61a9",
+          "inputSha256": "dc8ad9d1a672e8a724fcd11f8e59cf43d2f4157a8b12fd4f906673ea61c199aa",
+          "outputSha256": "e49f2c420d0021ef48fde9563407d749e8c7aee8f2b2d00128772ca817821765",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/2",
+              "explanation": "[Opus b f1] Art. 24 says the public transport, waste collection and emergency services are warned 'gelijktijdig met het stadsbestuur' of the actual start date of the works and of its consequences; the condition only says they are also notified five working days before, without the content (actual start date and consequences) or the simultaneity.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "Add that the services are warned at the same time as the City of the actual start date of the works and of its consequences.",
+              "rootCause": "EXTRACTION",
+              "resolutionNote": "Verified in the continuation of art. 24 (p-85da86c78ed141e59baf6f88): the services are warned 'gelijktijdig met het stadsbestuur ... van de werkelijke begindatum van de werken evenals van de gevolgen hiervan'. Condition 3 and the title now state that they are warned at the same time as the City of the actual start date and its consequences; quotation added as e13.",
+              "resolutionEvidence": [
+                "p-85da86c78ed141e59baf6f88",
+                "p-21bb3846f13cf40bf6396722"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-21bb3846f13cf40bf6396722",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-85da86c78ed141e59baf6f88",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c8d52e3674027e8ae6009c51",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": []
+        },
+        {
+          "propositionId": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+          "inputSha256": "3a2abc71115fba1de0e4269301ee438004c67445b0cffaa47a13c2d08299c96e",
+          "outputSha256": "3fecdc876f17324605bc59ff946ff8586553c7460c01e3883c985837895474a6",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e9",
+                "e10",
+                "e16",
+                "e17"
+              ],
+              "explanation": "[Opus a f1] The record joins independently amendable duties of art. 26 with different triggers, addressees and terms: the residents' letter at the latest 7 calendar days before the start where mobility or accessibility of streets is affected (Ghent supplementary provision); direct contact with operators of shops, catering, businesses or community facilities at the latest 5 calendar days before the start where their access, permitted terraces or utility supply is affected; written information to residents at least 48 hours before the start for category 1, 2 and specific works (art. 26.2); a digital copy of that letter to the City before the start; and a site board with the client's name, phone, start and expected end date. Each has its own trigger or consequence and can change separately, and the corpus already holds the parallel category 3 duties of art. 26.3 as separate records (cf8911aa, 2d02afc8, de8ffefa).",
+              "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) content and 7-calendar-day residents' letter for works affecting mobility/accessibility (Ghent supplementary provision, applicable to category 1, 2 and specific works by the 26.2 Ghent provision unless the permit or prior agreements provide otherwise); (2) 5-calendar-day direct contact with operators; (3) 48-hour written residents' information with its listed content for category 1, 2 and specific works and the digital copy to the City; (4) site board for category 1, 2 and specific works. State the art. 26.3 exception for urgent and isolated category 3 works and the art. 26.4 refusal/postponement/stop power in each, or once in a linked record.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in art. 26 (Ghent supplementary provision, p-7683de519c08418c654d433f and p-ebf7f2dbc7f56f0ed74e3fbf; art. 26.2, p-ebf7f2dbc7f56f0ed74e3fbf and p-f76a9bcdf6b63d95926d69d0; art. 26.4, p-4976ed2df784129f371f56a6). Split into six successors, one duty each, following reviewer b's finer split, which the text supports (the additional later-phase letter and the copy to the City have their own trigger or recipient): content of the communication and 7-calendar-day residents' letter (lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983); 5-calendar-day direct contact with operators (lk-b97aac9b-0b3a-4475-a405-465d6950aea5); additional residents' letter for later-phase works (lk-24e0abe9-6295-4d0b-8295-3597a4c846fa); 48-hour written information of art. 26.2 with its listed content (lk-b327aeee-cb07-4981-9b7f-9283695613de); digital copy of that letter to the City before the start (lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b); site board of art. 26.2 (lk-be938796-19a7-4539-9dd1-2d3179a6f183). The successors of the supplementary provision state the art. 26.3 adapted-rules carve-out for urgent and category 3 works not part of a wider project, the art. 26.2 proviso (permit or prior agreements may provide otherwise) and the City's refusal/stop power; the 26.2 successors state the art. 26.4 postponement or stop power or the power to urge placing the boards where the text ties them. Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+              "resolutionEvidence": [
+                "p-7683de519c08418c654d433f",
+                "p-ebf7f2dbc7f56f0ed74e3fbf",
+                "p-f76a9bcdf6b63d95926d69d0",
+                "p-4976ed2df784129f371f56a6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus b f1] The record joins several independently amendable duties of art. 26 with different triggers, recipients and sources (Ghent supplementary provision versus Code text of art. 26.2): (a) the residents' letter at the latest 7 calendar days before works that affect mobility or accessibility of streets; (b) direct contact with operators of shops, catering, businesses, community facilities or terraces at the latest 5 calendar days before, or where utility supply is interrupted; (c) the extra residents' letter for later-phase connections; (d) for category 1, 2 and specific works the written information to residents at least 48 hours before the start; (e) the digital copy of that letter to the City before the start; and (f) a site board with client name, phone number, start date and expected end date. Each has its own actor-recipient, trigger and consequence, and the site board is not an information duty to residents at all. The protocol requires a separate record for each distinct trigger or independently amendable consequence.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e6",
+                "e9",
+                "e10",
+                "e16",
+                "e17"
+              ],
+              "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) content and timing of the Ghent residents' communication with the 7-calendar-day letter for works affecting mobility or accessibility (supplementary provision, with the art. 26.2 derogation that permits or prior agreements may provide otherwise and the art. 26.3 adapted rules for urgent and stand-alone category 3 works); (2) the 5-calendar-day direct contact with operators; (3) the extra residents' letter for later-phase works; (4) art. 26.2 48-hour written information for category 1, 2 and specific works with its listed contents; (5) the digital copy to the City; (6) the art. 26.2 site board. Keep the refusal or stop power (supplementary provision and art. 26.4) as a limitation or its own record.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983, lk-b97aac9b-0b3a-4475-a405-465d6950aea5, lk-24e0abe9-6295-4d0b-8295-3597a4c846fa, lk-b327aeee-cb07-4981-9b7f-9283695613de, lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b, lk-be938796-19a7-4539-9dd1-2d3179a6f183.",
+              "resolutionEvidence": [
+                "p-7683de519c08418c654d433f",
+                "p-ebf7f2dbc7f56f0ed74e3fbf",
+                "p-f76a9bcdf6b63d95926d69d0",
+                "p-4976ed2df784129f371f56a6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7683de519c08418c654d433f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f76a9bcdf6b63d95926d69d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4976ed2df784129f371f56a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1bd6e7be8caecfab79431f39",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-091a92886ab9536122b2c69e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "successorIds": [
+            "lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983",
+            "lk-b97aac9b-0b3a-4475-a405-465d6950aea5",
+            "lk-24e0abe9-6295-4d0b-8295-3597a4c846fa",
+            "lk-b327aeee-cb07-4981-9b7f-9283695613de",
+            "lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b",
+            "lk-be938796-19a7-4539-9dd1-2d3179a6f183"
+          ],
+          "notes": "LR5 improvement 2026-12-24: split into lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983, lk-b97aac9b-0b3a-4475-a405-465d6950aea5, lk-24e0abe9-6295-4d0b-8295-3597a4c846fa, lk-b327aeee-cb07-4981-9b7f-9283695613de, lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b, lk-be938796-19a7-4539-9dd1-2d3179a6f183; original kept as SPLIT. No typed edges to this record exist in the corpus; lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272 and lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d (unassigned, not edited) name it in condition text as the home of the general art. 26 rules."
+        },
+        {
+          "propositionId": "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+          "inputSha256": "e99ac8fba312d00d2db1739d5708f4b531b756410323420d77bd212df7046752",
+          "outputSha256": "6c07b0053940eecf971592223aae3fb6253340516c7964fb08777a3651649089",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "e15",
+                "e16"
+              ],
+              "explanation": "[Opus a f1] Art. 34.1 lists separate hindrance-reduction measures and the record states five of them as one obligation: permanent pedestrian access to homes and shops (fill or pedestrian bridge), an intact protected footpath along the route, garage access interrupted as briefly as possible and restored at the end of each day, trench filling and re-paving following laying with a 250 m maximum open trench without express City permission, and the pre-weekend/holiday rule (all trenches and pits filled to paving level and less than 50 m left to re-pave in built-up areas, with its own urgent-works and technical-reasons exceptions). These have different triggers (continuous, end of each day, before a weekend or holiday of at least two calendar days), different quantities and exceptions, and different modality (the 250 m and weekend rules are firm limits, the others measures to be taken into account, as the limitation itself notes); each is independently amendable.",
+              "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) pedestrian access to homes and shops and an intact, protected footpath along the route (with the protection between footpath, site and street); (2) garage entrances interrupted as briefly as possible and access restored at the end of each day unless otherwise agreed; (3) trench filling and re-paving as close as possible to laying, with no more than 250 m open trench without express City permission; (4) the pre-weekend/holiday filling and under-50 m re-paving rule with the urgent-works exception and the technical-reasons exception tied to it. Keep the art. 34.3 enforcement and art. 66 § 4 reference as limitations.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in art. 34.1 (p-011d392986bdc83267611a47, p-11fb3f72bd9ff76763bc360c, p-89bbb28ec197e9f88cdaf21e). Both reviewers proposed the same four-way split, which the text supports: pedestrian access to homes and shops and the intact protected footpath, with the protection between footpath, site and street (lk-07b8be04-244b-4277-978e-f6ef746dc662); garage access interrupted as briefly as possible and restored at the end of each day unless otherwise agreed (lk-f85e1298-aa48-4d9e-a227-cb8e20119743); trench filling and re-paving following laying with the 250 m open-trench limit unless expressly allowed (lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd); the rules before a weekend or holiday of at least two calendar days with the urgent-works carve-out and the technical-reasons exception (lk-a245d8cd-51e6-4b17-a622-b6d68af48d81). Each successor keeps the 'rekening houden met' framing, the art. 34.3 enforcement and the art. 66 § 4 annual-authorisation reference as limitations; the technical-reasons exception stays tied to the weekend rules with its wider reach unknown. Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+              "resolutionEvidence": [
+                "p-011d392986bdc83267611a47",
+                "p-11fb3f72bd9ff76763bc360c",
+                "p-89bbb28ec197e9f88cdaf21e"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus b f1] The record joins five separately listed measures of art. 34.1 with different triggers and exceptions: permanent pedestrian access to homes and shops via filled trench or pedestrian bridge; an intact protected footpath along the route; garage access interrupted as briefly as possible and restored at the end of each day unless agreed otherwise; trench filling and re-paving closely after laying with the 250 m open-trench limit unless the City expressly allows more; and the rules before a weekend or holiday of at least two calendar days (all trenches and pits filled to paving level; inside built-up areas less than 50 m left to re-pave, with signalling), which alone carry the urgent-works carve-out and the technical-reasons exception. The weekend/holiday rule has its own trigger and exceptions, and the 250 m limit has its own permission route, so they are independently amendable requirements that need their own records.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e15",
+                "e16"
+              ],
+              "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) permanent pedestrian access to homes and shops and the intact protected footpath along the route; (2) garage access interrupted as briefly as possible and restored at the end of each day unless agreed otherwise; (3) filling and re-paving following laying closely with the 250 m open-trench limit unless expressly allowed by the City; (4) before a weekend or holiday period of at least two calendar days, trenches and pits filled to paving level and, inside built-up areas, less than 50 m left to re-pave with signalling, with the urgent-works carve-out for the re-paving rule and the technical-reasons exception in consultation with the City's contact person (scope beyond the weekend rules kept unknown). Keep the art. 34.1 'rekening houden met' framing and the art. 34.3 enforcement in each successor's limitations.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-07b8be04-244b-4277-978e-f6ef746dc662, lk-f85e1298-aa48-4d9e-a227-cb8e20119743, lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd, lk-a245d8cd-51e6-4b17-a622-b6d68af48d81.",
+              "resolutionEvidence": [
+                "p-011d392986bdc83267611a47",
+                "p-11fb3f72bd9ff76763bc360c",
+                "p-89bbb28ec197e9f88cdaf21e"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-011d392986bdc83267611a47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-11fb3f72bd9ff76763bc360c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-89bbb28ec197e9f88cdaf21e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28cec38bca482112ca74ff2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d969d5facbffdab07e45ea5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50ecfa17794aec7337e7f871",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "successorIds": [
+            "lk-07b8be04-244b-4277-978e-f6ef746dc662",
+            "lk-f85e1298-aa48-4d9e-a227-cb8e20119743",
+            "lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd",
+            "lk-a245d8cd-51e6-4b17-a622-b6d68af48d81"
+          ],
+          "notes": "LR5 improvement 2026-12-24: split into lk-07b8be04-244b-4277-978e-f6ef746dc662, lk-f85e1298-aa48-4d9e-a227-cb8e20119743, lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd, lk-a245d8cd-51e6-4b17-a622-b6d68af48d81; original kept as SPLIT. No typed edges or text references to this record exist in other records."
+        },
+        {
+          "propositionId": "lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75",
+          "inputSha256": "dbb3e5a3068dae19a8557e8860efe01434644879f248f50323df3af7bb70b96f",
+          "outputSha256": "1f9ef684ce00493c7e04a3bea7fed9f560115d5e112808c6b2dd7f42b34c64b3",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/5",
+              "explanation": "[Opus a f1] The limitation points to lk-3429a2d5 for the mayor's art. 10 power to impose execution outside normal working hours, but lk-3429a2d5 is now a SPLIT history record; that power is stated in its active successor lk-fa7495b8.",
+              "proposedCorrection": "Refer to lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 instead of lk-3429a2d5-47c0-4e63-b348-be7c61595bf6.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "RESOLVED",
+              "resolutionNote": "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6 is SPLIT; its ACTIVE successor lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 states the mayor's art. 10 power (last paragraph). Limitation 5 now points to lk-fa7495b8 and names it as a successor of the split record.",
+              "resolutionEvidence": [
+                "p-b285d69e351670c4c9e74b50"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/5",
+              "explanation": "[Opus b f1] The improvement note says the mayor's power under art. 10 of the works police regulation to impose execution outside normal working hours is stated in lk-3429a2d5-47c0-4e63-b348-be7c61595bf6, but that record is now SPLIT history; the ACTIVE successor stating that power is lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Point the cross-reference to lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 (art. 10, last paragraph).",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6 is SPLIT; its ACTIVE successor lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 states the mayor's art. 10 power (last paragraph). Limitation 5 now points to lk-fa7495b8 and names it as a successor of the split record.",
+              "resolutionEvidence": [
+                "p-b285d69e351670c4c9e74b50"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[Opus b f2] Art. 29 ends with 'De Stad Gent kan voor specifieke situaties ook specifieke uren voor uitvoering van de werken opleggen'; the record states the restrict/extend power of the Ghent supplementary provision but not this power to impose specific hours for specific situations.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the City's power condition that it may also impose specific execution hours for specific situations.",
+              "rootCause": "EXTRACTION",
+              "resolutionNote": "Verified: art. 29 ends 'De Stad Gent kan voor specifieke situaties ook specifieke uren voor uitvoering van de werken opleggen.' (p-f30c9f7623d98a431c8ad1e4). The City's power condition and the title now include it; quotation added as e12.",
+              "resolutionEvidence": [
+                "p-f30c9f7623d98a431c8ad1e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b285d69e351670c4c9e74b50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f30c9f7623d98a431c8ad1e4",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": []
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9492 propositions, no errors"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9492 records, 0 errors, 0 cycles"
+        },
+        {
+          "command": "validate.proposition fr-eb45a324-4291-4ada-833f-5c8c7c0902c9; validate.history fr-4eedbcb6-6c2d-4f32-a4ab-72281ad086a6",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "allValid true for 14 records; no ERROR diagnostics"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scr-claude-w25-imp-lp-973e21e792e1823a20c73f21/result",
+          "result": "PASS",
+          "kind": "SCHEMA"
+        }
+      ],
+      "notes": "Successor records: lk-af5874ec-2555-4a6b-9dcd-179269958290 -> lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983, lk-b97aac9b-0b3a-4475-a405-465d6950aea5, lk-24e0abe9-6295-4d0b-8295-3597a4c846fa, lk-b327aeee-cb07-4981-9b7f-9283695613de, lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b, lk-be938796-19a7-4539-9dd1-2d3179a6f183; lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba -> lk-07b8be04-244b-4277-978e-f6ef746dc662, lk-f85e1298-aa48-4d9e-a227-cb8e20119743, lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd, lk-a245d8cd-51e6-4b17-a622-b6d68af48d81. No typed edges to either split original; text references to lk-af5874ec-2555-4a6b-9dcd-179269958290 in unassigned lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272, lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d (not edited). No twin defects found."
+    },
+    "propositions": {
+      "lk-981ff420-40eb-4599-8f7f-ba902eda61a9": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-981ff420-40eb-4599-8f7f-ba902eda61a9",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 24 (start of works): the client of category 1 or 2 works or specific works (or of a new phase when the City asks) gives the City a completed notification form (model of art. 25) at the latest five working days before the start, entered in GIPOD once GIPOD allows it; public transport, waste collection and emergency services are also warned, at the same time as the City and at the latest five working days ahead, of the actual start date and its consequences where the works risk hindering them or need a diversion; the notification states how the residents' information duty of art. 26 was met, unless this was already done beforehand, and the City may refuse the start or stop the works if it was not; the City may set its own system and term for category 3 notifications",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Stad Gent, ten laatste vijf werkdagen voor de aanvang van (synergie)werken van categorie 1 of 2 of"
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "specifieke werken of een nieuwe fase binnen zo’n werk (indien melding van de start van de fases"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gevraagd door de Stad Gent) een ingevuld meldingsblad volgens het model in art. 25. Zodra GIPOD"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het nutsbedrijf/ de opdrachtgever (andere dan de Stad Gent) of zijn/haar aangestelde bezorgt de"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "huisvuilinzameling, de noodhulp (de politie, brandweer, ambulance) het risico lopen te worden"
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gehinderd of een wegomlegging noodzakelijk is, dan worden zij eveneens ten laatste vijf werkdagen"
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij de melding van start van de werken moet duidelijk aangegeven worden op welke manier de informatieplicht"
+          },
+          {
+            "id": "e8",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "weigeren of werken stilleggen als de informatieplicht niet vervuld is."
+          },
+          {
+            "id": "e9",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwachting van een adequate oplossing via GIPOD, behoudt de Stad Gent zich recht voor om een eigen"
+          },
+          {
+            "id": "e10",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-c8d52e3674027e8ae6009c51",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Nummer wachtdienst (24 uur op 24 uur en 7 dagen op 7 bereikbaar)"
+          },
+          {
+            "id": "e11",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          },
+          {
+            "id": "e12",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-21bb3846f13cf40bf6396722",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "van artikel 26 vervuld werd, tenzij dit reeds op voorhand is gebeurd."
+          },
+          {
+            "id": "e13",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-85da86c78ed141e59baf6f88",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "binnen zo’n werk, gelijktijdig met het stadsbestuur verwittigd van de werkelijke begindatum van de\nwerken evenals van de gevolgen hiervan."
+          }
+        ],
+        "actor": {
+          "text": "The utility company or client (other than the City) of the works, or its appointee.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Notify the start of the works to the City with the art. 25 notification form, and to affected services.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to (synergy) works of category 1 or 2, specific works, and a new phase of such a work where the City asks for phase notifications.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "The form (art. 25) includes, among other things, a 24/7 standby number, place, nature, start date and expected end date (including repair) and contractor details.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "Public transport, household waste collection and emergency services (police, fire brigade, ambulance), when the size or nature of the works risks hindering them or a diversion is needed, are also warned at the latest five working days before the start of the works or new phase, at the same time as the City, of the actual start date of the works and of its consequences.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e13"
+            ]
+          },
+          {
+            "text": "The notification states how the information duty of art. 26 was fulfilled, unless this was already done beforehand; if the information duty was not fulfilled, the City may refuse the start or stop the works.",
+            "evidenceIds": [
+              "e7",
+              "e12",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For category 3 works the City reserves its own system and term for notification, pending a GIPOD solution.",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At the latest five working days before the start of the works or phase; entered in GIPOD as soon as GIPOD allows.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Five working days.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "The rest of art. 24 (a later passage) adds that a start delayed by more than one week must be announced to the City and residents; not stated here.",
+          "For Flie: a Ghent work order could carry an office reminder five working days before its planned start to send the notification; Flie sends nothing to the City or GIPOD.",
+          "Not stated in the claims: for category 3 works the Code text of art. 24 has the client send the City a digital overview list of started works at the latest on the first working day after the start (or at the moment of the start where it reports in real time); Ghent's partly derogating provision reserves the City's own system and term for these notifications.",
+          "LR5 improvement 2026-12-24: condition 3 now carries the proviso of the Ghent partly derogating provision to art. 24 ('tenzij dit reeds op voorhand is gebeurd': unless this was already done beforehand).",
+          "LR5 improvement 2026-12-24: the condition on public transport, waste collection and emergency services now states, from the continuation of art. 24 (p-85da86c78ed141e59baf6f88), that they are warned at the same time as the City of the actual start date of the works and of its consequences.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-122-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-af5874ec-2555-4a6b-9dcd-179269958290": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 26 (information of residents, Ghent supplementary and partly derogating provisions): the client informs in time about the nature, extent, duration, diversions and contacts of the works; where works affect mobility or accessibility of streets the residents' letter is delivered at the latest 7 calendar days before the start; where they affect access to shops, catering, businesses or community facilities, permitted terraces, or interrupt utility supply, operators are contacted directly at the latest 5 calendar days before; for category 1 and 2 and specific works residents nearby receive written information at least 48 hours before the start, the City receives a digital copy of that letter before the works start and a site board states the client's name, a client telephone number, the start date and the expected end date or execution period; if the duty is not met the City may refuse or postpone the start or stop the works",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij werken die de mobiliteit in en/of de bereikbaarheid van een of meerdere straten impacteren, de moet de"
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bewonersbrief uiterlijk 7 kalenderdagen vóór de start van de werken bedeeld worden.."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij werken die impact hebben op de toegang tot handels- en horecazaken, bedrijven of gemeenschaps-"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "laatste 5 kalenderdagen vóór de start van de werken rechtstreeks contact opgenomen worden met de uitbaters"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(werfverantwoordelijke) en – indien verschillend – de verantwoordelijke voor de signalisatie."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een bijkomende bewonersbrief moet bedeeld worden bij koppelingen, huisaansluitingen en andere werken die"
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Er moet tijdig en duidelijk gecommuniceerd worden over de aard en het waarom van de nuts- en"
+          },
+          {
+            "id": "e8",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De principes van voorgaande aanvullende bepaling zijn van toepassing, met inbegrip van de daarin vermelde"
+          },
+          {
+            "id": "e9",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het nutsbedrijf / de opdrachtgever bezorgt aan de bewoners in de directe omgeving van de werken"
+          },
+          {
+            "id": "e10",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tenminste 48 uur voor de start van de werken schriftelijk onderstaande informatie:"
+          },
+          {
+            "id": "e11",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Stad Gent kan de start van de werken weigeren of werken stilleggen als de informatieplicht niet vervuld is."
+          },
+          {
+            "id": "e12",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of"
+          },
+          {
+            "id": "e13",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de Stad Gent vaststelt dat de melding van de start van de werken of de schriftelijke informatie"
+          },
+          {
+            "id": "e14",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aan de bewoners niet gebeurd is of niet tijdig bezorgd is, dan kan ze de start van de werken uitstellen"
+          },
+          {
+            "id": "e15",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          },
+          {
+            "id": "e16",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-f76a9bcdf6b63d95926d69d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor aanvang van de werken bezorgt het nutsbedrijf / de opdrachtgever aan de Stad Gent digitaal\neen kopie van deze brief ."
+          },
+          {
+            "id": "e17",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-f76a9bcdf6b63d95926d69d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een bord aan de werf vermeldt de naam van de opdrachtgever, een telefoonnummer van de\nopdrachtgever de startdatum, de vermoedelijke einddatum of de uitvoeringstermijn."
+          }
+        ],
+        "actor": {
+          "text": "The utility company or client of works in Ghent; the 48-hour written information to residents, the copy to the City and the site board of art. 26.2 apply to category 1 and 2 and specific works.",
+          "evidenceIds": [
+            "e9",
+            "e16",
+            "e17"
+          ]
+        },
+        "action": {
+          "text": "Inform residents and operators in writing and in time about the works.",
+          "evidenceIds": [
+            "e7",
+            "e9",
+            "e10"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The information covers the nature and reason of the works, extent and duration (start and end date) of the hindrance, diversions per mode, waste collection and delivery arrangements, and contact details of the client or pilot, the site manager and, if different, the person responsible for signalling.",
+            "evidenceIds": [
+              "e5",
+              "e7"
+            ]
+          },
+          {
+            "text": "An extra residents' letter is needed for connections, house connections and other later-phase works of the same permitted project.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "For category 1 and 2 and specific works the Ghent terms apply unless the permit or prior agreements with the City provide otherwise.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "For category 1 and 2 and specific works (art. 26.2), the utility company or client sends the City a digital copy of the written residents' information before the works start.",
+            "evidenceIds": [
+              "e16"
+            ]
+          },
+          {
+            "text": "For category 1 and 2 and specific works (art. 26.2), a board at the site states the name of the client, a telephone number of the client, the start date and the expected end date or the execution period.",
+            "evidenceIds": [
+              "e17"
+            ]
+          },
+          {
+            "text": "If the start notification or the written information to residents was not given or not given in time, the City may refuse or postpone the start or stop the works.",
+            "evidenceIds": [
+              "e11",
+              "e13",
+              "e14"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Urgent works and category 3 works that are not part of a larger project follow adapted rules (art. 26.3).",
+            "evidenceIds": [
+              "e12"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Residents' letter at the latest 7 calendar days before the start where works affect mobility or accessibility of one or more streets.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Direct contact with operators at the latest 5 calendar days before the start where access to shops, catering, businesses or community facilities, permitted use of adjoining public domain, or utility supply is affected.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Written information to residents in the immediate surroundings at least 48 hours before the start.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e15"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "7 calendar days, 5 calendar days and 48 hours before the start.",
+            "evidenceIds": [
+              "e2",
+              "e4",
+              "e10"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Consequence: the City may refuse or postpone the start or stop the works until the information is delivered plus the minimum term (art. 26.4).",
+          "For Flie: office reminders tied to a Ghent work order's planned start (7 days, 5 days, 48 hours) could help the company meet these terms; Flie sends no letters itself and keeps no residents' data.",
+          "LR5 improvement 2026-12-24: the actor is no longer limited to category 1 and 2 and specific works: the Ghent supplementary provision to art. 26 (content of the communication, 7-calendar-day residents' letter, 5-calendar-day contact with operators) is not limited to those categories, and only urgent works and category 3 works not part of a larger project follow adapted rules (art. 26.3). Added the art. 26.2 duties to send the City a digital copy of the residents' letter and to place a site board.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+          "LR5 improvement 2026-12-24: split into lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983, lk-b97aac9b-0b3a-4475-a405-465d6950aea5, lk-24e0abe9-6295-4d0b-8295-3597a4c846fa, lk-b327aeee-cb07-4981-9b7f-9283695613de, lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b, lk-be938796-19a7-4539-9dd1-2d3179a6f183 because the record joined six separately amendable duties of art. 26 with different triggers, recipients and terms (content and 7-calendar-day residents' letter, 5-calendar-day operator contact, additional letter for later-phase works, 48-hour written information of art. 26.2, digital copy to the City, site board). This record keeps its text and history; the successors state each duty from the archived text."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-122-review.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining six separately amendable duties of art. 26 (Ghent supplementary provision: content and 7-calendar-day residents' letter, 5-calendar-day operator contact, additional letter for later-phase works; art. 26.2: 48-hour written information, digital copy to the City, site board), with different triggers, recipients and terms; two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found these must be separate records. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983",
+            "lk-b97aac9b-0b3a-4475-a405-465d6950aea5",
+            "lk-24e0abe9-6295-4d0b-8295-3597a4c846fa",
+            "lk-b327aeee-cb07-4981-9b7f-9283695613de",
+            "lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b",
+            "lk-be938796-19a7-4539-9dd1-2d3179a6f183"
+          ]
+        }
+      },
+      "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 34.1 (nuisance and accessibility measures): homes and shops stay permanently accessible on foot, with the trench filled or bridged by a pedestrian bridge with side supports; an intact and protected footpath stays available along the route; garage entrances are interrupted as briefly as possible and access is restored at the end of each day unless agreed otherwise; trench filling and re-paving follow laying as closely as possible and no more than 250 m of trench may be open without express City permission; before a weekend or holiday of at least two calendar days all trenches and pits in the public domain are filled (even provisionally) to paving level and, inside built-up areas, less than 50 m of trench length remains to be re-paved (the re-paving rule does not apply to urgent works, and exceptions for technical reasons may be agreed with the City's contact person)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• de toegankelijkheid van privé-eigendom garanderen : woningen en handelspanden moeten"
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "permanent toegankelijk zijn voor voetgangers; hiervoor wordt de sleuf aangevuld of overbrugd"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "met een personenbruggetje voorzien van zijdelingse steunen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• Langs het wegtracé is er steeds een intact en beveiligd voetpad beschikbaar voor de voetgangers"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zowel de Stad Gent als de nutsbedrijven / andere opdrachtgevers engageren zich om bij de uitvoering"
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• De inritten of doorgangen naar garages zo kort mogelijk onderbreken tenzij technisch"
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de betrokkenen, wordt op het einde van elke dag de toegang mogelijk gemaakt. Er kunnen"
+          },
+          {
+            "id": "e8",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "openliggende sleuf mag nooit meer dan 250m bedragen, tenzij de Stad Gent hier uitdrukkelijk"
+          },
+          {
+            "id": "e9",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• Voor het begin van het weekend of een vakantieperiode van minstens twee kalenderdagen,"
+          },
+          {
+            "id": "e10",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1) alle sleuven en putten in het publiek domein aanvullen (zelfs indien voorlopig) tot op het"
+          },
+          {
+            "id": "e11",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(2) het nog te herbestraten gedeelte in de bebouwde kom moet minder dan 50 meter van de"
+          },
+          {
+            "id": "e12",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "opdrachtgever signalisatie aan. De bepaling over herbestrating geldt niet bij dringende werken."
+          },
+          {
+            "id": "e13",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de sleuf en de heraanleg van de verharding steeds zo kort mogelijk op elkaar. De maximaal"
+          },
+          {
+            "id": "e14",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          },
+          {
+            "id": "e15",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-89bbb28ec197e9f88cdaf21e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In overleg tussen de contactpersoon van de Stad Gent en het nutsbedrijf/ de opdrachtgever kan"
+          },
+          {
+            "id": "e16",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-89bbb28ec197e9f88cdaf21e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "op deze bepalingen een uitzondering worden toegestaan om technische redenen. Onder meer bij"
+          }
+        ],
+        "actor": {
+          "text": "The City, utility companies and other clients of works in Ghent, and their contractors on site.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Keep properties and footpaths accessible and limit open trenches during the works.",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Homes and shops stay permanently accessible for pedestrians; the trench is filled or bridged with a pedestrian bridge with side supports.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "An intact and protected footpath is always available along the route.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Entrances and passages to garages are interrupted as briefly as possible unless technically unavoidable; unless otherwise agreed and communicated, access is restored at the end of each day.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "Filling the trench and re-laying the paving follow the laying of the lines as closely as possible; the open trench never exceeds 250 m without express City permission.",
+            "evidenceIds": [
+              "e13",
+              "e8"
+            ]
+          },
+          {
+            "text": "Before a weekend or holiday period of at least two calendar days, all trenches and pits in the public domain are filled (even provisionally) to paving level, and inside built-up areas the part still to be re-paved is under 50 m of trench length, with signalling.",
+            "evidenceIds": [
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The re-paving rule before weekends does not apply to urgent works.",
+            "evidenceIds": [
+              "e12"
+            ]
+          },
+          {
+            "text": "In consultation between the City's contact person and the utility company or client, an exception to 'these provisions' may be allowed for technical reasons, among other things to the re-paving rule for connections (overkoppelingen) within a work. In the archived PDF this paragraph is indented under the bullet on weekends and holiday periods, so it appears to refer to the weekend and holiday rules; the text does not say expressly whether it also covers the other measures of art. 34.1.",
+            "evidenceIds": [
+              "e15",
+              "e16"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e14"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "250 m maximum open trench; under 50 m left to re-pave before a weekend or holiday of at least two calendar days.",
+            "evidenceIds": [
+              "e8",
+              "e11",
+              "e9"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "For Flie: a Friday or pre-holiday checklist item on a Ghent trench work order (trenches filled, length left to re-pave) could be offered as an office-configured option, off by default for workers.",
+          "Art. 34.1 introduces these points as measures that 'must be taken into account' in limiting hindrance, under a commitment of the City and the clients; only the 250 m limit and the weekend rules are worded as firm limits. The City may impose further conditions in its answer or permits, and art. 34.3 lets it order compliance, act ex officio at the client's cost or stop the works.",
+          "LR5 improvement 2026-12-24: the technical-reasons exception is no longer stated as an exception to all of art. 34.1: its place in the archived layout (indented under the weekend and holiday bullet) ties it to those rules, and its wider reach is left unknown.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+          "LR5 improvement 2026-12-24: split into lk-07b8be04-244b-4277-978e-f6ef746dc662, lk-f85e1298-aa48-4d9e-a227-cb8e20119743, lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd, lk-a245d8cd-51e6-4b17-a622-b6d68af48d81 because the record joined separately listed measures of art. 34.1 with different triggers, quantities and exceptions (pedestrian access and protected footpath, garage access, trench filling with the 250 m limit, the weekend and holiday rules). This record keeps its text and history; the successors state each measure from the archived text."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-122-review.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining separately listed measures of art. 34.1 (pedestrian access to homes and shops and the protected footpath; garage access restored at the end of each day; trench filling and re-paving with the 250 m open-trench limit; the rules before a weekend or holiday of at least two calendar days with their urgent-works and technical-reasons exceptions), with different triggers, quantities and exceptions; two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found these must be separate records. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-07b8be04-244b-4277-978e-f6ef746dc662",
+            "lk-f85e1298-aa48-4d9e-a227-cb8e20119743",
+            "lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd",
+            "lk-a245d8cd-51e6-4b17-a622-b6d68af48d81"
+          ]
+        }
+      },
+      "lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, arts. 29 and 59: utility and infrastructure works in Ghent are carried out only on working days (Monday to Friday except public holidays) between 7:00 and 18:00, including all directly or indirectly linked activities such as deliveries, transport and site set-up, unless the City allows otherwise; urgent works and category 3 customer connections are excepted, and category 3 customer connections may also be done on Saturday 7:00-18:00; deliveries between 22:00 and 6:00 and night work need prior permission under the Ghent police regulations; the City may restrict or, on reasoned request, extend the hours and may impose specific hours for specific situations",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Er wordt slechts gewerkt op werkdagen (art. 59) tussen 7 en 18 uur. Dit geldt voor alle activiteiten"
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "die direct of indirect met het werk verbonden zijn zoals leveringen, transporten, werfinrichting e.d."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Hiervan kan alleen afgeweken worden als er toestemming is van de Stad Gent. Deze verplichting geldt"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "algemeen met uitzondering van dringende werken en klantaansluitingen categorie 3."
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Klantaansluitingen categorie 3 mogen ook op zaterdag tussen 7 en 18 uur."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Belevering van werven tussen 22u00 en 6u00 en uitvoering van werken buiten de normale uren (zoals"
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "nachtwerk) is enkel mogelijk met de nodige voorafgaande toelating overeenkomstig de politiereglementering"
+          },
+          {
+            "id": "e8",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De uren waarop gewerkt mag worden kunnen beperkt worden door de Stad Gent en kunnen zo nodig op basis"
+          },
+          {
+            "id": "e9",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-134b1838ea9ecbd9fb564b8e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Maandag t.e.m. vrijdag, met uitzondering van wettelijke feestdagen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-2423092d1cfc36ffc3be8a5e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de afspraken uit deze code over de uren voor de uitvoering van de werken en over de daarmee"
+          },
+          {
+            "id": "e11",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          },
+          {
+            "id": "e12",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-f30c9f7623d98a431c8ad1e4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Stad Gent kan voor specifieke situaties ook specifieke uren voor uitvoering van de werken\nopleggen."
+          }
+        ],
+        "actor": {
+          "text": "The utility company or other client (opdrachtgever) of the works and its contractor working on Ghent public domain.",
+          "evidenceIds": [
+            "e1",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "Work only on working days between 7:00 and 18:00, for the works and every activity directly or indirectly linked to them, unless the City of Ghent allows a deviation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A working day is Monday to Friday, except public holidays.",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "The City may restrict the permitted hours and, where needed, extend them on a reasoned request; it may also impose specific hours for the execution of the works for specific situations.",
+            "evidenceIds": [
+              "e8",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The general rule does not apply to urgent works and category 3 customer connections; category 3 customer connections may also be carried out on Saturday between 7:00 and 18:00.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Site deliveries between 22:00 and 6:00 and work outside normal hours, such as night work, are possible only with prior permission under the Ghent police regulations.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Hours 7:00-18:00 on working days; Saturday 7:00-18:00 for category 3 customer connections; deliveries 22:00-6:00 only with permission.",
+            "evidenceIds": [
+              "e1",
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 30 lets the City stop works that breach the hours and transport rules and requires clients to stipulate penalties for it in their contracts (separate proposition). The federal rules on Saturday, Sunday and public-holiday work are a separate question (REG-bc1cc87f).",
+          "For Flie: the City's hours could be shown as a planning note on a Ghent site record entered by the office, with planned shifts outside 7:00-18:00 flagged for the planner to check against the permit; the worker's check-in is never blocked on it.",
+          "Follow-up 2026-12-10: the police regulation on public peace and safety (`ghent-public-peace-safety-police-regulation-2026`, council 29 September 2026, published 1 October 2026) is archived; its art. 7 is a general ban on night noise from 22:00 to 6:00 and holds no permission procedure (its art. 5 permission by the mayor covers sound amplification only). Corrected at the second reading of 10 December 2026: the Ghent police regulation on the execution of works is archived as well (`ghent-works-execution-police-regulation`), contrary to the earlier statement here. Its art. 5 holds the 'prior permission under the police regulations' for night deliveries (the mayor's permission for deliveries of building materials between 22:00 and 6:00). For night work it holds no separate permission procedure: art. 10 makes works on the public road subject to the mayor's prior permit under the police regulation on private occupation of the public road, in which conditions can be imposed, and lets the mayor impose execution outside normal working hours. The city's general conditions for occupation permits (`ghent-public-space-occupation-general-conditions`, guidance, not law) say that any deviation from the ban on deliveries and night noise between 22:00 and 6:00 must be stated explicitly in the permit, and cite art. 6 of the works regulation where the archived text has the delivery ban in art. 5. Whether these regulations were amended after the archived versions was not checked. These rules are cumulative, not a conflict between sources: the working-hours rule, the delivery ban with the mayor's permission and the night-noise ban can all be met.",
+          "LR5 improvement 2026-12-24: narrowed to the NINF working-hours rule (arts. 29 and 59). The separate rules of other instruments formerly stated here as conditions are not part of this record: the ban on delivering building materials to building sites between 22:00 and 6:00 except with the mayor's permission (art. 5 of the Ghent police regulation on the execution of works) and the night-noise ban of art. 7 of the Ghent police regulation on public peace and safety are stated in lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f; the mayor's power under art. 10 of the works regulation to impose execution wholly or partly outside normal working hours for works with major traffic hindrance is stated in lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 (a successor of the split record lk-3429a2d5-47c0-4e63-b348-be7c61595bf6). Those records carry their own actors, scope and versions and apply alongside this one. The stop power and penalty clauses of NINF art. 30 are mentioned only in the limitation above.",
+          "LR5 improvement 2026-12-24: the City's power condition now includes the last sentence of art. 29 (power to impose specific execution hours for specific situations), and the cross-reference for the mayor's art. 10 power points to the active successor lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-122-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 26 (Ghent supplementary provision on information of residents): communication is given in time and clearly about the nature and reason of the utility and infrastructure works, the concrete extent and duration (start and end date) of the hindrance, any diversions per mode of transport, any arrangements on waste collection and deliveries, and the contact details of the client or pilot, the site manager and, if different, the person responsible for signalling; where the works affect mobility in or accessibility of one or more streets, the residents' letter is delivered at the latest 7 calendar days before the start of the works",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Er moet tijdig en duidelijk gecommuniceerd worden over de aard en het waarom van de nuts- en\ninfrastructuurwerken, de concrete omvang en de duur (begin- en einddatum) van de hinder, eventuele\nomleidingen voor verschillende vervoersmodi, eventuele maatregelen en afspraken rond afvalinzameling,\nbelevering, … en de contactgegevens (naam, mail, telefoon) van de opdrachtgever/piloot, de uitvoerder\n(werfverantwoordelijke) en – indien verschillend – de verantwoordelijke voor de signalisatie."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij werken die de mobiliteit in en/of de bereikbaarheid van een of meerdere straten impacteren, de moet de\nbewonersbrief uiterlijk 7 kalenderdagen vóór de start van de werken bedeeld worden.."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of\nproject, gelden aangepaste regels."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-f76a9bcdf6b63d95926d69d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke opdrachtgever neemt het initiatief voor de informatieverstrekking over haar eigen werken,\nbehalve als tijdens het voorafgaandelijk overleg de Stad Gent hierover anders oordeelt."
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De principes van voorgaande aanvullende bepaling zijn van toepassing, met inbegrip van de daarin vermelde\ntermijnen, tenzij anders voorzien in de vergunning of op basis van voorafgaande afspraken met de Stad Gent."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Andere of bijkomende voorwaarden inzake informatie en communicatie kunnen via de vereiste vergunning(en)\nopgelegd worden of van toepassing zijn op basis van afspraken tussen de Stad Gent en de opdrachtgever van\nde werken."
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Stad Gent kan de start van de werken weigeren of werken stilleggen als de informatieplicht niet vervuld is."
+          },
+          {
+            "id": "e8",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de Stad Gent vaststelt dat de melding van de start van de werken of de schriftelijke informatie\naan de bewoners niet gebeurd is of niet tijdig bezorgd is, dan kan ze de start van de werken uitstellen\nof de werken stilleggen tot de noodzakelijke informatie bezorgd is plus de minimale termijn voor de\nstart van het werk dat de info geleverd moest worden volgens art. 24-26."
+          },
+          {
+            "id": "e9",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The provision uses passive wording and does not name who communicates; it concerns utility and infrastructure works in Ghent other than urgent works and category 3 works not part of a wider project or development. For category 1 and 2 and specific works, art. 26.2 says each client takes the initiative for the information about its own works, unless the City decides otherwise during the prior consultation.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Communicate in time and clearly about the works with the listed content and, where the works affect mobility in or accessibility of one or more streets, deliver the residents' letter at the latest 7 calendar days before the start.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The communication covers the nature and reason of the works, the concrete extent and duration (start and end date) of the hindrance, any diversions for the different modes of transport, any measures and arrangements on waste collection, deliveries and similar, and the contact details (name, e-mail, telephone) of the client or pilot, the executing contractor (site manager) and, if different, the person responsible for signalling.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The 7-calendar-day term applies to works that affect mobility in and/or accessibility of one or more streets.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "For category 1 and 2 and specific works, the principles of this supplementary provision, including its terms, apply unless the permit or prior agreements with the City provide otherwise (art. 26.2).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Other or additional conditions on information and communication may be imposed through the required permit(s) or follow from agreements between the City and the client of the works.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The City may refuse the start of the works or stop them if the information duty is not fulfilled. Under art. 26.4, if the start notification or the written information to residents was not given or not given in time, the City may postpone the start or stop the works until the necessary information is delivered plus the minimum term before the start in which it had to be given under arts. 24-26.",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Urgent works and category 3 works that are not part of a wider project or development follow adapted rules (art. 26.3; see lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272 and lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The residents' letter is delivered at the latest 7 calendar days before the start of the works where they affect mobility in or accessibility of one or more streets; the general communication must be given in time (no term stated).",
+            "evidenceIds": [
+              "e2",
+              "e1"
+            ]
+          },
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "7 calendar days before the start.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Where category 1 and 2 and specific works affect mobility or accessibility, the 48-hour written information of art. 26.2 (lk-b327aeee-cb07-4981-9b7f-9283695613de) applies as well; the text does not say whether one letter can meet both.",
+          "For Flie: an office reminder tied to a Ghent work order's planned start (7 calendar days) could help the company meet this term; Flie sends no letters itself and keeps no residents' data.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-af5874ec-2555-4a6b-9dcd-179269958290, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately amendable duties of art. 26 with different triggers, recipients and terms; this record states one of them (the content of the communication and the 7-calendar-day residents' letter of the Ghent supplementary provision). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-b97aac9b-0b3a-4475-a405-465d6950aea5": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b97aac9b-0b3a-4475-a405-465d6950aea5",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 26 (Ghent supplementary provision on information of residents): where works affect access to shops, catering businesses, businesses or community facilities, or the permitted use of adjoining public domain for terraces, displays and the like, or where works involve an interruption of utility supply, the operators are contacted directly at the latest 5 calendar days before the start of the works to discuss the best possible approach",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij werken die impact hebben op de toegang tot handels- en horecazaken, bedrijven of gemeenschaps-\nvoorzieningen, dan wel het vergund gebruik van aanpalend openbaar domein voor terrassen, uitstallingen e.d.\nof bij werken die gepaard gaan met een onderbreking van de toelevering van nutsvoorzieningen, moet ten\nlaatste 5 kalenderdagen vóór de start van de werken rechtstreeks contact opgenomen worden met de uitbaters\nom de best mogelijke aanpak te bespreken"
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of\nproject, gelden aangepaste regels."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De principes van voorgaande aanvullende bepaling zijn van toepassing, met inbegrip van de daarin vermelde\ntermijnen, tenzij anders voorzien in de vergunning of op basis van voorafgaande afspraken met de Stad Gent."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Andere of bijkomende voorwaarden inzake informatie en communicatie kunnen via de vereiste vergunning(en)\nopgelegd worden of van toepassing zijn op basis van afspraken tussen de Stad Gent en de opdrachtgever van\nde werken."
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Stad Gent kan de start van de werken weigeren of werken stilleggen als de informatieplicht niet vervuld is."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The provision uses passive wording and does not name who contacts the operators; it concerns utility and infrastructure works in Ghent other than urgent works and category 3 works not part of a wider project or development.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Contact the operators directly, at the latest 5 calendar days before the start, to discuss the best possible approach.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies where the works affect access to shops and catering businesses, businesses or community facilities, or the permitted use of adjoining public domain for terraces, displays and the like, or where the works involve an interruption of the supply of utilities.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "For category 1 and 2 and specific works, the principles of this supplementary provision, including its terms, apply unless the permit or prior agreements with the City provide otherwise (art. 26.2).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Other or additional conditions on information and communication may be imposed through the required permit(s) or follow from agreements between the City and the client of the works.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The City may refuse the start of the works or stop them if the information duty is not fulfilled.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Urgent works and category 3 works that are not part of a wider project or development follow adapted rules (art. 26.3; see lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272 and lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At the latest 5 calendar days before the start of the works.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "5 calendar days before the start.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 26.4 names the start notification and the written information to residents; whether its postponement until the information is delivered plus the minimum term also covers this operator contact is not stated. Art. 26.1 adds that the client makes sufficient arrangements on accessibility and deliveries with, among others, the traders; not stated as a claim here.",
+          "For category 3 works not part of a wider project and not executable under an annual authorisation, art. 26.3 holds its own 5-calendar-day operator contact (lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d).",
+          "For Flie: an office reminder 5 calendar days before a Ghent work order's planned start could help the company meet this term; Flie contacts no operators itself.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-af5874ec-2555-4a6b-9dcd-179269958290, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately amendable duties of art. 26 with different triggers, recipients and terms; this record states one of them (the 5-calendar-day direct contact with operators). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-24e0abe9-6295-4d0b-8295-3597a4c846fa": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-24e0abe9-6295-4d0b-8295-3597a4c846fa",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 26 (Ghent supplementary provision on information of residents): an additional residents' letter is delivered for connections, house connections and other works that belong to the same permitted development or project but follow in a later phase and can therefore be taken for new works",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een bijkomende bewonersbrief moet bedeeld worden bij koppelingen, huisaansluitingen en andere werken die\ntot dezelfde vergunde aanleg of project behoren maar in een latere fase volgen en daardoor als nieuwe werken\ngeïnterpreteerd kunnen worden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of\nproject, gelden aangepaste regels."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De principes van voorgaande aanvullende bepaling zijn van toepassing, met inbegrip van de daarin vermelde\ntermijnen, tenzij anders voorzien in de vergunning of op basis van voorafgaande afspraken met de Stad Gent."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7683de519c08418c654d433f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Andere of bijkomende voorwaarden inzake informatie en communicatie kunnen via de vereiste vergunning(en)\nopgelegd worden of van toepassing zijn op basis van afspraken tussen de Stad Gent en de opdrachtgever van\nde werken."
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Stad Gent kan de start van de werken weigeren of werken stilleggen als de informatieplicht niet vervuld is."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The provision uses passive wording and does not name who delivers the letter; it concerns utility and infrastructure works in Ghent other than urgent works and category 3 works not part of a wider project or development.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Deliver an additional residents' letter for the later-phase works.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to connections, house connections and other works that belong to the same permitted development or project but follow in a later phase and can therefore be interpreted as new works.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "For category 1 and 2 and specific works, the principles of this supplementary provision apply unless the permit or prior agreements with the City provide otherwise (art. 26.2).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Other or additional conditions on information and communication may be imposed through the required permit(s) or follow from agreements between the City and the client of the works.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The City may refuse the start of the works or stop them if the information duty is not fulfilled.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Urgent works and category 3 works that are not part of a wider project or development follow adapted rules (art. 26.3; see lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272 and lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "The provision states no term for the additional letter; whether the 7-calendar-day term for works affecting mobility or accessibility (lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983) or the 48-hour term of art. 26.2 (lk-b327aeee-cb07-4981-9b7f-9283695613de) applies to it is not stated and stays unknown.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-af5874ec-2555-4a6b-9dcd-179269958290, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately amendable duties of art. 26 with different triggers, recipients and terms; this record states one of them (the additional residents' letter for later-phase works). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-b327aeee-cb07-4981-9b7f-9283695613de": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b327aeee-cb07-4981-9b7f-9283695613de",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 26.2 (category 1 and 2 and specific works, Ghent partly derogating provision): the utility company or client gives the residents in the immediate surroundings of the works, at least 48 hours before the start, written information on the client(s), a description of the works, the place, the expected start date, the execution term, the expected hindrance, contacts of the client and of the site manager (at least a telephone number), a statement that the telephone number for questions on site signalling is on a board along the site, the phasing and, where needed, the specific arrangements with the waste-collection services",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het nutsbedrijf / de opdrachtgever bezorgt aan de bewoners in de directe omgeving van de werken\ntenminste 48 uur voor de start van de werken schriftelijk onderstaande informatie:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• Naam van de opdrachtgever(s)\n• Beschrijving van de werken (inclusief indien van toepassing: overkoppelingen, informatie (dit mag\nalgemeen zijn) over tijdelijk en definitief herstel)\n• Plaats"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-f76a9bcdf6b63d95926d69d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• Vermoedelijke startdatum\n• Uitvoeringstermijn\n• Vermoedelijke hinder – standaard beschrijving mag\n• Contact van het nutsbedrijf / de opdrachtgever (minstens een telefoonnummer)\n• Contact van de werfverantwoordelijke (minstens een telefoonnummer)\n• Melding dat het telefoonnummer voor vragen over de werfsignalisatie terug te vinden is op een\nbord langs de werf\n• Fasering van de werken (standaard beschrijving mag)\n• De specifieke afspraken met de diensten voor afvalinzameling (indien dit nodig is door de omvang\nof door de aard van de werken)"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "26.2. Werken van categorie 1 en 2 en specifieke werken"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de Stad Gent vaststelt dat de melding van de start van de werken of de schriftelijke informatie\naan de bewoners niet gebeurd is of niet tijdig bezorgd is, dan kan ze de start van de werken uitstellen\nof de werken stilleggen tot de noodzakelijke informatie bezorgd is plus de minimale termijn voor de\nstart van het werk dat de info geleverd moest worden volgens art. 24-26."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Stad Gent kan de start van de werken weigeren of werken stilleggen als de informatieplicht niet vervuld is."
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The utility company or client of category 1 and 2 and specific works in Ghent.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Give the residents in the immediate surroundings of the works the listed information in writing at least 48 hours before the start.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to category 1 and 2 and specific works (art. 26.2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The written information states: the name of the client(s); a description of the works (including, where applicable, connections, and information, which may be general, on temporary and definitive repair); the place; the expected start date; the execution term; the expected hindrance (a standard description is allowed); a contact of the utility company or client and of the site manager (at least a telephone number each); a statement that the telephone number for questions on site signalling can be found on a board along the site; the phasing of the works (a standard description is allowed); and the specific arrangements with the waste-collection services, where the size or nature of the works requires them.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Under art. 26.4, if the written information to residents was not given or not given in time, the City may postpone the start or stop the works until the necessary information is delivered plus the minimum term before the start in which it had to be given under arts. 24-26; the Ghent supplementary provision also lets the City refuse the start or stop the works if the information duty is not fulfilled.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "At least 48 hours before the start of the works.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "48 hours before the start.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 26.2 also applies the principles and terms of the Ghent supplementary provision (content of the communication, 7-calendar-day residents' letter where mobility or accessibility is affected, 5-calendar-day operator contact: lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983, lk-b97aac9b-0b3a-4475-a405-465d6950aea5) to these works unless the permit or prior agreements provide otherwise; that proviso is worded for those principles, and whether it also reaches this 48-hour duty is not stated.",
+          "Art. 66, § 3 (chapter III, whose commencement date is unknown) applies the information duty of art. 26.2 to works under an annual authorisation unless the college sets other conditions (lk-43f2f1b0-24a0-4b20-983a-9f331671229f).",
+          "For Flie: an office reminder 48 hours before a Ghent work order's planned start could help the company meet this term; Flie sends no letters itself and keeps no residents' data.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-af5874ec-2555-4a6b-9dcd-179269958290, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately amendable duties of art. 26 with different triggers, recipients and terms; this record states one of them (the 48-hour written information to residents of art. 26.2). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 26.2 (category 1 and 2 and specific works, Ghent partly derogating provision): before the works start, the utility company or client sends the City of Ghent a digital copy of the written information letter to residents",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-f76a9bcdf6b63d95926d69d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor aanvang van de werken bezorgt het nutsbedrijf / de opdrachtgever aan de Stad Gent digitaal\neen kopie van deze brief ."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het nutsbedrijf / de opdrachtgever bezorgt aan de bewoners in de directe omgeving van de werken\ntenminste 48 uur voor de start van de werken schriftelijk onderstaande informatie:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "26.2. Werken van categorie 1 en 2 en specifieke werken"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The utility company or client of category 1 and 2 and specific works in Ghent.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Send the City a digital copy of the residents' letter before the works start.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to category 1 and 2 and specific works (art. 26.2).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The copy is of the written information that art. 26.2 requires the utility company or client to give the residents in the immediate surroundings at least 48 hours before the start (lk-b327aeee-cb07-4981-9b7f-9283695613de).",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Before the works start.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "The text sets no specific consequence for a missing copy; whether the City's power to refuse or stop the works when the information duty is not fulfilled (Ghent supplementary provision; art. 26.4) reaches it is not stated.",
+          "Art. 66, § 3 (chapter III, whose commencement date is unknown) applies the information duty of art. 26.2 to works under an annual authorisation unless the college sets other conditions (lk-43f2f1b0-24a0-4b20-983a-9f331671229f).",
+          "LR5 improvement 2026-12-24: split from the compound record lk-af5874ec-2555-4a6b-9dcd-179269958290, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately amendable duties of art. 26 with different triggers, recipients and terms; this record states one of them (the digital copy of the residents' letter to the City). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-be938796-19a7-4539-9dd1-2d3179a6f183": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-be938796-19a7-4539-9dd1-2d3179a6f183",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 26.2 (category 1 and 2 and specific works, Ghent partly derogating provision): a board at the site states the name of the client, a telephone number of the client, the start date and the expected end date or the execution term",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-f76a9bcdf6b63d95926d69d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een bord aan de werf vermeldt de naam van de opdrachtgever, een telefoonnummer van de\nopdrachtgever de startdatum, de vermoedelijke einddatum of de uitvoeringstermijn."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "26.2. Werken van categorie 1 en 2 en specifieke werken"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Stad Gent kan tevens de opdrachtgever aanmanen om de infoborden langs de werf te plaatsen of\nom de noodzakelijke informatie/melding van de start alsnog te bezorgen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The provision uses passive wording and does not name who places the board; it applies to category 1 and 2 and specific works in Ghent, and the board names the client.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Have a board at the site stating the client's name and telephone number, the start date and the expected end date or execution term.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to category 1 and 2 and specific works (art. 26.2).",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The City may also urge the client to place the information boards along the site (art. 26.4).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 26.2 states no period during which the board must stay (unlike the board of art. 26.3 for category 3 and urgent works, 'from the start until (provisional) repair', lk-2d02afc8-895e-446f-8017-448de87876d9).",
+          "Art. 66, § 3 (chapter III, whose commencement date is unknown) applies the information duty of art. 26.2 to works under an annual authorisation unless the college sets other conditions (lk-43f2f1b0-24a0-4b20-983a-9f331671229f).",
+          "For Flie: a work order photo of the site board could document compliance, if the company switches such a step on; nothing is added to the worker's screen by default.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-af5874ec-2555-4a6b-9dcd-179269958290, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately amendable duties of art. 26 with different triggers, recipients and terms; this record states one of them (the site board of art. 26.2). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-07b8be04-244b-4277-978e-f6ef746dc662": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-07b8be04-244b-4277-978e-f6ef746dc662",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 34.1 (hindrance-reduction measures and accessibility): homes and shops stay permanently accessible for pedestrians, with the trench filled or bridged by a pedestrian bridge with side supports, and along the route an intact and protected footpath is always available for pedestrians, with special attention for blind, visually impaired and disabled persons and, where the footpath runs along the works, adequate protection between footpath and site and between footpath and street",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• de toegankelijkheid van privé-eigendom garanderen : woningen en handelspanden moeten\npermanent toegankelijk zijn voor voetgangers; hiervoor wordt de sleuf aangevuld of overbrugd\nmet een personenbruggetje voorzien van zijdelingse steunen;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• Langs het wegtracé is er steeds een intact en beveiligd voetpad beschikbaar voor de voetgangers"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(M.B. 07.05.1999 betreffende het signaleren van werken en verkeersbelemmeringen op de\nopenbare weg), met speciale aandacht voor blinden, slechtzienden en andersvalide personen. Als\nhet voetpad langs de werken ligt, dan wordt een afdoende bescherming geplaatst tussen het\nvoetpad en de werf enerzijds en tussen het voetpad en de straat anderzijds."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zowel de Stad Gent als de nutsbedrijven / andere opdrachtgevers engageren zich om bij de uitvoering\nvan hun werken maximaal de hinder voor de burger te beperken en minderhindermaatregelen te\nvoorzien.\nHierbij moet rekening gehouden worden met o.a. volgende maatregelen :"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The City, utility companies and other clients of works in Ghent, which commit to limit hindrance in carrying out their works.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Keep homes and shops permanently accessible for pedestrians and keep an intact, protected footpath available along the route.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Homes and shops stay permanently accessible for pedestrians; for this the trench is filled or bridged with a pedestrian bridge with side supports.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Along the route an intact and protected footpath is always available for pedestrians, with reference to the ministerial decree of 7 May 1999 on the signalling of works and obstacles on the public road and with special attention for blind, visually impaired and disabled persons.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Where the footpath runs along the works, adequate protection is placed between the footpath and the site on the one hand and between the footpath and the street on the other.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "These are among the measures to be taken into account under the commitment of the City and the clients to limit hindrance as far as possible.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 34.1 introduces this point as a measure that 'must be taken into account' in limiting hindrance, under a commitment of the City and the clients. The City may impose further conditions in its answer or permits, and art. 34.3 lets it order compliance, act ex officio at the client's cost or stop the works.",
+          "Art. 34.1 lets the City's contact person and the utility company or client agree an exception to 'these provisions' for technical reasons; in the archived PDF that paragraph is indented under the bullet on weekends and holiday periods (lk-a245d8cd-51e6-4b17-a622-b6d68af48d81), and whether it also covers this measure is not stated.",
+          "Art. 66, § 4 (chapter III, whose commencement date is unknown) requires art. 34 to be strictly observed also for works under an annual authorisation (lk-43f2f1b0-24a0-4b20-983a-9f331671229f).",
+          "LR5 improvement 2026-12-24: split from the compound record lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately listed measures of art. 34.1 with different triggers, quantities and exceptions; this record states one of them (pedestrian access to homes and shops and the protected footpath along the route). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-f85e1298-aa48-4d9e-a227-cb8e20119743": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f85e1298-aa48-4d9e-a227-cb8e20119743",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 34.1 (hindrance-reduction measures and accessibility): entrances and passages to garages are interrupted as briefly as possible unless technically unavoidable, and, unless otherwise agreed with the City and communicated to those concerned, access is made possible at the end of each day; specific arrangements may be made on these terms",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• De inritten of doorgangen naar garages zo kort mogelijk onderbreken tenzij technisch\nonvermijdbaar. Tenzij anders werd overeengekomen met de Stad Gent en gecommuniceerd aan\nde betrokkenen, wordt op het einde van elke dag de toegang mogelijk gemaakt. Er kunnen\nspecifieke afspraken gemaakt worden over deze termijnen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zowel de Stad Gent als de nutsbedrijven / andere opdrachtgevers engageren zich om bij de uitvoering\nvan hun werken maximaal de hinder voor de burger te beperken en minderhindermaatregelen te\nvoorzien.\nHierbij moet rekening gehouden worden met o.a. volgende maatregelen :"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The City, utility companies and other clients of works in Ghent, which commit to limit hindrance in carrying out their works.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Interrupt garage entrances and passages as briefly as possible and make access possible at the end of each day.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Entrances or passages to garages are interrupted as briefly as possible, unless technically unavoidable.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Unless otherwise agreed with the City and communicated to those concerned, access is made possible at the end of each day; specific arrangements may be made on these terms.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "This is among the measures to be taken into account under the commitment of the City and the clients to limit hindrance as far as possible.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 34.1 introduces this point as a measure that 'must be taken into account' in limiting hindrance, under a commitment of the City and the clients. The City may impose further conditions in its answer or permits, and art. 34.3 lets it order compliance, act ex officio at the client's cost or stop the works.",
+          "Art. 34.1 lets the City's contact person and the utility company or client agree an exception to 'these provisions' for technical reasons; in the archived PDF that paragraph is indented under the bullet on weekends and holiday periods (lk-a245d8cd-51e6-4b17-a622-b6d68af48d81), and whether it also covers this measure is not stated.",
+          "Art. 66, § 4 (chapter III, whose commencement date is unknown) requires art. 34 to be strictly observed also for works under an annual authorisation (lk-43f2f1b0-24a0-4b20-983a-9f331671229f).",
+          "LR5 improvement 2026-12-24: split from the compound record lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately listed measures of art. 34.1 with different triggers, quantities and exceptions; this record states one of them (garage entrances interrupted as briefly as possible and access restored at the end of each day). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 34.1 (hindrance-reduction measures and accessibility): after the paving is broken up and the utility lines are laid, the filling of the trench and the re-laying of the paving follow each other as closely as possible, and the open trench may never exceed 250 m unless the City has expressly allowed it",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• Na het opbreken van de verharding en de aanleg van de nutsleidingen, volgen de aanvulling van\nde sleuf en de heraanleg van de verharding steeds zo kort mogelijk op elkaar. De maximaal\nopenliggende sleuf mag nooit meer dan 250m bedragen, tenzij de Stad Gent hier uitdrukkelijk\ntoelating voor heeft gegeven."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zowel de Stad Gent als de nutsbedrijven / andere opdrachtgevers engageren zich om bij de uitvoering\nvan hun werken maximaal de hinder voor de burger te beperken en minderhindermaatregelen te\nvoorzien.\nHierbij moet rekening gehouden worden met o.a. volgende maatregelen :"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The City, utility companies and other clients of works in Ghent, which commit to limit hindrance in carrying out their works.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Fill the trench and re-lay the paving as soon as possible after the lines are laid, and keep the open trench at no more than 250 m unless the City has expressly allowed more.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "After the paving is broken up and the utility lines are laid, the filling of the trench and the re-laying of the paving always follow each other as closely as possible.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The maximum open trench may never exceed 250 m, unless the City has expressly given permission for it.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "These are among the measures to be taken into account under the commitment of the City and the clients to limit hindrance as far as possible.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "A longer open trench is allowed where the City has expressly given permission.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "250 m maximum open trench.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 34.1 introduces this point as a measure that 'must be taken into account' in limiting hindrance, under a commitment of the City and the clients; the 250 m limit itself is worded as a firm limit ('mag nooit meer dan 250m bedragen'). The City may impose further conditions in its answer or permits, and art. 34.3 lets it order compliance, act ex officio at the client's cost or stop the works.",
+          "Art. 34.1 lets the City's contact person and the utility company or client agree an exception to 'these provisions' for technical reasons; in the archived PDF that paragraph is indented under the bullet on weekends and holiday periods (lk-a245d8cd-51e6-4b17-a622-b6d68af48d81), and whether it also covers this measure is not stated.",
+          "Art. 66, § 4 (chapter III, whose commencement date is unknown) requires art. 34 to be strictly observed also for works under an annual authorisation (lk-43f2f1b0-24a0-4b20-983a-9f331671229f).",
+          "LR5 improvement 2026-12-24: split from the compound record lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately listed measures of art. 34.1 with different triggers, quantities and exceptions; this record states one of them (trench filling and re-paving following laying, with the 250 m open-trench limit). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-a245d8cd-51e6-4b17-a622-b6d68af48d81": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-a245d8cd-51e6-4b17-a622-b6d68af48d81",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 34.1 (hindrance-reduction measures and accessibility): before the start of a weekend or holiday period of at least two calendar days, all trenches and pits in the public domain are filled (even provisionally) to paving level and, inside built-up areas, the part still to be re-paved is less than 50 m of the trench length, with signalling placed by the utility company or client; the re-paving rule does not apply to urgent works, and the City's contact person and the utility company or client may agree an exception for technical reasons",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-11fb3f72bd9ff76763bc360c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "• Voor het begin van het weekend of een vakantieperiode van minstens twee kalenderdagen,\ngelden volgende regels:\n(1) alle sleuven en putten in het publiek domein aanvullen (zelfs indien voorlopig) tot op het\nniveau van de bestrating en\n(2) het nog te herbestraten gedeelte in de bebouwde kom moet minder dan 50 meter van de\nsleuflengte bedragen. Bij het nog te herbestraten gedeelte brengt het (nuts)bedrijf / de\nopdrachtgever signalisatie aan. De bepaling over herbestrating geldt niet bij dringende werken."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-89bbb28ec197e9f88cdaf21e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In overleg tussen de contactpersoon van de Stad Gent en het nutsbedrijf/ de opdrachtgever kan\nop deze bepalingen een uitzondering worden toegestaan om technische redenen. Onder meer bij\noverkoppelingen i.k.v. een werk kan op de bepaling over herbestrating een uitzondering worden\ntoegestaan."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-011d392986bdc83267611a47",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zowel de Stad Gent als de nutsbedrijven / andere opdrachtgevers engageren zich om bij de uitvoering\nvan hun werken maximaal de hinder voor de burger te beperken en minderhindermaatregelen te\nvoorzien.\nHierbij moet rekening gehouden worden met o.a. volgende maatregelen :"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The City, utility companies and other clients of works in Ghent, which commit to limit hindrance in carrying out their works.",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Before a weekend or holiday period of at least two calendar days, fill all trenches and pits in the public domain to paving level and, inside built-up areas, leave less than 50 m of trench length to be re-paved, signalled.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies before the start of the weekend or of a holiday period of at least two calendar days.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "All trenches and pits in the public domain are filled (even provisionally) to the level of the paving.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Inside built-up areas the part still to be re-paved must be less than 50 m of the trench length; the (utility) company or client places signalling at that part.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "These rules sit among the measures to be taken into account under the commitment of the City and the clients to limit hindrance as far as possible.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The re-paving rule does not apply to urgent works.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "In consultation between the City's contact person and the utility company or client, an exception to 'these provisions' may be allowed for technical reasons, among other things to the re-paving rule for connections (overkoppelingen) within a work. In the archived PDF this paragraph is indented under the bullet on weekends and holiday periods, so it appears to refer to these rules; the text does not say expressly whether it also covers the other measures of art. 34.1.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Weekend or holiday period of at least two calendar days; under 50 m of trench length left to re-pave inside built-up areas.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 34.1 introduces these points as measures that 'must be taken into account' in limiting hindrance, under a commitment of the City and the clients; the weekend and holiday rules themselves are worded as rules that apply ('gelden volgende regels'). The City may impose further conditions in its answer or permits, and art. 34.3 lets it order compliance, act ex officio at the client's cost or stop the works.",
+          "Art. 66, § 4 (chapter III, whose commencement date is unknown) requires art. 34 to be strictly observed also for works under an annual authorisation (lk-43f2f1b0-24a0-4b20-983a-9f331671229f).",
+          "For Flie: a Friday or pre-holiday checklist item on a Ghent trench work order (trenches filled, length left to re-pave) could be offered as an office-configured option, off by default for workers.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba, which two blind Opus final reviews (claude-w25-rev-a and -b, package lp-bfed980fbc5da35e9ef38cdb) found joined separately listed measures of art. 34.1 with different triggers, quantities and exceptions; this record states one of them (the rules before a weekend or holiday period of at least two calendar days). The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "createdAt": "2026-12-24T11:58:15Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
