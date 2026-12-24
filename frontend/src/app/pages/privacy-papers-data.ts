@@ -74,6 +74,7 @@ export const KIND_IDS = [
   'safety',
   'accidents',
   'sick-pay',
+  'signs',
   'dossier',
   'attendance',
   'customers',
@@ -624,6 +625,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       },
     ],
   },
+  signs: {
+    name: {
+      nl: 'Controlerondes van de signalisatie',
+      fr: 'Tournées de la signalisation',
+      en: 'Rounds along the road signs',
+    },
+    data: {
+      nl: 'Naam en telefoonnummer van wie verantwoordelijk is voor de signalisatie, wie een ronde deed en wanneer, oproepen met een opmerking; versleuteld bewaard, geen locatie',
+      fr: 'Nom et numéro de téléphone de la personne responsable de la signalisation, qui a fait une tournée et quand, appels avec une remarque ; conservés chiffrés, aucune localisation',
+      en: 'Name and telephone number of who answers for the signs, who made a round and when, calls with a remark; stored encrypted, no location',
+    },
+    purpose: {
+      nl: 'De signalisatie rond het werk veilig houden en kunnen tonen dat ze is nagekeken',
+      fr: 'Garder la signalisation des travaux sûre et pouvoir montrer qu’elle a été contrôlée',
+      en: 'Keeping the signs around the work safe and being able to show that they were checked',
+    },
+    groups: ['own', 'others'],
+    when: ['choice.signRounds', 'holds.signs'],
+    periods: [
+      {
+        setting: 'choice.signRoundYears',
+        unit: 'years',
+        from: {
+          nl: 'na de ronde, de oproep of de laatste wijziging van de verantwoordelijke',
+          fr: 'après la tournée, l’appel ou la dernière modification de la personne responsable',
+          en: 'after the round, the call or the last change of the contact',
+        },
+      },
+    ],
+  },
   dossier: {
     name: {
       nl: 'Papieren van werknemers',
@@ -1161,6 +1192,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Schriftelijke vragen van werknemers',
     fr: 'Demandes écrites des travailleurs',
     en: 'Written requests of workers',
+  },
+  'choice.signRounds': {
+    nl: 'Verantwoordelijke, controlerondes en oproepen over signalisatie',
+    fr: 'Responsable, tournées et appels sur la signalisation',
+    en: 'Contact, rounds and calls about road signs',
+  },
+  'choice.signRoundYears': {
+    nl: 'Bewaartermijn van controlerondes van signalisatie',
+    fr: 'Conservation des tournées de signalisation',
+    en: 'How long rounds of road signs are kept',
   },
   'choice.limosaSeen': {
     nl: 'Dag waarop het Limosa-bewijs is gezien',

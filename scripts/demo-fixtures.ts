@@ -220,6 +220,15 @@ export interface DemoText {
     readonly proof: string;
     readonly ladders: string;
   };
+  /** A spill on a site and groundwater pumped for a basement (BC80, BC84, BC88); invented. */
+  readonly siteLogs: {
+    readonly binder: string;
+    readonly place: string;
+    readonly product: string;
+    readonly measures: string;
+    readonly pumping: string;
+    readonly holder: string;
+  };
   readonly claimLines: {
     readonly gutter: string;
     readonly scaffold: string;
@@ -632,6 +641,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       proof: 'Map opleidingen, tabblad 3 (demo)',
       ladders: 'Werken op ladders en steigers (demo)',
     },
+    siteLogs: {
+      binder: 'Werfmap, tabblad 2 (demo)',
+      place: 'Naast de kraan, aan de inrit (demo)',
+      product: 'hydraulische olie',
+      measures: 'Kraan stilgelegd, slang afgeklemd, korrels gestrooid (demo)',
+      pumping: 'Kelder achterbouw (demo)',
+      holder: 'Bouwheer Voorbeeld (demo)',
+    },
     claimLines: {
       gutter: 'Zinken dakgoot plaatsen',
       scaffold: 'Steiger plaatsen en verwijderen',
@@ -966,6 +983,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       formworkBy: 'Centre de formation Exemple (démo)',
       proof: 'Dossier formations, onglet 3 (démo)',
       ladders: 'Travail sur échelles et échafaudages (démo)',
+    },
+    siteLogs: {
+      binder: 'Classeur de chantier, onglet 2 (démo)',
+      place: 'À côté de la grue, près de l’entrée (démo)',
+      product: 'huile hydraulique',
+      measures: 'Grue arrêtée, flexible pincé, absorbant répandu (démo)',
+      pumping: 'Cave de l’annexe (démo)',
+      holder: 'Maître d’ouvrage Exemple (démo)',
     },
     claimLines: {
       gutter: 'Pose de gouttières en zinc',

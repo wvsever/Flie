@@ -5,6 +5,7 @@
  * user's action. Pure functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { SIGN_ROUND_YEARS } from './site-logs';
 
 /** Who counts for the "one single subcontractor" exemption of the declaration of works. */
 export type SubcontractorCounting = 'every-level' | 'direct-only';
@@ -327,6 +328,20 @@ export interface CompanyChoiceValues {
   readonly inspectionVisits: boolean;
   /** Years a closed visit is kept, also while it is off; the company's own choice. */
   readonly inspectionVisitYears: number;
+  /**
+   * Whether supervisors and the office record pollution on a site and who was told (BC84, ADR
+   * 0150). Off by default, like the two after it: while one is off nothing is listed or added.
+   */
+  readonly pollutionLog: boolean;
+  /**
+   * Whether they record who answers for the signs around the work, the rounds and the calls (BC87,
+   * ADR 0151): names and numbers, kept encrypted.
+   */
+  readonly signRounds: boolean;
+  /** Years a round, call or contact is kept, also while it is off; the company's own choice. */
+  readonly signRoundYears: number;
+  /** Whether they record pumping groundwater and its meter readings (BC88, ADR 0152). */
+  readonly pumpingLog: boolean;
 }
 
 /** Under ten, fifty and two hundred and fifty people, each with its ceilings; else none of them. */
@@ -439,7 +454,10 @@ export type ChoiceCard =
   | 'workerRequests'
   | 'companySize'
   | 'paymentHolds'
-  | 'inspectionVisits';
+  | 'inspectionVisits'
+  | 'pollutionLog'
+  | 'signRounds'
+  | 'pumpingLog';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -487,6 +505,9 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'companySize',
   'paymentHolds',
   'inspectionVisits',
+  'pollutionLog',
+  'signRounds',
+  'pumpingLog',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -595,6 +616,10 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   paymentHoldYears: 5,
   inspectionVisits: false,
   inspectionVisitYears: 5,
+  pollutionLog: false,
+  signRounds: false,
+  signRoundYears: 5,
+  pumpingLog: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -646,6 +671,9 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     companySize: null,
     paymentHolds: null,
     inspectionVisits: null,
+    pollutionLog: null,
+    signRounds: null,
+    pumpingLog: null,
   },
   version: 0,
 };
@@ -677,6 +705,7 @@ const isLetterYears = (value: unknown): value is number =>
   Number.isInteger(value) &&
   value >= LETTER_YEARS[0] &&
   value <= LETTER_YEARS[1];
+type SiteLogField = 'pollutionLog' | 'signRounds' | 'signRoundYears' | 'pumpingLog';
 
 type Added = Pick<
   CompanyChoiceValues,
@@ -703,9 +732,10 @@ type Added = Pick<
   | 'paymentHoldYears'
   | 'inspectionVisits'
   | 'inspectionVisitYears'
+  | SiteLogField
 >;
 
-/** The values of BC50, BC55, BC51, the office's registers (ADRs 0141 to 0144, 0154 to 0156) and BC81, BC82 and BC92 (ADRs 0157 to 0159); one a body leaves out keeps its current value. */
+/** The values of BC50, BC55, BC51, the office's registers (ADRs 0141 to 0144, 0154 to 0156) and BC81, BC82 and BC92 (ADRs 0157 to 0159), with the site's logs (ADRs 0150 to 0152); one a body leaves out keeps its current value. */
 function readAddedChoices(
   body: Readonly<Record<string, unknown>>,
   current: CompanyChoiceValues,
@@ -773,6 +803,20 @@ function readAddedChoices(
   if (typeof inspectionVisits !== 'boolean') return { field: 'inspectionVisits' };
   const inspectionVisitYears = sent('inspectionVisitYears');
   if (!isLetterYears(inspectionVisitYears)) return { field: 'inspectionVisitYears' };
+  const pollutionLog = sent('pollutionLog');
+  if (typeof pollutionLog !== 'boolean') return { field: 'pollutionLog' };
+  const signRounds = sent('signRounds');
+  if (typeof signRounds !== 'boolean') return { field: 'signRounds' };
+  const signRoundYears = sent('signRoundYears');
+  if (
+    typeof signRoundYears !== 'number' ||
+    !Number.isInteger(signRoundYears) ||
+    signRoundYears < SIGN_ROUND_YEARS[0] ||
+    signRoundYears > SIGN_ROUND_YEARS[1]
+  )
+    return { field: 'signRoundYears' };
+  const pumpingLog = sent('pumpingLog');
+  if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
   return {
     values: {
       sickPaySize: size as SickPaySize | null,
@@ -799,6 +843,10 @@ function readAddedChoices(
       paymentHoldYears,
       inspectionVisits,
       inspectionVisitYears,
+      pollutionLog,
+      signRounds,
+      signRoundYears,
+      pumpingLog,
     },
   };
 }
@@ -809,7 +857,7 @@ function readAddedChoices(
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
  * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, the equipment register, the
- * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, from a page saved before that choice existed,
+ * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144 and 0150 to 0152, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -1167,6 +1215,9 @@ export function changedCards(
   if (differs('companySize')) changed.push('companySize');
   if (differs('paymentHolds', 'paymentHoldYears')) changed.push('paymentHolds');
   if (differs('inspectionVisits', 'inspectionVisitYears')) changed.push('inspectionVisits');
+  if (differs('pollutionLog')) changed.push('pollutionLog');
+  if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
+  if (differs('pumpingLog')) changed.push('pumpingLog');
   return changed;
 }
 

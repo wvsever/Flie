@@ -3048,6 +3048,10 @@ async function companyChoices(): Promise<{
     installerNotices: true,
     // On in the demo only (ADR 0127).
     neighbourPhotos: true,
+    // Pollution and pumping per site; on in the demo only (ADRs 0150, 0152). The rounds along the
+    // signs stay off: they are kept encrypted, and the public demo has no key (ADR 0151).
+    pollutionLog: true,
+    pumpingLog: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
     // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).
@@ -3157,6 +3161,93 @@ async function teamWork(): Promise<number> {
       members: [...members].map(([workerId, minutes]) => ({ workerId, minutes })),
     });
   return both.length;
+}
+
+/**
+ * What stands on a site and what happened there (ADRs 0149, 0150, 0152): who provides the toilets
+ * and first aid in Mechelen, a spill there with the client told and the authority not yet, and
+ * pumping in Ghent above 10 m³ an hour with this week's reading open. All invented.
+ */
+async function siteLogs(): Promise<string> {
+  const { siteLogs: words } = text;
+  const nobody = { by: null, from: null, paper: null };
+  const main = { by: 'main-contractor', from: addDays(today, -40), paper: words.binder };
+  await api('admin', 'PUT', `/worksites/${siteIds.mechelen}/facilities`, {
+    otherWorkers: 6,
+    showerWork: 'no',
+    items: {
+      toilets: main,
+      urinals: main,
+      taps: main,
+      showers: nobody,
+      canteen: main,
+      firstAid: { ...main, paper: null },
+    },
+    version: 0,
+  });
+  const spill = randomUUID();
+  await api('admin', 'POST', `/worksites/${siteIds.mechelen}/pollution-events`, {
+    id: spill,
+    cause: 'caused',
+    happenedOn: addDays(today, -2),
+    happenedTime: '10:20',
+    place: words.place,
+    product: words.product,
+    litres: 60,
+    measures: words.measures,
+    decisionOn: null,
+  });
+  await api('admin', 'POST', `/pollution-events/${spill}/notices`, {
+    id: randomUUID(),
+    party: 'client',
+    whom: null,
+    toldOn: addDays(today, -2),
+    toldTime: '11:00',
+    how: 'phone',
+  });
+  const job = randomUUID();
+  const started = addDays(thisMonday, -21);
+  await api('admin', 'POST', `/worksites/${siteIds.ghent}/pumping-jobs`, {
+    id: job,
+    label: words.pumping,
+    reference: 'DEMO-0001',
+    acknowledgedOn: addDays(started, -14),
+    holder: words.holder,
+    driller: null,
+    startedOn: started,
+    stoppedOn: null,
+    litresPerHour: 14_000,
+    route: 'sewer-plant',
+    consentOn: null,
+    consentReference: null,
+    returnCheckedYear: null,
+  });
+  // The five working days after a Monday, then once a week until last week.
+  for (const [offset, litres] of [
+    [1, 180_000],
+    [2, 410_000],
+    [3, 655_000],
+    [4, 890_000],
+    [7, 1_520_000],
+    [14, 2_890_000],
+  ] as const)
+    await api('admin', 'POST', `/pumping-jobs/${job}/readings`, {
+      id: randomUUID(),
+      meter: 'M1',
+      readOn: addDays(started, offset),
+      litres,
+    });
+  const { events, notices } = await api<{ events: unknown[]; notices: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.mechelen}/pollution`,
+  );
+  const { jobs, readings } = await api<{ jobs: unknown[]; readings: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.ghent}/pumping`,
+  );
+  return [events, notices, jobs, readings].map((list) => list.length).join();
 }
 
 /**
@@ -5620,6 +5711,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'demo_sessions',
   // Operational records of refused requests: the build's own throttling is not demo data.
   'rate_limit_refusals',
+  // Sealed with this installation's key, which the public demo does not have (ADR 0151).
+  'sign_records',
 ]);
 const DATE_COLUMNS = new Set([
   // After-sales, acceptances, guarantees and held money (BC64 to BC68), and payments (BC66).
@@ -5815,6 +5908,19 @@ const DATE_COLUMNS = new Set([
   'disputed_since',
   'entered_on',
   'judgment_on',
+  // What stands on a site, pollution and pumping (BC80, BC84, BC88).
+  'toilets_from',
+  'urinals_from',
+  'taps_from',
+  'showers_from',
+  'canteen_from',
+  'first_aid_from',
+  'decision_on',
+  'acknowledged_on',
+  'started_on',
+  'stopped_on',
+  'consent_on',
+  'read_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -5886,6 +5992,7 @@ async function writeSnapshot(file: string): Promise<string> {
         table === 'snag_photos' ||
         table === 'ground_finding_photos' ||
         table === 'condition_photos' ||
+        table === 'site_log_photos' ||
         table === 'after_sales_photos' ||
         table === 'damage_photos') &&
       records.length > 0
@@ -6068,6 +6175,7 @@ async function main(): Promise<void> {
     const partTimeLate = await partTimeWork();
     const teamDays = await teamWork();
     const registers = await peopleRegisters();
+    const logs = await siteLogs();
     const firstAiders = await firstAidCard();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
@@ -6494,6 +6602,7 @@ async function main(): Promise<void> {
         "the office's lists: a certificate to send, holiday days, two trainings, an apprentice",
         registers === '1,6,2,1',
       ],
+      ['a spill with the client told, and pumping with six readings', logs === '1,1,1,6'],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.

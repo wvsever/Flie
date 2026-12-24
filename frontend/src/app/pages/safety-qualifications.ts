@@ -27,6 +27,7 @@ import {
   hasFixedValidity,
   pc124Refresher,
   safetyValidity,
+  signTrainingEnds,
   trainingEnds,
   type Refresher,
 } from './safety-rules';
@@ -422,9 +423,10 @@ export class SafetyQualifications {
 
   /** The last day the form fills in for this kind and day; '' for none. */
   private suggested(): string {
-    return this.kind() === 'diisocyanate-training' && this.obtainedOn() !== ''
-      ? trainingEnds(this.obtainedOn())
-      : '';
+    const day = this.obtainedOn();
+    if (day === '') return '';
+    if (this.kind() === 'road-signs') return signTrainingEnds(day);
+    return this.kind() === 'diisocyanate-training' ? trainingEnds(day) : '';
   }
 
   /** A last day the office typed itself stays. */

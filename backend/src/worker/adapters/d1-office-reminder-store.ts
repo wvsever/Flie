@@ -25,7 +25,13 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
             WHERE d.kind = 'invoice' AND d.due_on <= ?3 AND ${OPEN_DOCUMENT_CENTS} > 0)
              AS supplierInvoicesDue,
            (SELECT json_group_array(b.claim_by ORDER BY b.claim_by) FROM bankruptcy_files b
-            WHERE b.claim_by <= ?4 AND b.entered_on IS NULL AND b.closed_on IS NULL) AS claimDays`,
+            WHERE b.claim_by <= ?4 AND b.entered_on IS NULL AND b.closed_on IS NULL) AS claimDays,
+           -- Above 10 m³ per hour into a public sewer, in Flanders or a region nobody recorded, during last year.
+           (SELECT count(*) FROM pumping_jobs j JOIN worksites s ON s.id = j.worksite_id
+            WHERE (s.region IS NULL OR s.region = 'flanders') AND j.route IN ('sewer-plant', 'sewer')
+              AND j.litres_per_hour > 10000 AND j.started_on < substr(?1, 1, 4) || '-01-01'
+              AND (j.stopped_on IS NULL OR substr(j.stopped_on, 1, 4) >= substr(?1, 1, 4) - 1)
+              AND COALESCE(j.return_checked_year, 0) < substr(?1, 1, 4) - 1) AS pumpingReturns`,
       )
       .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil)
       .first<Omit<OfficeReminders, 'claimDays' | 'inspectionDay'> & { claimDays: string }>();
@@ -34,6 +40,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       quotationsToAsk: row?.quotationsToAsk ?? 0,
       supplierInvoicesDue: row?.supplierInvoicesDue ?? 0,
       claimDays: JSON.parse(row?.claimDays ?? '[]') as string[],
+      pumpingReturns: row?.pumpingReturns ?? 0,
     };
   }
 }

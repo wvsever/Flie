@@ -1,0 +1,27 @@
+# ADR 0149 — Toilets, washing place, canteen and first aid on a site
+
+Status: accepted by the agent on 24 December 2026 for [BC80](../belgian-construction/bc80.md), which the project owner accepted that day ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](../decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)). Migration `0202_site_facilities.sql`. Built locally with synthetic data; nothing is deployed. No legal validation.
+
+## Context
+
+The sector agreement of joint committee 124 sets numbers of toilets, urinals, taps and showers and a canteen area by the workers present together, and asks for a written agreement with subcontractors. Nobody notices when the crew grows past a step, or when the only first-aider is on another site. The texts are on the ticket's page.
+
+## Decision
+
+- **Numbers are worked out in the browser** from the own people planned per day in the draft and the number of others the office typed. A step is a day with more people than on any planned day before it; a quieter week takes nothing away. With 9 planned and 6 others that is 15: 1 toilet and 2 urinals. One more from 3 March gives 2 toilets from that day.
+- **Never a lower number.** With five people or fewer the numbers stay and the page says to ask the occupational physician first (art. 30). It also says that toilets may replace urinals, one washbasin per four toilets or urinals (art. 27), one chemical toilet per ten people (art. 31), and what a moving site may do (art. 30bis).
+- **Showers** count only once the office answers that the work is of a kind art. 24 lists. Until then they stand there as a question.
+- **No plan is "not counted"**, not zero. A company recorded under another committee sees that the royal decree of 25 January 2001 gives no numbers.
+- **One card per site**: per item who provides it, from which day, and where the written agreement is kept. It can be copied from the site saved last. The agreement with a subcontractor is printed in the browser; the name typed for it is not stored.
+- **First aid** joins the ready-to-start check as a question, `first-aid-open`, never a gap: on a Belgian site recorded as temporary or mobile where nobody planned that day holds a valid first-aid record. A provider other than the company itself answers it, from its day.
+- **Administrators only**, on every Belgian site and without a company choice: the card holds no personal data.
+- **Retention:** the card goes with its site.
+
+## Alternatives considered
+
+- **Numbers without a card**, as the ticket's first slice. The question about first aid would then come back every day on a site where the main contractor has a first-aider.
+- **A lower number for a small site.** Rejected: art. 30 gives none and asks for advice first.
+
+## Consequences
+
+Not built: a reminder when a later plan passes a step, supervisors reading the card, and facilities near a site. For a specialist: which level of first-aid training counts, whether a customer's own toilet is enough, and the reading of the two sector agreements, which have no reviewed proposition. The Dutch and French texts need a native speaker's review.

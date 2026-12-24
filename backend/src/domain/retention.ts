@@ -246,6 +246,12 @@ export const AUDIT_RECORD_TYPES = [
   // The state of the street and neighbours, and access notices (BC54, ADR 0127).
   'condition-round',
   'access-notice',
+  // Pollution (BC84), signs (BC87) and pumping (BC88), ADRs 0150 to 0152.
+  'pollution-event',
+  'pollution-notice',
+  'sign-record',
+  'pumping-job',
+  'pumping-reading',
   // Letters about a vehicle's fines (BC60, ADR 0128).
   'vehicle-letter',
   // Files for a claim in a bankruptcy (BC77, ADR 0136).

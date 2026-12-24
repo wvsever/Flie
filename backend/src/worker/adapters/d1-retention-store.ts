@@ -102,6 +102,11 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'privacy-log': 'SELECT 1 FROM privacy_log r WHERE r.id = a.resource_id',
   'maintained-appliance': 'SELECT 1 FROM maintained_appliances r WHERE r.id = a.resource_id',
   'condition-round': 'SELECT 1 FROM condition_rounds r WHERE r.id = a.resource_id',
+  'pollution-event': 'SELECT 1 FROM pollution_events r WHERE r.id = a.resource_id',
+  'pollution-notice': 'SELECT 1 FROM pollution_notices r WHERE r.id = a.resource_id',
+  'sign-record': 'SELECT 1 FROM sign_records r WHERE r.id = a.resource_id',
+  'pumping-job': 'SELECT 1 FROM pumping_jobs r WHERE r.id = a.resource_id',
+  'pumping-reading': 'SELECT 1 FROM pumping_readings r WHERE r.id = a.resource_id',
   'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
   'sick-pay-claim': 'SELECT 1 FROM sick_pay_claims r WHERE r.id = a.resource_id',
   'leave-allowance': 'SELECT 1 FROM leave_allowances r WHERE r.id = a.resource_id',
@@ -252,9 +257,13 @@ const SITE_REFERENCED = `((
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
   OR EXISTS (SELECT 1 FROM snag_links t WHERE t.worksite_id = s.id)
+  ) OR (
   -- Photos of the street and neighbours, and access notices (BC54), go after their own years.
-  OR EXISTS (SELECT 1 FROM condition_rounds t WHERE t.worksite_id = s.id)
+  EXISTS (SELECT 1 FROM condition_rounds t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM site_access_notices t WHERE t.worksite_id = s.id)
+  -- Pollution (BC84) and signs (BC87) of an archived site go earlier the same night, with their photos.
+  OR EXISTS (SELECT 1 FROM pollution_events t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM sign_records t WHERE t.worksite_id = s.id)
   -- Ground findings (BC27) go with their work order, which keeps the site already.
   OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)) OR (
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.

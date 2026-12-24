@@ -42,6 +42,25 @@ describe('personal records at rest (ADR 0153)', () => {
     expect(await openRecord(cipher, 't.sealed', 'r-1', sealed)).toEqual(RECORD);
   });
 
+  it('seals a file for its own record, and does not open it for another or once altered', async () => {
+    const cipher = await sealer();
+    const file = new Uint8Array([255, 216, 255, 1, 2, 3]);
+    const stored = await cipher.sealFile('t.file', 'p-1', file);
+    expect(await cipher.openFile('t.file', 'p-1', stored)).toEqual(file);
+    expect(await cipher.openFile('t.file', 'p-2', stored)).toBeUndefined();
+    expect(
+      await cipher.openFile(
+        't.file',
+        'p-1',
+        stored.map((byte) => byte ^ 1),
+      ),
+    ).toBeUndefined();
+    expect(await cipher.openFile('t.file', 'p-1', file)).toBeUndefined();
+    const altered = stored.slice();
+    altered[20] = (altered[20] ?? 0) ^ 1;
+    expect(await cipher.openFile('t.file', 'p-1', altered)).toBeUndefined();
+  });
+
   it('uses a key of its own, not the one that seals national numbers', async () => {
     const sealed = await (await sealer()).seal('t.sealed', 'r-1', RECORD);
     const numbers = await OfficialIdCipher.fromSecret(KEY);

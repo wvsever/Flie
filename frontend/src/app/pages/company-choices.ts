@@ -28,6 +28,7 @@ import {
   type PeopleChoiceCard,
   type PeopleChoices,
 } from './company-choices-people';
+import { CompanyChoicesSite, type SiteChoiceCard, type SiteChoices } from './company-choices-site';
 
 export type SubcontractorCounting = 'every-level' | 'direct-only';
 export type AgencyAttendance = 'rsz-service' | 'flie';
@@ -74,6 +75,7 @@ export type ChoiceCard =
   | PayrollChoiceCard
   | PeopleChoiceCard
   | LetterChoiceCard
+  | SiteChoiceCard
   | 'wasteRegister';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
@@ -134,7 +136,11 @@ export interface ChoiceChange {
 
 /** The company's choices as the server stores them (ADR 0045). */
 export interface CompanyChoices
-  extends Partial<PayrollChoices>, Partial<PeopleChoices>, Partial<LetterChoices> {
+  extends
+    Partial<PayrollChoices>,
+    Partial<PeopleChoices>,
+    Partial<LetterChoices>,
+    Partial<SiteChoices> {
   readonly subcontractorCounting: SubcontractorCounting;
   readonly agencyAttendance: AgencyAttendance;
   readonly withholdingYears: number;
@@ -332,7 +338,13 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
  */
 @Component({
   selector: 'flie-company-choices',
-  imports: [RouterLink, CompanyChoicesLetters, CompanyChoicesPayroll, CompanyChoicesPeople],
+  imports: [
+    RouterLink,
+    CompanyChoicesLetters,
+    CompanyChoicesPayroll,
+    CompanyChoicesPeople,
+    CompanyChoicesSite,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .cards {
@@ -1489,6 +1501,7 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
           <flie-company-choices-payroll [stored]="stored" [changed]="changedOf" />
           <flie-company-choices-people [stored]="stored" [changed]="changedOf" />
           <flie-company-choices-letters [stored]="stored" [changed]="changedOf" />
+          <flie-company-choices-site [stored]="stored" [changed]="changedOf" />
 
           <section class="card" aria-labelledby="choice-waste-register">
             <h2 id="choice-waste-register">{{ i18n.t('choices.wasteRegister.title') }}</h2>
@@ -1694,6 +1707,7 @@ export class CompanyChoicesPage implements OnInit {
   private readonly payrollCards = viewChild(CompanyChoicesPayroll);
   private readonly peopleCards = viewChild(CompanyChoicesPeople);
   private readonly letterCards = viewChild(CompanyChoicesLetters);
+  private readonly siteCards = viewChild(CompanyChoicesSite);
   protected readonly changedOf = (card: ChoiceCard): string => this.changed(card);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -1708,6 +1722,7 @@ export class CompanyChoicesPage implements OnInit {
       (this.payrollCards()?.valid() ?? true) &&
       (this.peopleCards()?.valid() ?? true) &&
       (this.letterCards()?.valid() ?? true) &&
+      (this.siteCards()?.valid() ?? true) &&
       this.validYears(this.draftInstallerYears()) &&
       this.within(this.draftVehicleLetterDays(), 30, 365) &&
       this.within(this.draftVehicleLetterYears(), 1, 3) &&
@@ -1939,6 +1954,7 @@ export class CompanyChoicesPage implements OnInit {
           ...this.payrollCards()?.values(),
           ...this.peopleCards()?.values(),
           ...this.letterCards()?.values(),
+          ...this.siteCards()?.values(),
           version: current.version,
         }),
       );

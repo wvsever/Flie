@@ -502,6 +502,21 @@ describe('OfficeReminder', () => {
     expect(page.text()).toContain('Inspection: something is due by');
   });
 
+  it('asks who files the return for pumped water (BC88)', async () => {
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        pumpingReturns: 1,
+      },
+    ]);
+    expect(page.root.querySelector('a')?.getAttribute('href')).toBe('/pumping-years');
+    expect(page.text()).toContain('before 15 March');
+  });
+
   it('shows nothing when there is nothing to do', async () => {
     const page = await render(OfficeReminder, [
       '/office-reminders',

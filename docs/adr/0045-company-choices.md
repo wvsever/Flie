@@ -192,3 +192,6 @@ Accepted by the agent on 24 December 2026 with [ADR 0138](0138-tools-and-items.m
 ## Amendment: renovation loans of customers (24 December 2026)
 
 After the project owner accepted BC83, one more card, off by default, asks whether administrators mark on a quotation that a private customer applies for a renovation loan (`renovationLoans`, a row of `company_choice_values`; [ADR 0148](0148-renovation-loans.md)). The record is encrypted, the server refuses it while the choice is off, and switching off deletes nothing. A body without the field keeps the stored value.
+## Amendment: pollution, signs and pumping (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0150](0150-pollution-log.md), [ADR 0151](0151-signs-around-the-work.md) and [ADR 0152](0152-pumping-log.md), for tickets the project owner accepted that day. Three more cards, off by default: whether supervisors and the office record pollution on a site (`pollutionLog`), rounds along the road signs and calls about them, with the years they are kept (`signRounds`, `signRoundYears`, 1 to 10 and 5 by default), and pumping groundwater (`pumpingLog`). The server refuses a new record while its choice is off. Reading, removing, export, erasure and retention go on. A body without the fields keeps the stored values.

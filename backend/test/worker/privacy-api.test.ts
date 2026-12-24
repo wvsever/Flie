@@ -1,5 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { SIGN_SCOPE } from '../../src/worker/adapters/d1-site-log-store';
+import { recordSealer } from '../../src/worker/adapters/record-cipher';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -383,6 +385,59 @@ async function fixture(): Promise<void> {
   ]);
 }
 
+const KEY = btoa(String.fromCharCode(...Array.from({ length: 32 }, (_, index) => index + 1)));
+/** The logs of a site (ADRs 0150 to 0152) with Robin as recorder and as contact for the signs. */
+async function siteLogs(): Promise<void> {
+  const at = '2026-06-01T08:00:00.000Z';
+  const sealer = await recordSealer({ OFFICIAL_ID_KEY: KEY });
+  if (sealer === null) throw new Error('no key');
+  const [event, contact, round, job] = Array.from({ length: 4 }, () => crypto.randomUUID());
+  const seal = (id: string | undefined, fields: object) =>
+    sealer.seal(SIGN_SCOPE, String(id), fields);
+  const sign =
+    'INSERT INTO sign_records (id, worksite_id, kind, worker_id, recorded_by, counts_from, sealed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)';
+  const day = at.slice(0, 10);
+  await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO pollution_events (id, worksite_id, cause, happened_on, place, recorded_by, created_at, updated_at) VALUES (?, ?, 'caused', '2026-06-01', 'By the shed (demo)', ?, ?, ?)",
+    ).bind(event, HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO pollution_notices (id, worksite_id, event_id, party, told_on, how, recorded_by, created_at, updated_at) VALUES (?, ?, ?, 'client', '2026-06-01', 'phone', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, event, DEMO.employee, at, at),
+    env.DB.prepare(sign).bind(
+      contact,
+      HARBOUR,
+      'contact',
+      ROBIN,
+      DEMO.admin,
+      day,
+      await seal(contact, { name: null, phone: '0000 00 00 01', firm: null }),
+      at,
+      at,
+    ),
+    env.DB.prepare(sign).bind(
+      round,
+      HARBOUR,
+      'round',
+      null,
+      DEMO.employee,
+      day,
+      await seal(round, { madeOn: day, remark: 'Cone moved (demo)' }),
+      at,
+      at,
+    ),
+    env.DB.prepare(
+      "INSERT INTO site_log_photos (id, pollution_event_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at) VALUES (?, ?, ?, 'site-logs/demo', 'image/jpeg', 100, ?, 'stored', ?)",
+    ).bind(crypto.randomUUID(), event, DEMO.employee, 'a'.repeat(64), at),
+    env.DB.prepare(
+      "INSERT INTO pumping_jobs (id, worksite_id, label, recorded_by, created_at, updated_at) VALUES (?, ?, 'Basement (demo)', ?, ?, ?)",
+    ).bind(job, HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO pumping_readings (id, worksite_id, job_id, meter, read_on, litres, recorded_by, created_at, updated_at) VALUES (?, ?, ?, 'M1', '2026-06-01', 1000, ?, ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, job, DEMO.employee, at, at),
+  ]);
+}
+
 let admin = '';
 beforeEach(async () => {
   await resetDatabase();
@@ -393,7 +448,11 @@ beforeEach(async () => {
 
 describe('personal data export', () => {
   it('contains every section for the person, and nothing of anyone else', async () => {
-    const response = await call(`/api/v1/privacy/export?workerId=${ROBIN}`, { cookie: admin });
+    await siteLogs();
+    const response = await call(`/api/v1/privacy/export?workerId=${ROBIN}`, {
+      cookie: admin,
+      env: { OFFICIAL_ID_KEY: KEY },
+    });
     expect(response.status).toBe(200);
     expect(response.headers.get('content-disposition')).toContain('attachment');
     const data = await json<Export>(response);
@@ -445,6 +504,13 @@ describe('personal data export', () => {
         'conditionRounds',
         'conditionPlaces',
         'conditionPhotos',
+        'pollutionRecorded',
+        'pollutionNotices',
+        'signContact',
+        'signRecords',
+        'siteLogPhotos',
+        'pumpingReadings',
+        'pumpingJobs',
         'timeAdjustments',
         'timeEvents',
         'timesheetApprovals',
@@ -485,6 +551,11 @@ describe('personal data export', () => {
       ].sort(),
     );
     expect(data.sections['vehicleAssignments']).toHaveLength(1);
+    // Readable in the export, encrypted in the database (ADR 0151).
+    expect(data.sections['signContact']?.[0]).toMatchObject({ phone: '0000 00 00 01' });
+    expect(data.sections['signRecords']).toMatchObject([
+      { kind: 'round', remark: 'Cone moved (demo)' },
+    ]);
     expect(data.sections['siteCoordinatorLinks']).toEqual([
       {
         worksite: 'Harbour Lane 12 (demo)',

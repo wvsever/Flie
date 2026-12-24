@@ -72,6 +72,8 @@ const PHOTO_TABLES = [
   'damage_photos',
   // Visits by an inspectorate (BC92, ADR 0159).
   'inspection_visit_photos',
+  // Pollution on a site and rounds of the signs (BC84, BC87, ADRs 0150 and 0151).
+  'site_log_photos',
 ] as const;
 /** Tables whose images and documents count in the same budget, but are no photos of work. */
 const FILE_TABLES = [

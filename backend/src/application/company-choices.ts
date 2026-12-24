@@ -146,6 +146,10 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   paymentHoldYears: view.paymentHoldYears,
   inspectionVisits: view.inspectionVisits,
   inspectionVisitYears: view.inspectionVisitYears,
+  pollutionLog: view.pollutionLog,
+  signRounds: view.signRounds,
+  signRoundYears: view.signRoundYears,
+  pumpingLog: view.pumpingLog,
 });
 
 export async function getCompanyChoices(

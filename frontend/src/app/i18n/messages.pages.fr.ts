@@ -10857,4 +10857,291 @@ export const pagesFr: PageMessages = {
   'officeReminder.inspectionPassed': 'Inspection : une échéance est passée le {day}',
   'visitsBy.confirmOpen':
     'Un dernier jour est encore ouvert : {day}. Supprimer quand même la visite de {name} et ses photos ? C’est irréversible.',
+  'siteLog.onSite': 'Ce qui est noté sur ce chantier',
+  'siteLog.offline':
+    'Pas de réseau. Vous voyez ce que ce téléphone a gardé ; vos ajouts seront envoyés une seule fois plus tard.',
+  'siteLog.refused': 'Non enregistré : {reason}',
+  'siteLog.confirmRemove': 'Supprimer ceci ? C’est irréversible.',
+  'siteLog.time': 'Heure, si connue',
+  'siteLog.error.photos': 'Cinq photos au maximum ici.',
+  'pollution.title': 'Pollution sur le chantier',
+  'pollution.hint':
+    'Une fuite de carburant ou d’huile, ou un sol suspect en creusant : ce qui s’est passé et qui est prévenu. Arrêtez d’abord la fuite. Flie ne prévient personne à votre place.',
+  'pollution.add': 'Noter une pollution',
+  'pollution.change': 'Modifier ce qui est noté',
+  'pollution.cause': 'Ce qui s’est passé',
+  'pollution.cause.caused': 'Causée par notre travail',
+  'pollution.cause.found': 'Trouvée dans le sol',
+  'pollution.day': 'Jour',
+  'pollution.place': 'Endroit sur le chantier',
+  'pollution.placeHint': 'Par exemple : derrière le hangar, à côté de la pelleteuse.',
+  'pollution.product': 'Produit, si connu',
+  'pollution.litres': 'Environ combien de litres',
+  'pollution.about': 'environ {litres} litres',
+  'pollution.measures': 'Premières mesures',
+  'pollution.decision': 'Décision de l’autorité reçue le',
+  'pollution.decisionHint': 'En Flandre, l’assainissement dure alors 180 jours au maximum.',
+  'pollution.told': 'Qui a été prévenu',
+  'pollution.toldNobody': 'Personne n’est encore noté.',
+  'pollution.tellAdd': 'Noter qui a été prévenu',
+  'pollution.party': 'Qui',
+  'pollution.party.authority': 'Autorité',
+  'pollution.party.client': 'Client',
+  'pollution.party.operator': 'Exploitant ou propriétaire du terrain',
+  'pollution.party.insurer': 'Assureur',
+  'pollution.party.soil-expert': 'Expert en sols',
+  'pollution.party.other': 'Quelqu’un d’autre',
+  'pollution.whom': 'Organisation',
+  'pollution.whomHint': 'Par exemple la commune. Le nom d’une personne n’est pas nécessaire.',
+  'pollution.toldOn': 'Prévenu le',
+  'pollution.how': 'Comment',
+  'pollution.how.phone': 'Par téléphone',
+  'pollution.how.email': 'Par e-mail',
+  'pollution.how.in-person': 'En personne',
+  'pollution.how.form': 'Avec un formulaire officiel',
+  'pollution.how.other': 'Autrement',
+  'pollution.tell.flanders.caused':
+    'Flandre : l’exploitant, l’utilisateur ou le propriétaire du terrain prévient tout de suite l’autorité. C’est le bourgmestre, ou l’OVAM pour un terrain communal, un établissement de classe 1 ou une étude de sol en cours. Convenez avec le client de qui fait la déclaration.',
+  'pollution.tell.flanders.found':
+    'Flandre : prévenez le client et convenez de qui demande à la commune ou à l’OVAM ce qu’il faut faire.',
+  'pollution.tell.brussels.caused':
+    'Bruxelles : la personne qui l’a causée la déclare au plus vite à Bruxelles Environnement.',
+  'pollution.tell.brussels.found':
+    'Bruxelles : prévenez le propriétaire ou l’exploitant du terrain.',
+  'pollution.tell.wallonia.caused':
+    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Demandez qui appelle l’autorité.',
+  'pollution.tell.wallonia.found':
+    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain.',
+  'pollution.reportBy':
+    'Flandre : déclarez tout de suite, n’attendez pas ce jour. Le {date} est le 30e jour, le dernier pour la procédure courte.',
+  'pollution.askAuthority':
+    'Flandre : le 30e jour était le {date} et aucune autorité n’est notée comme prévenue. Déclarez maintenant et demandez à l’autorité quelle procédure s’applique.',
+  'pollution.cleanBy':
+    'Flandre : le 180e jour après la décision, pour l’assainissement en procédure courte, est le {date}.',
+  'pollution.paper': 'Faits sur une page',
+  'pollution.paperTitle': 'Pollution sur le chantier : les faits',
+  'pollution.none': 'Aucune pollution notée sur ce chantier.',
+  'pollution.law':
+    'Sources : décret flamand sur le sol du 27 octobre 2006 (cas de dommages), ordonnance bruxelloise du 5 mars 2009, art. 4, arrêté wallon du 5 juillet 2018, art. 28. Flie ne décide pas s’il faut déclarer. Aucun spécialiste n’a vérifié cette lecture.',
+  'signs.title': 'Signalisation autour de notre travail',
+  'signs.hint':
+    'Qui répond de la signalisation, les tournées de contrôle et les appels. Flie ne demande aucune localisation et ne dit jamais que la signalisation est conforme.',
+  'signs.error.noPermit':
+    'Ceci vaut pour un chantier avec une autorisation sur la voie publique. Notez-la d’abord sur la page du chantier.',
+  'signs.round': 'Tournée',
+  'signs.madeToday': 'Une tournée est notée aujourd’hui.',
+  'signs.noneToday': 'Aucune tournée notée aujourd’hui.',
+  'signs.noPermitToday': 'Aucune autorisation ne couvre ce jour : aucune tournée n’est demandée.',
+  'signs.reason': 'Pourquoi',
+  'signs.reason.daily': 'Tournée quotidienne',
+  'signs.reason.weather': 'Après des intempéries',
+  'signs.reason.weekend': 'Avant le week-end',
+  'signs.remark': 'Remarque',
+  'signs.remarkHint':
+    'Dites ce qui n’était pas en ordre et ce que vous avez fait. Pas de noms de personnes.',
+  'signs.inOrder': 'En ordre',
+  'signs.notInOrder': 'Pas en ordre',
+  'signs.law.daily':
+    'Wallonie : la loi demande un contrôle quotidien de la signalisation, et après des intempéries (arrêté du 16 décembre 2020, art. 4). Elle ne demande pas de trace écrite.',
+  'signs.law.decree':
+    'Hors de la Wallonie : la signalisation reste propre et en place pendant toute la durée des travaux, et celle qui est inutile hors des heures est couverte ou enlevée (arrêté ministériel du 7 mai 1999). Flie n’a pas trouvé de règle sur un contrôle quotidien.',
+  'signs.law.after-code':
+    'Hors de la Wallonie : le code de la route derrière l’arrêté du 7 mai 1999 a pris fin le 1er juin 2027. Demandez au gestionnaire de la voirie quelles règles s’appliquent.',
+  'signs.law.ghent':
+    'À Gand, pour les travaux d’infrastructure : un nom et un numéro joignables jour et nuit, et une réparation dans l’heure si la sécurité est en jeu, sinon dans les 24 heures (règlement de 2021, art. 21). Lisez votre autorisation pour les autres communes.',
+  'signs.contacts': 'Qui répond de la signalisation',
+  'signs.noContact': 'Personne n’est encore noté.',
+  'signs.worker': 'Un de nos travailleurs',
+  'signs.outside': 'Une personne extérieure à l’entreprise',
+  'signs.name': 'Nom',
+  'signs.phone': 'Numéro de téléphone',
+  'signs.phoneHint': 'Un numéro professionnel, joignable tant que la signalisation est en place.',
+  'signs.firm': 'Entreprise de signalisation',
+  'signs.addContact': 'Ajouter cette personne',
+  'signs.rounds': 'Tournées',
+  'signs.noRounds': 'Aucune tournée notée.',
+  'signs.calls': 'Appels au sujet de la signalisation',
+  'signs.noCalls': 'Aucun appel noté.',
+  'signs.addCall': 'Noter cet appel',
+  'signs.call.received': 'Appel reçu',
+  'signs.call.onSite': 'Quelqu’un sur place',
+  'signs.call.repaired': 'Réparé',
+  'signs.caller': 'Qui a appelé',
+  'signs.caller.police': 'Police',
+  'signs.caller.city': 'Commune ou gestionnaire de voirie',
+  'signs.caller.client': 'Client',
+  'signs.caller.other': 'Quelqu’un d’autre',
+  'signs.callRemark': 'De quoi il s’agissait',
+  'signs.callRemarkHint': 'Pas de noms de personnes.',
+  'signs.sheet': 'Feuille à imprimer',
+  'signs.sheetHint':
+    'Uniquement les jours couverts par une autorisation. Un jour sans tournée reste vide.',
+  'signs.sheetTitle': 'Signalisation autour des travaux : tournées',
+  'signs.day': 'Jour',
+  'signs.keep': 'Durée de conservation',
+  'signs.keepText':
+    'Les noms, numéros, tournées et appels sont conservés chiffrés et effacés après {years} ans, ou plus tôt si quelqu’un les supprime. Les photos aussi ; n’y montrez pourtant personne.',
+  'signs.removeAll': 'Supprimer tout ce qui concerne la signalisation de ce chantier',
+  'pumping.title': 'Rabattement de nappe',
+  'pumping.hint':
+    'La notification, les pompes, la destination de l’eau et les relevés du compteur. Flie ne calcule aucune taxe et n’introduit rien.',
+  'pumping.otherRegion':
+    'Ce sont les règles flamandes. Flie n’a pas lu les règles bruxelloises et wallonnes : demandez à la Région.',
+  'pumping.regionUnknown':
+    'La région de ce chantier n’est pas notée. Les conseils ci-dessous concernent la Flandre.',
+  'pumping.yearLink': 'Volumes par année sur tous les chantiers',
+  'pumping.readings': 'Relevés du compteur',
+  'pumping.noReadings': 'Aucun relevé.',
+  'pumping.lower':
+    'Ce relevé est plus bas que le précédent. Est-il correct, ou le compteur a-t-il été remplacé ? Donnez alors son propre numéro au nouveau compteur.',
+  'pumping.meter': 'Numéro du compteur',
+  'pumping.meterHint': 'Un nouveau compteur reçoit son propre numéro.',
+  'pumping.readOn': 'Relevé le',
+  'pumping.volume': 'Relevé en m³',
+  'pumping.addReading': 'Ajouter un relevé',
+  'pumping.none': 'Aucun pompage noté sur ce chantier.',
+  'pumping.add': 'Noter un pompage',
+  'pumping.change': 'Modifier le pompage',
+  'pumping.formHint': 'Laissez vide ce que vous ne savez pas encore.',
+  'pumping.label': 'Nom, comme la cave',
+  'pumping.reference': 'Référence de la notification ou du permis',
+  'pumping.holder': 'Titulaire',
+  'pumping.driller': 'Entreprise de forage',
+  'pumping.capacity': 'Capacité de toutes les pompes ensemble, m³ par heure',
+  'pumping.capacityHint': 'La capacité maximale indiquée sur les plaques des pompes.',
+  'pumping.perHour': '{volume} m³ par heure',
+  'pumping.route': 'Destination de l’eau',
+  'pumping.route.sewer-plant': 'Égout public vers une station d’épuration',
+  'pumping.route.sewer': 'Égout public, autre ou inconnu',
+  'pumping.route.surface': 'Fossé ou cours d’eau',
+  'pumping.route.soil': 'Retour dans le sol',
+  'pumping.route.reuse': 'Réutilisée',
+  'pumping.route.other': 'Ailleurs',
+  'pumping.consentReference': 'Référence de l’accord de déversement',
+  'pumping.acknowledgedOn': 'Acte ou permis du',
+  'pumping.startedOn': 'Pompage commencé le',
+  'pumping.stoppedOn': 'Pompage arrêté le',
+  'pumping.consentOn': 'Accord de déversement donné le',
+  'pumping.asked.today':
+    'Pas de relevé aujourd’hui. Il en faut un à chacun des cinq premiers jours ouvrables après le début.',
+  'pumping.asked.week':
+    'Pas de relevé cette semaine. Après les cinq premiers jours ouvrables, il en faut un chaque semaine.',
+  'pumping.firstDays': 'Relevez le compteur les {days}, puis chaque semaine.',
+  'pumping.outsideRhythm':
+    'Acte d’avant le 1er juillet 2025 et début au plus tard le 31 décembre 2026 : ce rythme de relevés ne s’applique pas. Lisez les conditions de votre permis.',
+  'pumping.consentMissing':
+    'Plus de 10 m³ par heure dans un égout avec station d’épuration : uniquement avec l’accord exprès de l’exploitant de la station. Aucun n’est noté.',
+  'pumping.consentOf': 'Accord de déversement du {date}, référence {reference}.',
+  'pumping.return':
+    'Plus de 10 m³ par heure dans l’égout public : une déclaration à la Vlaamse Milieumaatschappij peut être due avant le 15 mars de l’année suivante. Vérifiez qui l’introduit.',
+  'pumping.law':
+    'Sources : VLAREM II, art. 5.53.6.1.2 et 5.53.6.1.3, et le décret flamand sur la politique intégrée de l’eau, art. 4.2.1.1.6 et 4.2.4.1. Aucun spécialiste n’a vérifié cette lecture.',
+  'pumping.error.number': 'Tapez un nombre en m³, comme 12,5.',
+  'pumping.yearTitle': 'Eau pompée par année',
+  'pumping.yearHint': 'Volume par pompage et destination de l’eau, calculés à partir des relevés.',
+  'pumping.year': 'Année civile',
+  'pumping.yearNone': 'Aucun pompage noté cette année.',
+  'pumping.yearEndMissing':
+    'Le relevé de fin d’année manque : le volume autour du Nouvel An ne peut être réparti et n’est pas compté.',
+  'pumping.single':
+    'Un compteur avec un seul relevé ne mesure encore rien. Ajoutez le relevé du début et de la fin.',
+  'pumping.returnBefore':
+    'Une déclaration peut être due avant le {date}. Vérifiez qui l’introduit.',
+  'pumping.returnChecked': 'Quelqu’un a vérifié la déclaration pour cette année.',
+  'pumping.markChecked': 'Déclaration vérifiée : {site}, {job}',
+  'facilities.title': 'Toilettes, lavabos, réfectoire et premiers secours',
+  'facilities.hint':
+    'Ce que la convention du secteur demande pour les personnes planifiées ensemble, et qui le fournit. Planifier reste possible, quoi qu’il manque.',
+  'facilities.numbers': 'Les nombres',
+  'facilities.otherCommittee':
+    'Vos ouvriers ne relèvent pas de la commission paritaire 124. L’arrêté royal du 25 janvier 2001 demande des toilettes, des lavabos et un endroit pour manger, sans nombres. Consultez la convention de votre secteur.',
+  'facilities.committeeUnknown':
+    'Ces nombres valent pour la commission paritaire 124. Votre commission n’est pas encore notée.',
+  'facilities.notCounted':
+    'Non compté : personne n’est planifié sur ce chantier à partir d’aujourd’hui.',
+  'facilities.from': 'À partir du',
+  'facilities.people': 'Personnes ensemble',
+  'facilities.canteenArea': 'Surface du réfectoire',
+  'facilities.othersMissing':
+    'Les personnes d’autres entreprises ne sont pas encore comptées. Indiquez leur nombre ci-dessous.',
+  'facilities.small':
+    'Avec 5 personnes ou moins, ou pour des travaux très courts, un autre arrangement est possible : demandez d’abord au médecin du travail. D’ici là, les nombres restent.',
+  'facilities.urinals': 'Des toilettes peuvent remplacer les urinoirs.',
+  'facilities.washbasins': 'Un lavabo par 4 toilettes ou urinoirs (art. 27).',
+  'facilities.chemical': 'Toilettes chimiques : une pour 10 personnes (art. 31).',
+  'facilities.showersFor':
+    'Les douches sont comptées parce que vous avez répondu que le travail les exige.',
+  'facilities.showersUnknown':
+    'Les douches ne sont exigées que pour les travaux cités à l’art. 24. Répondez ci-dessous.',
+  'facilities.moving':
+    'Sur un chantier mobile, une petite unité combinée peut suffire, mais toilettes et douches restent obligatoires (art. 30bis).',
+  'facilities.law':
+    'Sources : CCT du 10 mars 2016 de la commission paritaire 124 (art. 3, 17, 23, 24, 27, 30 et 31), modifiée le 9 novembre 2017, et arrêté royal du 25 janvier 2001. Aucun spécialiste n’a vérifié cette lecture.',
+  'facilities.who': 'Qui fournit quoi',
+  'facilities.copy': 'Reprendre de {site}',
+  'facilities.others': 'Personnes d’autres entreprises présentes en même temps',
+  'facilities.othersHint': 'Laissez vide tant que personne ne les a comptées.',
+  'facilities.showerWork': 'Ce travail exige-t-il des douches ?',
+  'facilities.showerWorkHint': 'L’art. 24 de la convention cite les types de travaux.',
+  'facilities.item.toilets': 'Toilettes',
+  'facilities.item.urinals': 'Urinoirs',
+  'facilities.item.taps': 'Robinets',
+  'facilities.item.showers': 'Douches',
+  'facilities.item.canteen': 'Réfectoire',
+  'facilities.item.firstAid': 'Premiers secours',
+  'facilities.by': 'Fourni par',
+  'facilities.by.nobody': 'Pas encore convenu',
+  'facilities.by.own': 'Notre entreprise',
+  'facilities.by.main-contractor': 'Entrepreneur principal',
+  'facilities.by.subcontractor': 'Sous-traitant',
+  'facilities.by.client': 'Client',
+  'facilities.by.other': 'Quelqu’un d’autre',
+  'facilities.kept': 'Où l’accord écrit est conservé',
+  'facilities.firstAidNote':
+    'Si aucune personne planifiée n’a d’attestation de premiers secours valable, le contrôle avant démarrage demande qui les donne. Indiquer ici une autre entreprise y répond.',
+  'facilities.paper': 'Accord avec un sous-traitant',
+  'facilities.paperHint':
+    'Imprimez-le et faites signer les deux parties. Flie ne garde pas le nom tapé ici.',
+  'facilities.subcontractor': 'Nom du sous-traitant',
+  'facilities.doc.title': 'Accord sur les installations du chantier',
+  'facilities.doc.site': 'Chantier : {site}',
+  'facilities.doc.main': 'Entrepreneur : {name}',
+  'facilities.doc.sub': 'Sous-traitant : {name}',
+  'facilities.doc.cleaning': '(nettoyé par : {name})',
+  'facilities.doc.terms':
+    'Les deux parties peuvent utiliser les installations, les gardent propres et en bon état, et se préviennent si quelque chose manque ou est cassé. Si le sous-traitant ne fournit pas ce qui est convenu, l’entrepreneur le fait aux frais du sous-traitant.',
+  'facilities.doc.signMain': 'Date, nom et signature pour l’entrepreneur :',
+  'facilities.doc.signSub': 'Date, nom et signature pour le sous-traitant :',
+  'ready.code.first-aid-open':
+    '{site} : qui donne les premiers secours ici ? Aucune personne planifiée n’a d’attestation valable. Si une autre entreprise s’en charge, notez-le sur la page des toilettes, du réfectoire et des premiers secours.',
+  'officeReminder.pumping':
+    '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'officeReminder.pumping.one':
+    '1 pompage de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'safety.kind.road-signs': 'Pose de signalisation',
+  'choices.pollutionLog.title': 'Pollution sur le chantier',
+  'choices.pollutionLog.question': 'Notez-vous une fuite ou un sol pollué dans Flie ?',
+  'choices.pollutionLog.on': 'Oui, le bureau et les chefs de chantier le notent par chantier.',
+  'choices.pollutionLog.what':
+    'Ce qui s’est passé, des photos, et qui a été prévenu et quand. Aucun nom de personne n’est nécessaire.',
+  'choices.pollutionLog.law':
+    'Chaque Région dit qui prévenir et dans quel délai. Aucune règle lue n’exige cette liste.',
+  'choices.signRounds.title': 'Tournées de la signalisation',
+  'choices.signRounds.question':
+    'Notez-vous les tournées et appels sur la signalisation dans Flie ?',
+  'choices.signRounds.on': 'Oui, sur les chantiers avec une autorisation sur la voie publique.',
+  'choices.signRounds.years': 'Années de conservation',
+  'choices.signRounds.yearsHint':
+    'De 1 à 10. Flie efface les plus anciens la nuit, même si ceci est désactivé. Aucune loi lue ne donne de délai : demandez à votre assureur.',
+  'choices.signRounds.what':
+    'Le nom et le numéro de la personne responsable, qui a fait une tournée, et les appels. Conservés chiffrés. Aucune localisation.',
+  'choices.signRounds.law':
+    'Seules les règles wallonnes exigent un contrôle quotidien, sans demander de trace écrite.',
+  'choices.pumpingLog.title': 'Rabattement de nappe',
+  'choices.pumpingLog.question': 'Gardez-vous les relevés de pompage dans Flie ?',
+  'choices.pumpingLog.on': 'Oui, par chantier, avec une liste par année.',
+  'choices.pumpingLog.what':
+    'La notification, les pompes, la destination de l’eau et les relevés. Aucune taxe n’est calculée.',
+  'choices.pumpingLog.law':
+    'VLAREM II demande en Flandre des relevés les cinq premiers jours ouvrables, puis chaque semaine. Les autres Régions n’ont pas été lues.',
 };

@@ -39,6 +39,7 @@ import { SiteSafetyRecords } from './site-safety-records';
 import { SiteWasteRemovals } from './site-waste-removals';
 import { SiteZoneCard } from './site-zone';
 import { SiteConditionLink } from './site-condition-link';
+import { SiteLogLinks } from './site-log-links';
 import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
 import { SiteWorkOrders } from './work-orders';
@@ -67,6 +68,7 @@ import { localToday } from '../shared/today';
     SiteCoordinationCard,
     SiteZoneCard,
     SiteConditionLink,
+    SiteLogLinks,
     SiteSnags,
     SiteWorkOrders,
     SitePermits,
@@ -218,6 +220,8 @@ import { localToday } from '../shared/today';
           />
 
           <flie-site-condition-link [siteId]="site.id" />
+
+          <flie-site-log-links [siteId]="site.id" [country]="site.country" [region]="site.region" />
 
           <flie-site-snags
             [siteId]="site.id"

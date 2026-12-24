@@ -28,6 +28,7 @@ import {
   lacking,
   requiredKinds,
   type SafetyLack,
+  temporaryMobileAt,
 } from './safety-rules';
 import type { ComingStart } from './start-notices-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
@@ -102,7 +103,9 @@ export type ReadyCode =
   | 'diisocyanates-unknown'
   // BC79, ADR 0145: planned while a private customer can still withdraw, with no recorded request
   // to start; administrators only.
-  | 'early-start';
+  | 'early-start'
+  // BC80, ADR 0149: nobody planned holds a first-aid record and the card names nobody else.
+  | 'first-aid-open';
 
 /** A step near a transport pipeline with no day recorded (BC27, ADR 0090). */
 export type PipelineStep = 'answers' | 'confirmation' | 'findings';
@@ -309,6 +312,13 @@ export interface PipelineWorks {
   readonly findingsSigned: boolean;
 }
 
+/** Who gives first aid on a planned site and from which day (BC80, ADR 0149). */
+export interface ReadyFirstAid {
+  readonly worksiteId: string;
+  readonly by: string | null;
+  readonly from: string | null;
+}
+
 /** A hazardous product in use on a planned site that contains diisocyanates, or may (BC49). */
 export interface ReadyProduct {
   readonly worksiteId: string;
@@ -346,6 +356,8 @@ export interface ReadyCheckAnswer {
   /** The company's choice to see the note on plans; absent (on) in an older answer. */
   readonly groundPlansNote?: boolean;
   readonly products?: readonly ReadyProduct[];
+  /** Who gives first aid at the planned sites (BC80); absent in an older answer. */
+  readonly firstAid?: readonly ReadyFirstAid[];
   readonly pipelineWorks?: readonly PipelineWorks[];
   /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
   readonly fireWorks?: readonly PlannedFireWork[];
@@ -434,6 +446,8 @@ export interface ReadyInputs {
   /** The company's choice to see the note on plans; absent (on) in an older answer. */
   readonly groundPlansNote?: boolean;
   readonly products?: readonly ReadyProduct[];
+  /** Who gives first aid at the planned sites (BC80); absent in an older answer. */
+  readonly firstAid?: readonly ReadyFirstAid[];
   readonly pipelineWorks?: readonly PipelineWorks[];
   /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
   readonly fireWorks?: readonly PlannedFireWork[];
@@ -791,6 +805,36 @@ const productNames = (
     .map((product) => product.name)
     .join(', ');
 
+/**
+ * Who gives first aid on a temporary or mobile site in Belgium where nobody planned that day holds a
+ * first-aid record (royal decree of 25 January 2001, annex III, part A, item 13; BC80, ADR 0149).
+ * Somebody else's first-aider, named on the site's card, is an answer. A question, never a gap.
+ */
+function firstAidItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  const { date, safety } = inputs;
+  if (safety === undefined || inputs.firstAid === undefined) return [];
+  if (countryOf(inputs, worksiteId) !== BELGIUM) return [];
+  if (temporaryMobileAt(safety.temporaryMobile, worksiteId) !== 'yes') return [];
+  const planned = new Set(
+    inputs.shifts
+      .filter((shift) => shift.worksiteId === worksiteId)
+      .map(({ workerId }) => workerId),
+  );
+  const held = safety.qualifications.some(
+    (record) => planned.has(record.workerId) && record.kind === 'first-aid' && covers(record, date),
+  );
+  const elsewhere = inputs.firstAid.some(
+    (entry) =>
+      entry.worksiteId === worksiteId &&
+      entry.by !== null &&
+      entry.by !== 'own' &&
+      (entry.from === null || entry.from <= date),
+  );
+  return held || elsewhere
+    ? []
+    : [{ subject: 'site', id: worksiteId, name, kind: 'unknown', code: 'first-aid-open' }];
+}
+
 /** A product nobody recorded an answer for: the label or sheet says it (BC49, ADR 0114). */
 function productItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
   const label = productNames(inputs, worksiteId, 'unknown');
@@ -994,6 +1038,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   for (const [id, name] of sites) {
     const found = [
       ...siteItems(id, name, inputs),
+      ...firstAidItems(id, name, inputs),
       ...productItems(id, name, inputs),
       ...chain.filter((item) => item.id === id),
       ...early.filter((item) => item.id === id),

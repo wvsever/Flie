@@ -100,6 +100,10 @@ const DEFAULTS = {
   paymentHoldYears: 5,
   inspectionVisits: false,
   inspectionVisitYears: 5,
+  pollutionLog: false,
+  signRounds: false,
+  signRoundYears: 5,
+  pumpingLog: false,
 };
 
 let admin = '';
@@ -168,6 +172,9 @@ describe('company choices (ADR 0045)', () => {
         companySize: null,
         paymentHolds: null,
         inspectionVisits: null,
+        pollutionLog: null,
+        signRounds: null,
+        pumpingLog: null,
         wasteRegister: null,
       },
       version: 0,
@@ -389,6 +396,10 @@ describe('company choices (ADR 0045)', () => {
         paymentHoldYears: 5,
         inspectionVisits: 0,
         inspectionVisitYears: 5,
+        pollutionLog: 0,
+        signRounds: 0,
+        signRoundYears: 5,
+        pumpingLog: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -483,6 +494,10 @@ describe('company choices (ADR 0045)', () => {
         paymentHoldYears: 5,
         inspectionVisits: 0,
         inspectionVisitYears: 5,
+        pollutionLog: 0,
+        signRounds: 0,
+        signRoundYears: 5,
+        pumpingLog: 0,
       },
     ]);
   });

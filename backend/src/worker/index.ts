@@ -53,6 +53,8 @@ import * as officialIds from '../application/official-identifiers';
 import type { OfficialContextSource } from '../application/official-attendance-ports';
 import { D1OfficialContexts, D1OfficialIdStore } from './adapters/d1-official-id-store';
 import { OfficialIdCipher } from './adapters/official-id-cipher';
+import * as siteFacilities from '../application/site-facilities';
+import * as siteLogs from '../application/site-logs';
 import { MissingRecordKey, UnreadableRecord } from '../application/sealed-records';
 import * as workerContracts from '../application/worker-contracts';
 import { contractEngagementStore } from './adapters/d1-contract-engagement-store';
@@ -196,6 +198,13 @@ import * as invoices from '../application/invoices';
 import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
+import { D1SiteFacilitiesStore } from './adapters/d1-site-facilities-store';
+import {
+  D1LogPhotoStore,
+  d1PollutionStores,
+  d1PumpingStores,
+  d1SignStores,
+} from './adapters/d1-site-log-store';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import { REMINDERS_PER_NIGHT } from '../application/reminder-mail';
 import { sendPermitReminders } from '../application/site-permit-reminders';
@@ -1888,6 +1897,7 @@ const SITE_PERMIT_HANDLERS = {
           products: new D1HazardousProductStore(c.env.DB),
           condition: new D1SiteConditionStore(c.env.DB),
           contractChecks: new D1ContractCheckStore(c.env.DB),
+          facilities: new D1SiteFacilitiesStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2802,6 +2812,31 @@ async function photoUpload(
 ): Promise<Response | { readonly bytes: Uint8Array; readonly declaredType: string | null }> {
   if (demoRestricted(c.demo)) return demoDisabled(c);
   if (c.env.FILES === undefined) return noPhotoStorage(c);
+  const bytes = await photoBody(c);
+  if (bytes instanceof Response) return bytes;
+  const declaredType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+  return { bytes, declaredType };
+}
+
+const facilitiesDeps = (c: Context): siteFacilities.SiteFacilitiesDeps => ({
+  ...c.sites,
+  facilities: new D1SiteFacilitiesStore(c.env.DB),
+  committees: new D1JointCommitteeStore(c.env.DB),
+});
+const logDeps = (c: Context): siteLogs.SiteLogDeps => ({
+  ...c.sites,
+  logPhotos: new D1LogPhotoStore(c.env.DB),
+});
+const signDeps = async (c: Context): Promise<siteLogs.SignDeps> => ({
+  ...logDeps(c),
+  signs: d1SignStores(c.env.DB, await recordSealer(c.env)),
+  permits: new D1SitePermitStore(c.env.DB),
+});
+const pollutionStores = (c: Context): siteLogs.PollutionStores => d1PollutionStores(c.env.DB);
+const pumpingStores = (c: Context): siteLogs.PumpingStores => d1PumpingStores(c.env.DB);
+
+/** The bytes of an uploaded photo, or the refusal of a body that is too large. */
+async function photoBody(c: Context): Promise<Uint8Array | Response> {
   const tooLarge = (): Response =>
     problemResponse(
       { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
@@ -2809,10 +2844,170 @@ async function photoUpload(
     );
   if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
   const bytes = new Uint8Array(await c.request.arrayBuffer());
-  if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
-  const declaredType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
-  return { bytes, declaredType };
+  return bytes.byteLength > PHOTO_MAX_BYTES ? tooLarge() : bytes;
 }
+
+/** Reading, storing and removing a photo of a record in one of the logs. */
+const logPhotoHandlers = (
+  of: (c: Context) => Promise<{ deps: siteLogs.SiteLogDeps; log: siteLogs.PhotoLog }>,
+): Record<'get' | 'put' | 'remove', Handler> => ({
+  get: async (c) => {
+    const { deps, log } = await of(c);
+    const result = await siteLogs.readLogPhoto(
+      deps,
+      log,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { photo, body } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, body);
+  },
+  put: async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await photoBody(c);
+    if (bytes instanceof Response) return bytes;
+    const { deps, log } = await of(c);
+    const result = await siteLogs.uploadLogPhoto(deps, log, c.actor, {
+      ownerId: id(c),
+      photoId: c.params['photoId'] ?? '',
+      declaredType: (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null,
+      bytes,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  remove: siteRead(
+    async (c) => {
+      const { deps, log } = await of(c);
+      return siteLogs.removeLogPhoto(deps, log, c.actor, id(c), c.params['photoId'] ?? '');
+    },
+    (value) => value,
+  ),
+});
+const pollutionPhotos = logPhotoHandlers((c) =>
+  Promise.resolve({ deps: logDeps(c), log: siteLogs.pollutionLog(pollutionStores(c)) }),
+);
+const signPhotos = logPhotoHandlers(async (c) => {
+  const deps = await signDeps(c);
+  return { deps, log: siteLogs.signLogs(deps).round };
+});
+
+/** What stands on a site (BC80) and its logs: pollution, signs and pumping (BC84, BC87, BC88). */
+const SITE_LOG_HANDLERS = {
+  'worksite.facilities.get': siteRead(
+    (c) => siteFacilities.getFacilities(facilitiesDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.facilities.save': siteMutation((c, b) =>
+    siteFacilities.saveFacilities(facilitiesDeps(c), c.actor, id(c), b),
+  ),
+  'worksite.facilities.remove': siteRead(
+    (c) => siteFacilities.removeFacilities(facilitiesDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.pollution.get': siteRead(
+    (c) => siteLogs.readPollutionLog(logDeps(c), pollutionStores(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.pollution.add': added((c, b) =>
+    siteLogs.addToLog(logDeps(c), siteLogs.pollutionLog(pollutionStores(c)), c.actor, id(c), b),
+  ),
+  'pollutionEvent.update': siteMutation((c, b) =>
+    siteLogs.changeInLog(logDeps(c), siteLogs.pollutionLog(pollutionStores(c)), c.actor, id(c), b),
+  ),
+  'pollutionEvent.remove': siteRead(
+    (c) =>
+      siteLogs.removeFromLog(logDeps(c), siteLogs.pollutionLog(pollutionStores(c)), c.actor, id(c)),
+    (value) => value,
+  ),
+  'pollutionEvent.addNotice': added((c, b) =>
+    siteLogs.addPollutionNotice(logDeps(c), pollutionStores(c), c.actor, id(c), b),
+  ),
+  'pollutionNotice.remove': siteRead(
+    (c) =>
+      siteLogs.removeFromLog(logDeps(c), { store: pollutionStores(c).notices }, c.actor, id(c)),
+    (value) => value,
+  ),
+  'pollutionPhoto.get': pollutionPhotos.get,
+  'pollutionPhoto.put': pollutionPhotos.put,
+  'pollutionPhoto.remove': pollutionPhotos.remove,
+  'worksite.signs.get': siteRead(
+    async (c) => siteLogs.readSignLog(await signDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.signs.remove': siteRead(
+    async (c) => siteLogs.removeSignLog(await signDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.signs.addContact': added(async (c, b) => {
+    const deps = await signDeps(c);
+    return siteLogs.addToLog(deps, siteLogs.signLogs(deps).contact, c.actor, id(c), b);
+  }),
+  'worksite.signs.addRound': added(async (c, b) => {
+    const deps = await signDeps(c);
+    return siteLogs.addToLog(deps, siteLogs.signLogs(deps).round, c.actor, id(c), b);
+  }),
+  'worksite.signs.addCall': added(async (c, b) => {
+    const deps = await signDeps(c);
+    return siteLogs.addToLog(deps, siteLogs.signLogs(deps).call, c.actor, id(c), b);
+  }),
+  'signContact.update': siteMutation(async (c, b) => {
+    const deps = await signDeps(c);
+    return siteLogs.changeInLog(deps, siteLogs.signLogs(deps).contact, c.actor, id(c), b);
+  }),
+  'signRound.update': siteMutation(async (c, b) => {
+    const deps = await signDeps(c);
+    return siteLogs.changeInLog(deps, siteLogs.signLogs(deps).round, c.actor, id(c), b);
+  }),
+  'signCall.update': siteMutation(async (c, b) => {
+    const deps = await signDeps(c);
+    return siteLogs.changeInLog(deps, siteLogs.signLogs(deps).call, c.actor, id(c), b);
+  }),
+  'signRecord.remove': siteRead(
+    async (c) => {
+      const deps = await signDeps(c);
+      return siteLogs.removeFromLog(deps, siteLogs.anySign(deps), c.actor, id(c));
+    },
+    (value) => value,
+  ),
+  'signPhoto.get': signPhotos.get,
+  'signPhoto.put': signPhotos.put,
+  'signPhoto.remove': signPhotos.remove,
+  'worksite.pumping.get': siteRead(
+    (c) => siteLogs.readPumpingLog(logDeps(c), pumpingStores(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.pumping.add': added((c, b) =>
+    siteLogs.addToLog(logDeps(c), siteLogs.pumpingLog(pumpingStores(c)), c.actor, id(c), b),
+  ),
+  'pumpingJob.update': siteMutation((c, b) =>
+    siteLogs.changeInLog(logDeps(c), siteLogs.pumpingLog(pumpingStores(c)), c.actor, id(c), b),
+  ),
+  'pumpingJob.remove': siteRead(
+    (c) =>
+      siteLogs.removeFromLog(logDeps(c), siteLogs.pumpingLog(pumpingStores(c)), c.actor, id(c)),
+    (value) => value,
+  ),
+  'pumpingJob.addReading': added((c, b) =>
+    siteLogs.addPumpingReading(logDeps(c), pumpingStores(c), c.actor, id(c), b),
+  ),
+  'pumpingReading.remove': siteRead(
+    (c) => siteLogs.removeFromLog(logDeps(c), { store: pumpingStores(c).readings }, c.actor, id(c)),
+    (value) => value,
+  ),
+  'pumpingYear.get': siteRead(
+    (c) =>
+      siteLogs.readPumpingYear(
+        logDeps(c),
+        pumpingStores(c),
+        c.actor,
+        c.url.searchParams.get('year'),
+      ),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
 
 /** Work after handover: dates, complaints, money held back and contracts (BC64, 65, 68, 76). */
 const HANDED_OVER_HANDLERS = {
@@ -5270,6 +5465,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...OFFICE_RECORD_HANDLERS,
   ...SEALED_RECORD_HANDLERS,
   ...CONDITION_HANDLERS,
+  ...SITE_LOG_HANDLERS,
   ...HANDED_OVER_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,

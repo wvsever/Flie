@@ -14,15 +14,18 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'personal-data-unreadable': 'records.error.unreadable',
   'above-held': 'held.error.above',
   'below-releases': 'held.error.below',
+  'too-many-photos': 'siteLog.error.photos',
+  'no-permit': 'signs.error.noPermit',
   'site-archived': 'afterSales.error.archived',
   'project-archived': 'afterSales.error.archived',
 };
 
+/** The words for a refusal's reason, when a page has its own for it. */
+export const reasonKey = (reason: string | null): MessageKey | undefined => REFUSALS[reason ?? ''];
+
 /** What the server refused, in words. */
 export const refusalKey = (error: unknown): MessageKey =>
-  error instanceof ApiError
-    ? (REFUSALS[error.reason ?? ''] ?? error.messageKey())
-    : 'error.generic';
+  error instanceof ApiError ? (reasonKey(error.reason) ?? error.messageKey()) : 'error.generic';
 
 /** Runs what a page's buttons do, one at a time: busy while it lasts, then what came of it. */
 export class PageRun {
