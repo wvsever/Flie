@@ -11152,12 +11152,16 @@ export const pagesNl: PageMessages = {
     '{site}, {days}: de klant kan herroepen tot {until} en er is geen schriftelijke vraag om te starten geregistreerd.',
   'early.planLine.information':
     '{site}, {days}: de klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk, ook na de vraag om vroeger te starten.',
+  'early.planLine.never-informed':
+    '{site}, {days}: er is geen dag geregistreerd voor de herroepingsinformatie, dus de klant kan herroepen tot {until}. Doet die dat, dan betaalt die niets voor dit werk. Geef de informatie nu: vanaf die dag zijn er nog veertien dagen.',
   'early.planNote':
     'U kunt deze dagen plannen en werken. Herroept de klant zonder schriftelijk om de vroege start te hebben gevraagd, dan betaalt die niets voor dat werk. Het blad om te tekenen staat bij de offerte.',
   'ready.code.early-start':
     'De klant kan herroepen tot {until} en heeft niet schriftelijk gevraagd om te starten. Druk de vraag af (Wetboek van economisch recht, art. VI.65, § 2). Niet nagekeken door een specialist.',
   'ready.code.early-start-uninformed':
     'De klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk (Wetboek van economisch recht, art. VI.71, § 4). Niet nagekeken door een specialist.',
+  'ready.code.early-start-never-informed':
+    'Er is geen dag geregistreerd voor de herroepingsinformatie, dus de klant kan herroepen tot {until} en betaalt dan niets voor dit werk. Geef de informatie nu: vanaf die dag zijn er nog veertien dagen (Wetboek van economisch recht, art. VI.68 en VI.71, § 4). Niet nagekeken door een specialist.',
   'early.source':
     'Wetboek van economisch recht, art. VI.65, § 2, en VI.68 tot VI.73. Voor deze vraag bestaat geen officieel model en geen specialist heeft de tekst nagekeken.',
   'early.paper.title': 'Vraag om te starten tijdens de herroepingstermijn',
@@ -11733,6 +11737,9 @@ export const pagesNl: PageMessages = {
   'visitsBy.dueOn': 'Laatste dag',
   'visitsBy.doneOn': 'Gedaan op',
   'visitsBy.place': 'Waar het bewijs in Flie staat',
+  'visitsBy.item.snags': 'Welk opleverpunt',
+  'visitsBy.item.equipment': 'Welke keuring',
+  'visitsBy.item.none': 'Geen bepaalde',
   'visitsBy.place.none': 'Nergens',
   'visitsBy.place.dossier': 'Het inspectiedossier van de werf',
   'visitsBy.place.equipment': 'Keuringen van materieel',
@@ -12147,6 +12154,12 @@ export const pagesNl: PageMessages = {
     '{count} gevaarlijke producten in gebruik zonder veiligheidsinformatieblad, of zonder antwoord over diisocyanaten',
   'officeReminder.products.one':
     '1 gevaarlijk product in gebruik zonder veiligheidsinformatieblad, of zonder antwoord over diisocyanaten',
+  'officeReminder.register':
+    '{site}: {count} afvalafvoeren van een vorige maand met lege kolommen in het Vlaamse register',
+  'officeReminder.register.one':
+    '{site}: 1 afvalafvoer van een vorige maand met lege kolommen in het Vlaamse register',
+  'officeReminder.registerMore':
+    'Afvalafvoeren met lege registerkolommen op andere werven: {count}',
   'officeReminder.receipts.one': '{site}: 1 afvalafvoer zonder geregistreerd ontvangstbewijs',
   'officeReminder.receiptsMore':
     'Afvalafvoeren zonder geregistreerd ontvangstbewijs op andere werven: {count}',

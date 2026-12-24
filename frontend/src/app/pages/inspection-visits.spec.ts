@@ -38,6 +38,7 @@ const PROOFS: VisitLine = {
   dueOn: '2027-01-19',
   doneOn: null,
   place: 'dossier',
+  itemId: null,
 };
 const FINE: VisitLetter = {
   id: 'b1',
@@ -59,7 +60,7 @@ const VISIT: InspectionVisit = {
   authority: 'labour',
   authorityName: null,
   reference: 'SYNTH-92',
-  lines: [PROOFS],
+  lines: [{ ...PROOFS, item: null }],
   letters: [],
   stop: null,
   stopAppealBy: null,
@@ -240,12 +241,38 @@ describe('the pages about inspections (BC92)', () => {
           dueOn: null,
           doneOn: null,
           place: null,
+          itemId: null,
         },
       ],
       letters: [],
       stop: null,
       closedOn: null,
     });
+  });
+
+  it('links a point to one snag, and lets the office pick another of the site', async () => {
+    const line = { ...PROOFS, place: 'snags' as const, itemId: 'n1' };
+    const listed = { ...VISIT, lines: [{ ...line, item: { label: 'Stairs: loose', day: null } }] };
+    const { http, fixture, root, press, type } = await open([listed]);
+    const link = root.querySelector('[data-lines] a');
+    expect(words(link)).toBe('Stairs: loose');
+    expect(link?.getAttribute('href')).toBe('/sites/s1#snag-n1');
+    const edit = [...root.querySelectorAll('button')].find((item) => words(item) === 'Change');
+    await press(edit?.getAttribute('aria-label') ?? '');
+    http.expectOne('/api/v1/worksites/s1/snags').flush({
+      snags: [{ id: 'n2', location: 'Roof', description: 'Open edge' }],
+    });
+    await settle(fixture);
+    const options = [...root.querySelectorAll('#field-line-item-0 option')].map(words);
+    expect(options).toEqual(['Not one in particular', 'Stairs: loose', 'Roof: Open edge']);
+    await type('line-item-0', 'n2', 'change');
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    const saved = http.expectOne('/api/v1/inspection-visits/v1').request.body as InspectionVisit;
+    expect(saved.lines).toEqual([{ ...line, itemId: 'n2' }]);
+    // Another kind of proof starts without one.
+    await type('line-place-0', 'dossier', 'change');
+    expect(root.querySelector('#field-line-item-0')).toBeNull();
   });
 
   it('keeps what was typed after a refusal, and says why', async () => {

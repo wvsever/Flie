@@ -212,7 +212,7 @@ export class D1ContractCheckStore implements ContractCheckStore {
     return row === null ? null : { name: row.seller_name, address: row.seller_address };
   }
 
-  async openWithdrawals(since: string): Promise<OpenWithdrawal[]> {
+  async openWithdrawals(since: string, uninformedSince: string): Promise<OpenWithdrawal[]> {
     const rows = await this.db
       .prepare(
         `SELECT q.id AS quotationId, p.label AS projectLabel, c.signed_on AS signedOn,
@@ -222,12 +222,14 @@ export class D1ContractCheckStore implements ContractCheckStore {
          JOIN projects p ON p.id = q.project_id
          WHERE c.off_premises = 'yes' AND c.new_or_converted = 'no'
            AND c.urgent_repair IS NOT 'yes' AND c.withdrawn_on IS NULL
-           AND c.signed_on IS NOT NULL AND max(c.signed_on, COALESCE(c.withdrawal_info_on, '')) >= ?
-         ORDER BY c.signed_on, q.id LIMIT 200`,
+           AND (max(c.signed_on, COALESCE(c.withdrawal_info_on, '')) >= ?1
+             OR (c.withdrawal_info_on IS NULL AND c.signed_on >= ?2))
+         ORDER BY c.signed_on DESC, q.id LIMIT 500`,
       )
-      .bind(since)
+      .bind(since, uninformedSince)
       .all<Omit<OpenWithdrawal, 'worksiteIds'> & { worksiteIds: string }>();
-    return rows.results.map((row) => ({
+    // The newest when there are too many, oldest first.
+    return rows.results.reverse().map((row) => ({
       ...row,
       worksiteIds: JSON.parse(row.worksiteIds) as string[],
     }));

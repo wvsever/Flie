@@ -12,6 +12,7 @@ import type { Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { scrollToHash } from '../shared/scroll-to-hash';
 import { localToday } from '../shared/today';
 import {
   EQUIPMENT_KINDS,
@@ -215,7 +216,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
           <h2 id="equipment-list">{{ i18n.t('equipment.list') }}</h2>
           <ul class="rows">
             @for (line of lines(); track line.inspection.id) {
-              <li class="row">
+              <li class="row" [id]="'inspection-' + line.inspection.id">
                 <div class="row-main">
                   <span class="row-title">
                     {{ name(line.inspection) }}
@@ -298,6 +299,8 @@ export class EquipmentInspections implements OnInit {
   ngOnInit(): void {
     void this.run(async () => {
       this.sites.set((await this.api.get<{ worksites: Worksite[] }>('/worksites')).worksites);
+    }).then(() => {
+      scrollToHash('inspection-');
     });
   }
 

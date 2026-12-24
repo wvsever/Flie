@@ -14497,7 +14497,7 @@ paths:
       operationId: readOfficeReminders
       summary: Counts for the Overview about money and open paperwork (administrators, ADRs 0133 to 0136 and 0171).
       description: >-
-        Counts and days only: no customer, supplier or amount; a site is named where receipts are missing. What belongs to a company choice that is off is 0 or empty.
+        Counts and days only: no customer, supplier or amount; a site is named where something about waste removals is missing. What belongs to a company choice that is off is 0 or empty.
       responses:
         '200':
           description: The counts.
@@ -14515,6 +14515,7 @@ paths:
                     pumpingReturns,
                     publicLetters,
                     wasteReceipts,
+                    wasteRegister,
                     privacyRequests,
                     privacyIncidents,
                     privacySettingsChanged,
@@ -14544,6 +14545,18 @@ paths:
                     type: array
                     description: >-
                       Sites with waste removals of 7 to 365 days ago without a receipt recorded, the most first (BC52).
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, count]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        count: { type: integer, minimum: 1 }
+                  wasteRegister:
+                    type: array
+                    description: >-
+                      Flemish sites with waste removals of an earlier month, at most 365 days ago, with an empty column
+                      of the register, the most first (BC52).
                     items:
                       type: object
                       required: [worksiteId, worksiteLabel, count]
@@ -17564,8 +17577,9 @@ paths:
       operationId: listOpenWithdrawals
       summary: Signed contracts whose private customer may still withdraw (BC79, ADR 0145).
       description: >-
-        Contracts signed, or whose information was given, in the last 21 days, from the facts the office typed. The
-        browser works out the last day. Administrators only.
+        Contracts signed, or whose information was given, in the last 21 days, and those of the last 387 days without a
+        day for the information, from the facts the office typed; at most the newest 500. The browser works out the last
+        day. Administrators only.
       responses:
         '200':
           description: The contracts, oldest first.
@@ -21662,6 +21676,12 @@ components:
         dueOn: { type: [string, 'null'], format: date }
         doneOn: { type: [string, 'null'], format: date }
         place: { type: [string, 'null'], enum: [dossier, equipment, snags, null] }
+        itemId:
+          type: [string, 'null']
+          format: uuid
+          description: >-
+            The one snag of the site, or the one equipment inspection, that is the proof; only with place snags or
+            equipment. 422 lines unknown when it does not exist.
     InspectionVisitLetter:
       type: object
       required: [id, kind, presentedOn]
