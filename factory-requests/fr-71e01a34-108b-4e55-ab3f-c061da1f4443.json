@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-71e01a34-108b-4e55-ab3f-c061da1f4443",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1240,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-02d0c9dfcaa14d6b06e18526",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+      "startedAt": "2026-12-24T00:54:25Z",
+      "completedAt": "2026-12-24T01:03:08Z",
+      "assigned": [
+        "lk-1e72ef8f-675d-4b52-9cc6-ed187e04a0f1",
+        "lk-dc960576-2952-47ac-89d6-9a47adefe39e",
+        "lk-eeb5571d-c9fe-4113-a95e-64b13acde096"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1e72ef8f-675d-4b52-9cc6-ed187e04a0f1",
+          "inputSha256": "484a2db3e52133da91c1be42264cd70ab991838453a086851d49e4535e9d91d1",
+          "outputSha256": "484a2db3e52133da91c1be42264cd70ab991838453a086851d49e4535e9d91d1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "[Opus claude-w25-rev-b f1] The existing exception record lk-7016b71a-2f4a-42a2-af92-000000000040 (art. 5.2.2.11.2 \u00a7 3, no entrance sign for waste treatment in sewage-treatment plants) derogates from exactly this paragraph but has no typed EXCEPTION_TO link to this record; the record notes the gap in its limitations.",
+              "evidenceIds": [
+                "e10",
+                "e11"
+              ],
+              "proposedCorrection": "Add an EXCEPTION_TO relationship from lk-7016b71a-2f4a-42a2-af92-000000000040 to this record (or a DEPENDS_ON link here) so the derogation is navigable.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "The derogation is real (archived art. 5.2.2.11.2 \u00a7 3: 'In afwijking van artikel 5.2.1.5, \u00a7 1, moet geen uithangbord worden voorzien', scope art. 5.2.2.11.1) and is already stated as an exception of this record with e10 and e11. The typed edge belongs on the exception record (EXCEPTION_TO runs from exception to general rule), which is not assigned to this package and was not edited; a DEPENDS_ON from this rule to its exception would not be a prerequisite edge and was not added. The gap stays recorded in this record's limitation on arts. 5.2.2.11.1 and 5.2.2.11.2; the missing edge on lk-7016b71a is reported for a later package.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "p-26b4706558ad9e766113f6a4",
+                "p-26b7929c9cb4477936a52712"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-26b4706558ad9e766113f6a4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26b7929c9cb4477936a52712",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and of its amending decrees: not read; force rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "notes": "No edit: the only finding concerns an edge that must be added on an unassigned record. Read archived passages p-26b47065 and p-26b7929c."
+        },
+        {
+          "propositionId": "lk-dc960576-2952-47ac-89d6-9a47adefe39e",
+          "inputSha256": "dc72e74854b2e38e57a22be95d115ecf5d6ec530c51c347354be3a487bb05bf1",
+          "outputSha256": "dc72e74854b2e38e57a22be95d115ecf5d6ec530c51c347354be3a487bb05bf1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "[Opus claude-w25-rev-b f1] The existing exception records lk-82289a70-5bd6-40c2-a446-d272a7c49b16 (art. 5.2.2.3.2) and lk-424e3239-52cb-479e-a040-67eba7c49b19 (art. 5.2.2.3bis.2), which exempt class 3 installations from the green screen, have no typed EXCEPTION_TO link to this record; the record notes the gap.",
+              "evidenceIds": [
+                "e11",
+                "e13"
+              ],
+              "proposedCorrection": "Add EXCEPTION_TO relationships from those two records to this record.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "The derogations are real (archived arts. 5.2.2.3.2 and 5.2.2.3bis.2: 'geen weegbrug, groenscherm noch afvalstoffenregister vereist voor inrichtingen ingedeeld in klasse 3', scopes arts. 5.2.2.3.1 and 5.2.2.3bis.1) and are already stated as an exception of this record with e10 to e13. The EXCEPTION_TO edges belong on the two exception records, which are not assigned to this package and were not edited. The gap stays recorded in this record's limitation on the derogations searched; the missing edges are reported for a later package.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "p-82289a705bd600c29446d272",
+                "p-424e323952cb179ee04067eb"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-82289a705bd600c29446d272",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad4420b8574e9971c7577416",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-424e323952cb179ee04067eb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and of its amending decrees: not read; force rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "notes": "No edit: the only finding concerns edges that must be added on unassigned records."
+        },
+        {
+          "propositionId": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+          "inputSha256": "a50824a5256c485f4b7c66b720560b792e4e25e1d19949b523e2b137e2315bb7",
+          "outputSha256": "fd3798ac84b17c6d1a7b23d9184170452887dad785ec6f87feafe8af60172a25",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "rootCause": "OTHER",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 4.5.4.1 \u00a7 3 (excess below 10 dB(A): the permitting authority may impose a remediation plan, on the advice of the Environment department and, for class 2, also the municipal environment service) is a separate discretionary branch with another actor, not a condition of the operator's mandatory \u00a7 2 duty that the action states. Placing it under conditions can be read as qualifying the 10 dB(A) duty.",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Move the \u00a7 3 branch to a separate condition-labelled alternative (or a note) stating that below 10 dB(A) no plan is mandatory but the permitting authority may impose one; keep the action limited to the 10 dB(A) or more case.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed in archived art. 4.5.4.1 \u00a7 3 (p-8ebfced2): 'kan de vergunningverlenende overheid, op advies van de afdeling Milieu ... een saneringsplan ter uitvoering opleggen'. The \u00a7 3 condition was removed; the quantities entry now states that below 10 dB(A) \u00a7 2 imposes no plan and that, under the separate discretionary branch of \u00a7 3, which is not a condition of the \u00a7 2 duty, the permitting authority may impose one on the stated advice. The action is unchanged (10 dB(A) or more).",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "e5",
+                "p-8ebfced2e761c6e9bc7b8a58"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/conditions/2",
+              "explanation": "[Opus claude-w25-rev-b f1] Annex 4.5.2, art. 2 (and annex 4.5.3, art. 2) says the operator sends the study (plan) in three copies to the permitting authority, which submits it for assessment and approval to the Environment department competent for the environmental permit and the environmental-enforcement department; the record's wording suggests the permitting authority itself assesses and approves. Annex 4.5.2, art. 2 also allows certain measurements by the operator with the departments' consent.",
+              "evidenceIds": [
+                "e7",
+                "e9"
+              ],
+              "proposedCorrection": "State that the permitting authority submits the study and the plan for assessment and approval to the Environment department competent for the environmental permit and the department competent for environmental enforcement.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed in archived annexes 4.5.2 and 4.5.3, art. 2 (p-21738c00, p-9a9ca853): the permitting authority 'het ter beoordeling en goedkeuring voorlegt aan de afdeling Milieu, bevoegd voor de omgevingsvergunning, en de afdeling, bevoegd voor milieuhandhaving'. The two annex conditions now say this; added e13 (measurements by the operator with the departments' consent, under the expert's responsibility) and e14 (the plan's submission to the two departments).",
+              "resolutionEvidence": [
+                "e7",
+                "e13",
+                "e14",
+                "p-21738c00dcb7662a02e1193b",
+                "p-9a9ca853e71ca12902216ac6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21738c00dcb7662a02e1193b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9a9ca853e71ca12902216ac6",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of VLAREM II and of its amending decrees: not read; force rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "notes": "Both reviewers' MINOR findings verified and fixed; art. 4.5.4.1 \u00a7\u00a7 1-4 and annexes 4.5.2 and 4.5.3 also read in the Codex copy of 13 December 2026. One dated LR5 limitation added."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0 in a worktree at main 1e86a847a9e3 with the correction; no error, no warning names lk-eeb5571d"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9049 records, 3080 edges, 0 errors, 0 dependency cycles, 30 warnings (unresolved references elsewhere)"
+        },
+        {
+          "command": "validate.proposition fr-d84952af-d251-42ae-8787-cc9f2c10d671 and validate.history fr-26056ae4-6cf1-4cd9-b4f0-865a6b49ba46",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true at main 1e86a847a9e3 (expectedDigests matched); history requires an IMPROVEMENT item a50824a5256c -> fd3798ac84b1"
+        }
+      ],
+      "notes": "Package scope improvement:lp-4807c80498202cf7022451e3. Missing EXCEPTION_TO edges on unassigned records lk-7016b71a-2f4a-42a2-af92-000000000040, lk-82289a70-5bd6-40c2-a446-d272a7c49b16 and lk-424e3239-52cb-479e-a040-67eba7c49b19 are reported, not edited."
+    },
+    "propositions": {
+      "lk-eeb5571d-c9fe-4113-a95e-64b13acde096": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+        "kind": "obligation",
+        "title": "VLAREM II art. 4.5.4.1 \u00a7\u00a7 1-3 (existing class 1 or 2 installations, version from 23 February 2017), with annexes 4.5.2 and 4.5.3: when a limited acoustic study finds an excess of the guide values of annex 4.5.4, 4.5.5 and/or 2.2.2 caused by the installation, the supervisor may require a full acoustic study at the operator's cost; if the full study shows the specific noise in the open air exceeds the annex 4.5.4 guide value by 10 dB(A) or more, the operator must draw up and carry out a remediation plan under annex 4.5.3 at its own cost; if the excess is less than 10 dB(A), the permitting authority may impose one; not during the actual construction, demolition or road works (art. 4.5.1.1, \u00a7 2)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-4ce6a96f227813279c4c5d42",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Indien volgens een beperkt akoestisch onderzoek een door de inrichting veroorzaakte overschrijding van de in bijlage 4.5.4, 4.5.5 en/of bijlage 2.2.2 bij dit besluit bepaalde richtwaarden wordt vastgesteld, kan de toezichthouder de exploitant(en) verplichten tot uitvoering van een volledig akoestisch onderzoek en dit op kosten van de exploitant(en)."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-4ce6a96f227813279c4c5d42",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "kan de toezichthouder de exploitant(en) verplichten tot uitvoering van een volledig akoestisch onderzoek en dit op kosten van de exploitant(en)."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-d43225701d011130d74ead4c",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Indien het volledige akoestische onderzoek, bedoeld in \u00a7 1, uitwijst dat het specifieke geluid in open lucht voortgebracht door de inrichting(en) de in bijlage 4.5.4 bij dit besluit bedoelde richtwaarde met 10 dB(A) of meer overschrijdt, moet(en) de exploitant(en) van de betrokken inrichting(en) op zijn (hun) kosten een saneringsplan opstellen en uitvoeren overeenkomstig de bepalingen van bijlage 4.5.3 bij dit besluit."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "de in bijlage 4.5.4 bij dit besluit bepaalde richtwaarden met minder dan 10 dB(A) overschrijdt, kan de vergunningverlenende overheid"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "een saneringsplan ter uitvoering opleggen overeenkomstig de bepalingen van bijlage 4.5.3 bij dit besluit."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-21738c00dcb7662a02e1193b",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Een volledig akoestisch onderzoek wordt uitgevoerd door een milieudeskundige, erkend in de discipline geluid en trillingen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-21738c00dcb7662a02e1193b",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Het volledige akoestische onderzoek wordt door de exploitant in drie exemplaren toegestuurd aan de vergunningverlenende overheid, die het ter beoordeling en goedkeuring voorlegt aan de afdeling Milieu, bevoegd voor de omgevingsvergunning, en de afdeling, bevoegd voor milieuhandhaving."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-9a9ca853e71ca12902216ac6",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Het saneringsplan of ontwerp-saneringsplan wordt opgesteld in overleg met een milieudeskundige, erkend in de discipline geluid en trillingen. Het wordt ondertekend door deze milieudeskundige en de exploitant die zich hierdoor akkoord verklaart met de inhoud."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-9a9ca853e71ca12902216ac6",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Het saneringsplan wordt door de exploitant in drie exemplaren toegestuurd aan de vergunningverlenende overheid"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b8378bec699a701a62f7a188",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Na de beoordeling en de goedkeuring, bedoeld in artikel 2 van deze bijlage, vat de exploitant de uitvoering van het saneringsplan onmiddellijk aan."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e1792b638f9a25af1c84645e",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Het bevat eveneens een voorstel betreffende de uitvoeringstermijnen van de voorgestelde saneringsmaatregelen."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-6d9444f521eefa692a5278f7",
+            "versionId": "",
+            "versionStart": "2022-11-26",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Tenzij voor bepaalde categorie\u00ebn van inrichtingen in dit besluit andere bepalingen zijn opgenomen, zijn de bepalingen, vermeld in afdeling 4.5.2, 4.5.3, 4.5.4 en 4.5.5 van dit besluit van toepassing, uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-21738c00dcb7662a02e1193b",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Mits toestemming van de afdeling Milieu, bevoegd voor de omgevingsvergunning, en de afdeling, bevoegd voor milieuhandhaving en op verantwoordelijkheid van de milieudeskundige, erkend in de discipline geluid en trillingen, mogen evenwel bepaalde metingen door de exploitant worden uitgevoerd."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-9a9ca853e71ca12902216ac6",
+            "versionId": "",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "die het ter beoordeling en goedkeuring voorlegt aan de afdeling Milieu, bevoegd voor de omgevingsvergunning, en de afdeling, bevoegd voor milieuhandhaving."
+          }
+        ],
+        "actor": {
+          "text": "The operator of an existing classified installation of class 1 or 2 (section 4.5.4 of VLAREM II).",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Draws up and carries out, at its own cost, a remediation plan under annex 4.5.3 when a full acoustic study shows that the specific noise in the open air exceeds the annex 4.5.4 guide value by 10 dB(A) or more.",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The full acoustic study may be required by the supervisor (toezichthouder), at the operator's cost, after a limited acoustic study finds an excess, caused by the installation, of the guide values of annex 4.5.4, 4.5.5 and/or annex 2.2.2.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Annex 4.5.2, art. 2: the full acoustic study is carried out by an environmental expert recognised in the discipline noise and vibrations; with the consent of the Environment department competent for the environmental permit and of the department competent for environmental enforcement, and under that expert's responsibility, certain measurements may be carried out by the operator. The operator sends the study in three copies to the permitting authority, which submits it for assessment and approval to those two departments.",
+            "evidenceIds": [
+              "e6",
+              "e13",
+              "e7"
+            ]
+          },
+          {
+            "text": "Annex 4.5.3, art. 1 and 2: the remediation plan is drawn up in consultation with such an expert, signed by the expert and the operator, contains a proposal for implementation deadlines, and is sent by the operator in three copies to the permitting authority, which submits it for assessment and approval to the same two departments.",
+            "evidenceIds": [
+              "e8",
+              "e11",
+              "e9",
+              "e14"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 4.5.1.1, \u00a7 2 (version from 26 November 2022): sections 4.5.2 to 4.5.5 apply unless this decree makes other provisions for certain categories of installations, and not during the actual construction, demolition or road works ('uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken').",
+            "evidenceIds": [
+              "e12"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "After assessment and approval, the operator starts carrying out the remediation plan immediately.",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Threshold of 10 dB(A) over the annex 4.5.4 guide value: at 10 dB(A) or more the operator must draw up and carry out a remediation plan (\u00a7 2, the duty stated in the action). Below 10 dB(A) \u00a7 2 imposes no plan; under the separate discretionary branch of \u00a7 3, which is not a condition of the \u00a7 2 duty, the permitting authority may impose a remediation plan under annex 4.5.3, on the advice of the Environment department competent for the environmental permit (class 1) or of that department and the competent municipal environment service (class 2).",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Codex Vlaanderen open-data consolidation of VLAREM II (decree of the Flemish Government of 1 June 1995), archived as plain text; the file mixes historical and current versions and the passages carry no version ID. The archived table of contents lists the version of art. 4.5.4.1 quoted here as applying from 23 February 2017 with no end date. Force: the Codex Vlaanderen consolidation, compared on 9 December 2026 (phase 2 follow-up), shows the versions quoted here of art. 4.5.4.1 and of annexes 4.5.2 and 4.5.3 (all from 23 February 2017) as current, with no later or future version; force rests on the Codex consolidation. Amending decrees (round 3 follow-up, 10 December 2026): the three VLAREM II amending decrees saved in December 2026 were read in full (Codex copies of the decrees as published): the industrial-emissions decree of 1 October 2026 (flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, Gazette 20 November 2026, in force 3 November 2026 under its art. 76, except arts. 51 to 56, 58 to 60 and 64, which amend VLAREL from 1 January 2027), the air-quality decree of 1 October 2026 (flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01, in force 11 December 2026) and the chemical waste-gas decree of 12 September 2025 (flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12, Gazette 25 November 2025; its VLAREM II amendments apply from 5 December 2025 or, under its art. 100, from 12 December 2026). None of them amends art. 4.5.4.1 or annexes 4.5.2 and 4.5.3. The versions from 23 February 2017 come from the Flemish government decree of 27 November 2015 implementing the environmental permit decree, which is archived (flemish-permit-government-decree-2015, in force 23 February 2017 under its art. 798): its art. 239 (p-5d1edbf265ace02c524795bd) renames the advising division in art. 4.5.4.1 \u00a7 3 and replaces 'milieuvergunning' by 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit' in \u00a7 4, third paragraph, and its arts. 533 and 534 (p-c5c343945f33c9a3b43a10ec, p-fd68d876f2c4bd7be0b79790) rename the division in art. 2 of annexes 4.5.2 and 4.5.3. The decrees that wrote the rest of the wording were not traced in the archive, so that wording still rests on Codex.",
+          "Force check: the later dated Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026) lists the same single versions of art. 4.5.4.1 (from 23 February 2017) and art. 4.5.1.1 (from 26 November 2022), word for word identical; the Official Gazette texts were not read.",
+          "Scope: existing classified installations of class 1 or 2 only (section 4.5.4). Whether a company's yard, workshop or crushing installation is class 1 or 2 depends on the classification list (annex 1) and its permit; which works count as 'eigenlijke bouw-, sloop- of wegenwerken' is not concluded.",
+          "\u00a7 5 of art. 4.5.4.1 (p-6944328d13c8ad2c885655ad, read) applies the annex 4.5.5 guide values to open-air noise of an incidental, fluctuating, intermittent or impulsive character; it is not claimed here. Annexes 4.5.2 (p-df3169f40aa954844459463c, p-21738c00dcb7662a02e1193b) and 4.5.3 (p-e1792b638f9a25af1c84645e, p-9a9ca853e71ca12902216ac6, p-b8378bec699a701a62f7a188) were read; the minimum content of the study (art. 1 of annex 4.5.2) is not repeated here.",
+          "The indoor-noise duty of \u00a7 4 is a separate record, lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a.",
+          "For Flie: Flie may at most hold the permit, any acoustic study and a remediation-plan deadline as documents and dates the office enters; it must not assess noise compliance.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-c639aee8c61ef8a99578eb2d) found joined the remediation-plan procedure of \u00a7\u00a7 1 to 3 with the independent indoor-noise duty of \u00a7 4; this record states \u00a7\u00a7 1 to 3 with annexes 4.5.2 and 4.5.3, with the scope exclusion of art. 4.5.1.1, \u00a7 2 for the actual construction, demolition or road works. Quotations re-read in the archived text. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the blind Opus initial reviews of package lp-4807c80498202cf7022451e3, the discretionary \u00a7 3 branch (permitting authority may impose a plan below 10 dB(A)) was moved out of the conditions of the operator's \u00a7 2 duty into the quantities entry, labelled as a separate branch; the annex conditions now state, as annexes 4.5.2 and 4.5.3, art. 2 say, that the permitting authority submits the study and the plan for assessment and approval to the Environment department competent for the environmental permit and the department competent for environmental enforcement, and that certain measurements may be made by the operator with those departments' consent. Quotations e13 and e14 re-read in the archived text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e4"
+            ],
+            "note": "Atomic successor: art. 4.5.4.1 \u00a7\u00a7 1-3, full acoustic study and remediation plan for existing class 1 or 2 installations."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+  "createdAt": "2026-12-24T01:03:25Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
