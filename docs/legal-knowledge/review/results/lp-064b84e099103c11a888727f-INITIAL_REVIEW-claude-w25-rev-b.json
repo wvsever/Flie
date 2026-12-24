@@ -1,0 +1,642 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-064b84e099103c11a888727f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:11Z",
+  "completedAt": "2026-12-24T20:25:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-nonresidential-energy-guidance",
+      "sourceSha256": "fff81793bac4c06199f9ae054882b5888e59787fbcd2a2b04aec3e87241d217c"
+    },
+    {
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0"
+    }
+  ],
+  "assigned": [
+    "lk-5d0b7a8b-034c-4734-b641-55c8a97c0251",
+    "lk-5f17d87f-48cf-4edc-ac8b-d5b40163e6d3",
+    "lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32",
+    "lk-ab5f2dfb-8d67-451e-b857-b2ce1a39cf21",
+    "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+    "lk-bca99eb1-7d65-4721-a8f6-6828c5dbf14a",
+    "lk-d086d5d9-1708-4cea-a05c-9e5bbef9d83e",
+    "lk-e402136b-c00f-49e4-83a6-37285d059bd8",
+    "lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff",
+    "lk-eec69988-3e9b-4ad1-81b9-2e0d25cd83c8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5d0b7a8b-034c-4734-b641-55c8a97c0251",
+      "inputSha256": "e7857adaebe2652d09a749520dc8935c1ab05d7537cb39e673f38af5aba82332",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4"],
+          "explanation": "Art. 5.48, 7° also requires that an ingrijpende energetische renovatie is not a renovatie, ontmanteling or herbouw; the condition text drops that exclusion (it is in quote e4). Leaving out the other definitions of art. 5.48 (1°, 3°, 6°, 8°-10°, 12°) is acceptable for a selective definition record.",
+          "proposedCorrection": "Add 'and that is not a renovatie, ontmanteling or herbouw' to the ingrijpende energetische renovatie condition.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3262eaeeba0bd192449702e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d5a84e15f9e4cf7077ac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1812a8e4c031653ae769f61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e7857adaebe2652d09a749520dc8935c1ab05d7537cb39e673f38af5aba82332",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Definitions of Besluit Vlaamse Codex Wonen title 2 (energetic renovation of social rental housing) that classify building works carried out by contractors for housing companies.",
+        "blind": true
+      },
+      "notes": "Checked against art. 5.48 version 1484926 (from 15 October 2023, no end date and no future version in the archived Codex JSON) and the heading 'Titel 2. Energetische renovatie van sociale huurwoningen en basiskoten'. Quotes match. No duplicate ACTIVE record of art. 5.48 found."
+    },
+    {
+      "propositionId": "lk-5f17d87f-48cf-4edc-ac8b-d5b40163e6d3",
+      "inputSha256": "6f49d365dedb9c53798aceb705dffcfea4a0d989dc94ae69c88b7f4a53976735",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17fe9237a77c4854ec9c37bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3990f9b8723454124d66b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0007deaa6ba4d5e8437d16d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6f49d365dedb9c53798aceb705dffcfea4a0d989dc94ae69c88b7f4a53976735",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Definition used for the subsidies of titles 1/1 and 1/2 for conventioned or social rental projects that construction companies may build or renovate.",
+        "blind": true
+      },
+      "notes": "Checked against art. 5.47/8 version 1483248 (from 30 June 2023, no end date, no future version) under Titel 1/3 (common provisions for titles 1/1 and 1/2), and Energiebesluit art. 1.1.1, § 2, 37° and 50° (version from 20 July 2026 and future version from 1 January 2027, same wording). Quotes and the exclusion match; no duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32",
+      "inputSha256": "1a25303e501e1ff840751db455147e78aa2b366904b31fd152521d42c1ce8749",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "The record combines at least three separate rules: the EPC NR duty on letting and notarial transfer (Energiebesluit arts. 9.2.8-9.2.9, already stated from the binding text by lk-3ed6e565-9afb-42a1-b521-72f1701a990e and lk-570153cb-6230-44ab-94e7-357d9dad9bc7), the general continuous EPC NR duty for large units from 2024/2025/2026 (art. 9.2.6/2) and the minimum label E duty from 2028/2030 (art. 9.2.6/3, already stated by lk-25e7344b-1f73-48fa-a24c-fd4d617273ec).",
+          "proposedCorrection": "Split: keep one rule, the general EPC NR timeline, re-based on Energiebesluit art. 9.2.6/2 (version from 7 September 2023); drop the transfer/letting and label parts in favour of lk-3ed6e565, lk-570153cb and lk-25e7344b.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e3", "e1"],
+          "explanation": "The binding Energiebesluit art. 9.2.6/2 is archived and differs from the guidance wording the record quotes: the 1 January 2024 step applies to large non-residential units in public buildings and buildings used by the listed authorities, not to 'all building units of public and government buildings'; the duty rests on the owner, the holder of a real right, or the erfpachter/opstalhouder, not only on owners; a demolition exemption (demolition permit, notice to VEKA one month ahead, proof of completion within five years) and the use of a valid EPC bouw apply. Guidance must not lead when the binding text is available.",
+          "proposedCorrection": "Re-base on art. 9.2.6/2: all large non-residential units continuously hold a valid EPC NR from 1 January 2024 (public buildings and buildings used by the listed authorities), 1 January 2025 (other units of at least 1000 m²) and 1 January 2026 (other units below 1000 m²); actor owner, real-right holder, erfpachter or opstalhouder; exceptions: demolition and EPC bouw. Keep the guidance only as context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 9.2.6/2, version 1483079 from 2023-09-07"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.2.6/3, version 1508362 from 2024-07-05"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1a25303e501e1ff840751db455147e78aa2b366904b31fd152521d42c1ce8749",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building-owner duty on non-residential units; for a construction company it is client-demand context.",
+        "blind": false
+      },
+      "notes": "Both guidance text snapshots read in full. Binding Energiebesluit arts. 9.2.6/2 and 9.2.6/3 read in the archived Codex JSON (no future versions). Attested non-blind because the member is listed in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-ab5f2dfb-8d67-451e-b857-b2ce1a39cf21",
+      "inputSha256": "123a5b591372d8547e26c8cb4429725f58303835a896e6436332b210f44a0adb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2"],
+          "explanation": "Art. 55 grants a general exemption and addresses no actor; 'the heating installer advising on it' is not in the text.",
+          "proposedCorrection": "State that the article addresses no actor and that it affects the declarant's EPB requirements for the works.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60ce44381ca3acc9b71e2707",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "123a5b591372d8547e26c8cb4429725f58303835a896e6436332b210f44a0adb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirement relief for renovation works in which contractors and installers keep an existing heat generator.",
+        "blind": true
+      },
+      "notes": "Checked against art. 55 (version from 19 December 2022) in the archived consolidation; neighbouring arts. 53, 54 and 56 read. The conditions are cumulative ('aan elk van onderstaande voorwaarden').",
+      "unreadSources": [
+        "Energiebesluit annex XII, chapter 5, table 1 (minimum system efficiency values): linked annex not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+      "inputSha256": "69464350318b7572fac2e2f179527d48cbe8e2867df5bde5e96bcc339a0ac317",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e5"],
+          "explanation": "Art. 53 of the same ministerial decree (version from 1 January 2019), just before arts. 58-60, exempts from the ventilation requirements of Energiebesluit annex X 1° rooms where animals stay, 2° rooms for energy-intensive storage of plant products and 3° rooms for energy-intensive production of plant products. The record states without qualification that ventilation follows annex X for these buildings and stables, which does not hold for those rooms.",
+          "proposedCorrection": "Add an exception (art. 53, passage p-e5522f5806fd40bcf597620a): rooms where animals stay and rooms for energy-intensive storage or production of plant products are exempt from the annex X ventilation requirements. Mention art. 54 (agricultural buildings with a low energy need are exempt from all EPB requirements) as scope context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2", "e6", "e8"],
+          "explanation": "Three articles (new build, renovation, change of use) are combined; their requirements are parallel, so this is tolerable, but arts. 59-60 cover only new, renewed or post-insulated elements while art. 58 covers all elements.",
+          "proposedCorrection": "Split per article or state per trigger which elements the requirements cover.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15ef61010a63f2ed1f3f9182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 53 ventilation exemption for animal rooms and plant storage/production rooms"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "69464350318b7572fac2e2f179527d48cbe8e2867df5bde5e96bcc339a0ac317",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB requirements for construction and renovation of agricultural buildings and stables, carried out by construction contractors.",
+        "blind": true
+      },
+      "notes": "Checked against arts. 53-60 (versions from 1 January 2019) in the archived consolidation.",
+      "unreadSources": ["Energiebesluit annexes VII and X: linked annex files not archived"]
+    },
+    {
+      "propositionId": "lk-bca99eb1-7d65-4721-a8f6-6828c5dbf14a",
+      "inputSha256": "abd60933b1e657af47d337dd8eee51d9be9e5d4369f114fe71350844f8dc05c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3"],
+          "explanation": "Items 3° to 5° apply 'in voorkomend geval', and the last paragraph provides that reporters without an eID or federal token inform VEKA, which then files manually; neither is reflected.",
+          "proposedCorrection": "Add 'where applicable' to the insulation, installation and ventilation items and note the VEKA manual-filing alternative.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc8e9fed9e8fa6e8294d4a28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f169496f18afcd46bead69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d360b2ccccb92167894800c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0fba59e7b8b59fb0661b8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "abd60933b1e657af47d337dd8eee51d9be9e5d4369f114fe71350844f8dc05c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB filing evidence that relies on contractors' as-built photos and data.",
+        "blind": true
+      },
+      "notes": "Checked against art. 88 (version from 19 December 2022) and neighbouring art. 87 (software, version from 1 July 2024). Quotes match. lk-8c36bf70 states the minister's power under the Energiebesluit to define supporting documents, a different rule, not a duplicate."
+    },
+    {
+      "propositionId": "lk-d086d5d9-1708-4cea-a05c-9e5bbef9d83e",
+      "inputSha256": "b4c8aaf98b11a204620a603fdb76ad03e51687ed7282316cb6ec665806fc63ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e7", "e11"],
+          "explanation": "Art. 71 (forms of the declaration, version from 1 May 2024) and art. 101 (temporal application) are combined with art. 70; all describe the composition of one EPB declaration, so this is tolerable. The art. 71 merged-form rule is a separate form rule, not an exception to art. 70.",
+          "proposedCorrection": "Move the art. 71 merged-form rule into conditions or a separate record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e5"],
+          "explanation": "Art. 70, 6° requires conformity with STS-P 73-1 and its informative annexes 5.2, 5.3 and 5.4 (except points 5.4.4 and 5.4.5) and the STS working-group document, and the performance report must carry the unique code of the EPW unit; these are left out.",
+          "proposedCorrection": "Add those elements to the condition.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8212f406f354bdd242732ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c5d9a715ea4fee9ac3e73b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd03d3df422ab151531631c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-282de6f1d3d14a579aa992c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e872d8ecbc7e79402bb5611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b58453eb8c686c55832dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5538981044d0e32f19cae92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b4c8aaf98b11a204620a603fdb76ad03e51687ed7282316cb6ec665806fc63ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "As-built plans and ventilation performance reports that construction companies supply for the EPB declaration.",
+        "blind": true
+      },
+      "notes": "Checked against art. 70 (version from 1 January 2024), art. 71 (from 1 May 2024), art. 69 and art. 101 (from 1 January 2019). Quotes, dates and the 1 January 2016 / 1 July 2017 conditions match.",
+      "unreadSources": ["STS-P 73-1 and annexes 20 to 23/1 of the ministerial decree: not archived"]
+    },
+    {
+      "propositionId": "lk-e402136b-c00f-49e4-83a6-37285d059bd8",
+      "inputSha256": "379567485ec9a5e8eca5018fb79644d027b9d1292a3b1c692269938e0a06b775",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the ministerial rule on proof was not read; that rule is archived (ministerial decree of 28 June 2022, art. 5, source mvp-technical-ministerial-decree-2022) and stated in lk-35558040-4906-4204-ab1b-54d38afa8eba.",
+          "proposedCorrection": "Refer to lk-35558040 for the proof instead of calling it unread.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "379567485ec9a5e8eca5018fb79644d027b9d1292a3b1c692269938e0a06b775",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mijn VerbouwPremie eligibility condition on window and door replacement carried out by joinery contractors.",
+        "blind": true
+      },
+      "notes": "Checked against art. 5.189 version 1535853 (from 1 January 2026, no end date, no future version), §§ 1-9 for context, and arts. 5.186-5.188. The fourth and fifth paragraphs of § 2 are correctly located and quoted. Not a duplicate of lk-35558040 (proof rule) or lk-8ecab534 (§§ 1-2 list).",
+      "unreadSources": [
+        "Energiebesluit annex IX and annex 18/4 part IX.2 of the ministerial decree of 28 December 2018: not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff",
+      "inputSha256": "27eb6c974f0f8828c41d4ff8598f30869bcff802f8fb6f97f450a7c7683e9606",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3"],
+          "explanation": "The record states, from guidance, that meeting new-build requirements does not show the minimum label. The binding Energiebesluit art. 9.2.6/3, last paragraph (version from 5 July 2024), exempts the holder of a valid EPC bouw that shows compliance with the E-level requirement and covers the whole large unit from the label obligations during that EPC's validity. As recorded, the guidance statement contradicts the binding exemption.",
+          "proposedCorrection": "Replace the label sentence with the binding rule of art. 9.2.6/3, last paragraph, and base the EPC-bouw use for the EPC duty on art. 9.2.6/2, last paragraph.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "explanation": "Three unrelated rules are combined: EPC validity and lapse, the absence of a heritage exemption, and the use of an EPC bouw.",
+          "proposedCorrection": "Split into: validity (Energiebesluit art. 9.2.6, § 4); EPC bouw use and exemption (arts. 9.2.6/2 and 9.2.6/3, last paragraphs); the heritage point kept as guidance only.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "Energiebesluit art. 9.2.6, § 4 (version from 8 January 2026) gives the EPC NR a validity of five years from the date it is drawn up (not 'at most'), lapsing on a new EPC or a change of function; the small non-residential EPC is valid ten years (art. 9.2.7/1, § 4), so 'an EPC of a non-residential unit is valid for at most five years' overgeneralises.",
+          "proposedCorrection": "State the binding five-year validity of the EPC NR and the ten-year validity of the small non-residential EPC.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-353b86ec6394ae5dfb9f8b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 9.2.6/3, last paragraph: EPC bouw exemption"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.2.6/2, last paragraph"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 9.2.6, § 4: five-year validity"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 9.2.7/1, § 4: small NR EPC ten years"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "27eb6c974f0f8828c41d4ff8598f30869bcff802f8fb6f97f450a7c7683e9606",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building-owner EPC duty, relevant to construction companies as client context and for the new-build EPC bouw.",
+        "blind": false
+      },
+      "notes": "Guidance page read in full; binding Energiebesluit arts. 9.2.6 § 4, 9.2.6/2, 9.2.6/3 and 9.2.7/1 § 4 read in the archived Codex JSON. Attested non-blind because the member is listed in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-eec69988-3e9b-4ad1-81b9-2e0d25cd83c8",
+      "inputSha256": "f6ab15fba8c2e1a0cbff7f2d1e730439295ba352833c588e10a4b37f8ba7327a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e6"],
+          "explanation": "Art. 86 (the municipality may consult the start date of the works) is a separate data-access rule recorded here as a 'condition' of the reporter's filing duty; the filing duty of art. 84 does not depend on it. Arts. 84, 85 and 86 are three distinct rules (filing; signature and paper copy; municipal consultation).",
+          "proposedCorrection": "Keep arts. 84-85 (filing and signing) and move art. 86 into a separate record; do not present it as a condition.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e7"],
+          "explanation": "Art. 84 also lets the reporter choose between 'EPB-software Vlaanderen' and 'EPB-Software 3 Gewesten' for files notified or applied for from 1 January 2012 to 31 December 2013, requires printing the received electronic file as the paper version, and provides an alternative procedure for reporters without eID; these are omitted.",
+          "proposedCorrection": "Add the 2012-2013 choice and the alternative procedure.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-667c8a72e8e5c2b4b3945fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d748eb329fde70352c3500d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc560f665a0aab5a9c861216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ea0df0dcd6c7939833004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d2a8a3bb8f43b0e0220e92d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f6ab15fba8c2e1a0cbff7f2d1e730439295ba352833c588e10a4b37f8ba7327a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB start declaration for building works on which construction companies work.",
+        "blind": true
+      },
+      "notes": "Checked against art. 84 (version from 1 January 2021), arts. 85 and 86 (from 1 January 2019) and neighbouring art. 83. Quotes match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.9,
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.9,
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e"
+    }
+  ]
+}
