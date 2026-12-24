@@ -138,6 +138,22 @@ class RecoveryTest(unittest.TestCase):
                     cli.request_bulk_continuation(plan)
                 self.assertEqual(output.read_text(), expected)
 
+    def test_recovery_window_always_holds_the_newest_requests(self):
+        rows = [(f"r{n:02}", "h") for n in range(45)]
+        newest = [f"r{n:02}" for n in (7, 31, 2)]
+        seen = set()
+        for run in range(45):
+            window = recover.recovery_window(rows, run * recover.MAX_CANDIDATES, newest)
+            self.assertEqual([rid for rid, _ in window[:3]], newest)
+            self.assertEqual((len(window), len(set(window))), (recover.MAX_CANDIDATES,) * 2)
+            seen.update(rid for rid, _ in window)
+        self.assertEqual(len(seen), 45)
+        self.assertEqual(recover.recovery_window(rows[:2], 5, ["unknown"]), [rows[1], rows[0]])
+        self.assertEqual(recover.recovery_window([], 5, newest), [])
+        commits = [{"commit": {"message": "Bulk publication request r07\n\nbody"}}, {"commit": {"message": "other"}}]
+        with mock.patch.object(recover, "api", return_value=commits):
+            self.assertEqual(recover.newest_bulk_requests("o/r", "a" * 40), ["r07"])
+
     def test_exact_content_classification(self):
         base = {"a": OLD, "b": None}
         prepared = {"a": NEW, "b": NEW}

@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-01f9bae22243146606a95687",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-rr1341a"
+  },
+  "baseCommit": "15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+  "startedAt": "2026-12-23T20:08:17Z",
+  "completedAt": "2026-12-23T20:18:44Z",
+  "assigned": [
+    "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+    "lk-842279bd-850a-4375-a146-ceba09eb904b",
+    "lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515",
+    "lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932",
+    "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02",
+    "lk-c48bbb15-d70e-41e8-9c09-71df020b3b32",
+    "lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3",
+    "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9",
+    "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb",
+    "lk-fe943985-511c-4fdb-a958-933ecbef7313"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+      "inputSha256": "b7755cf881087ad79ded960e2977c4d62c468a6351175f2c2ed622e8ddd1c41e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The part on asking or accepting a fee (3°) is stated without its own quote.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the quote of 3°.",
+          "rootCause": "EXTRACTION",
+          "id": "f1"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The ban and closure of arts. 12/5 and 12/6 and the confiscation of § 2 are omitted without a pointer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add or point to them.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e76b93edec94ee440358e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-171dfe97c465ce2b81781add",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641e02ebc1b9fee0abafb6a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c756c4b11dc76feb528d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae35a3ed9507b2813d730353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00888ce3b0cfe04f2d1aa0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86197da7b4d90aaf8448822e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c857e2895f30e7eb51a8ef94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b7755cf881087ad79ded960e2977c4d62c468a6351175f2c2ed622e8ddd1c41e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-842279bd-850a-4375-a146-ceba09eb904b",
+      "inputSha256": "e02fa5ce47961a369ade8a775dcde9540ac7f8d22fddbdd6007f048f0d3687bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record says that the applicant \"may have to\" pay a fee and that it was not read whether the Flemish Government has set it. The archived Flemish Government decree of 28 November 2025, art. 14, inserts art. 81/1 in the decree of 7 December 2018 with effect from 1 September 2026: a fee is paid for every application filed under chapter 9; if it is not fully paid within 15 days the application is closed without effect; no refund is possible; the minister sets the amount. The fee is therefore a current duty with a serious consequence, not only a possibility.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the duty, the 15-day completion period, the closing of the application, the absence of a refund and the start date of 1 September 2026, citing art. 81/1. Keep the amount set by the minister as UNKNOWN, because no ministerial decree was found in the evidence read.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dec522fca0e66c93a5707fad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4594972da054853359396096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e98d93287c3eaf2b61b0dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515",
+      "inputSha256": "d9e89dd00c3d3d1a948e71ccd0bfca98fe6b03341adc477be6261c2b47ae1adc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A limitation says that the Walloon and German-speaking penalties were not read although they are archived, and the repeal by the Act of 9 May 2018 except for au pairs stands only in a limitation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation and state the reduced scope in the conditions.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43e9714899f677a406998571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c5f4f0b756908dd8f273fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4fd9011c2bfd869e0941e3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be80bf939ec0633bff4ee6ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fddd9f5fc0dcdf94d5123ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d9e89dd00c3d3d1a948e71ccd0bfca98fe6b03341adc477be6261c2b47ae1adc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932",
+      "inputSha256": "661451060c0d689d04fc3cb9739c31b49455debf16d10388e773e36042bcdb67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "\"Teruggegeven\" means given back; the record renders it as \"hand over\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use \"give back\".",
+          "rootCause": "TRANSLATION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f2b641ec1a17d694867de27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf497603a6cd8f44afff39e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede3dbbbe203290b12f48f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5dbcd0c8a5d9c5ce7dc15e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8838de8ea287504881aafcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86197da7b4d90aaf8448822e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c857e2895f30e7eb51a8ef94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c756c4b11dc76feb528d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dab5007acdd555dfc8cf9560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22e3b59151beee3b2beeb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "661451060c0d689d04fc3cb9739c31b49455debf16d10388e773e36042bcdb67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02",
+      "inputSha256": "031b79da35f60f0e727da0c91c913a46fdbed38aaf546541ee79684692e22e67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The text names only the \"rechtstreekse onderaannemer\"; the wider reading is not marked as an interpretation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that states the literal wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-641e02ebc1b9fee0abafb6a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa6658824a85dd3ab06c5467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba817bd23ce901aabde72907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4013ee0ce472ff1674aa093f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "031b79da35f60f0e727da0c91c913a46fdbed38aaf546541ee79684692e22e67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-c48bbb15-d70e-41e8-9c09-71df020b3b32",
+      "inputSha256": "f8d75c9b4aa33e55f2fb6fcba8a6decd207d4918424dadb8551c339c39972e00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f2b641ec1a17d694867de27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf497603a6cd8f44afff39e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede3dbbbe203290b12f48f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5dbcd0c8a5d9c5ce7dc15e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8838de8ea287504881aafcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86197da7b4d90aaf8448822e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c857e2895f30e7eb51a8ef94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c756c4b11dc76feb528d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dab5007acdd555dfc8cf9560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22e3b59151beee3b2beeb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f8d75c9b4aa33e55f2fb6fcba8a6decd207d4918424dadb8551c339c39972e00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3",
+      "inputSha256": "7d0a6324e6349d66fe865e57b188ce91a336bd604f5b2225431cd20a74813a8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception refers to art. 16 of the Government decree and the combined procedure without evidence.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the archived decree or move the reference to the limitations.",
+          "rootCause": "EXTRACTION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b73cf61f936f7c85e56da364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43e9714899f677a406998571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c5f4f0b756908dd8f273fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4fd9011c2bfd869e0941e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad866bf10517fd958372bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dec522fca0e66c93a5707fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4594972da054853359396096",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7d0a6324e6349d66fe865e57b188ce91a336bd604f5b2225431cd20a74813a8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9",
+      "inputSha256": "033d69f7e2a901ac26b451b969666bf226c38e3066cfe5d3fa60bbdee9a847e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The adjacent Flemish art. 9 of the same archived Act limits who may appeal, on pain of inadmissibility: the worker (or representative) only against refusal or withdrawal of an authorisation of indefinite duration, and the employer (or representative) only where the authorisation is of fixed duration. The record names the employer or the worker generally and does not mention the limit, so it suggests a right of appeal to persons whose appeal would be inadmissible.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split the standing by type of authorisation in the actor and conditions, and cite the Flemish variant of art. 9.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0ec70c77ebd700de12cfd8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac97c80e3da8df41e7829e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0edc0b7bbdbb39abde47daa2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb",
+      "inputSha256": "8e3686583f100cc784988d95795e13758bd2e79676d2a9b02870ded6fedfef95",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/jurisdiction",
+          "explanation": "The record gives the definitions of arts. 2 and 3 as current for the whole of Belgium. The title block of the archived consolidated text notes that the Act is repealed, except for young au pairs, by the Act of 9 May 2018 (art. 11, from 24 December 2018; only arts. 4 §§ 1 and 2, 5, 8, 9, 10, 11 and 13 are retained), and that it is repealed for the Brussels-Capital Region from 1 October 2024 (ordinance of 1 February 2024, art. 25). Neither is mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the jurisdiction and time of the record to the regional variants still in force, state both repeal notes, and keep any point that the archived text does not settle as UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbf3ecfa50fbea22b71ef998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1764289d15457280d71c2d61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b73cf61f936f7c85e56da364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-fe943985-511c-4fdb-a958-933ecbef7313",
+      "inputSha256": "a2ce1e850ea86b8605ffcc0baddb0ee3a8097b587c738ded5ecd70482792ca73",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa6658824a85dd3ab06c5467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba817bd23ce901aabde72907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4013ee0ce472ff1674aa093f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-171dfe97c465ce2b81781add",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-641e02ebc1b9fee0abafb6a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a2ce1e850ea86b8605ffcc0baddb0ee3a8097b587c738ded5ecd70482792ca73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "NOT_CHECKED"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ]
+}
