@@ -1,0 +1,166 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { I18n } from '../i18n/i18n.service';
+import { TextField } from '../shared/form-field';
+import type { CompanyChoices } from './company-choices';
+
+/** The office's registers about workers (ADRs 0141 to 0144), as the page saves them. */
+export interface PeopleChoices {
+  readonly sickPayList: boolean;
+  readonly sickPayListYears: number;
+  readonly leaveBalance: boolean;
+  readonly trainingRecords: boolean;
+  readonly apprentices: boolean;
+}
+export type PeopleChoiceCard = Exclude<keyof PeopleChoices, 'sickPayListYears'>;
+
+const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }[] = [
+  { card: 'sickPayList', link: '/plan/sick-pay-list' },
+  { card: 'leaveBalance', link: '/plan/leave-balances' },
+  { card: 'trainingRecords', link: '/plan/trainings' },
+  { card: 'apprentices', link: '/plan/apprentices' },
+];
+
+/**
+ * Four cards of Company choices (ADR 0045), each off until an administrator turns it on: the
+ * sick-pay list, yearly leave, trainings, and apprentices. The page reads `values()` when it saves.
+ */
+@Component({
+  selector: 'flie-company-choices-people',
+  imports: [RouterLink, TextField],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    :host {
+      display: contents;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+    .choice {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      min-height: 2.75rem;
+    }
+    .choice input {
+      margin-top: 0.25rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
+    }
+    .badge {
+      display: inline-block;
+      margin-inline-start: 0.375rem;
+      padding: 0 0.375rem;
+      border: 1px solid currentColor;
+      border-radius: 0.25rem;
+      font-size: 0.8125rem;
+    }
+    dt {
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    dd {
+      margin: 0;
+    }
+  `,
+  template: `
+    @for (one of cards; track one.card) {
+      <section class="card" [attr.aria-labelledby]="'choice-' + one.card">
+        <h2 [id]="'choice-' + one.card">{{ i18n.t(key(one.card, 'title')) }}</h2>
+        <fieldset>
+          <legend class="field-label">{{ i18n.t(key(one.card, 'question')) }}</legend>
+          @for (on of [false, true]; track on) {
+            <label class="choice">
+              <input
+                type="radio"
+                [name]="one.card"
+                [value]="on"
+                [checked]="draft()[one.card] === on"
+                (change)="set(one.card, on)"
+              />
+              <span
+                >{{ i18n.t(on ? key(one.card, 'on') : 'choices.people.off') }}
+                @if (!on) {
+                  <span class="badge">{{ i18n.t('choices.default') }}</span>
+                }
+              </span>
+            </label>
+          }
+        </fieldset>
+        @if (one.card === 'sickPayList' && (draft().sickPayList || stored().sickPayList)) {
+          <flie-text-field
+            fieldId="sick-pay-list-years"
+            type="number"
+            min="1"
+            max="10"
+            [label]="i18n.t('choices.sickPayList.years')"
+            [hint]="i18n.t('choices.sickPayList.yearsHint')"
+            [required]="true"
+            [value]="years()"
+            (valueChange)="years.set($event)"
+          />
+        }
+        <dl>
+          <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+          <dd>{{ i18n.t(key(one.card, 'what')) }}</dd>
+          <dt>{{ i18n.t('choices.law') }}</dt>
+          <dd>{{ i18n.t(key(one.card, 'law')) }}</dd>
+        </dl>
+        @if (stored()[one.card]) {
+          <p>
+            <a [routerLink]="one.link">{{ i18n.t(key(one.card, 'link')) }}</a>
+          </p>
+        }
+        <p class="muted small" data-changed>{{ changed()(one.card) }}</p>
+      </section>
+    }
+  `,
+})
+export class CompanyChoicesPeople {
+  protected readonly i18n = inject(I18n);
+  readonly stored = input.required<CompanyChoices>();
+  /** The page's own line on when a card last changed. */
+  readonly changed = input.required<(card: PeopleChoiceCard) => string>();
+  protected readonly cards = CARDS;
+  /** What the form shows; it starts again from what is stored whenever that changes. */
+  protected readonly draft = linkedSignal(() => {
+    const stored = this.stored();
+    return {
+      sickPayList: stored.sickPayList ?? false,
+      leaveBalance: stored.leaveBalance ?? false,
+      trainingRecords: stored.trainingRecords ?? false,
+      apprentices: stored.apprentices ?? false,
+    };
+  });
+  protected readonly years = linkedSignal(() => String(this.stored().sickPayListYears ?? 2));
+  readonly values = computed((): PeopleChoices => ({
+    ...this.draft(),
+    sickPayListYears: Number(this.years()),
+  }));
+  readonly valid = computed(() => {
+    const years = Number(this.years());
+    return Number.isInteger(years) && years >= 1 && years <= 10;
+  });
+
+  protected key<P extends 'title' | 'question' | 'on' | 'what' | 'law' | 'link'>(
+    card: PeopleChoiceCard,
+    part: P,
+  ): `choices.${PeopleChoiceCard}.${P}` {
+    return `choices.${card}.${part}`;
+  }
+
+  protected set(card: PeopleChoiceCard, on: boolean): void {
+    this.draft.update((draft) => ({ ...draft, [card]: on }));
+  }
+}

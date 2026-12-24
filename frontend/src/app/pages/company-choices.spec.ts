@@ -153,6 +153,10 @@ describe('CompanyChoicesPage', () => {
       'Sick-pay refund (PC 124)',
       'Part-time workers: notice and deviations',
       'Team work on site (wage-tax exemption)',
+      'Sick notes per worker',
+      'Holiday days per worker',
+      'Trainings',
+      'Apprentices and young workers',
       'Waste removals per site',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
@@ -250,6 +254,36 @@ describe('CompanyChoicesPage', () => {
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
       '/settings/invoices',
     );
+  });
+
+  it('keeps the lists about workers off, and asks how long before the sick-pay list saves', async () => {
+    await render();
+    for (const name of ['sickPayList', 'leaveBalance', 'trainingRecords', 'apprentices'])
+      expect(radio(name, 'false').checked).toBe(true);
+    expect(root.querySelector('#sick-pay-list-years')).toBeNull();
+    radio('sickPayList', 'true').click();
+    fixture.detectChanges();
+    const years = root.querySelector<HTMLInputElement>('#sick-pay-list-years');
+    expect(years?.value).toBe('2');
+    if (years === null) throw new Error('no years');
+    const save = async (value: string): Promise<void> => {
+      years.value = value;
+      years.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+      await settle(fixture);
+    };
+    await save('11');
+    http.expectNone({ method: 'PUT' });
+    await save('3');
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({
+      sickPayList: true,
+      sickPayListYears: 3,
+      leaveBalance: false,
+    });
+    request.error(new ProgressEvent('error'));
+    await settle(fixture);
   });
 
   it('saves every choice against the version read and shows who changed it', async () => {
@@ -363,6 +397,11 @@ describe('CompanyChoicesPage', () => {
       partTimeNoticeDays: 7,
       partTimeAgreement: null,
       partTimeAppNotice: null,
+      sickPayList: false,
+      sickPayListYears: 2,
+      leaveBalance: false,
+      trainingRecords: false,
+      apprentices: false,
       teamWork: false,
       version: 0,
     });

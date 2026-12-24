@@ -242,6 +242,32 @@ describe('the sick-pay list', () => {
   });
 });
 
+describe('the eighteenth birthday of an apprentice (BC75)', () => {
+  it('goes at night once it has passed, and stays while it is ahead', async () => {
+    await choose({ apprentices: true });
+    const passed = apprentice({ adultOn: addDays(today, 10) });
+    const ahead = apprentice({
+      workerId: otherId,
+      mentorWorkerId: null,
+      adultOn: addDays(today, 1),
+    });
+    for (const one of [passed, ahead])
+      expect((await send('POST', 'apprentices', one)).status).toBe(201);
+    await env.DB.prepare('UPDATE apprentices SET adult_on = ? WHERE id = ?')
+      .bind(today, passed['id'])
+      .run();
+    await runMaintenance();
+    const left = await env.DB.prepare('SELECT id, adult_on FROM apprentices').all();
+    expect(left.results).toHaveLength(2);
+    expect(left.results).toEqual(
+      expect.arrayContaining([
+        { id: passed['id'], adult_on: null },
+        { id: ahead['id'], adult_on: addDays(today, 1) },
+      ]),
+    );
+  });
+});
+
 describe('yearly leave (BC71)', () => {
   it('gives approved holiday and the company’s own engagements of that year, without a reason', async () => {
     await choose({ leaveBalance: true });

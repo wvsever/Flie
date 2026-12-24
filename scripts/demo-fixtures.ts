@@ -207,6 +207,13 @@ export interface DemoText {
   readonly sickPayOffice: string;
   /** What the two at the house did together (BC51). */
   readonly teamTask: string;
+  /** Two trainings: one followed, with its refund asked, and one to come (BC74). */
+  readonly trainings: {
+    readonly formwork: string;
+    readonly formworkBy: string;
+    readonly proof: string;
+    readonly ladders: string;
+  };
   readonly claimLines: {
     readonly gutter: string;
     readonly scaffold: string;
@@ -578,6 +585,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
     sickPayOffice: 'Vereveningsdienst Voorbeeld (demo)',
     teamTask: 'Samen de dakgoot vernieuwd',
+    trainings: {
+      formwork: 'Veilig bekisten (demo)',
+      formworkBy: 'Opleidingscentrum Voorbeeld (demo)',
+      proof: 'Map opleidingen, tabblad 3 (demo)',
+      ladders: 'Werken op ladders en steigers (demo)',
+    },
     claimLines: {
       gutter: 'Zinken dakgoot plaatsen',
       scaffold: 'Steiger plaatsen en verwijderen',
@@ -872,6 +885,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
     sickPayOffice: 'Service de péréquation Exemple (démo)',
     teamTask: 'Remplacé ensemble la gouttière',
+    trainings: {
+      formwork: 'Coffrage en sécurité (démo)',
+      formworkBy: 'Centre de formation Exemple (démo)',
+      proof: 'Dossier formations, onglet 3 (démo)',
+      ladders: 'Travail sur échelles et échafaudages (démo)',
+    },
     claimLines: {
       gutter: 'Pose de gouttières en zinc',
       scaffold: 'Montage et démontage de l’échafaudage',

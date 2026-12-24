@@ -66,13 +66,9 @@ class D1OfficeRecordStore<F extends object> implements OfficeRecordStore<F> {
   }
 
   /** What a record holds in another table, written only if the change's audit event was. */
-  protected parts(_id: string, _fields: F, _auditId: string): D1PreparedStatement[] {
-    return [];
-  }
+  protected parts?(id: string, fields: F, auditId: string): D1PreparedStatement[];
 
-  protected dropParts(_id: string): D1PreparedStatement[] {
-    return [];
-  }
+  protected dropParts?(id: string): D1PreparedStatement[];
 
   private audit(
     auditId: string,
@@ -119,7 +115,7 @@ class D1OfficeRecordStore<F extends object> implements OfficeRecordStore<F> {
           )
           .bind(id, ...this.cells(fields), at, at),
         this.audit(auditId, 'add', id, actorId, at, 'changes() = 1'),
-        ...this.parts(id, fields, auditId),
+        ...(this.parts?.(id, fields, auditId) ?? []),
       ]);
       return 'added';
     } catch (error: unknown) {
@@ -146,7 +142,7 @@ class D1OfficeRecordStore<F extends object> implements OfficeRecordStore<F> {
           )
           .bind(...this.cells(fields), at, id, version),
         this.audit(auditId, 'update', id, actorId, at, 'changes() = 1'),
-        ...this.parts(id, fields, auditId),
+        ...(this.parts?.(id, fields, auditId) ?? []),
       ]);
       return written?.meta.changes === 1 ? 'updated' : 'stale';
     } catch (error: unknown) {
@@ -166,7 +162,7 @@ class D1OfficeRecordStore<F extends object> implements OfficeRecordStore<F> {
         at,
         `EXISTS (SELECT 1 FROM ${table} WHERE id = ?4)`,
       ),
-      ...this.dropParts(id),
+      ...(this.dropParts?.(id) ?? []),
       this.db.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id),
     ]);
     return results.at(-1)?.meta.changes === 1;
@@ -296,7 +292,9 @@ export class D1TrainingStore extends D1OfficeRecordStore<Training> {
 }
 
 /** The company's own engagements, for whose holiday the year's list is (BC71). */
-export const ownEngagements = (db: D1Database) => ({
+export const ownEngagements = (
+  db: D1Database,
+): { ownBetween(from: string, to: string): Promise<OwnEngagement[]> } => ({
   async ownBetween(from: string, to: string): Promise<OwnEngagement[]> {
     const rows = await db
       .prepare(

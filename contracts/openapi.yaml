@@ -9352,8 +9352,10 @@ paths:
                             required: [date, startsAt, endsAt]
                             properties:
                               date: { type: string, format: date }
-                              startsAt: { type: string, format: date-time }
-                              endsAt: { type: string, format: date-time }
+                              startsAt:
+                                { type: string, description: 'Clock time; 00:00 for a whole day.' }
+                              endsAt:
+                                { type: string, description: 'Clock time; 24:00 for a whole day.' }
                               minutes: { type: integer }
                   engagements:
                     type: array

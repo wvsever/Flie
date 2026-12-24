@@ -1782,6 +1782,7 @@ export class D1RetentionStore implements RetentionStore {
   async deleteOldHealthRecords(
     accidentsBefore: LocalDate,
     sickPayBefore: LocalDate,
+    today: LocalDate,
     limit: number,
   ): Promise<{ accidentLog: DeletedAccidents; sickPayClaims: DeletedSickPayClaims }> {
     const old = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
@@ -1804,6 +1805,8 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM sick_pay_claims WHERE id IN (${oldClaims})`)
         .bind(sickPayBefore, limit),
+      // An eighteenth birthday that has passed says only when someone was born (ADR 0144).
+      this.db.prepare('UPDATE apprentices SET adult_on = NULL WHERE adult_on <= ?').bind(today),
     ]);
     return {
       accidentLog: { accidents: changes(accidents), auditEvents: changes(auditEvents) },

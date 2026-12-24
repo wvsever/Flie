@@ -111,3 +111,4 @@
 | [EV-da502441-a1f2-4d35-a3fc-49b8545aeb34](evidence/ev-da502441-a1f2-4d35-a3fc-49b8545aeb34.md#ev-da502441-a1f2-4d35-a3fc-49b8545aeb34) | Letters about traffic fines on company vehicles (BC60) |
 | [EV-85494e08-c2fe-423b-bbd7-9f910f6c8f58](evidence/ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58.md#ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58) | Photos of the street and the neighbours, and access notices (BC54) |
 | [EV-60ef5106-e5b7-459d-b1ad-7aec2fec9c39](evidence/ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39.md#ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39) | Dates of a public tender on its quotation (BC58) |
+| [EV-bd882264-a956-4a69-be4f-8a5f755a39c0](evidence/ev-bd882264-a956-4a69-be4f-8a5f755a39c0.md#ev-bd882264-a956-4a69-be4f-8a5f755a39c0) | Leave, trainings, apprentices and the sick-pay list (BC71, BC74, BC75, BC50) |

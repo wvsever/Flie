@@ -342,6 +342,7 @@ export interface RetentionStore {
   deleteOldHealthRecords(
     accidentsBefore: LocalDate,
     sickPayBefore: LocalDate,
+    today: LocalDate,
     limit: number,
   ): Promise<{ accidentLog: DeletedAccidents; sickPayClaims: DeletedSickPayClaims }>;
   /** Deletes lines closed before `beforeDay`, oldest first, also while the log is switched off. */

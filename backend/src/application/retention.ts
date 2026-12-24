@@ -387,6 +387,7 @@ export async function sweepOldRecords(
   const { accidentLog, sickPayClaims } = await deps.retention.deleteOldHealthRecords(
     checkCutoffDay(today, accidentYears),
     checkCutoffDay(today, sickPayListYears),
+    today,
     ACCIDENTS_PER_SWEEP,
   );
   // Closed privacy requests and incidents, by the day they were closed (BC63, ADR 0119).

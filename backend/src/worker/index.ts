@@ -222,6 +222,9 @@ import * as equipmentInspections from '../application/equipment-inspections';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
+import type { Apprentice } from '../domain/apprentices';
+import type { SickPayClaim } from '../domain/sick-pay-claims';
+import type { Training } from '../domain/trainings';
 import * as energyEvidence from '../application/energy-evidence';
 import { D1EnergyEvidenceStore } from './adapters/d1-energy-evidence-store';
 import * as hazardousProducts from '../application/hazardous-products';
@@ -2145,14 +2148,23 @@ const INSTALLED_DEVICE_HANDLERS = {
 /** Most attendance lines of one training are about 120 bytes each. */
 const MAX_TRAINING_BYTES = 80_000;
 
-const sickPayDeps = (c: Context) => ({ ...c.sites, records: sickPayClaimStore(c.env.DB) });
-const leaveDeps = (c: Context) => ({
+const sickPayDeps = (c: Context): officeRecords.OfficeRecordDeps<SickPayClaim> => ({
+  ...c.sites,
+  records: sickPayClaimStore(c.env.DB),
+});
+const leaveDeps = (c: Context): officeRecords.LeaveYearDeps => ({
   ...c.sites,
   records: leaveAllowanceStore(c.env.DB),
   engagements: ownEngagements(c.env.DB),
 });
-const trainingDeps = (c: Context) => ({ ...c.sites, records: new D1TrainingStore(c.env.DB) });
-const apprenticeDeps = (c: Context) => ({ ...c.sites, records: apprenticeStore(c.env.DB) });
+const trainingDeps = (c: Context): officeRecords.OfficeRecordDeps<Training> => ({
+  ...c.sites,
+  records: new D1TrainingStore(c.env.DB),
+});
+const apprenticeDeps = (c: Context): officeRecords.OfficeRecordDeps<Apprentice> => ({
+  ...c.sites,
+  records: apprenticeStore(c.env.DB),
+});
 
 /** Adds a record of a register: 201 the first time, 200 when the same request comes again. */
 const registerAdd =

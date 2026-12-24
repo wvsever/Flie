@@ -3021,6 +3021,11 @@ async function companyChoices(): Promise<{
     sickPaySender: 'company',
     partTime: true,
     teamWork: true,
+    // The office's lists about workers; off in a new installation (ADRs 0141 to 0144).
+    sickPayList: true,
+    leaveBalance: true,
+    trainingRecords: true,
+    apprentices: true,
     version: 0,
   });
 }
@@ -3082,6 +3087,97 @@ async function teamWork(): Promise<number> {
       members: [...members].map(([workerId, minutes]) => ({ workerId, minutes })),
     });
   return both.length;
+}
+
+/**
+ * The office's lists about workers (ADRs 0141 to 0144): a certificate to send and one refunded,
+ * the year's holiday days, a training with its refund asked and one without a plan, and an
+ * apprentice whose shifts fall on school days and whose agreement ends soon. All invented.
+ */
+async function officeRegisters(): Promise<string> {
+  const add = (path: string, record: Record<string, unknown>): Promise<unknown> =>
+    api('admin', 'POST', path, { id: randomUUID(), ...record });
+  const open = { sentOn: null, confirmedOn: null, outcome: null, outcomeOn: null };
+  await add('/sick-pay-claims', {
+    workerId: workerOf('e7'),
+    firstDay: today,
+    kind: 'certificate',
+    ...open,
+  });
+  await add('/sick-pay-claims', {
+    workerId: workerOf('e1'),
+    firstDay: addDays(today, -56),
+    kind: 'certificate',
+    sentOn: addDays(today, -55),
+    confirmedOn: addDays(today, -54),
+    outcome: 'refunded',
+    outcomeOn: addDays(today, -21),
+  });
+  for (const key of ['e1', 'e2', 'e3', 'e4', 'e5', 'e6'] as const)
+    await add('/leave-allowances', {
+      workerId: workerOf(key),
+      year: Number(today.slice(0, 4)),
+      halfDays: 40,
+      // Days taken before the company used Flie.
+      correctionHalfDays: key === 'e2' ? 25 : 16,
+    });
+  const refund = { askedOn: null, outcome: null, outcomeOn: null };
+  const followed = addDays(lastWeek, 3);
+  await add('/trainings', {
+    title: text.trainings.formwork,
+    provider: text.trainings.formworkBy,
+    kind: 'weekday',
+    formal: true,
+    startsOn: followed,
+    endsOn: followed,
+    plannedPeople: 2,
+    planSentOn: addDays(followed, -40),
+    planApprovedOn: addDays(followed, -25),
+    proof: text.trainings.proof,
+    ...refund,
+    askedOn: addDays(followed, 1),
+    attendance: (['e3', 'e4'] as const).map((key) => ({
+      workerId: workerOf(key),
+      date: followed,
+      minutes: 480,
+    })),
+  });
+  await add('/trainings', {
+    title: text.trainings.ladders,
+    provider: null,
+    kind: 'in-company',
+    formal: true,
+    startsOn: addDays(thisMonday, 39),
+    endsOn: addDays(thisMonday, 39),
+    plannedPeople: 6,
+    planSentOn: null,
+    planApprovedOn: null,
+    proof: null,
+    ...refund,
+    attendance: [],
+  });
+  await add('/apprentices', {
+    workerId: workerOf('e4'),
+    mentorWorkerId: workerOf('e3'),
+    kind: 'alternating',
+    startsOn: addDays(thisMonday, -112),
+    endsOn: addDays(thisMonday, 53),
+    schoolDays: [1, 2],
+    adultOn: addDays(today, 210),
+  });
+  const { certificates } = await api<{ certificates: unknown[] }>(
+    'admin',
+    'GET',
+    '/sick-pay-claims/due',
+  );
+  const { allowances } = await api<{ allowances: unknown[] }>(
+    'admin',
+    'GET',
+    `/leave-allowances?year=${today.slice(0, 4)}`,
+  );
+  const { records: trainings } = await api<{ records: unknown[] }>('admin', 'GET', '/trainings');
+  const { records: learners } = await api<{ records: unknown[] }>('admin', 'GET', '/apprentices');
+  return [certificates, allowances, trainings, learners].map((list) => list.length).join();
 }
 
 /**
@@ -5301,6 +5397,13 @@ const DATE_COLUMNS = new Set([
   'installed_on',
   'in_service_on',
   'sent_on',
+  // Trainings, apprentices and the sick-pay list (BC74, BC75, ADR 0141).
+  'training_date',
+  'plan_sent_on',
+  'plan_approved_on',
+  'outcome_on',
+  'confirmed_on',
+  'adult_on',
   // Street photos, access notices and vehicle fine letters (BC54, BC60).
   'closed_on',
   'facts_on',
@@ -5419,6 +5522,10 @@ async function writeSnapshot(file: string): Promise<string> {
       if (json === 'week-suffix') {
         const slash = `instr(${c}, '/')`;
         return `CASE WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
+      }
+      if (table === 'leave_allowances' && column === 'year') {
+        // The year the demo's current week moves to (BC71).
+        return `CAST(strftime('%Y', '${thisMonday}', '{{DAYS}} days') AS INTEGER)`;
       }
       if (table === 'company_choice_values' && column === 'value') {
         // One column for every choice (ADR 0045): only a value that is a day moves.
@@ -5554,6 +5661,7 @@ async function main(): Promise<void> {
     await privacyPapers();
     const partTimeLate = await partTimeWork();
     const teamDays = await teamWork();
+    const registers = await officeRegisters();
     const firstAiders = await firstAidCard();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
@@ -5959,6 +6067,10 @@ async function main(): Promise<void> {
       ['an accident to declare and one with first aid only', accidents === 2],
       ['a part-time shift announced late', partTimeLate],
       ['one day of team work and one of separate tasks confirmed', teamDays === 2],
+      [
+        "the office's lists: a certificate to send, holiday days, two trainings, an apprentice",
+        registers === '1,6,2,1',
+      ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.
