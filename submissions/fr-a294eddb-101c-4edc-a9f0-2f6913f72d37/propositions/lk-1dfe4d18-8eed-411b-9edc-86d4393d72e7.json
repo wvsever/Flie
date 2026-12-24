@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7",
+  "kind": "deadline",
+  "title": "Environmental Permit Decree art. 99, § 1, last subparagraph (version from 20 August 2026): where the environmental permit expressly mentions the different phases of the building project, the two-, three- and five-year lapse periods of the first subparagraph are counted per phase, and for the second and later phases from the start date of the phase concerned",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-6f46bbba925346795895dd90",
+      "versionId": "1548810",
+      "versionStart": "2026-08-20",
+      "versionEnd": "",
+      "quote": "Als de omgevingsvergunning uitdrukkelijk melding maakt van de verschillende fasen van het bouwproject, worden de termijnen van twee, drie of vijf jaar, vermeld in het eerste lid, gerekend per fase. Voor de tweede fase en de volgende fasen worden de termijnen van verval bijgevolg gerekend vanaf de aanvangsdatum van de fase in kwestie."
+    }
+  ],
+  "actor": {
+    "text": "No actor is named: the rule governs how the lapse periods of an environmental permit that expressly mentions the phases of the building project are counted; it matters to the permit holder.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "The two-, three- or five-year lapse periods of art. 99, § 1, first subparagraph, are counted per phase; for the second and later phases the lapse periods run from the start date of the phase concerned.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The environmental permit expressly mentions (uitdrukkelijk melding maakt van) the different phases of the building project.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "For the second and later phases, from the start date (aanvangsdatum) of the phase concerned; the text says nothing more on the first phase.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Applies to the periods of two, three or five years of the first subparagraph.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Environmental Permit Decree of 25 April 2014 (omgevingsvergunningsdecreet, SHA-256 1871f4e8…). Art. 99 is shown in its version from 20 August 2026 (Codex version 1548810, no end date given). Whether these versions are still the ones in force on 9 December 2026, and any later amendment, was not verified.",
+    "This is the last subparagraph of § 1 in the layout of the archived Codex text (the fourth, counting the extension and its refusal grounds as the second and the decision on the extension as the third); the original compound record lk-b9f100f9-527d-4020-9add-1587b770eb6b called it the fifth subparagraph.",
+    "The lapse grounds are in lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c; the extension of the two-year start period is in lk-53ac5bda-c125-4904-aa32-7f38eac2e830; the suspension of the periods under art. 101 is in lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7. How the start date of a phase is fixed and how this rule combines with the extension and the suspension was not researched.",
+    "For Flie: a project may hold the phases and phase start dates that the company reads in its permit, as unvalidated office data; Flie must not state that a permit or phase is valid or has lapsed.",
+    "LR5 improvement 2026-12-23: split from lk-b9f100f9-527d-4020-9add-1587b770eb6b after an Opus final review (claude-w25-rev-b) found the per-phase counting rule to be a separate rule with its own trigger and consequence; no other ACTIVE record stated it.",
+    "Research proposition checked against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: art. 99, § 1, last subparagraph (per-phase counting of the lapse periods)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "The rule changes how the two-, three- and five-year periods of the first subparagraph, stated in the target, are counted."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-08-20",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 99, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

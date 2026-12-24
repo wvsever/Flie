@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-a77584f8-57a0-4a66-a2f4-bf87364d78f5",
+  "kind": "deadline",
+  "title": "Environmental Permit Decree art. 114/8, second subparagraph (version from 6 April 2026): unless there are justified safety concerns, further works are needed for grid connections or system components are technically incompatible, a permit for connection to the transmission or distribution grid is granted within two weeks of notification to the entity concerned for heat pumps of at most 12 kW electrical power, or at most 50 kW when installed by renewable self-consumers whose renewable generation installation has at least 60 % of the heat pump's electrical power",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-40ba467316b91f1ae3f55dfa",
+      "versionId": "1541289",
+      "versionStart": "2026-04-06",
+      "versionEnd": "2099-12-31",
+      "quote": "Tenzij er gerechtvaardigde veiligheidsoverwegingen zijn, verdere werkzaamheden nodig zijn voor netaansluitingen of sprake is van technische incompatibiliteit van de systeemonderdelen, wordt binnen twee weken na kennisgeving aan de betrokken entiteit een vergunning verleend voor aansluitingen op het transmissienet of het distributienet voor:\n1° warmtepompen met een maximaal elektrisch vermogen van 12 kilowatt;\n2° warmtepompen met een maximaal elektrisch vermogen van 50 kilowatt die zijn geïnstalleerd door zelfverbruikers van hernieuwbare energie, op voorwaarde dat het elektrisch vermogen van een opwekkingsinstallatie voor hernieuwbare elektriciteit van de zelfverbruiker van hernieuwbare energie minstens 60 procent van het elektrisch vermogen van de warmtepomp bedraagt."
+    }
+  ],
+  "actor": {
+    "text": "The entity concerned ('betrokken entiteit') to which the connection is notified, which art. 114/8 does not define further, and the person installing the heat pump who notifies it.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Grants a permit for connection of the listed heat pumps to the transmission or distribution grid within two weeks of notification.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The heat pump has a maximum electrical power of 12 kW; or of 50 kW if installed by a renewable self-consumer whose renewable electricity generation installation has an electrical power of at least 60 % of the heat pump's electrical power.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Not if there are justified safety concerns, further works are needed for grid connections, or system components are technically incompatible.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Within two weeks of notification to the entity concerned.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "12 kW; 50 kW for qualifying renewable self-consumers; at least 60 % of the heat pump's electrical power.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Environmental Permit Decree of 25 April 2014 (omgevingsvergunningsdecreet, SHA-256 1871f4e8…). Art. 114/8 is quoted in its version from 6 April 2026 to 31 December 2099 and art. 114/1 in its version from 6 April 2026. Whether these versions are still the ones in force on the date of use, and any later amendment, was not verified.",
+    "The archive also holds a future version of art. 114/8 (Codex version 1541299, passage p-822449350991fb81115fc68c) with start date 2100-01-01, the publisher's placeholder for a date still to be set; in it the reservation refers to art. 34 instead of arts. 32 and 46. It is not covered here.",
+    "Art. 114/1 limits chapter 10/1, unless stated otherwise, to environmental permit applications in first administrative instance; how that scope sentence bears on this grid-connection permit, which is not itself an environmental permit decision, was not determined. Who the entity concerned is (grid operator or other body), the form of the notification, what happens if no permit is granted within two weeks, and the grid operators' own connection rules were not researched and stay unknown.",
+    "Terms such as renewable self-consumer are not defined in the definitions of art. 114 that were read; their meaning under other legislation was not researched.",
+    "LR5 improvement 2026-12-17: created as an atomic successor of lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799 after the blind Opus initial reviews of package lp-f212e2986609529bfd705505 (sessions run-lr5-opus-w24-f212-a and -b; MAJOR ATOMICITY finding of both reviews, MAJOR SCOPE finding of review a), with the chapter 10/1 scope (art. 114/1), the procedure counting rules of art. 114/3 and the reservation of arts. 32 and 46 read from the archived text.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor of the compound original, from the same archived article."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-04-06",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 114/8, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
