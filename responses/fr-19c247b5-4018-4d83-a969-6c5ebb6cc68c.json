@@ -1,0 +1,3128 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T19:33:37Z",
+  "executorCommit": "d2bd119a8b7e1cf3eea50b1ca005c920a92ade91",
+  "requestCommit": "fc6516887d34a483d7ca3ba1d875c36e2c616474",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9068398308,
+   "processPeakRssBytes": 861048832,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9068398298,
+   "waitedChildCpuNanoseconds": 1686934000,
+   "waitedChildPeakRssBytes": 861048832
+  },
+  "runAttempt": "1",
+  "runId": "51653470587",
+  "startedAt": "2026-12-24T19:33:26Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-19c247b5-4018-4d83-a969-6c5ebb6cc68c",
+ "requestSha256": "4b79263f09de2c55fca5cb126d31ce59b7c4d239e87b11001bc4a774e4837599",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "f1d497311a051171196b510f07cfccfa28caea353e37132e01335cac53692757",
+   "digestVersion": "2",
+   "executorCommit": "d2bd119a8b7e1cf3eea50b1ca005c920a92ade91",
+   "mainCommit": "d2bd119a8b7e1cf3eea50b1ca005c920a92ade91",
+   "propositionDigests": {
+    "lk-09695e3d-577d-4202-abe7-f8eab2559607": "85d5a197002df70683aed5e13bc374dab8e28d0bf5366228bf8bc2d1401a0d89",
+    "lk-10bfa891-38fc-45d1-8197-ad9b8544843e": "cbbfbd75286f7762bde400d55a3b72c2aaae3b5e2b1914009daa887cea1d325f",
+    "lk-137138b9-cb27-43c5-898e-6c69539b14be": "5c73757bf8dcb51dfc493e296ae46d3db1660f1ea387f4f90fb9fbfa259299b1",
+    "lk-1fec24a6-1876-4835-8022-4d4bb9481312": "4399c8dc0861307ee1d79b44dcec64c2f49eeeb388bcc23d522ec493dda32ec8",
+    "lk-30a0dc9d-e08f-4e64-9afb-04400b85aea5": "b9f7c159fec03fed6cdc65eb240b6c19d836bd978bcb225f532e643091da6e3b",
+    "lk-3be04ade-be44-4fed-add2-46c495e60a8f": "8bde4a3b65380ee539a600f53fd82f1f3938fa4b779aa1aed862933a9a85b124",
+    "lk-4523c579-7fd7-49f9-8ae5-d8d0946c9c35": "e0a6c13b78d013bbe5f374dfa0532f22449292975f2746cfc52e7a186dd5c75e",
+    "lk-4c3c47b2-37d1-44b5-92a7-dcaa7b459145": "ea3ee9259f0f2632bdc70724cd43549492e59cc8d6740cd96d1f0372544ef765",
+    "lk-4cde203f-8dfb-4480-91a9-aa3bdc5c3279": "a7f7df41e73a6cf001dfc3fc1fed31b5ef7dc97eadd35cff106e1f22bfbf6425",
+    "lk-4ed9d4d3-8904-49dc-8d93-e8e6a0df7d5b": "59e0cf5b55c4f9b00d5ce822e658f2c6e679d6804560f44a5f9ba216f439e400",
+    "lk-50e9b568-8562-4504-98b6-404548468cab": "55ad85aa802d52cdb0221901e75962d459cf6e50b7c4b9a2c3244e24df408b6e",
+    "lk-52623a1f-433d-4556-9f22-8659bbf4eab2": "bf270f563c5f1f75e400c450fec866a52def11d2a722ae2194ce7fe6088e9367",
+    "lk-8aef5f6f-8af5-43f1-b96a-41123eb3a851": "b835ee11a8ba94f27bb063f678e64bb6b8a339e1cba1b340143378f24b8c770d",
+    "lk-8e7cb628-5b5f-466b-851d-ebbd0fdc9dd2": "3c2c7e4c34381c6e903eafd31470dd78e37694565d80fb5a8d9904b495fca1f2",
+    "lk-986c69ac-3c83-4957-8216-c064250dc5c7": "92e15f62ebd17e4e41b6222a508dde535370d78948f0cc4bb1886d89a01da31b",
+    "lk-add9a36b-6088-4fa1-b6bd-2e85b68046a4": "2448ecb8d4d3ef3b581d9c7681776ccf3ff5e0789f996fcbcde09b45c4f91e4b",
+    "lk-ba6ce528-898f-464f-9596-ec8a8c87ef41": "56fc01af38917b6e40262926424e48d20c2498a002460a28b1551827e139ee34",
+    "lk-cc2ba0c5-ad52-4e65-9c86-e5fdda5b137b": "136a31fc5610e24036969c3066387ccc42bc2cd62f1cf63bdf96ad4abe11c60f",
+    "lk-dd1f2f65-d412-4ad0-8724-09af4005a2e5": "7a6889ac5a049165c34a7979d81e50bba496acc66f0a009f01629eecf3212ae7",
+    "lk-e6964f6c-ac29-48a6-90cb-ec67852c1369": "56e2eed1d6e33e62741bb84a4e95871d4d766391e8a6026972aed0c907fefaed",
+    "lk-ecfb2e40-e35c-4100-b802-0db73df20013": "74ea120775485c786acf8e4bad707ed308ae701872d5cb47cc42120c78c5f4a8",
+    "lk-ef01f884-4918-4447-8d44-9046bfe80aad": "8cc031aeb0884954798d358fbee451704a1f51287433aa322485e949fc3cc40a",
+    "lk-f0eaf433-c721-4ebb-8ffc-5c361f9dc595": "097461b964572dd06b0391dbe46c5147a86b92c94d49d28deaf6bc1d2cc6471c",
+    "lk-f527677e-ecec-4094-9425-aa5b5fbc3cc0": "7ab063a2f3ea53e2bcfdd6d321baff0dfb7b865770ff31ad6e192ebd23f9e0c6",
+    "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418": "580f5b4babb8321eec09c772c65a61146ab17adeb699c90b59185fb6e83de552"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "df12c6fcb6f06b653f8deaf35f427436460e735bace8e2a54337301c07be8fce",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a14efc61cb03c040f6c492de58b21c07cecb8284e28e533b728d577f3347cba9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a14efc61cb03; this record has 74ea12077548",
+      "propositionId": "lk-ecfb2e40-e35c-4100-b802-0db73df20013",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "74ea120775485c786acf8e4bad707ed308ae701872d5cb47cc42120c78c5f4a8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8eac3e0abf51e19952f2bf60",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8eac3e0abf51e19952f2bf60",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8eac3e0abf51e19952f2bf60",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8eac3e0abf51e19952f2bf60",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8eac3e0abf51e19952f2bf60",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8275e343a24204ee65edf0b4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8275e343a24204ee65edf0b4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8275e343a24204ee65edf0b4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ecfb2e40-e35c-4100-b802-0db73df20013",
+    "valid": true
+   },
+   {
+    "currentDigest": "c172f85ebfffe790be558332317fb52788c1a327d2ce8822bc20326ac01aa48e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c172f85ebfff; this record has 8cc031aeb088",
+      "propositionId": "lk-ef01f884-4918-4447-8d44-9046bfe80aad",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8cc031aeb0884954798d358fbee451704a1f51287433aa322485e949fc3cc40a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b240f044288134b19f3fa1c1",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b240f044288134b19f3fa1c1",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b240f044288134b19f3fa1c1",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b240f044288134b19f3fa1c1",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b240f044288134b19f3fa1c1",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b240f044288134b19f3fa1c1",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-c96226db47a06e49498ca210",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c96226db47a06e49498ca210",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-b4e6d6f301ab76dd56e99048",
+      "sourceId": "public-procurement-placement-special-royal-decree-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ef01f884-4918-4447-8d44-9046bfe80aad",
+    "valid": true
+   },
+   {
+    "currentDigest": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 89462d2e01ad; this record has 580f5b4babb8",
+      "propositionId": "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "580f5b4babb8321eec09c772c65a61146ab17adeb699c90b59185fb6e83de552",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f8f067c3a46d31395ce78984",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f8f067c3a46d31395ce78984",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f8f067c3a46d31395ce78984",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f8f067c3a46d31395ce78984",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f8f067c3a46d31395ce78984",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d88d021286a5b54d6932e241",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cc8a5a275566441aed10937e",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cc8a5a275566441aed10937e",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cc8a5a275566441aed10937e",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2d8f0208baccd91d518ac357",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2d8f0208baccd91d518ac357",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6a8919994711445abfa82ad2",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f8f067c3a46d31395ce78984",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d88d021286a5b54d6932e241",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-d3daf9e6156ac956f2230777",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-d3daf9e6156ac956f2230777",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-d3daf9e6156ac956f2230777",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d3daf9e6156ac956f2230777",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-2a5a91d695373711405fb688",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-2a5a91d695373711405fb688",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-2a5a91d695373711405fb688",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-f8f067c3a46d31395ce78984",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418",
+    "valid": true
+   },
+   {
+    "currentDigest": "b214775c1338af5b101a86cc6c1b8941048bb2bf43a2d8f369c28575d70e077b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b214775c1338; this record has 55ad85aa802d",
+      "propositionId": "lk-50e9b568-8562-4504-98b6-404548468cab",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "55ad85aa802d52cdb0221901e75962d459cf6e50b7c4b9a2c3244e24df408b6e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-20014a498a4962589e7f25e8",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20014a498a4962589e7f25e8",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-20014a498a4962589e7f25e8",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-20014a498a4962589e7f25e8",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-20014a498a4962589e7f25e8",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-20014a498a4962589e7f25e8",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-20014a498a4962589e7f25e8",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-90abbf34dd3c5f1a6c20b91b",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-90abbf34dd3c5f1a6c20b91b",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-20014a498a4962589e7f25e8",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-aac24e367b61ba4b0413c7fd",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-aac24e367b61ba4b0413c7fd",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-aac24e367b61ba4b0413c7fd",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6997b2b2953ca7b19f71db73",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6997b2b2953ca7b19f71db73",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6997b2b2953ca7b19f71db73",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-968fa0415d14dd04dbba8acd",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-4cce669a6300a6e803cb5b3b",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-622834784ce283d907f058a7",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-50e9b568-8562-4504-98b6-404548468cab",
+    "valid": true
+   },
+   {
+    "currentDigest": "bb315719115be78840dcf0fbe7e7739bce5d3181c629c5a1e2d9771411eb38ad",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bb315719115b; this record has 56fc01af3891",
+      "propositionId": "lk-ba6ce528-898f-464f-9596-ec8a8c87ef41",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "56fc01af38917b6e40262926424e48d20c2498a002460a28b1551827e139ee34",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c2eb02f6b388e4ea12619a20",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e4003bfbf7dedbde7acb2087",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-4c5c3c371febfc1f4adbe4da",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e46b3f486f30f6833307a1cf",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-622834784ce283d907f058a7",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-0058c39a454565d0ed93ac6c",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-968fa0415d14dd04dbba8acd",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-68e1067af267b77359006e45",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-4cce669a6300a6e803cb5b3b",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-3f17fb27d00c7c6026c919ae",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-622834784ce283d907f058a7",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-e23a302db7edf9755ea9d8bc",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-e23a302db7edf9755ea9d8bc",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ba6ce528-898f-464f-9596-ec8a8c87ef41",
+    "valid": true
+   },
+   {
+    "currentDigest": "6ff7bd15dbd3260ef57f941426b1135b1e86c9b3deaf620538462fbc60418f2a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6ff7bd15dbd3; this record has 5c73757bf8dc",
+      "propositionId": "lk-137138b9-cb27-43c5-898e-6c69539b14be",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5c73757bf8dcb51dfc493e296ae46d3db1660f1ea387f4f90fb9fbfa259299b1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-798648cdda0877be132ed77a",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-798648cdda0877be132ed77a",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-798648cdda0877be132ed77a",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ac15830d76dc2fd49eb069c9",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-582f62f6ce19353abb0938bb",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-137138b9-cb27-43c5-898e-6c69539b14be",
+    "valid": true
+   },
+   {
+    "currentDigest": "a886e31d7afd57f7b55ecf38d3fd9ac86a4a75b629fb83270ad2d08f7c2dffe6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a886e31d7afd; this record has 4399c8dc0861",
+      "propositionId": "lk-1fec24a6-1876-4835-8022-4d4bb9481312",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4399c8dc0861307ee1d79b44dcec64c2f49eeeb388bcc23d522ec493dda32ec8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4d2d83056b6b62f29313c4d2",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4d2d83056b6b62f29313c4d2",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1fec24a6-1876-4835-8022-4d4bb9481312",
+    "valid": true
+   },
+   {
+    "currentDigest": "2d3f7e6eb490c5d89c8b286bec5da6883fa36be90106b9d82b8402dd3ab957dc",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2d3f7e6eb490; this record has b9f7c159fec0",
+      "propositionId": "lk-30a0dc9d-e08f-4e64-9afb-04400b85aea5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b9f7c159fec03fed6cdc65eb240b6c19d836bd978bcb225f532e643091da6e3b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6d235efb2c29ecafcf0715d0",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6d235efb2c29ecafcf0715d0",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-104fc250d549b287976c612f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e858080c59d2258d79be2c2c",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-30a0dc9d-e08f-4e64-9afb-04400b85aea5",
+    "valid": true
+   },
+   {
+    "currentDigest": "397737b1786ae26771d69f472eb6a6814a2b1951caac3269b1e933166e6e32aa",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 397737b1786a; this record has 8bde4a3b6538",
+      "propositionId": "lk-3be04ade-be44-4fed-add2-46c495e60a8f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8bde4a3b65380ee539a600f53fd82f1f3938fa4b779aa1aed862933a9a85b124",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-104fc250d549b287976c612f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-104fc250d549b287976c612f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-104fc250d549b287976c612f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-104fc250d549b287976c612f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-7478eac879f9585eb29ffa0d",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3be04ade-be44-4fed-add2-46c495e60a8f",
+    "valid": true
+   },
+   {
+    "currentDigest": "876f12f67412978dec61388a57560d013fff7dae2a5f9ca8218b223a2bd4adeb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 876f12f67412; this record has ea3ee9259f0f",
+      "propositionId": "lk-4c3c47b2-37d1-44b5-92a7-dcaa7b459145",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ea3ee9259f0f2632bdc70724cd43549492e59cc8d6740cd96d1f0372544ef765",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-13c26cfb7d8e0e8960474c7f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-13c26cfb7d8e0e8960474c7f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-13c26cfb7d8e0e8960474c7f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-13c26cfb7d8e0e8960474c7f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a9b7fd32ca3f89f4e15f780f",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ac15830d76dc2fd49eb069c9",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a9221db06ad0fa9561d6780c",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4c3c47b2-37d1-44b5-92a7-dcaa7b459145",
+    "valid": true
+   },
+   {
+    "currentDigest": "ed7b29ac82dfd2e04961d6fb9675fcda13464f638b9d2c00f721dac47faa48d0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ed7b29ac82df; this record has a7f7df41e73a",
+      "propositionId": "lk-4cde203f-8dfb-4480-91a9-aa3bdc5c3279",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a7f7df41e73a6cf001dfc3fc1fed31b5ef7dc97eadd35cff106e1f22bfbf6425",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d7ea572abd5b675cd7f9026d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d7ea572abd5b675cd7f9026d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d7ea572abd5b675cd7f9026d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d7ea572abd5b675cd7f9026d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d7ea572abd5b675cd7f9026d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d7ea572abd5b675cd7f9026d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4cde203f-8dfb-4480-91a9-aa3bdc5c3279",
+    "valid": true
+   },
+   {
+    "currentDigest": "0a54785c3057e2b2b3148279ddd51fc7fbc884f909368bf0fae4a82f410560fa",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0a54785c3057; this record has 59e0cf5b55c4",
+      "propositionId": "lk-4ed9d4d3-8904-49dc-8d93-e8e6a0df7d5b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "59e0cf5b55c4f9b00d5ce822e658f2c6e679d6804560f44a5f9ba216f439e400",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4d2d83056b6b62f29313c4d2",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4d2d83056b6b62f29313c4d2",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4d2d83056b6b62f29313c4d2",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4ed9d4d3-8904-49dc-8d93-e8e6a0df7d5b",
+    "valid": true
+   },
+   {
+    "currentDigest": "678ba2dd9021ad68956873229f37040c032ee34184d0fb1f43d53b27951906b3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 678ba2dd9021; this record has bf270f563c5f",
+      "propositionId": "lk-52623a1f-433d-4556-9f22-8659bbf4eab2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "bf270f563c5f1f75e400c450fec866a52def11d2a722ae2194ce7fe6088e9367",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-42919a0984a34f964820bc19",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-42919a0984a34f964820bc19",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-42919a0984a34f964820bc19",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-52623a1f-433d-4556-9f22-8659bbf4eab2",
+    "valid": true
+   },
+   {
+    "currentDigest": "709c945bb84d2ba60236337c36a3da411c7916869b202b9584d8dd168ad7436e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 709c945bb84d; this record has b835ee11a8ba",
+      "propositionId": "lk-8aef5f6f-8af5-43f1-b96a-41123eb3a851",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b835ee11a8ba94f27bb063f678e64bb6b8a339e1cba1b340143378f24b8c770d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4d2d83056b6b62f29313c4d2",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4d2d83056b6b62f29313c4d2",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8aef5f6f-8af5-43f1-b96a-41123eb3a851",
+    "valid": true
+   },
+   {
+    "currentDigest": "da287fff0d0de780b8df14fd4216e29d3e52090a9628a11e75a1600513022fc6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest da287fff0d0d; this record has 3c2c7e4c3438",
+      "propositionId": "lk-8e7cb628-5b5f-466b-851d-ebbd0fdc9dd2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3c2c7e4c34381c6e903eafd31470dd78e37694565d80fb5a8d9904b495fca1f2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-896059878f26463354cbd02d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-896059878f26463354cbd02d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-896059878f26463354cbd02d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-896059878f26463354cbd02d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-896059878f26463354cbd02d",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ac15830d76dc2fd49eb069c9",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8e7cb628-5b5f-466b-851d-ebbd0fdc9dd2",
+    "valid": true
+   },
+   {
+    "currentDigest": "86dd3d3a9f8f110833a182d38b7961efaff1e8710c8771448290b0a78627f827",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 86dd3d3a9f8f; this record has 2448ecb8d4d3",
+      "propositionId": "lk-add9a36b-6088-4fa1-b6bd-2e85b68046a4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2448ecb8d4d3ef3b581d9c7681776ccf3ff5e0789f996fcbcde09b45c4f91e4b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7ea5fe659eb119c649a05efe",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7ea5fe659eb119c649a05efe",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7ea5fe659eb119c649a05efe",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7ea5fe659eb119c649a05efe",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-add9a36b-6088-4fa1-b6bd-2e85b68046a4",
+    "valid": true
+   },
+   {
+    "currentDigest": "87b143b40981ed5a064520cdb5e47f2f0f7444eaeee859c74a28db9c566c845a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 87b143b40981; this record has 136a31fc5610",
+      "propositionId": "lk-cc2ba0c5-ad52-4e65-9c86-e5fdda5b137b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "136a31fc5610e24036969c3066387ccc42bc2cd62f1cf63bdf96ad4abe11c60f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4ceef6b7cb9300d6b2e45deb",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4ceef6b7cb9300d6b2e45deb",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4ceef6b7cb9300d6b2e45deb",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4ceef6b7cb9300d6b2e45deb",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cc2ba0c5-ad52-4e65-9c86-e5fdda5b137b",
+    "valid": true
+   },
+   {
+    "currentDigest": "c333e395f21b9b18cb075512d0bc1cc1a28814d9ad7040c9f619b6117ef865f2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c333e395f21b; this record has 7a6889ac5a04",
+      "propositionId": "lk-dd1f2f65-d412-4ad0-8724-09af4005a2e5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7a6889ac5a049165c34a7979d81e50bba496acc66f0a009f01629eecf3212ae7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c240dfd46170fda3830a8e61",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dd1f2f65-d412-4ad0-8724-09af4005a2e5",
+    "valid": true
+   },
+   {
+    "currentDigest": "e81682535f058160a9a8017074134a7bd368e9b47b5b3b0883a74c64da00bb76",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e81682535f05; this record has 56e2eed1d6e3",
+      "propositionId": "lk-e6964f6c-ac29-48a6-90cb-ec67852c1369",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "56e2eed1d6e33e62741bb84a4e95871d4d766391e8a6026972aed0c907fefaed",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-69966260bb26725fd303a380",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-69966260bb26725fd303a380",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-69966260bb26725fd303a380",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-69966260bb26725fd303a380",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e6964f6c-ac29-48a6-90cb-ec67852c1369",
+    "valid": true
+   },
+   {
+    "currentDigest": "ad73c6027988cd8e40aec92e1a3952e20762b4acabc52446eba6f17ae046f491",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ad73c6027988; this record has 097461b96457",
+      "propositionId": "lk-f0eaf433-c721-4ebb-8ffc-5c361f9dc595",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "097461b964572dd06b0391dbe46c5147a86b92c94d49d28deaf6bc1d2cc6471c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4d2d83056b6b62f29313c4d2",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f0eaf433-c721-4ebb-8ffc-5c361f9dc595",
+    "valid": true
+   },
+   {
+    "currentDigest": "760130c0362449d7a5faf317230468828bc58f473e9af5afa5b2d250deddc385",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 760130c03624; this record has 7ab063a2f3ea",
+      "propositionId": "lk-f527677e-ecec-4094-9425-aa5b5fbc3cc0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7ab063a2f3ea53e2bcfdd6d321baff0dfb7b865770ff31ad6e192ebd23f9e0c6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ac15830d76dc2fd49eb069c9",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bf6124462938c9af618f3c2a",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-034fb49fbb5afc681e00ff96",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-3777ca83369a0e86a1515a9e",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-26430a3d7fca4f4ed8277019",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-929d2bd098fc7acfa2684f06",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f880cffeacdecf33a0ece6be",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-07113991e8f55ed504360849",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-53660ddec1f167ee7169e9b6",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b23b03f23fab5ba94763f678",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f527677e-ecec-4094-9425-aa5b5fbc3cc0",
+    "valid": true
+   },
+   {
+    "currentDigest": "3b6d077800d10d94fd3d44969d57726c6c7662a6d197309f911e084a8d382f41",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3b6d077800d1; this record has 85d5a197002d",
+      "propositionId": "lk-09695e3d-577d-4202-abe7-f8eab2559607",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "85d5a197002df70683aed5e13bc374dab8e28d0bf5366228bf8bc2d1401a0d89",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-028f40dfd592b6be383566e4",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-028f40dfd592b6be383566e4",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-028f40dfd592b6be383566e4",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-028f40dfd592b6be383566e4",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-028f40dfd592b6be383566e4",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8bd48f146e30ee87d600803c",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8bd48f146e30ee87d600803c",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-622834784ce283d907f058a7",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-09695e3d-577d-4202-abe7-f8eab2559607",
+    "valid": true
+   },
+   {
+    "currentDigest": "2d2f9dfba0b444d69596118a2787b8a8ff85c121ddfa63942c5b6590009e5ed6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2d2f9dfba0b4; this record has 92e15f62ebd1",
+      "propositionId": "lk-986c69ac-3c83-4957-8216-c064250dc5c7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "92e15f62ebd17e4e41b6222a508dde535370d78948f0cc4bb1886d89a01da31b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-36d2b74a6f81793c8514ba77",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-36d2b74a6f81793c8514ba77",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-36d2b74a6f81793c8514ba77",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-36d2b74a6f81793c8514ba77",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6b97a8d0a93e89297d428f9f",
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aa0b61fbb52c8888be5777f8",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0058c39a454565d0ed93ac6c",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-05c42a6d7b67f3a66b58ab11",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-986c69ac-3c83-4957-8216-c064250dc5c7",
+    "valid": true
+   },
+   {
+    "currentDigest": "7a9ad89bcd8506b9810c07fb79f4ddf544681e9ee0cb81aeaf0689d4b9ad1072",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7a9ad89bcd85; this record has e0a6c13b78d0",
+      "propositionId": "lk-4523c579-7fd7-49f9-8ae5-d8d0946c9c35",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e0a6c13b78d013bbe5f374dfa0532f22449292975f2746cfc52e7a186dd5c75e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6b97a8d0a93e89297d428f9f",
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6b97a8d0a93e89297d428f9f",
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6b97a8d0a93e89297d428f9f",
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6b97a8d0a93e89297d428f9f",
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-36d2b74a6f81793c8514ba77",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-36d2b74a6f81793c8514ba77",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-36d2b74a6f81793c8514ba77",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-47420abef75c7c4b302d1bed",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6ac6661fe02f41f701c7f4d5",
+      "sourceId": "regulation-883-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b578b7262175ca22893f0d3e",
+      "sourceId": "regulation-987-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-03652d63c24e17e44ded7747",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3eba7a516d8ad24555e2dd47",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f30b80ea110fc729dcc4e466",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-0058c39a454565d0ed93ac6c",
+      "sourceId": "regulation-2026-2359",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-cf8e30b6a6f68ad424299697",
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4523c579-7fd7-49f9-8ae5-d8d0946c9c35",
+    "valid": true
+   },
+   {
+    "currentDigest": "00bd740732fa279c36b3082734e42e57a1080cbcd11f9d04275c5edad9582a1f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 00bd740732fa; this record has cbbfbd75286f",
+      "propositionId": "lk-10bfa891-38fc-45d1-8197-ad9b8544843e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "cbbfbd75286f7762bde400d55a3b72c2aaae3b5e2b1914009daa887cea1d325f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ee2db0e5cc7af81b70ab3567",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ee2db0e5cc7af81b70ab3567",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ee2db0e5cc7af81b70ab3567",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ee2db0e5cc7af81b70ab3567",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4d16087473c60ef80c6e9091",
+      "sourceId": "rva-infosheet-t66-temporary-unemployment-benefit-amount",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-96f2fd1f660ca49c6a139648",
+      "sourceId": "rva-infosheet-t66-temporary-unemployment-benefit-amount",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e1284fecd2c3c20e13fb78f6",
+      "sourceId": "rva-t66-temporary-unemployment-amount-archive-2025-06-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f43e47e11619447b8acc12d6",
+      "sourceId": "rva-t66-temporary-unemployment-amount-archive-2025-06-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-1987e33ea5989f40f4481755",
+      "sourceId": "normal-wage-economic-unemployment-royal-decree-1999-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-1987e33ea5989f40f4481755",
+      "sourceId": "normal-wage-economic-unemployment-royal-decree-1999-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1987e33ea5989f40f4481755",
+      "sourceId": "normal-wage-economic-unemployment-royal-decree-1999-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-1987e33ea5989f40f4481755",
+      "sourceId": "normal-wage-economic-unemployment-royal-decree-1999-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-efe0fea9da9f85170e17e22f",
+      "sourceId": "normal-wage-economic-unemployment-royal-decree-1999-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-d3080e58279770367262458f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-d3080e58279770367262458f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-d3080e58279770367262458f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-d3080e58279770367262458f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-10bfa891-38fc-45d1-8197-ad9b8544843e",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 25
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 25,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 25,
+   "valid": 25
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
