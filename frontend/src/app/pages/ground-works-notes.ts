@@ -9,6 +9,10 @@
  * - Flanders: the KLIP plan request is made "ten vroegste veertig werkdagen op voorhand" (KLIP
  *   decree of 14 March 2008, art. 8), a *werkdag* being a weekday other than Saturday, Sunday and
  *   "de wettelijke, decretale of reglementaire feestdagen" (art. 2, 9°).
+ * - Everywhere, near a transport pipeline (ADR 0090): the operators answer "binnen vijftien
+ *   werkdagen na ontvangst van de kennisgeving" and the contractor confirms the start by phone
+ *   "ten minste drie werkdagen voorafgaand aan de aanvang van de werken" (royal decree of
+ *   21 September 1988, art. 4). That decree defines no *werkdag*.
  */
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import type { SiteRegion } from '../api/models';
@@ -72,3 +76,31 @@ export function requestedTooEarly(
   if (plannedOn === null || plannedOn === '') return false;
   return workingDaysAhead(requestedOn, plannedOn, holidays) > KLIP_EARLIEST_WORKING_DAYS;
 }
+
+/** Royal decree of 21 September 1988, art. 4: working days the operators have to answer. */
+export const PIPELINE_ANSWER_WORKING_DAYS = 15;
+/** The same article: working days before the start for the confirmation by phone. */
+export const PIPELINE_CONFIRM_WORKING_DAYS = 3;
+
+/**
+ * The day `count` working days after (or, when negative, before) a day, that day itself not
+ * counted. The decree defines no working day, so this leaves out Saturdays, Sundays and the ten
+ * statutory public holidays, and the screen says so.
+ */
+function workingDaysFrom(date: string, count: number): string {
+  const step = count < 0 ? -1 : 1;
+  let day = date;
+  for (let left = Math.abs(count); left > 0;) {
+    day = shiftDays(day, step);
+    if (isKlipWorkingDay(day, new Set())) left--;
+  }
+  return day;
+}
+
+/** The day the operators' fifteen working days end, from the day they were notified. */
+export const answersEndOn = (notifiedOn: string): string =>
+  workingDaysFrom(notifiedOn, PIPELINE_ANSWER_WORKING_DAYS);
+
+/** The last day to confirm by phone that the works start on the planned day. */
+export const confirmStartBy = (plannedOn: string): string =>
+  workingDaysFrom(plannedOn, -PIPELINE_CONFIRM_WORKING_DAYS);

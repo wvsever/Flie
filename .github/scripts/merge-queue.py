@@ -1648,6 +1648,14 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it "
                  "(for a conflict only in the generated navigation index, take main's and regenerate it)", enabled)
             return "skip"
+        # An open review conversation blocks the merge whatever CI says, so a merge of main now would
+        # only start a full CI run for nothing, again after every merge. Once it is resolved, the next
+        # sweep synchronizes the branch.
+        threads = unresolved_threads(number)
+        if threads:
+            mark(pr, "queue:blocked", f"{threads} unresolved review conversation(s); synchronized with main "
+                 "once resolved", enabled)
+            return "skip"
         if enabled:
             try:
                 api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
