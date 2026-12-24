@@ -1,0 +1,1379 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4bada8ecd0f60cb06ffa0b22",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-r2a"
+  },
+  "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+  "startedAt": "2026-12-24T10:45:49Z",
+  "completedAt": "2026-12-24T10:56:01Z",
+  "assigned": [
+    "lk-03457308-3e95-4256-86b9-7162b3060927",
+    "lk-034ea728-5bcc-4e8b-836b-9f943effe097",
+    "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+    "lk-084cef52-cd06-4d45-a845-96b61f7d4a94",
+    "lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3",
+    "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+    "lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb",
+    "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+    "lk-4d4df839-871a-46bc-9d47-8934e505843d",
+    "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+    "lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1",
+    "lk-6f73ce61-2eeb-4239-919c-ef18faea8cc9",
+    "lk-7aa80136-dffc-48cd-929e-284ce2efa039",
+    "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+    "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+    "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+    "lk-d867e537-11e1-4dff-b4f9-effeb267a46c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03457308-3e95-4256-86b9-7162b3060927",
+      "inputSha256": "23f8d111f7076029f06d10dca290d3623a9997f2b6a337461b69c52c8da7158c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lists the persons outside the regime as if complete but omits young workers. Chapter III, section 3, art. 31 caps their working time at 8 hours a day and 40 hours a week, and higher limits exist only by royal decree where art. 26 applies. Art. 20bis/1 raises the general daily limit of section 2, not the limit of art. 31. As written, a full-time worker aged 16 or 17 appears able to work 9.5 hours a day.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: \"Young workers (minor workers aged 15 or over who are no longer subject to full-time compulsory schooling, art. 2) have their own limit in chapter III, section 3: at most eight hours a day and forty hours a week. The King may set higher limits, up to ten hours a day and fifty hours a week, only where art. 26 applies (art. 31; see lk-70c8b821-a27d-49c7-8788-86fe44aad10c). The 9.5-hour day of art. 20bis/1 therefore cannot be used for them.\" Evidence to add: labour-act-1971, passage p-5159e3ed5a47f964ed97d39d, quote \"De arbeidsduur voor jeugdige werknemers mag niet meer bedragen dan acht uren per dag en veertig uren per week. De Koning kan op eensluidend advies van het paritair orgaan bedoeld in artikel 47, een hogere dagelijkse en wekelijkse grens vaststellen tot een maximum van tien uren per dag en vijftig uren per week bij toepassing van artikel 26.\"; and passage p-d0b525ae0915dfbbda2ec0e4 for the art. 2 definition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for a missing exception; see findings."
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees that designate managerial posts and positions of trust, or that extend or limit the exclusions of arts. 3 to 3quater."
+      ],
+      "attestation": {
+        "propositionSha256": "23f8d111f7076029f06d10dca290d3623a9997f2b6a337461b69c52c8da7158c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal law for private employers; a construction company with full-time workers can use it if its work rules or, above 38 hours, a collective agreement allow it.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-034ea728-5bcc-4e8b-836b-9f943effe097",
+      "inputSha256": "95207982841b525feffe2617ba39953fb2a8e4438ccb2637d2cf802a3b28c835",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A construction undertaking can still meet a listed committee: its white-collar staff fall under the auxiliary joint committee for white-collar staff, which art. 35, § 5, 2° lists, and PC 124 itself covers wholesale in building materials. The limitation that PC 124 is not listed may lead a reader to rule out every construction company. The text does not say how an undertaking is treated that falls under a listed committee for part of its staff only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend the limitation: \"The auxiliary joint committee for white-collar staff is listed too. Whether an undertaking under PC 124 for its manual workers, for example a building-materials wholesaler, is covered for its white-collar staff is not stated in the text and is UNKNOWN here.\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2468476d92d8240d8cc36be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1182be0002e35ce54b3fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees that designate managerial posts and positions of trust, or that extend or limit the exclusions of arts. 3 to 3quater.",
+        "Collective labour agreement no. 49 of 21 May 1991 (amount and scope)."
+      ],
+      "attestation": {
+        "propositionSha256": "95207982841b525feffe2617ba39953fb2a8e4438ccb2637d2cf802a3b28c835",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bounded: not for manual workers under PC 124, but possible for an undertaking under a listed committee (electricians, metal trade, auxiliary committee for white-collar staff) that carries on retail, wholesale, logistics or e-commerce.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+      "inputSha256": "993970adc060d7fd1b4f0fbf46bca5d4fffe59830c8da7afdd9eb4b3339d63b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation gives 23 December 2012 as the latest amendment shown. The amendment list of the same archived page also shows a royal decree of 18 April 2023 (Gazette 11 May 2023) that changes art. 2 (number of members). The scope in art. 1 is not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the statement by: \"Archived metadata: entry into force 26 April 1985; the latest amendment of art. 1 (scope) shown is in force 23 December 2012; the page also lists a royal decree of 18 April 2023 that amends art. 2 (number of members) only.\"",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "993970adc060d7fd1b4f0fbf46bca5d4fffe59830c8da7afdd9eb4b3339d63b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Border with PC 124 for electrical installation firms.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-084cef52-cd06-4d45-a845-96b61f7d4a94",
+      "inputSha256": "7918bc820c01cf53f7ef8a831f16393d2a37e1350018ab5b91d24bc6c46800a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A construction undertaking can still meet a listed committee: its white-collar staff fall under the auxiliary joint committee for white-collar staff, which art. 35, § 5, 2° lists, and PC 124 itself covers wholesale in building materials. The limitation that PC 124 is not listed may lead a reader to rule out every construction company. The text does not say how an undertaking is treated that falls under a listed committee for part of its staff only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend the limitation: \"The auxiliary joint committee for white-collar staff is listed too. Whether an undertaking under PC 124 for its manual workers, for example a building-materials wholesaler, is covered for its white-collar staff is not stated in the text and is UNKNOWN here.\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2468476d92d8240d8cc36be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1182be0002e35ce54b3fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees that designate managerial posts and positions of trust, or that extend or limit the exclusions of arts. 3 to 3quater."
+      ],
+      "attestation": {
+        "propositionSha256": "7918bc820c01cf53f7ef8a831f16393d2a37e1350018ab5b91d24bc6c46800a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bounded: not for manual workers under PC 124, but possible for an undertaking under a listed committee (electricians, metal trade, auxiliary committee for white-collar staff) that carries on retail, wholesale, logistics or e-commerce.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there.",
+      "dependencyDigests": {
+        "lk-93f9a781-c4fd-4afe-a204-10c0b8a4ce01": "6f85324705568195f42e1696879879d98f137a62f843adc0de042c569d46bfbb"
+      }
+    },
+    {
+      "propositionId": "lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3",
+      "inputSha256": "221d22506e6134329edffd57e3ecb736da6f61282f9a255608c815eb9c35cd3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states a minimum rest of half a day after four hours or less of Sunday work, for every employee in scope. Art. 33, § 2, in section 3 of the same chapter sets a higher floor for young workers: at least thirty-six consecutive hours of catch-up rest when they work on a Sunday or an additional rest day. The record neither states nor links this, so it understates the rest due to a young worker.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: \"Young workers (art. 2) who work on a Sunday or an additional rest day must get at least thirty-six consecutive hours of catch-up rest (art. 33, § 2; see lk-9159858f-fae9-474e-9543-e38d9e618a83).\" Evidence to add: labour-act-1971, passage p-d4ab5a3e7943bd6840216d67, quote \"Wanneer jeugdige werknemers op zondagen of op bijkomende rustdagen tewerkgesteld worden, mag de inhaalrust niet minder bedragen dan zesendertig opeenvolgende uren.\"",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "lk-f8d9a6bc-36a0-4f2e-b843-ada67357febd records the same art. 16 entitlement with the same six days, durations and exclusions. Two current records for one rule can drift apart.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Decide which of the two records stays and link the other as superseded by it, keeping both histories.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a66554b15e01dd15b1e5db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35053acdc31aa97756e2642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for a missing exception; see findings."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "221d22506e6134329edffd57e3ecb736da6f61282f9a255608c815eb9c35cd3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction workers who work on Sunday under arts. 12 to 15.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there. Also compared with the FOD WASO page on Sunday rest (guidance)."
+    },
+    {
+      "propositionId": "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+      "inputSha256": "2ac21e947ec71484e8bf1d1950d8d1657ed2c836ae8363780353eb6cba26d610",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 15, second paragraph, obliges the employer who has Sunday work done under the first paragraph to notify the official designated by the King within twenty-four hours. The record names the permission but does not say or link this. It is recorded separately, and no art. 15 decree for construction is archived, so the effect is limited.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the limitations: \"An employer who has Sunday work done under art. 15 must notify the official designated by the King within twenty-four hours (art. 15, second paragraph; see lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6). Young workers may work on Sunday only in the cases of art. 32 (see lk-06622683-8fe8-435f-9497-52d3f0bf22d9).\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a66554b15e01dd15b1e5db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35053acdc31aa97756e2642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees under Labour Act art. 15 for certain sectors (FOD WASO says that some exist)."
+      ],
+      "attestation": {
+        "propositionSha256": "2ac21e947ec71484e8bf1d1950d8d1657ed2c836ae8363780353eb6cba26d610",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Open-air undertakings hampered by weather include construction in principle; the record says that a royal decree is needed and none for construction is archived.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there. Also compared with the FOD WASO page on Sunday rest (guidance)."
+    },
+    {
+      "propositionId": "lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb",
+      "inputSha256": "b5ad107d6728ced6ec9dce853d263de9b8497af01a0e3a50b6b3c9bfa69993e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees that designate managerial posts and positions of trust, or that extend or limit the exclusions of arts. 3 to 3quater."
+      ],
+      "attestation": {
+        "propositionSha256": "b5ad107d6728ced6ec9dce853d263de9b8497af01a0e3a50b6b3c9bfa69993e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any private employer that receives a four-day-week request, construction included.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+      "inputSha256": "817f397f86505b1b6cf528ece4ecaf81bd4eb676914e3baff0dbce1080d48cff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lets the daily limit rise to nine or ten hours for all employees in scope and lists the excluded groups as if complete, but omits young workers. Chapter III, section 3, art. 31 fixes their limit at 8 hours a day and 40 hours a week; higher limits need a royal decree and an art. 26 case. A schedule of nine or ten hours for a worker under 18 based on this record would breach art. 31.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: \"Young workers (minor workers aged 15 or over who are no longer subject to full-time compulsory schooling, art. 2) have their own limit in chapter III, section 3: at most eight hours a day and forty hours a week. The King may set higher limits, up to ten hours a day and fifty hours a week, only where art. 26 applies (art. 31; see lk-70c8b821-a27d-49c7-8788-86fe44aad10c). The nine-hour and ten-hour limits of art. 20 therefore do not apply to them.\" Evidence to add: labour-act-1971, passage p-5159e3ed5a47f964ed97d39d, quote \"De arbeidsduur voor jeugdige werknemers mag niet meer bedragen dan acht uren per dag en veertig uren per week. De Koning kan op eensluidend advies van het paritair orgaan bedoeld in artikel 47, een hogere dagelijkse en wekelijkse grens vaststellen tot een maximum van tien uren per dag en vijftig uren per week bij toepassing van artikel 26.\"; and passage p-d0b525ae0915dfbbda2ec0e4 for the art. 2 definition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9489352f5707f2246a382bf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a66554b15e01dd15b1e5db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35053acdc31aa97756e2642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for a missing exception; see findings."
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees that designate managerial posts and positions of trust, or that extend or limit the exclusions of arts. 3 to 3quater."
+      ],
+      "attestation": {
+        "propositionSha256": "817f397f86505b1b6cf528ece4ecaf81bd4eb676914e3baff0dbce1080d48cff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Five-day schedules and distant sites are common in construction.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-4d4df839-871a-46bc-9d47-8934e505843d",
+      "inputSha256": "de20fd2bcbf11ab3d9831a15b382f508e6ceff29dec432462ddf03af7cd56396",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 9 May 2007 on Sunday work in seaside resorts, health resorts and tourist centres."
+      ],
+      "attestation": {
+        "propositionSha256": "de20fd2bcbf11ab3d9831a15b382f508e6ceff29dec432462ddf03af7cd56396",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Covers retail shops and hairdressing salons in recognised places, not construction sites, as the record says.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there. Also compared with the FOD WASO page on Sunday rest (guidance)."
+    },
+    {
+      "propositionId": "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+      "inputSha256": "513a87c793b960ca00cd662710d144c5bca0b3a9b85e2fafc410f8a31a511792",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The text applies the construction working conditions to \"de werklieden\" (manual workers) who fit the objects. The record says \"workers\", while the woodworking committee has been competent for workers in general since 1 April 2021 (royal decree of 28 March 2021, art. 1). The clause does not reach white-collar staff.",
+          "resolution": "OPEN",
+          "proposedCorrection": "In the title and action, write \"manual workers (werklieden) employed in fitting those wooden objects\", and add to the limitations that since 1 April 2021 the woodworking committee is competent for workers in general.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": [
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87150b8ed5571b7e039a88b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9019546cbeccacc75dc80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe60992d7820e45523daae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "513a87c793b960ca00cd662710d144c5bca0b3a9b85e2fafc410f8a31a511792",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Decides the border for joinery firms that make and fit wooden building products.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1",
+      "inputSha256": "6ee13a41e3b28f46654d5b6b2baaeadf3fe55f8c8bc43edf16d1e39308b0634f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 66 of the same Act is missing. As long as the King has not issued decrees under art. 13, workers may work on Sunday in 28 listed kinds of undertakings or works still in force (29° is repealed), among them undertakings where work cannot by its nature be interrupted or postponed (11°), land transport (12°), hire of means of transport (22°), breakdown service for motor vehicles (25°), taking part in trade fairs and exhibitions (26°) and loading and unloading in ports, unloading places and stations (27°). FOD WASO presents the list as current. The limitation that for a construction employer the art. 13 exception rests on no archived decree, and that Sunday site work remains only under arts. 11, 12 and 17 and the 1960 Act, is therefore incomplete: the statute itself fills the gap that the record describes. A reader would treat Sunday work as unlawful where art. 66 allows it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: \"Art. 66: as long as the King has issued no decree under art. 13, workers may work on Sunday in the undertakings and for the works that art. 66 lists, among them undertakings where work cannot by its nature be interrupted or postponed (11°), land transport undertakings (12°), undertakings hiring out means of transport (22°), breakdown service for motor vehicles (25°), taking part in events such as trade fairs and exhibitions (26°), and loading, unloading and shifting in ports, unloading places and railway stations (27°). Construction works are not listed as such.\" Evidence to add: labour-act-1971, passage p-f716fe177b57b6da229669f2, quote \"Zolang de Koning geen besluiten genomen heeft ter uitvoering van artikel 13, mogen de werknemers 's zondags tewerkgesteld worden in de volgende bedrijven en instellingen of voor het uitvoeren van de volgende werkzaamheden:\", and the quoted points from the same passage or p-be9ca3d85e5bfe313c317e59. Replace the end of the limitation on royal decrees by: \"Neither covers construction (PC 124). Art. 66 does not list construction works, but a construction employer may fall under one of its points for particular work; whether point 11° covers a given site operation is not settled by the text. Otherwise Sunday site work remains under the art. 11 prohibition, the exceptions of arts. 12 and 17 and the Act of 6 April 1960.\" Add art. 66 to the title's list of exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions are stated for all workers, but section 3 of the same chapter limits them for young workers: they may work on Sunday only in the cases of art. 12, 3° and 4°, unless the King allows more, with written notice within three days and never more than one Sunday in two without prior authorisation (art. 32). The record neither says nor links this, so it would mislead about Sunday cleaning, supervision, shift or shop work by a worker under 18.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the exceptions: \"Limit on these exceptions for young workers (art. 2): they may work on Sunday only to deal with an accident that happened or threatens, or for urgent work on machines or equipment and work required by an unforeseen necessity (art. 12, 3° and 4°), unless the King allows more (art. 32, § 2). The employer notifies the designated official in writing within three days, and they may in no case work more than one Sunday in two without that official's prior authorisation (art. 32, §§ 1 and 3; see lk-06622683-8fe8-435f-9497-52d3f0bf22d9).\" Evidence to add: labour-act-1971, passage p-267d9e455235e379c9137f5f, quotes \"Jeugdige werknemers mogen alleen arbeid op zondagen, bijkomende rustdagen en feestdagen en overwerk verrichten in de gevallen respectievelijk bedoeld in de artikelen 12, 3° en 4°, en 26.\", \"brengt dit binnen drie dagen schriftelijk ter kennis van de door de Koning aangewezen ambtenaar\" and \"In geen geval mogen jeugdige werknemers meer dan één zondag op twee arbeid verrichten\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63a66554b15e01dd15b1e5db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35053acdc31aa97756e2642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f716fe177b57b6da229669f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for a missing exception; see findings."
+        },
+        {
+          "passageId": "p-be9ca3d85e5bfe313c317e59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for a missing exception; see findings."
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for a missing exception; see findings."
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6ee13a41e3b28f46654d5b6b2baaeadf3fe55f8c8bc43edf16d1e39308b0634f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Sunday prohibition applies to construction employers.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there. Also compared with the FOD WASO page on Sunday rest (guidance)."
+    },
+    {
+      "propositionId": "lk-6f73ce61-2eeb-4239-919c-ef18faea8cc9",
+      "inputSha256": "322450f118856184cb719563150e21c54de019a8ee467a576c902d99fad52010",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e130b79a7a83599013f3b5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee216fdfa4c29a5937de6588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees that designate managerial posts and positions of trust, or that extend or limit the exclusions of arts. 3 to 3quater."
+      ],
+      "attestation": {
+        "propositionSha256": "322450f118856184cb719563150e21c54de019a8ee467a576c902d99fad52010",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that uses flexible hours, for example for office staff.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-7aa80136-dffc-48cd-929e-284ce2efa039",
+      "inputSha256": "6e2dd1c8cd746232d4b4560e2e99739e4d84e5f37b86271c25f58c6ad60437e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e2dd1c8cd746232d4b4560e2e99739e4d84e5f37b86271c25f58c6ad60437e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Border for white-collar staff of metal joinery, steel structure and lifting firms.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+      "inputSha256": "8ea29a83ef5b9c85a997ff598822553371ebb8d7d3ff2a7dc50848580042d635",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8ea29a83ef5b9c85a997ff598822553371ebb8d7d3ff2a7dc50848580042d635",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Border between metal and construction committees for crane and lifting firms.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+      "inputSha256": "d05c5bffb1c33732e4d2306c1a3464c3c7f4f0436f78e90097a422dbe485e611",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e206164221ad5974cb5c594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efa65323f79994d3c7b4805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fa0354bc9dbc31022e7df61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a995f59d0293ebe199f26c5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c3989b4673993f901ad34be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d05c5bffb1c33732e4d2306c1a3464c3c7f4f0436f78e90097a422dbe485e611",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Structure text needed to read the committee borders with construction; most committees named are outside construction, as the record says.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+      "inputSha256": "9a8ffb337727097db8e865bc9885a12213bde8ce19c65e66ef83f252e4190106",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a8ffb337727097db8e865bc9885a12213bde8ce19c65e66ef83f252e4190106",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Border between cleaning and construction activities and container collection.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    },
+    {
+      "propositionId": "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+      "inputSha256": "3dff256c6797437a6bba51678cbf12643a859e40f3e9b08f1a5480603710915a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a995f59d0293ebe199f26c5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c3989b4673993f901ad34be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3dff256c6797437a6bba51678cbf12643a859e40f3e9b08f1a5480603710915a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Border for stone-cutting and sea dredging firms.",
+        "blind": true
+      },
+      "notes": "Read against the archived consolidated text, the whole cited article and neighbouring provisions. The live Justel page could not be read (automated-access check), so later amendments were not checked there."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.1,
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "joint-committee-pc124-royal-decree-1975",
+      "sourceSha256": "3ccff721dd38481338f07f792b676a5191e18ce266281d06ba66798c0b169aad"
+    },
+    {
+      "sourceId": "joint-committee-royal-decree-1973-05-18",
+      "sourceSha256": "544d9167f7f70890a6cac9b0d7d93ce2740f68be6fb40abf1333ba9f83add819"
+    },
+    {
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "sourceSha256": "eb40c7a21e24e3160f7034f2d23fe1d7718ffe31ee28a5757792312b48e63807"
+    },
+    {
+      "sourceId": "joint-committees-royal-decree-1978-07-05",
+      "sourceSha256": "5b27be55f2d34422023e2d82530df27ae19848c3276e13a3df193d235f13641a"
+    },
+    {
+      "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+      "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    }
+  ]
+}
