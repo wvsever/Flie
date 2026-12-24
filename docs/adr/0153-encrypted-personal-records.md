@@ -1,6 +1,6 @@
 # ADR 0153 — Personal records kept encrypted, and deleted for good
 
-Status: the owner's condition for the tickets BC79 to BC93 that store new personal data, 24 December 2026 ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](../decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)): "As long it's encrypted and can be deleted". How it is done here was chosen by the agent the same day; the owner was asked which key to use. Built locally with synthetic data; nothing is deployed and nothing is validated by a specialist.
+Status: the owner's condition for the tickets BC79 to BC93 that store new personal data, 24 December 2026 ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](../decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)): "As long it's encrypted and can be deleted". How it is done here was chosen by the agent the same day; the owner chose "The key for national numbers" that day, on the question which key to use. Built locally with synthetic data; nothing is deployed and nothing is validated by a specialist.
 
 ## Context
 
