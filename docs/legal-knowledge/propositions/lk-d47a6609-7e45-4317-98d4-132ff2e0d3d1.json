@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1",
   "kind": "financial",
   "title": "Ghent police regulation on the execution of works, art. 12: every breach of arts. 1-11 or of the mayor's decisions under the regulation is sanctioned with an administrative fine of at most €120 for adults and €60 for minors unless a law provides otherwise, and road surfaces, pavements, gullies, plantings, hydrants, cable boxes and the like damaged by the works are repaired or renewed ex officio at the cost of the person concerned",
@@ -42,6 +42,7 @@
   "limitations": [
     "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
     "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
+    "LR5 improvement 2026-12-24: split into lk-9f701a64-f55a-4d27-b3e5-3f5ef941d304 (art. 12 first sentence, administrative fine); lk-74323038-3963-434a-9a7f-41bf1804de62 (art. 12 second sentence, ex officio repair at cost). This record keeps its original meaning and history and is no longer the record to cite.",
     "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan."
   ],
   "secondOpinions": [
@@ -52,5 +53,13 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the administrative fine for breaches (art. 12, first sentence) with the ex officio repair of damaged infrastructure at the cost of the person concerned (art. 12, second sentence), which does not depend on a breach; the blind Opus initial review claude-w25-rev-a asked for a split and claude-w25-rev-b noted it as minor (package lp-96303a61ae5de47dbd2799a0). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-9f701a64-f55a-4d27-b3e5-3f5ef941d304",
+      "lk-74323038-3963-434a-9a7f-41bf1804de62"
+    ]
+  }
 }
