@@ -1,0 +1,44 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T16:10:08Z",
+  "executorCommit": "beacd6b594dfe302d502810ac99fc183288ae357",
+  "requestCommit": "2a03f2e24a2b9c6bf950d26d368fe83557753ec3",
+  "resourceUsage": {
+   "processCpuNanoseconds": 25994984,
+   "processPeakRssBytes": 55451648,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 25995302,
+   "waitedChildCpuNanoseconds": 179716000,
+   "waitedChildPeakRssBytes": 55451648
+  },
+  "runAttempt": "1",
+  "runId": "51621712369",
+  "startedAt": "2026-12-24T16:10:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "issues.claim",
+ "requestId": "fr-67c6889a-18ca-4d12-b8f3-f4153375d4e9",
+ "requestSha256": "34aeb3f084689761c2d791053905a53b3cc9455a30038e74d904151b0c980544",
+ "result": {
+  "claim": {
+   "branch": "legal-factory/fix/issue-39-1",
+   "claimedAt": "2026-12-24T16:10:07Z",
+   "expiresAt": "2026-12-24T19:10:07Z",
+   "fence": 1,
+   "issue": 39,
+   "session": "claude-20261224-b39-close",
+   "state": "CLAIMED"
+  },
+  "leaseUsable": true,
+  "pullRequestDirectives": {
+   "COMPLETE": "Closes #39",
+   "PARTIAL": "Refs #39"
+  },
+  "replayed": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-b39-close",
+ "status": "OK"
+}
