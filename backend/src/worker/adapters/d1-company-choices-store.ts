@@ -100,6 +100,15 @@ interface Row {
   weather_absences: number;
   weather_absences_changed_at: string | null;
   weather_absences_by: string | null;
+  pay_special_work: number;
+  pay_shift_hours: number;
+  pay_own_tools: number;
+  pay_records_changed_at: string | null;
+  pay_records_by: string | null;
+  privacy_log: number;
+  privacy_log_years: number;
+  privacy_log_changed_at: string | null;
+  privacy_log_by: string | null;
   version: number;
 }
 
@@ -123,6 +132,8 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   limosaSeen: 'limosa_seen',
   chainCheck: 'chain_check',
   weatherAbsences: 'weather_absences',
+  payRecords: 'pay_records',
+  privacyLog: 'privacy_log',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -175,6 +186,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.chain_check, c.chain_check_changed_at, u17.display_name AS chain_check_by,
            c.weather_absences, c.weather_absences_changed_at,
            u18.display_name AS weather_absences_by,
+           c.pay_special_work, c.pay_shift_hours, c.pay_own_tools, c.pay_records_changed_at,
+           pay_user.display_name AS pay_records_by,
+           c.privacy_log, c.privacy_log_years, c.privacy_log_changed_at,
+           privacy_user.display_name AS privacy_log_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -195,6 +210,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u16 ON u16.id = c.limosa_seen_changed_by
          LEFT JOIN users u17 ON u17.id = c.chain_check_changed_by
          LEFT JOIN users u18 ON u18.id = c.weather_absences_changed_by
+         LEFT JOIN users pay_user ON pay_user.id = c.pay_records_changed_by
+         LEFT JOIN users privacy_user ON privacy_user.id = c.privacy_log_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -243,6 +260,11 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       ),
       limosaSeen: row.limosa_seen === 1,
       weatherAbsences: row.weather_absences === 1,
+      paySpecialWork: row.pay_special_work === 1,
+      payShiftHours: row.pay_shift_hours === 1,
+      payOwnTools: row.pay_own_tools === 1,
+      privacyLog: row.privacy_log === 1,
+      privacyLogYears: row.privacy_log_years,
       regionalWalloonSoil: row.regional_walloon_soil === 1,
       regionalBrusselsSoil: row.regional_brussels_soil === 1,
       regionalFlemishSoil: row.regional_flemish_soil === 1,
@@ -281,6 +303,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         limosaSeen: change(row.limosa_seen_changed_at, row.limosa_seen_by),
         chainCheck: change(row.chain_check_changed_at, row.chain_check_by),
         weatherAbsences: change(row.weather_absences_changed_at, row.weather_absences_by),
+        payRecords: change(row.pay_records_changed_at, row.pay_records_by),
+        privacyLog: change(row.privacy_log_changed_at, row.privacy_log_by),
       },
       version: row.version,
     };
@@ -336,6 +360,11 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.regionalEnergyPapers ? 1 : 0,
       values.chainCheck ? 1 : 0,
       values.weatherAbsences ? 1 : 0,
+      values.paySpecialWork ? 1 : 0,
+      values.payShiftHours ? 1 : 0,
+      values.payOwnTools ? 1 : 0,
+      values.privacyLog ? 1 : 0,
+      values.privacyLogYears,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -355,9 +384,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  equipment_register, accident_log, accident_years, weather_list_activity,
                  worker_deliveries, limosa_seen, worker_vehicle_papers, regional_walloon_soil,
                  regional_brussels_soil, regional_flemish_soil, regional_flemish_crusher,
-                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_flemish_waste, regional_walloon_waste, regional_finds, regional_energy_papers, chain_check, weather_absences, version,
+                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_flemish_waste, regional_walloon_waste, regional_finds, regional_energy_papers, chain_check, weather_absences,
+                 pay_special_work, pay_shift_hours, pay_own_tools, privacy_log, privacy_log_years, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -379,10 +409,23 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  regional_gas_proof = ?, federal_asbestos = ?, federal_electrical_check = ?, regional_brussels_waste = ?, regional_flemish_waste = ?, regional_walloon_waste = ?, regional_finds = ?, regional_energy_papers = ?,
                  chain_check = ?,
                  weather_absences = ?,
+                 pay_special_work = ?, pay_shift_hours = ?, pay_own_tools = ?,
+                 privacy_log = ?, privacy_log_years = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
             .bind(...binds, now, expectedVersion);
+    // Every value, a yes as 1: written as one parameter, because a function in D1's SQL takes only
+    // so many arguments.
+    const metadata = JSON.stringify({
+      changed,
+      ...Object.fromEntries(
+        Object.entries(values).map(([field, value]) => [
+          field,
+          typeof value === 'boolean' ? Number(value) : value,
+        ]),
+      ),
+    });
     const statements = [
       write,
       // Runs only after a write that matched; changes() of the stamp below is not read.
@@ -390,26 +433,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'company-choices.update', 'company-choices', '1', ?,
-             json_object('changed', json(?), 'subcontractorCounting', ?, 'agencyAttendance', ?,
-               'withholdingYears', ?, 'withholdingEvidence', ?, 'invoiceArchive', ?,
-               'workerInvoiceFields', ?, 'workerExpenseReceipts', ?, 'workerTimeOff', ?,
-               'workerSnags', ?, 'workerTrips', ?, 'workerMaterials', ?, 'workerSignature', ?,
-               'workerFirstAid', ?,
-               'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
-               'paymentYears', ?, 'diaryTemperature', ?, 'mobilityCount', ?,
-               'regionalDust', ?, 'regionalDewatering', ?, 'groundPlansNote', ?,
-               'equipmentRegister', ?, 'accidentLog', ?, 'accidentYears', ?,
-               'weatherListActivity', ?, 'workerDeliveries', ?, 'limosaSeen', ?,
-               'workerVehiclePapers', ?,
-               'regionalWalloonSoil', ?, 'regionalBrusselsSoil', ?,
-               'regionalFlemishSoil', ?, 'regionalFlemishCrusher', ?,
-               'regionalGasProof', ?, 'federalAsbestos', ?,
-               'federalElectricalCheck', ?, 'regionalBrusselsWaste', ?, 'regionalFlemishWaste', ?, 'regionalWalloonWaste', ?, 'regionalFinds', ?,
-               'regionalEnergyPapers', ?,
-               'chainCheck', ?, 'weatherAbsences', ?)
+             ?
            WHERE changes() = 1`,
         )
-        .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),
+        .bind(this.newId(), actorId, now, metadata),
     ];
     if (stamps.length > 0)
       statements.push(

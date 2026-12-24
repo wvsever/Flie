@@ -29,6 +29,8 @@ describe('Payroll', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Payroll);
     fixture.detectChanges();
+    // The links to the pay records (BC35, ADR 0118); all off here.
+    http.expectOne('/api/v1/company-choices').flush({});
     http.expectOne('/api/v1/payroll/mappings').flush({ mappings });
     await settle(fixture);
     http.expectOne((req) => req.url.startsWith('/api/v1/payroll/week?week=')).flush(week);
@@ -370,6 +372,8 @@ describe('PayrollMappingEditor through the page', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Payroll);
     fixture.detectChanges();
+    // The links to the pay records (BC35, ADR 0118); all off here.
+    http.expectOne('/api/v1/company-choices').flush({});
     http.expectOne('/api/v1/payroll/mappings').flush({ mappings: [REFERENCE_MAPPING] });
     await settle(fixture);
     http.expectOne((req) => req.url.startsWith('/api/v1/payroll/week')).flush(REFERENCE_WEEK);

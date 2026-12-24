@@ -230,6 +230,9 @@ import * as workingTimeArrangements from '../application/working-time-arrangemen
 import * as wageCategories from '../application/wage-categories';
 import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
 import * as travelDays from '../application/travel-days';
+import * as payRecords from '../application/pay-records';
+import * as privacyLog from '../application/privacy-log';
+import * as privacyPapers from '../application/privacy-papers';
 import * as projectCertificates from '../application/project-certificates';
 import * as publicContracts from '../application/public-contracts';
 import { D1PublicContractStore } from './adapters/d1-public-contract-store';
@@ -241,6 +244,9 @@ import { D1CompanyAgreementStore } from './adapters/d1-company-agreement-store';
 import { D1RecognitionStore } from './adapters/d1-recognition-store';
 import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
 import { D1TravelDayStore } from './adapters/d1-travel-day-store';
+import { D1PayRecordStore } from './adapters/d1-pay-record-store';
+import { D1PrivacyLogStore } from './adapters/d1-privacy-log-store';
+import { D1PrivacyPapersStore } from './adapters/d1-privacy-papers-store';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
 import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
@@ -2493,6 +2499,102 @@ const TRAVEL_DAY_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Hours with a supplement and own tools per worker, as company choices (BC35, ADR 0118). */
+function payRecordDeps(c: Context): payRecords.PayRecordDeps {
+  return {
+    records: new D1PayRecordStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+  };
+}
+
+const PAY_RECORD_HANDLERS = {
+  'supplementHours.list': siteRead(
+    (c) =>
+      payRecords.listSupplementHours(payRecordDeps(c), c.actor, c.url.searchParams.get('month')),
+    (value) => value,
+  ),
+  'supplementHours.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await payRecords.addSupplementHours(payRecordDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'supplementHours.remove': siteRead(
+    (c) => payRecords.removeSupplementHours(payRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'ownTools.list': siteRead(
+    (c) => payRecords.listOwnTools(payRecordDeps(c), c.actor),
+    (value) => value,
+  ),
+  'ownTools.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await payRecords.addOwnTools(payRecordDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'ownTools.remove': siteRead(
+    (c) => payRecords.removeOwnTools(payRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** The drafts of the company's privacy papers and its log of requests and incidents (ADR 0119). */
+function privacyPapersDeps(c: Context): privacyPapers.PrivacyPapersDeps {
+  return {
+    papers: new D1PrivacyPapersStore(c.env.DB),
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    retention: c.sites.retention,
+    photos: c.sites.photos,
+    services: {
+      photos: c.env.FILES !== undefined || c.env.FILES_KV !== undefined,
+      mail: mailSender(c.env) !== null,
+      signIn: providersOffered(c).length > 0,
+      attendance: c.env.CIAO_ADAPTER === 'enabled',
+      catena: c.env.CATENA_ADAPTER === 'enabled',
+      billRetainment: c.env.BILLRETAINMENT_ADAPTER === 'enabled',
+    },
+    clock: c.sites.clock,
+  };
+}
+
+function privacyLogDeps(c: Context): privacyLog.PrivacyLogDeps {
+  return {
+    log: new D1PrivacyLogStore(c.env.DB),
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+const PRIVACY_PAPER_HANDLERS = {
+  'privacyPapers.get': siteRead(
+    (c) => privacyPapers.readPrivacyPapers(privacyPapersDeps(c), c.actor),
+    (value) => value,
+  ),
+  'privacyPapers.save': siteMutation((c, b) =>
+    privacyPapers.savePrivacyPapers(privacyPapersDeps(c), c.actor, b),
+  ),
+  'privacyLog.list': siteRead(
+    (c) => privacyLog.listPrivacyLog(privacyLogDeps(c), c.actor),
+    (value) => value,
+  ),
+  'privacyLog.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await privacyLog.addPrivacyLogEntry(privacyLogDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'privacyLog.update': siteMutation((c, b) =>
+    privacyLog.updatePrivacyLogEntry(privacyLogDeps(c), c.actor, id(c), b),
+  ),
+  'privacyLog.remove': siteRead(
+    (c) => privacyLog.removePrivacyLogEntry(privacyLogDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** The hours the company's work rules state, from a date (BC41, ADR 0063). */
 function workRulesDeps(c: Context): workRulesHours.WorkRulesHoursDeps {
   return { workRules: new D1WorkRulesHoursStore(c.env.DB), clock: c.sites.clock };
@@ -3766,6 +3868,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...WAGE_CATEGORY_HANDLERS,
   ...TRAVEL_DAY_HANDLERS,
+  ...PAY_RECORD_HANDLERS,
+  ...PRIVACY_PAPER_HANDLERS,
   ...PROJECT_CERTIFICATE_HANDLERS,
   ...PUBLIC_CONTRACT_HANDLERS,
   ...COMPANY_AGREEMENT_HANDLERS,

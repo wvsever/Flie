@@ -145,6 +145,7 @@ export async function sweepOldTime(
     approvals: 0,
     agencyInvoiceLines: 0,
     travelDays: 0,
+    supplementHours: 0,
     auditEvents: 0,
   };
   let blockedWorkers = 0;
@@ -241,13 +242,19 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [timeZone, withholdingCheckYears, counterpartyPaymentYears, accidentYears] =
-    await Promise.all([
-      deps.companyTimeZone(),
-      deps.retention.withholdingCheckYears(),
-      deps.retention.counterpartyPaymentYears(),
-      deps.retention.accidentYears(),
-    ]);
+  const [
+    timeZone,
+    withholdingCheckYears,
+    counterpartyPaymentYears,
+    accidentYears,
+    privacyLogYears,
+  ] = await Promise.all([
+    deps.companyTimeZone(),
+    deps.retention.withholdingCheckYears(),
+    deps.retention.counterpartyPaymentYears(),
+    deps.retention.accidentYears(),
+    deps.retention.privacyLogYears(),
+  ]);
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
 
@@ -366,13 +373,19 @@ export async function sweepOldRecords(
     checkCutoffDay(today, accidentYears),
     ACCIDENTS_PER_SWEEP,
   );
+  // Closed privacy requests and incidents, by the day they were closed (BC63, ADR 0119).
+  const privacyLog = await deps.retention.deleteOldPrivacyLog(
+    checkCutoffDay(today, privacyLogYears),
+    ACCIDENTS_PER_SWEEP,
+  );
   if (noPeriods) {
     if (
       withholdingChecks.checks === 0 &&
       counterpartyPayments.payments === 0 &&
       supplierInvoices.invoices === 0 &&
       lendingNotes.notes === 0 &&
-      accidentLog.accidents === 0
+      accidentLog.accidents === 0 &&
+      privacyLog.entries === 0
     )
       return null;
     const record: RecordsSweepRecord = {
@@ -388,7 +401,14 @@ export async function sweepOldRecords(
       supplierInvoices,
       lendingNotes,
       accidentLog,
-      years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
+      privacyLog,
+      years: {
+        ...years,
+        withholdingCheckYears,
+        counterpartyPaymentYears,
+        accidentYears,
+        privacyLogYears,
+      },
     };
     await deps.retention.recordRecordsSweep(record, now);
     return record;
@@ -446,7 +466,14 @@ export async function sweepOldRecords(
     supplierInvoices,
     lendingNotes,
     accidentLog,
-    years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
+    privacyLog,
+    years: {
+      ...years,
+      withholdingCheckYears,
+      counterpartyPaymentYears,
+      accidentYears,
+      privacyLogYears,
+    },
   };
   await deps.retention.recordRecordsSweep(record, now);
   return record;

@@ -32,6 +32,9 @@ const SCREENS: Readonly<
       '/settings',
       // The company's agents (ADR 0071).
       '/settings/agents',
+      // The privacy papers and the log (BC63, ADR 0119).
+      '/settings/privacy-papers',
+      '/settings/privacy-log',
       '/official-attendance',
       '/vehicles',
       '/trips',
@@ -40,6 +43,9 @@ const SCREENS: Readonly<
       '/payroll/agency-invoices',
       '/payroll/wage-categories',
       '/payroll/travel-days',
+      // Hours with a supplement and own tools (BC35, ADR 0118).
+      '/payroll/supplement-hours',
+      '/payroll/own-tools',
       '/official-identifiers',
     ],
   },

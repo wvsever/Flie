@@ -78,6 +78,15 @@ async function fixture(): Promise<void> {
       "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, '2026-01-05', 'own', 425, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
     env.DB.prepare(
+      "INSERT INTO supplement_hours (id, worker_id, work_date, supplement, case_no, minutes, created_at) VALUES (?, ?, '2026-01-05', 'high-rise', 1, 90, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
+      "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'plumbing', '2026-01-01', ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
+      "INSERT INTO privacy_log (id, kind, received_on, request_type, worker_id, note, created_at, updated_at) VALUES (?, 'request', '2026-01-05', 'access', ?, 'Asked by letter', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
+    env.DB.prepare(
       "INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, version, requested_by, created_at, updated_at) VALUES (?, ?, 'holiday', '2026-06-04', '2026-06-04', 1440, 'pending', 1, ?, ?, ?)",
     ).bind(ROBIN, ROBIN, DEMO.employee, at, at),
     env.DB.prepare(
@@ -311,6 +320,7 @@ describe('personal data export', () => {
       [
         'absenceRequests',
         'absences',
+        'privacyRequests',
         'accidents',
         'agencyInvoiceLines',
         'agentProposals',
@@ -353,6 +363,8 @@ describe('personal data export', () => {
         'workingTimeAgreements',
         'wageCategories',
         'travelDays',
+        'supplementHours',
+        'ownTools',
         'vehicleAssignments',
         'trips',
         'tripCorrections',

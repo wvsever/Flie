@@ -35,6 +35,7 @@ import {
   type RestDayKept,
 } from '../shared/payroll';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
+import { PayRecordLinks } from './pay-record-links';
 import { PayrollMappingEditor } from './payroll-mapping';
 
 /**
@@ -45,7 +46,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
  */
 @Component({
   selector: 'flie-payroll',
-  imports: [PayrollMappingEditor, RouterLink],
+  imports: [PayrollMappingEditor, PayRecordLinks, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split">
@@ -59,6 +60,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
           · <a routerLink="wage-categories">{{ i18n.t('payroll.wageLink') }}</a> ·
           <a routerLink="travel-days">{{ i18n.t('payroll.travelLink') }}</a> ·
           <a routerLink="weather-stops">{{ i18n.t('payroll.weatherLink') }}</a>
+          <flie-pay-record-links />
         </p>
       </header>
 

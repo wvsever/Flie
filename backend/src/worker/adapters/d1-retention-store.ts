@@ -18,6 +18,7 @@ import type {
   DeletedLendingNotes,
   DeletedWithholdingChecks,
   DeletedAccidents,
+  DeletedPrivacyLog,
   DeletedCounterpartyPayments,
   DeletedSupplierInvoices,
   DeletedPlans,
@@ -77,6 +78,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
   'wage-category': 'SELECT 1 FROM wage_categories r WHERE r.id = a.resource_id',
   'travel-day': 'SELECT 1 FROM travel_days r WHERE r.id = a.resource_id',
+  'supplement-hours': 'SELECT 1 FROM supplement_hours r WHERE r.id = a.resource_id',
+  'own-tools': 'SELECT 1 FROM own_tools r WHERE r.id = a.resource_id',
   'work-rules-hours': 'SELECT 1 FROM work_rules_hours r WHERE r.id = a.resource_id',
   snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
   'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
@@ -84,6 +87,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
   'equipment-inspection': 'SELECT 1 FROM equipment_inspections r WHERE r.id = a.resource_id',
   accident: 'SELECT 1 FROM accident_log r WHERE r.id = a.resource_id',
+  'privacy-log': 'SELECT 1 FROM privacy_log r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'purchase-request': 'SELECT 1 FROM purchase_requests r WHERE r.id = a.resource_id',
   'purchase-order': 'SELECT 1 FROM purchase_orders r WHERE r.id = a.resource_id',
@@ -138,6 +142,7 @@ const WORKER_HAS_OLD = (worker: string): string => `(
   OR EXISTS (SELECT 1 FROM absence_requests t WHERE t.worker_id = ${worker} AND t.first_date < ?1)
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = ${worker} AND t.week_start < ?1)
   OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = ${worker} AND t.travel_date < ?1)
+  OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = ${worker} AND t.work_date < ?1)
   OR EXISTS (SELECT 1 FROM work_orders t WHERE t.assignee_worker_id = ${worker} AND t.planned_on < ?1))`;
 const SITE_HAS_OLD = (site: string): string => `(
   EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = ${site} AND t.occurred_at < ?2)
@@ -148,6 +153,7 @@ const SITE_HAS_OLD = (site: string): string => `(
 const WORKER_REFERENCED = `(
   EXISTS (SELECT 1 FROM engagements t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM accident_log t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM privacy_log t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
@@ -163,10 +169,11 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id)
   -- Economic-unemployment notices (BC42 Part B) go under plan retention first.
   OR EXISTS (SELECT 1 FROM economic_unemployment_notice_workers t WHERE t.worker_id = w.id)
-  -- Agency invoice lines (BC15) and daily travel (BC35) go with the worker's time under
-  -- time-record retention.
+  -- Agency invoice lines (BC15), daily travel and hours with a supplement (BC35) go with the
+  -- worker's time under time-record retention.
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = w.id))`;
+  OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -311,6 +318,12 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
+  {
+    sql: `DELETE FROM own_tools WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
   // Their lending notes (BC26, ADR 0047 amendment) lose the link and keep the company facts,
   // which go under their own period (deleteOldLendingNotes).
   {
@@ -333,6 +346,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
        AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -357,6 +371,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
        AND EXISTS (SELECT 1 FROM welcome_records t WHERE t.accompanied_by_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -372,6 +387,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -881,7 +897,8 @@ export class D1RetentionStore implements RetentionStore {
             OR EXISTS (SELECT 1 FROM time_adjustments a WHERE a.worker_id = w.id AND a.occurred_at < ?1)
             OR EXISTS (SELECT 1 FROM timesheets t WHERE t.worker_id = w.id AND t.week_start < ?2 AND t.state = 'approved')
             OR EXISTS (SELECT 1 FROM agency_invoice_lines l WHERE l.worker_id = w.id AND l.week_start < ?2)
-            OR EXISTS (SELECT 1 FROM travel_days d WHERE d.worker_id = w.id AND d.travel_date < ?2))
+            OR EXISTS (SELECT 1 FROM travel_days d WHERE d.worker_id = w.id AND d.travel_date < ?2)
+            OR EXISTS (SELECT 1 FROM supplement_hours h WHERE h.worker_id = w.id AND h.work_date < ?2))
          ORDER BY random() LIMIT ?3`,
       )
       .bind(beforeIso, firstKeptWeek, limit, crypto.randomUUID(), TIME_WORKER_WINDOW)
@@ -948,6 +965,8 @@ export class D1RetentionStore implements RetentionStore {
       'SELECT id FROM agency_invoice_lines WHERE worker_id = ?1 AND week_start < ?3';
     // Daily travel of the same weeks (BC35, ADR 0077).
     const oldTravel = 'SELECT id FROM travel_days WHERE worker_id = ?1 AND travel_date < ?3';
+    // Hours with a supplement of the same weeks (BC35, ADR 0118).
+    const oldHours = 'SELECT id FROM supplement_hours WHERE worker_id = ?1 AND work_date < ?3';
     // Children first, for the foreign keys; every statement is bounded by this one worker.
     const results = await this.db.batch([
       this.db
@@ -957,7 +976,8 @@ export class D1RetentionStore implements RetentionStore {
              OR (resource_type = 'worker-time' AND resource_id = ?1 AND json_extract(metadata, '$.occurredAt') < ?4)
              OR (resource_type = 'timesheet' AND resource_id IN (SELECT ?1 || '/' || week_start FROM (${approvedWeeks})))
              OR (resource_type = 'agency-invoice-line' AND resource_id IN (${oldInvoiceLines}))
-             OR (resource_type = 'travel-day' AND resource_id IN (${oldTravel}))`,
+             OR (resource_type = 'travel-day' AND resource_id IN (${oldTravel}))
+             OR (resource_type = 'supplement-hours' AND resource_id IN (${oldHours}))`,
         )
         .bind(workerId, through, beforeWeek, beforeWeekIso),
       this.db
@@ -988,9 +1008,21 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare('DELETE FROM travel_days WHERE worker_id = ?1 AND travel_date < ?3')
         .bind(workerId, through, beforeWeek),
+      this.db
+        .prepare('DELETE FROM supplement_hours WHERE worker_id = ?1 AND work_date < ?3')
+        .bind(workerId, through, beforeWeek),
     ]);
-    const [audit, corrections, adjustments, events, approvals, timesheets, invoiceLines, travel] =
-      results.map(changes);
+    const [
+      audit,
+      corrections,
+      adjustments,
+      events,
+      approvals,
+      timesheets,
+      invoiceLines,
+      travel,
+      supplementHours,
+    ] = results.map(changes);
     return {
       auditEvents: audit ?? 0,
       corrections: corrections ?? 0,
@@ -1000,6 +1032,7 @@ export class D1RetentionStore implements RetentionStore {
       timesheets: timesheets ?? 0,
       agencyInvoiceLines: invoiceLines ?? 0,
       travelDays: travel ?? 0,
+      supplementHours: supplementHours ?? 0,
     };
   }
 
@@ -1583,6 +1616,28 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(beforeDay, limit),
     ]);
     return { accidents: changes(accidents), auditEvents: changes(auditEvents) };
+  }
+
+  async privacyLogYears(): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT privacy_log_years FROM company_choices WHERE id = 1')
+      .first<{ privacy_log_years: number }>();
+    return row?.privacy_log_years ?? DEFAULT_CHOICES.privacyLogYears;
+  }
+
+  async deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog> {
+    // Only closed lines: an open one still needs an answer, however old it is.
+    const old = `SELECT p.id FROM privacy_log p WHERE p.closed_on < ?1
+      ORDER BY p.closed_on, p.id LIMIT ?2`;
+    const [auditEvents, entries] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'privacy-log' AND resource_id IN (${old})`,
+        )
+        .bind(beforeDay, limit),
+      this.db.prepare(`DELETE FROM privacy_log WHERE id IN (${old})`).bind(beforeDay, limit),
+    ]);
+    return { entries: changes(entries), auditEvents: changes(auditEvents) };
   }
 
   async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {

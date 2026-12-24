@@ -241,6 +241,9 @@ describe('nightly time-record sweep', () => {
         env.DB.prepare(
           "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, ?, 'own', 420, ?)",
         ).bind(id, ROBIN, monday, at),
+        env.DB.prepare(
+          "INSERT INTO supplement_hours (id, worker_id, work_date, supplement, case_no, minutes, created_at) VALUES (?, ?, ?, 'trenches', 0, 60, ?)",
+        ).bind(id, ROBIN, monday, at),
       ]),
     ]);
     await setYears(admin, 1);
@@ -248,6 +251,8 @@ describe('nightly time-record sweep', () => {
 
     expect(await count('travel_days', 'id = ?', oldLine)).toBe(0);
     expect(await count('travel_days', 'id = ?', keptLine)).toBe(1);
+    expect(await count('supplement_hours', 'id = ?', oldLine)).toBe(0);
+    expect(await count('supplement_hours', 'id = ?', keptLine)).toBe(1);
     expect(await count('agency_invoice_lines', 'id = ?', oldLine)).toBe(0);
     expect(await count('agency_invoice_lines', 'id = ?', keptLine)).toBe(1);
     expect(await count('audit_events', 'resource_id = ?', oldLine)).toBe(0);
@@ -258,6 +263,7 @@ describe('nightly time-record sweep', () => {
     expect(JSON.parse(sweep?.metadata ?? '{}')).toMatchObject({
       agencyInvoiceLines: 1,
       travelDays: 1,
+      supplementHours: 1,
     });
   });
 

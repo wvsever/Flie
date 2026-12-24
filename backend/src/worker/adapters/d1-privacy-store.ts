@@ -311,6 +311,21 @@ const SECTIONS: readonly {
           FROM travel_days WHERE worker_id = ?1 ORDER BY travel_date, role`,
   },
   {
+    // Their hours of work with a sector supplement (BC35, ADR 0118).
+    name: 'supplementHours',
+    by: 'worker',
+    sql: `SELECT id, work_date AS date, supplement, case_no AS caseNo, minutes,
+            created_at AS createdAt
+          FROM supplement_hours WHERE worker_id = ?1 ORDER BY work_date, supplement, case_no`,
+  },
+  {
+    // Whether they own the tools of a trade, from a date (BC35, ADR 0118).
+    name: 'ownTools',
+    by: 'worker',
+    sql: `SELECT id, trade, starts_on AS startsOn, created_at AS createdAt
+          FROM own_tools WHERE worker_id = ?1 ORDER BY starts_on`,
+  },
+  {
     // Holiday and absence requests (E2, ADR 0024): reason category, days and decisions.
     name: 'absenceRequests',
     by: 'worker',
@@ -491,6 +506,15 @@ const SECTIONS: readonly {
             valid_until AS validUntil, exemption_reason AS exemptionReason,
             exemption_ground AS exemptionGround, withdrawn_on AS withdrawnOn
           FROM safety_qualifications WHERE worker_id = ?1 ORDER BY obtained_on`,
+  },
+  {
+    // What they asked about their own data (BC63, ADR 0119), also while the log is switched off.
+    name: 'privacyRequests',
+    by: 'worker',
+    sql: `SELECT id, received_on AS receivedOn, request_type AS requestType,
+            json(CASE extended WHEN 1 THEN 'true' ELSE 'false' END) AS extended, note,
+            closed_on AS closedOn, created_at AS createdAt
+          FROM privacy_log WHERE worker_id = ?1 ORDER BY received_on`,
   },
   {
     // Their accidents and first aid (BC37, ADR 0112), also while the company switched the log off.
@@ -842,9 +866,13 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
       // Their overtime and Saturday agreements (BC22); the audit names only the kind.
       this.db.prepare('DELETE FROM working_time_arrangements WHERE worker_id = ?1').bind(w),
-      // Their wage categories and daily travel (BC35, ADR 0077).
+      // Their wage categories, daily travel, hours with a supplement and tools (BC35, ADRs 0077, 0118).
       this.db.prepare('DELETE FROM wage_categories WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM travel_days WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM supplement_hours WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM own_tools WHERE worker_id = ?1').bind(w),
+      // Their privacy requests stay as proof of the answer, by dates and type only (ADR 0119).
+      this.db.prepare('UPDATE privacy_log SET note = NULL WHERE worker_id = ?1').bind(w),
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),

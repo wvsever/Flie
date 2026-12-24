@@ -250,6 +250,11 @@ export const AUDIT_RECORD_TYPES = [
   // Wage categories (BC35, ADR 0077), likewise.
   'wage-category',
   'travel-day',
+  // Hours with a supplement and own tools (BC35, ADR 0118), likewise.
+  'supplement-hours',
+  // The log of privacy requests and incidents (BC63, ADR 0119).
+  'privacy-log',
+  'own-tools',
   // The work rules' hours (BC41, ADR 0063): their events go once the value is removed and the
   // audit period has passed.
   'work-rules-hours',

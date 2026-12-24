@@ -242,6 +242,18 @@ export type RouteId =
   | 'travelDays.add'
   | 'travelYear.read'
   | 'travelDay.remove'
+  | 'supplementHours.list'
+  | 'supplementHours.add'
+  | 'supplementHours.remove'
+  | 'ownTools.list'
+  | 'ownTools.add'
+  | 'ownTools.remove'
+  | 'privacyPapers.get'
+  | 'privacyPapers.save'
+  | 'privacyLog.list'
+  | 'privacyLog.add'
+  | 'privacyLog.update'
+  | 'privacyLog.remove'
   | 'payrollPolicy.get'
   // Company choices (ADR 0045).
   | 'companyChoices.get'
@@ -930,6 +942,21 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/payroll/travel-year', methods: { GET: 'travelYear.read' } },
   { path: '/payroll/travel-days/:id', methods: { DELETE: 'travelDay.remove' } },
+  // Hours with a sector supplement and own tools, company choices (BC35, ADR 0118).
+  {
+    path: '/payroll/supplement-hours',
+    methods: { GET: 'supplementHours.list', POST: 'supplementHours.add' },
+  },
+  { path: '/payroll/supplement-hours/:id', methods: { DELETE: 'supplementHours.remove' } },
+  { path: '/payroll/own-tools', methods: { GET: 'ownTools.list', POST: 'ownTools.add' } },
+  { path: '/payroll/own-tools/:id', methods: { DELETE: 'ownTools.remove' } },
+  // The company's privacy papers and its log of requests and incidents (BC63, ADR 0119).
+  { path: '/privacy-papers', methods: { GET: 'privacyPapers.get', PUT: 'privacyPapers.save' } },
+  { path: '/privacy-log', methods: { GET: 'privacyLog.list', POST: 'privacyLog.add' } },
+  {
+    path: '/privacy-log/:id',
+    methods: { PUT: 'privacyLog.update', DELETE: 'privacyLog.remove' },
+  },
   {
     path: '/company-choices',
     methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },

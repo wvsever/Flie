@@ -114,6 +114,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
 | Regional site rules as company choices decision | [docs/adr/0093-regional-rules-as-choices.md](adr/0093-regional-rules-as-choices.md) |
 | Wage categories in the payroll file decision | [docs/adr/0077-wage-categories.md](adr/0077-wage-categories.md) |
+| Hours with a supplement and own tools decision | [docs/adr/0118-pay-records-per-worker.md](adr/0118-pay-records-per-worker.md) |
+| Privacy papers and log of requests decision | [docs/adr/0119-privacy-papers.md](adr/0119-privacy-papers.md) |
 | Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
 | Public works contracts decision | [docs/adr/0082-public-works-contracts.md](adr/0082-public-works-contracts.md) |
 | Detailed statement of a public claim decision | [docs/adr/0094-claim-detailed-statement.md](adr/0094-claim-detailed-statement.md) |

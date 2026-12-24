@@ -5568,7 +5568,7 @@ export const pagesFr: PageMessages = {
   'allowances.intro':
     'Ce que les conventions de la construction (commission paritaire 124) ajoutent au salaire horaire des ouvriers, avec la convention derrière chaque chiffre.',
   'allowances.never':
-    'Flie ne calcule aucun salaire et n’enregistre rien de ceci par ouvrier. La liste n’est pas complète et aucun spécialiste ne l’a vérifiée : demandez à votre secrétariat social. Les déplacements et la mobilité ont leur propre convention.',
+    'Flie ne calcule aucun salaire. Les heures avec supplément et l’usage d’outils personnels peuvent être notés par ouvrier si vous l’activez dans Choix de l’entreprise. La liste n’est pas complète et aucun spécialiste ne l’a vérifiée : demandez à votre secrétariat social. Les déplacements et la mobilité ont leur propre convention.',
   'allowances.article': 'n° {agreement}/CO/124, art. {articles}',
   'allowances.supplements': 'Suppléments sur le salaire horaire',
   'allowances.supplements.source':
@@ -5610,6 +5610,190 @@ export const pagesFr: PageMessages = {
     'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 16,9503 € pour le logement et 35,4838 € pour la nourriture (montants dès le 1er octobre 2026, indexés chaque trimestre).',
   'allowances.kit.note':
     'Convention du 12 juin 2014. Les montants pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi, modifiée le 8 octobre 2026. Les listes d’outils du secteur et l’arrêté royal de cette convention n’ont pas été lus. Lu le 23 décembre 2026.',
+  'payRecords.hoursLink': 'Heures avec supplément',
+  'payRecords.toolsLink': 'Outils personnels',
+  'payRecords.hoursTitle': 'Heures avec un supplément sectoriel',
+  'payRecords.hoursIntro':
+    'Notez combien de temps un ouvrier a fait un travail pour lequel la CCT de la construction (commission paritaire 124) prévoit un supplément. Le mois se télécharge pour le bureau de paie.',
+  'payRecords.off': 'Votre entreprise ne note pas ceci. Un administrateur peut l’activer.',
+  'payRecords.kind': 'Type de travail',
+  'payRecords.kindChoose': 'Choisissez le type de travail',
+  'payRecords.kindHint': 'Votre entreprise décide si le travail correspond à la description.',
+  'payRecords.kindWhole': '{work} : {percent} ({article}).',
+  'payRecords.case': 'Quel cas',
+  'payRecords.caseHint': 'Dans l’ordre de la description ci-dessus.',
+  'payRecords.time': 'Temps consacré à ce travail',
+  'payRecords.timeHint':
+    'En heures, comme 1:30 ou 1,5. Uniquement le temps réellement consacré à ce travail.',
+  'payRecords.badTime': 'Indiquez le temps en heures, comme 1:30 ou 1,5, 24 au maximum.',
+  'payRecords.future':
+    'Choisissez aujourd’hui ou un jour passé : seul le temps réellement presté compte.',
+  'payRecords.kindTaken':
+    'Cet ouvrier a déjà un temps pour ce travail ce jour-là. Supprimez-le d’abord pour le corriger.',
+  'payRecords.value': '{time} heures, {percent} : {work}',
+  'payRecords.hoursEmpty': 'Rien de noté pour ce mois.',
+  'payRecords.note.same-article':
+    'Deux types de travail du même article. Pour le même temps, un seul supplément compte (art. 4).',
+  'payRecords.note.over-half':
+    'Plus de 50 % ensemble. Pour le même temps, les suppléments pour travaux spéciaux s’arrêtent à 50 % du salaire normal (art. 4).',
+  'payRecords.hoursSource':
+    'CCT du 12 juin 2014 (n° 123049/CO/124), lue le 23 décembre 2026. Flie ne calcule pas de salaire et ne compare pas ces heures avec le temps approuvé. Non validé par un spécialiste : demandez à votre secrétariat social.',
+  'payRecords.toolsTitle': 'Outils personnels',
+  'payRecords.toolsIntro':
+    'Notez quels ouvriers possèdent tous les outils de la liste sectorielle de leur métier. Le bureau de paie en a besoin pour l’indemnité d’usure, due les 15 avril et 15 octobre.',
+  'payRecords.toolsAdd': 'Noter les outils d’un ouvrier',
+  'payRecords.trade': 'Métier de la liste',
+  'payRecords.trade.marble-stone': 'Marbrier ou tailleur de pierre',
+  'payRecords.trade.joinery': 'Menuisier, charpentier ou escaliéteur dans une menuiserie',
+  'payRecords.trade.plumbing': 'Plombier-zingueur',
+  'payRecords.trade.plastering': 'Plafonneur',
+  'payRecords.trade.structural-carpentry':
+    'Charpentier ou coffreur d’une entreprise de gros œuvre, sur chantier',
+  'payRecords.trade.bricklaying': 'Maçon, sur chantier',
+  'payRecords.trade.white-stone': 'Scieur ou tailleur de pierre blanche, ou sculpteur',
+  'payRecords.trade.floor-tiling': 'Carreleur',
+  'payRecords.trade.none': 'Ne possède plus tous les outils',
+  'payRecords.trade.hint':
+    'La CCT prévoit {amount} par heure réellement prestée (art. 3, A, {item}). Uniquement pour qui possède tous les outils de la liste ; un outil manquant de temps en temps n’y change rien.',
+  'payRecords.trade.noneHint': 'À partir de cette date, l’indemnité d’usure s’arrête.',
+  'payRecords.toolsNoneToday': 'Rien de noté pour aujourd’hui',
+  'payRecords.toolsEmpty': 'Aucun outil personnel noté pour l’instant.',
+  'payRecords.toolsDateTaken':
+    'Cet ouvrier a déjà une ligne à partir de cette date. Supprimez-la d’abord pour corriger.',
+  'payRecords.toolsSource':
+    'CCT du 12 juin 2014 (n° 123026/CO/124), art. 3, rendue obligatoire par l’arrêté royal du 10 avril 2015. Les listes d’outils du secteur datent de 1963 ; Flie ne les contient pas. Non validé par un spécialiste.',
+  'choices.payRecords.title': 'Bureau de paie : données supplémentaires par ouvrier',
+  'choices.payRecords.question': 'Que voulez-vous noter par ouvrier ?',
+  'choices.payRecords.special': 'Heures de travaux spéciaux, insalubres ou pénibles',
+  'choices.payRecords.shifts': 'Heures en équipes, de nuit ou selon la marée',
+  'choices.payRecords.tools': 'Si l’ouvrier utilise ses propres outils',
+  'choices.payRecords.what':
+    'Par ouvrier : le jour, le type de travail et le temps, ou le métier dont il possède les outils et depuis quand. Ni salaire ni montant. Seuls les administrateurs le notent et le voient, sous Export de paie. Cela figure dans l’export de données de l’ouvrier ; les heures sont effacées avec le temps approuvé de cette semaine. Si vous désactivez un point plus tard, ce qui existe est masqué, pas effacé.',
+  'choices.payRecords.law':
+    'Les CCT de la construction prévoient des suppléments pour ces travaux et une indemnité pour les outils personnels (n° 123049 et 123026/CO/124). Le bureau de paie a besoin de ces faits, que vous les notiez dans Flie ou non. Non validé par un spécialiste.',
+  'privacyPapers.title': 'Documents de confidentialité',
+  'privacyPapers.linkHint':
+    'Projets de registre des traitements et de déclarations de confidentialité, selon vos paramètres',
+  'privacyPapers.intro':
+    'Flie prépare un projet de registre des traitements et deux déclarations de confidentialité à partir de ce que cette installation conserve. Vous complétez, vérifiez, approuvez et distribuez vous-même.',
+  'privacyPapers.changed': 'Paramètres modifiés depuis votre projet',
+  'privacyPapers.change': '{name} : de {before} à {after}',
+  'privacyPapers.changeOther': 'Un autre paramètre',
+  'privacyPapers.yes': 'oui',
+  'privacyPapers.no': 'non',
+  'privacyPapers.unset': 'non fixé',
+  'privacyPapers.drafted': 'Dernier projet conservé le {date} par {name}.',
+  'privacyPapers.answers': 'Ce que seule votre entreprise sait',
+  'privacyPapers.answersHint':
+    'Ce que vous laissez vide reste un blanc marqué dans les documents. Votre texte y figure tel que vous le tapez, dans chaque langue.',
+  'privacyPapers.contact': 'Adresse et personne de contact pour les questions de confidentialité',
+  'privacyPapers.officer': 'Délégué à la protection des données, ou que vous n’en avez pas',
+  'privacyPapers.transfers': 'Transferts hors de l’Espace économique européen, avec les garanties',
+  'privacyPapers.duty':
+    'Si les travailleurs doivent donner leurs données, et ce qui se passe sinon',
+  'privacyPapers.measures': 'Vos propres mesures de sécurité',
+  'privacyPapers.bases': 'Base juridique par type de données',
+  'privacyPapers.basesHint': 'Demandez à votre conseiller. Flie n’en propose aucune.',
+  'privacyPapers.save': 'Enregistrer les réponses',
+  'privacyPapers.saved': 'Vos réponses sont enregistrées.',
+  'privacyPapers.draft': 'Projet',
+  'privacyPapers.paper': 'Document',
+  'privacyPapers.paper.record': 'Registre des traitements',
+  'privacyPapers.paper.workers': 'Déclaration pour vos propres travailleurs',
+  'privacyPapers.paper.others': 'Déclaration pour les personnes dont les données viennent d’autres',
+  'privacyPapers.language': 'Langue du document',
+  'privacyPapers.language.nl': 'Néerlandais',
+  'privacyPapers.language.fr': 'Français',
+  'privacyPapers.language.en': 'Anglais',
+  'privacyPapers.print': 'Imprimer',
+  'privacyPapers.download': 'Télécharger pour modifier',
+  'privacyPapers.keep': 'Conserver comme notre projet',
+  'privacyPapers.keepHint':
+    'Flie vous signale ensuite tout changement de paramètre. Il conserve vos réponses et les paramètres, pas le document.',
+  'privacyPapers.kept':
+    'Conservé comme votre projet. Flie signale ici tout changement de paramètre.',
+  'privacyPapers.stale':
+    'Quelqu’un d’autre a enregistré entre-temps. Copiez votre texte, rechargez la page et réessayez.',
+  'privacyPapers.settingsChanged':
+    'Un paramètre a changé pendant que cette page était ouverte. Enregistrez vos réponses, rechargez la page et vérifiez le projet.',
+  'privacyPapers.periods': 'Durées de conservation',
+  'privacyPapers.source':
+    'Suit les art. 13, 14 et 30 du RGPD. Les documents ne couvrent que ce que Flie conserve, pas vos autres fichiers ou outils. Flie ne dit pas si votre entreprise est en règle. Non validé par un spécialiste.',
+  'privacyLog.title': 'Demandes et incidents liés aux données',
+  'privacyLog.intro':
+    'Notez qui a posé une question sur ses données et ce qui s’est mal passé avec des données. Flie montre le dernier jour pour répondre et le moment des 72 heures. Il n’informe personne.',
+  'privacyLog.off': 'Votre entreprise ne tient pas ce registre. Un administrateur peut l’activer.',
+  'privacyLog.add': 'Ajouter une ligne',
+  'privacyLog.edit': 'Modifier la ligne',
+  'privacyLog.kind': 'Que s’est-il passé ?',
+  'privacyLog.kindRequest': 'Quelqu’un a posé une question sur ses données',
+  'privacyLog.kindIncident':
+    'Des données ont été perdues, divulguées ou vues par la mauvaise personne',
+  'privacyLog.received': 'Demande reçue le',
+  'privacyLog.type': 'Ce que la personne demande',
+  'privacyLog.type.access': 'Accéder aux données',
+  'privacyLog.type.rectification': 'Rectifier les données',
+  'privacyLog.type.erasure': 'Effacer les données',
+  'privacyLog.type.restriction': 'Limiter l’utilisation',
+  'privacyLog.type.portability': 'Transférer les données',
+  'privacyLog.type.objection': 'S’opposer à l’utilisation',
+  'privacyLog.type.other': 'Autre chose',
+  'privacyLog.worker': 'Travailleur dans Flie',
+  'privacyLog.workerNone': 'Personne de la liste',
+  'privacyLog.who': 'Qui a demandé',
+  'privacyLog.whoUnknown': 'aucun nom noté',
+  'privacyLog.extended':
+    'Nous avons informé la personne, avec le motif, qu’il nous faut deux mois de plus',
+  'privacyLog.noticed': 'Quand votre entreprise l’a constaté',
+  'privacyLog.authority': 'Autorité de protection des données',
+  'privacyLog.authority.open': 'Pas encore décidé',
+  'privacyLog.authority.notified': 'Nous avons informé l’autorité',
+  'privacyLog.authority.not-needed': 'Pas informée : nous ne voyons pas de risque probable',
+  'privacyLog.authorityAt': 'Autorité informée le',
+  'privacyLog.peopleTold': 'Personnes concernées informées le, si vous l’avez fait',
+  'privacyLog.noteRequest': 'Ce que vous avez décidé',
+  'privacyLog.noteIncident': 'Les faits, les conséquences et vos mesures',
+  'privacyLog.noteHint': 'Ne recopiez pas les données elles-mêmes ici.',
+  'privacyLog.closed': 'Clôturé le',
+  'privacyLog.save': 'Enregistrer',
+  'privacyLog.cancel': 'Annuler',
+  'privacyLog.list': 'Registre',
+  'privacyLog.editShort': 'Modifier',
+  'privacyLog.editOne': 'Modifier : {line}',
+  'privacyLog.remove': 'Supprimer',
+  'privacyLog.removeOne': 'Supprimer : {line}',
+  'privacyLog.empty': 'Rien de noté.',
+  'privacyLog.requestLine': '{type} : {who}, {date}',
+  'privacyLog.incidentLine': 'Incident de données, constaté le {at}',
+  'privacyLog.answerBy': 'Répondre au plus tard le {date}',
+  'privacyLog.answerLate': 'La réponse était attendue le {date}',
+  'privacyLog.notifyBy': 'Si l’autorité doit être informée : avant le {at}',
+  'privacyLog.notifyLate':
+    'Les 72 heures ont pris fin le {at}. Une notification tardive indique le motif du retard.',
+  'privacyLog.notifiedAt': 'Autorité informée le {at}',
+  'privacyLog.closedOn': 'Clôturé le {date}',
+  'privacyLog.kept':
+    'Les lignes clôturées sont supprimées {years} ans après leur clôture ; les lignes ouvertes restent.',
+  'privacyLog.saved': 'Enregistré.',
+  'privacyLog.removed': 'Supprimé.',
+  'privacyLog.stale':
+    'Quelqu’un d’autre a modifié cette ligne entre-temps. Vérifiez-la et réessayez.',
+  'privacyLog.beforeStart': 'Ce moment précède la demande ou l’incident.',
+  'privacyLog.required':
+    'Écrivez pourquoi l’autorité n’a pas été informée, et décidez-en avant de clôturer la ligne.',
+  'privacyLog.future': 'Indiquez une date et une heure passées.',
+  'privacyLog.source':
+    'Suit l’art. 12, § 3 du RGPD : répondre dans le mois, deux mois de plus si nécessaire et annoncés dans le premier mois ; et l’art. 33 : informer l’autorité dans les 72 heures, sauf si un risque est peu probable. Non validé par un spécialiste.',
+  'choices.privacyLog.title': 'Registre des demandes et incidents liés aux données',
+  'choices.privacyLog.question': 'Voulez-vous tenir ce registre dans Flie ?',
+  'choices.privacyLog.on': 'Oui, tenir le registre',
+  'choices.privacyLog.years': 'Années de conservation d’une ligne clôturée',
+  'choices.privacyLog.yearsHint':
+    'De 1 à 30. Cinq est notre suggestion ; la loi ne fixe aucun nombre.',
+  'choices.privacyLog.what':
+    'Qui a posé une question sur ses données, quand, et votre décision ; les faits d’un incident et qui a été informé. Seuls les administrateurs le voient. Désactiver masque le registre et ne supprime rien.',
+  'choices.privacyLog.law':
+    'Le RGPD demande une réponse dans le mois (art. 12) et la documentation de chaque incident (art. 33). Vous pouvez aussi le faire ailleurs.',
   'inventory.title': 'Les obligations et ce que Flie couvre',
   'inventory.hint':
     'Les obligations qu’une entreprise de construction belge peut rencontrer, avec ce que Flie fait pour chacune. Ce qui n’est pas couvert reste à votre charge.',

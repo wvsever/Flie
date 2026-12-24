@@ -108,3 +108,5 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-4b1f965f-95e6-4eef-8a29-83b806f5f626"></a>[Joint liability down a project's chain, and the two-driver rule (BC2, BC5)](evidence/ev-4b1f965f-95e6-4eef-8a29-83b806f5f626.md)
 - <a id="ev-460daf7a-89f3-457a-831c-5d265df4135c"></a>[Bad-weather days since 1 October, and a check suggested in the chain (BC6, BC3)](evidence/ev-460daf7a-89f3-457a-831c-5d265df4135c.md)
 - <a id="ev-52968a2a-a254-474a-afaf-addbc8507390"></a>[Dates and loose ends when a worker leaves (BC53)](evidence/ev-52968a2a-a254-474a-afaf-addbc8507390.md)
+- <a id="ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9"></a>[Hours with a supplement and own tools per worker (BC35)](evidence/ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9.md)
+- <a id="ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03"></a>[Draft privacy papers and the log of requests and incidents (BC63)](evidence/ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03.md)
