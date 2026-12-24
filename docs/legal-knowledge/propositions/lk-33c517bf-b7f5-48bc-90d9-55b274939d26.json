@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-33c517bf-b7f5-48bc-90d9-55b274939d26",
   "kind": "obligation",
-  "title": "VLAREM II annex 5.17.7, point 1 (systems to prevent overfilling, version from 1 January 2025): the overfill system is an emergency system that limits human error and may not be a means to reach maximum filling; the systems must be designed and tuned so that the working of the installation can be checked before filling starts; an overfill system and a level measurement are two separate, independent systems; the 95 % acoustic-warning and 98 % automatic shut-off settings that the annex describes are set by the referring articles (for example art. 5.6.1.1.10, 4°, and art. 6.5.1.3, 1°, with alarm-whistle transitions until 31 December 2027 and 31 December 2035)",
+  "title": "VLAREM II annex 5.17.7, point 1 (systems to prevent overfilling built from 1 January 2025, version from 1 January 2025): the overfill system is an emergency system that limits human error and may not be a means to reach maximum filling; the systems must be designed and tuned so that the working of the installation can be checked before filling starts; an overfill system and a level measurement are two separate, independent systems; the 95 % acoustic-warning and 98 % automatic shut-off settings that the annex describes are set by the referring articles (for example art. 5.6.1.1.10, 4°, and art. 6.5.1.3, 1°, with alarm-whistle transitions until 31 December 2027 and 31 December 2035)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -110,16 +110,6 @@
       "quote": "Een houder die geplaatst is voor 1 januari 2025, met alleen een alarmfluit als waarschuwingssysteem is maar afdoende tot en met 31 december 2035;"
     },
     {
-      "id": "e11",
-      "sourceId": "flemish-vlarem-ii-1995",
-      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
-      "passageId": "p-fd31c82a7a5c35d1e4e534e7",
-      "versionId": "",
-      "versionStart": "2025-01-01",
-      "versionEnd": "",
-      "quote": "ART. 6.5.7.2. (vanaf 2025-01-01)"
-    },
-    {
       "id": "e12",
       "sourceId": "flemish-vlarem-ii-1995",
       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
@@ -138,6 +128,26 @@
       "versionStart": "2025-01-01",
       "versionEnd": "",
       "quote": "ART. 6.5.1.3. (vanaf 2025-01-01)"
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "Deze bijlage is van toepassing op systemen om overvulling te voorkomen, die gebouwd zijn vanaf 1 januari 2025."
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "Behoudens andersluidende bepalingen voldoen systemen om overvulling te voorkomen die vóór 1 januari 2025 gebouwd zijn, aan de bepalingen van bijlage 5.17.7, zoals van toepassing vóór 1 januari 2025."
     }
   ],
   "actor": {
@@ -164,6 +174,10 @@
     {
       "text": "Art. 6.5.1.3, 1° (chapter 6.5 private heating-oil tanks): the tank is fitted with one of the systems conforming to annex 5.17.7.",
       "evidenceIds": ["e9"]
+    },
+    {
+      "text": "The annex applies to systems to prevent overfilling that were built from 1 January 2025 (annex 5.17.7, point 2.6).",
+      "evidenceIds": ["e14"]
     }
   ],
   "exceptions": [
@@ -174,6 +188,10 @@
     {
       "text": "Art. 6.5.1.3, 1°, a): a tank placed before 1 January 2025 with only an alarm whistle as warning system suffices until 31 December 2035.",
       "evidenceIds": ["e10"]
+    },
+    {
+      "text": "Systems built before 1 January 2025 meet annex 5.17.7 as it applied before that date, unless provided otherwise (point 2.6).",
+      "evidenceIds": ["e15"]
     }
   ],
   "timing": [
@@ -194,7 +212,8 @@
     "Extraction anomaly: the annex text is mechanically labelled 'Art. 6.5.7.2' in the passage index because it follows that article; the annex heading in the text ('BIJLAGE 5.17.7. (vanaf 2025-01-01)') shows the real location.",
     "Other referring articles (for example art. 5.17.4.1.16 for dangerous liquids) may carry their own settings and transitions; they were not re-read for this record. Much of the annex addresses system builders and the experts who inspect them.",
     "The yearly test and the determination before filling are separate successors, lk-27646243-d5eb-4155-8b0f-4cd90d9c5791 and lk-9c90e34e-76a2-4cab-befa-2a3105314825.",
-    "LR5 improvement 2026-12-23: split from the compound record lk-6d01c539-7f20-4888-a7bf-45c678918023, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-c639aee8c61ef8a99578eb2d) found joined rules of annex 5.17.7, point 1, with different addressees and triggers (yearly test, determination before each filling, design of the systems); this record states the design and setting rules of the systems, with the settings bound to the referring articles. Quotations re-read in the archived text. The original keeps its text and history.",
+    "The text of annex 5.17.7 as it applied before 1 January 2025 is not archived and was not read; whether it held the same rule for older systems is unknown.",
+    "Split from the compound record lk-6d01c539-7f20-4888-a7bf-45c678918023, which joined rules of annex 5.17.7, point 1, with different addressees and triggers (yearly test, determination before each filling, design of the systems); this record states the design and setting rules of the systems, with the settings bound to the referring articles.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "relationships": [
@@ -210,8 +229,8 @@
     "applicationFrom": {
       "status": "KNOWN",
       "value": "2025-01-01",
-      "evidenceIds": ["e11", "e12", "e13"],
-      "note": "Start of the version printed in the Codex Vlaanderen text: the latest start date shown for the quoted Art. 6.5.7.2, Art. 5.6.1.1.10, Art. 6.5.1.3. An earlier version may have applied before this date."
+      "evidenceIds": ["e12", "e13", "e1", "e14"],
+      "note": "Start of the version printed in the Codex Vlaanderen text: the date in the heading of the quoted annex 5.17.7, the same as that of the quoted Art. 5.6.1.1.10 and Art. 6.5.1.3. It applies to systems built from that date; an earlier version may have applied before it."
     },
     "applicationUntil": {
       "status": "OPEN_ENDED",
