@@ -705,7 +705,7 @@ export interface ChainParty {
   readonly version: number;
 }
 
-/** RSZ's Catena, read only when an administrator asks (BC33, ADR 0043); nothing is stored. */
+/** RSZ's Catena, read only when an administrator asks (BC33, ADR 0043). */
 export type CatenaMode = 'mock' | 'simulation' | 'production';
 
 export interface CatenaCompany {
@@ -723,6 +723,8 @@ export interface CatenaDeclaration {
   /** RSZ's own codes: the published contract names no closed list. */
   readonly status: string | null;
   readonly sector: string | null;
+  /** For works with an end, or without one; null when Catena does not say. */
+  readonly purpose: 'specific' | 'continuous' | null;
   /** The main place of work on one line. */
   readonly place: string | null;
   readonly client: CatenaCompany | null;
@@ -777,6 +779,46 @@ export type CatenaReading = { readonly mode: CatenaMode } & (
   | { readonly outcome: 'chain'; readonly reference: string; readonly chain: CatenaChain | null }
   | { readonly outcome: 'failed'; readonly failure: CatenaFailure }
 );
+
+/** A subcontractor of the chain declared in Catena (BC33, ADR 0187). */
+export interface CatenaSubmission {
+  readonly id: string;
+  readonly partyId: string;
+  /** The declaration's reference, `/` and an index. */
+  readonly contractReference: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  /** Unconfirmed: nobody knows yet what came of it. Absent: a person looked, it is not there. */
+  readonly state: 'unconfirmed' | 'declared' | 'refused' | 'absent';
+  readonly failure: string | null;
+  readonly relationshipId: string | null;
+  readonly createdAt: string;
+}
+
+export interface CatenaSubmissions {
+  readonly canDeclare: boolean;
+  readonly submissions: readonly CatenaSubmission[];
+}
+
+export type CatenaOutcome =
+  | { readonly outcome: 'recorded'; readonly submission: CatenaSubmission }
+  | { readonly outcome: 'found'; readonly found: readonly CatenaRelationship[] }
+  | { readonly outcome: 'failed'; readonly failure: CatenaFailure };
+
+/** A code of RSZ's reference data, with RSZ's own words for it. */
+export interface CatenaCode {
+  readonly code: string;
+  readonly labels: Readonly<Record<'nl' | 'fr' | 'de' | 'en', string | null>>;
+}
+
+export interface CatenaCodes {
+  readonly activities: readonly CatenaCode[];
+  readonly risks: readonly CatenaCode[];
+}
+
+export type CatenaCodesReading =
+  | { readonly outcome: 'codes'; readonly codes: CatenaCodes }
+  | { readonly outcome: 'failed'; readonly failure: CatenaFailure };
 
 /** Units material is booked in (E1, ADR 0026). */
 export type MaterialUnit =

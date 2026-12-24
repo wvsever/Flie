@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-feccf9c63ed91fe97fce590b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:11Z",
+  "completedAt": "2026-12-24T20:24:10Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-b2a74146-17c5-4711-908f-3c782f02af8d",
+    "lk-b3229538-bdce-4902-8d81-5beb942f6eac",
+    "lk-b339729e-9222-453d-846b-f45a1b137bf7",
+    "lk-b4597a03-85f4-4a1f-99e5-d48725186264",
+    "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+    "lk-b87969ce-4bfc-4ed1-8c1f-5813354d49b1",
+    "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+    "lk-bef28461-6110-44bb-8e48-ac38a28beea2",
+    "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+    "lk-c2aa8b65-c10e-4897-920d-812c06035795"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b2a74146-17c5-4711-908f-3c782f02af8d",
+      "inputSha256": "8341c00c51f86ffff03dcc0aeeb32f967870344764e7b553e018b73d930101b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 11.1.6/1 applies to works and acts on buildings subject to EPB requirements under art. 11.1.1 §1 (§1) and the calculation precedes the start of works (§2 first paragraph); the record's condition does not state this scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to conditions: works subject to EPB requirements under art. 11.1.1 §1; calculation made before works start.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 scope, reporter appointment, incompatibility with contractor"
+        },
+        {
+          "passageId": "p-fe25fae5f847acfd06b32048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b711e41ae1517a940d4c4f17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.1.1 §1 scope"
+        },
+        {
+          "passageId": "p-2877c7e5bef81023f57f723d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.3 definitions; 1/1°, 47°, 127° read in the archived JSON"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8341c00c51f86ffff03dcc0aeeb32f967870344764e7b553e018b73d930101b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB-subject construction and renovation works; the reporter cannot be a contractor (§1) and the declarant, often a promoter-builder, receives the advice.",
+        "blind": true
+      },
+      "notes": "Quote matches current Codex version 1312298 (no end date, no future version archived). One rule; distinct from lk-b87969ce (data duty) and lk-c8d94c80 (calculation duty) on the same paragraph. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-b87969ce-4bfc-4ed1-8c1f-5813354d49b1",
+      "inputSha256": "b5e33405fa8d4b235f6bd25300bee2827407f8099b6c9dfc252e4c192840d7e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The first sentence of §2 says the technical building systems designer is involved 'in voorkomend geval' (where applicable); the actor text does not reflect that the designer's duty arises only where such a designer exists.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: architect and, where applicable, the technical building systems designer.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe25fae5f847acfd06b32048",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§3 separate duty of client/architect to contracted contractors"
+        },
+        {
+          "passageId": "p-b711e41ae1517a940d4c4f17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b5e33405fa8d4b235f6bd25300bee2827407f8099b6c9dfc252e4c192840d7e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies on EPB-subject building projects, including design-and-build contractors whose architects or designers make the EPB choices.",
+        "blind": true
+      },
+      "notes": "Quote matches current version 1312298. Single duty; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-b3229538-bdce-4902-8d81-5beb942f6eac",
+      "inputSha256": "36b95f39c6301121abc4fd0ff96d9a3fcb6d6bbd379dd96c2c1836e42e7e3111",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f760941ee08764781a375518",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "blocks 1-2 yield; block 3 premises access is covered by lk-308884b2"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "36b95f39c6301121abc4fd0ff96d9a3fcb6d6bbd379dd96c2c1836e42e7e3111",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Companies holding offtake points in the Flemish Region are levy payers under title XIV (art. 14.1.1) and may be asked for information and records.",
+        "blind": true
+      },
+      "notes": "Art. 13.1.6 version 1311454 (from 2017-04-01, no end date, no future version). Title XIV levies read in the archive (art. 14.1.1: monthly levy per offtake point, incl. non-residential connections). Information and record production duties on request form one cooperation rule. Not a duplicate of lk-308884b2 (premises access)."
+    },
+    {
+      "propositionId": "lk-b339729e-9222-453d-846b-f45a1b137bf7",
+      "inputSha256": "953a062b7c019b0af84c5b6e9f0180dc28271d6a200ec696553f3d29fc468cf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d26dc74c191f2035015c0878",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2877c7e5bef81023f57f723d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.3, 40°/1 energy fraud definition read in the archived JSON"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "953a062b7c019b0af84c5b6e9f0180dc28271d6a200ec696553f3d29fc468cf7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies as network users with small (<= 10 kVA) decentralised production installations are covered.",
+        "blind": true
+      },
+      "notes": "Art. 5.1.2 version 1507387 (from 2025-01-01, no end date, no future version). Third paragraph second sentence and fourth paragraph correctly rendered; failing to notify is energy fraud under art. 1.1.3, 40°/1 c). No active duplicate found."
+    },
+    {
+      "propositionId": "lk-b4597a03-85f4-4a1f-99e5-d48725186264",
+      "inputSha256": "fc892abd03c88258952f908b56277f85a24ecfbe165ba765b78751a6999021b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation refers to a 1 September 2026 commencement 'for article 11.2/2.1', which is unrelated to art. 12.5.1 §4 (version 1540864 in force from 21 March 2026); a stray batch note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the reference to article 11.2/2.1 and state the version start of art. 12.5.1 (21 March 2026).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7aa588bc5ffbf8b49bffbcea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb020533096177daaadc3140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35aa759fca39a15e48f17e38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fc892abd03c88258952f908b56277f85a24ecfbe165ba765b78751a6999021b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds VEKA as database controller, not a construction company; the limitation already says so.",
+        "blind": true
+      },
+      "notes": "Art. 12.5.1 read in full (§§1-5, version 1540864, no end date, no future version); VEKA is controller (§2). Quotes exact."
+    },
+    {
+      "propositionId": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+      "inputSha256": "fd41b6cdf55b06a59fbf58541a046ebc572f14b70c6f6e384f9655003c9481c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The trigger and exclusion are in the same archived article but are left to 'separate verification': §1 requires an unplanned outage with a technical cause of at least four hours for a user connected to the distribution network; §2 excludes emergencies and force majeure as defined in the technical regulations; §4 second paragraph lets the Government set conditions and procedure for the claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the §1 trigger, the §2 exclusion and the §4 implementing power in conditions/limitations; 'late claim inadmissible' is a consequence, not an exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e76a59148df89d5c3826137c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87e8275531ddfa07544884c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 read in archived JSON"
+        },
+        {
+          "passageId": "p-bcac16dd30d64c7b461160b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa72138201df27a64d741adc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fd41b6cdf55b06a59fbf58541a046ebc572f14b70c6f6e384f9655003c9481c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies connected to the distribution network are network users entitled to claim (§1 third paragraph covers non-residential users).",
+        "blind": true
+      },
+      "notes": "Art. 4.1.11/5 version 1540832 (from 2026-03-21, no end date, no future version). 30-day claim and 60-day payment periods exact. No duplicate found."
+    },
+    {
+      "propositionId": "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+      "inputSha256": "38f499176c574f85d2179b685603ef1ef8ee6044c2cb7779b4bc6cd871865f8e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record presents the regional/municipal sanction coordination of art. 13.4.6 §2 as operative, but both provisions it depends on have no operative text in the archived versions in force: art. 11.1.1 (version 1312295, from 30 March 2017) contains no §1/1 on stricter municipal EPB requirements, and art. 13.6.1 (version 1312313, from 30 March 2017) consists only of '...'. Whether municipalities can still set or sanction stricter EPB requirements is therefore unknown from the archive, and §2 may be without object; the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: in the archived Codex versions in force art. 11.1.1 has no §1/1 and art. 13.6.1 shows no text, so the condition of §2 (unmet municipal requirements and a municipal sanction under art. 13.6.1 §1) cannot be verified and the operative effect of §2 is UNKNOWN; do not present the combined municipal/VEKA sanction as current law until the repeal history of arts. 11.1.1 §1/1 and 13.6.1 is archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a5dd6497585204cfd8687e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29b0d3c668ddc8c562597b08",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 rates and maxima"
+        },
+        {
+          "passageId": "p-b711e41ae1517a940d4c4f17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.1.1 §1, no §1/1 in the version in force"
+        },
+        {
+          "passageId": "p-ae682ffec70ff4ff862bf4ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb757de971148096687e75a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.6.1 text is only '...'"
+        },
+        {
+          "passageId": "p-214b4d1298619976687b3c3d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.1.14 §2 still refers to art. 11.1.1 §1/1"
+        }
+      ],
+      "unreadSources": [
+        "Repeal or amending act behind Codex versions 1312295 (art. 11.1.1) and 1312313 (art. 13.6.1) of 30 March 2017: not archived, so the status of municipal stricter EPB requirements and sanctions is unknown"
+      ],
+      "notes": "Quote exact (version 1490038 from 2023-12-17). Administrative fine, so Criminal Code art. 78 is not relevant. Not a duplicate of lk-6a6add14 (§1)."
+    },
+    {
+      "propositionId": "lk-bef28461-6110-44bb-8e48-ac38a28beea2",
+      "inputSha256": "61cdf4d688720364988f558991a49810d2c010ebf7b3c48c3d910a7f0084c602",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a59fa9b37008724f03ca598a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "61cdf4d688720364988f558991a49810d2c010ebf7b3c48c3d910a7f0084c602",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Enterprises can be addressees of VEKA requests in controls of the listed provisions (e.g. art. 7.7.2 duties on enterprises).",
+        "blind": true
+      },
+      "notes": "Art. 13.1.3 version 1462766 (from 2023-01-08, no end date, no future version). Quotes exact. Sanction for non-delivery is in art. 13.4.2/2 (separate record lk-d2a8b12e); not a duplicate."
+    },
+    {
+      "propositionId": "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+      "inputSha256": "92559ba9503fa886fa64ddd41eeb262fa9dd2dd5c4b013e55cb7795d318741df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 11.1.9 §2 second paragraph states expressly that the first paragraph also applies to every contract governed by, or contractually made subject to, the Woningbouwwet; the record treats this as something to verify rather than stating it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to scope: also applies to every contract to which the Woningbouwwet applies or is contractually made applicable (art. 11.1.9 §2, second paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 default and transfer rule"
+        },
+        {
+          "passageId": "p-2877c7e5bef81023f57f723d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.3, 103° promotor-bouwheer read in archived JSON"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "92559ba9503fa886fa64ddd41eeb262fa9dd2dd5c4b013e55cb7795d318741df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Promoter-builders (art. 1.1.3, 103°) are construction companies that build or renovate buildings for sale.",
+        "blind": true
+      },
+      "notes": "Art. 11.1.9 version 1462758 (from 2023-04-01, no end date, no future version). Three cumulative conditions rendered correctly. Distinct from lk-f4973d45 and lk-f6089f0e (§1)."
+    },
+    {
+      "propositionId": "lk-c2aa8b65-c10e-4897-920d-812c06035795",
+      "inputSha256": "644c50fa9416913223657f19ea4d7528574640a57a7ecda03a20ec06e830ef31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The notification duty in art. 11.2.1 is that of §4: the Government can impose annual consumption reporting on distribution, transmission, closed-distribution, heat/cold and hydrogen network operators. The record leaves the liable entity open although the referenced article identifies it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: the network operators listed in art. 11.2.1 §4 on whom the Government has imposed the reporting duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d7f090abb031386d317df53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3de825b086e947dd67c7336a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§4 read in archived JSON"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.11 §1 3°"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.8 procedure"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "644c50fa9416913223657f19ea4d7528574640a57a7ecda03a20ec06e830ef31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty and the coercive fine bind network operators, not construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.18 version 1540887 (from 2026-03-21, no end date). EUR 100/day, derogation from art. 13.4.11 §1 3° and art. 13.4.8 procedure exact. Not a duplicate of lk-d2a8b12e (art. 13.4.2/2) or lk-c4884cdb."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.9
+    }
+  ],
+  "notes": "Blind initial review; all records verified against the archived Codex JSON of the Energy Decree (sha b3fe90b8...)."
+}

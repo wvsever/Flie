@@ -270,6 +270,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           [mode]="mode"
           [parties]="parties()"
           (useReference)="useReference($event)"
+          (changed)="load()"
         />
       }
       <form (submit)="add($event)" [attr.aria-label]="i18n.t('chain.add')">

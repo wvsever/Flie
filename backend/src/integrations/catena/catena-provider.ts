@@ -15,7 +15,7 @@ import { postToRsz, type RszPostDeps } from '../rsz/rsz-post';
 import {
   CATENA_BASE_URL,
   CATENA_PAGE_SIZE,
-  declarationBody,
+  byIdBody,
   declarationsOfBody,
   readContract,
   readDeclaration,
@@ -85,7 +85,7 @@ export class CatenaProvider implements CatenaReader {
   async chainOf(reference: string): Promise<CatenaAnswer<CatenaChain | null>> {
     const found = await this.searchPage(
       '/declarations/search',
-      declarationBody(reference),
+      byIdBody(reference),
       1,
       readDeclaration,
     );

@@ -41,6 +41,10 @@ export type RouteId =
   | 'project.chain.list'
   | 'project.chain.add'
   | 'project.catena.read'
+  | 'project.catenaSubmissions.list'
+  | 'project.catenaSubmissions.declare'
+  | 'catenaSubmission.lookUp'
+  | 'catenaCodes.read'
   | 'chainParty.update'
   // A project's certificate checklist (BC40, ADR 0079).
   | 'project.certificates.list'
@@ -90,6 +94,9 @@ export type RouteId =
   | 'interestRates.save'
   | 'customerPayments.addEntry'
   | 'customerPayments.saveCollection'
+  | 'eInvoiceInbox.list'
+  | 'eInvoiceInbox.read'
+  | 'eInvoiceInbox.setAside'
   | 'invoiceSends.list'
   | 'invoiceSends.send'
   | 'invoiceSends.followUp'
@@ -906,6 +913,9 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'invoiceSends.list', POST: 'invoiceSends.send' },
   },
   { path: '/invoice-sends/:id/follow-up', methods: { POST: 'invoiceSends.followUp' } },
+  { path: '/e-invoice-inbox', methods: { GET: 'eInvoiceInbox.list' } },
+  { path: '/e-invoice-inbox/document', methods: { GET: 'eInvoiceInbox.read' } },
+  { path: '/e-invoice-inbox/set-aside', methods: { POST: 'eInvoiceInbox.setAside' } },
   { path: '/invoice-sends/:id/file', methods: { GET: 'invoiceSends.file' } },
   { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
   // Letters that a creditor claims what the company owes, a company choice (BC82, ADR 0158).
@@ -1298,6 +1308,15 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'project.chain.list', POST: 'project.chain.add' },
   },
   { path: '/projects/:id/catena', methods: { POST: 'project.catena.read' } },
+  {
+    path: '/projects/:id/catena-submissions',
+    methods: {
+      GET: 'project.catenaSubmissions.list',
+      POST: 'project.catenaSubmissions.declare',
+    },
+  },
+  { path: '/catena-submissions/:id/look-up', methods: { POST: 'catenaSubmission.lookUp' } },
+  { path: '/catena-codes', methods: { GET: 'catenaCodes.read' } },
   { path: '/chain-parties/:id', methods: { PATCH: 'chainParty.update' } },
   {
     path: '/projects/:id/certificates',

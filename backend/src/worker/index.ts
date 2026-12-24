@@ -160,8 +160,10 @@ import {
   type ChainDeps,
 } from '../application/chain';
 import { readCatena } from '../application/catena';
+import * as catenaDeclarations from '../application/catena-declarations';
+import { D1CatenaSubmissionStore } from './adapters/d1-catena-submission-store';
 import { D1ChainStore } from './adapters/d1-chain-store';
-import { catenaReader } from './catena-reader';
+import { catenaDeclarer, catenaReader } from './catena-reader';
 import {
   addDocument,
   readDossier,
@@ -320,6 +322,8 @@ import * as supplierSettlements from '../application/supplier-settlements';
 import { D1SettlementStore } from './adapters/d1-settlement-store';
 import * as customerPayments from '../application/customer-payments';
 import * as invoiceSends from '../application/e-invoice-sends';
+import * as eInvoiceInbox from '../application/e-invoice-inbox';
+import { D1ReceiptStore } from './adapters/d1-receipt-store';
 import { D1InvoiceSendStore } from './adapters/d1-invoice-send-store';
 import { eInvoiceProvider } from './e-invoice-provider';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
@@ -948,6 +952,14 @@ function customerRead<T>(
       : respond(context, await run(context, context.customer), (value) => value);
 }
 
+const catenaDeclareDeps = (c: Context): catenaDeclarations.CatenaDeclareDeps => ({
+  store: c.sites.store,
+  chain: c.sites.chain,
+  clock: c.sites.clock,
+  submissions: new D1CatenaSubmissionStore(c.env.DB),
+  declarer: catenaDeclarer(c.env, c.url.hostname),
+});
+
 const SITE_HANDLERS = {
   'employers.list': siteRead(
     (c) => sites.listEmployers(c.sites, c.actor),
@@ -980,6 +992,21 @@ const SITE_HANDLERS = {
   // Reads from RSZ when a person asks; it stores nothing and declares nothing (ADR 0043).
   'project.catena.read': siteMutation((c, b) =>
     readCatena({ ...c.sites, catena: catenaReader(c.env, c.url.hostname) }, c.actor, id(c), b),
+  ),
+  // Declaring a subcontractor there: only the local mock can (ADR 0187).
+  'project.catenaSubmissions.list': siteRead(
+    (c) => catenaDeclarations.listCatenaSubmissions(catenaDeclareDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.catenaSubmissions.declare': siteMutation((c, b) =>
+    catenaDeclarations.declareInCatena(catenaDeclareDeps(c), c.actor, id(c), b),
+  ),
+  'catenaSubmission.lookUp': siteMutation((c, b) =>
+    catenaDeclarations.lookUpInCatena(catenaDeclareDeps(c), c.actor, id(c), b),
+  ),
+  'catenaCodes.read': siteRead(
+    (c) => catenaDeclarations.readCatenaCodes(catenaDeclareDeps(c), c.actor),
+    (value) => value,
   ),
   'project.chain.add': (c) =>
     withJson(c, async (body) => {
@@ -3649,6 +3676,7 @@ function supplierInvoiceDeps(c: Context): supplierInvoices.SupplierInvoiceDeps {
     store: c.sites.store,
     clock: c.sites.clock,
     years: new D1RetentionStore(c.env.DB),
+    provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname)?.name ?? null,
   };
 }
 
@@ -3722,6 +3750,12 @@ function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
 const invoiceSendDeps = (c: Context): invoiceSends.EInvoiceSendDeps => ({
   clock: c.sites.clock,
   sends: new D1InvoiceSendStore(c.env.DB),
+  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+});
+
+const inboxDeps = (c: Context): eInvoiceInbox.InboxDeps => ({
+  clock: c.sites.clock,
+  receipts: new D1ReceiptStore(c.env.DB),
   provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
 });
 
@@ -3833,6 +3867,22 @@ const OFFICE_MONEY_HANDLERS = {
       const result = await customerPayments.addPaymentEntry(deps, c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
     }),
+  'eInvoiceInbox.list': siteRead(
+    (c) => eInvoiceInbox.listInbox(inboxDeps(c), c.actor),
+    (value) => value,
+  ),
+  'eInvoiceInbox.read': siteRead(
+    (c) =>
+      eInvoiceInbox.readInboxDocument(
+        inboxDeps(c),
+        c.actor,
+        new URL(c.request.url).searchParams.get('reference'),
+      ),
+    (value) => value,
+  ),
+  'eInvoiceInbox.setAside': siteMutation((c, b) =>
+    eInvoiceInbox.setInboxDocumentAside(inboxDeps(c), c.actor, b),
+  ),
   'invoiceSends.list': siteRead(
     (c) => invoiceSends.listInvoiceSends(invoiceSendDeps(c), c.actor, id(c)),
     (value) => value,

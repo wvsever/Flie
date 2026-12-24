@@ -704,6 +704,21 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM shared_photos WHERE project_id IN (
      SELECT p.id FROM projects p WHERE p.state = 'archived' AND p.updated_at < ?2 LIMIT ?3)`,
   },
+  // What was declared in Catena goes just before the chain it names (BC33, ADR 0187).
+  {
+    sql: `DELETE FROM catena_submissions WHERE project_id IN (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
+     LIMIT ?3)`,
+  },
   // The chain of an archived project goes with it (BC2, ADR 0030), only when the project itself
   // goes in this run: nothing else still names it.
   {
@@ -1927,6 +1942,15 @@ export class D1RetentionStore implements RetentionStore {
         .prepare(`DELETE FROM supplier_payment_file_lines WHERE invoice_id IN (${old})`)
         .bind(beforeDay, limit),
     );
+    // Which document at the provider they came from, and the ones set aside that long ago (ADR 0185).
+    matches.push(
+      this.db
+        .prepare(
+          `DELETE FROM e_invoice_receipts WHERE invoice_id IN (${old})
+             OR (invoice_id IS NULL AND substr(handled_at, 1, 10) < ?1)`,
+        )
+        .bind(beforeDay, limit),
+    );
     // An amount held back from one keeps standing without the link (BC68, ADR 0172).
     matches.push(
       this.db
@@ -1951,7 +1975,7 @@ export class D1RetentionStore implements RetentionStore {
       ORDER BY f.closed_on, f.id LIMIT ?2`;
     const statement = (sql: string): D1PreparedStatement =>
       this.db.prepare(sql).bind(beforeDay, limit);
-    const [, , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
+    const [, , , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
       await this.db.batch([
         ...matches,
         statement(`DELETE FROM supplier_invoice_settlements

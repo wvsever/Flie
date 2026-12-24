@@ -55,7 +55,12 @@ import { addDays, isoWeekday, isWorkday } from './demo-calendar.ts';
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
 const wranglerBin = join(root, 'node_modules', '.bin', 'wrangler');
-const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1' };
+const env = {
+  ...process.env,
+  WRANGLER_SEND_METRICS: 'false',
+  CLOUDFLARE_CF_FETCH_ENABLED: 'false',
+  NO_COLOR: '1',
+};
 const TZ = 'Europe/Brussels';
 
 const { values: options } = parseArgs({
