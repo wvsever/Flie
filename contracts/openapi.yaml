@@ -9197,6 +9197,418 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /sick-pay-claims:
+    get:
+      operationId: listSickPayClaims
+      summary: Certificates sent and refunds received for sick workers (administrators, ADR 0141).
+      description: >-
+        Latest first day first. Health data: each reading that returns a line is audited
+        (sick-pay-claim.view). While the company choice sickPayList is off, enabled is false and the list is
+        empty; what was recorded stays stored for the company's years.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/SickPayClaim' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSickPayClaim
+      summary: Record one certificate, or one sick day without one (administrators).
+      description: >-
+        The illness, its length, a doctor, a file and an amount have no field. 409 already-there when the
+        worker has a line for that first day. 422 past-period when it is older than lines are kept. The
+        browser chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused.
+        409 choice-off while the company choice sickPayList is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SickPayClaimFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SickPayClaim' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SickPayClaim' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /sick-pay-claims/due:
+    get:
+      operationId: dueSickPayCertificates
+      summary: Certificates not sent yet, for the Overview, without any person (administrators).
+      description: Empty while the company choice is off. Not audited, as it names nobody.
+      responses:
+        '200':
+          description: The first day and which term applies; the browser works out the last day to send.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [certificates]
+                properties:
+                  certificates:
+                    type: array
+                    items:
+                      type: object
+                      required: [firstDay, kind]
+                      properties:
+                        firstDay: { type: string, format: date }
+                        kind: { type: string, enum: [certificate, specialist, one-day] }
+        '403': { $ref: '#/components/responses/Problem' }
+  /sick-pay-claims/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateSickPayClaim
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SickPayClaimFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SickPayClaim' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSickPayClaim
+      summary: Remove one record (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /leave-allowances:
+    get:
+      operationId: getLeaveYear
+      summary: What the browser needs to say who has holiday days left in a year (administrators, BC71, ADR 0142).
+      description: >-
+        The days the office typed per worker, the approved holiday requests that touch the year with their days, and the
+        company's own engagements in it. Flie works out no entitlement and stores no balance. While the company choice
+        leaveBalance is off, enabled is false and every list is empty.
+      parameters:
+        - name: year
+          in: query
+          required: true
+          schema: { type: integer, minimum: 2020, maximum: 2100 }
+      responses:
+        '200':
+          description: The year.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, year, allowances, holidays, engagements]
+                properties:
+                  enabled: { type: boolean }
+                  year: { type: integer }
+                  allowances:
+                    type: array
+                    items: { $ref: '#/components/schemas/LeaveAllowance' }
+                  holidays:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, days]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        days:
+                          type: array
+                          description: Can hold days outside the year.
+                          items:
+                            type: object
+                            required: [date, startsAt, endsAt]
+                            properties:
+                              date: { type: string, format: date }
+                              startsAt: { type: string, format: date-time }
+                              endsAt: { type: string, format: date-time }
+                              minutes: { type: integer }
+                  engagements:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, startsOn, endsOn]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        startsOn: { type: string, format: date }
+                        endsOn: { type: [string, 'null'], format: date }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addLeaveAllowance
+      summary: Record one worker's holiday days of a year (administrators).
+      description: >-
+        409 already-there when the worker has a record for that year. The browser chooses the id; the same id
+        and fields again answers 200, other fields 409 mutation-reused. 409 choice-off while the company
+        choice leaveBalance is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/LeaveAllowanceFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LeaveAllowance' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LeaveAllowance' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /leave-allowances/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateLeaveAllowance
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/LeaveAllowanceFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LeaveAllowance' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeLeaveAllowance
+      summary: Remove one record (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /trainings:
+    get:
+      operationId: listTrainings
+      summary: Trainings, who followed them and Constructiv's refunds (administrators, BC74, ADR 0143).
+      description: >-
+        Latest first. While the company choice trainingRecords is off, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/Training' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addTraining
+      summary: Record one training with its attendance (administrators).
+      description: >-
+        Attendance is at most 500 lines, on days of the training up to today. No amount is stored. The browser
+        chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused. 409
+        choice-off while the company choice trainingRecords is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/TrainingFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Training' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Training' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /trainings/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateTraining
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/TrainingFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Training' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeTraining
+      summary: Remove one record (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /apprentices:
+    get:
+      operationId: listApprentices
+      summary: Apprentices, students and young workers (administrators, BC75, ADR 0144).
+      description: >-
+        Latest start first, for the notes beside the plan. While the company choice apprentices is off,
+        enabled is false and the list is empty.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/Apprentice' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addApprentice
+      summary: Record one apprentice or young worker (administrators).
+      description: >-
+        A school, results, a parent and an allowance have no field. An eighteenth birthday that has passed is
+        stored as null. 409 already-there when the worker has a record from that first day. The browser
+        chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused. 409
+        choice-off while the company choice apprentices is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ApprenticeFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Apprentice' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Apprentice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /apprentices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateApprentice
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ApprenticeFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Apprentice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeApprentice
+      summary: Remove one record (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:
     get:
       operationId: listVehicleLetters
@@ -10244,7 +10656,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -10308,6 +10720,11 @@ paths:
                 vehicleLetters: { type: boolean }
                 vehicleLetterDays: { type: integer, minimum: 30, maximum: 365 }
                 vehicleLetterYears: { type: integer, minimum: 1, maximum: 3 }
+                sickPayList: { type: boolean }
+                sickPayListYears: { type: integer, minimum: 1, maximum: 10 }
+                leaveBalance: { type: boolean }
+                trainingRecords: { type: boolean }
+                apprentices: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -14201,6 +14618,122 @@ components:
         declaredOn: { type: [string, 'null'], format: date, description: Only with declare. }
         insurerReference: { type: [string, 'null'], maxLength: 60 }
     AccidentAnswer: { type: string, enum: ['yes', 'no', unknown] }
+    SickPayClaimFields:
+      type: object
+      required: [workerId, firstDay, kind]
+      properties:
+        workerId: { type: string, format: uuid }
+        firstDay:
+          type: string
+          format: date
+          description: The first day on the certificate, or the one day without one; not after today.
+        kind: { type: string, enum: [certificate, specialist, one-day] }
+        sentOn: { type: [string, 'null'], format: date }
+        confirmedOn:
+          type: [string, 'null']
+          format: date
+          description: The day the compensation office said that it has the certificate; needs sentOn.
+        outcome: { type: [string, 'null'], enum: [refunded, refused, not-asked, null] }
+        outcomeOn:
+          type: [string, 'null']
+          format: date
+          description: Required with an outcome, and only then.
+    LeaveAllowanceFields:
+      type: object
+      required: [workerId, year, halfDays]
+      properties:
+        workerId: { type: string, format: uuid }
+        year: { type: integer, minimum: 2020, maximum: 2100 }
+        halfDays:
+          { type: integer, minimum: 0, maximum: 120, description: The year's days, in halves. }
+        correctionHalfDays:
+          type: integer
+          minimum: -120
+          maximum: 120
+          description: In halves; taken outside Flie (positive) or counted too many (negative). 0 when left out.
+    TrainingFields:
+      type: object
+      required: [title, kind, formal, startsOn, endsOn]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        provider: { type: [string, 'null'], maxLength: 80 }
+        kind:
+          type: string
+          enum: [in-company, weekday, winter, saturday, evening, other]
+          description: The refund scheme as Constructiv names it; other has none.
+        formal: { type: boolean }
+        startsOn: { type: string, format: date }
+        endsOn: { type: string, format: date }
+        plannedPeople: { type: [integer, 'null'], minimum: 1, maximum: 500 }
+        planSentOn: { type: [string, 'null'], format: date }
+        planApprovedOn: { type: [string, 'null'], format: date }
+        proof:
+          type: [string, 'null']
+          maxLength: 120
+          description: Where the proof of attendance is kept.
+        askedOn: { type: [string, 'null'], format: date }
+        outcome: { type: [string, 'null'], enum: [received, refused, null] }
+        outcomeOn: { type: [string, 'null'], format: date }
+        attendance:
+          type: array
+          maxItems: 500
+          items:
+            type: object
+            required: [workerId, date, minutes]
+            properties:
+              workerId: { type: string, format: uuid }
+              date: { type: string, format: date }
+              minutes: { type: integer, minimum: 15, maximum: 720 }
+    ApprenticeFields:
+      type: object
+      required: [workerId, kind, startsOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        mentorWorkerId: { type: [string, 'null'], format: uuid }
+        kind: { type: string, enum: [alternating, student, young-worker] }
+        startsOn: { type: string, format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        schoolDays:
+          type: array
+          maxItems: 6
+          description: Weekdays at school; Monday is 1.
+          items: { type: integer, minimum: 1, maximum: 6 }
+        adultOn:
+          type: [string, 'null']
+          format: date
+          description: The eighteenth birthday, kept only while it is ahead.
+    SickPayClaim:
+      allOf:
+        - $ref: '#/components/schemas/SickPayClaimFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    LeaveAllowance:
+      allOf:
+        - $ref: '#/components/schemas/LeaveAllowanceFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    Training:
+      allOf:
+        - $ref: '#/components/schemas/TrainingFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    Apprentice:
+      allOf:
+        - $ref: '#/components/schemas/ApprenticeFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     VehicleLetterFields:
       type: object
       description: The offence, speed, place, amount and payment have no field.
@@ -15181,6 +15714,11 @@ components:
           vehicleLetters,
           vehicleLetterDays,
           vehicleLetterYears,
+          sickPayList,
+          sickPayListYears,
+          leaveBalance,
+          trainingRecords,
+          apprentices,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -15353,6 +15891,23 @@ components:
           minimum: 1
           maximum: 3
           description: Years after the facts a letter is kept; 3 by default.
+        sickPayList:
+          type: boolean
+          description: Whether certificates sent and refunds received are kept per worker (ADR 0141); off by default.
+        sickPayListYears:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Years a line of that list is kept, also while it is off; 2 by default.
+        leaveBalance:
+          type: boolean
+          description: Whether each worker's yearly holiday days are typed (BC71); off by default.
+        trainingRecords:
+          type: boolean
+          description: Whether trainings and Constructiv's refunds are recorded (BC74); off by default.
+        apprentices:
+          type: boolean
+          description: Whether apprentices and young workers are recorded (BC75); off by default.
         weatherListActivity:
           type: [string, 'null']
           enum: ['yes', 'no', null]
@@ -15527,6 +16082,10 @@ components:
               installerNotices,
               neighbourPhotos,
               vehicleLetters,
+              sickPayList,
+              leaveBalance,
+              trainingRecords,
+              apprentices,
               weatherList,
               limosaSeen,
               chainCheck,
@@ -15589,6 +16148,10 @@ components:
             accidentLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             neighbourPhotos: { $ref: '#/components/schemas/CompanyChoiceChange' }
             vehicleLetters: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            sickPayList: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            leaveBalance: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            trainingRecords: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            apprentices: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:

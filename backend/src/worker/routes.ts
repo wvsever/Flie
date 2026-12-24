@@ -146,6 +146,23 @@ export type RouteId =
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
+  | 'sickPayClaims.list'
+  | 'sickPayClaims.due'
+  | 'sickPayClaims.add'
+  | 'sickPayClaim.update'
+  | 'sickPayClaim.remove'
+  | 'leaveYear.get'
+  | 'leaveAllowances.add'
+  | 'leaveAllowance.update'
+  | 'leaveAllowance.remove'
+  | 'trainings.list'
+  | 'trainings.add'
+  | 'training.update'
+  | 'training.remove'
+  | 'apprentices.list'
+  | 'apprentices.add'
+  | 'apprentice.update'
+  | 'apprentice.remove'
   | 'vehicleLetters.list'
   | 'vehicleLetters.due'
   | 'vehicleLetters.add'
@@ -775,6 +792,33 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'accessNotice.update', DELETE: 'accessNotice.remove' },
   },
   // Letters about a vehicle's traffic fines, a company choice (BC60, ADR 0128): alleged offences.
+  {
+    path: '/sick-pay-claims',
+    methods: { GET: 'sickPayClaims.list', POST: 'sickPayClaims.add' },
+  },
+  { path: '/sick-pay-claims/due', methods: { GET: 'sickPayClaims.due' } },
+  {
+    path: '/sick-pay-claims/:id',
+    methods: { PUT: 'sickPayClaim.update', DELETE: 'sickPayClaim.remove' },
+  },
+  {
+    path: '/leave-allowances',
+    methods: { GET: 'leaveYear.get', POST: 'leaveAllowances.add' },
+  },
+  {
+    path: '/leave-allowances/:id',
+    methods: { PUT: 'leaveAllowance.update', DELETE: 'leaveAllowance.remove' },
+  },
+  { path: '/trainings', methods: { GET: 'trainings.list', POST: 'trainings.add' } },
+  {
+    path: '/trainings/:id',
+    methods: { PUT: 'training.update', DELETE: 'training.remove' },
+  },
+  { path: '/apprentices', methods: { GET: 'apprentices.list', POST: 'apprentices.add' } },
+  {
+    path: '/apprentices/:id',
+    methods: { PUT: 'apprentice.update', DELETE: 'apprentice.remove' },
+  },
   { path: '/vehicle-letters', methods: { GET: 'vehicleLetters.list', POST: 'vehicleLetters.add' } },
   { path: '/vehicle-letters/due', methods: { GET: 'vehicleLetters.due' } },
   {

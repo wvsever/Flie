@@ -21,6 +21,7 @@ export const PRIVACY_KINDS = [
   'pay-records',
   'safety',
   'accidents',
+  'sick-pay',
   'dossier',
   'attendance',
   'customers',
@@ -109,6 +110,11 @@ export const PRIVACY_CHOICES = {
   regionalFinds: false,
   regionalEnergyPapers: false,
   chainCheck: false,
+  sickPayList: true,
+  sickPayListYears: true,
+  leaveBalance: true,
+  trainingRecords: true,
+  apprentices: true,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 
 export type SettingValue = boolean | number | string | null;

@@ -257,6 +257,7 @@ export async function sweepOldRecords(
     withholdingCheckYears: choices.withholdingYears,
     counterpartyPaymentYears: choices.paymentYears,
     accidentYears: choices.accidentYears,
+    sickPayListYears: choices.sickPayListYears,
     installedDeviceYears: choices.installerNoticeYears,
     privacyLogYears: choices.privacyLogYears,
   };
@@ -264,6 +265,7 @@ export async function sweepOldRecords(
     withholdingCheckYears,
     counterpartyPaymentYears,
     accidentYears,
+    sickPayListYears,
     installedDeviceYears,
     privacyLogYears,
   } = choiceYears;
@@ -380,9 +382,11 @@ export async function sweepOldRecords(
     LENDING_NOTES_PER_SWEEP,
   );
   // Accidents before 1 January of the year the company's years go back to: health data always has
-  // a period, also while the log is switched off (BC37, ADR 0112).
-  const accidentLog = await deps.retention.deleteOldAccidents(
+  // a period, also while the log is switched off (BC37, ADR 0112). The sick-pay list likewise, by
+  // the first day of each line (ADR 0141).
+  const { accidentLog, sickPayClaims } = await deps.retention.deleteOldHealthRecords(
     checkCutoffDay(today, accidentYears),
+    checkCutoffDay(today, sickPayListYears),
     ACCIDENTS_PER_SWEEP,
   );
   // Closed privacy requests and incidents, by the day they were closed (BC63, ADR 0119).
@@ -402,6 +406,7 @@ export async function sweepOldRecords(
       supplierInvoices.invoices === 0 &&
       lendingNotes.notes === 0 &&
       accidentLog.accidents === 0 &&
+      sickPayClaims.claims === 0 &&
       privacyLog.entries === 0 &&
       installedDevices.devices === 0
     )
@@ -419,6 +424,7 @@ export async function sweepOldRecords(
       supplierInvoices,
       lendingNotes,
       accidentLog,
+      sickPayClaims,
       privacyLog,
       installedDevices,
       years: {
@@ -482,6 +488,7 @@ export async function sweepOldRecords(
     supplierInvoices,
     lendingNotes,
     accidentLog,
+    sickPayClaims,
     privacyLog,
     installedDevices,
     years: {
