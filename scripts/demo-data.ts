@@ -2152,7 +2152,8 @@ async function vehicles(): Promise<number> {
  * diesel cars and vans below Euro 6 out. Its name and source say it is made up: the demo claims
  * nothing about a real city. The zone follows the Flemish table for estimates and its rule holds
  * an invented number of day passes per year. Van 1's driver works there, so the Plan page warns;
- * the first of those days is kept with a reason and the second has a day pass.
+ * the first of those days is kept with a reason, the second has a day pass, and the third has a
+ * derogation for that day only.
  */
 async function lowEmissionZone(): Promise<number> {
   const zone = await api<{ id: string }>('admin', 'POST', '/low-emission-zones', {
@@ -2185,15 +2186,15 @@ async function lowEmissionZone(): Promise<number> {
     'GET',
     `/plan?from=${today}&to=${addDays(today, 13)}`,
   );
-  const [day, second] = [
+  const [day, second, third] = [
     ...new Set(
       planned.shifts
         .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
         .map((shift) => shift.date),
     ),
   ].sort();
-  if (day === undefined || second === undefined)
-    throw new Error('Dries has fewer than two days in Brugge in the next two weeks.');
+  if (day === undefined || second === undefined || third === undefined)
+    throw new Error('Dries has fewer than three days in Brugge in the next two weeks.');
   await api('admin', 'POST', '/low-emission-exceptions', {
     id: randomUUID(),
     vehicleId: van.id,
@@ -2209,6 +2210,15 @@ async function lowEmissionZone(): Promise<number> {
     zoneId: zone.id,
     date: second,
     reference: text.zone.passReference,
+  });
+  // A derogation the invented authority granted for the third day; Flie only records it.
+  await api('admin', 'POST', '/low-emission-derogations', {
+    id: randomUUID(),
+    vehicleId: van.id,
+    zoneId: zone.id,
+    firstDay: third,
+    lastDay: third,
+    reference: text.zone.derogationReference,
   });
   return 1;
 }

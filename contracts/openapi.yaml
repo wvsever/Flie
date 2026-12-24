@@ -5899,6 +5899,111 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-derogations:
+    get:
+      operationId: listLowEmissionDerogations
+      summary: Low-emission derogations and permits not withdrawn that cover a day in a period of at most 731 days (administrators).
+      parameters:
+        - {
+            name: from,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [derogations]
+                properties:
+                  derogations:
+                    { type: array, items: { $ref: '#/components/schemas/LowEmissionDerogation' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordLowEmissionDerogation
+      summary: Record a derogation or individual permit the authority granted for a vehicle in a zone (administrators).
+      description: >-
+        The days are the first and last one on the decision. Flie does not confirm it and never shows the vehicle as
+        allowed. An archived zone is 409 zone-archived. The client chooses the id: the same request again answers 200,
+        the same id with other content 409 mutation-reused, and the same request for one withdrawn since 409 withdrawn.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, zoneId, firstDay, lastDay]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                zoneId: { type: string, format: uuid }
+                firstDay: { $ref: '#/components/schemas/LocalDate' }
+                lastDay: { $ref: '#/components/schemas/LocalDate' }
+                reference: { type: [string, 'null'], maxLength: 100 }
+      responses:
+        '200':
+          description: A replay of a stored derogation.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [derogation, replayed]
+                properties:
+                  derogation: { $ref: '#/components/schemas/LowEmissionDerogation' }
+                  replayed: { type: boolean }
+        '201':
+          description: Recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [derogation, replayed]
+                properties:
+                  derogation: { $ref: '#/components/schemas/LowEmissionDerogation' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-derogations/{id}:
+    patch:
+      operationId: withdrawLowEmissionDerogation
+      summary: Withdraw a derogation recorded by mistake, with an optional reason (administrators).
+      description: >-
+        It stays for the audit trail but no longer answers a warning. The same request again answers 200 with the stored
+        derogation; another reason after the withdrawal is 409 withdrawn. An unknown id is 404.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [withdrawn]
+              properties:
+                withdrawn: { type: boolean, enum: [true] }
+                reason: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: Withdrawn, or a replay of the withdrawal.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LowEmissionDerogation' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/vehicles:
     get:
       operationId: getMyVehicles
@@ -23108,6 +23213,20 @@ components:
         vehicleId: { type: string, format: uuid }
         zoneId: { type: string, format: uuid }
         date: { $ref: '#/components/schemas/LocalDate' }
+        reference: { type: [string, 'null'], maxLength: 100 }
+        recordedAt: { type: string, format: date-time }
+        withdrawnAt: { type: [string, 'null'], format: date-time }
+        withdrawalReason: { type: [string, 'null'], maxLength: 200 }
+    LowEmissionDerogation:
+      type: object
+      description: A derogation or individual permit the authority granted, as recorded; Flie does not confirm it.
+      required: [id, vehicleId, zoneId, firstDay, lastDay, reference, recordedAt]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        zoneId: { type: string, format: uuid }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
+        lastDay: { $ref: '#/components/schemas/LocalDate' }
         reference: { type: [string, 'null'], maxLength: 100 }
         recordedAt: { type: string, format: date-time }
         withdrawnAt: { type: [string, 'null'], format: date-time }

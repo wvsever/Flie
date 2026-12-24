@@ -136,3 +136,14 @@ An AI reading of the saved copies `eu-regulation-582-2011` (Dutch consolidation 
 - **For the vehicle form (proposed, not built).** The hint beside the Euro field can cite Annex VIII of Regulation 2020/683, field 47, and say: a van shows Euro 6 with a two-letter code, a lorry Euro VI with one letter. If the owner wants heavy steps in the Euro fact, record them as letters (Euro VI A to E) and show "Brussels calls D and E Euro VId and VIe" as the mapping's assumption, not as law. Adding Euro 6e and 6e-bis to `EURO_STANDARDS` stays the owner's choice; treating them as at least 6d for a zone is an ordering assumption no zone text states.
 - **Still unknown.** Where the Belgian registration certificate shows the standard; a readable Brussels annex; end-of-series derogations.
 
+## Implementation note: derogations and permits, 24 December 2026
+
+This builds the part *Derogations and individual permits as records* of the amendment of 5 December 2026, which the owner accepted. Migration `0214` adds `low_emission_derogations`: vehicle, zone, first and last day as written on the decision, an optional reference of at most 100 characters, and who recorded it when.
+
+- **Where.** On the Plan page, beside *Record a day pass*. The first day is filled in with the day of the warning; the last day is left empty, because only the decision gives it.
+- **What it answers.** The warning for that vehicle in that zone, on each day from the first to the last. The page then shows the derogation with its days, and still says that the rule does not allow the vehicle. After the last day it warns again.
+- **No longest period.** Regions and municipalities set their own, so Flie checks only that the last day is not before the first.
+- **A mistake** is withdrawn as a day pass is: the record stays, no longer answers the warning, and the withdrawal is audited by identifiers only.
+- **Retention.** Deleted in the ended-record sweep once the last day is before the cutoff. A vehicle stays while a derogation refers to it.
+
+**Not built:** the N2 mass split, mobile cranes with a criterion of their own, hybrids by their CO₂, more Euro steps, and a reminder before a derogation ends. No lawyer checked the regional rules this rests on.

@@ -1824,6 +1824,25 @@ const SITE_HANDLERS = {
   'lowEmissionDayPass.withdraw': siteMutation((c, b) =>
     zones.withdrawDayPass(zoneDeps(c), c.actor, id(c), b),
   ),
+  'lowEmissionDerogations.list': siteRead(
+    (c) =>
+      zones.listDerogations(
+        zoneDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => ({ derogations: list }),
+  ),
+  'lowEmissionDerogations.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await zones.recordDerogation(zoneDeps(c), c.actor, body);
+      // A replay answers 200 with the stored derogation, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'lowEmissionDerogation.withdraw': siteMutation((c, b) =>
+    zones.withdrawDerogation(zoneDeps(c), c.actor, id(c), b),
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Low-emission zones (BC21, ADR 0035). */

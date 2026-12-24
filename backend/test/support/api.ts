@@ -125,6 +125,7 @@ export async function resetDatabase(): Promise<void> {
       'project_energy_files',
       'worker_safety_profiles',
       'low_emission_day_passes',
+      'low_emission_derogations',
       'low_emission_exceptions',
       'low_emission_zone_rules',
       'low_emission_zone_sites',

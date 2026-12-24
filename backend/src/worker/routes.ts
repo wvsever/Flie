@@ -438,6 +438,9 @@ export type RouteId =
   | 'lowEmissionDayPasses.list'
   | 'lowEmissionDayPasses.create'
   | 'lowEmissionDayPass.withdraw'
+  | 'lowEmissionDerogations.list'
+  | 'lowEmissionDerogations.create'
+  | 'lowEmissionDerogation.withdraw'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
@@ -1485,6 +1488,14 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   // A pass recorded by mistake is withdrawn, never deleted (ADR 0035 note of 5 December 2026).
   { path: '/low-emission-day-passes/:id', methods: { PATCH: 'lowEmissionDayPass.withdraw' } },
+  {
+    path: '/low-emission-derogations',
+    methods: { GET: 'lowEmissionDerogations.list', POST: 'lowEmissionDerogations.create' },
+  },
+  {
+    path: '/low-emission-derogations/:id',
+    methods: { PATCH: 'lowEmissionDerogation.withdraw' },
+  },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },

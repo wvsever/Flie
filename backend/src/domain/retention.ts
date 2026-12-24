@@ -213,6 +213,7 @@ export const AUDIT_RECORD_TYPES = [
   'low-emission-zone',
   'low-emission-exception',
   'low-emission-day-pass',
+  'low-emission-derogation',
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
   // Site diary entries (BC7, ADR 0051): their events go with the entry under plan retention.

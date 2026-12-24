@@ -71,6 +71,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'low-emission-zone': 'SELECT 1 FROM low_emission_zones r WHERE r.id = a.resource_id',
   'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
   'low-emission-day-pass': 'SELECT 1 FROM low_emission_day_passes r WHERE r.id = a.resource_id',
+  'low-emission-derogation': 'SELECT 1 FROM low_emission_derogations r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'site-diary': 'SELECT 1 FROM site_diary_entries r WHERE r.id = a.resource_id',
   'weather-stop': 'SELECT 1 FROM weather_stops r WHERE r.id = a.resource_id',
@@ -330,6 +331,11 @@ const ENDED_DELETES: readonly EndedDelete[] = [
   {
     sql: `DELETE FROM low_emission_day_passes WHERE id IN (
      SELECT id FROM low_emission_day_passes WHERE day < ?1 ORDER BY day LIMIT ?3 * 5)`,
+  },
+  // Derogations and permits whose last day lies before the cutoff day (migration 0214).
+  {
+    sql: `DELETE FROM low_emission_derogations WHERE id IN (
+     SELECT id FROM low_emission_derogations WHERE last_day < ?1 ORDER BY last_day LIMIT ?3 * 5)`,
   },
   {
     count: 'assignments',
@@ -876,6 +882,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_derogations t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
@@ -888,6 +895,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_derogations t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_papers t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,

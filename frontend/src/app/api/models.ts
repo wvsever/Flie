@@ -1056,6 +1056,17 @@ export interface ZoneException {
   readonly recordedAt: string;
 }
 
+/** A derogation or permit the authority granted for a vehicle in a zone; Flie does not confirm it. */
+export interface Derogation {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly zoneId: string;
+  readonly firstDay: string;
+  readonly lastDay: string;
+  readonly reference: string | null;
+  readonly recordedAt: string;
+}
+
 /** A day pass the company bought for a vehicle in a zone; Flie does not confirm it. */
 export interface DayPass {
   readonly id: string;

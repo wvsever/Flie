@@ -7,6 +7,7 @@
  */
 import type {
   DayPass,
+  Derogation,
   EmissionFacts,
   EuroStandard,
   Fuel,
@@ -293,6 +294,8 @@ export interface ZoneCheck {
   readonly kept: ZoneException | null;
   /** A day pass recorded for this vehicle, zone and day, for a warning; null otherwise. */
   readonly dayPass: DayPass | null;
+  /** A derogation or permit that covers this day, the one that lasts longest; null otherwise. */
+  readonly derogation: Derogation | null;
   /**
    * For a warning: the passes recorded for this vehicle in this zone in that calendar year, and
    * the number per year the version in force holds, null when it holds none (unknown).
@@ -318,6 +321,7 @@ const holds = (
  * vehicle at that site on that day: allowed, not allowed or unknown. A kept exception counts only
  * for the rule version it answered, so a newer version warns again. A recorded day pass answers a
  * warning for its vehicle, zone and day, and is counted per calendar year; a withdrawn pass does neither.
+ * A derogation or permit answers a warning on each day from its first to its last.
  * Sorted by day, site and vehicle.
  */
 export function planChecks(
@@ -326,6 +330,7 @@ export function planChecks(
   zones: readonly LowEmissionZone[],
   exceptions: readonly ZoneException[],
   dayPasses: readonly DayPass[] = [],
+  derogations: readonly Derogation[] = [],
 ): ZoneCheck[] {
   const zoneOfSite = new Map<string, LowEmissionZone>();
   for (const zone of zones) for (const site of zone.worksiteIds) zoneOfSite.set(site, zone);
@@ -383,6 +388,18 @@ export function planChecks(
         outcome,
         kept,
         dayPass: passes.find((pass) => pass.date === shift.date) ?? null,
+        derogation:
+          warned === null
+            ? null
+            : (derogations
+                .filter(
+                  (d) =>
+                    d.vehicleId === vehicle.id &&
+                    d.zoneId === zone.id &&
+                    d.firstDay <= shift.date &&
+                    d.lastDay >= shift.date,
+                )
+                .sort((a, b) => b.lastDay.localeCompare(a.lastDay))[0] ?? null),
         passes:
           warned === null
             ? null
