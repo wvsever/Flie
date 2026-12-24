@@ -21,7 +21,7 @@ import type { LogPage } from './site-log-rules';
       <a class="back-link" routerLink="/">← {{ i18n.t('groundWorks.back') }}</a>
     }
     <header class="page-header">
-      <h1>{{ i18n.t(title()) }}</h1>
+      <h1>{{ i18n.t(heading()) }}</h1>
       @if (page(); as page) {
         <p class="muted">{{ page.siteLabel }} · {{ page.address || '—' }}</p>
       }
@@ -54,7 +54,8 @@ export class SiteLogHead {
   protected readonly outbox = inject(Outbox);
   /** Null on a page that opens from Today. */
   readonly siteId = input.required<string | null>();
-  readonly title = input.required<MessageKey>();
+  /** Not called `title`: the browser would show the key as a tooltip. */
+  readonly heading = input.required<MessageKey>();
   readonly hint = input.required<MessageKey>();
   readonly page = input.required<LogPage | null>();
   readonly run = input.required<PageRun>();

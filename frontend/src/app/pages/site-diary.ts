@@ -501,7 +501,7 @@ export class SiteDiary implements OnInit, OnDestroy {
   private async reconnected(attempts: number): Promise<void> {
     const outcome = this.unsent().length > 0 ? await this.outbox.sync() : 'idle';
     if (this.changed()) await this.keepTyping();
-    else if (!this.busy()) await this.load();
+    else if (!this.busy()) await this.load(true);
     if ((outcome !== 'offline' && !this.offline()) || attempts === 0) return;
     clearTimeout(this.retryTimer);
     this.retryTimer = setTimeout(() => void this.reconnected(attempts - 1), (4 - attempts) * 3000);
@@ -546,9 +546,12 @@ export class SiteDiary implements OnInit, OnDestroy {
     void this.load();
   }
 
-  private async load(): Promise<void> {
+  /** `again`: the same day in the background, which must not take away what is typed meanwhile. */
+  private async load(again = false): Promise<void> {
     const site = this.id();
     const day = this.day();
+    // Another day's form goes at once, so nobody types in it while the new day is read.
+    if (this.diary()?.date !== day) this.diary.set(null);
     this.busy.set(true);
     this.error.set(null);
     this.saved.set(false);
@@ -579,6 +582,7 @@ export class SiteDiary implements OnInit, OnDestroy {
           );
       if (this.day() !== day) return;
       this.offline.set(false);
+      if (again && this.changed()) return await this.keepTyping();
       this.showDay(diary);
       await this.keep(diary);
       this.deliveries.set(
@@ -598,6 +602,7 @@ export class SiteDiary implements OnInit, OnDestroy {
       if (this.day() !== day) return;
       this.summary.set(null);
       if (error instanceof ApiError && error.status === 0) {
+        if (again && this.changed()) return;
         await this.showKept(day);
         return;
       }

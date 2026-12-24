@@ -57,7 +57,7 @@ const DAYS = [
   template: `
     <div class="page">
       <flie-site-log-head
-        title="pumping.title"
+        heading="pumping.title"
         hint="pumping.hint"
         [siteId]="id()"
         [page]="data()"

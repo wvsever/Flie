@@ -55,7 +55,7 @@ type Draft = Readonly<typeof EMPTY>;
   template: `
     <div class="page">
       <flie-site-log-head
-        title="serviceJob.title"
+        heading="serviceJob.title"
         hint="serviceJob.hint"
         offText="serviceJob.off"
         [siteId]="null"
