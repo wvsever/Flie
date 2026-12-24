@@ -29,3 +29,11 @@ Keeping the notices has no purpose for the project, so the GDPR's data minimisat
 The excerpts have new hashes, so their passage IDs and the research packages built on them changed; the research snapshot was regenerated and later batch ordinals shifted. Package IDs of other sources did not change. Research results pages keep their history and say which packages were superseded. The registers' statement that the whole table of contents of the edition was read stays true for the edition identified by its original hash and address.
 
 Rejected: keeping whole editions (no purpose for most pages); encrypted notices in the repository (still personal data, permanent, no key holder); blacking out lines inside kept pages (unreliable in PDF and unnecessary when whole pages can be left out).
+
+## Amendment: edited reference text (24 December 2026)
+
+On the owner's instruction, the repository also holds one edited text of the Gazette of 28 March 2007 (pages 16975 to 17116) in [docs/reference-texts](../reference-texts/README.md). The decision above is otherwise unchanged:
+
+- The archive keeps only the 12 pages the project needs, as `limosa-royal-decree-2007-03-20-gazette-extract`. The edited text is not an archived source, is not in the legal source index and cannot support a proposition.
+- Names, private addresses, contact details and national register numbers are left out, and notices about persons are removed as a whole. Agents read all 142 pages for remaining personal data before the first push. The automatic check of point 4 does not read this file.
+- The complete download was a CI artifact. It was deleted on the owner's instruction.

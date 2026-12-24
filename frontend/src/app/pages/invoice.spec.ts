@@ -374,6 +374,30 @@ describe('invoice page', () => {
       'Kept in Flie as your invoice archive until',
     );
     expect(element.querySelector('[data-archive]')?.textContent).toContain('2033');
+    expect(element.querySelector('[data-vat-payback]')).toBeNull();
+  });
+
+  it('prints on a credit note that the customer pays back the VAT (BC10)', async () => {
+    const original = detail({ state: 'issued', number: '2026-0001', issuedOn: '2026-12-07' });
+    const { element } = await render({
+      ...original,
+      invoice: {
+        ...original.invoice,
+        kind: 'credit-note',
+        number: 'C2026-0001',
+        creditsInvoiceId: 'i0',
+      },
+      lines: original.lines.map((line) => ({
+        ...line,
+        kind: 'credit' as const,
+        quantityThousandths: -line.quantityThousandths,
+        netCents: -line.netCents,
+      })),
+      credited: original,
+    });
+    expect(element.querySelector('[data-vat-payback]')?.textContent).toContain(
+      'Btw terug te storten aan de Staat',
+    );
   });
 });
 
