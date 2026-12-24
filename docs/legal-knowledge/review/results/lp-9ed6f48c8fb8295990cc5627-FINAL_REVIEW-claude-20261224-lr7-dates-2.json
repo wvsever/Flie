@@ -1,0 +1,938 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9ed6f48c8fb8295990cc5627",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-2"
+  },
+  "baseCommit": "e77274e2426cf29f49879b9ecd2681e7b545ecfb",
+  "startedAt": "2026-12-24T00:13:13Z",
+  "completedAt": "2026-12-24T00:23:17Z",
+  "assigned": [
+    "lk-1a1f621d-3936-4d87-bfbd-9c18ed0e2049",
+    "lk-228eea22-b377-41e6-b6d4-39a5ade3e5bb",
+    "lk-24c097ce-f8f5-459b-89f9-4ef67ae4ddd2",
+    "lk-267d0d16-dedc-4950-9b47-60cf7e3e4257",
+    "lk-2e634006-dfbf-4305-a627-793dff04b422",
+    "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+    "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+    "lk-62bd095c-85dd-47b5-8420-9925fd0d1aea",
+    "lk-692207fa-08c8-4c5a-810c-3b04242065c2",
+    "lk-69882296-4808-4c03-b807-b7f99ead3b8d",
+    "lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1",
+    "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+    "lk-b1388be4-9947-404f-a859-d782b12fab45",
+    "lk-b142ce78-f8e2-4431-973e-53baa9fdfe83",
+    "lk-b3824891-1ad6-4824-9c25-b5c417771008",
+    "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+    "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+    "lk-cd745702-9340-4061-a658-1e3cbeecacec",
+    "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf",
+    "lk-f40eea4f-1ef9-44be-abd9-62dbf8e76da4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a1f621d-3936-4d87-bfbd-9c18ed0e2049",
+      "inputSha256": "c2754dcc3b297847a3e962d771a34e43e860d493ad5765fb35d6e344bab228ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 19 December 2025, transitional provisions (only the FPS Employment news page was read)",
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Footnote 7 confirms 1 January 2026. The FPS Employment news page says the measure applies to incapacities occurring from 1 January 2026, in line with the caution in the record. Not blind: the limitations text of the record mentions an earlier review or improvement.",
+      "attestation": {
+        "propositionSha256": "c2754dcc3b297847a3e962d771a34e43e860d493ad5765fb35d6e344bab228ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-228eea22-b377-41e6-b6d4-39a5ade3e5bb",
+      "inputSha256": "ba1de54df00291b95167e821120dacdbadd5720db8bb7685adf42cc87c37cf8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The \"first six months\" wording comes from arts. 18 and 19 of the Act of 26 December 2013. Art. 112 of that archived Act applies them only to contracts whose performance starts from 1 January 2014. The date is right, but the note and the record do not say that older contracts follow the earlier rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the six-month rule applies to contracts whose performance started on or after 1 January 2014 (Act of 26 December 2013, art. 112).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e7", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-354bc3dccc765e119321e06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b3837cb3dd4e79bc1fdbf9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df73f9204aecc11cc2c469bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa025020104bb5b9697c95c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e3fe1de06796c2fbc7a4c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bf5409d86120884f90aaa59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "See finding. Not blind: the limitations text of the record mentions an earlier review or improvement.",
+      "attestation": {
+        "propositionSha256": "ba1de54df00291b95167e821120dacdbadd5720db8bb7685adf42cc87c37cf8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-24c097ce-f8f5-459b-89f9-4ef67ae4ddd2",
+      "inputSha256": "8a71847439dce3d3be3c507d333217474002e26c9d3f4facc34efb2d9c5b79ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Article inserted with effect from 15 February 2018; no later marker. Not blind: the limitations text of the record mentions an earlier review or improvement.",
+      "attestation": {
+        "propositionSha256": "8a71847439dce3d3be3c507d333217474002e26c9d3f4facc34efb2d9c5b79ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-267d0d16-dedc-4950-9b47-60cf7e3e4257",
+      "inputSha256": "183d873281e3e4403d37ee1e519cf98de0d688615745958b1df9ffbc9dce2769",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd32149e6d41c206bf808a2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Article inserted from 29 April 2019; no later marker.",
+      "attestation": {
+        "propositionSha256": "183d873281e3e4403d37ee1e519cf98de0d688615745958b1df9ffbc9dce2769",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2e634006-dfbf-4305-a627-793dff04b422",
+      "inputSha256": "48383194e101f197f356694962b67fca685a634391745c471598f3d3b8675790",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Art. 40 replaced from 1 January 2014; no later marker.",
+      "attestation": {
+        "propositionSha256": "48383194e101f197f356694962b67fca685a634391745c471598f3d3b8675790",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+      "inputSha256": "c2f471c56a32fb14fe57e1b5ccb16287a93310e3e1d9226e105ca6b20f04344a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a5b95cc3e44127acf5126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Art. 32 carries no marker. Not blind: the limitations text of the record mentions an earlier review or improvement.",
+      "attestation": {
+        "propositionSha256": "c2f471c56a32fb14fe57e1b5ccb16287a93310e3e1d9226e105ca6b20f04344a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+      "inputSha256": "6a120eb9ef47e3a204c73f20ccffe1bc9fbac2c6821b3fa6fdc575ea47f69c0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1be18e32f2bae2305d5db04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Art. 41 replaced from 1 January 2014; no later marker. Not blind: the limitations text of the record mentions an earlier review or improvement.",
+      "attestation": {
+        "propositionSha256": "6a120eb9ef47e3a204c73f20ccffe1bc9fbac2c6821b3fa6fdc575ea47f69c0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-62bd095c-85dd-47b5-8420-9925fd0d1aea",
+      "inputSha256": "3bdd43362cacc2a2ee610599dc0c73f90b088f4f45f50ae92a754ac7f0ceff6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e03c260d8c67bd2376e3bd1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c14a7f48a2970b475137b222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Arts. 52 § 4 and 54 § 4 carry no marker; the later markers concern other paragraphs. Not blind: the limitations text of the record mentions an earlier review or improvement.",
+      "attestation": {
+        "propositionSha256": "3bdd43362cacc2a2ee610599dc0c73f90b088f4f45f50ae92a754ac7f0ceff6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-692207fa-08c8-4c5a-810c-3b04242065c2",
+      "inputSha256": "9ac5d710d3cc8ae28503a04c1d672debf3232e142936f2044646b331ed541c83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 November 1969, art. 17",
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "§ 7 from 1 January 2022 (footnote 4); § 3 is older. The date fits the latest exclusion stated. Not blind: the limitations text of the record mentions an earlier review or improvement.",
+      "attestation": {
+        "propositionSha256": "9ac5d710d3cc8ae28503a04c1d672debf3232e142936f2044646b331ed541c83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-69882296-4808-4c03-b807-b7f99ead3b8d",
+      "inputSha256": "d8ddb4ca164b316c6eee73e69f8e595d6e41b3106078f7b90d39fd49430d410a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8dc2df2af5f63adea9f49d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Article inserted from 1 January 2014; no later marker. Not blind: the limitations text of the record mentions an earlier review or improvement.",
+      "attestation": {
+        "propositionSha256": "d8ddb4ca164b316c6eee73e69f8e595d6e41b3106078f7b90d39fd49430d410a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1",
+      "inputSha256": "0a6dc54872e8db6ce8704f7b4ba976f209a174570f2ea140b9b69e2ce9a63b5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd32149e6d41c206bf808a2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbe667d63b9b5fd6590b23c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Article inserted from 20 November 2022; no later marker.",
+      "attestation": {
+        "propositionSha256": "0a6dc54872e8db6ce8704f7b4ba976f209a174570f2ea140b9b69e2ce9a63b5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+      "inputSha256": "323f69bcb6fac5a10342b49a6d3d1189bb6bee8869ac75105600c5947b883184",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 August 1963, art. 2, 5°",
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Exception on workers outside the 1963 decree from 1 March 2023 (art. 52 footnote 6, art. 70 footnote 3); counting rule from 25 July 2021.",
+      "attestation": {
+        "propositionSha256": "323f69bcb6fac5a10342b49a6d3d1189bb6bee8869ac75105600c5947b883184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b1388be4-9947-404f-a859-d782b12fab45",
+      "inputSha256": "756f935805da2389f68ccc4faadbf47ba1cd9f5cee577543f0472607df657561",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c15880ec25e279d52c8e44e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8408803fc5dd9e64775541e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ba37cc7b9cb002d54603b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Art. 44 last amended from 1 May 1995.",
+      "attestation": {
+        "propositionSha256": "756f935805da2389f68ccc4faadbf47ba1cd9f5cee577543f0472607df657561",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b142ce78-f8e2-4431-973e-53baa9fdfe83",
+      "inputSha256": "a3310b8a7e658a2425bd82242dd61b19732ef80fde000cb2bda903121bfc86c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48db36317e5d7756c02bcdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39beb5ef41a41f434b5ce2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e61844f8077ddb2905fab5e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 3 May 2007 and the current SWT rules",
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Arts. 37/5 and 37/11 inserted from 1 January 2014; no later marker. Whether later unemployment rules still leave room for SWT in such undertakings was not checked.",
+      "attestation": {
+        "propositionSha256": "a3310b8a7e658a2425bd82242dd61b19732ef80fde000cb2bda903121bfc86c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b3824891-1ad6-4824-9c25-b5c417771008",
+      "inputSha256": "d20795e7cb124f368ca126c0d70a816946e2fb8385b610fa7935b4980c659966",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Justel title block says arts. 3bis-3ter are amended with effect from a date still to be set by the Act of 15 January 2018, arts. 11 and 18. The record does not mention this pending change to art. 3ter. The present date and wording are right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation on the pending amendment of art. 3ter by the Act of 15 January 2018 (date not set).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0db8b87f75a395f4ba491d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd67086c57570ba91f50d38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e88dd1cc1efc333a5abf3ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "See finding.",
+      "attestation": {
+        "propositionSha256": "d20795e7cb124f368ca126c0d70a816946e2fb8385b610fa7935b4980c659966",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+      "inputSha256": "9c4342a90f02915641ed42a82c0e6353988d651d3f50efed02bb16eadee5ebf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date 2014-01-01 is right for the rule as stated (abolition of the waiting day), but the note is not. It says Justel shows no later amendment for the quoted parts of art. 52, while the archived article marks the 60% part as royal decree no. 465 of 1 October 1986 (1 November 1986) and paragraphs 2-4 as repealed from 1 January 2014. It also mixes articles of the Act of 26 December 2013 with art. 52 of the 1978 Act, and names arts. 60 and 110 for a chapter heading and a title block.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Explain that 1 January 2014 is the date on which art. 62 of the Act of 26 December 2013 abolished the waiting day, and that the seven days at 60% date from 1 November 1986.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b07e30b8233be9c6a62b4aab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39453a5761f30f3617bcca5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad9551d7c9561edf69b8a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-955b6564183c728412e0fa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c8d363a8c0105844ccae22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf99391c00c44c565054b5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47141779587a13949be5ac3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65d9b56f6dc2b2be00d7981b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e34955c0e9819572ebb8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ef8889d83f31b15ca96d75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "See finding.",
+      "attestation": {
+        "propositionSha256": "9c4342a90f02915641ed42a82c0e6353988d651d3f50efed02bb16eadee5ebf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+      "inputSha256": "4ca1ca9e8df687e142cf71197cbf7d0cf9a6cca2a9636787c81002583c47de00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-978a5b95cc3e44127acf5126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7f0f1e0981122290032a7cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13374d765bda058856fcebb7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 19 December 2025, transitional provisions",
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Complete art. 34 read in the archived HTML. The six-month period runs from 1 January 2026; the rest dates from 28 November 2022.",
+      "attestation": {
+        "propositionSha256": "4ca1ca9e8df687e142cf71197cbf7d0cf9a6cca2a9636787c81002583c47de00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cd745702-9340-4061-a658-1e3cbeecacec",
+      "inputSha256": "7ddb26dcc6b296e36137f9f2239fb803d86a94ef8a1c3af2ad6466d361b96a7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Article inserted with effect from 9 January 2017; no later marker.",
+      "attestation": {
+        "propositionSha256": "7ddb26dcc6b296e36137f9f2239fb803d86a94ef8a1c3af2ad6466d361b96a7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf",
+      "inputSha256": "586a0ba03d1023263e5c32487a69d5cbc5deda9ff3ff76f97d6c5b49d8539e97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9a819e40f529c201ac6f7242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-585a254d135010a63e42cefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f90bb5e16cc97e4971b681",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "§§ 3-4 from 1 January 2022; notification rules are older. The date fits the exceptions stated.",
+      "attestation": {
+        "propositionSha256": "586a0ba03d1023263e5c32487a69d5cbc5deda9ff3ff76f97d6c5b49d8539e97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f40eea4f-1ef9-44be-abd9-62dbf8e76da4",
+      "inputSha256": "f7192d8cb94401520a890d5b4286d16e02bce4ee08cc0dfe1f5b17b6ce055362",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e03c260d8c67bd2376e3bd1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c14a7f48a2970b475137b222",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Employment Contracts Act after 15 June 2026 (Justel refused the request)"
+      ],
+      "notes": "Only the name Fedris was changed, from 1 January 2017; the record names Fedris. The wage rule itself is older, as the note allows.",
+      "attestation": {
+        "propositionSha256": "f7192d8cb94401520a890d5b4286d16e02bce4ee08cc0dfe1f5b17b6ce055362",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs employment contracts of private construction employers; the rule applies where the stated facts occur.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run by the remote factory executor at e77274e2426cf29f49879b9ecd2681e7b545ecfb"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.0,
+      "detail": "run by the remote factory executor at e77274e2426cf29f49879b9ecd2681e7b545ecfb"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ]
+}

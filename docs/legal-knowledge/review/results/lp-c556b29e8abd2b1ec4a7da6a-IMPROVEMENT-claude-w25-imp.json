@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c556b29e8abd2b1ec4a7da6a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a8baa6d61782358c9633202355ac846f644d9b3a",
+  "startedAt": "2026-12-24T05:24:57Z",
+  "completedAt": "2026-12-24T05:34:10Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    },
+    {
+      "sourceId": "flemish-vlarema-amendment-decree-2026-06-05",
+      "sourceSha256": "4811ab94f18239c13799b4e1b6ec349e6e2fc6cc8f997afda1fdb15074fb8227"
+    }
+  ],
+  "assigned": [
+    "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+    "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+    "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+    "lk-fce8ee9a-2183-40f1-987d-baacb275bedd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+      "inputSha256": "d9f2bd45ed7a7b3cb7b89b6a2803855a39493c134ad3f5106b4a12ea5b4b61df",
+      "outputSha256": "94f0a839daa100f39f597fdacc2b1ceb39202b673fd2ba0733cde3ae3b33423f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title and actor describe subsection 5.5.3 only as 'the regime of a visual check at the producer'. By its heading (archived VLAREMA Inhoudstafel, inserted by BVR 2 July 2021 art. 64) subsection 5.5.3 governs collection at several producers in one round with one vehicle in which the waste becomes mixed; that criterion is not stated here (it belongs mainly in the dependency lk-fce8ee9a).",
+          "proposedCorrection": "Add to the actor or a limitation: subsection 5.5.3 applies to round collection from several producers with one vehicle in which their business residual waste becomes mixed (heading of onderafdeling 5.5.3).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified: the heading of onderafdeling 5.5.3 in the archived flemish-vlarema-2012 Inhoudstafel (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021) reads 'Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling bij meerdere afvalstoffenproducenten in één ronde met één voertuig gebeurt, waarbij het bedrijfsrestafval van die afvalstoffenproducenten in dat voertuig gemengd raakt'; headings are not indexed passages, so the heading is quoted in a limitation and not cited as evidence. The title and actor now describe subsection 5.5.3 by that heading instead of 'the regime of a visual check at the producer'; art. 5.5.3.7, 1°, itself speaks of the 'ophaalronde' (e3). The full scope rule is in the dependency lk-fce8ee9a.",
+          "resolutionEvidence": ["e3", "e8", "p-2a304bfa8860d8b819899652"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA section 5.5 and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: subsection 5.5.3 described by its heading in title and actor; limitation on the heading added."
+    },
+    {
+      "propositionId": "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+      "inputSha256": "838b70d736f5b7b5f4c603ce31e1b0f12574ac0193440dcf0df53b67cdfaf664",
+      "outputSha256": "cb461ed784ceb8f3720121c0828d43d3b04f122b2d7b00180fbb1e2639c98233",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.5.4 is labelled 'the regime without a check at the producer', yet art. 5.5.4.5 itself concerns sorting errors noticed during collection at the customer; by its heading subsection 5.5.4 governs collection individually per producer, without mixing of several producers' waste in one vehicle.",
+          "proposedCorrection": "Describe subsection 5.5.4 by its heading: collection individually per waste producer, without mixing of several producers' waste in one vehicle.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified: the heading of onderafdeling 5.5.4 in the archived flemish-vlarema-2012 Inhoudstafel (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021) reads 'Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling individueel per afvalstoffenproducent gebeurt, waarbij bedrijfsrestafval van meerdere afvalstoffenproducenten niet in één voertuig gemengd raakt'; headings are not indexed passages, so the heading is quoted in a limitation and not cited as evidence. The title and actor now describe subsection 5.5.4 by that heading instead of 'the regime without a check at the producer'; the refusal at the customer of art. 5.5.4.5 (e1) is unchanged.",
+          "resolutionEvidence": ["e1", "p-9c4125a6f86801415c79de18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA section 5.5 and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: subsection 5.5.4 described by its heading in title and actor; limitation on the heading added."
+    },
+    {
+      "propositionId": "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+      "inputSha256": "428e9c13b46c681fa13ccac57099fa1e8a56edc35e34e63167deddae4245d30d",
+      "outputSha256": "015e56b554c588cd2aeb574f4fd8f36b6b16f6742acaba511612ec1db03ab155",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record presents subsection 5.5.4 as a residual regime that applies 'where the waste is shown to fall under it', where it is unclear which subsection applies, to mixed-collection loads and to direct acceptance by a processor. It omits the primary scope rule: by its heading (archived VLAREMA Inhoudstafel, inserted by BVR 2 July 2021 art. 64, in force 27 August 2021) subsection 5.5.4 governs collection individually per waste producer, where the business residual waste of several producers is not mixed in one vehicle. That is the usual case for a construction site's own container, so the omission misstates when the tip-and-check duty applies.",
+          "proposedCorrection": "State in the title and conditions that subsection 5.5.4 applies to collection individually per waste producer without mixing of several producers' business residual waste in one vehicle (heading of onderafdeling 5.5.4); in addition, under art. 5.5.6.1, where there is no clarity about the art. 5.5.3.7 choice and exclusively to jointly incinerated loads collected in different ways; and under art. 5.5.5.1 to a processor accepting directly. Drop the label 'without a check at the producer' or explain it.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified: the heading of onderafdeling 5.5.4 in the archived flemish-vlarema-2012 Inhoudstafel (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021) reads 'Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling individueel per afvalstoffenproducent gebeurt, waarbij bedrijfsrestafval van meerdere afvalstoffenproducenten niet in één voertuig gemengd raakt'; headings are not indexed passages, so the heading is quoted in a limitation and not cited as evidence. Title, actor and condition 0 now state that primary scope first; the further cases of art. 5.5.6.1 (unclear acceptance choice under art. 5.5.3.7 for waste under 5.5.3, e13; loads collected in different ways, e14) and art. 5.5.5.1, first paragraph (processor accepting directly, e15) follow; the label 'regime without a check at the producer' is dropped.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-c6da8c91f95933fd5e8979b9",
+            "p-2bb47cb7147d59dea3836b96"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 5.5.4.2, second paragraph (register on an electronic medium in OVAM's standard format, compulsory for exchange) and the last sentence of art. 5.5.4.1 (check of the visible material of transparent or protruding bags) are not stated.",
+          "proposedCorrection": "Mention the electronic register in OVAM's standard format and the bag-visibility check, or list them as not restated in the limitations.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.5.4.2, second paragraph (e17, e18: register on an electronic medium, OVAM standard format on its website, template compulsory for the exchange) and the last sentence of art. 5.5.4.1 (e16: visible material of transparent or protruding bags checked without opening) are now stated in conditions 3 and 1.",
+          "resolutionEvidence": ["e16", "e17", "e18"]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.5.6.1 applies subsection 5.5.4 'als er geen duidelijkheid is' in the sentence about the acceptance choice under art. 5.5.3.7 for waste under subsection 5.5.3; the record (condition 0 and title) widens this to any lack of clarity about which subsection applies. The exact quote e13 is present, so the effect is limited.",
+          "proposedCorrection": "State that subsection 5.5.4 applies where waste falls under subsection 5.5.3 but the acceptance choice under art. 5.5.3.7 is not clear, as in lk-fce8ee9a and lk-c7425d13.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the binding text supports it. Art. 5.5.6.1 reads 'Als het afval valt onder de toepassing van onderafdeling 5.5.3, moet duidelijk zijn welke keuze gemaakt is voor de acceptatie, vermeld in artikel 5.5.3.7. Als er geen duidelijkheid is, gelden de regels, vermeld in onderafdeling 5.5.4.' (e13). Title and condition 0 now limit the fallback to waste under subsection 5.5.3 whose acceptance choice under art. 5.5.3.7 is not clear.",
+          "resolutionEvidence": ["e13", "p-c6da8c91f95933fd5e8979b9"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 5.5.4.2, second paragraph, requires the register to be kept on an electronic medium in OVAM's standard format, whose template is compulsory for exchange; not stated or listed as not restated.",
+          "proposedCorrection": "Add the electronic-medium and OVAM-template requirement of art. 5.5.4.2, second paragraph, or list it in the limitations as not restated.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The electronic medium and the compulsory OVAM template of art. 5.5.4.2, second paragraph, are now stated in condition 3 (e17, e18) and the title.",
+          "resolutionEvidence": ["e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7385820d021f903d5d89085b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA section 5.5 and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: primary scope of subsection 5.5.4 by its heading, art. 5.5.6.1 fallback narrowed to the art. 5.5.3.7 choice, bag-visibility rule and electronic standard-format register added."
+    },
+    {
+      "propositionId": "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+      "inputSha256": "7d5a353f4bc3d8df92a9b47d87cd76c838648a5c49b1a3d0ef6ab3386539f020",
+      "outputSha256": "f16370f615b8eeae2764df44eb7c8ea8151eb5e1c5fac3d4bcce459430133d56",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record says the rules apply 'where the collector ... applies the regime of a visual check at the producer' and 'only where the collector shows that the waste falls under subsection 5.5.3', which presents 5.5.3 as a regime the collector opts into. By its heading (archived VLAREMA Inhoudstafel, inserted by BVR 2 July 2021 art. 64, in force 27 August 2021) subsection 5.5.3 governs collection at several waste producers in one round with one vehicle in which their business residual waste becomes mixed; art. 5.5.6.1 only requires the collector to show which subsection applies and sends unclear cases to 5.5.4. The scope criterion that decides whether the check before loading applies is missing.",
+          "proposedCorrection": "State in the title and conditions that subsection 5.5.3 applies where business residual waste is collected at several waste producers in one round with one vehicle in which it becomes mixed (heading of onderafdeling 5.5.3), that the collector must show under art. 5.5.6.1 which subsection applies, and that without clarity about the art. 5.5.3.7 choice subsection 5.5.4 applies.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified: the heading of onderafdeling 5.5.3 in the archived flemish-vlarema-2012 Inhoudstafel (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021) reads 'Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling bij meerdere afvalstoffenproducenten in één ronde met één voertuig gebeurt, waarbij het bedrijfsrestafval van die afvalstoffenproducenten in dat voertuig gemengd raakt'; headings are not indexed passages, so the heading is quoted in a limitation and not cited as evidence. Title, actor and condition 0 now state that scope instead of a regime the collector applies; art. 5.5.6.1 only requires the collector to show which subsection applies (e15), sends an unclear acceptance choice under art. 5.5.3.7 to subsection 5.5.4 (e16), and its last sentence, now added (e17), applies exclusively subsection 5.5.4 to loads collected in different ways.",
+          "resolutionEvidence": ["e15", "e16", "e17", "p-c6da8c91f95933fd5e8979b9"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation points to lk-16b4eac0 for the ban on non-transparent bags, but that record is now a retained SPLIT original; the active successor for art. 5.3.13.2 is lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2.",
+          "proposedCorrection": "Refer to lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 for art. 5.3.13.2.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-16b4eac0 is SPLIT with successors lk-a9b31a1d and lk-825e1ab0; lk-a9b31a1d (ACTIVE) states art. 5.3.13.2. Limitation 2 now names lk-a9b31a1d as the record for the ban and lk-16b4eac0 only as its split original. The art. 5.3.13.2 reference in the binding text is e6.",
+          "resolutionEvidence": ["e6", "p-f74ac3fa10fe68fa7a898b7d"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f3] Art. 5.5.3.2 also requires the lid of a lidded container to be opened for the check and the visible material of transparent or protruding bags to be checked; art. 5.5.3.4, second paragraph, requires the register on an electronic medium in OVAM's standard format. These are not stated.",
+          "proposedCorrection": "Add the lid-opening and bag-visibility rules of art. 5.5.3.2 and the electronic standard-format register, or list them as not restated.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.5.3.2 lid opening (e18) and bag visibility (e19) are added to condition 1; art. 5.5.3.4, second paragraph, electronic medium and compulsory OVAM template (e20, e21) to condition 3 and the title.",
+          "resolutionEvidence": ["e18", "e19", "e20", "e21"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation points to lk-16b4eac0 for the ban on non-transparent bags, but that record is now SPLIT; the ACTIVE successor for art. 5.3.13.2 is lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2.",
+          "proposedCorrection": "Refer to lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 for the art. 5.3.13.2 ban.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (same as claude-w25-rev-a f2). Limitation 2 now refers to the active successor lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 for art. 5.3.13.2 (cited in e6).",
+          "resolutionEvidence": ["e6", "p-f74ac3fa10fe68fa7a898b7d"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 5.5.3.4, second paragraph, requires the register on an electronic medium in OVAM's standard format (template compulsory for exchange), and art. 5.5.3.2 requires a container lid to be opened for the check; neither is stated or listed as not restated.",
+          "proposedCorrection": "Add these two points or list them in the limitations as not restated.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The register on an electronic medium with the compulsory OVAM template (art. 5.5.3.4, second paragraph, e20, e21) and the opening of a container lid (art. 5.5.3.2, e18) are now stated in conditions 3 and 1.",
+          "resolutionEvidence": ["e18", "e20", "e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2066c36fb08e4da78d182688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56807515f260a3ab92c9b1ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA section 5.5 and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: scope of subsection 5.5.3 by its heading, last sentence of art. 5.5.6.1, lid-opening and bag-visibility rules, electronic standard-format register added; art. 5.3.13.2 reference now names the active successor lk-a9b31a1d."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9235 propositions, worktree at main a8baa6d61782 with the four corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9235 records, 3313 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-f6168156-3a03-43b8-9c0d-cd1cba28be5e and validate.history fr-3e611a59-784c-47b3-836a-3a4981c3b6fb",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main 02ea781060a1, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-c556b29e8abd2b1ec4a7da6a, fence 1497 (scope improvement:lp-f1c540818658907bb3980054), routed by improvement.plan fr-9036ede6-2d35-4ae8-b7a8-39f3282e05d4. Findings handled: FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; both MAJOR and all nine MINOR findings resolved, none dismissed. No split or merge. Scope criteria rest on the Inhoudstafel headings of onderafdelingen 5.5.3 and 5.5.4 of the archived consolidation, which are not indexed passages; they are quoted in limitations. The amending decree of 5 June 2026 contains no provision of section 5.5. No twin carries the same defect: the unassigned siblings lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0 and lk-197725ac-abff-45a3-8d64-b9f34c5b531d mention 'check at the producer' only in their historical LR5 split line. Typed edges to the SPLIT record lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d come only from its own successors lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 and lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d (SPLIT_FROM); lk-fce8ee9a named it only in limitation text, now corrected."
+}
