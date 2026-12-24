@@ -1,0 +1,107 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T08:29:06Z",
+  "executorCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "requestCommit": "a13578862c01b4ef53f060437e9a46116751b26f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 58362716438,
+   "processPeakRssBytes": 1440305152,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 58362716268,
+   "waitedChildCpuNanoseconds": 20640357000,
+   "waitedChildPeakRssBytes": 1440305152
+  },
+  "runAttempt": "1",
+  "runId": "51545090880",
+  "startedAt": "2026-12-24T08:27:08Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-35b31f0d-3da5-470b-8ef7-9d83cbf84dd1",
+ "requestSha256": "5c79fdbc28e4f848d668d78deb68ecfff0937f4d8f85db6116c009b15ba4f51d",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-24T12:29:03Z",
+   "fence": 1700,
+   "findingTargets": [
+    {
+     "assessmentIds": [
+      "qa-3eb72c26a139b2d0960bc640951443957bc08e1bfd3770052ea9d722c4ce38b5"
+     ],
+     "finding": {
+      "code": "GRAPH",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "explanation": "This record states the same rule as lk-5ecbc2c1-e122-4669-ac15-610ec208a24b: same actor (RSZ), same data, same three-year limit, same three starting points and the same commencement clause. This record quotes the inserting Act (art. 203 of the Act of 15 May 2024), the other one the inserted paragraph in the consolidated Act of 27 June 1969 (art. 30bis, § 7/1, passage p-932230bae82cddc3a1f7442d); the wording is identical. Two active records for one rule can drift apart. lk-5ecbc2c1-e122-4669-ac15-610ec208a24b should stay: it quotes the Act that carries the rule, quotes all three starting points in full and states that § 7/1 is future law, dated 1 January 2027 by the publisher.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Merge this record into lk-5ecbc2c1-e122-4669-ac15-610ec208a24b. Carry over the evidence from art. 203 of the Act of 15 May 2024 (e1 to e3, with the full sentence), because the kept record names art. 203 without quoting it.",
+      "resolution": "OPEN",
+      "rootCause": "OTHER",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+     "observationId": "lf-3559314e50680075b12c83f13eec3e3835eb40749558e401c8c9847df1ecd821",
+     "openSourceGaps": [
+      "Actual commencement instrument under Article 204 and current amended text",
+      "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20",
+      "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition.",
+      "Authentic Article 204 commencement instrument, if issued, and current amendment history.",
+      "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments",
+      "Authentic royal decree fixing chapter 12 commencement and later amendment chain",
+      "Complete semantic comparison against current proposition corpus",
+      "Complete semantic duplicate comparison across current corpus.",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate review",
+      "Corpus-wide semantic duplicate search beyond this package and the displayed context references",
+      "Corpus-wide semantic duplicate/overlap verification.",
+      "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified.",
+      "Exhaustive semantic overlap search not completed",
+      "Full corpus semantic comparison",
+      "Full semantic duplicate comparison",
+      "Potential art. 204 commencement instrument, if one exists.",
+      "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain.",
+      "Royal decree implementing article 204 commencement and current consolidated article 30bis",
+      "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established.",
+      "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments.",
+      "Semantic comparison and canonical selection not completed."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "28d9633dc39d3c7f137b716f4adb8a2dbf7668a66ab853931757fc32d1f0700a",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+     "originResultSha256": "eabfe640d5491d6541edfc9df5b63eef00b144df2ed4d7b4147ea8cb957993cf",
+     "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+     "subcodes": [
+      "DUPLICATE"
+     ]
+    }
+   ],
+   "findingTargetsSha256": "3ccf69ec1d5b4311433a2beaa9d17b83127363210a924509b490eb6d55296e27",
+   "members": [
+    {
+     "digest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+     "id": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e"
+    }
+   ],
+   "packageId": "lp-0dfb05717dc2b974856791a6",
+   "role": "IMPROVER",
+   "session": "claude-20261223-recopy1",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [],
+  "fence": 1700,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 3026
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
