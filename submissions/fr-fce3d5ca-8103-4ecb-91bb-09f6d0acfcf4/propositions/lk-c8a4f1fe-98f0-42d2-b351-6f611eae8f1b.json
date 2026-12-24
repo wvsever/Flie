@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-c8a4f1fe-98f0-42d2-b351-6f611eae8f1b",
+  "kind": "financial",
+  "title": "Materials Decree art. 46 § 1, first subparagraph, 1° (version from 1 January 2026): burning waste where the incineration is not covered by an environmental or operating permit carries an environmental levy of 150 euro per tonne x K (K = 4 for hazardous, 1 for non-hazardous waste), at least 250 euro, owed by the natural or legal person who burns the waste; the amounts are multiplied by 1.5 from 1 July 2015 and indexed yearly",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-2871af2cc932cda388f86c84",
+      "versionId": "1536886",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "1° voor het verbranden van afvalstoffen als de afvalverbranding niet gedekt is door een omgevings- of exploitatievergunning overeenkomstig de geldende wetgeving : 150 euro per ton x K waarbij:\nK = 4 voor gevaarlijke afvalstoffen;\nK = 1 voor niet-gevaarlijke afvalstoffen; Daarbij geldt een minimum van 250 euro."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-9f38f8f1cd0d22907f35b582",
+      "versionId": "1536886",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "In de gevallen vermeld in het eerste lid, 1° en 2°, is de heffingsplichtige de natuurlijke persoon of rechtspersoon die de afvalstoffen respectievelijk verbrandt, achterlaat of beheert."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-2af44d057ebd9712a89bf0ce",
+      "versionId": "1536886",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De bedragen van de milieuheffing, vermeld in paragraaf 1, eerste lid, 1° tot en met 19°, en paragraaf 2, eerste lid, worden vanaf 1 juli 2015 vermenigvuldigd met 1,5."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-c1c48b9c9c4e7c582f2c6b85",
+      "versionId": "1536886",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De bedragen van de milieuheffing, vermeld in paragraaf 1 en paragraaf 2, worden aangepast aan het indexcijfer van de consumptieprijzen met als basisindex het indexcijfer van de consumptieprijzen van december 2006, basis 1996."
+    }
+  ],
+  "actor": {
+    "text": "The natural or legal person who burns the waste.",
+    "evidenceIds": [
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "Owes the environmental levy for burning waste where the incineration is not covered by an environmental or operating permit.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The waste is burned and the incineration is not covered by an environmental or operating permit under the applicable legislation; the text does not limit this to burning in the open air.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The x 1.5 multiplier applies from 1 July 2015.",
+      "evidenceIds": [
+        "e3"
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "150 euro per tonne x K; K = 4 for hazardous waste, K = 1 for non-hazardous waste; minimum 250 euro.",
+      "evidenceIds": [
+        "e1"
+      ]
+    },
+    {
+      "text": "The amounts of § 1 are multiplied by 1.5 and adjusted to the consumer price index with December 2006 (base 1996) as base index.",
+      "evidenceIds": [
+        "e3",
+        "e4"
+      ]
+    }
+  ],
+  "limitations": [
+    "LR5 improvement 2026-12-15: carved out of lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad, which two blind Opus initial reviews (run-lr5-opus-w6-4a7d-a and -b, package lp-4a7da34aa2de597f181fbe70) found to join this levy (a tax consequence with its own liable person, in another instrument) with the VLAREM II art. 6.11.1 ban; that record keeps the ban. Quotations re-checked against the archived text.",
+    "Archived Codex Vlaanderen open-data consolidation of the Materials Decree of 23 December 2011 (flemish-materials-decree-2011); art. 46 is shown in its version from 1 January 2026 (version ID 1536886) with no end date. Whether that version is still in force on 15 December 2026 was not verified against the Official Gazette.",
+    "The amount payable in a given year (150 euro x K x 1.5, indexed under § 5 and rounded up to the cent) was not computed here and should be taken from OVAM, not computed by Flie; how the yearly indexation and the 1.5 multiplier combine is not worked out. § 3 (zero rates) and § 4 (activities not subject to the levy) were read; § 4, 3° exempts burning wood waste in a licensed installation with energy recovery, which is not the case of this record. Point 2° of the same paragraph (abandoned or unpermitted stored waste) is in lk-5a99d39e-dc01-438d-81f1-e5a066e10c2f.",
+    "Related rules, not stated here: the open-air burning ban of VLAREM II art. 6.11.1 (lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad) and the ban on abandoning or managing waste contrary to the Materials Decree (art. 12 § 1, lk-1dd0b4f8-6a69-4e02-8ac4-e18303ef1d0a). Collection, assessment and enforcement procedures for the levy were not read.",
+    "For Flie: no calculation or payment; at most a note in a toolbox briefing that burning site waste can cost a levy.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 46, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
