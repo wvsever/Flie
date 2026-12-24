@@ -40,6 +40,7 @@ const EVENT: PublicEvent = {
   answerBy: null,
   sentOn: null,
   figuresSentOn: null,
+  siteLabel: 'Harbour Lane (synthetic)',
   version: 4,
 };
 

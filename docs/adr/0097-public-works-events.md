@@ -41,4 +41,16 @@ A letter recorded as sent is what the office typed; Flie has no proof of sending
 
 ## Not built
 
-The entry by a supervisor on site, offline and with photos, as a company choice; reminders outside the page; the three working days in which the authority can refute an oral order.
+Photos with an event; reminders outside the page; the three working days in which the authority can refute an oral order.
+
+## Amendment: what a supervisor records on site (24 December 2026)
+
+Accepted by the agent on 24 December 2026, for a ticket the project owner accepted with this entry as a company choice.
+
+- **A company choice, off by default** (`publicSiteEvents`). While it is on, the page of a site whose project is a public works contract links to `/sites/:id/public-events`, for the site's supervisors and administrators. Workers see nothing.
+- **Through the phone's outbox.** The page opens and takes an entry without a signal once the phone has read it. The phone chooses the id, so an entry arrives once; a repeat is confirmed with what is stored, also after the office changed the event or switched the choice off.
+- **The supervisor adds only.** The office corrects and removes, and records the days it sent something. A sending day in the request is ignored.
+- **The event keeps its site** (`worksite_id`, migration 0229), not who recorded it; the audit event holds that. The office reads the site's name. The site reads only its own events, without the figures' day.
+- **The same periods as in the office**, worked out in the browser, also for an entry that still waits on the phone.
+
+An entry that stays on a phone without a signal reaches the office late, and the period runs on. The page shows that the entry still waits.

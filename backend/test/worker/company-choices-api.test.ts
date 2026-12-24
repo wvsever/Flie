@@ -105,6 +105,7 @@ const DEFAULTS = {
   signRoundYears: 5,
   pumpingLog: false,
   signalChecklist: false,
+  publicSiteEvents: false,
   recoveryYearJuly: false,
 };
 
@@ -178,6 +179,7 @@ describe('company choices (ADR 0045)', () => {
         signRounds: null,
         pumpingLog: null,
         signalChecklist: null,
+        publicSiteEvents: null,
         recoveryYear: null,
         wasteRegister: null,
       },
@@ -405,6 +407,7 @@ describe('company choices (ADR 0045)', () => {
         signRoundYears: 5,
         pumpingLog: 0,
         signalChecklist: 0,
+        publicSiteEvents: 0,
         recoveryYearJuly: 0,
       },
       {
@@ -505,6 +508,7 @@ describe('company choices (ADR 0045)', () => {
         signRoundYears: 5,
         pumpingLog: 0,
         signalChecklist: 0,
+        publicSiteEvents: 0,
         recoveryYearJuly: 0,
       },
     ]);

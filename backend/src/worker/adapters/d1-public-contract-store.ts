@@ -48,8 +48,13 @@ interface EventRow {
   answer_by: string | null;
   sent_on: string | null;
   figures_sent_on: string | null;
+  worksite_id: string | null;
+  site_label: string | null;
   version: number;
 }
+
+const EVENTS =
+  'SELECT e.*, w.label AS site_label FROM public_events e LEFT JOIN worksites w ON w.id = e.worksite_id';
 
 interface LineRow {
   claim_id: string;
@@ -104,6 +109,8 @@ const toEvent = (r: EventRow): PublicEvent => ({
   answerBy: r.answer_by,
   sentOn: r.sent_on,
   figuresSentOn: r.figures_sent_on,
+  worksiteId: r.worksite_id,
+  siteLabel: r.site_label,
   version: r.version,
 });
 
@@ -277,7 +284,7 @@ export class D1PublicContractStore implements PublicContractStore {
   async events(projectId: string): Promise<PublicEvent[]> {
     const rows = await this.db
       .prepare(
-        'SELECT * FROM public_events WHERE project_id = ? ORDER BY occurred_on DESC, occurred_at DESC, id LIMIT 200',
+        `${EVENTS} WHERE e.project_id = ? ORDER BY e.occurred_on DESC, e.occurred_at DESC, e.id LIMIT 200`,
       )
       .bind(projectId)
       .all<EventRow>();
@@ -285,10 +292,7 @@ export class D1PublicContractStore implements PublicContractStore {
   }
 
   async event(id: string): Promise<PublicEvent | null> {
-    const row = await this.db
-      .prepare('SELECT * FROM public_events WHERE id = ?')
-      .bind(id)
-      .first<EventRow>();
+    const row = await this.db.prepare(`${EVENTS} WHERE e.id = ?`).bind(id).first<EventRow>();
     return row === null ? null : toEvent(row);
   }
 
@@ -296,8 +300,9 @@ export class D1PublicContractStore implements PublicContractStore {
     const statement = this.db
       .prepare(
         `INSERT INTO public_events (id, project_id, kind, occurred_on, occurred_at, description,
-           effect, answer_by, sent_on, figures_sent_on, version, updated_at)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12
+           effect, answer_by, sent_on, figures_sent_on, version, updated_at,
+           worksite_id)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13
          WHERE EXISTS (SELECT 1 FROM public_contracts WHERE project_id = ?2)
            AND (?11 = 1 OR EXISTS (SELECT 1 FROM public_events WHERE id = ?1))
          ON CONFLICT (id) DO UPDATE SET kind = excluded.kind, occurred_on = excluded.occurred_on,
@@ -320,6 +325,7 @@ export class D1PublicContractStore implements PublicContractStore {
         value.figuresSentOn,
         value.version,
         at,
+        value.worksiteId,
       );
     const metadata = { eventId: value.id, kind: value.kind, version: value.version };
     return this.write(

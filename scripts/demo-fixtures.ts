@@ -212,6 +212,7 @@ export interface DemoText {
     readonly pipeEffect: string;
     readonly order: string;
     readonly record: string;
+    readonly school: string;
   };
   /** Two trainings: one followed, with its refund asked, and one to come (BC74). */
   readonly trainings: {
@@ -639,6 +640,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       order: 'Extra regenafvoer aan de achtergevel (demo)',
       record:
         'Volgens het proces-verbaal ontbrak een veiligheidsnet; het hing er sinds de ochtend (demo)',
+      school: 'De toezichter vroeg ter plaatse een extra deur naar de speelplaats (demo)',
     },
     trainings: {
       formwork: 'Veilig bekisten (demo)',
@@ -986,6 +988,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       order: 'Descente d’eau supplémentaire à l’arrière (démo)',
       record:
         'Selon le procès-verbal, un filet de sécurité manquait ; il était en place depuis le matin (démo)',
+      school: 'Le surveillant a demandé sur place une porte de plus vers la cour (démo)',
     },
     trainings: {
       formwork: 'Coffrage en sécurité (démo)',

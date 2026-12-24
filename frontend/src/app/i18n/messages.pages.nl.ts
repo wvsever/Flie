@@ -2082,6 +2082,14 @@ export const pagesNl: PageMessages = {
   'publicEvents.badOrder': 'Een dag ligt voor de dag waarop het gebeurde.',
   'publicEvents.keepsMarking':
     'Verwijder eerst de schuldvorderingen, de gebeurtenissen en het voorschot.',
+  'publicEvents.fromSite': 'Genoteerd op de werf: {site}',
+  'publicEvents.site.title': 'Noteer wat tijd of geld kan kosten',
+  'publicEvents.site.hint':
+    'Voor deze overheidsopdracht. Noteer het dezelfde dag: het kantoor moet de overheid op tijd schrijven. Flie verstuurt niets.',
+  'publicEvents.site.description': 'Wat er gebeurde',
+  'publicEvents.site.noNames': 'Noem geen personen. Het kantoor kan dit lezen en verbeteren.',
+  'publicEvents.site.noContract':
+    'Deze werf heeft geen overheidsopdracht in Flie. Het kantoor duidt het project aan.',
   'publicEvents.source':
     'Koninklijk besluit van 14 januari 2013, art. 38/9 tot 38/16, 44, 80 en 83; geen specialist heeft dit nagekeken. Een termijn die op een zaterdag, zondag of feestdag eindigt, loopt door tot de volgende werkdag, behalve de 48 uur (art. 4 en de Europese verordening 1182/71). Laat dit voor een vervaltermijn nakijken. Voor je eigen termijnen toont Flie de vroegste dag: wacht niet langer. De opdrachtdocumenten kunnen de 30 en 90 dagen niet wijzigen als het besluit volledig op de opdracht van toepassing is. Kijk voor de andere termijnen je opdrachtdocumenten na. Onder een raming van € 30.000 geldt het besluit niet, tenzij je opdrachtdocumenten het toepasselijk maken (art. 5 en 6).',
   'wageNotices.title': 'Kennisgevingen over onbetaald loon',
@@ -11665,6 +11673,16 @@ export const pagesNl: PageMessages = {
     'Niets. De checklist is tekst om te lezen; er valt niets aan te vinken.',
   'choices.signalChecklist.law':
     'De wegcode laat de werfopzichter het verkeer stilleggen met een schijf. Op 1 juni 2027 beginnen nieuwe regionale regels; de checklist volgt het gewest van de werf en de datum. Een AI-lezing; geen jurist keek ze na.',
+  'choices.publicSiteEvents.title': 'Gebeurtenissen bij overheidsopdrachten, genoteerd op de werf',
+  'choices.publicSiteEvents.question':
+    'Mogen ploegleiders op de werf noteren wat tijd of geld kan kosten bij een overheidsopdracht?',
+  'choices.publicSiteEvents.off': 'Nee. Alleen het kantoor noteert het, bij het project.',
+  'choices.publicSiteEvents.on':
+    'Ja, op de pagina van een werf waarvan het project een overheidsopdracht is. Ook zonder signaal.',
+  'choices.publicSiteEvents.what':
+    'Wat er gebeurde, de dag, het uur van een mondeling bevel, de invloed in het kort en de werf. Het kantoor ziet het bij het project.',
+  'choices.publicSiteEvents.law':
+    'Het koninklijk besluit van 14 januari 2013 geeft korte termijnen: 48 uur om een mondeling bevel te bevestigen, 30 dagen om een onvoorziene omstandigheid te melden. Een AI-lezing; geen jurist keek ze na.',
   'choices.recoveryYear.title': 'Jaar voor de inhaalrust',
   'choices.recoveryYear.question': 'Wanneer begint jullie jaar om inhaalrust te geven?',
   'choices.recoveryYear.off': 'Op 1 april',

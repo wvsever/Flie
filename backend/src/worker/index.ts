@@ -3904,6 +3904,7 @@ function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
     contracts: new D1PublicContractStore(c.env.DB),
     chain: new D1ChainStore(c.env.DB),
     recognitions: new D1RecognitionStore(c.env.DB),
+    choices: c.sites.choices,
     store: c.sites.store,
     clock: c.sites.clock,
     companyTimeZone: c.sites.companyTimeZone,
@@ -3946,6 +3947,13 @@ const PUBLIC_CONTRACT_HANDLERS = {
   'worksite.publicContract.get': siteRead(
     (c) => publicContracts.getSitePublicContract(publicContractDeps(c), c.actor, id(c)),
     (value) => value,
+  ),
+  'worksite.publicEvents.get': siteRead(
+    (c) => publicContracts.getSitePublicEvents(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.publicEvents.add': added((c, b) =>
+    publicContracts.recordSiteEvent(publicContractDeps(c), c.actor, id(c), b),
   ),
   'publicClaim.save': siteMutation((c, b) =>
     publicContracts.savePublicClaim(publicContractDeps(c), c.actor, id(c), b),

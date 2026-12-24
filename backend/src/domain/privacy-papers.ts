@@ -143,6 +143,7 @@ export const PRIVACY_CHOICES = {
   signRoundYears: true,
   pumpingLog: false,
   signalChecklist: false,
+  publicSiteEvents: false,
   recoveryYearJuly: false,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 

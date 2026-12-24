@@ -2041,6 +2041,14 @@ export const pagesEn = {
   'publicEvents.removed': 'The event is removed.',
   'publicEvents.badOrder': 'A day lies before the day it happened.',
   'publicEvents.keepsMarking': 'Remove the claims, the events and the advance first.',
+  'publicEvents.fromSite': 'Recorded on site: {site}',
+  'publicEvents.site.title': 'Record what may cost time or money',
+  'publicEvents.site.hint':
+    'For this public works contract. Record it the same day: the office must write to the authority in time. Flie sends nothing.',
+  'publicEvents.site.description': 'What happened',
+  'publicEvents.site.noNames': 'Do not name people. The office can read and correct this.',
+  'publicEvents.site.noContract':
+    'This site has no public works contract in Flie. The office marks the project.',
   'publicEvents.source':
     'Royal decree of 14 January 2013, arts. 38/9 to 38/16, 44, 80 and 83; no specialist has checked this. A period that ends on a Saturday, Sunday or public holiday runs on to the next working day, except the 48 hours (art. 4 and European Regulation 1182/71). Have this checked for a period after which a right lapses. For your own periods Flie shows the earliest day: do not wait longer. Contract documents cannot change the 30 and 90 days if the decree covers the contract in full. For the other periods, check your contract documents. Below an estimate of €30,000 the decree does not apply, unless your contract documents make it apply (arts. 5 and 6).',
   'wageNotices.title': 'Notices about unpaid wages',
@@ -11471,6 +11479,16 @@ export const pagesEn = {
     'Nothing. The checklist is text to read; there is nothing to tick.',
   'choices.signalChecklist.law':
     'The Road Code lets the works supervisor stop traffic with a disc. New regional rules start on 1 June 2027, and the checklist follows the site’s region and the date. An AI reading; no lawyer checked it.',
+  'choices.publicSiteEvents.title': 'Events on public works, recorded on site',
+  'choices.publicSiteEvents.question':
+    'May supervisors record on site what may cost time or money on public works?',
+  'choices.publicSiteEvents.off': 'No. Only the office records it, under the project.',
+  'choices.publicSiteEvents.on':
+    'Yes, on the page of a site whose project is a public works contract. Also without a signal.',
+  'choices.publicSiteEvents.what':
+    'What happened, the day, the hour of an oral order, its effect in brief and the site. The office sees it under the project.',
+  'choices.publicSiteEvents.law':
+    'The royal decree of 14 January 2013 sets short periods: 48 hours to confirm an oral order, 30 days to report an unforeseen circumstance. An AI reading; no lawyer checked it.',
   'choices.recoveryYear.title': 'Year for catch-up rest',
   'choices.recoveryYear.question': 'When does your year for giving catch-up rest start?',
   'choices.recoveryYear.off': 'On 1 April',

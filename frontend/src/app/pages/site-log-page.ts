@@ -21,7 +21,7 @@ import { localToday } from '../shared/today';
 import { withWaiting, type LogPage, type LogRecord, type Shown } from './site-log-rules';
 
 /**
- * What the pages about a site's logs share (BC84, BC87, BC88): the site as read last, also without
+ * What the pages about a site's logs share (BC43, BC84, BC87, BC88): the site as read last, also without
  * a signal; additions that wait in the phone's outbox and arrive once; and photos that follow the
  * record they belong to. Changes and removals need a connection.
  */
@@ -38,7 +38,7 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
   /** Bound from the route parameter. */
   readonly id = input.required<string>();
 
-  protected abstract readonly part: 'pollution' | 'signs' | 'pumping';
+  protected abstract readonly part: 'pollution' | 'signs' | 'pumping' | 'public-events';
   /** The paths this page adds to, each with the id it belongs to as its first group. */
   protected abstract readonly paths: readonly RegExp[];
 
@@ -100,7 +100,7 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
   }
 
   /** Stored records with those still on this phone. */
-  protected merged<T extends LogRecord>(
+  protected merged<T extends { readonly id: string }>(
     stored: readonly T[] | undefined,
     path: RegExp,
     extra: (parentId: string) => Partial<T> = () => ({}),

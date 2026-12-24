@@ -151,6 +151,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   signRoundYears: view.signRoundYears,
   pumpingLog: view.pumpingLog,
   signalChecklist: view.signalChecklist,
+  publicSiteEvents: view.publicSiteEvents,
   recoveryYearJuly: view.recoveryYearJuly,
 });
 

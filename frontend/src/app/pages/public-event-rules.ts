@@ -32,6 +32,8 @@ export interface PublicEvent {
   readonly answerBy: string | null;
   readonly sentOn: string | null;
   readonly figuresSentOn: string | null;
+  /** The site a supervisor recorded it from; null when the office did. */
+  readonly siteLabel: string | null;
   readonly version: number;
 }
 

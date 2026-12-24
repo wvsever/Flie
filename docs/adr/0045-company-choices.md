@@ -199,3 +199,7 @@ Accepted by the agent on 24 December 2026 with [ADR 0150](0150-pollution-log.md)
 ## Amendment: the checklist for guiding traffic and the recovery year (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with [ADR 0167](0167-permit-file-and-signal-checklist.md) and [ADR 0168](0168-overtime-counters.md), for tickets the project owner accepted. Two more cards: whether crews read the checklist for the person who guides traffic (`signalChecklist`, off by default), and whether the year for catch-up rest starts on 1 July instead of 1 April (`recoveryYearJuly`, no by default). They change what a page shows and store nothing else. A body without the fields keeps the stored values.
+
+## Amendment: events on public works, recorded on site (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with the amendment of [ADR 0097](0097-public-works-events.md). One more card, off by default: whether supervisors record on site what may cost time or money on a public works contract (`publicSiteEvents`, a row of `company_choice_values`). A body without the field keeps its stored value.

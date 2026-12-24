@@ -55,6 +55,8 @@ export type RouteId =
   | 'project.publicAdvance.remove'
   | 'worksite.worksDeclarations.get'
   | 'worksite.publicContract.get'
+  | 'worksite.publicEvents.get'
+  | 'worksite.publicEvents.add'
   | 'project.publicEvents.list'
   | 'publicEvent.save'
   | 'publicEvent.remove'
@@ -1274,6 +1276,10 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/worksites/:id/works-declarations', methods: { GET: 'worksite.worksDeclarations.get' } },
   { path: '/worksites/:id/public-contract', methods: { GET: 'worksite.publicContract.get' } },
+  {
+    path: '/worksites/:id/public-events',
+    methods: { GET: 'worksite.publicEvents.get', POST: 'worksite.publicEvents.add' },
+  },
   // Contractor recognitions (BC31, ADR 0083).
   { path: '/projects/:id/recognitions', methods: { GET: 'project.recognitions.list' } },
   {

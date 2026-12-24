@@ -1451,7 +1451,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [contract, claims, subcontractors]
+                required: [contract, claims, subcontractors, recordsEvents]
                 properties:
                   contract:
                     type: [object, 'null']
@@ -1502,8 +1502,84 @@ paths:
                         name: { type: string }
                         level: { type: [integer, 'null'], minimum: 1 }
                         recognition: { type: string, enum: [recorded, ended, not-recorded] }
+                  recordsEvents:
+                    type: boolean
+                    description: Whether the site has a public contract and the company choice publicSiteEvents is on.
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/public-events:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSitePublicEvents
+      summary: What was recorded from this site on its public works contract (BC43, ADR 0097).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. While the company choice
+        publicSiteEvents is off, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: The site and its events, latest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, siteLabel, address, region, country, today, decree, events]
+                properties:
+                  enabled: { type: boolean }
+                  siteLabel: { type: string }
+                  address: { type: string }
+                  region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+                  country: { type: string }
+                  today: { type: string, format: date }
+                  decree:
+                    type: [string, 'null']
+                    enum: ['yes', 'no', unknown, null]
+                    description: >-
+                      Whether the royal decree of 14 January 2013 applies by itself; null without a public contract.
+                  events: { type: array, items: { $ref: '#/components/schemas/SitePublicEvent' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSitePublicEvent
+      summary: Record on site what may cost time or money on a public works contract (BC43, ADR 0097).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. 409 switched-off while the company
+        choice publicSiteEvents is off, site-archived, no-public-contract, too-many-events, mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kind, occurredOn, description]
+              properties:
+                id: { type: string, format: uuid }
+                kind:
+                  type: string
+                  enum: [circumstance, authority, oral-order, failure-record, diary-entry]
+                occurredOn: { $ref: '#/components/schemas/LocalDate' }
+                occurredAt:
+                  type: [string, 'null']
+                  description: Local clock time (HH:MM), only for an oral order.
+                description: { type: string, minLength: 1, maxLength: 500 }
+                effect: { type: [string, 'null'], maxLength: 500 }
+                answerBy: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+      responses:
+        '200': { description: 'A replay, with what is stored.' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [event, replayed]
+                properties:
+                  event: { $ref: '#/components/schemas/SitePublicEvent' }
+                  replayed: { type: boolean }
+        '422': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /projects/{id}/recognitions:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -14689,7 +14765,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, publicSiteEvents, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -14771,6 +14847,7 @@ paths:
                 signRoundYears: { type: integer, minimum: 1, maximum: 10 }
                 pumpingLog: { type: boolean }
                 signalChecklist: { type: boolean }
+                publicSiteEvents: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
@@ -21490,6 +21567,7 @@ components:
           signRoundYears,
           pumpingLog,
           signalChecklist,
+          publicSiteEvents,
           recoveryYearJuly,
           weatherListActivity,
           limosaSeen,
@@ -21713,6 +21791,9 @@ components:
         signalChecklist:
           type: boolean
           description: Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167); off by default.
+        publicSiteEvents:
+          type: boolean
+          description: Whether supervisors record on site what may cost time or money on public works (BC43, ADR 0097); off by default.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -21964,6 +22045,7 @@ components:
               signRounds,
               pumpingLog,
               signalChecklist,
+              publicSiteEvents,
               recoveryYear,
               weatherList,
               limosaSeen,
@@ -22053,6 +22135,7 @@ components:
             signRounds: { $ref: '#/components/schemas/CompanyChoiceChange' }
             pumpingLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             signalChecklist: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            publicSiteEvents: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
@@ -22640,9 +22723,31 @@ components:
       allOf:
         - $ref: '#/components/schemas/PublicEventFields'
         - type: object
-          required: [id, occurredAt, effect, answerBy, sentOn, figuresSentOn]
+          required: [id, occurredAt, effect, answerBy, sentOn, figuresSentOn, worksiteId, siteLabel]
           properties:
             id: { type: string, format: uuid }
+            worksiteId:
+              type: [string, 'null']
+              format: uuid
+              description: The site a supervisor recorded it from; null when the office did.
+            siteLabel: { type: [string, 'null'] }
+    SitePublicEvent:
+      type: object
+      required: [id, kind, occurredOn, occurredAt, description, effect, answerBy, sentOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind:
+          type: string
+          enum: [circumstance, authority, oral-order, failure-record, diary-entry]
+        occurredOn: { $ref: '#/components/schemas/LocalDate' }
+        occurredAt: { type: [string, 'null'] }
+        description: { type: string }
+        effect: { type: [string, 'null'] }
+        answerBy: { type: [string, 'null'], format: date }
+        sentOn:
+          type: [string, 'null']
+          format: date
+          description: The day the office sent its letter.
     PublicClaimLine:
       type: object
       required:

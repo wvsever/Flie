@@ -1445,6 +1445,27 @@ async function projectCertificates(): Promise<void> {
  * (BC31, ADR 0083), for which the company's recorded class 2 is too low, and its chain has a third
  * level. No site is linked, so nothing is planned there.
  */
+/**
+ * The school is public works too, and yesterday its supervisor recorded an oral order on site
+ * (BC43, ADR 0097): the office still has to confirm it in writing.
+ */
+async function schoolOrder(): Promise<void> {
+  await api('admin', 'PUT', `/projects/${projectIds.school}/public-contract`, {
+    version: 0,
+    authority: text.town,
+    guaranteeBasisPoints: 500,
+    warrantyMonths: 12,
+    processingDays: 30,
+  });
+  await api('sup2', 'POST', `/worksites/${siteIds.leuven}/public-events`, {
+    id: randomUUID(),
+    kind: 'oral-order',
+    occurredOn: addDays(today, -1),
+    occurredAt: '15:30',
+    description: text.publicEvents.school,
+  });
+}
+
 async function publicContract(): Promise<void> {
   const project = projectIds.townHall;
   const party = async (body: Record<string, unknown>): Promise<string> =>
@@ -3064,6 +3085,8 @@ async function companyChoices(): Promise<{
     // signs stay off: they are kept encrypted, and the public demo has no key (ADR 0151).
     pollutionLog: true,
     pumpingLog: true,
+    // What supervisors record on site on public works; on in the demo only (ADR 0097).
+    publicSiteEvents: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
     // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).
@@ -6286,6 +6309,7 @@ async function main(): Promise<void> {
     const paid = await counterpartyPayments();
     const received = await supplierInvoices();
     const choices = await companyChoices();
+    await schoolOrder();
     await payRecords();
     await privacyPapers();
     const partTimeLate = await partTimeWork();

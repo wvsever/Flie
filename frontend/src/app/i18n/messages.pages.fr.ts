@@ -2103,6 +2103,14 @@ export const pagesFr: PageMessages = {
   'publicEvents.badOrder': 'Un jour précède le jour des faits.',
   'publicEvents.keepsMarking':
     'Supprimez d’abord les déclarations de créance, les événements et l’avance.',
+  'publicEvents.fromSite': 'Noté sur le chantier : {site}',
+  'publicEvents.site.title': 'Noter ce qui peut coûter du temps ou de l’argent',
+  'publicEvents.site.hint':
+    'Pour ce marché public. Notez-le le jour même : le bureau doit écrire à temps à l’autorité. Flie n’envoie rien.',
+  'publicEvents.site.description': 'Ce qui s’est passé',
+  'publicEvents.site.noNames': 'Ne nommez personne. Le bureau peut lire et corriger ceci.',
+  'publicEvents.site.noContract':
+    'Ce chantier n’a pas de marché public dans Flie. Le bureau l’indique sur le projet.',
   'publicEvents.source':
     'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Un délai qui se termine un samedi, un dimanche ou un jour férié court jusqu’au jour ouvrable suivant, sauf les 48 heures (art. 4 et règlement européen 1182/71). Faites-le vérifier pour un délai de déchéance. Pour vos propres délais, Flie montre le jour le plus tôt : n’attendez pas plus longtemps. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. Sous une estimation de 30 000 €, l’arrêté ne s’applique pas, sauf si vos documents du marché le rendent applicable (art. 5 et 6).',
   'wageNotices.title': 'Notifications de salaires impayés',
@@ -11771,6 +11779,16 @@ export const pagesFr: PageMessages = {
   'choices.signalChecklist.what': 'Rien. La liste est un texte à lire ; il n’y a rien à cocher.',
   'choices.signalChecklist.law':
     'Le code de la route permet au surveillant de chantier d’arrêter la circulation avec un disque. De nouvelles règles régionales commencent le 1er juin 2027 ; la liste suit la Région du chantier et la date. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.publicSiteEvents.title': 'Événements des marchés publics, notés sur le chantier',
+  'choices.publicSiteEvents.question':
+    'Les chefs d’équipe peuvent-ils noter sur place ce qui peut coûter du temps ou de l’argent dans un marché public ?',
+  'choices.publicSiteEvents.off': 'Non. Seul le bureau le note, dans le projet.',
+  'choices.publicSiteEvents.on':
+    'Oui, sur la page d’un chantier dont le projet est un marché public. Aussi sans réseau.',
+  'choices.publicSiteEvents.what':
+    'Ce qui s’est passé, le jour, l’heure d’un ordre verbal, l’influence en bref et le chantier. Le bureau le voit dans le projet.',
+  'choices.publicSiteEvents.law':
+    'L’arrêté royal du 14 janvier 2013 fixe des délais courts : 48 heures pour confirmer un ordre verbal, 30 jours pour signaler une circonstance imprévue. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.recoveryYear.title': 'Année pour le repos compensatoire',
   'choices.recoveryYear.question':
     'Quand commence votre année pour accorder le repos compensatoire ?',

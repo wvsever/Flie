@@ -346,6 +346,7 @@ export interface CompanyChoiceValues {
    * Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167).
    */
   readonly signalChecklist: boolean;
+  readonly publicSiteEvents: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -468,6 +469,7 @@ export type ChoiceCard =
   | 'signRounds'
   | 'pumpingLog'
   | 'signalChecklist'
+  | 'publicSiteEvents'
   | 'recoveryYear';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
@@ -520,6 +522,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'signRounds',
   'pumpingLog',
   'signalChecklist',
+  'publicSiteEvents',
   'recoveryYear',
 ];
 
@@ -634,6 +637,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   signRoundYears: 5,
   pumpingLog: false,
   signalChecklist: false,
+  publicSiteEvents: false,
   recoveryYearJuly: false,
 };
 
@@ -690,6 +694,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     signRounds: null,
     pumpingLog: null,
     signalChecklist: null,
+    publicSiteEvents: null,
     recoveryYear: null,
   },
   version: 0,
@@ -751,6 +756,7 @@ type Added = Pick<
   | 'inspectionVisitYears'
   | SiteLogField
   | 'signalChecklist'
+  | 'publicSiteEvents'
   | 'recoveryYearJuly'
 >;
 
@@ -838,6 +844,8 @@ function readAddedChoices(
   if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
   const signalChecklist = sent('signalChecklist');
   if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
+  const publicSiteEvents = sent('publicSiteEvents');
+  if (typeof publicSiteEvents !== 'boolean') return { field: 'publicSiteEvents' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   return {
@@ -871,6 +879,7 @@ function readAddedChoices(
       signRoundYears,
       pumpingLog,
       signalChecklist,
+      publicSiteEvents,
       recoveryYearJuly,
     },
   };
@@ -1244,6 +1253,7 @@ export function changedCards(
   if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
   if (differs('pumpingLog')) changed.push('pumpingLog');
   if (differs('signalChecklist')) changed.push('signalChecklist');
+  if (differs('publicSiteEvents')) changed.push('publicSiteEvents');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   return changed;
 }
