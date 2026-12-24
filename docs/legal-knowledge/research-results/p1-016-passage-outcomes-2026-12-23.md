@@ -57,6 +57,20 @@ Low importance for a construction company, or outside the scope chosen for this 
 | `p-e275cfbb905878e7f39d649c` | Art. 10 | The selection of best available techniques not entailing excessive cost for soil remediation is made independently of the financial capacity of the person liable to remediate, so limited means are no argument for a cheaper technique. | LOW |
 | `p-afbbbca6a379b2bcccfa9445` | Art. 115 | The rule that a reasoned exemption request on grounds 2° or 3° must be filed with OVAM before the transfer, on pain of inadmissibility, applies correspondingly in the accelerated transfer procedure. | LOW |
 
+## Follow-up, 24 December 2026
+
+Every gap in the table above was researched on 24 December 2026. The table keeps the state of 23 December. The new records are PROPOSED with `review: null` and need an independent reviewer. A record can cite a passage as context only.
+
+| Passage | Article | Records that cite it now |
+|---|---|---|
+| `p-23f7b6b1cba91cf89d82053b` | Art. 11.1.1 | [lk-058f6c83](../propositions/lk-058f6c83-9ce0-47a0-bb4a-b0eef5d99974.json) |
+| `p-d9a2cba640566331b10c008a` | Art. 11.11.2 | Already stated in [lk-81c25356](../propositions/lk-81c25356-4c21-4aab-9a77-9875111d1d4f.json) and [lk-dc16ba8a](../propositions/lk-dc16ba8a-3379-49a5-aab3-a087a5915ce6.json); no new record. |
+| `p-515b009fe6a0072625e56211` | Unnumbered Codex item | [lk-4f64fcb9](../propositions/lk-4f64fcb9-614f-4765-abc3-cad3037673c0.json) |
+| `p-b51ed21f3af3d19725177c4d` | Art. 71 | [lk-a0ae05a4](../propositions/lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f.json) |
+| `p-f0216ae822f6264ce3f2c042` | Art. 33bis | [lk-8a13f9bc](../propositions/lk-8a13f9bc-64e2-446d-992d-26cb0d5a7674.json) |
+| `p-e275cfbb905878e7f39d649c` | Art. 10 | [lk-7bed7147](../propositions/lk-7bed7147-3702-41f0-a591-856b1eae7865.json) |
+| `p-afbbbca6a379b2bcccfa9445` | Art. 115 | [lk-3baf4efa](../propositions/lk-3baf4efa-0f86-4df1-a141-dfb7ce05c074.json) |
+
 ## Notes and unknowns
 
 - The leads of the 22 December reconciliation: arts. 16 and 25 (who pays for contamination) had no record and are now recorded. Arts. 13 and 14 have no record and remain leads. Art. 15 only empowers the Government. The exceptions of art. 23 §§ 2 and 3 are in lk-50adef83 and lk-101215c9; art. 23 § 5 only applies art. 12 § 5. Arts. 105 and 110 are largely covered; the duty they exempt from (arts. 104 § 2 and 109 § 2) is now recorded. Art. 132 is cited only as supporting evidence.
