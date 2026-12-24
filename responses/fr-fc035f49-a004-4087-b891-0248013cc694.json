@@ -1,0 +1,46 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T01:07:53Z",
+  "executorCommit": "ee22c7d9d2736c244249d4459c530e94af246613",
+  "requestCommit": "ed0195a2b6d305de85f5c2dc40d697ec8679ae1b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 3225514,
+   "processPeakRssBytes": 57675776,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 3225111,
+   "waitedChildCpuNanoseconds": 18114688000,
+   "waitedChildPeakRssBytes": 920961024
+  },
+  "runAttempt": "1",
+  "runId": "51479202620",
+  "startedAt": "2026-12-24T01:07:32Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "checks.precheck",
+ "requestId": "fr-fc035f49-a004-4087-b891-0248013cc694",
+ "requestSha256": "52f1a27a5cdf650b8f02e7aa7eca422f1f1ee4a2963efb5b15101c7127ed529f",
+ "result": {
+  "allPassed": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at ee22c7d9d2736c244249d4459c530e94af246613",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 15.2
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at ee22c7d9d2736c244249d4459c530e94af246613",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 5.6
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-fr1371b",
+ "status": "OK"
+}
