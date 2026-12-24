@@ -1,0 +1,758 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-29b946ef-b94d-47ea-a5a2-35a2a12b4874",
+  "sessionId": "claude-20261224-lr7g2-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2165,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-27c6ea930962e69e8bd48c2d",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7g2-imp"
+      },
+      "baseCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+      "startedAt": "2026-12-24T19:07:05Z",
+      "completedAt": "2026-12-24T19:07:05Z",
+      "assigned": [
+        "lk-577ae462-a20c-410c-817e-be20f4f4774e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-577ae462-a20c-410c-817e-be20f4f4774e",
+          "inputSha256": "d960344d13e56ac198ae19f4d3830f0d1a5d13350dd4304815f36d6cb5255dac",
+          "outputSha256": "9ed0f57a6376faba246e5792e19ea5a0bae2fd9018ad4827dafe2926639c21a9",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record presented every collective rest day of 2027 and 2028 as suspended and not worked and did not name the three cases of art. 7 in which work is allowed, nor the compensatory rest of art. 8.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "An exception states the three cases, the periods, the C4 statement and what art. 9 leaves open; title, action and the Flie limitation now speak of rest days that are not worked.",
+              "resolutionEvidence": [
+                "p-dbaf41ad8bc31479443fefae",
+                "p-a94bf975356e4547e441caec",
+                "p-4b8091147951353753ffdd62",
+                "p-ee08ed2f68b95b4bcaf935f1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/4",
+              "explanation": "The exclusion of flexi-job workers from sectoral benefits until 30 June 2027 was missing, although rest days fall in March or May 2027.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added as an exception, with its open binding effect.",
+              "resolutionEvidence": [
+                "p-e14c380063eee24b2bc23893",
+                "p-aa28c3572e19e38f7dad0588",
+                "p-81adee40570179287ab541c3",
+                "p-43803c41e23c3814476710f5",
+                "p-384076158ee5caffb9ca3388"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-dbaf41ad8bc31479443fefae",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a94bf975356e4547e441caec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b8091147951353753ffdd62",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee08ed2f68b95b4bcaf935f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e14c380063eee24b2bc23893",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aa28c3572e19e38f7dad0588",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81adee40570179287ab541c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-43803c41e23c3814476710f5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-468a03f8-dbf6-4f51-baa8-0d32cc883c5f and validate.history fr-78c7f0f8-8e65-4960-8488-ead2df19a059",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+    },
+    "propositions": {
+      "lk-577ae462-a20c-410c-817e-be20f4f4774e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-577ae462-a20c-410c-817e-be20f4f4774e",
+        "kind": "financial",
+        "title": "PC 124 rest days 2027-2028 (CAO 2 July 2026 art. 9 §§ 1-3): rest days that are not worked suspend the contract and give a daily flat allowance (unemployment benefit plus Constructiv supplement) paid by Constructiv; workers dismissed within 60 days before the main period keep it",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-f8914123-76ae-408a-ad42-755998d8c635",
+          "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-4ac674d93e127c7d50961746",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "artikelen 3 en 6 schorsen de uitvoering van de articles 3 et 6 suspendent l'exécution du contrat"
+          },
+          {
+            "id": "e2",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-4ac674d93e127c7d50961746",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "arbeidsovereenkomst en geven recht op een de travail et donnent droit à une indemnité"
+          },
+          {
+            "id": "e3",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-4ac674d93e127c7d50961746",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de werkloosheidsuitkering, vermeerderd met de chômage, augmentée de l'allocation"
+          },
+          {
+            "id": "e4",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-e2a944e169d37944f68e92c7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 2. Deze vergoeding valt ten laste van § 2. Cette indemnité est à charge de Constructiv"
+          },
+          {
+            "id": "e5",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-e2a944e169d37944f68e92c7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "op datum van de rustdag door een arbeids­ employeur visé à l'article 1er."
+          },
+          {
+            "id": "e6",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-7bf155de1d511babb4a9e538",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 3. In afwijking op § 2, heeft een arbeider recht § 3. Par dérogation au § 2, un ouvrier a droit à une"
+          },
+          {
+            "id": "e7",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-7bf155de1d511babb4a9e538",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "op een vergoeding voor bepaalde rustdagen die indemnité pour certains jours de repos qui se"
+          },
+          {
+            "id": "e8",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-7bf155de1d511babb4a9e538",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ontslagen is, behalve omwille van dringende pour motif grave, par un employeur visé à"
+          },
+          {
+            "id": "e9",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-7bf155de1d511babb4a9e538",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "artikel l in de 60 dagen voorafgaand aan het de la période principale et qu'il soit encore en"
+          },
+          {
+            "id": "e10",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-7bf155de1d511babb4a9e538",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "werkloos is bij het begin van de hoofdperiode. principale."
+          },
+          {
+            "id": "e11",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-7bf155de1d511babb4a9e538",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "arbeidsovereenkomst een einde heeft genomen. l'année calendrier dans laquelle le contrat a pris"
+          },
+          {
+            "id": "e12",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-7bf155de1d511babb4a9e538",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "neemt een aanvang op 24 december 2027 in débute le 24 décembre 2027 en 2027 et le 27"
+          },
+          {
+            "id": "e13",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-7bf155de1d511babb4a9e538",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2027 en op 27 december 2028 in 2028. décembre 2028 en 2028."
+          },
+          {
+            "id": "e14",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-810de7150d9e4e2934dbbe79",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "rustdagen in 2027 die verschillend zijn in het repos en 2027 qui diffèrent selon le régime A et"
+          },
+          {
+            "id": "e15",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-df0c2846f757a89324db3862",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Ze treedt in werking op 1 november 2026 en entre en vigueur le 1er novembre 2026 et expire le"
+          },
+          {
+            "id": "e16",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-df0c2846f757a89324db3862",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "verstrijkt op 31 december 2028. 31 décembre 2028."
+          },
+          {
+            "id": "e17",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-df0c2846f757a89324db3862",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Ze treedt in werking op 1 november 2026 en entre en vigueur le 1er novembre 2026 et expire le\nverstrijkt op 31 december 2028."
+          },
+          {
+            "id": "e18",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-5d019273b4502c41c5e01d68",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 13. In afwijking op artikel 9 bepaalt dit Article 13. Par dérogation à l'article 9, ce"
+          },
+          {
+            "id": "e19",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-5d019273b4502c41c5e01d68",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "arbeiders die tijdens de referteperiode ouvriers qui, pendant la période de\ngedurende tenminste 75 dagen tijdelijk référence, ont été mis en chômage\nwerkloos werden gesteld bij gebrek aan werk temporaire pour manque de travail résultant\nwegens economische oorzaken;"
+          },
+          {
+            "id": "e20",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-cc21ec9d2c481c6a4295132d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "werkloos werd gesteld, wordt hetdagbedragvan cours de la période de référence, le montant\nde rustdagen pro rata berekend volgens de journalier des jours de repos est calculé au\nvolgende formule"
+          },
+          {
+            "id": "e21",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-5d019273b4502c41c5e01d68",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° De modaliteiten van terugvordering van een 2° Les modalités de récupération d'un montant\nforfaitair bedrag bij de werkgevers indien de forfaitaire auprès des employeurs si les"
+          },
+          {
+            "id": "e22",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-cbe1b8ae40c4ec86349a2d3b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "referteperiode ten minste 50 dagen économique pendant au moins 50 jours au"
+          },
+          {
+            "id": "e23",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-cbe1b8ae40c4ec86349a2d3b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "forfaitair bedrag van €60 terug voor elke rustdag forfaitaire de € 60 pour chaque jour de repos qui"
+          },
+          {
+            "id": "e24",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-8e796c9308e33012be9f24c4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "terugvordering bij die werkgever(s) bij wie er een chez le(s) employeur(s) chez le(s)quel(s) il y a eu\novermatig gebruik van economische une utilisation excessive du chômage"
+          },
+          {
+            "id": "e25",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-dbaf41ad8bc31479443fefae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 7. Het is verboden de bij artikel 1 Article 7. Il est interdit d'occuper des ouvriers"
+          },
+          {
+            "id": "e26",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-dbaf41ad8bc31479443fefae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bepaald bij de artikelen 3 en 6 tewerk te stellen. prévus par les articles 3 et 6."
+          },
+          {
+            "id": "e27",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-dbaf41ad8bc31479443fefae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van dit verbod mogen de arbeiders Par dérogation à cette interdiction, ces ouvriers"
+          },
+          {
+            "id": "e28",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-dbaf41ad8bc31479443fefae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "van intense activiteit kennen op het ogenblik une période d'intense activité à l'époque de"
+          },
+          {
+            "id": "e29",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-dbaf41ad8bc31479443fefae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° Wanneer zij belast zijn met de klantendienst 2° Lorsqu'ils sont chargés du service à la"
+          },
+          {
+            "id": "e30",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-dbaf41ad8bc31479443fefae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "uitzondering van het vervoer; construction, à l'exclusion du transport ;"
+          },
+          {
+            "id": "e31",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-dbaf41ad8bc31479443fefae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "toegestaan bij artikel 12 van de Arbeidswet dimanche en vertu de l'article 12 de la loi du"
+          },
+          {
+            "id": "e32",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-a94bf975356e4547e441caec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tewerkgesteld, hebben recht op inhaalrust. Deze et 6 ont droit au repos compensatoire. Ces jours"
+          },
+          {
+            "id": "e33",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-a94bf975356e4547e441caec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1° Binnen 7 maanden die volgen op de dag 1° Dans les 7 mois qui suivent le jour au cours"
+          },
+          {
+            "id": "e34",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-a94bf975356e4547e441caec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "artikel9,tweede lid, 1°; application de l'article @, alinéa 2, 1°;"
+          },
+          {
+            "id": "e35",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-a94bf975356e4547e441caec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° Binnen 6 weken die volgen op de dag waarop 2° Dans les 6 semaines qui suivent le jour au"
+          },
+          {
+            "id": "e36",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-4b8091147951353753ffdd62",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "artikel 3,tweede lid, 2° en 3°. application de l'article 3, alinéa 2,2° et 3°."
+          },
+          {
+            "id": "e37",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-4b8091147951353753ffdd62",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij beëindiging van de arbeidsovereenkomst, Lorsque le contrat de travail prend fin,"
+          },
+          {
+            "id": "e38",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-4b8091147951353753ffdd62",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "moet de werkgever het aantal niet-toegekende l'employeur doit mentionner sur le certificat de"
+          },
+          {
+            "id": "e39",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-4b8091147951353753ffdd62",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "volledige werkloosheid C4. repos compensatoire qui n'ont pas été octroyés."
+          },
+          {
+            "id": "e40",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-ee08ed2f68b95b4bcaf935f1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- A l'article 8 points 1° et 2°, la référence à l'ar­ - In artikel 8, punten 1° en 2° moet de verwij­"
+          },
+          {
+            "id": "e41",
+            "sourceId": "pc124-cao-2026-07-02-rest-days",
+            "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077",
+            "passageId": "p-ee08ed2f68b95b4bcaf935f1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(...)\". door \"artikel 7,(...)\"."
+          },
+          {
+            "id": "e42",
+            "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+            "sourceSha256": "492dcd54a43e024e5b4b5e8418a64a4807fae47a2857f2ba903abb45241dffd8",
+            "passageId": "p-e14c380063eee24b2bc23893",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voor het Bouwbedrijf ressorteren en op de paritaire de la Construction et aux ouvriers qu'ils"
+          },
+          {
+            "id": "e43",
+            "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+            "sourceSha256": "492dcd54a43e024e5b4b5e8418a64a4807fae47a2857f2ba903abb45241dffd8",
+            "passageId": "p-aa28c3572e19e38f7dad0588",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6. Voor de arbeiders tewerkgesteld met Article 6. Pour les ouvriers occupés sous\neen flexi-job overeenkomst door een contrat flexi-job par une entreprise visée à\nonderneming bedoeld in artikel 1 zijn de l'article 1er, les cotisations sectorielles de\nsectorale bestaanszekerheidsbijdragen, sécurité d'existence, y compris les cotisations\ninclusief de bijdragen voor getrouwheidszegels pour les timbres fidélité et les timbres\nen weerverletzegels, niet verschuldigd. intempéries, ne sont pas dues."
+          },
+          {
+            "id": "e44",
+            "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+            "sourceSha256": "492dcd54a43e024e5b4b5e8418a64a4807fae47a2857f2ba903abb45241dffd8",
+            "passageId": "p-aa28c3572e19e38f7dad0588",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De arbeiders tewerkgesteld met een flexi-job Les ouvriers occupés sous contrat flexi-job par\novereenkomst door een onderneming bedoeld in une entreprise visée à l'article 1er sont par"
+          },
+          {
+            "id": "e45",
+            "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+            "sourceSha256": "492dcd54a43e024e5b4b5e8418a64a4807fae47a2857f2ba903abb45241dffd8",
+            "passageId": "p-81adee40570179287ab541c3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "artikel 1 zijn bijgevolg uitgesloten van alle conséquent exclus de tous les avantages\nsectorale bestaanszekerheidsvoordelen. sectoriels de sécurité d'existence."
+          },
+          {
+            "id": "e46",
+            "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+            "sourceSha256": "492dcd54a43e024e5b4b5e8418a64a4807fae47a2857f2ba903abb45241dffd8",
+            "passageId": "p-43803c41e23c3814476710f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Ze treedt in werking op 1juli 2026 en verstrijkt op entre en vigueur le 1er juillet 2026 et expire le 30\n30juni 2027. juin 2027."
+          },
+          {
+            "id": "e47",
+            "sourceId": "collective-agreements-act-1968",
+            "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+            "passageId": "p-384076158ee5caffb9ca3388",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1. de organisaties die ze hebben aangegaan en de werkgevers die lid van die organisaties zijn of de overeenkomst hebben aangegaan, vanaf de datum van inwerkingtreding;"
+          }
+        ],
+        "actor": {
+          "text": "PC 124 blue-collar worker who, on the date of a collective rest day, is bound by an employment contract to a PC 124 employer; by derogation also a worker dismissed (other than for serious cause) by such an employer within 60 days before the start of the main period and still fully unemployed at its start.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "Receives for each rest day that is not worked a daily flat allowance equal to the unemployment benefit plus Constructiv's supplementary unemployment allowance; the rest day suspends performance of the contract (for rest days on which work is allowed, see exceptions). The allowance is borne by Constructiv and paid through the signatory organisations and the employers' office (Patronale Dienst) of Constructiv, not by the employer; in the case of arts. 13, 2° and 16 to 18 Constructiv recovers a flat amount from the employer afterwards (see exceptions).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e21"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "For a dismissed worker the allowance covers the rest days from the first rest day of the main period up to and including the last rest day granted for the calendar year in which the contract ended.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Work allowed on a rest day (arts. 7 and 8): art. 7 prohibits employing the workers on the rest days of arts. 3 and 6, but allows it (1°) when the undertaking usually has a period of intense activity at the time the rest days are granted, (2°) when they are in charge of customer service at traders in building materials, transport excluded, and (3°) in the cases where art. 12 of the Labour Act of 16 March 1971 allows Sunday work. Workers employed on a rest day are entitled to compensatory rest: within 7 months after the day worked in case 1° and within 6 weeks in cases 2° and 3° (art. 8, as corrected on 24 November 2026); when the contract ends, the employer states the number of compensatory rest days not granted on the unemployment certificate C4. The suspension and the allowance stated in this record are for a rest day that is not worked. Art. 9 § 1 is worded for all rest days and does not say how it applies to a rest day that is worked or to the compensatory rest day (see lk-5710f24c-c262-4165-be7d-16643ad09367 and lk-98628534-b3b9-40be-a772-20a71cb5b72d).",
+            "evidenceIds": [
+              "e25",
+              "e26",
+              "e27",
+              "e28",
+              "e29",
+              "e30",
+              "e31",
+              "e32",
+              "e33",
+              "e34",
+              "e35",
+              "e36",
+              "e37",
+              "e38",
+              "e39",
+              "e40",
+              "e41",
+              "e1"
+            ]
+          },
+          {
+            "text": "No § 3 entitlement after dismissal for serious cause (dringende redenen).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "By derogation from art. 9, a worker with at least 75 days of temporary unemployment for economic reasons in the reference period receives a daily amount calculated pro rata instead of the normal flat allowance (arts. 13 and 15; see lk-e503c5de-074e-4fa2-ba5c-3e01308b232d for the formula and the minimum).",
+            "evidenceIds": [
+              "e18",
+              "e19",
+              "e20"
+            ]
+          },
+          {
+            "text": "Recovery from the employer: where the worker had at least 50 days of economic unemployment in the reference period, Constructiv recovers a flat amount of EUR 60 from the employer for each rest day for which the worker received the allowance (arts. 13, 2° and 16 to 18). With several employers it recovers only from those with excessive use of economic unemployment (art. 18). The reference period and the calculation are in lk-178827a3-c5fd-4003-8461-f63459daa570.",
+            "evidenceIds": [
+              "e21",
+              "e22",
+              "e23",
+              "e24"
+            ]
+          },
+          {
+            "text": "Flexi-job workers: workers employed by a PC 124 undertaking under a flexi-job contract are excluded from all sectoral subsistence-security benefits (art. 6 of the PC 124 agreement of 15 October 2026 on flexi-jobs, 202768/CO/124, in force from 1 July 2026 to 30 June 2027). The rest-day allowance is charged to Constructiv, so under that agreement they do not receive it for the rest days of March or May 2027; that the allowance is such a benefit is a reading, because art. 6 does not name it. Whether the exclusion is extended to later rest days is UNKNOWN. No royal decree making the flexi-job agreement generally binding is archived: it binds the signatory organisations and their member employers (art. 19 of the Act of 5 December 1968); whether it also binds other PC 124 employers is an open question (Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, row 9).",
+            "evidenceIds": [
+              "e42",
+              "e43",
+              "e44",
+              "e45",
+              "e46",
+              "e47",
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The main period begins on 24 December 2027 for 2027 and on 27 December 2028 for 2028.",
+            "evidenceIds": [
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "text": "For 2027 rest days that differ between regimes A and B, Constructiv's management committee sets the rules for special cases such as a change of employer and for agency workers (art. 9 § 5).",
+            "evidenceIds": [
+              "e14"
+            ]
+          },
+          {
+            "text": "Agreement in force from 1 November 2026 to 31 December 2028.",
+            "evidenceIds": [
+              "e15",
+              "e16"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "60 days before the start of the main period (dismissal window).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "limitations": [
+          "Research package rq-b0e6a6da72b8b1f53883dfd2e0ffc00e (batch P1-041). Assigned passage: p-7bf155de1d511babb4a9e538 (art. 9 § 3). Art. 9 §§ 1, 2 and 5 (p-4ac674d93e127c7d50961746, p-e2a944e169d37944f68e92c7, p-810de7150d9e4e2934dbbe79) are context passages.",
+          "Deposited sectoral collective agreement (CAO) of Joint Committee 124 of 2 July 2026 on reduction of working time (rest days 2027-2028), registration number 200903/CO/124, deposited 9 July 2026 and registered 16 July 2026; it is a collective agreement, not legislation. Art. 19: concluded for a fixed term, in force 1 November 2026 and expiring 31 December 2028. An erratum decided on 24 November 2026 (p-ee08ed2f68b95b4bcaf935f1) replaces the reference to 'artikel 3' in art. 8, 1° and 2°, by 'artikel 7' and the reference to 'artikel 11' in art. 14, 5° by 'artikel 15'. The Gazette deposit notice of 17 August 2026 (archived as cao-deposit-notice-2026-08-17) lists the agreement with validity 01/11/2026 to 31/12/2028. No royal decree declaring this agreement generally binding is archived; FOD WASO's agreement search, read 8 December 2026 (not archived), shows the binding declaration as requested with no royal decree yet, so the agreement is not shown to be generally binding.",
+          "Predecessor: the CAO of 10 February 2022 (172954/CO/124), declared generally binding by royal decree of 8 January 2023 (archived as pc124-rest-days-cao-binding-2023-01-08, Official Gazette 30 March 2023), governed the rest days 2023-2026; the equivalent 2022 provisions have their own propositions (for example lk-ef4f5403, lk-c0b84be1, lk-ed95c563, lk-91adaa61, lk-e4935b41, lk-c81f3777, lk-2b169cbb). This agreement covers only 2027 and 2028.",
+          "Workers with at least 75 days of economic unemployment in the reference period receive a pro rata amount instead (arts. 13-15, separate proposition). The amounts of the unemployment benefit and of Constructiv's supplement are not in this agreement.",
+          "The archived PDF is a two-column Dutch/French text extracted line by line, so Dutch and French fragments share lines; evidence quotes are short fragments on one extracted line and keep OCR errors exactly as extracted (for example 'elkjaarin', 'Is ergeen', 'voor15'). The index's article labels for this PDF are partly mechanical (for example p-4b8091147951353753ffdd62 is labelled 'Art. 3' but is the end of art. 8); each proposition names the real article.",
+          "For Flie: a collective rest day that is not worked is not paid by the employer as wages; payroll exports should record it as a rest day (DmfA code 12 per art. 14, 2°), not as a paid-leave day. Hours worked on a rest day must be recorded as work, never replaced by a rest-day entry; where art. 7 allows the work, the compensatory rest of art. 8 is recorded with its period. Flie should not decide that a worked rest day is unpaid: arts. 7 to 9 do not state the pay for that day. Flie should not compute the allowance.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-11-01",
+            "evidenceIds": [
+              "e17"
+            ],
+            "note": "Art. 19: the agreement is in force from 1 November 2026. This is the start under the agreement itself; general binding force can begin later."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2029-01-01",
+            "evidenceIds": [
+              "e17"
+            ],
+            "note": "Exclusive. Art. 19: the agreement expires on 31 December 2028."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    }
+  },
+  "baseCommit": "4d9d48529667849e6af19d5f70baf5616283d6ae",
+  "createdAt": "2026-12-24T19:07:07Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
