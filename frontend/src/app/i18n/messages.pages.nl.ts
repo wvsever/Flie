@@ -1751,8 +1751,21 @@ export const pagesNl: PageMessages = {
   'chain.companyNumber': 'Ondernemingsnummer (niet verplicht)',
   'chain.value': 'Contractwaarde excl. btw, € (niet verplicht)',
   'chain.isOwn': 'Dit is ons bedrijf',
+  'chainLiability.title': 'Voor wiens sociale schulden je bedrijf kan moeten betalen',
+  'chainLiability.intro':
+    'Enkel bij werken in onroerende staat. Flie weet niet of een van deze bedrijven schulden heeft.',
+  'chainLiability.direct':
+    'je bedrijf deed er zelf een beroep op en kan dus rechtstreeks aangesproken worden, tot de prijs van deze werken zonder btw.',
+  'chainLiability.directUpTo':
+    'je bedrijf deed er zelf een beroep op en kan dus rechtstreeks aangesproken worden, tot de prijs van deze werken zonder btw ({amount} vastgelegd).',
+  'chainLiability.after':
+    'eerst {names}, in die volgorde; daarna je bedrijf, als wat gevorderd wordt 30 dagen na een aangetekende ingebrekestelling nog niet betaald is.',
+  'chainLiability.avoid':
+    'Je bedrijf is niet aansprakelijk voor een bedrijf waarop het zelf een beroep deed, als het bij elke betaling correct inhield en aan de RSZ stortte zolang dat bedrijf sociale schulden had. Controleer dat voor elke betaling, bij Controles inhoudingsplicht.',
+  'chainLiability.source':
+    'Wet van 27 juni 1969, art. 30bis, §§ 3, 3/2 en 4. Het gaat om schulden die bestaan bij het sluiten van de overeenkomst en die ontstaan tijdens de werken, en om hoogstens 65% als dezelfde aansprakelijkheid voor fiscale schulden ook toegepast is. Voor fiscale schulden gelden eigen regels (Invorderingswetboek, art. 53 tot 59). Niet gevalideerd door een specialist.',
   'chain.noRule':
-    'Met de hand vastgelegd; Flie verstuurt niets en de aangifte van werken blijft onbekend tot haar wet is vastgelegd.',
+    'Met de hand vastgelegd; Flie verstuurt niets. Of een aangifte van werken nodig is, staat op de pagina Verplichtingen.',
   'chain.service': 'Open de officiële aangiftedienst',
   'chain.valueInvalid': 'Geef een bedrag in euro, met hoogstens twee decimalen.',
   'chain.declaredText': 'Aangegeven: referentie {reference}, op {date}.',
@@ -4823,7 +4836,7 @@ export const pagesNl: PageMessages = {
   'travelDays.hint.passenger':
     'Meegereden naar de werf en terug; het tarief voor passagiers ({article}).',
   'travelDays.hint.driver-staff':
-    'Vervoerde personeel buiten de werkuren met een voertuig van de werkgever. Het tarief voor de chauffeur geldt voor de hele rit, ook het deel alleen ({article}).',
+    'Vervoerde personeel buiten de werkuren met een voertuig van de werkgever. Het tarief voor de chauffeur geldt voor de hele rit, ook het deel alleen ({article}). Duurt een rit langer dan 2 uur, dan zijn er twee chauffeurs.',
   'travelDays.hint.driver-alone':
     'Ging alleen naar de werf met een bedrijfsvoertuig op vraag van de werkgever, toen collectief vervoer niet mogelijk was ({article}).',
   'travelDays.hint.driver-other':

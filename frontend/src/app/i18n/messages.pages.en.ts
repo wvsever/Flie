@@ -1724,8 +1724,21 @@ export const pagesEn = {
   'chain.companyNumber': 'Company number (optional)',
   'chain.value': 'Contract value excluding VAT, € (optional)',
   'chain.isOwn': 'This is our company',
+  'chainLiability.title': 'Whose social debts your company could have to pay',
+  'chainLiability.intro':
+    'Works on immovable property only. Flie does not know whether any of these companies has debts.',
+  'chainLiability.direct':
+    'your company hired it, so it can be called on directly, up to the price of these works without VAT.',
+  'chainLiability.directUpTo':
+    'your company hired it, so it can be called on directly, up to the price of these works without VAT ({amount} recorded).',
+  'chainLiability.after':
+    'first {names}, in that order; then your company, if what is claimed is still unpaid 30 days after a registered notice.',
+  'chainLiability.avoid':
+    'Your company is not liable for a company it hired if it withheld and paid to the RSZ correctly at every payment while that company had social debts. Check before each payment, under Withholding checks.',
+  'chainLiability.source':
+    'Act of 27 June 1969, art. 30bis, §§ 3, 3/2 and 4. It covers debts that exist when the contract is made and those that arise during the works, and at most 65% when the same liability for tax debts was also applied. Tax debts have rules of their own (Recovery Code, arts. 53 to 59). Not validated by a specialist.',
   'chain.noRule':
-    'Recorded by hand; Flie sends nothing and the declaration of works stays unknown until its law is recorded.',
+    'Recorded by hand; Flie sends nothing. Whether a declaration of works is needed is shown on the Obligations page.',
   'chain.service': 'Open the official declaration service',
   'chain.valueInvalid': 'Enter an amount in euro, with at most two decimals.',
   'chain.declaredText': 'Declared: reference {reference}, on {date}.',
@@ -4737,7 +4750,7 @@ export const pagesEn = {
   'travelDays.role.bicycle': 'Bicycle',
   'travelDays.hint.passenger': 'Carried to the site and back; the passenger rate ({article}).',
   'travelDays.hint.driver-staff':
-    'Drove staff outside working hours in the employer’s vehicle. The driver’s rate counts for the whole trip, also the part driven alone ({article}).',
+    'Drove staff outside working hours in the employer’s vehicle. The driver’s rate counts for the whole trip, also the part driven alone ({article}). If one trip takes more than 2 hours, there are two drivers.',
   'travelDays.hint.driver-alone':
     'Went to the site alone in a company vehicle at the employer’s request, when shared transport was not possible ({article}).',
   'travelDays.hint.driver-other':

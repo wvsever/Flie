@@ -1771,8 +1771,21 @@ export const pagesFr: PageMessages = {
   'chain.companyNumber': 'Numéro d’entreprise (facultatif)',
   'chain.value': 'Valeur du contrat hors TVA, € (facultatif)',
   'chain.isOwn': 'C’est notre entreprise',
+  'chainLiability.title': 'Pour les dettes sociales de qui votre entreprise pourrait devoir payer',
+  'chainLiability.intro':
+    'Uniquement pour les travaux immobiliers. Flie ne sait pas si l’une de ces entreprises a des dettes.',
+  'chainLiability.direct':
+    'votre entreprise a fait appel à elle et peut donc être mise en cause directement, jusqu’au prix de ces travaux hors TVA.',
+  'chainLiability.directUpTo':
+    'votre entreprise a fait appel à elle et peut donc être mise en cause directement, jusqu’au prix de ces travaux hors TVA ({amount} enregistrés).',
+  'chainLiability.after':
+    'd’abord {names}, dans cet ordre ; puis votre entreprise, si les sommes réclamées restent impayées 30 jours après une mise en demeure recommandée.',
+  'chainLiability.avoid':
+    'Votre entreprise n’est pas responsable pour une entreprise à laquelle elle a fait appel si elle a correctement retenu et versé à l’ONSS à chaque paiement tant que celle-ci avait des dettes sociales. Vérifiez-le avant chaque paiement, sous Contrôles de retenue.',
+  'chainLiability.source':
+    'Loi du 27 juin 1969, art. 30bis, §§ 3, 3/2 et 4. Il s’agit des dettes existant à la conclusion du contrat et de celles qui naissent pendant les travaux, et de 65 % au maximum lorsque la même responsabilité pour les dettes fiscales a aussi été appliquée. Les dettes fiscales ont leurs propres règles (Code du recouvrement, art. 53 à 59). Non validé par un spécialiste.',
   'chain.noRule':
-    'Enregistré à la main ; Flie n’envoie rien et la déclaration de travaux reste inconnue jusqu’à ce que sa loi soit enregistrée.',
+    'Enregistré à la main ; Flie n’envoie rien. La page Obligations indique si une déclaration de travaux est nécessaire.',
   'chain.service': 'Ouvrir le service officiel de déclaration',
   'chain.valueInvalid': 'Indiquez un montant en euros, avec deux décimales au plus.',
   'chain.declaredText': 'Déclaré : référence {reference}, le {date}.',
@@ -4862,7 +4875,7 @@ export const pagesFr: PageMessages = {
   'travelDays.hint.passenger':
     'Transporté jusqu’au chantier et retour ; le tarif passager ({article}).',
   'travelDays.hint.driver-staff':
-    'A conduit du personnel en dehors des heures de travail avec un véhicule de l’employeur. Le tarif chauffeur vaut pour tout le trajet, y compris la partie parcourue seul ({article}).',
+    'A conduit du personnel en dehors des heures de travail avec un véhicule de l’employeur. Le tarif chauffeur vaut pour tout le trajet, y compris la partie parcourue seul ({article}). Si un trajet dépasse 2 heures, il doit y avoir deux chauffeurs.',
   'travelDays.hint.driver-alone':
     'S’est rendu seul au chantier avec un véhicule de l’entreprise à la demande de l’employeur, un transport collectif n’étant pas possible ({article}).',
   'travelDays.hint.driver-other':

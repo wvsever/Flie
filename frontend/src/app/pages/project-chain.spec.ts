@@ -394,3 +394,44 @@ describe('ProjectChain', () => {
     expect(letter()).not.toContain('Limosa');
   });
 });
+
+// BC2, ADR 0030 amendment of 24 December 2026; synthetic companies.
+describe('ChainLiability in the chain', () => {
+  const own = party({
+    id: 'm',
+    parentId: 'c',
+    role: 'main-contractor',
+    name: 'Us',
+    ownCompany: true,
+  });
+  const roofer = party({
+    id: 'r',
+    parentId: 'm',
+    role: 'subcontractor',
+    name: 'Roofer',
+    contractValueExclVatCents: 1_250_000,
+  });
+
+  it('says who comes before the company, and the recorded price as the limit', async () => {
+    const { root } = await render([
+      party({}),
+      own,
+      roofer,
+      party({ id: 'h', parentId: 'r', role: 'subcontractor', name: 'Helper' }),
+    ]);
+    const block = root.querySelector('flie-chain-liability');
+    const lines = [...(block?.querySelectorAll('li') ?? [])].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain('Roofer: your company hired it, so it can be called on directly');
+    expect(lines[0]).toContain('12,500.00');
+    expect(lines[1]).toContain('Helper: first Roofer, in that order; then your company');
+    expect(block?.textContent).toContain('Flie does not know whether any of these companies has');
+  });
+
+  it('shows nothing while the company hired nobody', async () => {
+    const { root } = await render([party({}), own]);
+    expect(root.querySelector('flie-chain-liability details')).toBeNull();
+  });
+});
