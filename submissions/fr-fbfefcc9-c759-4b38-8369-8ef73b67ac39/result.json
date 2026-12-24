@@ -1,0 +1,1943 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8c582cd181ffbef20dd2ff7d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-86"
+  },
+  "baseCommit": "220400b8f71d5c35511112c2c36055dfb1392805",
+  "startedAt": "2026-12-24T11:12:38Z",
+  "completedAt": "2026-12-24T11:19:39Z",
+  "assigned": [
+    "lk-04df1663-0249-4eb2-82e1-7fe0f1dbad36",
+    "lk-058d4d43-7e59-4445-99c1-2c4932d54d24",
+    "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc",
+    "lk-0b77502a-857e-4527-bca9-97f3298afdb3",
+    "lk-115fdea8-f702-435a-9dbb-8ed4b5a84d6a",
+    "lk-14afeed7-d53a-4ab0-ad73-c3e34a8c59d3",
+    "lk-171c35bc-d259-4768-9ab6-cbfb85fa18f3",
+    "lk-1797bc92-7d1f-423d-9530-c8ee34e0eec5",
+    "lk-229cb81a-a65f-4372-96df-fa4500d5d286",
+    "lk-234cf32d-6df9-4ffc-9756-0b7076994f6b",
+    "lk-244cdb32-86ef-4e82-9ea9-ab0ee7ccec02",
+    "lk-24f9ebc8-2137-4f18-8d5d-b66e2b50fec7",
+    "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+    "lk-31e6e3d6-d2cc-4ade-acb1-0d12b89f212f",
+    "lk-324c8a68-5284-43c8-874b-beb0507442c4",
+    "lk-391ede92-3c5f-43a2-977c-06a3fb93cc54",
+    "lk-39f0b999-7cf9-497e-869b-12b17770078d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04df1663-0249-4eb2-82e1-7fe0f1dbad36",
+      "inputSha256": "bb59b2e5830cfdc12acf72c8a84074577825d951d5931d73d716af283fa48e01",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than needed. Art. 4.5.3.1 has its quoted version from 4 October 2014, and art. 4.5.1.1 § 2 already applied section 4.5.3 with the same exclusion for actual building, demolition or road works in the text given by the decree of 10 February 2017, in force on 23 February 2017. The version of 26 November 2022 only added section 4.5.5 to that paragraph, which this record does not rely on. The rule today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2017-02-23 and cite the decree of 10 February 2017 for art. 4.5.1.1 § 2.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": [
+            "e6",
+            "e7",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f413e0598b86dc694f12ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89adb266b24b90d8eaf084f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-344d2acc6424eb3f1c86cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f3df8fa4033bb7f3af6812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0852d0c945efa0be7ca642f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf8cc3216ae0602702e5d5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63760dffdb558c0babdaa1c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff4b6a4e009c3c82c3d3037f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6e023e597e4fd96d7edcff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b7ae6217e86f24e31c9bb9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a96af34aa7779253a26a02",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "bb59b2e5830cfdc12acf72c8a84074577825d951d5931d73d716af283fa48e01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company as operator of a class 1 or 2 installation; actual building, demolition and road works are excluded.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-058d4d43-7e59-4445-99c1-2c4932d54d24",
+      "inputSha256": "0ee8707fae0f04c8a20b08802c52d6a6f7d95b61bec9bc53b338f0c05abd858a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12d5ea81176ccf5cd56f1719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c317f45e02e0d6680a9861",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaf762d50b8054626a1a598c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e4c1f719cad6ac34098fec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-090402b9f017dd6a114719f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc6b5010c6c7ee9f0b1fbd9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c68745423407e82addf1f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df2e302690badd3223af614f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ef69085b21415b8b08555a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c70776abac14429e019c3f23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eed427ed5e2544b3dfa33cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cb7485f37cde7f4bcd2e88d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c7035ec8812b27da51f98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cf6c5c187c96d9be2606f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981413ab8d99dbfcf43acfdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcae8c1ac2cec15bba1487f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9459217f05780092264fd9a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "0ee8707fae0f04c8a20b08802c52d6a6f7d95b61bec9bc53b338f0c05abd858a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc",
+      "inputSha256": "4f88d01f455c463aadc37ded6147e9631d6a9c88c7657a5b9b60da7daeaf6dd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97db46be26c67626b31370ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a14804b3619a73ff3d62660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8790c31227e274e9fea28466",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df915fc184ba86a0deb1fac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf602cafe812656eb5ce3a35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc688c7f6579dc8c51b30155",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc5d8d52b58cae05b497935",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "4f88d01f455c463aadc37ded6147e9631d6a9c88c7657a5b9b60da7daeaf6dd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b77502a-857e-4527-bca9-97f3298afdb3",
+      "inputSha256": "cbc3d55ea300de72db6c71a2588b9dda86868597acd3c797ed634aa16505a1d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than needed. The decree that made the version of 1 January 2025 changed only paragraphs 1 and 2 of art. 5.17.4.2.5, which this record does not state. The pit rules stand in the decree of 16 May 2014 with effect from 1 June 2015; the reference to the environmental permit in § 7 and the printed version of annex 5.17.6 date from 23 February 2017. The rule today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Establish the start of the complete quoted wording from the amending decrees of 2017 and 2019, or use 2015-06-01 for the pit rules with the later wording changes described in the note.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": [
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e26"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd7dc2ffd53049c7630b34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed75e5ee943caa77491675e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b68ed1ec3ef91166413cf7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1b1b35c1aab2303c9696856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3784556879cdd56a2093b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c832ac7891231cca154d487",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89317f59c41315858f20f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cb2363e2a5488d89690daa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ceb0f7949bf00cb15f622ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da0278e595518f6e219a7467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27f82285e1fd336095734bd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcaf3bf92bf3bfb83e0bbef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36009889948c072c96281874",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules.",
+      "attestation": {
+        "propositionSha256": "cbc3d55ea300de72db6c71a2588b9dda86868597acd3c797ed634aa16505a1d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-115fdea8-f702-435a-9dbb-8ed4b5a84d6a",
+      "inputSha256": "ed1b418c8961f15caa933b143b767f6313b59dae7e1ff1f39f06c50130ae029e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c3a53cf2b33ec7312251a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a03fb132ad38e2ea968c673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe9356377841d6e67e8801d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57aff57559f73a3e2e3e0faf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6b66204a952020300ca1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5dfb4cd7fb938b57659c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c54e96cf32491adcda029766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fb42ab9b95b5adc1cca90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d8db85054efe8ad7c1ca11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0607c44cfb492fa8d2966c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61d820967dd0edbe4959f799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a47ca30f97fa288a2a5867a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f219cb895a697ce6b8ba942a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "ed1b418c8961f15caa933b143b767f6313b59dae7e1ff1f39f06c50130ae029e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-14afeed7-d53a-4ab0-ad73-c3e34a8c59d3",
+      "inputSha256": "316839489a1a386aa4ee14a3742f3111685fbbba23fc245266dc489e046e420c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d8db85054efe8ad7c1ca11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0607c44cfb492fa8d2966c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1c3a53cf2b33ec7312251a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a03fb132ad38e2ea968c673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57aff57559f73a3e2e3e0faf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6b66204a952020300ca1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b0e1028f48acd7acb65d3f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4327bac8b0c84a51fad0b2a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f5dfb4cd7fb938b57659c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61d820967dd0edbe4959f799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a47ca30f97fa288a2a5867a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f219cb895a697ce6b8ba942a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "316839489a1a386aa4ee14a3742f3111685fbbba23fc245266dc489e046e420c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-171c35bc-d259-4768-9ab6-cbfb85fa18f3",
+      "inputSha256": "52abb584d4a8754da60311fbe6563961534f547a659dcf6a154eb6422e9807bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than needed. Art. 5.17.3.3.14 § 2 has stood in the quoted wording since 1 June 2015, and the quoted part of art. 5.17.3.3.17 is the same in the decree of 16 May 2014. The version of 23 February 2017 belongs to permit wording elsewhere in art. 5.17.3.3.17. The rule today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2015-06-01 and cite art. 265 of the decree of 16 May 2014, which replaced section 5.17.3 from that date.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": [
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-753a0f5c3cc660c4dd19e5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba93d4597bab6d768083e3e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71b1f284221cf267c07fe95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2891c03bb3f592263ca93097",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2baa2427b24a0171c9ae06fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fedee67080b277e8e2714c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "52abb584d4a8754da60311fbe6563961534f547a659dcf6a154eb6422e9807bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1797bc92-7d1f-423d-9530-c8ee34e0eec5",
+      "inputSha256": "dd634fee2248a973e5e1493f6ea8e49813861d0e15096a2b3bfdc4f93b8b624d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ac059135bd19e5b76dfd2f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c05e27222905a508a4cacee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ffa5b5d16b5b38545c5541f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. Not blind: The record itself says it was reviewed by Opus.",
+      "attestation": {
+        "propositionSha256": "dd634fee2248a973e5e1493f6ea8e49813861d0e15096a2b3bfdc4f93b8b624d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-229cb81a-a65f-4372-96df-fa4500d5d286",
+      "inputSha256": "55d938e3dbaa349084cbc7339fa8e9d6531837785e24f6d8df3d05b81fb60396",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a175ff1f42b562d0801121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff407198d1e846efc2de940c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be47f80269f773bfc4a1e855",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5480707bfc272bbee08610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a0d45f8cdc2a79495e7a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8a1330510a2c9e0910027b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba247681fefea1e3131dfc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecb781c19230a199877200b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bcf00857e9a1063bbcad063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072c896c429f8d036a3ac8fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57aff57559f73a3e2e3e0faf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6b66204a952020300ca1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd8e0cfdf9099161560e276b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f7b0b850bf80cba58b0d57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16c2c194f8eba03e61ba76e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41115bdcce1ec5d14a90605f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c1f0d87a850dffd41d6220",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4816cc0537a910d400a534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "55d938e3dbaa349084cbc7339fa8e9d6531837785e24f6d8df3d05b81fb60396",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-234cf32d-6df9-4ffc-9756-0b7076994f6b",
+      "inputSha256": "17f958240172b488827c7c995566bf8c2556bae7aaab30e1b8918f1f1e9dbf87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff2e23733695354c79573c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f917756f147a7a12c03d2d71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "17f958240172b488827c7c995566bf8c2556bae7aaab30e1b8918f1f1e9dbf87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-244cdb32-86ef-4e82-9ea9-ab0ee7ccec02",
+      "inputSha256": "79c17051c47d56025a05128742a1ff38ec4e4e2e257b2a97caed3d8da8290685",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than needed. Art. 4.5.3.1 has its quoted version from 4 October 2014, and art. 4.5.1.1 § 2 already applied section 4.5.3 with the same exclusion for actual building, demolition or road works in the text given by the decree of 10 February 2017, in force on 23 February 2017. The version of 26 November 2022 only added section 4.5.5 to that paragraph, which this record does not rely on. The rule today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2017-02-23 and cite the decree of 10 February 2017 for art. 4.5.1.1 § 2.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": [
+            "e16",
+            "e17",
+            "e19"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89adb266b24b90d8eaf084f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-344d2acc6424eb3f1c86cf79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae2463e9880941c278caabf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36f3df8fa4033bb7f3af6812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0852d0c945efa0be7ca642f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f413e0598b86dc694f12ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b95b1a92e573493492d2bc08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65acd787428e85290efed60b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80dd5837db061cfd140ad471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf8cc3216ae0602702e5d5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0d1f93bc57422230b0fa66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b7ae6217e86f24e31c9bb9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a96af34aa7779253a26a02",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "79c17051c47d56025a05128742a1ff38ec4e4e2e257b2a97caed3d8da8290685",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company as operator of a class 1 or 2 installation; actual building, demolition and road works are excluded.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-24f9ebc8-2137-4f18-8d5d-b66e2b50fec7",
+      "inputSha256": "27e35aebacac8e9ffc20e523ec25f497aa86f689972216d5d4e7e8bc1c6a140b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f9bfb08b51290131f44b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a209d0c092ca5b2359008444",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea87a60c85f77c79822a97e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c68a88d9cea30c73006e2d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "27e35aebacac8e9ffc20e523ec25f497aa86f689972216d5d4e7e8bc1c6a140b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+      "inputSha256": "7f810158e66e5ba02d1afba9f76a5237552ef392654ea04ba1008fa94cfce564",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950dbf47c240ce4bd0e433d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d8db85054efe8ad7c1ca11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2631623fb3c5a7b09c7133a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33beaf826a54583fdf10ff9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72401a8366bf991af7c2b787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4665d6b6ecf51740dfb890d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a6caea1ef42406a007a563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60ef837594079c0fe21bc77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c10cae8657cc8bda992cb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-795791dc6947cbee9fcb35ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061c1eacd77b1e4a7d9def53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fd5c596781393e2a740047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57aff57559f73a3e2e3e0faf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6b66204a952020300ca1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bb708be81380d92da95c34d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2319eed8dbcef4a7ae56d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bded798abb0c21e69b4de40a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. Not blind: Its limitations report what earlier final reviews of this record led to.",
+      "attestation": {
+        "propositionSha256": "7f810158e66e5ba02d1afba9f76a5237552ef392654ea04ba1008fa94cfce564",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-31e6e3d6-d2cc-4ade-acb1-0d12b89f212f",
+      "inputSha256": "3cc45034d4b78f3977cf1e6279388138c8e1215c8fbe0f165d89f2d0c67ce601",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be47f80269f773bfc4a1e855",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de5480707bfc272bbee08610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-482fd8346676f6d5a0d5de2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecb781c19230a199877200b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a175ff1f42b562d0801121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57aff57559f73a3e2e3e0faf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6b66204a952020300ca1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f7b0b850bf80cba58b0d57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d16c2c194f8eba03e61ba76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eb6784b6bbbc954a2ecdc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41115bdcce1ec5d14a90605f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c1f0d87a850dffd41d6220",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4816cc0537a910d400a534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "3cc45034d4b78f3977cf1e6279388138c8e1215c8fbe0f165d89f2d0c67ce601",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-324c8a68-5284-43c8-874b-beb0507442c4",
+      "inputSha256": "d56c446328b8711a3f3cdea7b7936b3ad503b29b5ee90dec49491985a1bbfe72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-858ab27ae51e32ebd65304e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d19fa59be023eef7ca92174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7fd8af0417ac58b3a1bc5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1642a97111fc44b1195a540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae31b858a531cfc312ddef3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a977df353f32fb392cca35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-382c93e630ff33f217c011c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a98b71a80a05bbbdf036b7f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2042a097737732c06c73415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09e0b96e0388221e54efb36e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8aba5c441d8fc671e6bfe0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41d58a8b789f870c35028ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-950c195b0d9237e9a5be8319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bbc5a54af37fc82c64a4410",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7310c407f712e18e2a564e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f35bd20b1936180a1851a783",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-069e45f81757a3a56b3b9d1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2f6c7146-471c-40f7-97d3-829e1a202221": "0ee8812502d371cedeff466303b49ab4f488c20ec250b42fc248fe85cd120a81"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "d56c446328b8711a3f3cdea7b7936b3ad503b29b5ee90dec49491985a1bbfe72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-391ede92-3c5f-43a2-977c-06a3fb93cc54",
+      "inputSha256": "32bdca6f208a764b78c0799e9e248c7db26ca339121cc68f3e005b81f6592edb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-382c93e630ff33f217c011c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-858ab27ae51e32ebd65304e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d19fa59be023eef7ca92174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1642a97111fc44b1195a540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae31b858a531cfc312ddef3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a977df353f32fb392cca35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a98b71a80a05bbbdf036b7f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2042a097737732c06c73415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09e0b96e0388221e54efb36e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8aba5c441d8fc671e6bfe0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41d58a8b789f870c35028ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-950c195b0d9237e9a5be8319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bbc5a54af37fc82c64a4410",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2f6c7146-471c-40f7-97d3-829e1a202221": "0ee8812502d371cedeff466303b49ab4f488c20ec250b42fc248fe85cd120a81"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "32bdca6f208a764b78c0799e9e248c7db26ca339121cc68f3e005b81f6592edb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-39f0b999-7cf9-497e-869b-12b17770078d",
+      "inputSha256": "5f176c6c05684af27148d78e170437ebedc703dff82530ac93bdcec8e753d85c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32d1b431df1f0da22c14111f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9648e4f076aec008c66d34ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879662def1aa7a77cbb79392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc6d92a2ddc00c23bc8ea71d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de097f91043df45d9feee1bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cecbd5679aef46285dea741",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ad954ef01bfd461d07cb05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-159c6f8b2c506a1ff14ea4d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b5dd071669e4dd3995b43c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e1efceac135aefdbca2e9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7be52a55217258785046c9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+      ],
+      "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. Not blind: The record itself says it was reviewed by Fable.",
+      "attestation": {
+        "propositionSha256": "5f176c6c05684af27148d78e170437ebedc703dff82530ac93bdcec8e753d85c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental rule that concerns a construction company as operator of a classified installation.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.8,
+      "detail": "run by the remote factory executor at 220400b8f71d5c35511112c2c36055dfb1392805"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.0,
+      "detail": "run by the remote factory executor at 220400b8f71d5c35511112c2c36055dfb1392805"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+    },
+    {
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+    },
+    {
+      "sourceId": "flemish-environment-eu-directives-amendment-decree-2013-06-07",
+      "sourceSha256": "4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a"
+    },
+    {
+      "sourceId": "flemish-environmental-permit-entry-into-force-amendment-decree-2017-02-10",
+      "sourceSha256": "1ff823fa7a48ecc117c8eafdad146499006c02a0c300e9413792e70cb0be5164"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    }
+  ]
+}
