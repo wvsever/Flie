@@ -2611,6 +2611,9 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                 return "busy"
             return "fallback"
         except (Ineligible, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            if isinstance(error, Ineligible):
+                # Only fixed, credential-free texts; the reason code alone hid a failed Git download.
+                q.notice(f"Merge group creation refused: {error}")
             reason = ("GROUP_IDENTITY_UNCERTAIN" if isinstance(error, Ineligible) else
                       _recovery.diagnostic(q.notice, "START_GROUP", error))
             # A POST may have committed even if the response was lost. Never
