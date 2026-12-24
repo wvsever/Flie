@@ -71,6 +71,7 @@ export async function resetDatabase(): Promise<void> {
       'snag_changes',
       'snags',
       'work_order_asbestos',
+      'work_order_asbestos_removals',
       'asbestos_finding_outcomes',
       'ground_finding_photos',
       'ground_finding_changes',

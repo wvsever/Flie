@@ -3114,6 +3114,8 @@ async function companyChoices(): Promise<{
     weatherAbsences: true,
     // Work orders ask what is known about asbestos (BC48, ADR 0096).
     asbestosCheck: true,
+    // The company removes some asbestos itself: the notice and the trainings (ADR 0198).
+    asbestosRemoval: true,
     // Facts per worker for the payroll office (BC35, ADR 0118) and the log of privacy requests
     // and incidents (BC63, ADR 0119); on here only.
     paySpecialWork: true,
@@ -5750,7 +5752,8 @@ async function groundWorksNotes(): Promise<{ klip: boolean; pipeline: boolean; w
  * The asbestos check (BC48, ADR 0096). At the Gent flats a roof order for tomorrow has no answer, so
  * the ready-to-start check asks; the two trenches there touch nothing that already stood. At the
  * Bruges house the crew found a broken board behind the boiler and the office told the customer;
- * the analysis is still to come.
+ * the analysis is still to come. In twenty days the company takes asbestos cement sheets away
+ * itself: the notice is still to be sent, and one worker followed the training (ADR 0198).
  */
 async function asbestosCheck(): Promise<{ asked: boolean; told: boolean }> {
   const content = ASBESTOS[language];
@@ -5783,6 +5786,20 @@ async function asbestosCheck(): Promise<{ asked: boolean; told: boolean }> {
     });
   const open = await order(siteIds.ghent, content.openTitle, tomorrow);
   const kitchen = await order(siteIds.bruges, content.title, today, content.description);
+  const removal = await order(siteIds.bruges, content.removalTitle, addDays(today, 20));
+  await api('admin', 'PUT', `/work-orders/${removal}/asbestos-removal`, {
+    version: 0,
+    method: 'simple',
+  });
+  await api('admin', 'POST', '/safety-qualifications', {
+    id: randomUUID(),
+    workerId: workerOf('e3'),
+    kind: 'asbestos-simple-training',
+    issuer: text.safety.issuer,
+    reference: 'SYNTH-AS-E3',
+    obtainedOn: addDays(today, -60),
+    validUntil: addDays(today, 304),
+  });
   await api('admin', 'PUT', `/work-orders/${kitchen}/asbestos`, {
     version: 0,
     answer: 'identified',

@@ -576,6 +576,7 @@ export type RouteId =
   // The asbestos check before a job and a find during it (BC48, ADR 0096): records only.
   | 'workOrder.asbestos.get'
   | 'workOrder.asbestos.put'
+  | 'workOrder.asbestosRemoval.put'
   | 'workOrder.asbestosFinds.create'
   | 'groundFinding.asbestosOutcome'
   | 'worksite.snagLinks.list'
@@ -1509,6 +1510,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/work-orders/:id/asbestos',
     methods: { GET: 'workOrder.asbestos.get', PUT: 'workOrder.asbestos.put' },
+  },
+  {
+    path: '/work-orders/:id/asbestos-removal',
+    methods: { PUT: 'workOrder.asbestosRemoval.put' },
   },
   {
     path: '/work-orders/:id/asbestos-finds',

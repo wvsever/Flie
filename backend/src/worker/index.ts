@@ -1419,6 +1419,9 @@ const SITE_HANDLERS = {
   'workOrder.asbestos.put': siteMutation((c, b) =>
     asbestosCheck.saveAsbestosAnswer(c.sites, c.actor, id(c), b),
   ),
+  'workOrder.asbestosRemoval.put': siteMutation((c, b) =>
+    asbestosCheck.saveAsbestosRemoval(c.sites, c.actor, id(c), b),
+  ),
   'workOrder.asbestosFinds.create': (c) =>
     withJson(c, async (body) => {
       const result = await asbestosCheck.recordAsbestosFind(c.sites, c.actor, id(c), body);

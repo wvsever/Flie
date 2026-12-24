@@ -1375,6 +1375,8 @@ export const ASBESTOS: Record<
   DemoLanguage,
   {
     readonly openTitle: string;
+    /** Own removal work, weeks ahead (ADR 0198). */
+    readonly removalTitle: string;
     readonly title: string;
     readonly description: string;
     readonly note: string;
@@ -1384,6 +1386,7 @@ export const ASBESTOS: Record<
 > = {
   nl: {
     openTitle: 'Dakbedekking van het bijgebouw vernieuwen',
+    removalTitle: 'Asbestcement golfplaten van de berging wegnemen',
     title: 'Oude keuken en ketelkast uitbreken',
     description: 'Kasten, tegels en de plaat achter de ketel. Bouwjaar van de woning: 1968.',
     note: 'Grijze plaat achter de ketel, aan één hoek gebroken. Werk in de keuken stilgelegd.',
@@ -1392,6 +1395,7 @@ export const ASBESTOS: Record<
   },
   fr: {
     openTitle: 'Renouveler la couverture de l’annexe',
+    removalTitle: 'Enlever les plaques ondulées en amiante-ciment de la remise',
     title: 'Démonter l’ancienne cuisine et le placard de la chaudière',
     description: 'Armoires, carrelage et la plaque derrière la chaudière. Maison de 1968.',
     note: 'Plaque grise derrière la chaudière, cassée à un coin. Travail arrêté dans la cuisine.',

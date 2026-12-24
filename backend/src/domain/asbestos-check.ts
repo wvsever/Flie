@@ -145,3 +145,59 @@ export const sameOutcome = (a: AsbestosOutcomeFields, b: AsbestosOutcomeFields):
   a.resultReference === b.resultReference &&
   a.restartOn === b.restartOn &&
   a.restartBy === b.restartBy;
+
+/** Only the simple operations of the Code, annex VI.3-2, A, or any other technique (art. VI.3-53). */
+export const REMOVAL_METHODS = ['simple', 'other'] as const;
+export type RemovalMethod = (typeof REMOVAL_METHODS)[number];
+
+/**
+ * Own removal work on one order (ADR 0198; Code, art. VI.3-27, § 2): the notice the office sent, the
+ * first day it states and the inspectorate's written agreement to urgent works. The browser works
+ * out the last day for the notice.
+ */
+export interface AsbestosRemovalFields {
+  readonly method: RemovalMethod | null;
+  readonly noticeSentOn: LocalDate | null;
+  readonly noticeStartOn: LocalDate | null;
+  readonly noticeReference: string | null;
+  readonly agreedOn: LocalDate | null;
+}
+
+/** A notice has its day and the start it states; without one there is no reference or agreement. */
+export function readAsbestosRemoval(body: Body, today: LocalDate): Read<AsbestosRemovalFields> {
+  const none = { noticeSentOn: null, noticeStartOn: null, noticeReference: null, agreedOn: null };
+  const method = body['method'] ?? null;
+  if (method === null) return { ok: true, value: { method, ...none } };
+  if (!isOneOf(REMOVAL_METHODS, method)) return refuse('method', 'unknown');
+  const sent = pastDay(body, 'noticeSentOn', today);
+  if ('refused' in sent) return sent.refused;
+  const agreed = pastDay(body, 'agreedOn', today);
+  if ('refused' in agreed) return agreed.refused;
+  const reference = optionalText(body['noticeReference'], ASBESTOS_TEXT_MAX, false);
+  if (reference === undefined) return refuse('noticeReference', 'length');
+  const start = body['noticeStartOn'] ?? null;
+  if (start !== null && start !== '' && !isLocalDate(start)) return refuse('noticeStartOn', 'date');
+  const stated = start === '' ? null : start;
+  if (sent.value === null)
+    return stated === null && reference === null && agreed.value === null
+      ? { ok: true, value: { method, ...none } }
+      : refuse('noticeSentOn', 'missing');
+  if (stated === null) return refuse('noticeStartOn', 'missing');
+  return {
+    ok: true,
+    value: {
+      method,
+      noticeSentOn: sent.value,
+      noticeStartOn: stated,
+      noticeReference: reference,
+      agreedOn: agreed.value,
+    },
+  };
+}
+
+export const sameRemoval = (a: AsbestosRemovalFields, b: AsbestosRemovalFields): boolean =>
+  a.method === b.method &&
+  a.noticeSentOn === b.noticeSentOn &&
+  a.noticeStartOn === b.noticeStartOn &&
+  a.noticeReference === b.noticeReference &&
+  a.agreedOn === b.agreedOn;

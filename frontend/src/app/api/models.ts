@@ -238,6 +238,9 @@ export type SafetyKind =
   | 'first-aid'
   | 'diisocyanate-training'
   | 'road-signs'
+  | 'asbestos-training'
+  | 'asbestos-simple-training'
+  | 'asbestos-refresher'
   | 'other';
 /** The level a diisocyanate training's certificate names (BC49, ADR 0114). */
 export type TrainingLevel = 'general' | 'intermediate' | 'advanced';

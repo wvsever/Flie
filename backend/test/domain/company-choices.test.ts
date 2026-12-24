@@ -121,6 +121,7 @@ describe('company choices', () => {
       pumpingLog: false,
       signalChecklist: false,
       signedPaperPhotos: false,
+      asbestosRemoval: false,
       publicSiteEvents: false,
       workerCatchUp: false,
       weatherReturn: false,

@@ -5272,6 +5272,13 @@ paths:
                     oneOf:
                       - $ref: '#/components/schemas/AsbestosRecord'
                       - type: 'null'
+                  removal:
+                    description: >-
+                      Own removal work, to administrators and the site's supervisor on a site in Belgium while the
+                      choice asbestosRemoval is on too; absent otherwise (ADR 0198).
+                    oneOf:
+                      - $ref: '#/components/schemas/AsbestosRemoval'
+                      - type: 'null'
                   finds: { type: array, items: { $ref: '#/components/schemas/AsbestosFind' } }
                   canEdit: { type: boolean }
                   canReport: { type: boolean }
@@ -5306,6 +5313,44 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AsbestosRecord' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/asbestos-removal:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveAsbestosRemoval
+      summary: Save the company's own asbestos removal on an order and its notice (administrators, BC48, ADR 0198).
+      description: >-
+        version is the record's version, 0 when there is none; an older one is 409 stale-version and the same values
+        again return the record unchanged. A null method takes the record back. noticeSentOn and agreedOn are no later
+        than today (422 future); a notice needs noticeStartOn, and without a notice there is no start, reference or
+        agreement (422 missing). 409 choice-off unless the company's choices asbestosCheck and asbestosRemoval are
+        both on, site-abroad on a site outside Belgium. Flie sends no notice. The audit event never holds the reference.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version, method]
+              properties:
+                version: { type: integer, minimum: 0 }
+                method: { type: [string, 'null'], enum: [simple, other, null] }
+                noticeSentOn: { type: [string, 'null'], format: date }
+                noticeStartOn: { type: [string, 'null'], format: date }
+                noticeReference: { type: [string, 'null'], maxLength: 200 }
+                agreedOn: { type: [string, 'null'], format: date }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AsbestosRemoval' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -14678,6 +14723,8 @@ paths:
                     contractDates,
                     productsToComplete,
                     trainingsEnding,
+                    asbestosNotices,
+                    asbestosTrainings,
                   ]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
@@ -14754,6 +14801,24 @@ paths:
                     type: integer
                     minimum: 0
                     description: Active workers whose last diisocyanate training ends within 30 days or has ended (BC49).
+                  asbestosNotices:
+                    type: array
+                    maxItems: 100
+                    description: >-
+                      Own asbestos removal ahead, soonest first (BC48, ADR 0198): planned within 29 days without a
+                      notice, or on another day than the notice states (moved). Empty while the choice is off.
+                    items:
+                      type: object
+                      required: [workOrderId, title, plannedOn, moved]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        plannedOn: { type: string, format: date }
+                        moved: { type: boolean }
+                  asbestosTrainings:
+                    type: integer
+                    minimum: 0
+                    description: Active workers whose last asbestos training or refresher ends within 30 days or has ended (BC48).
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:
@@ -15916,7 +15981,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, publicSiteEvents, workerCatchUp, weatherReturn, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -16000,6 +16065,7 @@ paths:
                 pumpingLog: { type: boolean }
                 signalChecklist: { type: boolean }
                 signedPaperPhotos: { type: boolean }
+                asbestosRemoval: { type: boolean }
                 publicSiteEvents: { type: boolean }
                 workerCatchUp: { type: boolean }
                 weatherReturn: { type: boolean }
@@ -17991,6 +18057,33 @@ paths:
                         worksiteId: { type: string, format: uuid }
                         worksiteLabel: { type: string }
                         doubt: { type: boolean }
+                  removals:
+                    type: array
+                    description: >-
+                      Only while the company records its own asbestos removal (BC48, ADR 0198): the day's work orders
+                      with it on sites in Belgium, not accepted, with the days of the notice.
+                    items:
+                      type: object
+                      required:
+                        [
+                          workOrderId,
+                          title,
+                          worksiteId,
+                          worksiteLabel,
+                          method,
+                          noticeSentOn,
+                          noticeStartOn,
+                          agreedOn,
+                        ]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        method: { type: string, enum: [simple, other] }
+                        noticeSentOn: { type: [string, 'null'], format: date }
+                        noticeStartOn: { type: [string, 'null'], format: date }
+                        agreedOn: { type: [string, 'null'], format: date }
                   untoldDevices:
                     type: array
                     description: >-
@@ -19795,6 +19888,38 @@ components:
         version: { type: integer, minimum: 1 }
         updatedByName: { type: string }
         updatedAt: { type: string, format: date-time }
+    AsbestosRemoval:
+      type: object
+      description: The company's own asbestos removal on an order, with the notice it sent (BC48, ADR 0198).
+      required:
+        [
+          method,
+          noticeSentOn,
+          noticeStartOn,
+          noticeReference,
+          agreedOn,
+          version,
+          updatedByName,
+          updatedAt,
+        ]
+      properties:
+        method:
+          type: [string, 'null']
+          enum: [simple, other, null]
+          description: simple is only the simple operations of the Code of well-being at work, annex VI.3-2, A.
+        noticeSentOn: { type: [string, 'null'], format: date }
+        noticeStartOn:
+          type: [string, 'null']
+          format: date
+          description: The first day of the works that the notice states.
+        noticeReference: { type: [string, 'null'], maxLength: 200 }
+        agreedOn:
+          type: [string, 'null']
+          format: date
+          description: The day of the inspectorate's written agreement to urgent works.
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string }
+        updatedAt: { type: string, format: date-time }
     AsbestosFind:
       type: object
       description: Material that may hold asbestos, found during a job, with what followed (BC48, ADR 0096).
@@ -20383,6 +20508,9 @@ components:
           first-aid,
           diisocyanate-training,
           road-signs,
+          asbestos-training,
+          asbestos-simple-training,
+          asbestos-refresher,
           other,
         ]
     TemporaryMobile:
@@ -23379,6 +23507,7 @@ components:
           pumpingLog,
           signalChecklist,
           signedPaperPhotos,
+          asbestosRemoval,
           publicSiteEvents,
           workerCatchUp,
           weatherReturn,
@@ -23619,6 +23748,9 @@ components:
         signedPaperPhotos:
           type: boolean
           description: Whether photos of a signed fire permission are kept, encrypted (BC61, ADR 0189); off by default.
+        asbestosRemoval:
+          type: boolean
+          description: Whether the company records asbestos it removes itself; also needs asbestosCheck (BC48, ADR 0198); off by default.
         publicSiteEvents:
           type: boolean
           description: Whether supervisors record on site what may cost time or money on public works (BC43, ADR 0097); off by default.
@@ -23902,6 +24034,7 @@ components:
               pumpingLog,
               signalChecklist,
               signedPaperPhotos,
+              asbestosRemoval,
               publicSiteEvents,
               workerCatchUp,
               weatherReturn,
@@ -23999,6 +24132,7 @@ components:
             pumpingLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             signalChecklist: { $ref: '#/components/schemas/CompanyChoiceChange' }
             signedPaperPhotos: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            asbestosRemoval: { $ref: '#/components/schemas/CompanyChoiceChange' }
             publicSiteEvents: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerCatchUp: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherReturn: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -24218,7 +24352,7 @@ components:
         digest: { type: string, description: SHA-256 of what is shown; sent back with the answer. }
     DocumentKind:
       type: string
-      enum: [product, as-built, manual, other]
+      enum: [product, as-built, manual, post-intervention, other]
     ProjectDocument:
       type: object
       description: A document of a project (BC40, BC62, ADR 0188).

@@ -1490,7 +1490,7 @@ export const pagesNl: PageMessages = {
   'bundle.failed':
     'Er is niets opgeslagen, omdat een bestand niet gelezen kon worden. Probeer opnieuw.',
   'handover.notHeld':
-    'Niet in Flie: het postinterventiedossier van de coördinator, plannen die niemand hierboven toevoegde en alles waarvan hier geen bestand is. Voeg die zelf toe.',
+    'Niet in Flie: plannen die niemand hierboven toevoegde en alles waarvan hier geen bestand is. Voeg die zelf toe.',
   'handover.open': 'Opleverdossier openen',
   'handover.photos': 'Foto’s: {count}',
   'handover.proofs': 'Gekoppelde leveringen, materiaal en foto’s: {count}',
@@ -12556,7 +12556,7 @@ export const pagesNl: PageMessages = {
     'Je beheerder moet eerst de sleutel instellen die bestanden versleutelt. Tot dan kan hier niets bij.',
   'documents.none': 'Nog geen documenten.',
   'documents.hint':
-    'Technische fiches van producten, as-builtplannen en onderhoudshandleidingen. Alleen beheerders zien ze, en een klant alleen wat je deelt.',
+    'Technische fiches van producten, as-builtplannen, onderhoudshandleidingen en het postinterventiedossier van de veiligheidscoördinator. Alleen beheerders zien ze, en een klant alleen wat je deelt.',
   'documents.kind': 'Wat het is',
   'documents.kind.product': 'Productdocument',
   'documents.kind.as-built': 'As-builtdocument',
@@ -12567,7 +12567,8 @@ export const pagesNl: PageMessages = {
   'documents.name': 'Naam van het document',
   'documents.nameHint': 'Bijvoorbeeld het product, of wat het plan toont.',
   'documents.file': 'Bestand',
-  'documents.fileHint': 'Een pdf of een foto, hoogstens 5 MB. Het wordt versleuteld bewaard.',
+  'documents.fileHint':
+    'Een pdf of een foto, hoogstens 5 MB. Het wordt versleuteld bewaard. Voeg een groter bestand in delen toe.',
   'documents.photo': 'Foto',
   'documents.add': 'Document toevoegen',
   'documents.added': 'Document toegevoegd.',
@@ -12594,6 +12595,76 @@ export const pagesNl: PageMessages = {
     'De foto’s, met de naam en de handtekening op het blad. Ze worden versleuteld bewaard en verwijderd met je oude gegevens of na vijf jaar. Zet je dit uit, dan kan niemand ze nog openen en verdwijnen ze pas na die termijn. Verwijder ze eerst als ze vroeger weg moeten.',
   'choices.signedPaperPhotos.law':
     'De Codex over het welzijn op het werk vraagt een schriftelijke vuurvergunning, geen foto ervan. Bewaar ook het blad. Een AI-lezing; geen jurist keek ze na.',
+  'handover.state.not-received': 'Niet ontvangen',
+  'documents.kind.post-intervention': 'Postinterventiedossier van de veiligheidscoördinator',
+  'safety.kind.asbestos-training': 'Asbestverwijdering, basisopleiding (32 uur)',
+  'safety.kind.asbestos-simple-training': 'Asbest, alleen eenvoudige handelingen (8 uur)',
+  'safety.kind.asbestos-refresher': 'Asbest, jaarlijkse bijscholing (8 uur)',
+  'safety.asbestosYear':
+    'De bijscholing is jaarlijks, dus Flie vult één jaar in; pas het aan als het attest iets anders zegt. Wie een bijscholing mist, volgt opnieuw de basisopleiding (codex over het welzijn op het werk, art. VI.3-67 en VI.3-68). De organisator moet op de lijst van de FOD Werkgelegenheid staan. Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice':
+    'Voor je eigen asbestverwijdering op {site} is geen melding aan de arbeidsinspectie geregistreerd. Die gebeurt ten laatste 15 kalenderdagen voor de start (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice-short':
+    'De melding voor je eigen asbestverwijdering op {site} vertrok minder dan 15 kalenderdagen voor de start die erin staat, en er is geen schriftelijk akkoord van de inspectie geregistreerd (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice-moved':
+    'De melding voor je eigen asbestverwijdering op {site} vermeldt een andere start dan de geplande dag. De inspectie moet een wijziging zo snel mogelijk vernemen, met de reden (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-training':
+    'Je bedrijf verwijdert asbest op {site} en er is geen opleiding voor dat werk geregistreerd. Wie het doet, heeft eerst de opleiding nodig: kijk het na of geef de taak aan iemand die opgeleid is (codex over het welzijn op het werk, art. VI.3-67). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-refresher':
+    'Je bedrijf verwijdert asbest op {site} en de geregistreerde asbestopleiding is afgelopen. Wie de jaarlijkse bijscholing mist, volgt opnieuw de basisopleiding voor dit werk (codex over het welzijn op het werk, art. VI.3-68). Een AI-lezing; geen jurist keek ze na.',
+  'officeReminder.asbestosNotice':
+    'Asbestverwijdering “{title}” op {start}: meld het ten laatste op {last} aan de arbeidsinspectie',
+  'officeReminder.asbestosNoticeLate':
+    'Asbestverwijdering “{title}” op {start}: geen melding geregistreerd, en de laatste dag was {last}',
+  'officeReminder.asbestosNoticeMoved':
+    'Asbestverwijdering “{title}” is nu op {start}: meld de wijziging aan de arbeidsinspectie',
+  'officeReminder.asbestosNoticesMore': 'Nog {count} asbestverwijderingen met een open melding',
+  'officeReminder.asbestosTraining':
+    '{count} werknemers van wie de asbestopleiding binnenkort afloopt of afgelopen is',
+  'officeReminder.asbestosTraining.one':
+    '1 werknemer van wie de asbestopleiding binnenkort afloopt of afgelopen is',
+  'choices.asbestosRemoval.title': 'Asbest dat je zelf verwijdert',
+  'choices.asbestosRemoval.question': 'Verwijdert je bedrijf zelf asbest?',
+  'choices.asbestosRemoval.on':
+    'Ja: volg de melding en de opleidingen op. Hiervoor is ook ‘Asbest: vragen voor elk werk’ nodig.',
+  'choices.asbestosRemoval.what':
+    'Op de asbestpagina van een werkbon: of het je eigen verwijdering is, de laatste dag voor de melding aan de arbeidsinspectie en de melding die je verstuurde. De controle ‘Klaar om te starten’ en het Overzicht tonen een open melding en mensen zonder geldige opleiding. Uitzetten verwijdert niets.',
+  'choices.asbestosRemoval.law':
+    'Codex over het welzijn op het werk, art. VI.3-27, VI.3-28, VI.3-67 en VI.3-68. Flie verstuurt geen melding, controleert geen erkenning en legt geen werk stil. Een AI-lezing; geen jurist keek ze na.',
+  'asbestosRemoval.title': 'Je eigen asbestverwijdering',
+  'asbestosRemoval.off':
+    'Je bedrijf registreert geen eigen asbestverwijdering. Een beheerder kan dit aanzetten bij de bedrijfskeuzes.',
+  'asbestosRemoval.method': 'Verwijder je zelf asbest bij dit werk?',
+  'asbestosRemoval.methodHint':
+    'Eenvoudige handelingen zijn die van de codex over het welzijn op het werk, bijlage VI.3-2, A.',
+  'asbestosRemoval.method.none': 'Nee, of niet bekend',
+  'asbestosRemoval.method.simple': 'Ja, alleen eenvoudige handelingen',
+  'asbestosRemoval.method.other': 'Ja, met een andere techniek',
+  'asbestosRemoval.lastDay':
+    'Gepland op {start}: de melding aan de arbeidsinspectie gebeurt ten laatste op {last}.',
+  'asbestosRemoval.sentOn': 'Melding verstuurd op',
+  'asbestosRemoval.startOn': 'Start die in de melding staat',
+  'asbestosRemoval.startHint':
+    'Verschuift het werk, meld dat dan aan de inspectie en pas daarna deze dag aan.',
+  'asbestosRemoval.reference': 'Referentie van de melding (optioneel)',
+  'asbestosRemoval.agreedOn': 'Schriftelijk akkoord voor dringend werk op (optioneel)',
+  'asbestosRemoval.agreedHint':
+    'Dringend werk mag alleen vroeger starten met het schriftelijke akkoord van de inspectie.',
+  'asbestosRemoval.sent': 'Melding verstuurd op {date}.',
+  'asbestosRemoval.notSent': 'Geen melding geregistreerd.',
+  'asbestosRemoval.issue.missing': 'Er is nog geen melding geregistreerd.',
+  'asbestosRemoval.issue.late':
+    'Er is geen melding geregistreerd en de laatste dag is voorbij. Verplaats het werk, of vraag de inspectie een schriftelijk akkoord als het dringend is.',
+  'asbestosRemoval.issue.short':
+    'De melding vertrok minder dan 15 kalenderdagen voor de start die erin staat, en er is geen schriftelijk akkoord geregistreerd.',
+  'asbestosRemoval.issue.moved':
+    'De melding vermeldt {start}, niet de geplande dag. Meld de wijziging zo snel mogelijk aan de inspectie, met de reden.',
+  'asbestosRemoval.before':
+    'Raadpleeg het comité, of anders de werknemers, voor de melding vertrekt. Geef een kopie aan de werkgever op de plaats en verwittig je preventieadviseurs.',
+  'asbestosRemoval.training':
+    'Wie het werk doet, heeft de basisopleiding gevolgd en elk jaar de bijscholing. Registreer beide in het Dossier.',
+  'asbestosRemoval.source':
+    'Codex over het welzijn op het werk, art. VI.3-27, VI.3-28, VI.3-67 en VI.3-68. Flie verstuurt niets en zegt niet dat het werk mag starten. Een AI-lezing; geen jurist keek ze na.',
   'choices.publicSiteEvents.title': 'Gebeurtenissen bij overheidsopdrachten, genoteerd op de werf',
   'choices.publicSiteEvents.question':
     'Mogen ploegleiders op de werf noteren wat tijd of geld kan kosten bij een overheidsopdracht?',
