@@ -1,0 +1,376 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T01:01:44Z",
+  "executorCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+  "requestCommit": "05a9572fca3f0006b1a801084b87cee6e5c7d1a2",
+  "resourceUsage": {
+   "processCpuNanoseconds": 174227398,
+   "processPeakRssBytes": 793935872,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 174226826,
+   "waitedChildCpuNanoseconds": 4436000,
+   "waitedChildPeakRssBytes": 793935872
+  },
+  "runAttempt": "1",
+  "runId": "51478297894",
+  "startedAt": "2026-12-24T01:01:44Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-16dc538c-ba22-4e72-8dc7-32d84885de56",
+ "requestSha256": "8f72396450ed3250c29b220adc1dc6f039b2d9d648802c84406a5107f249e6df",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "dc70e613069499db2964c27f6c1720cf2b94ad831d55a1dfc041609b884d45f1",
+   "digestVersion": "2",
+   "executorCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+   "mainCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+   "propositionDigests": {
+    "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae": "ada8d2b32371fcdb67c9c63a7ce3fb9d97be61f44b28f70456677aea2a448069",
+    "lk-37266f26-5470-481e-8120-7c63d2521295": "716d0968b983b01a06200700967a5f6756f54f0e47b063d10afe5414348efe46",
+    "lk-9214f558-c222-4ede-8c17-1455dd1f06da": "17aee85e37323f88f51af8d5c594f8cfe02be2e2a6b4ae2574f14c198bef0dc0",
+    "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a": "25ed5b12a3a9ae9c0717dd4eae0021b0fa5059d11a510d9bbab9b4bb656d7413",
+    "lk-a99f1e06-3e86-4de6-9cff-a07a4f45d14a": "fe18a55d5357c33ec0acbc76842924e3d29d12f4c25608cc0bd24abf284e6419",
+    "lk-ecbe7c6e-a024-4288-9eb6-c43512d4dedd": "fad0a0ec7cc4ba7268b1fb5e37ff4a95086c2299142c484af815fc35e1199cc8",
+    "lk-f5370e3d-d059-4017-be9b-d9c588017642": "be5ce996c8a53f912b582415cc1a5047cc4ec52aead34041fa50201c14916fc1",
+    "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e": "0ab2e307d9a9a9054c4e8a4d3471a1376f232b1c629901494256283bed1bed4e"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "c838708e5818161cdd8817c8fbbc6188996fba66610a54d888d3757c40826fc8",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "eb21d9218592ef9d657f3eaadfce8a978950d6869b15e5c9fce10fec9a198d53"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "820c5ba05844dcf29d2d7cb151b5eebfba7759def89f94c42e228154c094e083",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 820c5ba05844; this record has ada8d2b32371",
+      "propositionId": "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ada8d2b32371fcdb67c9c63a7ce3fb9d97be61f44b28f70456677aea2a448069",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d8980cd901f08830c10c119d",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+    "valid": true
+   },
+   {
+    "currentDigest": "a00fe99f6f1c52223370b54fccd71b801fce9dc7613df82e75acc8915ca68c28",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a00fe99f6f1c; this record has 716d0968b983",
+      "propositionId": "lk-37266f26-5470-481e-8120-7c63d2521295",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "716d0968b983b01a06200700967a5f6756f54f0e47b063d10afe5414348efe46",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d8980cd901f08830c10c119d",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-37266f26-5470-481e-8120-7c63d2521295",
+    "valid": true
+   },
+   {
+    "currentDigest": "86e975592b84e9cc2d3d8ec1f88b023f42afe89992cea7255ce8a6f274e1afb1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 86e975592b84; this record has 17aee85e3732",
+      "propositionId": "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "17aee85e37323f88f51af8d5c594f8cfe02be2e2a6b4ae2574f14c198bef0dc0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d8980cd901f08830c10c119d",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+    "valid": true
+   },
+   {
+    "currentDigest": "4ff540332236abe0c3718b7d2336fc21c5e6c99ff49971439b295508c3947491",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4ff540332236; this record has 25ed5b12a3a9",
+      "propositionId": "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "25ed5b12a3a9ae9c0717dd4eae0021b0fa5059d11a510d9bbab9b4bb656d7413",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+    "valid": true
+   },
+   {
+    "currentDigest": "990005d2c8a33fbda453bf6bdf282b040892e6e6f28f8287be3dfda3607a9f5e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 990005d2c8a3; this record has be5ce996c8a5",
+      "propositionId": "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "be5ce996c8a53f912b582415cc1a5047cc4ec52aead34041fa50201c14916fc1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a849d529521069655837167a",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a849d529521069655837167a",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a849d529521069655837167a",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b230a92c460bcded3c909a33",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2709d79c47a10052b0f795b0",
+      "sourceId": "flemish-municipal-permit-acts-list-decree-2026-02-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2709d79c47a10052b0f795b0",
+      "sourceId": "flemish-municipal-permit-acts-list-decree-2026-02-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b0f720f91e841c2228578aac",
+      "sourceId": "flemish-municipal-permit-acts-list-decree-2026-02-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-598982f71e4140d4a06dc4f5",
+      "sourceId": "vcro-codex",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+    "valid": true
+   },
+   {
+    "currentDigest": "f153ccdd435859180c7253a1d2156e885fb8944b1e921b5c54b9a77ed7060946",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f153ccdd4358; this record has 0ab2e307d9a9",
+      "propositionId": "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0ab2e307d9a9a9054c4e8a4d3471a1376f232b1c629901494256283bed1bed4e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d8980cd901f08830c10c119d",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "fe18a55d5357c33ec0acbc76842924e3d29d12f4c25608cc0bd24abf284e6419",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d8980cd901f08830c10c119d",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a99f1e06-3e86-4de6-9cff-a07a4f45d14a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "fad0a0ec7cc4ba7268b1fb5e37ff4a95086c2299142c484af815fc35e1199cc8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-768bbeec3c015f9fc1e3feaf",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ecbe7c6e-a024-4288-9eb6-c43512d4dedd",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 8,
+   "valid": 8
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
