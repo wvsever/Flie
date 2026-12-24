@@ -1,0 +1,644 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:20:18Z",
+  "executorCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+  "requestCommit": "8f356698400ab53dc20a1be518e51d05fe2cfd67",
+  "resourceUsage": {
+   "processCpuNanoseconds": 379160706,
+   "processPeakRssBytes": 890314752,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 379160758,
+   "waitedChildCpuNanoseconds": 3195000,
+   "waitedChildPeakRssBytes": 890314752
+  },
+  "runAttempt": "1",
+  "runId": "51613216476",
+  "startedAt": "2026-12-24T15:20:18Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-6d3cc36e-14e2-4a1c-a02e-a4194b0db3db",
+ "requestSha256": "95b231f9a01c8d26ebe6d7335a9bc2f10cae8a1d4812831e9995cc2c2581cf4d",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "d867f8795bea75ec2ae4ea908c801808421a4ffbf1402cca900d1ec2417359f6",
+   "digestVersion": "2",
+   "executorCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+   "mainCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+   "propositionDigests": {
+    "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8": "0d9112e9253e316a8620f5b4901975fce5d668506bde314bd66fbde4c18927ff",
+    "lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2": "e5f45bd5abc4643d7d8aea71587e1aec97d0052c0e44ea3a8bdaece9b5288ae9",
+    "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8": "dca2d82df72c74275ea0d4fa688be4fe23d1fc7be7ae950afe06bfcd54f5f12a",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab": "226d1230d551d441e6011ae4ad79e208839463dfa84b945806b147a79f11c8f8",
+    "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419": "d6dc60a4b9567a3f0edcaaf6fa73916f13ea8cebea0645fb76f252f70069ef86",
+    "lk-c0691675-1842-43b6-b654-88eb065a6d69": "0c663984ec28fa413f1ffaf68a1c85568f503db48773491dd0dcb780c421ff9e",
+    "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b": "8120c4ddcf894ceeb3fda0529612527bd35a7d49b0f1aa5ffb8e13e3113836a2"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "55dc1afd007f1e2faea248b940d654252568b6daeee74e5f18d6451b4068110c",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1dde4e8ceb80dc679fac784a09dd3f955e880f9f52150e619bc45983dea028d5"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a6b4287727b4c7983f513996210127e2e9a5a605905a557952a652f6e2e8edc2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a6b4287727b4; this record has e5f45bd5abc4",
+      "propositionId": "lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e5f45bd5abc4643d7d8aea71587e1aec97d0052c0e44ea3a8bdaece9b5288ae9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-10a64b42c44712b137b4e93c",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4fa87de79017ab7112f3c488",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-10a64b42c44712b137b4e93c",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b0359583b6644b44de92a93e",
+      "sourceId": "eu-waste-shipment-regulation-2024-1157",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b0359583b6644b44de92a93e",
+      "sourceId": "eu-waste-shipment-regulation-2024-1157",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a78e2701c43b894d5a50e105",
+      "sourceId": "eu-waste-shipment-regulation-2024-1157",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1b1732a9c5966f94c7547bf9",
+      "sourceId": "flemish-materials-decree-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ba330ee0083f0ea50f49018a",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ba330ee0083f0ea50f49018a",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a1a71df55357a89925d1e520",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2",
+    "valid": true
+   },
+   {
+    "currentDigest": "cfb0a2d92fff88c99e9653bdf6ac34f5855a5d240aeec8ed5f26d74f03c1f0ac",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cfb0a2d92fff; this record has 0d9112e9253e",
+      "propositionId": "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0d9112e9253e316a8620f5b4901975fce5d668506bde314bd66fbde4c18927ff",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c17e9e526683a8244f54b223",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cbee5d0b470d7ad0c6786e94",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4fa87de79017ab7112f3c488",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4fa87de79017ab7112f3c488",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-38fbca2c18b9de426f196c14",
+      "sourceId": "flemish-materials-decree-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f19688f55ac9ae3be07f92a3",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f19688f55ac9ae3be07f92a3",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8",
+    "valid": true
+   },
+   {
+    "currentDigest": "9dedacabd512ec6697d995948b879ce1fdf24136ba0446536d5f84a678685a52",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9dedacabd512; this record has d6dc60a4b956",
+      "propositionId": "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d6dc60a4b9567a3f0edcaaf6fa73916f13ea8cebea0645fb76f252f70069ef86",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d7afe44f5186c33167ec0904",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cbee5d0b470d7ad0c6786e94",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cbee5d0b470d7ad0c6786e94",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4fa87de79017ab7112f3c488",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d7afe44f5186c33167ec0904",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-38fbca2c18b9de426f196c14",
+      "sourceId": "flemish-materials-decree-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f19688f55ac9ae3be07f92a3",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f19688f55ac9ae3be07f92a3",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+    "valid": true
+   },
+   {
+    "currentDigest": "3b24c786e12389d8320571ca0d43fe471ac318cd7de325ca03a1c28fdaa22318",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3b24c786e123; this record has 8120c4ddcf89",
+      "propositionId": "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8120c4ddcf894ceeb3fda0529612527bd35a7d49b0f1aa5ffb8e13e3113836a2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2d1d5fdab6c3f678c631456",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2d1d5fdab6c3f678c631456",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fa87a2e3a8a254c5de7f7920",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fa87a2e3a8a254c5de7f7920",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-03d61f300d5f95510b8f16e5",
+      "sourceId": "flemish-materials-decree-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-20488a47ae988cacdc628ca9",
+      "sourceId": "flemish-materials-decree-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f19688f55ac9ae3be07f92a3",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-1eb2f0f50b5a16dd797118bd",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f19688f55ac9ae3be07f92a3",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0f83104748e77a4ed4e04758",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b",
+    "valid": true
+   },
+   {
+    "currentDigest": "d9767ca1249f85da5ef9f6d63bc532bad760f66c8ec767df6a86241ceb953880",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d9767ca1249f; this record has 226d1230d551",
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "226d1230d551d441e6011ae4ad79e208839463dfa84b945806b147a79f11c8f8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a9ccdf76dc8609193a29c185",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a9ccdf76dc8609193a29c185",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6e0b408765cfe8e106438e83",
+      "sourceId": "flemish-materials-decree-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-04f20c945ad897c1ab36b9f4",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-04f20c945ad897c1ab36b9f4",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+    "valid": true
+   },
+   {
+    "currentDigest": "44aca3ab8e96f06e5a685646ffc5b29a3ba24e9ec17ee0a1bcb137065fc9e6bd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 44aca3ab8e96; this record has dca2d82df72c",
+      "propositionId": "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "dca2d82df72c74275ea0d4fa688be4fe23d1fc7be7ae950afe06bfcd54f5f12a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dc9968e1f6c4cfd544b475b3",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dc9968e1f6c4cfd544b475b3",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dc9968e1f6c4cfd544b475b3",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dc9968e1f6c4cfd544b475b3",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fa87a2e3a8a254c5de7f7920",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-03d61f300d5f95510b8f16e5",
+      "sourceId": "flemish-materials-decree-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0f83104748e77a4ed4e04758",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0f83104748e77a4ed4e04758",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+    "valid": true
+   },
+   {
+    "currentDigest": "8a118fa2177129916dd21f8548b707fe4437645e74ac570e024e6e0eb1e7f4d4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8a118fa21771; this record has 0c663984ec28",
+      "propositionId": "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0c663984ec28fa413f1ffaf68a1c85568f503db48773491dd0dcb780c421ff9e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dc9968e1f6c4cfd544b475b3",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2d1d5fdab6c3f678c631456",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b6afa4bd3bca577e25da6973",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b6afa4bd3bca577e25da6973",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b6afa4bd3bca577e25da6973",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b6afa4bd3bca577e25da6973",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b6afa4bd3bca577e25da6973",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-dc9968e1f6c4cfd544b475b3",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a0e3db796a68e2c8976f5bc4",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a0e3db796a68e2c8976f5bc4",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-fa87a2e3a8a254c5de7f7920",
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-03d61f300d5f95510b8f16e5",
+      "sourceId": "flemish-materials-decree-2011",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-0f83104748e77a4ed4e04758",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-0f83104748e77a4ed4e04758",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 7
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 7,
+   "valid": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-jan1-imp",
+ "status": "OK"
+}
