@@ -3490,6 +3490,9 @@ const EXPENSE_RECEIPT_HANDLERS = {
       result.value.object.body,
     );
   },
+  'expenseReceipts.repay': siteMutation((c, b) =>
+    expenseReceipts.recordRepayment(c.sites, c.actor, b),
+  ),
   'expenseReceipt.decide': siteMutation((c, b) =>
     expenseReceipts.decideReceipt(c.sites, c.actor, id(c), b),
   ),

@@ -1161,3 +1161,61 @@ describe('the supplier and invoice number (ADR 0037 amendment of 6 December 2026
     );
   });
 });
+
+describe('paying receipts back (ADR 0037 amendment of 24 December 2026)', () => {
+  const repay = (cookie: string, receiptIds: string[], repaidOn: string | null) =>
+    call('/api/v1/expense-receipts/repayment', {
+      method: 'POST',
+      cookie,
+      body: { receiptIds, repaidOn },
+    });
+  const events = async (id: string) =>
+    (
+      await env.DB.prepare(
+        "SELECT metadata FROM audit_events WHERE resource_id = ? AND action = 'expense-receipt.repaid' ORDER BY rowid",
+      )
+        .bind(id)
+        .all<{ metadata: string }>()
+    ).results.map((row) => JSON.parse(row.metadata) as unknown);
+
+  it('an administrator records the day once, the person sees it, and it can be cleared', async () => {
+    const receipt = await created(await submit(robin));
+    expect((await repay(admin, [receipt.id], today())).status).toBe(409);
+    await decide(admin, receipt, 'approve');
+    for (let i = 0; i < 2; i += 1)
+      expect((await repay(admin, [receipt.id, receipt.id], today())).status).toBe(200);
+    const mine = await json<{ receipts: { repaidOn: string | null }[] }>(
+      await call('/api/v1/expense-receipts/mine', { cookie: robin }),
+    );
+    expect(mine.receipts[0]?.repaidOn).toBe(today());
+    const exported = await json<{ sections: Record<string, { repaidOn: string }[]> }>(
+      await call(`/api/v1/privacy/export?workerId=${ROBIN}`, { cookie: admin }),
+    );
+    expect(exported.sections['expenseReceipts']?.[0]?.repaidOn).toBe(today());
+    expect((await repay(admin, [receipt.id], null)).status).toBe(200);
+    expect(
+      await env.DB.prepare('SELECT repaid_on, repaid_by, repaid_at FROM expense_receipts').first(),
+    ).toEqual({ repaid_on: null, repaid_by: null, repaid_at: null });
+    expect(await events(receipt.id)).toEqual([
+      { repaidOn: today(), before: null },
+      { repaidOn: null, before: today() },
+    ]);
+  });
+
+  it('refuses everyone else, and changes none when one receipt or the day is wrong', async () => {
+    const receipt = await created(await submit(robin));
+    await decide(admin, receipt, 'approve');
+    expect((await repay(robin, [receipt.id], today())).status).toBe(403);
+    expect((await repay(sam, [receipt.id], today())).status).toBe(403);
+    expect((await repay('', [receipt.id], today())).status).toBe(401);
+    expect((await repay(admin, [receipt.id, crypto.randomUUID()], today())).status).toBe(404);
+    expect((await repay(admin, [], today())).status).toBe(422);
+    expect((await repay(admin, [receipt.id], shift(today(), 1))).status).toBe(422);
+    const early = await repay(admin, [receipt.id], shift(today(), -1));
+    expect(early.status).toBe(422);
+    expect(await early.text()).toContain('before-expense');
+    expect(await env.DB.prepare('SELECT repaid_on FROM expense_receipts').first('repaid_on')).toBe(
+      null,
+    );
+  });
+});

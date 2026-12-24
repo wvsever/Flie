@@ -126,8 +126,24 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   const csv = reviewer.waitForEvent('download');
   await reviewer.getByRole('button', { name: /Download for the accountant/ }).click();
   const content = await readFile(await (await csv).path(), 'utf8');
-  expect(content.split('\r\n')[0]?.endsWith('"supplierName","invoiceNumber"')).toBe(true);
+  expect(content.split('\r\n')[0]?.endsWith('"supplierName","invoiceNumber","repaidOn"')).toBe(
+    true,
+  );
   expect(content).toContain(`"Quayside Parking (demo)","${invoiceNumber}"`);
   await again.close();
+
+  // The office records that the money was paid back; the worker sees the day (24 December 2026).
+  const officeContext = await browser.newContext();
+  const office = await officeContext.newPage();
+  await signInAs(office, /Alex Admin/);
+  await office.goto('/expense-receipts');
+  await office
+    .getByRole('button', { name: /^Record as paid back to Robin Worker \(demo\)/ })
+    .click();
+  await expect(office.getByText(/^Recorded as paid back to Robin Worker/)).toBeVisible();
+  await expectNoAxeViolations(office);
+  await officeContext.close();
+  await worker.reload();
+  await expect(corrected).toContainText('Paid back on');
   await workerContext.close();
 });

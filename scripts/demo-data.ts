@@ -2347,6 +2347,12 @@ async function expenseReceipts(): Promise<number> {
       });
     }
     receipts += 1;
+    // The first approved receipt was paid back; the next still waits (BC14, 24 December 2026).
+    if (decision === 'approve' && key === 'e1')
+      await api('admin', 'POST', '/expense-receipts/repayment', {
+        receiptIds: [id],
+        repaidOn: today,
+      });
   }
   return receipts;
 }
@@ -5200,6 +5206,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
 ]);
 const DATE_COLUMNS = new Set([
+  // Expense money paid back (BC14).
+  'repaid_on',
   // Notices about unpaid wages (BC46).
   'liability_from',
   'liability_until',

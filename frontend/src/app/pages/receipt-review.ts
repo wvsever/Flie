@@ -20,6 +20,7 @@ import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { costByProject, formatEuro, receiptsCsv } from '../shared/expense-receipts';
 import { localToday, shiftDays } from '../shared/today';
+import { ReceiptRepayments } from './receipt-repayments';
 
 const REFUSALS = ['already-decided', 'version-mismatch'];
 
@@ -71,7 +72,7 @@ interface InvoiceDraft {
  */
 @Component({
   selector: 'flie-receipt-review',
-  imports: [RouterLink],
+  imports: [ReceiptRepayments, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .receipt-image {
@@ -287,6 +288,10 @@ interface InvoiceDraft {
         }
       </ul>
 
+      @if (admin() && list() !== null) {
+        <flie-receipt-repayments [receipts]="receipts()" (changed)="load()" />
+      }
+
       <h3>{{ i18n.t('expenseReceipts.decided') }}</h3>
       <ul class="rows">
         @for (receipt of decided(); track receipt.id) {
@@ -340,7 +345,7 @@ export class ReceiptReview implements OnInit {
   private readonly drafts = signal<ReadonlyMap<string, InvoiceDraft>>(new Map());
   protected readonly admin = computed(() => this.session.isAdmin());
 
-  private readonly receipts = computed(() => this.list()?.receipts ?? []);
+  protected readonly receipts = computed(() => this.list()?.receipts ?? []);
   protected readonly waiting = computed(() =>
     this.receipts().filter((receipt) => receipt.state === 'submitted'),
   );

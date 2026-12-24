@@ -32,7 +32,7 @@ Checked on 24 December 2026 against the code at `f645009c` by text search. I ran
 | 10 | **An inspector's unpaid-wages notice** (BC46) | Two dates, projects involved, hours of that employer's workers on your sites, poster reminder | Gate: a decree and a lawyer. The decree is saved. Rare, but saves days when it happens | M |
 | 11 | **Upload the permit or paper itself** (BC16) | Office and supervisor open it on site instead of phoning | Deferred: "needs file storage". Storage now exists for receipts and photos. PDF support must be added. Permits only; not workers' papers | M |
 | 12 | **Bad-weather notice number** (BC6) | Type the RVA number per worker and month; the list shows what has none | Not reached. The economic-unemployment page already has this field (`rvaNumber`) | S |
-| 13 | **Expense money back** (BC14) | Mark receipts as repaid; list per worker and period for payroll or bank | Not reached | S |
+| 13 | **Expense money back** (BC14) | Mark receipts as repaid; list per worker and period for payroll or bank | Built on 24 December 2026 without a bank file | S |
 | 14 | **Posting past 12 or 18 months** (BC36) | Date per posting and a question to the posting employer; adds up a replacement when the office links it | Not reached. Rule is saved | S |
 | 15 | **Acceptance dates on every project** (BC9) | Provisional and final day, printed minutes with the snag list, warranty end | Only Breyne contracts and public works have them. No legal effect stated | S |
 | 16 | **Overtime counters** (BC22) | Voluntary hours against 360; PC 124 recovery year from 1 April | Flie says it does not count them. It cannot know which extra hours were voluntary, so the office ticks them. The clock-in never asks | M |

@@ -129,3 +129,16 @@ Closes the point the rule check of 6 December left open (checklist item 184, [D-
 - **Existing rows.** Migration `0089_invoice_archive_sent_in_year.sql` recomputes `archive_until` only where the new day is later; a stored day is never shortened and a receipt the archive did not keep is not added.
 - **Wording.** The settings card and the invoice export page no longer say that an invoice dated in a later year than its payment needs its own check; they say the archive counts from the later of the year paid and the year sent in, because the law counts from the invoice's date, which Flie does not record.
 - **Tests.** Domain (`backend/test/domain/company-choices.test.ts`), API, migration and erasure (`backend/test/worker/company-choices-api.test.ts`), and the two pages' specs.
+
+## Amendment, 24 December 2026: recording that the money was paid back
+
+Accepted by the agent under the owner's wish of 24 December 2026 that Flie covers as much of the office's paperwork as possible. Built locally with synthetic data.
+
+A person who paid for the company wants the money back, and the office had no list of what was still due. The review page now shows administrators, per person, the approved receipts of the period with no repayment recorded and their total.
+
+- **The day, nothing else.** An administrator records the day a person was paid back, for the receipts still ticked (`repaid_on`, `repaid_by` and `repaid_at` on `expense_receipts`, migration 0159). It can be cleared again. Flie makes no payment, prepares no bank file and keeps no account number.
+- **All or nothing** (`POST /expense-receipts/repayment`, at most 200 receipts): an unknown receipt, one that is not approved, a day before one of the expenses or a day after today changes none.
+- **Paid with the company's card.** Flie does not know how a receipt was paid. The page says so, and such a receipt is unticked and stays in the list.
+- **Who sees it.** The person sees the day on their own receipt and in their data export. The accountant's CSV has it as a last column, `repaidOn`. Each change is audited with the day before and after, and goes with the receipt.
+
+Not built: remembering that a receipt needs no repayment, a list across periods, repayment through the payroll file, and advances. Flie gives no view on whether a repayment is wage.

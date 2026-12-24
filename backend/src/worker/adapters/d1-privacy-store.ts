@@ -648,7 +648,7 @@ const SECTIONS: readonly {
             e.amount_cents AS amountCents, e.category, e.note, e.supplier_name AS supplierName,
             e.invoice_number AS invoiceNumber, e.state, e.decision_reason AS decisionReason,
             d.display_name AS decidedBy, e.decided_at AS decidedAt,
-            e.submitted_at AS submittedAt,
+            e.submitted_at AS submittedAt, e.repaid_on AS repaidOn,
             CASE WHEN e.object_key IS NOT NULL
               THEN '/api/v1/expense-receipts/' || e.id || '/image' END AS download
           FROM expense_receipts e JOIN worksites s ON s.id = e.worksite_id

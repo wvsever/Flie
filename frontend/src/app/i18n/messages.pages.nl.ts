@@ -5607,6 +5607,23 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.approve': 'Goedkeuren',
   'expenseReceipts.reject': 'Afwijzen',
   'expenseReceipts.nothingToDecide': 'Niets te beslissen.',
+  'expenseReceipts.repaidOn': 'Terugbetaald op {date}',
+  'expenseReceipts.repay.title': 'Terug te betalen in deze periode',
+  'expenseReceipts.repay.intro':
+    'Goedgekeurde bonnetjes waarvoor geen terugbetaling is geregistreerd, per persoon. Flie betaalt niets en weet niet hoe een bonnetje is betaald: vink de bonnetjes uit die met de kaart van het bedrijf zijn betaald.',
+  'expenseReceipts.repay.day': 'Terugbetaald op',
+  'expenseReceipts.repay.record': 'Registreer als terugbetaald',
+  'expenseReceipts.repay.recordFor': 'Registreer als terugbetaald aan {name}: {amount}',
+  'expenseReceipts.repay.none': 'Niets terug te betalen in deze periode.',
+  'expenseReceipts.repay.done': 'Terugbetaald in deze periode ({count})',
+  'expenseReceipts.repay.line': '{name}: {amount} van {spent}, terugbetaald op {date}',
+  'expenseReceipts.repay.undo': 'Ongedaan maken',
+  'expenseReceipts.repay.undoFor': 'Ongedaan maken: {receipt}',
+  'expenseReceipts.repay.recorded': 'Geregistreerd als terugbetaald aan {name}: {amount}.',
+  'expenseReceipts.repay.undone': 'De terugbetaling is gewist.',
+  'expenseReceipts.repay.dayMissing': 'Vul de dag van de terugbetaling in.',
+  'expenseReceipts.repay.beforeExpense':
+    'Die dag valt vóór een van de uitgaven. Kies een latere dag.',
   'expenseReceipts.decided': 'Beslist in deze periode',
   'expenseReceipts.noneDecided': 'Geen.',
   'expenseReceipts.incomplete':

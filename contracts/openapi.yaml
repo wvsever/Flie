@@ -7384,6 +7384,44 @@ paths:
                         from: { type: string, format: date }
                         to: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/repayment:
+    post:
+      operationId: recordExpenseRepayment
+      summary: Record that approved receipts were paid back, or clear it (BC14, ADR 0037 amendment).
+      description: >-
+        Administrators only. All or nothing: an unknown receipt is 404, one that is not approved 409 not-approved, and
+        a day before one of the expenses or after today 422. Null clears the day. The same request again changes
+        nothing. Flie makes no payment. Audited per receipt (expense-receipt.repaid) with the day before and after.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [receiptIds, repaidOn]
+              properties:
+                receiptIds:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items: { type: string, format: uuid }
+                repaidOn: { type: [string, 'null'], format: date }
+      responses:
+        '200':
+          description: What was recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [receiptIds, repaidOn]
+                properties:
+                  receiptIds: { type: array, items: { type: string, format: uuid } }
+                  repaidOn: { type: [string, 'null'], format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /expense-receipts/invoices:
     get:
       operationId: listInvoicesForPeriod
@@ -19599,6 +19637,7 @@ components:
           decisionReason,
           decidedByName,
           decidedAt,
+          repaidOn,
           version,
           submittedAt,
           submitterName,
@@ -19633,6 +19672,10 @@ components:
         decisionReason: { type: [string, 'null'] }
         decidedByName: { type: [string, 'null'] }
         decidedAt: { type: [string, 'null'], format: date-time }
+        repaidOn:
+          type: [string, 'null']
+          format: date
+          description: The day the company paid the person back, as an administrator recorded it.
         version: { type: integer }
         submittedAt: { type: [string, 'null'], format: date-time }
         submitterName: { type: string }

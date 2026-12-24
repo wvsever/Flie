@@ -1354,6 +1354,8 @@ export interface ExpenseReceipt {
   readonly decisionReason: string | null;
   readonly decidedByName: string | null;
   readonly decidedAt: string | null;
+  /** The day the company paid the person back, as an administrator recorded it. */
+  readonly repaidOn: string | null;
   readonly version: number;
   readonly submittedAt: string | null;
   readonly submitterName: string;

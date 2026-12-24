@@ -5505,6 +5505,23 @@ export const pagesEn = {
   'expenseReceipts.approve': 'Approve',
   'expenseReceipts.reject': 'Reject',
   'expenseReceipts.nothingToDecide': 'Nothing to decide.',
+  'expenseReceipts.repaidOn': 'Paid back on {date}',
+  'expenseReceipts.repay.title': 'To pay back in this period',
+  'expenseReceipts.repay.intro':
+    'Approved receipts for which no repayment is recorded, per person. Flie pays nothing and does not know how a receipt was paid: untick the ones paid with the company’s card.',
+  'expenseReceipts.repay.day': 'Paid back on',
+  'expenseReceipts.repay.record': 'Record as paid back',
+  'expenseReceipts.repay.recordFor': 'Record as paid back to {name}: {amount}',
+  'expenseReceipts.repay.none': 'Nothing to pay back in this period.',
+  'expenseReceipts.repay.done': 'Paid back in this period ({count})',
+  'expenseReceipts.repay.line': '{name}: {amount} of {spent}, paid back on {date}',
+  'expenseReceipts.repay.undo': 'Undo',
+  'expenseReceipts.repay.undoFor': 'Undo: {receipt}',
+  'expenseReceipts.repay.recorded': 'Recorded as paid back to {name}: {amount}.',
+  'expenseReceipts.repay.undone': 'The repayment is cleared.',
+  'expenseReceipts.repay.dayMissing': 'Fill in the day it was paid back.',
+  'expenseReceipts.repay.beforeExpense':
+    'That day is before one of the expenses. Choose a later day.',
   'expenseReceipts.decided': 'Decided in this period',
   'expenseReceipts.noneDecided': 'None.',
   'expenseReceipts.incomplete':
