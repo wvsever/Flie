@@ -1,0 +1,1125 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7566728329606d9a35b2ad15",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+  "startedAt": "2026-12-24T10:57:41Z",
+  "completedAt": "2026-12-24T11:08:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lk-7016b71a-2f4a-42a2-af92-000000000116",
+    "lk-7016b71a-2f4a-42a2-af92-000000000117",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000119",
+    "lk-7016b71a-2f4a-42a2-af92-000000000120",
+    "lk-7016b71a-2f4a-42a2-af92-000000000121",
+    "lk-7016b71a-2f4a-42a2-af92-000000000122"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+      "inputSha256": "eafa28762bb3c2c8ff046cd9789617e5e70e1be65478cd95bd261eb3852df91c",
+      "outputSha256": "924325edc387ff3e767ec446386994b87b0d1ea7bc551a103406faec6ac3a2bc",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus a f1] applicationFrom 2026-12-06 is the start of the art. 62 version (1553778), not of the annex I row, which is in the 2019-04-01 annex I versions (1540451 and the consolidated 1356683); the note discloses that earlier versions applied, so the date does not misstate the classification, but it could be read as the rubric's start.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Either state applicationFrom as the latest version start of the cited art. 62 with an explicit note that the annex I row itself is in force since at least 2019-04-01, or split the dating per provision.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Resolved by clarifying the applicationFrom note, not the value: the value 2026-12-06 is the latest version start among the quoted passages (art. 62 version 1553778), i.e. the day from which every quoted version applies together, and the note now says it is not the day the classification first applied and gives the version starts of the annex I row (item version 1540451, from 1 April 2019) and art. 21 (version 1494946, from 12 February 2024), and that art. 62's previous version 1310286 (23 February 2017 to 5 December 2026, passage p-5c3e48a5bca3b385c4cebe29) had the same schedule. This is reviewer a's first proposed option.",
+          "resolutionEvidence": [
+            "e14",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-9581318fe12441d83273fc80",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus b f1] applicationFrom is KNOWN 2026-12-06, the start of art. 62 version 1553778. The rubric 29.5.2 row itself is in annex I item version 1540451 from 2019-04-01 and art. 21 version 1494946 from 2024-02-12; the classification did not first apply on 6 December 2026. The note admits an earlier version may have applied, but a consumer reading the structured field could date the rule from 6 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State applicationFrom as the start of the annex I row version (2019-04-01) or mark the start UNKNOWN with a note that art. 62 changed on 6 December 2026 without changing the A schedule.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Resolved by clarifying the applicationFrom note, not the value: the value 2026-12-06 is the latest version start among the quoted passages (art. 62 version 1553778), i.e. the day from which every quoted version applies together, and the note now says it is not the day the classification first applied and gives the version starts of the annex I row (item version 1540451, from 1 April 2019) and art. 21 (version 1494946, from 12 February 2024), and that art. 62's previous version 1310286 (23 February 2017 to 5 December 2026, passage p-5c3e48a5bca3b385c4cebe29) had the same schedule. Reviewer b's alternatives were not adopted: 2019-04-01 would date the quoted art. 21 wording (archived only from 12 February 2024) and art. 62 wording before their archived versions, and UNKNOWN would drop a start date that the archive does establish for the quoted texts together.",
+          "resolutionEvidence": [
+            "e14",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-9581318fe12441d83273fc80",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: applicationFrom note clarified (value unchanged); one limitation line added."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+      "inputSha256": "00d03dd7f98eb46df5ee4516a11fc63a08739854dc2b96dfd2a4b6166f9b2d41",
+      "outputSha256": "f2abefbc8d8b7112e308b61b43c8154e6e284a22bef08a64791a3021d70207d7",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus a f1] applicationFrom 2026-12-06 is the start of the art. 62 version (1553778), not of the annex I row, which is in the 2019-04-01 annex I versions (1540451 and the consolidated 1356683); the note discloses that earlier versions applied, so the date does not misstate the classification, but it could be read as the rubric's start.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Either state applicationFrom as the latest version start of the cited art. 62 with an explicit note that the annex I row itself is in force since at least 2019-04-01, or split the dating per provision.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Resolved by clarifying the applicationFrom note, not the value: the value 2026-12-06 is the latest version start among the quoted passages (art. 62 version 1553778), i.e. the day from which every quoted version applies together, and the note now says it is not the day the classification first applied and gives the version starts of the annex I row (item version 1540451, from 1 April 2019) and art. 21 (version 1494946, from 12 February 2024) and art. 61 (version 1310285, from 23 February 2017), and that art. 62's previous version 1310286 (23 February 2017 to 5 December 2026, passage p-5c3e48a5bca3b385c4cebe29) had the same schedule. This is reviewer a's first proposed option.",
+          "resolutionEvidence": [
+            "e15",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-9581318fe12441d83273fc80",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus b f1] applicationFrom is KNOWN 2026-12-06, the start of art. 62 version 1553778. The rubric 29.5.3 row itself is in annex I item version 1540451 from 2019-04-01 and art. 21 version 1494946 from 2024-02-12; the classification did not first apply on 6 December 2026. The note admits an earlier version may have applied, but a consumer reading the structured field could date the rule from 6 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State applicationFrom as the start of the annex I row version (2019-04-01) or mark the start UNKNOWN with a note that art. 62 changed on 6 December 2026 without changing the A schedule.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Resolved by clarifying the applicationFrom note, not the value: the value 2026-12-06 is the latest version start among the quoted passages (art. 62 version 1553778), i.e. the day from which every quoted version applies together, and the note now says it is not the day the classification first applied and gives the version starts of the annex I row (item version 1540451, from 1 April 2019) and art. 21 (version 1494946, from 12 February 2024) and art. 61 (version 1310285, from 23 February 2017), and that art. 62's previous version 1310286 (23 February 2017 to 5 December 2026, passage p-5c3e48a5bca3b385c4cebe29) had the same schedule. Reviewer b's alternatives were not adopted: 2019-04-01 would date the quoted art. 21 wording (archived only from 12 February 2024) and art. 62 wording before their archived versions, and UNKNOWN would drop a start date that the archive does establish for the quoted texts together.",
+          "resolutionEvidence": [
+            "e15",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-9581318fe12441d83273fc80",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: applicationFrom note clarified (value unchanged); one limitation line added."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+      "inputSha256": "f33bcdb9d361f956e91106ef6504940ad7bba1429748a14f869e8b8a2a66324c",
+      "outputSha256": "fd1290f4807e82182123696589d19202abf462a6c0f2ca7c5a08389a6dbd7b74",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus a f1] applicationFrom 2026-12-06 is the start of the art. 62 version (1553778), not of the annex I row, which is in the 2019-04-01 annex I versions (1540451 and the consolidated 1356683); the note discloses that earlier versions applied, so the date does not misstate the classification, but it could be read as the rubric's start.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Either state applicationFrom as the latest version start of the cited art. 62 with an explicit note that the annex I row itself is in force since at least 2019-04-01, or split the dating per provision.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Resolved by clarifying the applicationFrom note, not the value: the value 2026-12-06 is the latest version start among the quoted passages (art. 62 version 1553778), i.e. the day from which every quoted version applies together, and the note now says it is not the day the classification first applied and gives the version starts of the annex I row (item version 1540451, from 1 April 2019) and art. 21 (version 1494946, from 12 February 2024) and art. 61 (version 1310285, from 23 February 2017), and that art. 62's previous version 1310286 (23 February 2017 to 5 December 2026, passage p-5c3e48a5bca3b385c4cebe29) had the same schedule. This is reviewer a's first proposed option.",
+          "resolutionEvidence": [
+            "e15",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-9581318fe12441d83273fc80",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus b f1] applicationFrom is KNOWN 2026-12-06, the start of art. 62 version 1553778. The rubric 29.5.4 row itself is in annex I item version 1540451 from 2019-04-01 and art. 21 version 1494946 from 2024-02-12; the classification did not first apply on 6 December 2026. The note admits an earlier version may have applied, but a consumer reading the structured field could date the rule from 6 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State applicationFrom as the start of the annex I row version (2019-04-01) or mark the start UNKNOWN with a note that art. 62 changed on 6 December 2026 without changing the A schedule.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Resolved by clarifying the applicationFrom note, not the value: the value 2026-12-06 is the latest version start among the quoted passages (art. 62 version 1553778), i.e. the day from which every quoted version applies together, and the note now says it is not the day the classification first applied and gives the version starts of the annex I row (item version 1540451, from 1 April 2019) and art. 21 (version 1494946, from 12 February 2024) and art. 61 (version 1310285, from 23 February 2017), and that art. 62's previous version 1310286 (23 February 2017 to 5 December 2026, passage p-5c3e48a5bca3b385c4cebe29) had the same schedule. Reviewer b's alternatives were not adopted: 2019-04-01 would date the quoted art. 21 wording (archived only from 12 February 2024) and art. 62 wording before their archived versions, and UNKNOWN would drop a start date that the archive does establish for the quoted texts together.",
+          "resolutionEvidence": [
+            "e15",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-9581318fe12441d83273fc80",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: applicationFrom note clarified (value unchanged); one limitation line added."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000116",
+      "inputSha256": "6f375484d9b7501665edc0bad178ca7b8e8cb25c1939f357551d99cf359d8b47",
+      "outputSha256": "dd0812467f52eb76627648c2ed97889d297133c7603d39111e4a2d44a63147ca",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus a f1] applicationFrom 2026-12-06 is the start of the art. 62 version (1553778), not of the annex I row, which is in the 2019-04-01 annex I versions (1540451 and the consolidated 1356683); the note discloses that earlier versions applied, so the date does not misstate the classification, but it could be read as the rubric's start.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Either state applicationFrom as the latest version start of the cited art. 62 with an explicit note that the annex I row itself is in force since at least 2019-04-01, or split the dating per provision.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Resolved by clarifying the applicationFrom note, not the value: the value 2026-12-06 is the latest version start among the quoted passages (art. 62 version 1553778), i.e. the day from which every quoted version applies together, and the note now says it is not the day the classification first applied and gives the version starts of the annex I row (item version 1540451, from 1 April 2019) and art. 21 (version 1494946, from 12 February 2024) and art. 61 (version 1310285, from 23 February 2017), and that art. 62's previous version 1310286 (23 February 2017 to 5 December 2026, passage p-5c3e48a5bca3b385c4cebe29) had the same schedule. This is reviewer a's first proposed option.",
+          "resolutionEvidence": [
+            "e15",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-9581318fe12441d83273fc80",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus b f1] applicationFrom is KNOWN 2026-12-06, the start of art. 62 version 1553778. The rubric 29.5.5 row itself is in annex I item version 1540451 from 2019-04-01 and art. 21 version 1494946 from 2024-02-12; the classification did not first apply on 6 December 2026. The note admits an earlier version may have applied, but a consumer reading the structured field could date the rule from 6 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State applicationFrom as the start of the annex I row version (2019-04-01) or mark the start UNKNOWN with a note that art. 62 changed on 6 December 2026 without changing the A schedule.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Resolved by clarifying the applicationFrom note, not the value: the value 2026-12-06 is the latest version start among the quoted passages (art. 62 version 1553778), i.e. the day from which every quoted version applies together, and the note now says it is not the day the classification first applied and gives the version starts of the annex I row (item version 1540451, from 1 April 2019) and art. 21 (version 1494946, from 12 February 2024) and art. 61 (version 1310285, from 23 February 2017), and that art. 62's previous version 1310286 (23 February 2017 to 5 December 2026, passage p-5c3e48a5bca3b385c4cebe29) had the same schedule. Reviewer b's alternatives were not adopted: 2019-04-01 would date the quoted art. 21 wording (archived only from 12 February 2024) and art. 62 wording before their archived versions, and UNKNOWN would drop a start date that the archive does establish for the quoted texts together.",
+          "resolutionEvidence": [
+            "e15",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-9581318fe12441d83273fc80",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: applicationFrom note clarified (value unchanged); one limitation line added."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000117",
+      "inputSha256": "43b7d83e110ea7d2b2b134bdff3756d73b84bd531ef7f5e70d847b6c1923485e",
+      "outputSha256": "d180139ef2b6a4c519ef548cc547640272644fd77767460254389816cfe92b31",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record states the annex I rubric 3.6.3 (item 1540291) categories without the scope rule of art. 21 VLAREBO (version 1494946, from 12 February 2024): annex I lists only risk establishments whose exploitation began before 1 June 2015 (later ones fall under column 8 of the DABM art. 5.2.1 § 1 list), and art. 21, second paragraph, excludes establishments closed before 11 February 1946, temporary establishments and activities (DABM art. 5.1.1, 11°), mobile or transportable establishments or activities (art. 5.1.1, 10°), functional paving with waste and soil remediation works with a conformity certificate. For a construction company the temporary and mobile exclusions decide whether site installations are risk establishments at all; the title's '(pre-June 2015)' does not supply the exclusions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add conditions and exceptions quoting art. 21, first paragraph 1°-2° and second paragraph 1°-5° (passage p-b564b7b32e629bfb1133cd69), state that column 8 of the DABM list was not read, and add the art. 21 version to legalValidity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts. Conditions and exceptions follow the proposed correction; column 8 is stated as not read; legalValidity now cites the art. 62 version and its note names the art. 21 version.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action says only that the bands 'classify' as categories; it omits the annex I legend meaning of O, A and B (orienting soil investigation at transfer, closure and bankruptcy, plus every twenty years for A and every ten years for B), footnotes (1) and (4) (indicative numbering; VLAREM I remarks and exceptions apply correspondingly) and the operative schedules in art. 62 (A) and art. 61 (B). The row lists no 1° (effluent up to 5 m3/h has no category); the actor is an installation, not the operator or transferor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the legend and footnotes from the same item, cite arts. 61/62 for the periodic schedule, name the operator (exploitant) or transferor as actor and state the band below which no category is listed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now gives the annex I legend meaning of each category used (O: at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years), timing quotes the operative schedules of art. 62 (A) and art. 61 (B), footnotes (1) and (4) are quoted as exceptions, the actor is the operator (exploitant) or transferor (overdrager), as footnote (1) names them, and the quantities state the band below which no category is listed. Footnotes (2) and (3) are quoted for the references to VLAREM legislation and rubric 3.6.5.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e15",
+            "e16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 21 scope conditions and exclusions, annex I legend, footnotes, arts. 62/61 schedules, operator/transferor actor and no-category band added from the archived VLAREBO."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "a51e2014a67659c334fb765b156c094b34892e2f736fe2e527249eaef41fbfd5",
+      "outputSha256": "3b6762b9f67bb701abdc85cc04791805adba5c1aaf0c2ab1df5cab80347d4001",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record states the annex I rubric 3.6.4 (item 1540291) categories without the scope rule of art. 21 VLAREBO (version 1494946, from 12 February 2024): annex I lists only risk establishments whose exploitation began before 1 June 2015 (later ones fall under column 8 of the DABM art. 5.2.1 § 1 list), and art. 21, second paragraph, excludes establishments closed before 11 February 1946, temporary establishments and activities (DABM art. 5.1.1, 11°), mobile or transportable establishments or activities (art. 5.1.1, 10°), functional paving with waste and soil remediation works with a conformity certificate. For a construction company the temporary and mobile exclusions decide whether site installations are risk establishments at all; the title's '(pre-June 2015)' does not supply the exclusions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add conditions and exceptions quoting art. 21, first paragraph 1°-2° and second paragraph 1°-5° (passage p-b564b7b32e629bfb1133cd69), state that column 8 of the DABM list was not read, and add the art. 21 version to legalValidity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts. Conditions and exceptions follow the proposed correction; column 8 is stated as not read; legalValidity now cites the art. 62 version and its note names the art. 21 version.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action says only that the bands 'classify' as categories; it omits the annex I legend meaning of O, A and B (orienting soil investigation at transfer, closure and bankruptcy, plus every twenty years for A and every ten years for B), footnotes (1) and (4) (indicative numbering; VLAREM I remarks and exceptions apply correspondingly) and the operative schedules in art. 62 (A) and art. 61 (B). The row lists no 1°-2° (below 500 inhabitant equivalents no category); the actor is an activity, not the operator or transferor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the legend and footnotes from the same item, cite arts. 61/62 for the periodic schedule, name the operator (exploitant) or transferor as actor and state the band below which no category is listed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now gives the annex I legend meaning of each category used (O: at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years), timing quotes the operative schedule of art. 62 (A), footnotes (1) and (4) are quoted as exceptions, the actor is the operator (exploitant) or transferor (overdrager), as footnote (1) names them, and the quantities state the band below which no category is listed.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e13"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f3] The record calls the 100,000 inhabitant-equivalent boundary overlapping. The row uses '500 tot 100.000' for O and '100.000 inwonerequivalenten of meer' for A; the table elsewhere uses 'tot en met' for inclusive bounds, so on the text 100,000 falls in A and there is no overlap.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State 500 to under 100,000 inhabitant equivalents: O; 100,000 or more: A.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified against the row: 'met een capaciteit van 500 tot 100.000 inwonerequivalenten O' and 'met een capaciteit van 100.000 inwonerequivalenten of meer A'; the A row expressly includes 100,000, and the table uses 'tot en met' where an upper bound is included. Quantities, action, title and the overlap limitation now state 500 to under 100,000: O; 100,000 or more: A.",
+          "resolutionEvidence": [
+            "e1",
+            "p-b2f2d146a4f31e42005d325c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 21 scope conditions and exclusions, annex I legend, footnotes, arts. 62/61 schedules, operator/transferor actor and no-category band added from the archived VLAREBO."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000119",
+      "inputSha256": "8860a281d7f8952eb0de032e62d86b13642c1d5d3145a44a84bff4da7376050f",
+      "outputSha256": "283d566f8e2da3b3447be18f6c9e581861e47b3638e3652f88d3b1fd8a53881c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record states the annex I rubric 3.6.6 (item 1540291) categories without the scope rule of art. 21 VLAREBO (version 1494946, from 12 February 2024): annex I lists only risk establishments whose exploitation began before 1 June 2015 (later ones fall under column 8 of the DABM art. 5.2.1 § 1 list), and art. 21, second paragraph, excludes establishments closed before 11 February 1946, temporary establishments and activities (DABM art. 5.1.1, 11°), mobile or transportable establishments or activities (art. 5.1.1, 10°), functional paving with waste and soil remediation works with a conformity certificate. For a construction company the temporary and mobile exclusions decide whether site installations are risk establishments at all; the title's '(pre-June 2015)' does not supply the exclusions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add conditions and exceptions quoting art. 21, first paragraph 1°-2° and second paragraph 1°-5° (passage p-b564b7b32e629bfb1133cd69), state that column 8 of the DABM list was not read, and add the art. 21 version to legalValidity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts. Conditions and exceptions follow the proposed correction; column 8 is stated as not read; legalValidity now cites the art. 62 version and its note names the art. 21 version.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action says only that the bands 'classify' as categories; it omits the annex I legend meaning of O, A and B (orienting soil investigation at transfer, closure and bankruptcy, plus every twenty years for A and every ten years for B), footnotes (1) and (4) (indicative numbering; VLAREM I remarks and exceptions apply correspondingly) and the operative schedules in art. 62 (A) and art. 61 (B). The 'R' in the seventh column refers to a list column not reproduced in annex I (by footnote (3) read with the VLAREM I list as in force on 31 May 2015), which is unread and should be stated as unknown; the actor is an installation, not the operator or transferor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the legend and footnotes from the same item, cite arts. 61/62 for the periodic schedule, name the operator (exploitant) or transferor as actor and state the band below which no category is listed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now gives the annex I legend meaning of each category used (O: at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years), timing quotes the operative schedule of art. 62 (A), footnotes (1) and (4) are quoted as exceptions, the actor is the operator (exploitant) or transferor (overdrager), as footnote (1) names them, and the quantities state the band below which no category is listed. The 'R' marking in the seventh column is stated as unknown in a condition: the archived annex I table shows only rubric, description and category columns, and VLAREM I annex 1 as in force on 31 May 2015 (footnote 3) was not read.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 21 scope conditions and exclusions, annex I legend, footnotes, arts. 62/61 schedules, operator/transferor actor and no-category band added from the archived VLAREBO."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000120",
+      "inputSha256": "cb319795417df8c2b3baf3eb08e8898a25566d478fafb502810af7195fb127a5",
+      "outputSha256": "8cb8b8a88fb23bd16a293d00aa3919e524703e2770c5f191d6dbccda838fb83e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record states the annex I rubric 6.1 (item 1540296) categories without the scope rule of art. 21 VLAREBO (version 1494946, from 12 February 2024): annex I lists only risk establishments whose exploitation began before 1 June 2015 (later ones fall under column 8 of the DABM art. 5.2.1 § 1 list), and art. 21, second paragraph, excludes establishments closed before 11 February 1946, temporary establishments and activities (DABM art. 5.1.1, 11°), mobile or transportable establishments or activities (art. 5.1.1, 10°), functional paving with waste and soil remediation works with a conformity certificate. For a construction company the temporary and mobile exclusions decide whether site installations are risk establishments at all; the title's '(pre-June 2015)' does not supply the exclusions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add conditions and exceptions quoting art. 21, first paragraph 1°-2° and second paragraph 1°-5° (passage p-b564b7b32e629bfb1133cd69), state that column 8 of the DABM list was not read, and add the art. 21 version to legalValidity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts. Conditions and exceptions follow the proposed correction; column 8 is stated as not read; legalValidity now cites the art. 62 version and its note names the art. 21 version.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action says only that the bands 'classify' as categories; it omits the annex I legend meaning of O, A and B (orienting soil investigation at transfer, closure and bankruptcy, plus every twenty years for A and every ten years for B), footnotes (1) and (4) (indicative numbering; VLAREM I remarks and exceptions apply correspondingly) and the operative schedules in art. 62 (A) and art. 61 (B). Below 5 kW the row lists no category; the actor is an activity, not the operator or transferor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the legend and footnotes from the same item, cite arts. 61/62 for the periodic schedule, name the operator (exploitant) or transferor as actor and state the band below which no category is listed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now gives the annex I legend meaning of each category used (O: at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years), timing quotes the operative schedule of art. 62 (A), footnotes (1) and (4) are quoted as exceptions, the actor is the operator (exploitant) or transferor (overdrager), as footnote (1) names them, and the quantities state the band below which no category is listed.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 21 scope conditions and exclusions, annex I legend, footnotes, arts. 62/61 schedules, operator/transferor actor and no-category band added from the archived VLAREBO."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000121",
+      "inputSha256": "4d1f2944ddbf958cc19eb4d65068887036db6884bab03a70452d23cee55d726d",
+      "outputSha256": "8823e7ff76c4d4784e0e3dc8678f97e0f97f6ba8a5052e9891122a003d5afe2a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record states the annex I rubric 6.2 (item 1540296) categories without the scope rule of art. 21 VLAREBO (version 1494946, from 12 February 2024): annex I lists only risk establishments whose exploitation began before 1 June 2015 (later ones fall under column 8 of the DABM art. 5.2.1 § 1 list), and art. 21, second paragraph, excludes establishments closed before 11 February 1946, temporary establishments and activities (DABM art. 5.1.1, 11°), mobile or transportable establishments or activities (art. 5.1.1, 10°), functional paving with waste and soil remediation works with a conformity certificate. For a construction company the temporary and mobile exclusions decide whether site installations are risk establishments at all; the title's '(pre-June 2015)' does not supply the exclusions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add conditions and exceptions quoting art. 21, first paragraph 1°-2° and second paragraph 1°-5° (passage p-b564b7b32e629bfb1133cd69), state that column 8 of the DABM list was not read, and add the art. 21 version to legalValidity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts. Conditions and exceptions follow the proposed correction; column 8 is stated as not read; legalValidity now cites the art. 62 version and its note names the art. 21 version.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action says only that the bands 'classify' as categories; it omits the annex I legend meaning of O, A and B (orienting soil investigation at transfer, closure and bankruptcy, plus every twenty years for A and every ten years for B), footnotes (1) and (4) (indicative numbering; VLAREM I remarks and exceptions apply correspondingly) and the operative schedules in art. 62 (A) and art. 61 (B). Storage up to the 5 t or 20 t capacity thresholds has no category; rubric 48 (excluded) refers to the VLAREM I list as in force on 31 May 2015 (footnote (3)); the actor is an activity, not the operator or transferor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the legend and footnotes from the same item, cite arts. 61/62 for the periodic schedule, name the operator (exploitant) or transferor as actor and state the band below which no category is listed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now gives the annex I legend meaning of each category used (O: at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years), timing quotes the operative schedule of art. 62 (A), footnotes (1) and (4) are quoted as exceptions, the actor is the operator (exploitant) or transferor (overdrager), as footnote (1) names them, and the quantities state the band below which no category is listed. Footnote (3) is quoted: the reference to rubric 48 is to the VLAREM I list as in force on 31 May 2015.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 21 scope conditions and exclusions, annex I legend, footnotes, arts. 62/61 schedules, operator/transferor actor and no-category band added from the archived VLAREBO."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000122",
+      "inputSha256": "8767db9141474ddb06fcb98198bdd59130dd124fc28b0781433c21c5f386aa74",
+      "outputSha256": "a6c5460f83ec562c241d5515d4b4a04e33138afa4d4fd3e45af83a9723aa3b58",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record states the annex I rubric 12.1 (item 1540301) categories without the scope rule of art. 21 VLAREBO (version 1494946, from 12 February 2024): annex I lists only risk establishments whose exploitation began before 1 June 2015 (later ones fall under column 8 of the DABM art. 5.2.1 § 1 list), and art. 21, second paragraph, excludes establishments closed before 11 February 1946, temporary establishments and activities (DABM art. 5.1.1, 11°), mobile or transportable establishments or activities (art. 5.1.1, 10°), functional paving with waste and soil remediation works with a conformity certificate. For a construction company the temporary and mobile exclusions decide whether site installations are risk establishments at all; the title's '(pre-June 2015)' does not supply the exclusions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add conditions and exceptions quoting art. 21, first paragraph 1°-2° and second paragraph 1°-5° (passage p-b564b7b32e629bfb1133cd69), state that column 8 of the DABM list was not read, and add the art. 21 version to legalValidity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 VLAREBO (version 1494946, from 12 February 2024; no later version archived) is now quoted and evidenced: first paragraph 1° and 2° as conditions (annex I for exploitation begun before 1 June 2015; column 8 of the DABM list, not read, for later ones) and second paragraph 1° to 5° as exceptions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil remediation works with a conformity certificate). The legend meaning of each category used and footnotes of the same annex I item are quoted; the applicationFrom note gives the version starts. Conditions and exceptions follow the proposed correction; column 8 is stated as not read; legalValidity now cites the art. 62 version and its note names the art. 21 version.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action says only that the bands 'classify' as categories; it omits the annex I legend meaning of O, A and B (orienting soil investigation at transfer, closure and bankruptcy, plus every twenty years for A and every ten years for B), footnotes (1) and (4) (indicative numbering; VLAREM I remarks and exceptions apply correspondingly) and the operative schedules in art. 62 (A) and art. 61 (B). The row lists no 1° (up to 300 kW no category); rubrics 20.1.5, 20.1.6 and 43.2 refer to the VLAREM I list as in force on 31 May 2015 (footnote (3)); the actor is an installation, not the operator or transferor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote the legend and footnotes from the same item, cite arts. 61/62 for the periodic schedule, name the operator (exploitant) or transferor as actor and state the band below which no category is listed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now gives the annex I legend meaning of each category used (O: at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years), timing quotes the operative schedules of art. 62 (A) and art. 61 (B), footnotes (1) and (4) are quoted as exceptions, the actor is the operator (exploitant) or transferor (overdrager), as footnote (1) names them, and the quantities state the band below which no category is listed. Footnote (3) is quoted: the references to rubrics 20.1.5, 20.1.6 and 43.2 are to the VLAREM I list as in force on 31 May 2015.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e14",
+            "e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3056f4dce6665a79e492b4df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 5 April 1995 (DABM), art. 5.1.1, 10° and 11° and the classification list of art. 5.2.1, § 1 (column 8): not read",
+        "VLAREM I annex 1 as in force on 31 May 2015 (the list annex I footnotes (1), (3) and (4) refer to): not archived",
+        "Belgian Official Gazette authentic texts of VLAREBO and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 21 scope conditions and exclusions, annex I legend, footnotes, arts. 62/61 schedules, operator/transferor actor and no-category band added from the archived VLAREBO."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9482 propositions; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scratch-claude-w25-imp-lp-7566728329606d9a35b2ad15/stage",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "Factory validate.proposition fr-95be5c4e-d403-4343-8741-34160128f7a0 and validate.history fr-2fa94f7a-fb24-4221-8892-a2c5c087dfd0",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "OK, allValid true at main 24b6e76e8961"
+    }
+  ],
+  "notes": "Improvement of package lp-fb5ab7ed083f5e449c9efed3 findings (reviews claude-w25-rev-a and claude-w25-rev-b). The plan named PASS final reviews (lr7-dates-69) with no findings. Twin records with the same art. 21 gap are reported to the orchestrator, not edited."
+}
