@@ -1787,6 +1787,32 @@ class LocalGitTests(unittest.TestCase):
                     self.assertRaises(batch._git.GitUnavailable, store.ensure, self.base)
             self.assertEqual(store.fetches, 2)
 
+    def test_blobs_reachable_from_known_commits_are_still_sent(self):
+        # The worker first reads several source heads, then the unchanged records on main.
+        for number in range(3):
+            (self.repo / f"record-{number}.json").write_text(f"{number}\n" * 50)
+            head = self.commit(f"record {number}")
+        heads = []
+        for number in range(3):
+            self.git("checkout", "-q", "-b", f"source-{number}", head)
+            (self.repo / f"source-{number}.json").write_text(f"source {number}\n" * 50)
+            heads.append(self.commit(f"source {number}"))
+        for sha in (head, *heads):
+            self.store.ensure(sha)
+        for sha in (head, *heads):
+            rows = self.store.entries(self.store.tree(sha))
+            blobs = [row["sha"] for row in rows.values()]
+            self.assertEqual(set(self.store.read_blobs(blobs)), set(blobs))
+
+        # Not every server omits such blobs, so also pin that no commits are announced.
+        with patch.object(batch._git.subprocess, "run", wraps=subprocess.run) as run:
+            store = batch._git.GitStore(self.repo.as_uri(), max_files=2000)
+            self.addCleanup(store.close)
+            store.ensure(head)
+            store.read_blobs([store.entries(store.tree(head))["original.md"]["sha"]])
+        fetches = [call.args[0] for call in run.call_args_list if "fetch" in call.args[0]]
+        self.assertEqual(["fetch.negotiationAlgorithm=noop" in command for command in fetches], [False, True])
+
     def test_immutable_object_cache_is_bounded_and_isolated(self):
         cache = batch._git.ImmutableBytesCache(max_entries=2, max_bytes=5)
         cache.put("a", b"12")
