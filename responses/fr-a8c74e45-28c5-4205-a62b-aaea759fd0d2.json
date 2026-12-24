@@ -1,0 +1,122 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T08:26:11Z",
+  "executorCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "requestCommit": "a13578862c01b4ef53f060437e9a46116751b26f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1338968773,
+   "processPeakRssBytes": 764071936,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1338968813,
+   "waitedChildCpuNanoseconds": 1505247000,
+   "waitedChildPeakRssBytes": 764071936
+  },
+  "runAttempt": "1",
+  "runId": "51545117214",
+  "startedAt": "2026-12-24T08:26:08Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-a8c74e45-28c5-4205-a62b-aaea759fd0d2",
+ "requestSha256": "2c4aface70f691ac8b4eaff7a7c0516cfc1b733d620890fb2284dca6596b8f26",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "282f5b77fbfab3a3025384de96fcad3f704af3ea8a86dd342deb5154c39560b0",
+   "digestVersion": "2",
+   "executorCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+   "mainCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+   "propositionDigests": {
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e": "ac687f34dcffb63a8a62b8260a0f30cc9b27620783a2def3e97fd1cf4e57f1b6"
+   },
+   "sourcesDigest": "cceb51acecdd71a2e093248e13965db06d67e98b662bbd0f537e0deea34f96aa",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "2c3216a2032b13abf4d1c69bc56b67521dfe2ba20c6d4b0b673140fc2f93fe1b",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1198fc00a4ea17d40bb3b530a0e8ac8f1b5d7a724a7f2dd8519daa1ed98337f8"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a36c50693864; this record has ac687f34dcff",
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ac687f34dcffb63a8a62b8260a0f30cc9b27620783a2def3e97fd1cf4e57f1b6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2d116f1cb6561a70e0193a9f",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1cb965b4c927929995ec5798",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
