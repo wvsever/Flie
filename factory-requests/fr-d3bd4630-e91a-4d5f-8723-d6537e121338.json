@@ -1,0 +1,617 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d3bd4630-e91a-4d5f-8723-d6537e121338",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1727,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-7f4fd166dfe5914bed308ce3",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "startedAt": "2026-12-24T09:06:41Z",
+      "completedAt": "2026-12-24T09:12:45Z",
+      "assigned": [
+        "lk-05668929-f86d-4854-8234-3bdf2d8a4b39",
+        "lk-068ba272-d054-40fa-905c-6b148e50a814",
+        "lk-06b860d6-cff6-4f8e-898b-0812d82b5209",
+        "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+        "lk-0718b226-107b-485b-a718-037c97c30338",
+        "lk-18e631d4-791e-4081-9143-7d2a66717cab",
+        "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9",
+        "lk-bade3536-61e5-46c2-adce-1a0866dab9c0",
+        "lk-e70f8c51-92f3-4755-88a1-2699ab3b27af",
+        "lk-fea057ef-38ce-496b-a0c0-cc80d62e9a58"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-05668929-f86d-4854-8234-3bdf2d8a4b39",
+          "inputSha256": "34b8ed21849e0a7d2eae8e9e25188ebf2c5e49f41b6d92936fe8573cdf144315",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The definition applies only 'in dit hoofdstuk', i.e. VLAREBO Title III, chapter XIII (use and traceability of soil materials, arts. 158 ff.); the actor names chapter XIII but the action text does not, and chapter XIII's scope article (art. 159: use as soil, for construction soil use, in a dimensionally stable product) is not mentioned.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State in the action that the definition applies for VLAREBO chapter XIII (art. 158, 1\u00b0) and cite art. 159 as context.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d72bfa64d923795dc21819e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the VLAREBO decree of 14 December 2007 and its amending decrees (only the Codex Vlaanderen consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "34b8ed21849e0a7d2eae8e9e25188ebf2c5e49f41b6d92936fe8573cdf144315",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies excavate and reuse soil materials in road works, building works and other works covered by the definition of construction soil use in Flanders.",
+            "blind": true
+          },
+          "notes": "Art. 158, 1\u00b0 read in Codex version 1494947 (from 2024-09-01, the only archived version); quotation exact; no future version of art. 158 archived (VLAREBO future versions concern arts. 62, 135, 137, 140, 155, 157/1, 157/2, 211, 212). No other ACTIVE record states this definition."
+        },
+        {
+          "propositionId": "lk-068ba272-d054-40fa-905c-6b148e50a814",
+          "inputSha256": "0efc123d460cc860d29df7509bd97fd9f577d0a7542408f691dcde5fbecf4845",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2ca687835df7a3441098758f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d25cd3f70b4dbbe9a3fa3f21",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-626b95a9c550efcb30e39df0",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a9824cc2f66aeabcc6d595d4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-18e631d4-791e-4081-9143-7d2a66717cab": "cd6b2eb94e6c89101269590442ed735ec316930028f37b870e86f15c3c8007a9"
+          },
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the VLAREBO decree of 14 December 2007 and its amending decrees (only the Codex Vlaanderen consolidation was read)",
+            "Civil Code Book 3 art. 3.84 text (only its heading in the table of contents of the archived Book 3 was read; the co-ownership notion is taken from VLAREBO's cross-reference)"
+          ],
+          "attestation": {
+            "propositionSha256": "0efc123d460cc860d29df7509bd97fd9f577d0a7542408f691dcde5fbecf4845",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company can own or use a unit in a co-ownership on which remediation works are needed; the duty itself lies with the association of co-owners.",
+            "blind": true
+          },
+          "notes": "VLAREBO art. 81 (version 1520651, from 2025-01-23) and art. 82 (1106139) read in full; the second sentence of the third paragraph is quoted exactly; actor, trigger and 10-day period correct; unknowns on art. 82 and the start of the 30-day period are correctly left open. No duplicate ACTIVE record (lk-f96e99c2 is SPLIT)."
+        },
+        {
+          "propositionId": "lk-06b860d6-cff6-4f8e-898b-0812d82b5209",
+          "inputSha256": "55b56a4a290390b406a19686216f0d20b3502bf072c02a89aa22638de1cfe7c6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The quoted rule is VLAREBO Annex IV, art. 7, \u00a7 3, and governs which destination type's soil remediation standards of Annex IV are used; the record does not say that the reclassification serves the Annex IV soil remediation standards, nor that it sits beside art. 7, \u00a7\u00a7 1 and 2 (actual agricultural use -> type II; actual residential use -> type III), which may compete for the same land.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Cite Annex IV art. 7, \u00a7 3, state that the land is assessed against the type IV soil remediation standards of Annex IV, and note art. 7, \u00a7\u00a7 1-2 as related rules.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2e8d4ae2265ea56b3723060d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81a9c9b89244205e13290fee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b6c4c4874283773c85656ff",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the VLAREBO decree of 14 December 2007 and its amending decrees (only the Codex Vlaanderen consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "55b56a4a290390b406a19686216f0d20b3502bf072c02a89aa22638de1cfe7c6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies working on contaminated or remediated land in Flanders depend on the destination type that sets the applicable soil remediation standards.",
+            "blind": true
+          },
+          "notes": "Annex IV (version 1356702, from 2019-04-01, no future version) read: arts. 2-7 of the annex, including the type IV and V lists; quotation exact. The rule appears only in Annex IV. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+          "inputSha256": "9a1b1c777abfbfac577891ec8d17c8c30da89b9529f78c04260832f9fb1559df",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The list of organic-material conversions without such a cap names footnotes (3), (6), (7) and (9) but omits footnote (10) (methyl tertiary butyl ether), which also converts standards and sets no cap; the statement that the cap applies only to footnote (1) remains correct.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Add footnote (10) to the list of conversions without a type IV cap.",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1c5868c4e981ff95882954dd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-682a9e55e9049414fa092eea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4e08f15c54d44f912507579",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a58eaf83f851334e519971a3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the VLAREBO decree of 14 December 2007 and its amending decrees (only the Codex Vlaanderen consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "9a1b1c777abfbfac577891ec8d17c8c30da89b9529f78c04260832f9fb1559df",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Soil testing on construction and remediation sites in Flanders uses the Annex IV soil remediation standards, including the heavy-metal conversion of footnote (1).",
+            "blind": true
+          },
+          "notes": "Footnotes (1) to (10) of Annex IV read in version 1356702; the cap sentence is the last sentence of footnote (1) and is quoted exactly (including the publisher's 'aard'). No other footnote contains an equivalent cap. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-0718b226-107b-485b-a718-037c97c30338",
+          "inputSha256": "5ad7e9602ea863d9660e5c21bbc948e049d21f7dcac091fbcaaf2627d1ac5931",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor field names two instruments rather than an actor; for a commencement reference the issuing authority (the Flemish Government, using the power of Soil Decree art. 178 to set commencement dates) would be clearer.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name the Flemish Government as the authority setting the commencement, and mention Soil Decree art. 178 as the delegation.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-275a7ab8bc2dc879000dafe7",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-274654b9aaab19d3017fdebb",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the VLAREBO decree of 14 December 2007 and its amending decrees (only the Codex Vlaanderen consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "5ad7e9602ea863d9660e5c21bbc948e049d21f7dcac091fbcaaf2627d1ac5931",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The commencement of the Flemish soil regime is background for every soil obligation of a construction company in Flanders.",
+            "blind": true
+          },
+          "notes": "VLAREBO art. 236 (version 1106293, only version) quoted exactly; Soil Decree art. 176, \u00a7 2 (repeal of art. 2 of the decree of 22 December 2000) and art. 178 read for context. Correct as an original-commencement reference; later article versions have their own start dates."
+        },
+        {
+          "propositionId": "lk-18e631d4-791e-4081-9143-7d2a66717cab",
+          "inputSha256": "cd6b2eb94e6c89101269590442ed735ec316930028f37b870e86f15c3c8007a9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2ca687835df7a3441098758f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d25cd3f70b4dbbe9a3fa3f21",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-de52515231a2a62347fb428d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-626b95a9c550efcb30e39df0",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a9824cc2f66aeabcc6d595d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bb27925108229a86fb609af",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the VLAREBO decree of 14 December 2007 and its amending decrees (only the Codex Vlaanderen consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "cd6b2eb94e6c89101269590442ed735ec316930028f37b870e86f15c3c8007a9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company can be an owner or user of land on which remediation works are needed and so receive OVAM's notice.",
+            "blind": true
+          },
+          "notes": "VLAREBO arts. 80-84 read (81 in version 1520651, 82 in 1106139); all quotations exact; the co-ownership derogation and art. 82 exception are correctly stated; arts. 83-86 route correctly noted as out of scope. VLAREBO has no own term-counting rule; the unknown counting is rightly left open. No duplicate ACTIVE record (lk-fedc9f3c holds the 30-day objection right separately)."
+        },
+        {
+          "propositionId": "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9",
+          "inputSha256": "eb2ec077a3e3a863b9e53f8e0d30d9627255fc563201d93f387a502f4dc9294f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-987cf6eaa684f45738283d65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the VLAREBO decree of 14 December 2007 and its amending decrees (only the Codex Vlaanderen consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "eb2ec077a3e3a863b9e53f8e0d30d9627255fc563201d93f387a502f4dc9294f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that operated a risk installation (for example a fuel depot) and closes it can submit a reasoned exemption position and receive OVAM's decision.",
+            "blind": true
+          },
+          "notes": "VLAREBO art. 152/1 (version 1356528) and Soil Decree art. 122 (version 1319827 and future version 1429130, where \u00a7 5 is unchanged and \u00a7 6 is dots) read in full; quotations exact; atomic after the split (lk-b967ae3e and lk-31b5aa34 are SPLIT). Unknowns on counting and missed periods correctly left open."
+        },
+        {
+          "propositionId": "lk-bade3536-61e5-46c2-adce-1a0866dab9c0",
+          "inputSha256": "a996e0e4ab81b494ec3d7d8eab97dd4c98807c407b03166186b04220215d699a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/2",
+              "explanation": "The scope-of-review condition (art. 155, \u00a7 1: full appeal versus marginal review) is a rule addressed to the Flemish Government and is also held on its own in lk-101b714a-cc72-4ae3-836a-5bd982212da1; it does not change the appellant's right, form or term and could be a cross-reference instead of a condition.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "Replace the scope-of-review condition with a limitation that points to lk-101b714a-cc72-4ae3-836a-5bd982212da1.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fee08f0fb91634344777a0e5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-79fe547ed71c75817acf51e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e354834b6aef262b42c395a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee692fe745af6021a41f48ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9be3b495b3658523159c337e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13e51997d1c93dcd4f24d7c6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aeb9447882a808f53b660a05",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b3e197738f65128461ebd22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a237270a7b9f6297d0ff84d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-947cea77898d49958aee24c6",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-60d959765e9fd812090cc1a8",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f5d0c1bcb437888ef9852571",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9": "eb2ec077a3e3a863b9e53f8e0d30d9627255fc563201d93f387a502f4dc9294f"
+          },
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the Soil Decree of 27 October 2006 and its amending decrees (only the Codex Vlaanderen consolidation was read)",
+            "Earlier versions of Soil Decree arts. 154 and 155 (before 20 August 2026) are not archived",
+            "The act that will commence the future versions 1429130 and 1429133-1429135 (dots) was not read"
+          ],
+          "attestation": {
+            "propositionSha256": "a996e0e4ab81b494ec3d7d8eab97dd4c98807c407b03166186b04220215d699a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that operated a closed risk installation, or another interested party, can appeal OVAM's art. 122 decisions.",
+            "blind": true
+          },
+          "notes": "Soil Decree arts. 4, 122, 146, 153, 154 and 155 read in current and future versions; all quotations exact. Other ACTIVE appeal records (arts. 11, 12, 22, 27) concern different OVAM decisions and are not duplicates."
+        },
+        {
+          "propositionId": "lk-e70f8c51-92f3-4755-88a1-2699ab3b27af",
+          "inputSha256": "83642722c4f5ad5baaa609a97bed1b6ebdbf3ef542fe4595f4a2bd0a3f6ac55e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Soil Decree art. 64 lets OVAM impose a duty to draw up and submit to OVAM, within a set term, a proposal for a small or large change or supplement of the conformity-declared (limited) soil remediation project, or where appropriate a new (limited) project. The action says OVAM 'may impose deadline for changes or supplementation', which states a duty to carry out changes rather than to submit a proposal, and omits the limited-project variant.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Action: 'OVAM may impose the duty to draw up and submit to OVAM, within a term it sets, a proposal for a small or large change or supplement of the conformity-declared soil remediation project or limited soil remediation project (first paragraph) or, where appropriate, a new soil remediation project or new limited soil remediation project (second paragraph).'",
+              "rootCause": "MISREAD_TEXT"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "The actor joins OVAM with an undefined 'remediation project responsible party'; art. 64 names only OVAM as actor and does not say on whom the duty is imposed, so the addressee is unknown and must not be stated as a defined party.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Actor: OVAM. Add a limitation that art. 64 does not name the person on whom the duty is imposed (unknown; art. 63 speaks of the 'opdrachtgever' of the project or works).",
+              "rootCause": "MISREAD_TEXT"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The conditions array is empty although art. 64 sets them: during the execution of the remediation works; on OVAM's own findings or a report of the soil remediation expert directing the works; the measures in the conformity-declared project do not, or not sufficiently, lead to the results laid down in the conformity certificate.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add these three conditions with e1.",
+              "rootCause": "EXTRACTION"
+            },
+            {
+              "id": "f4",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Art. 65 opens an appeal by any interested party against OVAM's decisions under arts. 63 and 64 (procedure of arts. 153-155); the record does not mention it, and the kind 'obligation' fits a discretionary OVAM power less well than the record wording suggests.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation pointing to the art. 65 appeal (separate rule).",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a4e58a1ec9e4c885bd802b7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-83d5f8b683a96fb93e7be36d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12efa0a57e1be1d0aa94dcab",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the Soil Decree of 27 October 2006 and its amending decrees (only the Codex Vlaanderen consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "83642722c4f5ad5baaa609a97bed1b6ebdbf3ef542fe4595f4a2bd0a3f6ac55e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies carry out soil remediation works under conformity-declared projects whose amendment OVAM can require.",
+            "blind": true
+          },
+          "notes": "Soil Decree arts. 63, 64 (version 1083043, only version, no future version) and 65 read in full; quotations exact. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-fea057ef-38ce-496b-a0c0-cc80d62e9a58",
+          "inputSha256": "1be4fe00a2ad91fcc09c5ca9fc0457e468a2e9791981b512142944839728232f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "'When article 31(1) exemption applies' blurs the text: the exemption is from the exploratory-investigation duty of art. 31, \u00a7 1, which an owner obtains under art. 31, \u00a7 3 (and which passes to an acquirer under \u00a7 4); the kind 'reference' also fits a discretionary OVAM power poorly.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Action: 'Where an exemption from the exploratory soil investigation duty of art. 31, \u00a7 1, applies (granted under art. 31, \u00a7 3, or passed on under \u00a7 4), OVAM may decide to carry out an exploratory soil investigation ex officio or to include the land in a site for a site investigation.'",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7e9c803f27d5726fe378b9f5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3e0cb660bbb4244bdd9bebc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-afbbbca6a379b2bcccfa9445",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Belgisch Staatsblad authentic publication of the Soil Decree of 27 October 2006 and its amending decrees (only the Codex Vlaanderen consolidation was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "1be4fe00a2ad91fcc09c5ca9fc0457e468a2e9791981b512142944839728232f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Mainly a power of OVAM; relevant to a construction company only as an owner of exempted risk land, so applicability is narrow.",
+            "blind": true
+          },
+          "notes": "Soil Decree art. 156 (version 1505151, from 2024-06-22, no future version) and art. 31 (current and future version) read; quotation exact; the second paragraph (lapse of exemption) is a separate rule not stated here. No duplicate ACTIVE record."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.7
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.4
+        }
+      ],
+      "effort": {
+        "toolCalls": 75
+      }
+    }
+  },
+  "baseCommit": "c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+  "createdAt": "2026-12-24T09:12:55Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
