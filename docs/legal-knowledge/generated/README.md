@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1387. Passage ranges: 168707.
+Sources: 1388. Passage ranges: 168766.
 
 ## Extraction status
 
-- EXTRACTED: 1356
+- EXTRACTED: 1357
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -939,6 +939,7 @@ Sources: 1387. Passage ranges: 168707.
 | [Act of 2 August 2002 on late payment in commercial transactions](sources/late-payment-act-2002.md) | VERIFIED | EXTRACTED | 33 |
 | [Royal decree of 19 April 2026 defining light work under art. 7.15 of the Labour Act of 16 March 1971, Justel](sources/light-work-royal-decree-2026-04-19.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa): exempted categories of posted workers and self-employed, and the risk sectors for posted self-employed, consolidated](sources/limosa-royal-decree-2007-03-20.md) | VERIFIED | EXTRACTED | 47 |
+| [Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa prior notice), original wording, French and Dutch, with the report to the King, NUMAC 2007022443, as published in the Belgian Official Gazette of 28 March 2007 (excerpt: PDF pages 1 to 12 of a copy hosted by the social security portal)](sources/limosa-royal-decree-2007-03-20-gazette-extract.md) | SECONDARY_SOURCE | EXTRACTED | 59 |
 | [Act of 11 November 2013 amending chapter 8 of title IV of the Programme Act (I) of 27 December 2006 and the Social Penal Code (Limosa, trainees)](sources/limosa-trainees-act-2013-11-11.md) | VERIFIED | EXTRACTED | 25 |
 | [Act of 30 April 1958 on the legal capacity of minors for certain savings operations, Justel consolidated text](sources/minors-savings-capacity-act-1958-04-30.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 26 March 2020 raising the mobility-allowance ceiling in art. 19 of the royal decree of 28 November 1969](sources/mobility-allowance-ceiling-royal-decree-2020-03-26.md) | VERIFIED | EXTRACTED | 12 |

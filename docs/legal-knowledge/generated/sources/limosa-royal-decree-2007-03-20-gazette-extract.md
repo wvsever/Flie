@@ -1,0 +1,80 @@
+# Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa prior notice), original wording, French and Dutch, with the report to the King, NUMAC 2007022443, as published in the Belgian Official Gazette of 28 March 2007 (excerpt: PDF pages 1 to 12 of a copy hosted by the social security portal)
+
+[Back to generated index](../README.md)
+
+- Source ID: limosa-royal-decree-2007-03-20-gazette-extract
+- Authority: LEGISLATION
+- Registry status: SECONDARY_SOURCE
+- Extraction: EXTRACTED
+- SHA-256: 2f4e99da00951b847be8e53a348d110cc6fe4fb19a7fd3ba2710b946e57f6983
+- Recorded effective from: unknown
+- Recorded effective to: unknown
+- Recheck after: not recorded
+
+[Original archived file](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf)
+
+Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
+
+- PDF line order is Poppler layout extraction, not printed line numbering; columns, footnotes and annexes require visual checking.
+
+| Passage | Article context | Paragraph context | Heading / kind | Original locator |
+|---|---|---|---|---|
+| <a id="p-c246e7de4af86afabd4a8cd4"></a>p-c246e7de4af86afabd4a8cd4 |  |  | text-range | [PDF page 1, extracted line 1 — PDF page 1, extracted line 23](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=1) |
+| <a id="p-5c9e2f29ade113cccac2f943"></a>p-5c9e2f29ade113cccac2f943 |  |  | text-range | [PDF page 1, extracted line 24 — PDF page 1, extracted line 43](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=1) |
+| <a id="p-3fc712ead9f5eb177597206b"></a>p-3fc712ead9f5eb177597206b |  |  | text-range | [PDF page 1, extracted line 44 — PDF page 1, extracted line 46](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=1) |
+| <a id="p-46cae39670bc40e5d0a7c522"></a>p-46cae39670bc40e5d0a7c522 | Art. 1er |  | article-candidate | [PDF page 1, extracted line 47 — PDF page 1, extracted line 66](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=1) |
+| <a id="p-5703dae72d307082e6a0a108"></a>p-5703dae72d307082e6a0a108 | Art. 1er |  | text-range | [PDF page 1, extracted line 67 — PDF page 2, extracted line 8](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=1) |
+| <a id="p-ae20b7683a57db75df8b89b7"></a>p-ae20b7683a57db75df8b89b7 | Art. 1er |  | text-range | [PDF page 2, extracted line 9 — PDF page 2, extracted line 28](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=2) |
+| <a id="p-539fb23b6bcc5dc5b8c5c724"></a>p-539fb23b6bcc5dc5b8c5c724 | Art. 1er |  | text-range | [PDF page 2, extracted line 29 — PDF page 2, extracted line 48](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=2) |
+| <a id="p-d52cd43f0159aa3e25064529"></a>p-d52cd43f0159aa3e25064529 | Art. 1er |  | text-range | [PDF page 2, extracted line 49 — PDF page 2, extracted line 68](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=2) |
+| <a id="p-296a58ec6ab7c3ebb0093fd7"></a>p-296a58ec6ab7c3ebb0093fd7 | Art. 1er |  | text-range | [PDF page 2, extracted line 69 — PDF page 3, extracted line 13](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=2) |
+| <a id="p-b800b6a1b6bd697cbaf21ff0"></a>p-b800b6a1b6bd697cbaf21ff0 | Art. 1er |  | text-range | [PDF page 3, extracted line 14 — PDF page 3, extracted line 33](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=3) |
+| <a id="p-c35ec0afabadc52ccda2c138"></a>p-c35ec0afabadc52ccda2c138 | Art. 1er |  | text-range | [PDF page 3, extracted line 34 — PDF page 3, extracted line 53](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=3) |
+| <a id="p-b556efa1c12d86782217d2aa"></a>p-b556efa1c12d86782217d2aa | Art. 1er |  | text-range | [PDF page 3, extracted line 54 — PDF page 3, extracted line 73](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=3) |
+| <a id="p-ab20d3deeb64015c84c8c30b"></a>p-ab20d3deeb64015c84c8c30b | Art. 1er |  | text-range | [PDF page 3, extracted line 74 — PDF page 4, extracted line 16](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=3) |
+| <a id="p-9afb1a85675154ccdc776f72"></a>p-9afb1a85675154ccdc776f72 | Art. 1er |  | text-range | [PDF page 4, extracted line 17 — PDF page 4, extracted line 24](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=4) |
+| <a id="p-6b10601452d3810af71d41e8"></a>p-6b10601452d3810af71d41e8 | Art. 2 |  | article-candidate | [PDF page 4, extracted line 26 — PDF page 4, extracted line 45](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=4) |
+| <a id="p-24c1d952622dedb5d255a5ae"></a>p-24c1d952622dedb5d255a5ae | Art. 2 |  | text-range | [PDF page 4, extracted line 46 — PDF page 4, extracted line 65](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=4) |
+| <a id="p-51a498ce5153b29d52f82b01"></a>p-51a498ce5153b29d52f82b01 | Art. 2 |  | text-range | [PDF page 4, extracted line 66 — PDF page 5, extracted line 8](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=4) |
+| <a id="p-a6f801943ce95ae8c82111d5"></a>p-a6f801943ce95ae8c82111d5 | Art. 2 |  | text-range | [PDF page 5, extracted line 9 — PDF page 5, extracted line 28](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=5) |
+| <a id="p-e1818c80afe11423002c78f5"></a>p-e1818c80afe11423002c78f5 | Art. 2 |  | text-range | [PDF page 5, extracted line 29 — PDF page 5, extracted line 43](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=5) |
+| <a id="p-cf69c937687771bd0e1a88ca"></a>p-cf69c937687771bd0e1a88ca | Art. 3 |  | article-candidate | [PDF page 5, extracted line 45 — PDF page 5, extracted line 64](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=5) |
+| <a id="p-40abe3e74498634a33b4ba68"></a>p-40abe3e74498634a33b4ba68 | Art. 4 |  | article-candidate | [PDF page 5, extracted line 66 — PDF page 5, extracted line 69](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=5) |
+| <a id="p-7683ad03267df84d6c9267cf"></a>p-7683ad03267df84d6c9267cf | Art. 5 |  | article-candidate | [PDF page 5, extracted line 71 — PDF page 6, extracted line 13](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=5) |
+| <a id="p-f33314cadf5fd2b9dbf35eca"></a>p-f33314cadf5fd2b9dbf35eca | Art. 6 |  | article-candidate | [PDF page 6, extracted line 15 — PDF page 6, extracted line 17](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=6) |
+| <a id="p-a99736ab0a855a76a353f260"></a>p-a99736ab0a855a76a353f260 | Art. 7 |  | article-candidate | [PDF page 6, extracted line 19 — PDF page 6, extracted line 27](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=6) |
+| <a id="p-1f891852e1469243ff4d2eb0"></a>p-1f891852e1469243ff4d2eb0 | Art. 7 | § 1er | paragraph-candidate | [PDF page 6, extracted line 28 — PDF page 6, extracted line 47](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=6) |
+| <a id="p-baec3b45fefceec4676094b6"></a>p-baec3b45fefceec4676094b6 | Art. 7 | § 1er | text-range | [PDF page 6, extracted line 48 — PDF page 6, extracted line 57](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=6) |
+| <a id="p-5cfcb6799a2b7c9ebd220dfe"></a>p-5cfcb6799a2b7c9ebd220dfe | Art. 9 |  | article-candidate | [PDF page 6, extracted line 59 — PDF page 6, extracted line 61](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=6) |
+| <a id="p-4d3c37d3100e3254925a2de1"></a>p-4d3c37d3100e3254925a2de1 | Art. 10 |  | article-candidate | [PDF page 6, extracted line 63 — PDF page 7, extracted line 1](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=6) |
+| <a id="p-2b3f268744cf2d33af12854e"></a>p-2b3f268744cf2d33af12854e | Art. 11 |  | article-candidate | [PDF page 7, extracted line 3 — PDF page 7, extracted line 26](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=7) |
+| <a id="p-3e4243966cf03157608b5070"></a>p-3e4243966cf03157608b5070 | Art. 11 |  | text-range | [PDF page 7, extracted line 27 — PDF page 7, extracted line 41](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=7) |
+| <a id="p-d6b1969215b70273afce8f95"></a>p-d6b1969215b70273afce8f95 | Art. 1 |  | article-candidate | [PDF page 7, extracted line 42 — PDF page 7, extracted line 61](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=7) |
+| <a id="p-91a331320a91227c722f6e69"></a>p-91a331320a91227c722f6e69 | Art. 1 |  | text-range | [PDF page 7, extracted line 62 — PDF page 8, extracted line 5](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=7) |
+| <a id="p-bde857bbb92dbe4ed9c9f189"></a>p-bde857bbb92dbe4ed9c9f189 | Art. 1 |  | text-range | [PDF page 8, extracted line 6 — PDF page 8, extracted line 21](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=8) |
+| <a id="p-c8ec15d19880fd734619f709"></a>p-c8ec15d19880fd734619f709 | Art. 2 |  | article-candidate | [PDF page 8, extracted line 22 — PDF page 8, extracted line 41](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=8) |
+| <a id="p-836cc902b0d93835ded25904"></a>p-836cc902b0d93835ded25904 | Art. 2 |  | text-range | [PDF page 8, extracted line 42 — PDF page 8, extracted line 61](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=8) |
+| <a id="p-7fdc11a3a57b792dee855297"></a>p-7fdc11a3a57b792dee855297 | Art. 2 |  | text-range | [PDF page 8, extracted line 62 — PDF page 8, extracted line 68](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=8) |
+| <a id="p-561f9b96c573e3e4a23b3038"></a>p-561f9b96c573e3e4a23b3038 | Art. 3 |  | article-candidate | [PDF page 8, extracted line 69 — PDF page 9, extracted line 6](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=8) |
+| <a id="p-124e9d2c9609d24fdff0259f"></a>p-124e9d2c9609d24fdff0259f | Art. 4 | § 1er | paragraph-candidate | [PDF page 9, extracted line 7 — PDF page 9, extracted line 26](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=9) |
+| <a id="p-b36f8801270f4754e1594630"></a>p-b36f8801270f4754e1594630 | Art. 4 | § 1er | text-range | [PDF page 9, extracted line 27 — PDF page 9, extracted line 36](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=9) |
+| <a id="p-fc83de9a873b8b3144027352"></a>p-fc83de9a873b8b3144027352 | Art. 4 | § 2 | paragraph-candidate | [PDF page 9, extracted line 37 — PDF page 9, extracted line 56](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=9) |
+| <a id="p-0cec3c7c73632d73dd711166"></a>p-0cec3c7c73632d73dd711166 | Art. 4 | § 2 | text-range | [PDF page 9, extracted line 57 — PDF page 9, extracted line 64](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=9) |
+| <a id="p-48d4a922d4d227c09eee2252"></a>p-48d4a922d4d227c09eee2252 | Art. 4 | § 3 | paragraph-candidate | [PDF page 9, extracted line 65 — PDF page 10, extracted line 11](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=9) |
+| <a id="p-9589a2d44756ad39440b6492"></a>p-9589a2d44756ad39440b6492 | Art. 4 | § 3 | text-range | [PDF page 10, extracted line 12 — PDF page 10, extracted line 15](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=10) |
+| <a id="p-ce5df9b76492fe83b5d151f2"></a>p-ce5df9b76492fe83b5d151f2 | Art. 4 | § 4 | paragraph-candidate | [PDF page 10, extracted line 16 — PDF page 10, extracted line 35](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=10) |
+| <a id="p-8a73af1f16f1afc96fee9f1d"></a>p-8a73af1f16f1afc96fee9f1d | Art. 4 | § 4 | text-range | [PDF page 10, extracted line 36 — PDF page 10, extracted line 38](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=10) |
+| <a id="p-65a194e5ba965e20f114c234"></a>p-65a194e5ba965e20f114c234 | Art. 5 |  | article-candidate | [PDF page 10, extracted line 40 — PDF page 10, extracted line 59](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=10) |
+| <a id="p-2abe63e9cb43457ef76cf4b9"></a>p-2abe63e9cb43457ef76cf4b9 | Art. 5 |  | text-range | [PDF page 10, extracted line 60 — PDF page 10, extracted line 67](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=10) |
+| <a id="p-20274f52e1233acb1ac26e7b"></a>p-20274f52e1233acb1ac26e7b | Art. 6 |  | article-candidate | [PDF page 10, extracted line 69 — PDF page 11, extracted line 1](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=10) |
+| <a id="p-84271edd55201db81a5ba67e"></a>p-84271edd55201db81a5ba67e | Art. 7 |  | article-candidate | [PDF page 11, extracted line 3 — PDF page 11, extracted line 22](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=11) |
+| <a id="p-017a7f95d1363f0bf94d65f1"></a>p-017a7f95d1363f0bf94d65f1 | Art. 8 |  | article-candidate | [PDF page 11, extracted line 23 — PDF page 11, extracted line 30](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=11) |
+| <a id="p-a985bef18c1406c15b901338"></a>p-a985bef18c1406c15b901338 | Art. 9 |  | article-candidate | [PDF page 11, extracted line 31 — PDF page 11, extracted line 50](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=11) |
+| <a id="p-fe9c5647aca4053fbf57037e"></a>p-fe9c5647aca4053fbf57037e | Art. 9 |  | text-range | [PDF page 11, extracted line 51 — PDF page 11, extracted line 54](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=11) |
+| <a id="p-007e439c60fc00881343ce69"></a>p-007e439c60fc00881343ce69 | Art. 10 |  | article-candidate | [PDF page 11, extracted line 55 — PDF page 12, extracted line 1](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=11) |
+| <a id="p-24e62aef8fbdcd36e0123774"></a>p-24e62aef8fbdcd36e0123774 | Art. 11 |  | article-candidate | [PDF page 12, extracted line 3 — PDF page 12, extracted line 6](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=12) |
+| <a id="p-0e17b2c9ed7fbd1179dac911"></a>p-0e17b2c9ed7fbd1179dac911 | Art. 12 |  | article-candidate | [PDF page 12, extracted line 7](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=12) |
+| <a id="p-4a5df8f07c02bae513b468d4"></a>p-4a5df8f07c02bae513b468d4 | Art. 13 |  | article-candidate | [PDF page 12, extracted line 8 — PDF page 12, extracted line 29](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=12) |
+| <a id="p-afc2a6676b243bb229712c79"></a>p-afc2a6676b243bb229712c79 | Art. 13 |  | text-range | [PDF page 12, extracted line 30 — PDF page 12, extracted line 50](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=12) |
+| <a id="p-9a8cbe1ffc46f8ce529184ea"></a>p-9a8cbe1ffc46f8ce529184ea | Art. 13 |  | text-range | [PDF page 12, extracted line 51 — PDF page 12, extracted line 69](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=12) |
+| <a id="p-ea4d368488d227ed50be1b4b"></a>p-ea4d368488d227ed50be1b4b | Art. 1 |  | article-candidate | [PDF page 12, extracted line 70 — PDF page 12, extracted line 72](../../../../legal-sources/limosa-royal-decree-2007-03-20-gazette-extract.pdf#page=12) |
