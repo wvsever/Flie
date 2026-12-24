@@ -6,8 +6,8 @@
  *   (legal-sources/employment-contracts-act-1978).
  * - Saturdays, PC 124 agreement of 11 September 2014
  *   (legal-sources/pc124-cao-2014-09-11-student-saturday-work): a letter to the chair of the joint
- *   committee (art. 4), a risk analysis signed by the student before the first work (art. 6), and no
- *   Saturday work with actual economic unemployment in that week or the next (art. 7).
+ *   committee (art. 4), a risk analysis signed by the student before the first work (art. 6: a later
+ *   one does not repair that, so it is compared with the first day), and no Saturday work with actual economic unemployment in that week or the next (art. 7).
  * - Basic safety training is the sector's own rule for work on a site (BC8, ADR 0039); the note
  *   only says that none is recorded.
  * Pure functions.
@@ -108,7 +108,8 @@ export function studentNotes(
       'saturday-letter',
       (date) => student.chairLetterOn === null || student.chairLetterOn > date,
     );
-    add('saturday-risk-talk', (date) => student.riskTalkOn === null || student.riskTalkOn > date);
+    const firstDay = student.firstDay ?? first;
+    add('saturday-risk-talk', () => student.riskTalkOn === null || student.riskTalkOn > firstDay);
     add(
       'saturday-safety',
       (date) =>

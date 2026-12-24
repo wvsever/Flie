@@ -3140,6 +3140,12 @@ export const pagesNl: PageMessages = {
   'agency.noEmployers':
     'Er zijn nog geen andere werkgevers. Voeg het uitzendkantoor toe onder Medewerkers.',
   'agency.limits': 'Voor je uitzendkrachten vraagt',
+  'agency.limits.cases':
+    'In de bouw mag uitzendarbeid maar in drie gevallen: om een vaste arbeider te vervangen die arbeidsongeschikt is, bij een tijdelijke vermeerdering van werk en voor een vacature (cao PC 124 van 4 december 2014, art. 3).',
+  'agency.limits.union':
+    'Betrek eerst de vakbondsafvaardiging. Bij een vermeerdering van werk moet de meerderheid ervan toestemmen, voor een vacature wordt ze geïnformeerd en geraadpleegd, bij een vervanging geïnformeerd. Is er geen afvaardiging, dan meldt het uitzendbureau een vermeerdering van werk aan het sociaal fonds van de uitzendarbeid (cao, art. 4 tot 6).',
+  'agency.limits.agency':
+    'Werk alleen met een uitzendbureau dat voor de bouw erkend is, en alleen als voor je onderneming geen inhoudingsplicht geldt (cao, art. 7 en 8).',
   'agency.limits.unemployment':
     'Bij tijdelijke werkloosheid door gebrek aan werk of slecht weer mogen uitzendkrachten het werk niet doen dat je tijdelijk werkloze arbeiders normaal doen (wet van 24 juli 1987, art. 1, § 2, 1°; cao PC 124 van 4 december 2014, art. 12).',
   'agency.limits.dismissal':
@@ -3150,6 +3156,8 @@ export const pagesNl: PageMessages = {
     'Een contract voor één dag is niet toegestaan. Bij een tijdelijke vermeerdering van werk mag een uitzendkracht hoogstens 6 maanden blijven, en een onderneming met meer dan 10 arbeiders mag hoogstens 10% van de werkbare mandagen van vorig jaar gebruiken (cao, art. 10 en 11).',
   'agency.limits.user':
     'Zolang een uitzendkracht bij je werkt, staat je onderneming in voor de arbeidsregels op de werkplek, zoals arbeidsduur, feestdagen en arbeidsreglement (wet van 24 juli 1987, art. 19).',
+  'agency.limits.sanction':
+    'Worden deze regels niet gevolgd, dan kan de uitzendkracht gelden als vast in dienst bij je onderneming, en mag je onderneming 12 maanden geen uitzendarbeid gebruiken (cao, art. 15).',
   'agency.limits.source':
     'Herinneringen voor de bouw (PC 124), geen controles: Flie houdt niet bij waarom je een uitzendkracht vraagt. Of de cao na 2015 is gewijzigd, is niet nagegaan. Niet gevalideerd door een specialist.',
   'agency.notes':
@@ -3743,6 +3751,8 @@ export const pagesNl: PageMessages = {
     'Ontvangers die die dag voor een andere onderneming werken: {count} ({employers}). Geen overeenkomst in de ketting van het project van deze werf waarbij uw onderneming partij is, vermeldt dat ze de instructies bepaalt die u hun mag geven. Instructies aan werknemers van een andere werkgever mogen alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Een beheerder kan de clausule vastleggen in de ketting van het project onder Werven. U kunt het bericht toch versturen; Flie beslist niets, en dit is niet door een specialist nagekeken.',
   'crewMessages.translateHint':
     'Typ of plak elke versie zelf, of laat ze nakijken door iemand die de taal spreekt. Heeft deze browser een ingebouwde vertaler, dan kan die op dit toestel een versie voorstellen; lees en verbeter ze voor je verstuurt. Een verstuurd bericht kan niet meer veranderen.',
+  'crewMessages.dutch':
+    'Heeft je bedrijf een exploitatiezetel in het Nederlandse taalgebied? Dan moeten schriftelijke instructies aan het personeel in het Nederlands zijn (Vlaams decreet van 19 juli 1973, art. 2, 4 en 5): voeg een Nederlandse versie toe naast die welke je ploeg leest. Vraag het je adviseur voor Brussel, Wallonië en gemeenten met een bijzondere taalregeling.',
   'crewMessages.duplicateLanguage': 'Elke taal kan maar één versie hebben.',
   'crewMessages.emptyTranslation': 'Vul elke versie in, of verwijder de lege.',
   'crewMessages.askConfirmation': 'Vraag iedereen te bevestigen dat ze het lazen',
@@ -4921,6 +4931,10 @@ export const pagesNl: PageMessages = {
     'Gepland op {site}: {days} dagen, van {from} tot {to}; de keten van bedrijven die voor het project is ingevuld, bevat uw bedrijf niet.',
   'planLending.hint':
     'Eigen werknemers ter beschikking stellen van een ander bedrijf vraagt vooraf de toestemming van de door de Koning aangewezen ambtenaar of, in twee beperkte gevallen, een verwittiging door de gebruiker minstens 24 uur vooraf, en een geschrift dat vóór de terbeschikkingstelling is ondertekend (wet van 24 juli 1987, art. 32). Werkt uw bedrijf op dit project, voeg het dan toe aan de keten; wordt de werknemer ter beschikking gesteld, noteer dat dan. Flie beslist niets, meldt niets en blokkeert de planning nooit; dit is niet door een specialist nagekeken.',
+  'planLending.sector':
+    'In de bouw (PC 124) voegt de bindende sectorcao van 12 juni 2014 voorwaarden toe. Het kan alleen tussen bedrijven van PC 124 waarvoor geen inhoudingsplicht geldt, alleen bij een tijdelijke toename van werk of voor technische bijstand, en hoogstens drie maanden. De aanvraag loopt via de plaatselijke werkgeversorganisatie, met het model van de cao, dat ook de werknemer en de vakbondsafvaardiging van de gebruiker ondertekenen (is er geen: de lokale vakbonden). Beginnen kan pas na de toestemming van de arbeidsinspectie (art. 4 tot 6 en 10 tot 13). Vraag de inspectie of de verwittiging 24 uur vooraf in de bouw nog volstaat. De werknemer mag niet minder krijgen dan wie bij de gebruiker hetzelfde werk doet, en ook de gebruiker staat in voor het loon (wet, art. 32, § 4). Worden de regels niet gevolgd, dan kan de werknemer gelden als vast in dienst bij de gebruiker en staan beide bedrijven in voor het loon (wet, art. 31, § 3 en § 4).',
+  'planLending.long':
+    'Dit is langer dan drie maanden, het maximum van de bouwcao van 12 juni 2014 (art. 6). Vraag het uw adviseur voor u doorgaat.',
   'planLending.answered':
     'Beantwoord: een notitie over terbeschikkingstelling dekt elke geplande dag.',
   'planLending.partly':
@@ -5285,7 +5299,7 @@ export const pagesNl: PageMessages = {
   'ready.code.sheet-unknown':
     'uitzendkracht: geen werkpostfiche ingevuld, en of gezondheidstoezicht op de werkpost van toepassing is, is niet ingevuld. De gebruiker stelt een werkpostfiche op voor elke uitzendkracht op een werkpost of functie waarvoor gezondheidstoezicht verplicht is (codex art. X.2-3, § 2); welke werkposten dat zijn, volgt uit je risicoanalyse. Vraag het aan het uitzendbureau of je preventieadviseur en vul de fiche dan hieronder in; Flie beslist het niet.',
   'ready.code.sheet-due':
-    'uitzendkracht: gezondheidstoezicht geldt voor de werkpost en er is geen nummer van de werkpostfiche geregistreerd. De gebruiker stelt de fiche op voor het werk begint (Codex art. X.2-3, § 2); registreer het nummer hieronder. Planning en tijdregistratie gaan door zonder.',
+    'uitzendkracht: gezondheidstoezicht geldt voor de werkpost en er is geen nummer van de werkpostfiche geregistreerd. De gebruiker stelt de fiche op voor het werk begint (Codex art. X.2-3, § 2); registreer het nummer hieronder. Zonder fiche mag de uitzendkracht niet werken op die werkpost, en ook niet op een andere met andere risico’s (art. X.2-17 en X.2-18). De gebruiker kijkt ook na of de uitzendkracht medisch geschikt is verklaard voor de werkpost (art. X.2-10). Flie blokkeert de planning niet.',
   'ready.code.health-surveillance-unknown':
     'uitzendkracht: of gezondheidstoezicht van toepassing is, staat op onbekend. Vraag het aan het uitzendbureau of je preventieadviseur; Flie beslist het niet.',
   'welcome.title': 'Onthaal van nieuwe werknemers',
@@ -5339,6 +5353,10 @@ export const pagesNl: PageMessages = {
     'voor deze werf zijn twee of meer aannemers ingevuld, dus lijkt een veiligheidscoördinator-verwezenlijking nodig voor de werken beginnen (art. 4undecies en 16), en er is geen aanstelling ingevuld. Vul de aanstelling in op de werfpagina.',
   'ready.abroad':
     'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus voor deze werven worden er geen getoond, en Flie controleert geen regel van het land waar het werk gebeurt.',
+  'ready.abroad.host':
+    'Dat land kan vragen dat je bedrijf de detachering meldt voor het werk begint, daar documenten klaarhoudt en een contactpersoon aanduidt (Richtlijn 2014/67/EU, art. 9). Vraag het aan de overheid van dat land. Een A1 regelt dit niet.',
+  'ready.abroad.document':
+    'Werkt iemand langer dan vier opeenvolgende weken in het buitenland? Geef die werknemer dan voor het vertrek een document met onder meer het land, de duur, de munt van het loon en de terugkeer (wet van 7 oktober 2022, art. 6). Voor een detachering binnen de EU zijn er meer gegevens nodig.',
   'ready.months.title': 'Maanden op werven in het buitenland',
   'ready.months.line':
     '{name} in {country}: maanden met een geplande of gewerkte dag daar sinds {from}: {count} (nog te komen: {ahead}).',
@@ -5354,7 +5372,7 @@ export const pagesNl: PageMessages = {
   'ready.replace.rule':
     'Gaat het om een vervanging, vraag het dan aan je sociaal secretariaat of adviseur voor het werk begint: volgens art. 12 van Verordening (EG) nr. 883/2004, zoals het geldt voor detacheringen die voor 2 november 2028 beginnen, blijft een werknemer die een andere gedetacheerde persoon vervangt niet onder de sociale zekerheid van het uitzendende land. De planning zegt niet wie wie vervangt; Flie vergelijkt alleen deze dagen en beslist niets. Niet nagekeken door een specialist.',
   'ready.a1.request':
-    'Een werkgever vraagt een A1-attest aan bij de RSZ via de eigen dienst van de RSZ, met een beveiligde aanmelding. Flie vraagt niets aan.',
+    'Een werkgever vraagt een A1-attest aan bij de RSZ via de eigen dienst van de RSZ, met een beveiligde aanmelding. Flie vraagt niets aan. Doe het zo mogelijk voor het werk begint (Verordening (EG) nr. 987/2009, art. 15). Kijk ook na of een genoteerd A1 dit land dekt: dat ziet Flie niet.',
   'ready.a1.link': 'RSZ: werken in het buitenland',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Aankopen',
@@ -9969,15 +9987,17 @@ export const pagesNl: PageMessages = {
     'Uit de uren die in Flie staan. Dit bewijst niet dat het tijdsysteem voldoet aan de flexi-jobwet.',
   'flexiJobs.know': 'Goed om te weten',
   'flexiJobs.sector':
-    'De bouwsector sprak af dat bouwwerk op een werf niet kan met een flexi-job, behalve voor gepensioneerden met een basisveiligheidsopleiding. Dat loopt tot 30 juni 2027. Flie vond geen besluit dat dit voor elk bedrijf bindend maakt.',
+    'De bouwsector sprak af dat bouwwerk op een werf niet kan met een flexi-job, behalve voor gepensioneerden met een basisveiligheidsopleiding. Dat loopt tot 30 juni 2027. De afspraak bindt de leden van de organisaties die ze ondertekenden. Sinds ongeveer 1 december 2026 bindt ze in principe ook de andere bedrijven van PC 124, tenzij een schriftelijk individueel contract ervan afwijkt. Flie vond geen besluit dat dit voor elk bedrijf bindend maakt: vraag het je adviseur als je ervan wil afwijken.',
   'flexiJobs.ended':
     'De sectorcao over flexi-jobs die Flie kent, liep tot 30 juni 2027. Vraag je adviseur wat nu geldt.',
   'flexiJobs.know.record':
-    'De wet vraagt een systeem dat van elke flexi-jobber het juiste begin en einde registreert. Zonder dat wordt voltijds werk vermoed. Vraag je sociaal secretariaat of de tijdregistratie van Flie volstaat.',
+    'De wet vraagt een elektronisch systeem dat van elke flexi-jobber het juiste begin en einde registreert; een lijst op papier volstaat niet. Wordt iemand zonder dat systeem aan het werk aangetroffen, dan wordt voor dat kwartaal voltijds werk vermoed, tenzij je het tegendeel bewijst. Vraag je sociaal secretariaat of de tijdregistratie van Flie volstaat.',
+  'flexiJobs.know.sector':
+    'De sectorcao vraagt ook dat je de vakbondsafvaardiging informeert als die er is, en geeft flexi-jobbers geen maaltijdcheques en geen zegels van de sector (art. 5 tot 7).',
   'flexiJobs.know.person':
     'Het contract, de Dimona-aangifte, het loon en de controle van de andere job doe je zelf.',
   'flexiJobs.source':
-    'Wet van 16 november 2015, art. 6, 12, 24 en 25; wet van 28 juni 2026, art. 5; cao PC 124 van 15 oktober 2026 (202768/CO/124). Niet nagekeken door een specialist.',
+    'Wet van 16 november 2015, art. 6, 12, 24 en 25; wet van 28 juni 2026, art. 5 en 9; wet van 5 december 1968, art. 19 en 26; cao PC 124 van 15 oktober 2026 (202768/CO/124). Niet nagekeken door een specialist.',
   'studentWork.title': 'Studentencontracten',
   'studentWork.intro':
     'Zie of het contract op tijd was, hoeveel aangegeven uren op zijn en wat een zaterdag vraagt.',
@@ -10010,11 +10030,11 @@ export const pagesNl: PageMessages = {
   'studentWork.know.year':
     'Dit telt alleen de uren bij jouw bedrijf. Het attest van de student zelf toont hoeveel van de 650 uren per jaar nog over zijn.',
   'studentWork.know.saturday':
-    'Op zaterdag vraagt de sector een brief aan de voorzitter van het paritair comité en een getekend risicogesprek vóór het eerste werk. Geen zaterdagwerk als er economische werkloosheid is in die week of de week erna.',
+    'Op zaterdag vraagt de sector een brief aan de voorzitter van het paritair comité, met een kopie voor de vakbondsafvaardiging als die er is, en een getekend risicogesprek vóór het allereerste werk van de student. De student volgt de basisveiligheidsopleiding binnen 5 werkdagen; ook het koninklijk besluit van 7 april 2023 over die opleiding geldt. Geen zaterdagwerk als er economische werkloosheid is in die week of de week erna.',
   'studentWork.know.person':
     'Het contract, de Dimona-aangifte, de brief en de controle van het attest doe je zelf. Vul nergens een geboortedatum of school in.',
   'studentWork.source':
-    'Wet van 3 juli 1978, art. 123; koninklijk besluit van 28 november 1969, art. 17bis; cao PC 124 van 11 september 2014, art. 4, 6 en 7. Niet nagekeken door een specialist.',
+    'Wet van 3 juli 1978, art. 123; koninklijk besluit van 28 november 1969, art. 17bis; cao PC 124 van 11 september 2014, art. 4, 6 en 7, en van 26 juni 2023, art. 6 en 7. Niet nagekeken door een specialist.',
   'studentWork.planNote': 'Dit is een hulp. Je kan de planning gewoon publiceren.',
   'studentWork.plan.contract-missing':
     '{name}: geen studentencontract vastgelegd, gepland op {dates}.',
@@ -10023,7 +10043,7 @@ export const pagesNl: PageMessages = {
   'studentWork.plan.saturday-letter':
     '{name}, zaterdag {dates}: geen brief aan de voorzitter van het paritair comité vastgelegd.',
   'studentWork.plan.saturday-risk-talk':
-    '{name}, zaterdag {dates}: geen getekend risicogesprek vastgelegd.',
+    '{name}, zaterdag {dates}: geen getekend risicogesprek van vóór het eerste werk vastgelegd.',
   'studentWork.plan.saturday-safety':
     '{name}, zaterdag {dates}: geen geldige basisveiligheidsopleiding gezien.',
   'studentWork.plan.saturday-unemployment':
@@ -10040,7 +10060,8 @@ export const pagesNl: PageMessages = {
   'workerRequests.receivedOn': 'Ontvangen op',
   'workerRequests.postedOn': 'Aangetekende brief gepost op',
   'workerRequests.size': 'Hoeveel werknemers heeft je bedrijf?',
-  'workerRequests.sizeHint': 'De dag hangt ervan af. Weet je het niet, dan staan beide dagen er.',
+  'workerRequests.sizeHint':
+    'De dag hangt ervan af. Tel voor tijdskrediet de werknemers op 30 juni van het jaar vóór de brief. Weet je het niet, dan staan beide dagen er.',
   'workerRequests.size.unknown': 'Niet bekend',
   'workerRequests.size.up-to-10': '10 of minder',
   'workerRequests.size.11-to-19': '11 tot 19',
@@ -10070,24 +10091,26 @@ export const pagesNl: PageMessages = {
   'workerRequests.rule.predictable-small':
     'Als je minder dan 20 werknemers hebt: twee maanden na ontvangst.',
   'workerRequests.rule.dismissal':
-    'Met een aangetekende brief: twee maanden vanaf de derde werkdag na het posten. Flie telt maandag tot en met zaterdag zonder feestdagen.',
+    'Met een aangetekende brief: twee maanden vanaf de derde werkdag na het posten. Flie telt maandag tot en met zaterdag zonder feestdagen. Wacht niet tot de laatste dag: de telling kan een dag verschillen.',
   'workerRequests.askAdviser':
-    'Vraag nu aan je adviseur of de antwoorddag van cao nr. 109 geldt. Vink het hier aan zodra dat bevestigd is; dan toont Flie de dag.',
+    'Deze dag telt als cao nr. 109 voor deze werknemer geldt. Vraag het nu aan je adviseur en vink het hier aan zodra dat bevestigd is.',
   'workerRequests.know': 'Goed om te weten',
   'workerRequests.know.motive':
     'Vul niet in waarom iemand iets vraagt of waarom iemand is ontslagen. Flie heeft daar geen plaats voor, ook niet voor een scan.',
   'workerRequests.know.credit':
     'Flie toont geen aantal maanden tijdskrediet: de sectorcao daarover eindigt op 31 december 2026 en er is geen latere gevonden.',
+  'workerRequests.know.share':
+    'Neemt meer dan 5% van de werknemers tegelijk tijdskrediet, of geldt een andere grens van de sector of je bedrijf? Dan geldt een volgorde van voorrang, en laat je de werknemers op het einde van de maand weten vanaf welke dag ze kunnen beginnen (cao nr. 103, art. 16 en 20). Voor sommige werknemers van 55 jaar of ouder met een sleutelfunctie kan het begin tot 12 maanden worden uitgesteld, met redenen (art. 15).',
   'workerRequests.know.dismissal':
-    'Niet op tijd antwoorden over een ontslag kan twee weken loon kosten.',
+    'Niet op tijd antwoorden over een ontslag kan twee weken loon kosten. Cao nr. 109 geldt niet voor iedereen: bijvoorbeeld niet voor de eerste zes maanden werk, uitzendarbeid of studentencontracten (art. 2).',
+  'workerRequests.know.agency':
+    'Ook een uitzendkracht kan je bedrijf om voorspelbaarder werk vragen: na zes maanden, en één keer per twaalf maanden (wet van 7 oktober 2022, art. 23).',
   'workerRequests.know.other':
     'Ouderschapsverlof, palliatief verlof en ander zorgverlof hebben eigen regels die Flie niet kent. Vraag het je sociaal secretariaat.',
   'workerRequests.source':
-    'Cao nr. 103, art. 11 en 14 (een oudere gecoördineerde tekst); wet van 7 oktober 2022, art. 23; cao nr. 109, art. 5 tot 7. Niet nagekeken door een specialist.',
+    'Cao nr. 103, art. 11, 14 tot 16 en 20 (een oudere gecoördineerde tekst); wet van 7 oktober 2022, art. 23; cao nr. 109, art. 2 en 5 tot 7. Niet nagekeken door een specialist.',
   'workerRequests.reminder':
     'Schriftelijke vragen van werknemers nog te beantwoorden: {count}. De eerste dag is {date}.',
-  'workerRequests.reminderNoDate':
-    'Schriftelijke vragen van werknemers nog te beantwoorden: {count}. Vraag je adviseur tegen welke dag.',
   'workerRequests.open': 'Open de vragen',
   'choices.flexiJobs.title': 'Flexi-jobbers',
   'choices.flexiJobs.question':

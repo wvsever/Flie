@@ -3081,6 +3081,12 @@ export const pagesEn = {
     'Tick each employer that is a temporary work agency. Its workers are recorded under the agency as employer, with the dated engagement, on Workers.',
   'agency.noEmployers': 'There are no other employers yet. Add the agency on Workers.',
   'agency.limits': 'Before you ask for agency workers',
+  'agency.limits.cases':
+    'Agency work is allowed in construction in three cases only: to replace a permanent worker who is unfit for work, for a temporary increase in work, and for a vacancy (PC 124 agreement of 4 December 2014, art. 3).',
+  'agency.limits.union':
+    'Involve the union delegation first. An increase in work needs the consent of its majority; for a vacancy it is informed and consulted; for a replacement it is informed. Without a delegation, the agency reports an increase in work to the social fund for agency work (agreement, arts. 4 to 6).',
+  'agency.limits.agency':
+    'Use only an agency recognised for construction, and only if no withholding duty applies to your company (agreement, arts. 7 and 8).',
   'agency.limits.unemployment':
     'During temporary unemployment for lack of work or bad weather, agency workers may not do the work your workers on temporary unemployment normally do (Act of 24 July 1987, art. 1, § 2, 1°; PC 124 agreement of 4 December 2014, art. 12).',
   'agency.limits.dismissal':
@@ -3091,6 +3097,8 @@ export const pagesEn = {
     'A contract for a single day is not allowed. For a temporary increase in work, one agency worker may stay at most 6 months, and a company with more than 10 workers may use at most 10% of last year’s workable days (agreement, arts. 10 and 11).',
   'agency.limits.user':
     'While an agency worker works for you, your company answers for the labour rules at the workplace, such as working time, public holidays and work rules (Act of 24 July 1987, art. 19).',
+  'agency.limits.sanction':
+    'If these rules are broken, the agency worker can count as permanently employed by your company, and your company may not use agency work for 12 months (agreement, art. 15).',
   'agency.limits.source':
     'Reminders for construction (PC 124), not checks: Flie does not record why you ask for an agency worker. Whether the agreement changed after 2015 was not verified. Not validated by a specialist.',
   'agency.notes':
@@ -3676,6 +3684,8 @@ export const pagesEn = {
     'Recipients who work for another company that day: {count} ({employers}). No contract your company is party to in this site’s project chain records that it lists the instructions you may give them. Instructions to another employer’s workers are allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). An administrator can record the clause on the project’s chain under Sites. You can still send the message; Flie decides nothing, and this has not been checked by a specialist.',
   'crewMessages.translateHint':
     'Type or paste each version yourself, or have someone who speaks the language check it. Where this browser has a built-in translator, it can suggest a version on this device; read and correct it before sending. A message cannot be changed once sent.',
+  'crewMessages.dutch':
+    'Does your company have a place of business in the Dutch-language area? Then written instructions to its staff must be in Dutch (Flemish decree of 19 July 1973, arts. 2, 4 and 5): add a Dutch version beside those your crew reads. For Brussels, Wallonia and municipalities with special language rules, ask your adviser.',
   'crewMessages.duplicateLanguage': 'Each language can have one version only.',
   'crewMessages.emptyTranslation': 'Fill in every version, or remove the empty one.',
   'crewMessages.askConfirmation': 'Ask each person to confirm they read it',
@@ -4838,6 +4848,10 @@ export const pagesEn = {
     'Planned at {site}: {days} days, {from} to {to}; the chain of companies recorded for its project does not include your company.',
   'planLending.hint':
     'Lending your own workers to another company needs prior permission from the official the King designates or, in two narrow cases, a notice by the user company at least 24 hours before, and a writing signed before the lending starts (Act of 24 July 1987, art. 32). If your company works on this project, add it to the chain; if the worker is lent, record a lending note. Flie decides nothing, files nothing and never blocks the plan; this has not been checked by a specialist.',
+  'planLending.sector':
+    'In construction (PC 124) the sector’s binding agreement of 12 June 2014 adds conditions. Lending is possible only between PC 124 companies for which no withholding duty applies, only for a temporary increase in work or for technical assistance, and for three months at most. The request goes through the local employers’ organisation, on the agreement’s model, which the worker and the user company’s union delegation sign too (without one: the local unions). The lending starts only after the labour inspectorate’s permission (arts. 4 to 6 and 10 to 13). Ask the inspectorate whether the 24-hour notice is still enough in construction. The worker may not get less than the user company’s own workers in the same job, and the user company also answers for the wages (Act, art. 32, § 4). If the rules are not followed, the worker can count as permanently employed by the user company, and both companies answer for the wages (Act, art. 31, §§ 3 and 4).',
+  'planLending.long':
+    'This is longer than three months, the most the construction agreement of 12 June 2014 allows (art. 6). Ask your adviser before you go on.',
   'planLending.answered': 'Answered: a lending note covers every planned day.',
   'planLending.partly': '{open} of {days} planned days are not covered by a lending note.',
   'planLending.record': 'Record a lending note',
@@ -5194,7 +5208,7 @@ export const pagesEn = {
   'ready.code.sheet-unknown':
     'agency worker: no workstation sheet recorded, and whether health surveillance applies to the post is not recorded. The user company draws up a sheet for an agency worker on a post or function with compulsory health surveillance (Codex art. X.2-3, § 2); which posts need it follows your risk analysis. Ask the agency or your prevention adviser, then record the sheet below; Flie does not decide it.',
   'ready.code.sheet-due':
-    'agency worker: health surveillance applies to the post, and no workstation sheet number is recorded. The user company draws up the sheet before the work starts (Codex art. X.2-3, § 2); record its number below. Planning and time recording go on without it.',
+    'agency worker: health surveillance applies to the post, and no workstation sheet number is recorded. The user company draws up the sheet before the work starts (Codex art. X.2-3, § 2); record its number below. Without a sheet the worker may not work at that post, nor at another post with other risks (arts. X.2-17 and X.2-18). The user company also checks that the worker was found fit for the post (art. X.2-10). Flie does not block the plan.',
   'ready.code.health-surveillance-unknown':
     'agency worker: whether health surveillance applies is recorded as unknown. Ask the agency or your prevention adviser; Flie does not decide it.',
   'welcome.title': 'Welcome of new workers',
@@ -5245,6 +5259,10 @@ export const pagesEn = {
     'two or more contractors are recorded for this site, so an execution safety coordinator appears to be needed before works start (arts. 4undecies and 16), and no appointment is recorded. Record the appointment on the site page.',
   'ready.abroad':
     'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so none are shown for these sites, and Flie checks no rule of the country where the work is done.',
+  'ready.abroad.host':
+    'That country may ask your company to declare the posting before the work starts, to keep documents ready there and to name a contact person (Directive 2014/67/EU, art. 9). Ask that country’s authority. An A1 does not settle this.',
+  'ready.abroad.document':
+    'Does a worker work abroad for more than four weeks in a row? Then give them a document before they leave, with among others the country, the duration, the currency of the wage and the return (Act of 7 October 2022, art. 6). A posting within the EU asks for more details.',
   'ready.months.title': 'Months on sites abroad',
   'ready.months.line':
     '{name} in {country}: months with a day planned or worked there since {from}: {count} (still ahead: {ahead}).',
@@ -5259,7 +5277,7 @@ export const pagesEn = {
   'ready.replace.rule':
     'If this is a replacement, ask your social secretariat or adviser before the work starts: under art. 12 of Regulation (EC) No 883/2004, as it applies to postings that start before 2 November 2028, a worker sent to replace another posted person does not stay under the sending country’s social security. The plan does not say who replaces whom; Flie only compares these days and decides nothing. Not checked by a specialist.',
   'ready.a1.request':
-    'An employer requests an A1 certificate from the RSZ on its own service, with a secure sign-in. Flie requests nothing.',
+    'An employer requests an A1 certificate from the RSZ on its own service, with a secure sign-in. Flie requests nothing. If possible, do it before the work starts (Regulation (EC) No 987/2009, art. 15). Also check that a recorded A1 covers this country: Flie does not see that.',
   'ready.a1.link': 'RSZ: working abroad (in Dutch)',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Purchases',
@@ -9811,15 +9829,17 @@ export const pagesEn = {
     'Taken from the hours recorded in Flie. This is no proof that the time system meets the flexi-job Act.',
   'flexiJobs.know': 'Good to know',
   'flexiJobs.sector':
-    'The construction sector agreed that building work on a site is not for flexi-jobs, except for pensioners with basic safety training. It runs until 30 June 2027. Flie found no decree that makes it binding on every company.',
+    'The construction sector agreed that building work on a site is not for flexi-jobs, except for pensioners with basic safety training. It runs until 30 June 2027. It binds the members of the organisations that signed it. Since about 1 December 2026 it also binds, in principle, the other companies of PC 124, unless a written individual contract says otherwise. Flie found no decree that makes it binding on every company: ask your adviser if you want to deviate from it.',
   'flexiJobs.ended':
     'The sector agreement on flexi-jobs that Flie knows ended on 30 June 2027. Ask your adviser what applies now.',
   'flexiJobs.know.record':
-    'The Act asks for a system that records the exact start and end of each flexi-job worker. Without it, full-time work is presumed. Ask your payroll office whether Flie’s time record is enough.',
+    'The Act asks for an electronic system that records the exact start and end of each flexi-job worker; a paper list is not enough. If a worker is found at work without it, full-time work is presumed for that quarter, unless you prove otherwise. Ask your payroll office whether Flie’s time record is enough.',
+  'flexiJobs.know.sector':
+    'The sector agreement also asks you to inform the union delegation if there is one, and gives flexi-job workers no meal vouchers and no sector stamps (arts. 5 to 7).',
   'flexiJobs.know.person':
     'You still make the contract, file Dimona, set the wage and check the other job yourself.',
   'flexiJobs.source':
-    'Act of 16 November 2015, arts. 6, 12, 24 and 25; Act of 28 June 2026, art. 5; PC 124 agreement of 15 October 2026 (202768/CO/124). Not checked by a specialist.',
+    'Act of 16 November 2015, arts. 6, 12, 24 and 25; Act of 28 June 2026, arts. 5 and 9; Act of 5 December 1968, arts. 19 and 26; PC 124 agreement of 15 October 2026 (202768/CO/124). Not checked by a specialist.',
   'studentWork.title': 'Student contracts',
   'studentWork.intro':
     'See whether the contract was on time, how many declared hours are used, and what a Saturday asks for.',
@@ -9852,18 +9872,19 @@ export const pagesEn = {
   'studentWork.know.year':
     'This counts your company’s hours only. The student’s own certificate shows how many of the 650 hours a year are left.',
   'studentWork.know.saturday':
-    'On Saturdays the sector asks for a letter to the chair of the joint committee and a signed risk talk before the first work. No Saturday work when there is economic unemployment in that week or the next.',
+    'On Saturdays the sector asks for a letter to the chair of the joint committee, with a copy to the union delegation if there is one, and a signed risk talk before the student’s very first work. The student follows the basic safety training within 5 working days; the royal decree of 7 April 2023 on that training applies as well. No Saturday work when there is economic unemployment in that week or the next.',
   'studentWork.know.person':
     'You still make the contract, file Dimona, send the letter and check the certificate yourself. Do not type a birth date or a school anywhere.',
   'studentWork.source':
-    'Act of 3 July 1978, art. 123; royal decree of 28 November 1969, art. 17bis; PC 124 agreement of 11 September 2014, arts. 4, 6 and 7. Not checked by a specialist.',
+    'Act of 3 July 1978, art. 123; royal decree of 28 November 1969, art. 17bis; PC 124 agreement of 11 September 2014, arts. 4, 6 and 7, and of 26 June 2023, arts. 6 and 7. Not checked by a specialist.',
   'studentWork.planNote': 'This is a help. You can still publish the plan.',
   'studentWork.plan.contract-missing': '{name}: no student contract recorded, planned on {dates}.',
   'studentWork.plan.contract-late':
     '{name}: the student contract was signed after the first day; planned on {dates}.',
   'studentWork.plan.saturday-letter':
     '{name}, Saturday {dates}: no letter to the chair of the joint committee recorded.',
-  'studentWork.plan.saturday-risk-talk': '{name}, Saturday {dates}: no signed risk talk recorded.',
+  'studentWork.plan.saturday-risk-talk':
+    '{name}, Saturday {dates}: no signed risk talk recorded from before the first work.',
   'studentWork.plan.saturday-safety':
     '{name}, Saturday {dates}: no valid basic safety training seen.',
   'studentWork.plan.saturday-unemployment':
@@ -9880,7 +9901,8 @@ export const pagesEn = {
   'workerRequests.receivedOn': 'Received on',
   'workerRequests.postedOn': 'Registered letter posted on',
   'workerRequests.size': 'How many workers does your company have?',
-  'workerRequests.sizeHint': 'The day depends on it. If you do not know, both days show.',
+  'workerRequests.sizeHint':
+    'The day depends on it. For time credit, count the workers on 30 June of the year before the letter. If you do not know, both days show.',
   'workerRequests.size.unknown': 'Not known',
   'workerRequests.size.up-to-10': '10 or fewer',
   'workerRequests.size.11-to-19': '11 to 19',
@@ -9910,23 +9932,26 @@ export const pagesEn = {
   'workerRequests.rule.predictable-small':
     'If you have fewer than 20 workers: two months after you received it.',
   'workerRequests.rule.dismissal':
-    'By registered letter: two months from the third working day after posting. Flie counts Monday to Saturday without public holidays.',
+    'By registered letter: two months from the third working day after posting. Flie counts Monday to Saturday without public holidays. Do not wait for the last day: the count can differ by a day.',
   'workerRequests.askAdviser':
-    'Ask your adviser now whether the answer day of agreement no. 109 applies. Tick it here once confirmed; then Flie shows the day.',
+    'This day counts if agreement no. 109 applies to this worker. Ask your adviser now, and tick it here once confirmed.',
   'workerRequests.know': 'Good to know',
   'workerRequests.know.motive':
     'Do not type why somebody asks or why somebody was dismissed. Flie has no place for it, nor for a scan.',
   'workerRequests.know.credit':
     'Flie shows no number of months of time credit: the sector agreement on it ends on 31 December 2026 and no later one was found.',
-  'workerRequests.know.dismissal': 'No answer in time about a dismissal can cost two weeks’ wages.',
+  'workerRequests.know.share':
+    'More than 5% of the workers on time credit at the same time, or another limit set by the sector or the company? Then an order of preference applies, and at the end of the month you tell the workers from which day they can start (agreement no. 103, arts. 16 and 20). For some workers of 55 or older in a key post, the start can be postponed by up to 12 months, with reasons (art. 15).',
+  'workerRequests.know.dismissal':
+    'No answer in time about a dismissal can cost two weeks’ wages. Agreement no. 109 does not cover everyone: not the first six months of work, for example, nor agency work or student contracts (art. 2).',
+  'workerRequests.know.agency':
+    'An agency worker can ask your company for more predictable work too: after six months, and once in twelve months (Act of 7 October 2022, art. 23).',
   'workerRequests.know.other':
     'Parental, palliative and other care leave have rules of their own that Flie does not know. Ask your payroll office.',
   'workerRequests.source':
-    'National agreement no. 103, arts. 11 and 14 (an older coordinated text); Act of 7 October 2022, art. 23; national agreement no. 109, arts. 5 to 7. Not checked by a specialist.',
+    'National agreement no. 103, arts. 11, 14 to 16 and 20 (an older coordinated text); Act of 7 October 2022, art. 23; national agreement no. 109, arts. 2 and 5 to 7. Not checked by a specialist.',
   'workerRequests.reminder':
     'Written requests of workers still to answer: {count}. The first day is {date}.',
-  'workerRequests.reminderNoDate':
-    'Written requests of workers still to answer: {count}. Ask your adviser by which day.',
   'workerRequests.open': 'Open the requests',
   'choices.flexiJobs.title': 'Flexi-job workers',
   'choices.flexiJobs.question':

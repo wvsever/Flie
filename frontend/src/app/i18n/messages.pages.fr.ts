@@ -3172,6 +3172,12 @@ export const pagesFr: PageMessages = {
   'agency.noEmployers':
     'Il n’y a pas encore d’autre employeur. Ajoutez l’agence sous Travailleurs.',
   'agency.limits': 'Avant de demander des intérimaires',
+  'agency.limits.cases':
+    'Dans la construction, l’intérim n’est permis que dans trois cas : remplacer un ouvrier permanent en incapacité de travail, un surcroît temporaire de travail et un poste vacant (CCT CP 124 du 4 décembre 2014, art. 3).',
+  'agency.limits.union':
+    'Associez d’abord la délégation syndicale. Un surcroît de travail demande l’accord de sa majorité ; pour un poste vacant, elle est informée et consultée ; pour un remplacement, elle est informée. Sans délégation, l’agence signale un surcroît de travail au fonds social du travail intérimaire (CCT, art. 4 à 6).',
+  'agency.limits.agency':
+    'Ne faites appel qu’à une agence agréée pour la construction, et seulement si aucune obligation de retenue ne s’applique à votre entreprise (CCT, art. 7 et 8).',
   'agency.limits.unemployment':
     'En cas de chômage temporaire par manque de travail ou intempéries, des intérimaires ne peuvent pas faire le travail que font normalement vos ouvriers en chômage temporaire (loi du 24 juillet 1987, art. 1er, § 2, 1° ; CCT CP 124 du 4 décembre 2014, art. 12).',
   'agency.limits.dismissal':
@@ -3182,6 +3188,8 @@ export const pagesFr: PageMessages = {
     'Un contrat d’une seule journée n’est pas permis. Pour un surcroît temporaire de travail, un intérimaire peut rester 6 mois au maximum, et une entreprise de plus de 10 ouvriers peut utiliser au maximum 10 % des jours ouvrables de l’année précédente (CCT, art. 10 et 11).',
   'agency.limits.user':
     'Tant qu’un intérimaire travaille chez vous, votre entreprise répond des règles du travail sur le lieu de travail, comme la durée du travail, les jours fériés et le règlement de travail (loi du 24 juillet 1987, art. 19).',
+  'agency.limits.sanction':
+    'Si ces règles ne sont pas respectées, l’intérimaire peut être considéré comme engagé à durée indéterminée par votre entreprise, qui ne peut alors pas recourir à l’intérim pendant 12 mois (CCT, art. 15).',
   'agency.limits.source':
     'Des rappels pour la construction (CP 124), pas des contrôles : Flie n’enregistre pas pourquoi vous demandez un intérimaire. Il n’a pas été vérifié si la CCT a changé après 2015. Non validé par un spécialiste.',
   'agency.notes':
@@ -3780,6 +3788,8 @@ export const pagesFr: PageMessages = {
     'Destinataires qui travaillent ce jour-là pour une autre entreprise : {count} ({employers}). Aucun contrat de la chaîne du projet de ce chantier auquel votre entreprise est partie n’indique qu’il détermine les instructions que vous pouvez leur donner. Les instructions aux travailleurs d’un autre employeur ne sont permises que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Un administrateur peut enregistrer la clause dans la chaîne du projet sous Chantiers. Vous pouvez quand même envoyer le message ; Flie ne décide rien, et ceci n’a pas été vérifié par un spécialiste.',
   'crewMessages.translateHint':
     'Tapez ou collez chaque version vous-même, ou faites-la vérifier par quelqu’un qui parle la langue. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Un message envoyé ne peut plus être modifié.',
+  'crewMessages.dutch':
+    'Votre entreprise a-t-elle un siège d’exploitation dans la région de langue néerlandaise ? Alors les consignes écrites au personnel doivent être en néerlandais (décret flamand du 19 juillet 1973, art. 2, 4 et 5) : ajoutez une version néerlandaise à côté de celles que votre équipe lit. Pour Bruxelles, la Wallonie et les communes à régime linguistique spécial, demandez à votre conseiller.',
   'crewMessages.duplicateLanguage': 'Chaque langue ne peut avoir qu’une version.',
   'crewMessages.emptyTranslation': 'Remplissez chaque version, ou retirez celle qui est vide.',
   'crewMessages.askConfirmation': 'Demander à chacun de confirmer la lecture',
@@ -4965,6 +4975,10 @@ export const pagesFr: PageMessages = {
     "Planifié à {site} : {days} jours, du {from} au {to} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
   'planLending.hint':
     "Mettre vos propres travailleurs à la disposition d'une autre entreprise demande l'autorisation préalable du fonctionnaire désigné par le Roi ou, dans deux cas limités, un avertissement de l'utilisateur au moins 24 heures à l'avance, et un écrit signé avant le début de la mise à disposition (loi du 24 juillet 1987, art. 32). Si votre entreprise travaille sur ce projet, ajoutez-la à la chaîne ; si le travailleur est mis à disposition, enregistrez une note de mise à disposition. Flie ne décide rien, ne déclare rien et ne bloque jamais le planning ; ceci n'a pas été vérifié par un spécialiste.",
+  'planLending.sector':
+    'Dans la construction (CP 124), la CCT sectorielle obligatoire du 12 juin 2014 ajoute des conditions. La mise à disposition n’est possible qu’entre entreprises de la CP 124 pour lesquelles aucune obligation de retenue ne s’applique, seulement pour un surcroît temporaire de travail ou une assistance technique, et pour trois mois au maximum. La demande passe par l’organisation patronale locale, sur le modèle de la CCT, que signent aussi le travailleur et la délégation syndicale de l’utilisateur (à défaut, les syndicats locaux). Elle ne commence qu’après l’autorisation de l’inspection du travail (art. 4 à 6 et 10 à 13). Demandez à l’inspection si l’avertissement de 24 heures suffit encore dans la construction. Le travailleur ne peut pas recevoir moins que ceux qui font le même travail chez l’utilisateur, et l’utilisateur répond aussi du salaire (loi, art. 32, § 4). Si les règles ne sont pas suivies, le travailleur peut être considéré comme engagé à durée indéterminée par l’utilisateur, et les deux entreprises répondent du salaire (loi, art. 31, § 3 et § 4).',
+  'planLending.long':
+    'C’est plus que trois mois, le maximum de la CCT de la construction du 12 juin 2014 (art. 6). Demandez à votre conseiller avant de continuer.',
   'planLending.answered': 'Répondu : une note de mise à disposition couvre chaque jour planifié.',
   'planLending.partly':
     '{open} des {days} jours planifiés ne sont pas couverts par une note de mise à disposition.',
@@ -5332,7 +5346,7 @@ export const pagesFr: PageMessages = {
   'ready.code.sheet-unknown':
     'intérimaire : aucune fiche de poste de travail renseignée, et l’application de la surveillance de santé au poste n’est pas renseignée. L’utilisateur établit une fiche pour l’intérimaire occupé à un poste ou une fonction soumis à une surveillance de santé obligatoire (code, art. X.2-3, § 2) ; les postes concernés découlent de votre analyse des risques. Demandez à l’agence ou à votre conseiller en prévention, puis renseignez la fiche ci-dessous ; Flie ne le décide pas.',
   'ready.code.sheet-due':
-    'intérimaire : la surveillance de santé s’applique au poste et aucun numéro de fiche de poste de travail n’est enregistré. L’utilisateur établit la fiche avant le début du travail (Code, art. X.2-3, § 2) ; enregistrez son numéro ci-dessous. La planification et l’enregistrement du temps continuent sans elle.',
+    'intérimaire : la surveillance de santé s’applique au poste et aucun numéro de fiche de poste de travail n’est enregistré. L’utilisateur établit la fiche avant le début du travail (Code, art. X.2-3, § 2) ; enregistrez son numéro ci-dessous. Sans fiche, l’intérimaire ne peut pas travailler à ce poste, ni à un autre poste avec d’autres risques (art. X.2-17 et X.2-18). L’utilisateur vérifie aussi que l’intérimaire a été déclaré apte pour le poste (art. X.2-10). Flie ne bloque pas la planification.',
   'ready.code.health-surveillance-unknown':
     'intérimaire : l’application de la surveillance de santé est renseignée comme inconnue. Demandez à l’agence ou à votre conseiller en prévention ; Flie ne le décide pas.',
   'welcome.title': 'Accueil des nouveaux travailleurs',
@@ -5383,6 +5397,10 @@ export const pagesFr: PageMessages = {
     'deux entrepreneurs ou plus sont enregistrés pour ce chantier : un coordinateur-réalisation semble donc nécessaire avant le début des travaux (art. 4undecies et 16), et aucune désignation n’est enregistrée. Enregistrez la désignation sur la page du chantier.',
   'ready.abroad':
     'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
+  'ready.abroad.host':
+    'Ce pays peut demander à votre entreprise de déclarer le détachement avant le début du travail, d’y tenir des documents à disposition et de désigner une personne de contact (directive 2014/67/UE, art. 9). Demandez à l’autorité de ce pays. Un A1 ne règle pas cela.',
+  'ready.abroad.document':
+    'Un travailleur travaille-t-il à l’étranger plus de quatre semaines consécutives ? Remettez-lui avant le départ un document avec, entre autres, le pays, la durée, la monnaie du salaire et le retour (loi du 7 octobre 2022, art. 6). Un détachement au sein de l’UE demande davantage de données.',
   'ready.months.title': 'Mois sur des chantiers à l’étranger',
   'ready.months.line':
     '{name} ({country}) : mois avec un jour planifié ou travaillé dans ce pays depuis {from} : {count} (encore à venir : {ahead}).',
@@ -5398,7 +5416,7 @@ export const pagesFr: PageMessages = {
   'ready.replace.rule':
     'S’il s’agit d’un remplacement, demandez conseil à votre secrétariat social ou à votre conseiller avant le début du travail : selon l’art. 12 du règlement (CE) n° 883/2004, tel qu’il s’applique aux détachements commencés avant le 2 novembre 2028, un travailleur envoyé en remplacement d’une autre personne détachée ne reste pas soumis à la sécurité sociale du pays d’envoi. Le planning ne dit pas qui remplace qui ; Flie compare seulement ces jours et ne décide rien. Non vérifié par un spécialiste.',
   'ready.a1.request':
-    'Un employeur demande une attestation A1 à l’ONSS via le service en ligne de l’ONSS, avec une connexion sécurisée. Flie ne demande rien.',
+    'Un employeur demande une attestation A1 à l’ONSS via le service en ligne de l’ONSS, avec une connexion sécurisée. Flie ne demande rien. Faites-le si possible avant le début du travail (règlement (CE) n° 987/2009, art. 15). Vérifiez aussi qu’un A1 enregistré couvre ce pays : Flie ne le voit pas.',
   'ready.a1.link': 'ONSS : travailler à l’étranger',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Achats',
@@ -10067,15 +10085,17 @@ export const pagesFr: PageMessages = {
     'Tiré des heures enregistrées dans Flie. Ceci ne prouve pas que le système de temps répond à la loi sur les flexi-jobs.',
   'flexiJobs.know': 'Bon à savoir',
   'flexiJobs.sector':
-    'Le secteur de la construction a convenu que le travail de construction sur chantier ne se fait pas en flexi-job, sauf pour les pensionnés ayant une formation de base à la sécurité. Cela vaut jusqu’au 30 juin 2027. Flie n’a trouvé aucun arrêté qui le rende obligatoire pour toutes les entreprises.',
+    'Le secteur de la construction a convenu que le travail de construction sur chantier ne se fait pas en flexi-job, sauf pour les pensionnés ayant une formation de base à la sécurité. Cela vaut jusqu’au 30 juin 2027. Cet accord lie les membres des organisations qui l’ont signé. Depuis le 1er décembre 2026 environ, il lie aussi, en principe, les autres entreprises de la CP 124, sauf si un contrat individuel écrit s’en écarte. Flie n’a trouvé aucun arrêté qui le rende obligatoire pour toutes les entreprises : demandez à votre conseiller si vous voulez vous en écarter.',
   'flexiJobs.ended':
     'La convention sectorielle sur les flexi-jobs que Flie connaît a pris fin le 30 juin 2027. Demandez à votre conseiller ce qui s’applique maintenant.',
   'flexiJobs.know.record':
-    'La loi demande un système qui enregistre le début et la fin exacts pour chaque travailleur en flexi-job. Sans cela, un travail à temps plein est présumé. Demandez à votre secrétariat social si l’enregistrement du temps de Flie suffit.',
+    'La loi demande un système électronique qui enregistre le début et la fin exacts pour chaque travailleur en flexi-job ; une liste sur papier ne suffit pas. Si quelqu’un est trouvé au travail sans ce système, un travail à temps plein est présumé pour ce trimestre, sauf preuve contraire. Demandez à votre secrétariat social si l’enregistrement du temps de Flie suffit.',
+  'flexiJobs.know.sector':
+    'La CCT sectorielle demande aussi d’informer la délégation syndicale s’il y en a une, et ne donne aux travailleurs en flexi-job ni titres-repas ni timbres du secteur (art. 5 à 7).',
   'flexiJobs.know.person':
     'Vous établissez vous-même le contrat, la Dimona et le salaire, et vérifiez l’autre emploi.',
   'flexiJobs.source':
-    'Loi du 16 novembre 2015, art. 6, 12, 24 et 25 ; loi du 28 juin 2026, art. 5 ; CCT CP 124 du 15 octobre 2026 (202768/CO/124). Non vérifié par un spécialiste.',
+    'Loi du 16 novembre 2015, art. 6, 12, 24 et 25 ; loi du 28 juin 2026, art. 5 et 9 ; loi du 5 décembre 1968, art. 19 et 26 ; CCT CP 124 du 15 octobre 2026 (202768/CO/124). Non vérifié par un spécialiste.',
   'studentWork.title': 'Contrats d’étudiant',
   'studentWork.intro':
     'Voyez si le contrat était à temps, combien d’heures déclarées sont utilisées et ce que demande un samedi.',
@@ -10108,11 +10128,11 @@ export const pagesFr: PageMessages = {
   'studentWork.know.year':
     'Ceci compte seulement les heures dans votre entreprise. L’attestation de l’étudiant montre combien des 650 heures par an il reste.',
   'studentWork.know.saturday':
-    'Le samedi, le secteur demande une lettre au président de la commission paritaire et une analyse des risques signée avant le premier travail. Pas de travail le samedi en cas de chômage économique cette semaine-là ou la suivante.',
+    'Le samedi, le secteur demande une lettre au président de la commission paritaire, avec une copie à la délégation syndicale s’il y en a une, et une analyse des risques signée avant le tout premier travail de l’étudiant. L’étudiant suit la formation de base à la sécurité dans les 5 jours ouvrables ; l’arrêté royal du 7 avril 2023 sur cette formation s’applique aussi. Pas de travail le samedi en cas de chômage économique cette semaine-là ou la suivante.',
   'studentWork.know.person':
     'Vous établissez vous-même le contrat et la Dimona, envoyez la lettre et vérifiez l’attestation. N’indiquez nulle part une date de naissance ou une école.',
   'studentWork.source':
-    'Loi du 3 juillet 1978, art. 123 ; arrêté royal du 28 novembre 1969, art. 17bis ; CCT CP 124 du 11 septembre 2014, art. 4, 6 et 7. Non vérifié par un spécialiste.',
+    'Loi du 3 juillet 1978, art. 123 ; arrêté royal du 28 novembre 1969, art. 17bis ; CCT CP 124 du 11 septembre 2014, art. 4, 6 et 7, et du 26 juin 2023, art. 6 et 7. Non vérifié par un spécialiste.',
   'studentWork.planNote': 'Ceci est une aide. Vous pouvez publier le planning quand même.',
   'studentWork.plan.contract-missing':
     '{name} : aucun contrat d’étudiant indiqué, planning le {dates}.',
@@ -10121,7 +10141,7 @@ export const pagesFr: PageMessages = {
   'studentWork.plan.saturday-letter':
     '{name}, samedi {dates} : aucune lettre au président de la commission paritaire indiquée.',
   'studentWork.plan.saturday-risk-talk':
-    '{name}, samedi {dates} : aucune analyse des risques signée indiquée.',
+    '{name}, samedi {dates} : aucune analyse des risques signée avant le premier travail indiquée.',
   'studentWork.plan.saturday-safety':
     '{name}, samedi {dates} : aucune formation de base à la sécurité valable vue.',
   'studentWork.plan.saturday-unemployment':
@@ -10139,7 +10159,7 @@ export const pagesFr: PageMessages = {
   'workerRequests.postedOn': 'Lettre recommandée postée le',
   'workerRequests.size': 'Combien de travailleurs compte votre entreprise ?',
   'workerRequests.sizeHint':
-    'Le jour en dépend. Si vous ne le savez pas, les deux jours s’affichent.',
+    'Le jour en dépend. Pour le crédit-temps, comptez les travailleurs au 30 juin de l’année précédant la lettre. Si vous ne le savez pas, les deux jours s’affichent.',
   'workerRequests.size.unknown': 'Pas connu',
   'workerRequests.size.up-to-10': '10 ou moins',
   'workerRequests.size.11-to-19': '11 à 19',
@@ -10170,24 +10190,26 @@ export const pagesFr: PageMessages = {
   'workerRequests.rule.predictable-small':
     'Si vous avez moins de 20 travailleurs : deux mois après la réception.',
   'workerRequests.rule.dismissal':
-    'Par lettre recommandée : deux mois à partir du troisième jour ouvrable après l’envoi. Flie compte du lundi au samedi sans les jours fériés.',
+    'Par lettre recommandée : deux mois à partir du troisième jour ouvrable après l’envoi. Flie compte du lundi au samedi sans les jours fériés. N’attendez pas le dernier jour : le calcul peut différer d’un jour.',
   'workerRequests.askAdviser':
-    'Demandez dès maintenant à votre conseiller si le délai de réponse de la CCT n° 109 s’applique. Cochez-le ici une fois confirmé ; Flie affiche alors le jour.',
+    'Ce jour compte si la CCT n° 109 s’applique à ce travailleur. Demandez-le dès maintenant à votre conseiller et cochez-le ici une fois confirmé.',
   'workerRequests.know': 'Bon à savoir',
   'workerRequests.know.motive':
     'N’indiquez pas pourquoi une personne demande quelque chose ou pourquoi elle a été licenciée. Flie n’a pas de place pour cela, ni pour un scan.',
   'workerRequests.know.credit':
     'Flie n’affiche aucun nombre de mois de crédit-temps : la convention sectorielle prend fin le 31 décembre 2026 et aucune plus récente n’a été trouvée.',
+  'workerRequests.know.share':
+    'Plus de 5 % des travailleurs en crédit-temps en même temps, ou une autre limite fixée par le secteur ou l’entreprise ? Un ordre de priorité s’applique alors et, à la fin du mois, vous indiquez aux travailleurs à partir de quel jour ils peuvent commencer (CCT n° 103, art. 16 et 20). Pour certains travailleurs de 55 ans ou plus occupant une fonction clé, le début peut être reporté de 12 mois au maximum, avec des motifs (art. 15).',
   'workerRequests.know.dismissal':
-    'Ne pas répondre à temps au sujet d’un licenciement peut coûter deux semaines de salaire.',
+    'Ne pas répondre à temps au sujet d’un licenciement peut coûter deux semaines de salaire. La CCT n° 109 ne couvre pas tout le monde : par exemple pas les six premiers mois de travail, ni l’intérim ni les contrats d’étudiant (art. 2).',
+  'workerRequests.know.agency':
+    'Un intérimaire peut aussi demander à votre entreprise un travail plus prévisible : après six mois, et une fois par période de douze mois (loi du 7 octobre 2022, art. 23).',
   'workerRequests.know.other':
     'Le congé parental, palliatif et les autres congés pour soins ont leurs propres règles, que Flie ne connaît pas. Demandez à votre secrétariat social.',
   'workerRequests.source':
-    'CCT n° 103, art. 11 et 14 (texte coordonné plus ancien) ; loi du 7 octobre 2022, art. 23 ; CCT n° 109, art. 5 à 7. Non vérifié par un spécialiste.',
+    'CCT n° 103, art. 11, 14 à 16 et 20 (texte coordonné plus ancien) ; loi du 7 octobre 2022, art. 23 ; CCT n° 109, art. 2 et 5 à 7. Non vérifié par un spécialiste.',
   'workerRequests.reminder':
     'Demandes écrites de travailleurs encore sans réponse : {count}. Le premier jour est le {date}.',
-  'workerRequests.reminderNoDate':
-    'Demandes écrites de travailleurs encore sans réponse : {count}. Demandez à votre conseiller avant quel jour.',
   'workerRequests.open': 'Ouvrir les demandes',
   'choices.flexiJobs.title': 'Travailleurs en flexi-job',
   'choices.flexiJobs.question':
