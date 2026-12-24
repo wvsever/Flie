@@ -62,14 +62,16 @@ import { resizeForUpload } from '../shared/photo-resize';
                 height="96"
               />
             </a>
-            <button
-              type="button"
-              class="link-button"
-              [attr.aria-label]="i18n.t('siteCondition.removePhoto', { n: n + 1, place: name() })"
-              (click)="remove(photo)"
-            >
-              {{ i18n.t('photos.remove') }}
-            </button>
+            @if (removable()) {
+              <button
+                type="button"
+                class="link-button"
+                [attr.aria-label]="i18n.t('siteCondition.removePhoto', { n: n + 1, place: name() })"
+                (click)="remove(photo)"
+              >
+                {{ i18n.t('photos.remove') }}
+              </button>
+            }
           </li>
         }
       </ul>
@@ -85,7 +87,9 @@ import { resizeForUpload } from '../shared/photo-resize';
     @if (problem(); as problem) {
       <p class="notice notice-error small" role="alert">{{ i18n.t(problem) }}</p>
     }
-    @if (photos().length + waiting().length < 5) {
+    @if (!ready()) {
+      <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+    } @else if (photos().length + waiting().length < most()) {
       <label class="btn btn-secondary file-button">
         {{ i18n.t('photos.add') }}
         <input
@@ -108,6 +112,11 @@ export class SiteLogPhotos {
   /** What the record is about, for whoever cannot see the photo. */
   readonly name = input.required<string>();
   readonly photos = input<readonly string[]>([]);
+  /** How many the record may have; the server decides. */
+  readonly most = input(5);
+  readonly removable = input(true);
+  /** False when the installation cannot store them, because it has no key. */
+  readonly ready = input(true);
   readonly changed = output();
   protected readonly problem = signal<MessageKey | null>(null);
   protected readonly waiting = computed(() =>

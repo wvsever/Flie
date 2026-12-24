@@ -524,6 +524,50 @@ describe('ReadyCheckSection for a new worker', () => {
     http.verify();
   });
 
+  it('suggests the mentor from the list of apprentices as the colleague (ADR 0180)', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush({
+      ...readyAnswer({
+        date: TOMORROW,
+        shifts: [
+          shift('w1', 'Noa (synthetic)', 's1', 'Harbour Lane', TOMORROW),
+          shift('w2', 'Ben (synthetic)', 's1', 'Harbour Lane', TOMORROW),
+        ],
+        workers: [
+          worker('w1', 'Noa (synthetic)', 'domestic'),
+          worker('w2', 'Ben (synthetic)', 'domestic'),
+        ],
+        worksites: [worksite('s1', 'Harbour Lane')],
+        welcome: [
+          { workerId: 'w1', engagementId: 'g1', startsOn: TOMORROW, agency: false, record: null },
+        ],
+      }),
+      apprentices: true,
+    });
+    http
+      .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+      .flush(compliance([site('s1', 'Harbour Lane', 'd1')]));
+    await settle(fixture);
+    http.expectOne('/api/v1/apprentices').flush({
+      records: [
+        {
+          workerId: 'w1',
+          mentorWorkerId: 'w2',
+          kind: 'alternating',
+          startsOn: TOMORROW,
+          endsOn: null,
+          schoolDays: [],
+          adultOn: null,
+        },
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelector<HTMLSelectElement>('#welcome-colleague-g1')?.value).toBe('w2');
+    expect(root.querySelector('[data-mentor]')?.textContent).toContain('Chosen for you');
+    http.verify();
+  });
+
   // BC27, ADR 0069: a marked order planned tomorrow on a Flemish site with no plans day, shown
   // with its source and a link to its ground-works page, also on a supervisor's published check.
   it('shows ground works with no plans recorded as received, with the source and a link', async () => {

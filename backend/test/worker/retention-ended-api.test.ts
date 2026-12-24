@@ -129,6 +129,19 @@ describe('retention of ended and archived records', () => {
     )
       .bind(crypto.randomUUID(), old.project, on(cutoff()))
       .run();
+    // So does what was declared in Catena about a company of its chain (BC33).
+    const [client, hired] = [crypto.randomUUID(), crypto.randomUUID()];
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO project_chain_parties (id, project_id, parent_id, role, name, created_at, updated_at) VALUES (?1, ?2, NULL, 'client', 'Client (synthetic)', ?3, ?3)",
+      ).bind(client, old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO project_chain_parties (id, project_id, parent_id, role, name, declaration_status, created_at, updated_at) VALUES (?1, ?2, ?3, 'main-contractor', 'Builder (synthetic)', 'not-declared', ?4, ?4)",
+      ).bind(hired, old.project, client, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO catena_submissions (id, project_id, party_id, contract_reference, parent_id, company_number, starts_on, activities, risks, state, created_at, updated_at) VALUES (?1, ?2, ?3, '1SYNTH0000001/1', 'a1', '0100000001', '2020-01-02', '[]', '[]', 'unconfirmed', ?4, ?4)",
+      ).bind(crypto.randomUUID(), old.project, hired, on(cutoff())),
+    ]);
     // So do its public contract and claims (BC25), its acceptance dates (BC65) and the money held
     // back with a request to release it (BC68); and a maintenance contract that ended (BC76).
     const held = crypto.randomUUID();

@@ -5,6 +5,8 @@ import type { Routes } from '@angular/router';
  * first download. The parent route in app.routes.ts checks the role for each of them.
  */
 export const ADMIN_ROUTES: Routes = [
+  // The estimate against what was recorded for a project (BC10, ADR 0191).
+  { path: 'projects/:id/costs', loadComponent: () => import('./project-costs') },
   {
     path: 'official-identifiers',
     loadComponent: () => import('./official-identifiers').then((m) => m.OfficialIdentifiers),
@@ -168,6 +170,11 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'withholding-checks/supplier-invoices/to-pay',
     loadComponent: () => import('./supplier-to-pay').then((m) => m.SupplierToPay),
+  },
+  // A payment file for the bank (BC70, ADR 0179).
+  {
+    path: 'withholding-checks/supplier-invoices/payment-file',
+    loadComponent: () => import('./payment-file').then((m) => m.PaymentFilePage),
   },
   // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
   {

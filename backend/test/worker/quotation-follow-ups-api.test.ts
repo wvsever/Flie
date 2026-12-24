@@ -65,6 +65,26 @@ const reasonOf = async (response: Response): Promise<unknown[]> => {
 };
 
 describe('quotations without an answer', () => {
+  it('gives one version’s days for its copy, also once accepted (ADR 0172)', async () => {
+    const [accepted = ''] = await quotation('accepted');
+    const read = async (id: string, cookie: string | null = admin) =>
+      call(`/api/v1/quotation-revisions/${id}/follow-up`, { cookie });
+    const empty = { validUntil: null, askAgainOn: null, lostReason: null };
+    expect(await json(await read(accepted))).toEqual({
+      revisionId: accepted,
+      ...empty,
+      version: 0,
+    });
+    await save(accepted, { ...empty, validUntil: '2027-01-31', version: 0 });
+    expect(await json(await read(accepted))).toMatchObject({
+      validUntil: '2027-01-31',
+      version: 1,
+    });
+    expect((await read(crypto.randomUUID())).status).toBe(404);
+    expect((await read(accepted, null)).status).toBe(401);
+    expect((await read(accepted, await signIn(DEMO.supervisor))).status).toBe(403);
+  });
+
   it('lists the newest version while it waits or was refused', async () => {
     const [waiting = ''] = await quotation('in-review');
     const [, refused = ''] = await quotation('rejected', 'rejected');

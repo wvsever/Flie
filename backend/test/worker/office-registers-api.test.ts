@@ -357,6 +357,56 @@ describe('company papers and the office year', () => {
     expect(after.recognitions - before.recognitions).toBe(2);
   });
 
+  it('counts letters still to send on public works, near their last day or a month past it', async () => {
+    const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    const count = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicLetters;
+    const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        version: 0,
+        authority: 'Town (synthetic)',
+        guaranteeBasisPoints: 500,
+        warrantyMonths: 12,
+        processingDays: 30,
+      },
+    });
+    expect(contract.status).toBe(200);
+    const event = (
+      kind: string,
+      occurredOn: string,
+      over: { answerBy?: string; sentOn?: string } = {},
+    ) =>
+      env.DB.prepare(
+        `INSERT INTO public_events (id, project_id, kind, occurred_on, description, answer_by, sent_on, updated_at)
+         VALUES (?, ?, ?, ?, 'Synthetic', ?, ?, '2026-01-01T00:00:00Z')`,
+      ).bind(
+        crypto.randomUUID(),
+        PROJECT,
+        kind,
+        occurredOn,
+        over.answerBy ?? null,
+        over.sentOn ?? null,
+      );
+    await env.DB.batch([
+      // Counted: an order of today, a week before the last day, a shorter day, and 30 days past.
+      event('oral-order', today),
+      event('circumstance', addDays(today, -23)),
+      event('failure-record', today, { answerBy: addDays(today, 3) }),
+      event('diary-entry', addDays(today, -45)),
+      // Not counted: still eight days, answered, and longer ago.
+      event('authority', addDays(today, -22)),
+      event('oral-order', addDays(today, -1), { sentOn: today }),
+      event('diary-entry', addDays(today, -46)),
+    ]);
+    expect(await count()).toBe(4);
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ publicLetters: 4 });
+    await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
+    expect(await count()).toBe(0);
+  });
+
   it('e-mails nothing while nothing is due', async () => {
     await choose({ officeMail: true });
     await nightly({ MAIL_PROVIDER: 'mock', MAIL_FROM: 'Office <office@example.invalid>' });

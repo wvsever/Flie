@@ -37,3 +37,7 @@ Not checked by a specialist.
 
 - **Working out the share done from hours.** Rejected: hours are not progress; the office types it.
 - **Making an invoice from the sheet.** Rejected for now: the amount is negotiated first.
+
+## Amendment: an invoice from the sheet (24 December 2026)
+
+The sheet can start one draft invoice ([ADR 0173](0173-invoices-started-from-a-paper.md), migration 0233).

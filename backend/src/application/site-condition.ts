@@ -669,6 +669,7 @@ export async function siteConditionMaintenance(
   pollution: number;
   signs: number;
   permitFiles: number;
+  attachedFiles: number;
 }> {
   const before = new Date(Date.parse(now) - RESERVATION_TTL_MS).toISOString();
   const { neighbourPhotoYears, signRoundYears } = await currentChoices(deps.choices);
@@ -686,9 +687,23 @@ export async function siteConditionMaintenance(
       yearsBefore(day, endedRecordYears ?? PERMIT_FILE_YEARS),
     ),
   );
-  for (const { objectKey } of [...reservations, ...photos, ...logs.photos, ...logs.permitFiles])
+  for (const { objectKey } of [
+    ...reservations,
+    ...photos,
+    ...logs.photos,
+    ...logs.permitFiles,
+    ...logs.attached,
+  ])
     await deps.objects.delete(objectKey);
-  const swept = [reservations, rounds, logs.photos, logs.pollution, logs.signs, logs.permitFiles];
+  const swept = [
+    reservations,
+    rounds,
+    logs.photos,
+    logs.pollution,
+    logs.signs,
+    logs.permitFiles,
+    logs.attached,
+  ];
   if (swept.some((found) => found.length > 0))
     await deps.condition.deleteSwept(
       reservations.map(({ id }) => id),
@@ -704,5 +719,6 @@ export async function siteConditionMaintenance(
     pollution: logs.pollution.length,
     signs: logs.signs.length,
     permitFiles: logs.permitFiles.length,
+    attachedFiles: logs.attached.length,
   };
 }

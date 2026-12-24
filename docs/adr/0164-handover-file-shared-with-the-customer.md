@@ -31,3 +31,11 @@ A shared version holds the texts of the dossier, in which somebody may have type
 
 - **Assembling the dossier live for the customer.** Rejected: every later edit would reach the customer unseen, and nothing would show what they were given.
 - **A customer's acceptance of the works in Flie.** Rejected for now: acceptance starts guarantee periods, so its form is a legal question for the owner.
+
+## Amendment: energy evidence (24 December 2026)
+
+The office can also share the energy section of the dossier ([ADR 0172](0172-links-between-papers.md)).
+
+## Amendment: documents (24 December 2026)
+
+The office can also share documents, each one ticked or left out ([ADR 0188](0188-documents-of-a-project.md)). The customer opens them from the shared version. The version keeps the document's title, not the file: a document removed later stays named and says that it is no longer available.

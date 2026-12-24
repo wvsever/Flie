@@ -16,6 +16,10 @@ export interface PeopleChoices {
   readonly sickPayList: boolean;
   readonly sickPayListYears: number;
   readonly leaveBalance: boolean;
+  /** Workers see their own catch-up rest on Today (BC22, ADR 0044). */
+  readonly workerCatchUp: boolean;
+  /** Workers read once on Today to fill in the control card after bad weather (BC6, ADR 0091). */
+  readonly weatherReturn: boolean;
   readonly trainingRecords: boolean;
   readonly apprentices: boolean;
   readonly flexiJobs: boolean;
@@ -27,6 +31,8 @@ export type PeopleChoiceCard = Exclude<keyof PeopleChoices, 'sickPayListYears'>;
 const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }[] = [
   { card: 'sickPayList', link: '/plan/sick-pay-list' },
   { card: 'leaveBalance', link: '/plan/leave-balances' },
+  { card: 'workerCatchUp', link: '/plan/catch-up-rest' },
+  { card: 'weatherReturn', link: '/payroll/weather-stops' },
   { card: 'trainingRecords', link: '/plan/trainings' },
   { card: 'apprentices', link: '/plan/apprentices' },
   { card: 'flexiJobs', link: '/plan/flexi-jobs' },
@@ -36,7 +42,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
 
 /**
  * Cards of Company choices (ADR 0045), each off until an administrator turns it on: the sick-pay
- * list, yearly leave, trainings, apprentices, flexi-jobs, student contracts and written requests. The page reads `values()` when it saves.
+ * list, yearly leave, catch-up rest and the control card on Today, trainings, apprentices, flexi-jobs, student contracts and written requests. The page reads `values()` when it saves.
  */
 @Component({
   selector: 'flie-company-choices-people',
@@ -145,6 +151,8 @@ export class CompanyChoicesPeople {
     return {
       sickPayList: stored.sickPayList ?? false,
       leaveBalance: stored.leaveBalance ?? false,
+      workerCatchUp: stored.workerCatchUp ?? false,
+      weatherReturn: stored.weatherReturn ?? false,
       trainingRecords: stored.trainingRecords ?? false,
       apprentices: stored.apprentices ?? false,
       flexiJobs: stored.flexiJobs ?? false,

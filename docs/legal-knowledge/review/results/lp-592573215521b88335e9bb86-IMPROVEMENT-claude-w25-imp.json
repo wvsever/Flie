@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-592573215521b88335e9bb86",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:13:23Z",
+  "completedAt": "2026-12-24T22:19:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": ["lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621"],
+  "items": [
+    {
+      "propositionId": "lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621",
+      "inputSha256": "2925fb81f569cc888d0bd344484d2f9cd212612d8e639fcec53fc14a0c22478d",
+      "outputSha256": "04b3a48a9fc275d9125e81bca10efe8591bc5f7b3d2a95c404b1f0c7baae92aa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-a f1] The action states all six repeals as operative. The archived Energiebesluit of 19 November 2010, art. 12.4.1 (p-fd302fd2e5a5eb64b350201d), brought the Energiedecreet into force except title XIV and art. 15.2.1, 1 deg. Art. 15.3.8 leaves commencement to the Flemish Government. So the archived binding text shows that the repeal of the law of 10 March 1925 (point 1) has not been brought into force. No later commencement decision is archived, so its current status is UNKNOWN. The Codex note on art. 15.2.1 says the same, but it is a publisher note. Points 2-6 commenced with the decree.",
+          "proposedCorrection": "State that points 2-6 took effect with the decree's commencement (1 January 2011 per Energiebesluit art. 12.4.1) and that point 1 (law of 10 March 1925, Flemish competences) was excluded from commencement and its entry into force is UNKNOWN pending a Flemish Government decision; cite Energiebesluit art. 12.4.1 as evidence; alternatively split point 1 into its own record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the binding text supports them. Energy Decree art. 15.3.8 (e10) leaves commencement to the Flemish Government; Energiebesluit 2010 art. 12.4.1 (e8) reads 'Het Energiedecreet van 8 mei 2009, behoudens titel XIV en artikel 15.2.1, 1°, treedt in werking.' and art. 12.4.3 (e9) puts that besluit in force on 1 January 2011. Action and timing now state that points 2° to 6° apply from 1 January 2011 and that the repeal of the law of 10 March 1925 (point 1°) was excluded from commencement, its entry into force UNKNOWN; no archived decision bringing art. 15.2.1, 1° into force was found (searched the archived Flemish energy sources). The Codex note on art. 15.2.1 is not relied on as law. Edited in place rather than split, as the reviewers' primary proposal.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "p-fd302fd2e5a5eb64b350201d",
+            "p-31bbefd9eb6a515c60ccf207",
+            "p-577ab7366011133eb893b27a"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f1] The action states without qualification that the 1925 electricity law is repealed for Flemish energy competences. Art. 15.3.8 leaves the commencement of the decree to the Flemish Government, and Energiebesluit art. 12.4.1 (version 1162426, from 2011-01-01) brings the Energy Decree into force 'behoudens titel XIV en artikel 15.2.1, 1°'. No archived act brings art. 15.2.1, 1° into force, and the Codex version of 15.2.1 has no start date. The repeal in point 1° therefore cannot be stated as operative; points 2° to 6° commenced on 1 January 2011.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that points 2° to 6° are repealed from 1 January 2011 (Energiebesluit art. 12.4.1) and that the repeal of the law of 10 March 1925 in point 1° was excluded from that commencement and has no confirmed commencement in the archive, so its operative status is UNKNOWN. Cite Energiebesluit art. 12.4.1 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the binding text supports them. Energy Decree art. 15.3.8 (e10) leaves commencement to the Flemish Government; Energiebesluit 2010 art. 12.4.1 (e8) reads 'Het Energiedecreet van 8 mei 2009, behoudens titel XIV en artikel 15.2.1, 1°, treedt in werking.' and art. 12.4.3 (e9) puts that besluit in force on 1 January 2011. Action and timing now state that points 2° to 6° apply from 1 January 2011 and that the repeal of the law of 10 March 1925 (point 1°) was excluded from commencement, its entry into force UNKNOWN; no archived decision bringing art. 15.2.1, 1° into force was found (searched the archived Flemish energy sources). The Codex note on art. 15.2.1 is not relied on as law. Edited in place rather than split, as the reviewers' primary proposal.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "p-fd302fd2e5a5eb64b350201d",
+            "p-31bbefd9eb6a515c60ccf207",
+            "p-577ab7366011133eb893b27a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7de04c88b2205361fa99bde7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577ab7366011133eb893b27a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd302fd2e5a5eb64b350201d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31bbefd9eb6a515c60ccf207",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "No archived Flemish Government decision bringing Energy Decree art. 15.2.1, 1° (repeal of the law of 10 March 1925) into force; its entry into force stays UNKNOWN.",
+        "Belgian Official Gazette authentic texts not read; the archived Codex Vlaanderen versions were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: commencement of the repeals added; formal review set to null for re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9793 propositions, worktree at main 53460f639680 with the correction; no diagnostic on the changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9793 records, 4033 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-2809faf1-74d4-47fc-9904-2072359d984f and validate.history fr-1f7c0ddb-a3a8-4023-90cb-ee7540608821",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main f8fae55dc4b5, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 2925fb81f569 -> 04b3a48a9fc2"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-592573215521b88335e9bb86, fence 2352 (scope improvement:lp-5d60e3ee4145234e41557b10), routed by improvement.plan fr-b8a4a037-6194-4aa6-8b53-53ee31f02eef. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b on lk-7ce605bc (one MAJOR each, same defect), both resolved, none dismissed. No split, no merge. No other proposition cites Energy Decree art. 15.2.1 or names lk-7ce605bc, so no twins and no typed edges. REMARKS records lk-6a6add14 and lk-71b50e77 were not assigned and not edited."
+}

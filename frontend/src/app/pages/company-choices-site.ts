@@ -11,7 +11,7 @@ import { I18n } from '../i18n/i18n.service';
 import { TextField } from '../shared/text-field';
 import type { CompanyChoices } from './company-choices';
 
-/** The logs of a site (ADRs 0150 to 0152) and two small choices, as the page saves them. */
+/** The logs of a site (ADRs 0150 to 0152) and three small choices, as the page saves them. */
 export interface SiteChoices {
   readonly pollutionLog: boolean;
   readonly signRounds: boolean;
@@ -19,6 +19,10 @@ export interface SiteChoices {
   readonly pumpingLog: boolean;
   /** The signal person's checklist beside a street permit (ADR 0167). */
   readonly signalChecklist: boolean;
+  /** Photos of a signed fire permission (BC61, ADR 0189). */
+  readonly signedPaperPhotos: boolean;
+  /** What may cost time or money on public works, recorded on site (BC43, ADR 0097). */
+  readonly publicSiteEvents: boolean;
   /** The recovery year from 1 July instead of 1 April (ADR 0168). */
   readonly recoveryYearJuly: boolean;
 }
@@ -34,13 +38,15 @@ const CARDS: readonly {
   { card: 'signRounds', field: 'signRounds', off: 'choices.people.off' },
   { card: 'pumpingLog', field: 'pumpingLog', off: 'choices.people.off' },
   { card: 'signalChecklist', field: 'signalChecklist', off: 'choices.people.off' },
+  { card: 'signedPaperPhotos', field: 'signedPaperPhotos', off: 'choices.people.off' },
+  { card: 'publicSiteEvents', field: 'publicSiteEvents', off: 'choices.publicSiteEvents.off' },
   { card: 'recoveryYear', field: 'recoveryYearJuly', off: 'choices.recoveryYear.off' },
 ];
 
 /**
- * Five cards of Company choices (ADR 0045), each on its default until an administrator changes it:
- * pollution, the signs around the work, pumping, the signal person's checklist and the recovery
- * year. The page reads `values()` when it saves.
+ * Seven cards of Company choices (ADR 0045), each on its default until an administrator changes it:
+ * pollution, the signs around the work, pumping, the signal person's checklist, photos of
+ * signed papers, events on public works and the recovery year. The page reads `values()` when it saves.
  */
 @Component({
   selector: 'flie-company-choices-site',
@@ -146,6 +152,8 @@ export class CompanyChoicesSite {
       signRounds: stored.signRounds ?? false,
       pumpingLog: stored.pumpingLog ?? false,
       signalChecklist: stored.signalChecklist ?? false,
+      signedPaperPhotos: stored.signedPaperPhotos ?? false,
+      publicSiteEvents: stored.publicSiteEvents ?? false,
       recoveryYearJuly: stored.recoveryYearJuly ?? false,
     };
   });

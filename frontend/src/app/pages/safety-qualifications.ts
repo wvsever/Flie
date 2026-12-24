@@ -27,8 +27,7 @@ import {
   hasFixedValidity,
   pc124Refresher,
   safetyValidity,
-  signTrainingEnds,
-  trainingEnds,
+  suggestedEnd,
   type Refresher,
 } from './safety-rules';
 import { safetyKindKey } from './safety-text';
@@ -296,6 +295,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
         @if (kind() === 'basic-safety' && !exempt()) {
           <p class="small muted">{{ i18n.t('safety.attestationDate') }}</p>
         }
+        @if (mayCount()) {
+          <p class="notice small" role="note" data-may-count>{{ i18n.t('safety.mayCount') }}</p>
+        }
         @if (kind() === 'basic-safety' && profile()?.pc124BlueCollar === true) {
           <p class="small muted">{{ i18n.t('safety.basicSafetyWhere') }}</p>
           <p class="small muted">{{ i18n.t('safety.refresher.newVca') }}</p>
@@ -355,6 +357,14 @@ export class SafetyQualifications {
   );
   protected readonly fixedValidity = computed(() => hasFixedValidity(this.kind()));
   protected readonly ground = signal<ExemptionGround | null>(null);
+  /** A first basic safety training of a PC 124 worker, when an earlier one may count instead. */
+  protected readonly mayCount = computed(
+    () =>
+      this.kind() === 'basic-safety' &&
+      !this.exempt() &&
+      this.profile()?.pc124BlueCollar === true &&
+      !this.records().some((record) => record.kind === 'basic-safety'),
+  );
   protected readonly refresher = computed(() =>
     pc124Refresher(this.records(), this.profile(), this.today()),
   );
@@ -427,10 +437,7 @@ export class SafetyQualifications {
 
   /** The last day the form fills in for this kind and day; '' for none. */
   private suggested(): string {
-    const day = this.obtainedOn();
-    if (day === '') return '';
-    if (this.kind() === 'road-signs') return signTrainingEnds(day);
-    return this.kind() === 'diisocyanate-training' ? trainingEnds(day) : '';
+    return suggestedEnd(this.kind(), this.obtainedOn());
   }
 
   /** A last day the office typed itself stays. */

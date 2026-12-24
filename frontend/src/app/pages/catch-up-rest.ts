@@ -13,6 +13,7 @@ import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import type { RestOwed } from '../shared/working-time';
 import { readCatchUp, type PlanAbsence } from './catch-up-ledger';
+import { dayName, owedText, workedText } from './catch-up-text';
 
 /**
  * The catch-up rest ledger for administrators (BC22, ADR 0044 amendment of 6 December 2026):
@@ -106,44 +107,15 @@ export class CatchUpRestPage implements OnInit {
   }
 
   protected day(date: string): string {
-    return new Intl.DateTimeFormat(this.i18n.locale(), {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      timeZone: 'UTC',
-    }).format(new Date(`${date}T12:00:00Z`));
-  }
-
-  private hours(ms: number): string {
-    const minutes = Math.round(ms / 60_000);
-    return `${String(Math.floor(minutes / 60))}:${String(minutes % 60).padStart(2, '0')}`;
+    return dayName(date, this.i18n);
   }
 
   protected worked(line: RestOwed): string {
-    return line.kind === 'sunday'
-      ? this.i18n.t('catchUp.workedSunday', {
-          day: this.day(line.date),
-          hours: this.hours(line.ms),
-        })
-      : this.i18n.t('catchUp.workedHoliday', {
-          day: this.day(line.date),
-          hours: this.hours(line.ms),
-          name: line.holidayName ?? '',
-        });
+    return workedText(line, this.i18n);
   }
 
   protected owed(line: RestOwed): string {
-    if (line.state === 'unsettled') return this.i18n.t('workingTime.next.holidayReplaced');
-    const params = { date: this.day(line.dueBy) };
-    if (line.kind === 'sunday')
-      return this.i18n.t(
-        line.fullDay ? 'catchUp.owedSundayFull' : 'catchUp.owedSundayHalf',
-        params,
-      );
-    return this.i18n.t(
-      line.fullDay ? 'catchUp.owedHolidayFull' : 'catchUp.owedHolidayHalf',
-      params,
-    );
+    return owedText(line, this.i18n);
   }
 
   protected stateLabel(line: RestOwed): string {

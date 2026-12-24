@@ -1,9 +1,10 @@
 /**
  * Money held back and guarantees (BC68, ADR 0131) as the page shows them: what is still held, and
- * for a Breyne deposit which half can be asked back. Advice worked out in the browser; Flie counts
- * no interest and decides nothing about a contract. Pure functions.
+ * for a Breyne deposit which half can be asked back and the interest on a late release (ADR 0177).
+ * Advice worked out in the browser; Flie decides nothing about a contract. Pure functions.
  */
 import { shiftDays } from '../shared/today';
+import { interestOn, type Interest, type InterestRate } from './interest-rules';
 
 export const SIDES = ['ours', 'theirs'] as const;
 export type Side = (typeof SIDES)[number];
@@ -23,6 +24,16 @@ export interface HeldFields {
   readonly reference: string | null;
   readonly heldOn: string | null;
   readonly endsOn: string | null;
+  readonly invoiceId: string | null;
+  readonly supplierInvoiceId: string | null;
+}
+/** An invoice money can be held back from: ours to a customer, or a subcontractor's to us. */
+export interface HeldDocument {
+  readonly id: string;
+  readonly side: Side;
+  /** Null while nobody linked a subcontractor's invoice to a project. */
+  readonly projectId: string | null;
+  readonly label: string;
 }
 export interface Release {
   readonly id: string;
@@ -38,6 +49,7 @@ export interface HeldAmount extends HeldFields {
   readonly projectLabel: string;
   readonly provisionalOn: string | null;
   readonly finalOn: string | null;
+  readonly invoiceNumber: string | null;
   readonly releases: readonly Release[];
 }
 
@@ -80,6 +92,24 @@ export const releaseBy = (held: HeldAmount, release: Release): string | null =>
   held.rule === 'breyne' && release.part !== 'other' && release.releasedOn === null
     ? shiftDays(release.askedOn, 15)
     : null;
+
+/**
+ * Interest at the legal rate on a Breyne deposit released late: from the day after the fifteen days
+ * up to the day it came, or today (royal decree of 21 October 1971, art. 3). Null while on time.
+ */
+export function releaseInterest(
+  held: HeldAmount,
+  release: Release,
+  today: string,
+  typed: readonly InterestRate[],
+): Interest | null {
+  if (held.rule !== 'breyne' || release.part === 'other') return null;
+  const first = shiftDays(release.askedOn, 16);
+  const last = release.releasedOn ?? today;
+  return last < first
+    ? null
+    : interestOn([{ from: first, cents: release.amountCents }], first, last, 'legal', typed);
+}
 
 export type HeldTask =
   | { readonly kind: 'ask'; readonly askable: Askable }

@@ -4,6 +4,8 @@
  * 2016, arts. 12/1 to 12/8, in force since 1 January 2024. The contract documents and the
  * office's adviser decide; a fact nobody typed is named, never guessed.
  */
+import type { PublicClaim } from './public-contract-rules';
+
 export interface PublicAdvance {
   readonly projectId: string;
   readonly authorityKind: 'public' | 'other' | null;
@@ -176,4 +178,54 @@ export function setOffSteps({
     reached: claimedCents * 100 >= valueCents * percent,
     halfCents: percent === 30 || received === null || first === null ? first : received - first,
   }));
+}
+
+export type PaidClaim = Pick<PublicClaim, 'id' | 'label' | 'amountCents' | 'receivedOn' | 'paidOn'>;
+
+export interface ClaimSetOff {
+  readonly claim: PaidClaim;
+  /** The claim with its VAT, unless the authority charges it. */
+  readonly amountCents: number;
+  /** What is set off against it, never more than the claim. */
+  readonly takenCents: number;
+  readonly leftCents: number;
+}
+
+/**
+ * Which claims are paid lower because the advance is set off (art. 12/8): the one that brings the
+ * work done to 30% or 60% of the original amount, and the next ones while something is left to take
+ * back. A claim paid before the advance arrived is passed over. Empty when the documents set
+ * another rhythm, or when the value, the day or the amount received is not known. Price revision and
+ * fines are not counted.
+ */
+export function claimSetOffs(
+  { advance, valueCents }: Pick<PublicAdvanceFacts, 'valueCents'> & { advance: PublicAdvance },
+  claims: readonly PaidClaim[],
+): readonly ClaimSetOff[] {
+  const steps = setOffSteps({ advance, valueCents, claimedCents: 0 });
+  const { receivedOn } = advance;
+  if (steps === null || valueCents === null || receivedOn === null) return [];
+  const rate = advance.vat === 'reverse' ? 0 : Number(advance.vat);
+  const ahead = [...steps];
+  const found: ClaimSetOff[] = [];
+  let done = 0;
+  let owed = 0;
+  for (const claim of [...claims].sort(
+    (a, b) =>
+      a.receivedOn.localeCompare(b.receivedOn) ||
+      a.label.localeCompare(b.label, 'en', { numeric: true }),
+  )) {
+    done += claim.amountCents;
+    for (let step = ahead[0]; step && done * 100 >= valueCents * step.percent; step = ahead[0]) {
+      owed += step.halfCents ?? 0;
+      ahead.shift();
+    }
+    if (owed === 0 || (claim.paidOn !== null && claim.paidOn < receivedOn)) continue;
+    const amountCents = Math.round((claim.amountCents * (100 + rate)) / 100);
+    const takenCents = Math.min(owed, amountCents);
+    if (takenCents <= 0) continue;
+    owed -= takenCents;
+    found.push({ claim, amountCents, takenCents, leftCents: amountCents - takenCents });
+  }
+  return found;
 }

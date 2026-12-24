@@ -27,6 +27,8 @@ import {
 } from '../shared/working-time';
 import { isCatchUpRest, readAbsences, type PlanAbsence } from './catch-up-ledger';
 import type { CompanyChoices } from './company-choices';
+import { RecoveryWorksheet } from './recovery-worksheet';
+import { clockHours } from './recovery-worksheet-rules';
 import { mondaysBetween, readWeeks } from './week-reads';
 
 /** What the yearly page read for the chosen year; null arrangements could not be read. */
@@ -59,6 +61,7 @@ interface RecoveryLine extends OvertimeCount {
  */
 @Component({
   selector: 'flie-overtime-counters',
+  imports: [RecoveryWorksheet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -162,6 +165,14 @@ interface RecoveryLine extends OvertimeCount {
         }
       </section>
       <p class="muted small">{{ i18n.t('overtime.source') }}</p>
+      @if (recovery().length > 0) {
+        <flie-recovery-worksheet
+          [lines]="recovery()"
+          [weeks]="data.weeks"
+          [period]="data.period"
+          [today]="today()"
+        />
+      }
     } @else {
       <p class="muted">{{ i18n.t('overtime.loading') }}</p>
     }
@@ -284,10 +295,7 @@ export class OvertimeCounters {
     return count.agreements.some((a) => a.startsOn < VOLUNTARY_NEW_AGREEMENTS);
   }
 
-  protected hours(ms: number): string {
-    const minutes = Math.round(ms / 60_000);
-    return `${String(Math.floor(minutes / 60))}:${String(minutes % 60).padStart(2, '0')}`;
-  }
+  protected readonly hours = clockHours;
 
   private async load(read: YearRead, today: string, lastDay: string): Promise<void> {
     const load = ++this.loads;

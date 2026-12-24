@@ -11,6 +11,7 @@ import type { Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { FormField, sameStored, type FieldOption } from '../shared/form-field';
 import type { ContractFields, MaintenanceContract } from './contract-rules';
+import { centsText, readCents } from './held-rules';
 
 const FIELDS = [
   'worksiteId',
@@ -25,6 +26,9 @@ const FIELDS = [
   'noticeMonths',
   'remindedOn',
   'endedOn',
+  'billingMonths',
+  'price',
+  'visitMonths',
 ] as const;
 type Field = (typeof FIELDS)[number];
 type Draft = Readonly<Record<Field, string>>;
@@ -133,6 +137,38 @@ type Draft = Readonly<Record<Field, string>>;
         [value]="draft().noticeMonths"
         (valueChange)="set('noticeMonths', $event)"
       />
+      <flie-form-field
+        [name]="name('billing')"
+        kind="number"
+        [label]="i18n.t('contracts.billingMonths')"
+        [hint]="i18n.t('contracts.billingHint')"
+        [min]="1"
+        [max]="60"
+        [value]="draft().billingMonths"
+        (valueChange)="set('billingMonths', $event)"
+      />
+      @if (draft().billingMonths !== '') {
+        <flie-form-field
+          [name]="name('price')"
+          mode="decimal"
+          [label]="i18n.t('contracts.price')"
+          [hint]="wrongPrice() ? i18n.t('held.amountWrong') : ''"
+          [required]="true"
+          [max]="16"
+          [value]="draft().price"
+          (valueChange)="set('price', $event)"
+        />
+      }
+      <flie-form-field
+        [name]="name('visits')"
+        kind="number"
+        [label]="i18n.t('contracts.visitMonths')"
+        [hint]="i18n.t('contracts.visitMonthsHint')"
+        [min]="1"
+        [max]="120"
+        [value]="draft().visitMonths"
+        (valueChange)="set('visitMonths', $event)"
+      />
       @if (contract() !== null) {
         <flie-form-field
           [name]="name('ended-on')"
@@ -169,6 +205,9 @@ export class MaintenanceContractForm {
         : this.fresh(contract),
   });
   protected readonly renews = computed(() => this.draft().renewalMonths !== '');
+  protected readonly wrongPrice = computed(
+    () => this.draft().price !== '' && readCents(this.draft().price) === null,
+  );
   protected readonly siteOptions = computed((): FieldOption[] => [
     { value: '', label: this.i18n.t('contracts.site.choose') },
     ...this.sites()
@@ -188,7 +227,14 @@ export class MaintenanceContractForm {
 
   private fresh(contract: MaintenanceContract | null): Draft {
     return Object.fromEntries(
-      FIELDS.map((field) => [field, String(contract?.[field] ?? '')]),
+      FIELDS.map((field) => [
+        field,
+        field === 'price'
+          ? contract?.priceCents == null
+            ? ''
+            : centsText(contract.priceCents)
+          : String(contract?.[field] ?? ''),
+      ]),
     ) as Draft;
   }
 
@@ -208,6 +254,9 @@ export class MaintenanceContractForm {
     const text = (field: Field): string | null => draft[field].trim() || null;
     const months = (field: Field): number | null =>
       draft[field] === '' ? null : Number(draft[field]);
+    const billingMonths = months('billingMonths');
+    const priceCents = billingMonths === null ? null : readCents(draft.price);
+    if (billingMonths !== null && priceCents === null) return;
     this.saved.emit({
       worksiteId: draft.worksiteId,
       label: draft.label.trim(),
@@ -221,6 +270,9 @@ export class MaintenanceContractForm {
       noticeMonths: months('noticeMonths'),
       remindedOn: this.renews() ? text('remindedOn') : null,
       endedOn: text('endedOn'),
+      billingMonths,
+      priceCents,
+      visitMonths: months('visitMonths'),
     });
   }
 }

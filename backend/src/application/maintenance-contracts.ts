@@ -10,20 +10,48 @@ import {
   type ContractFields,
   type MaintenanceContract,
 } from '../domain/maintenance-contracts';
+import type { LocalDate } from '../domain/dates';
+import type { PlannedShift } from '../domain/planning';
 import { UUID } from '../domain/record-fields';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
-import { addRecord, administrator, updateRecord, type RecordStore } from './records';
+import { addShift, type PlanningDeps } from './planning';
+import { addRecord, administrator, asBody, updateRecord, type RecordStore } from './records';
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
+/** An invoice for a period of a contract; one whose lines were all credited is not listed. */
+export interface PeriodInvoice {
+  readonly invoiceId: string;
+  /** Null while it is a draft. */
+  readonly number: string | null;
+  readonly from: LocalDate;
+  readonly to: LocalDate;
+}
+/** A shift in the plan that was planned from a contract (ADR 0181). */
+export interface ContractVisit {
+  readonly shiftId: string;
+  readonly date: LocalDate;
+  readonly startsAt: string;
+  readonly endsAt: string;
+  readonly workerId: string;
+  readonly workerName: string;
+}
 export interface ContractView extends MaintenanceContract {
   readonly siteLabel: string;
   readonly siteAddress: string;
+  /** Earliest period first. */
+  readonly invoices: readonly PeriodInvoice[];
+  /** The latest visits planned from here, earliest first; one leaves with its shift. */
+  readonly visits: readonly ContractVisit[];
 }
 export interface MaintenanceContractStore extends RecordStore<ContractFields> {
   /** Every contract, by site and name. */
   list(): Promise<ContractView[]>;
+  /** The contract a shift was planned from, or null. */
+  visitContract(shiftId: string): Promise<string | null>;
+  /** Links a shift to the contract it was planned from; once, so again changes nothing. */
+  linkVisit(contractId: string, shiftId: string): Promise<void>;
 }
 export interface MaintenanceContractDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
   readonly contracts: MaintenanceContractStore;
@@ -91,6 +119,43 @@ export async function updateContract(
     { actorId: allowed.value.userId, at: nowIn(deps) },
   );
   return saved.ok ? ok({ contract: saved.value.record }) : saved;
+}
+
+/**
+ * Plans a visit under a contract (ADR 0181): an ordinary shift at the contract's site, by the
+ * plan's own rules, which workers see once the plan is published. Removing it is done in the plan.
+ */
+export async function planVisit(
+  deps: MaintenanceContractDeps & PlanningDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ readonly shift: PlannedShift; readonly replayed: boolean }>> {
+  const allowed = await writer(deps, actor);
+  if (!allowed.ok) return allowed;
+  const contract = UUID.test(id) ? await deps.contracts.get(id) : null;
+  if (contract === null) return fail({ kind: 'not-found' });
+  const { id: shiftId, workerId, date, startsAt, endsAt } = asBody(raw);
+  if (contract.endedOn !== null && typeof date === 'string' && date > contract.endedOn)
+    return fail({ kind: 'conflict', reason: 'contract-ended' });
+  // An id that already names a visit under another contract is not this request sent again.
+  if (typeof shiftId === 'string' && UUID.test(shiftId)) {
+    const linked = await deps.contracts.visitContract(shiftId);
+    if (linked !== null && linked !== id)
+      return fail({ kind: 'conflict', reason: 'mutation-reused' });
+  }
+  const planned = await addShift(deps, actor, {
+    id: shiftId,
+    workerId,
+    date,
+    startsAt,
+    endsAt,
+    worksiteId: contract.worksiteId,
+    note: contract.label,
+  });
+  // Also for a shift that was there already: the link may have failed the first time.
+  if (planned.ok) await deps.contracts.linkVisit(id, planned.value.shift.id);
+  return planned;
 }
 
 export async function removeContract(

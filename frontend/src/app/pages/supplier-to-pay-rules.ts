@@ -36,10 +36,18 @@ export interface UnlinkedPayment {
   readonly totalCents: number;
   readonly leftCents: number;
 }
+/** An invoice in a payment file made earlier (ADR 0179); whether the bank paid it is not known. */
+export interface FiledInvoice {
+  readonly fileId: string;
+  readonly invoiceId: string;
+  readonly amountCents: number;
+  readonly payOn: string;
+}
 export interface ToPay {
   readonly documents: readonly PayableDocument[];
   readonly settlements: readonly ListedSettlement[];
   readonly payments: readonly UnlinkedPayment[];
+  readonly filed: readonly FiledInvoice[];
   readonly truncated: boolean;
 }
 

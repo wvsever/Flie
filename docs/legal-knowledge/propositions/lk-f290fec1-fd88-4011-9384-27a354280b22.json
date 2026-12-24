@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f290fec1-fd88-4011-9384-27a354280b22",
   "kind": "exception",
   "title": "Royal decree no. 1 on VAT art. 13: a simplified invoice is allowed when the amount is at most EUR 100 excluding VAT, under ministerial conditions for sector practice, for documents treated as an invoice, and since 1 January 2025 under the small-business exemption scheme; it still needs date and sequential number, supplier identity and VAT number, the customer's VAT number or name and address, the nature of the goods or services and the taxable amount and VAT per rate, but is excluded when the customer owes the VAT under VAT Code art. 51, §§ 2 or 4",
@@ -161,14 +161,18 @@
       "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "a19f3e892d4e61e6dbbaa2c100ca10cd8e188e08824bc41d4e49f8b5ff576c89",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: royal decree no. 1 art. 13 read in full; the four cases, the remaining mentions and the exclusion where the customer owes the VAT under VAT Code art. 51, §§ 2 or 4 match, and the 2025 date is disclosed as an annotation. It applies to small invoices of a company running Flie, not to reverse-charge works."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e10"],
+      "note": "Latest marker in the quoted parts of Art. 13 of Royal Decree no. 1 on VAT (Royal Decree of 15 December 2024). An earlier wording applied before."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

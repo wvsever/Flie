@@ -1,9 +1,5 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import type { Type } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { localToday, shiftDays } from '../shared/today';
+import { API, render } from '../testing/office-page';
 import { settle } from '../testing/settle';
 import { Bankruptcies } from './bankruptcies';
 import { claimState, claimTotal, lateUntil, type BankruptcyFile } from './bankruptcy-rules';
@@ -22,45 +18,6 @@ import {
 
 // BC66, BC69, BC70 and BC77 (ADRs 0133 to 0136). Every party, number and amount is invented.
 const TODAY = localToday('Europe/Brussels');
-const API = '/api/v1';
-
-/** Opens a page and answers its first readings, in the order it makes them. */
-async function render<T>(page: Type<T>, ...answers: readonly (readonly [string, object])[]) {
-  TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
-  });
-  const http = TestBed.inject(HttpTestingController);
-  const fixture = TestBed.createComponent(page);
-  fixture.detectChanges();
-  const answer = async (path: string, body: object): Promise<void> => {
-    http.expectOne({ method: 'GET', url: `${API}${path}` }).flush(body);
-    await settle(fixture);
-  };
-  await settle(fixture);
-  for (const [path, body] of answers) await answer(path, body);
-  const root = fixture.nativeElement as HTMLElement;
-  const text = (within = ''): string =>
-    ((within === '' ? root : root.querySelector(within))?.textContent ?? '').replace(/\s+/g, ' ');
-  const button = (name: string): HTMLButtonElement => {
-    const found = [...root.querySelectorAll('button')].find((known) =>
-      (known.getAttribute('aria-label') ?? known.textContent).trim().startsWith(name),
-    );
-    if (found === undefined) throw new Error(name);
-    return found;
-  };
-  const click = (name: string): void => {
-    button(name).click();
-    fixture.detectChanges();
-  };
-  const fill = (id: string, value: string, event = 'input'): void => {
-    const input = root.querySelector<HTMLInputElement>(id);
-    if (input === null) throw new Error(id);
-    input.value = value;
-    input.dispatchEvent(new Event(event));
-    fixture.detectChanges();
-  };
-  return { http, fixture, root, text, button, click, fill, answer };
-}
 
 describe('CustomerPaymentsPage', () => {
   const invoice = (over: Partial<CollectedInvoice> = {}): CollectedInvoice => ({
@@ -75,6 +32,7 @@ describe('CustomerPaymentsPage', () => {
     dueOn: shiftDays(TODAY, -20),
     grossCents: 100_000,
     creditedCents: 0,
+    heldCents: 0,
     sellerName: 'Company Example',
     sellerAddress: 'Example Street 2',
     sellerVatNumber: 'BE 0000.000.000',
@@ -274,6 +232,7 @@ describe('SupplierToPay', () => {
     documents: [invoice()],
     settlements: [],
     payments: [],
+    filed: [],
     truncated: false,
     ...over,
   });
@@ -512,10 +471,63 @@ describe('OfficeReminder', () => {
         claimDays: [],
         inspectionDay: null,
         pumpingReturns: 1,
+        publicLetters: 2,
       },
     ]);
-    expect(page.root.querySelector('a')?.getAttribute('href')).toBe('/pumping-years');
+    expect(page.root.querySelector('a[href="/pumping-years"]')).not.toBeNull();
+    expect(page.root.querySelector('a[href="/sites"]')).not.toBeNull();
     expect(page.text()).toContain('before 15 March');
+    // Letters on public works (BC43).
+    expect(page.text()).toContain('2 letters on public works contracts must go out soon');
+  });
+
+  it('lists the paperwork that is still open, with the first day to answer (ADR 0171)', async () => {
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+        wasteReceipts: Array.from({ length: 7 }, (_, index) => ({
+          worksiteId: `s${String(index)}`,
+          worksiteLabel: `Site ${String(index)}`,
+          count: index === 0 ? 2 : 1,
+        })),
+        privacyRequests: [
+          { receivedOn: TODAY, extended: false },
+          { receivedOn: '2026-01-31', extended: false },
+        ],
+        privacyIncidents: [new Date().toISOString()],
+        privacySettingsChanged: true,
+        termsPassed: 1,
+        contractDates: 1,
+        productsToComplete: 2,
+        trainingsEnding: 1,
+      },
+    ]);
+    expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/settings/privacy-log',
+      '/settings/privacy-log',
+      '/settings/privacy-papers',
+      '/shortcomings',
+      '/quotations',
+      '/dossier',
+      '/hazardous-products',
+      ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
+      '/sites',
+    ]);
+    const text = page.text();
+    expect(text).toContain('Data incident: decide by');
+    expect(text).toContain('the last day to answer was');
+    expect(text).toContain('Feb');
+    expect(text).toContain('1 term you gave');
+    expect(text).toContain('1 worker whose diisocyanate training ends soon');
+    expect(text).toContain('2 hazardous products in use without a safety data sheet');
+    expect(text).toContain('Site 0: 2 waste removals without a receipt');
+    expect(text).toContain('Site 1: 1 waste removal without a receipt');
+    expect(text).toContain('on other sites: 2');
   });
 
   it('shows nothing when there is nothing to do', async () => {

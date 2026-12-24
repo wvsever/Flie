@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { settle } from '../testing/settle';
 import ProjectStopView from './project-stop';
 import type { ProjectStopPage } from './project-stop-rules';
@@ -34,10 +34,20 @@ const admin: ProjectStopPage = {
       description: 'Roof',
       netCents: 2_000_000,
       costCents: 1_500_000,
+      taxCodeId: 'six',
     },
-    { id: 'l2', quotationTitle: 'Roof', description: 'Gutter', netCents: 100, costCents: null },
+    {
+      id: 'l2',
+      quotationTitle: 'Roof',
+      description: 'Gutter',
+      netCents: 100,
+      costCents: null,
+      taxCodeId: 'six',
+    },
   ],
   invoicedCents: 500_000,
+  invoicedByTax: [{ taxCodeId: 'six', netCents: 500_000 }],
+  invoice: null,
   orders: [{ id: 'o1', supplierName: 'Example Tiles', reference: null, expectedOn: null }],
   knownContractOn: '2027-03-01',
   publicContract: false,
@@ -100,6 +110,90 @@ describe('ProjectStopView', () => {
     expect(page.text('[data-law]')).toContain('art. 7.4.32');
     expect(page.text('[data-no-claim]')).toContain('no sheet here');
     expect(page.root.querySelector('article')).toBeNull();
+  });
+
+  const prepared = async () => {
+    const page = await render(admin);
+    await page.click('Prepare the invoice');
+    page.http.expectOne('/api/v1/invoices').flush({
+      invoices: [
+        {
+          kind: 'invoice',
+          projectId: 'p1',
+          billToName: 'Customer Example',
+          billToAddress: '1 Example Street',
+          billToVatNumber: null,
+          createdAt: '2027-03-02',
+        },
+      ],
+      taxCodes: [{ id: 'high', label: '21%', active: true }],
+    });
+    await settle(page.fixture);
+    page.http.expectOne({ method: 'GET', url: URL }).flush(admin);
+    await settle(page.fixture);
+    const select = page.root.querySelector<HTMLSelectElement>('#field-stop-tax');
+    if (select === null) throw new Error('no VAT rate');
+    select.value = 'high';
+    select.dispatchEvent(new Event('change'));
+    await settle(page.fixture);
+    expect(page.text('[data-invoice-total]')).toContain('6,300.00');
+    select.closest('form')?.dispatchEvent(new Event('submit'));
+    const created = page.http.expectOne({ method: 'POST', url: '/api/v1/invoices' });
+    const { id, ...body } = created.request.body as { id: string };
+    expect(body).toEqual({
+      projectId: 'p1',
+      billToName: 'Customer Example',
+      billToAddress: '1 Example Street',
+      billToVatNumber: null,
+      origin: { kind: 'project-stop' },
+    });
+    created.flush({});
+    await settle(page.fixture);
+    const line = () => page.http.expectOne(`/api/v1/invoices/${id}/lines`);
+    return { ...page, id, line };
+  };
+
+  it('makes a draft invoice from the sheet, less what was invoiced (ADR 0173)', async () => {
+    const page = await prepared();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const sent: unknown[][] = [];
+    for (let version = 1; version <= 4; version += 1) {
+      const request = page.line();
+      const body = request.request.body as Record<string, unknown>;
+      expect(body['version']).toBe(version);
+      sent.push([body['kind'], body['unitPriceCents'], body['taxCodeId']]);
+      request.flush({});
+      await settle(page.fixture);
+    }
+    // The gutter was not started, so it has no line.
+    expect(sent).toEqual([
+      ['fixed', 600_000, 'six'],
+      ['fixed', 180_000, 'high'],
+      ['fixed', 350_000, 'high'],
+      ['other', -500_000, 'six'],
+    ]);
+    expect(navigate).toHaveBeenCalledWith(['/invoices', page.id]);
+  });
+
+  it('takes the draft back when a line is refused', async () => {
+    const page = await prepared();
+    page.line().flush({});
+    await settle(page.fixture);
+    page.line().flush({ reason: 'tax-code-inactive' }, { status: 409, statusText: 'Conflict' });
+    await settle(page.fixture);
+    const discard = page.http.expectOne(`/api/v1/invoices/${page.id}/discard`);
+    expect(discard.request.body).toEqual({ version: 2 });
+    discard.flush({ discarded: true });
+    await settle(page.fixture);
+    page.http.expectOne({ method: 'GET', url: URL }).flush(admin);
+    await settle(page.fixture);
+    expect(page.text('[role=alert]')).toContain('That tax code is switched off.');
+  });
+
+  it('links the invoice that was made, and offers no second one', async () => {
+    const page = await render({ ...admin, invoice: { id: 'i9', number: '2027-0009' } });
+    expect(page.root.querySelector('a[href="/invoices/i9"]')?.textContent).toContain('2027-0009');
+    expect(page.text()).not.toContain('Prepare the invoice');
   });
 
   it('saves what was typed against the version read', async () => {

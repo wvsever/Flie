@@ -13,12 +13,13 @@ import {
   type SettingValue,
 } from '../domain/privacy-papers';
 import { DEFAULT_PHOTO_POLICY, type PhotoPolicy } from '../domain/photos';
+
 import { hasPermission } from '../domain/roles';
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
-import type { RetentionStore } from './retention-ports';
+import type { RetentionPolicy, RetentionStore } from './retention-ports';
 
 export interface StoredPapers {
   readonly answers: PrivacyAnswers;
@@ -66,13 +67,14 @@ function administrator(actor: Actor | null): Result<Actor> {
   return hasPermission(actor.role, 'company:update') ? ok(actor) : fail({ kind: 'forbidden' });
 }
 
-async function currentSettings(deps: PrivacyPapersDeps): Promise<PrivacySettings> {
-  const [choices, policy, photos, holds] = await Promise.all([
-    currentChoices(deps.choices),
-    deps.retention.getPolicy(),
-    deps.photos.getPolicy(),
-    deps.papers.holds(),
-  ]);
+/** What the drafts are made from, out of what was read. */
+export function privacySettings(
+  choices: CompanyChoiceValues,
+  policy: RetentionPolicy,
+  photos: PhotoPolicy | null,
+  holds: Readonly<Record<string, boolean>>,
+  services: Readonly<Record<string, boolean>>,
+): PrivacySettings {
   const settings: Record<string, SettingValue> = {};
   for (const field of Object.keys(PRIVACY_CHOICES) as (keyof CompanyChoiceValues)[])
     if (PRIVACY_CHOICES[field]) settings[`choice.${field}`] = choices[field];
@@ -86,8 +88,18 @@ async function currentSettings(deps: PrivacyPapersDeps): Promise<PrivacySettings
   settings['period.receipts'] = policy.receiptYears;
   settings['period.photoDays'] = (photos ?? DEFAULT_PHOTO_POLICY).retentionDays;
   for (const [name, held] of Object.entries(holds)) settings[`holds.${name}`] = held;
-  for (const [name, on] of Object.entries(deps.services)) settings[`service.${name}`] = on;
+  for (const [name, on] of Object.entries(services)) settings[`service.${name}`] = on;
   return settings;
+}
+
+async function currentSettings(deps: PrivacyPapersDeps): Promise<PrivacySettings> {
+  const [choices, policy, photos, holds] = await Promise.all([
+    currentChoices(deps.choices),
+    deps.retention.getPolicy(),
+    deps.photos.getPolicy(),
+    deps.papers.holds(),
+  ]);
+  return privacySettings(choices, policy, photos, holds, deps.services);
 }
 
 async function view(deps: PrivacyPapersDeps): Promise<PrivacyPapersView> {

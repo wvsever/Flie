@@ -312,6 +312,13 @@ const SECTIONS: readonly Section[] = [
           FROM pollution_notices WHERE recorded_by = ?1 ORDER BY created_at`,
   },
   {
+    // What they recorded about a complaint after handover (BC64, ADR 0176).
+    name: 'repairsRecorded',
+    by: 'user',
+    sql: `SELECT id, file_id AS fileId, done_on AS doneOn, outcome, note, created_at AS recordedAt
+          FROM after_sales_repairs WHERE recorded_by = ?1 ORDER BY created_at`,
+  },
+  {
     // The person as the contact for the signs of a site (BC87, ADR 0151); goes when they are erased.
     name: 'signContact',
     by: 'worker',

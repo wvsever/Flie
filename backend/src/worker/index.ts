@@ -67,6 +67,7 @@ import {
 import { recordSealer } from './adapters/record-cipher';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
+import { myCatchUpRest } from '../application/catch-up-rest';
 import * as timesheets from '../application/timesheets';
 import type { TimesheetDeps } from '../application/timesheets';
 import * as workOrders from '../application/work-orders';
@@ -88,6 +89,9 @@ import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
 import * as weekendWork from '../application/weekend-work';
 import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
 import * as asbestosCheck from '../application/asbestos-check';
+import type * as attachedFiles from '../application/attached-files';
+import * as projectDocuments from '../application/project-documents';
+import { DOCUMENT_MAX_BYTES, downloadName } from '../domain/attached-files';
 import * as firePermissions from '../application/fire-permissions';
 import * as groundWorks from '../application/ground-works';
 import { D1AsbestosCheckStore } from './adapters/d1-asbestos-check-store';
@@ -137,6 +141,7 @@ import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
+import { D1AttachedFileStore } from './adapters/d1-attached-file-store';
 import { D1HandoverShareStore } from './adapters/d1-handover-share-store';
 import { D1QuotationExtraStore } from './adapters/d1-quotation-extra-store';
 import { D1RenovationLoanStore } from './adapters/d1-renovation-loan-store';
@@ -159,8 +164,10 @@ import {
   type ChainDeps,
 } from '../application/chain';
 import { readCatena } from '../application/catena';
+import * as catenaDeclarations from '../application/catena-declarations';
+import { D1CatenaSubmissionStore } from './adapters/d1-catena-submission-store';
 import { D1ChainStore } from './adapters/d1-chain-store';
-import { catenaReader } from './catena-reader';
+import { catenaDeclarer, catenaReader } from './catena-reader';
 import {
   addDocument,
   readDossier,
@@ -259,6 +266,8 @@ import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-s
 import * as handoverShares from '../application/handover-shares';
 import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
+import { getProjectCosts } from '../application/project-costs';
+import { D1ProjectCostStore } from './adapters/d1-project-cost-store';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
 import * as shortcomings from '../application/shortcomings';
@@ -274,6 +283,8 @@ import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
 import * as projectAcceptances from '../application/project-acceptances';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
+import * as serviceJobs from '../application/service-jobs';
+import { D1ServiceJobStore } from './adapters/d1-service-job-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
 import type { Apprentice } from '../domain/apprentices';
@@ -314,7 +325,16 @@ import * as supplierInvoices from '../application/supplier-invoices';
 import * as supplierSettlements from '../application/supplier-settlements';
 import { D1SettlementStore } from './adapters/d1-settlement-store';
 import * as customerPayments from '../application/customer-payments';
+import * as invoiceSends from '../application/e-invoice-sends';
+import * as eInvoiceInbox from '../application/e-invoice-inbox';
+import { D1ReceiptStore } from './adapters/d1-receipt-store';
+import * as letterMails from '../application/letter-mails';
+import { D1LetterMailStore } from './adapters/d1-letter-mail-store';
+import { D1InvoiceSendStore } from './adapters/d1-invoice-send-store';
+import { eInvoiceProvider } from './e-invoice-provider';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
+import * as interestRates from '../application/interest-rates';
+import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
 import * as quotationFollowUps from '../application/quotation-follow-ups';
 import { D1FollowUpStore } from './adapters/d1-follow-up-store';
 import * as paymentHolds from '../application/payment-holds';
@@ -938,6 +958,14 @@ function customerRead<T>(
       : respond(context, await run(context, context.customer), (value) => value);
 }
 
+const catenaDeclareDeps = (c: Context): catenaDeclarations.CatenaDeclareDeps => ({
+  store: c.sites.store,
+  chain: c.sites.chain,
+  clock: c.sites.clock,
+  submissions: new D1CatenaSubmissionStore(c.env.DB),
+  declarer: catenaDeclarer(c.env, c.url.hostname),
+});
+
 const SITE_HANDLERS = {
   'employers.list': siteRead(
     (c) => sites.listEmployers(c.sites, c.actor),
@@ -970,6 +998,21 @@ const SITE_HANDLERS = {
   // Reads from RSZ when a person asks; it stores nothing and declares nothing (ADR 0043).
   'project.catena.read': siteMutation((c, b) =>
     readCatena({ ...c.sites, catena: catenaReader(c.env, c.url.hostname) }, c.actor, id(c), b),
+  ),
+  // Declaring a subcontractor there: only the local mock can (ADR 0187).
+  'project.catenaSubmissions.list': siteRead(
+    (c) => catenaDeclarations.listCatenaSubmissions(catenaDeclareDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.catenaSubmissions.declare': siteMutation((c, b) =>
+    catenaDeclarations.declareInCatena(catenaDeclareDeps(c), c.actor, id(c), b),
+  ),
+  'catenaSubmission.lookUp': siteMutation((c, b) =>
+    catenaDeclarations.lookUpInCatena(catenaDeclareDeps(c), c.actor, id(c), b),
+  ),
+  'catenaCodes.read': siteRead(
+    (c) => catenaDeclarations.readCatenaCodes(catenaDeclareDeps(c), c.actor),
+    (value) => value,
   ),
   'project.chain.add': (c) =>
     withJson(c, async (body) => {
@@ -1105,6 +1148,14 @@ const SITE_HANDLERS = {
   ),
   'me.time': siteRead(
     (c) => timesheets.myTimeWithWeek(c.sites, c.actor),
+    (value) => value,
+  ),
+  'me.catchUpRest': siteRead(
+    (c) => myCatchUpRest(c.sites, c.actor),
+    (value) => value,
+  ),
+  'me.weatherReturn': siteRead(
+    (c) => weatherStops.myWeatherReturn(c.sites, c.actor),
     (value) => value,
   ),
   'me.timeEvents.create': (context) =>
@@ -1327,7 +1378,7 @@ const SITE_HANDLERS = {
   },
   // Fire permission in a customer's business (BC61, ADR 0121): a record, nothing waits for it.
   'workOrder.firePermission.get': siteRead(
-    (c) => firePermissions.readFirePermissionPage(c.sites, c.actor, id(c)),
+    async (c) => firePermissions.readFirePermissionPage(await attachedDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'workOrder.firePermission.put': siteMutation((c, b) =>
@@ -1969,6 +2020,7 @@ const SITE_PERMIT_HANDLERS = {
           condition: new D1SiteConditionStore(c.env.DB),
           contractChecks: new D1ContractCheckStore(c.env.DB),
           facilities: new D1SiteFacilitiesStore(c.env.DB),
+          devices: new D1InstalledDeviceStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2044,6 +2096,7 @@ const extraDeps = (c: Context): quotationExtras.CustomerExtraDeps => ({
 const handoverDeps = (c: Context): handoverShares.CustomerHandoverDeps => ({
   ...c.sites,
   handovers: new D1HandoverShareStore(c.env.DB),
+  attached: new D1AttachedFileStore(c.env.DB),
   customerAccess: customerAccess(c.env.DB),
 });
 
@@ -2913,7 +2966,9 @@ const heldDeps = (c: Context): heldAmounts.HeldAmountDeps => ({
   ...c.sites,
   held: new D1HeldAmountStore(c.env.DB),
 });
-const contractDeps = (c: Context): maintenanceContracts.MaintenanceContractDeps => ({
+const contractDeps = (
+  c: Context,
+): maintenanceContracts.MaintenanceContractDeps & planning.PlanningDeps => ({
   ...c.sites,
   contracts: new D1MaintenanceContractStore(c.env.DB),
 });
@@ -3153,6 +3208,10 @@ const HANDED_OVER_HANDLERS = {
     (c) => projectStops.projectStopHours(stopDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'project.costs.get': siteRead(
+    (c) => getProjectCosts({ ...c.sites, costs: new D1ProjectCostStore(c.env.DB) }, c.actor, id(c)),
+    (value) => value,
+  ),
   'project.stop.save': siteMutation((c, b) =>
     projectStops.saveProjectStop(stopDeps(c), c.actor, id(c), b),
   ),
@@ -3251,6 +3310,9 @@ const HANDED_OVER_HANDLERS = {
   'maintenanceContract.update': siteMutation((c, b) =>
     maintenanceContracts.updateContract(contractDeps(c), c.actor, id(c), b),
   ),
+  'maintenanceContract.visits.add': added((c, b) =>
+    maintenanceContracts.planVisit(contractDeps(c), c.actor, id(c), b),
+  ),
   'maintenanceContract.remove': siteRead(
     (c) => maintenanceContracts.removeContract(contractDeps(c), c.actor, id(c)),
     (value) => value,
@@ -3273,6 +3335,55 @@ function applianceDeps(c: Context): maintainedAppliances.MaintainedApplianceDeps
     appliances: new D1MaintainedApplianceStore(c.env.DB),
   };
 }
+
+const jobDeps = (c: Context): serviceJobs.ServiceJobDeps => ({
+  ...c.sites,
+  ...afterSalesDeps(c),
+  ...applianceDeps(c),
+  jobs: new D1ServiceJobStore(c.env.DB),
+});
+
+/** What a technician reads and records on a work order (BC57, BC64, ADR 0176). */
+const SERVICE_JOB_HANDLERS = {
+  'workOrder.job.get': siteRead(
+    (c) => serviceJobs.readServiceJob(jobDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.job.visits.add': added((c, b) =>
+    serviceJobs.addJobVisit(jobDeps(c), c.actor, id(c), b),
+  ),
+  'workOrder.job.repairs.add': added((c, b) =>
+    serviceJobs.addRepair(jobDeps(c), c.actor, id(c), b),
+  ),
+  'workOrder.job.photo.get': async (c) => {
+    const result = await serviceJobs.readJobPhoto(
+      jobDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { photo, object } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+  },
+  'workOrder.job.photo.put': async (c) => {
+    const upload = await photoUpload(c);
+    if (upload instanceof Response) return upload;
+    const result = await serviceJobs.addJobPhoto(jobDeps(c), c.actor, id(c), {
+      photoId: c.params['photoId'] ?? '',
+      ...upload,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'afterSalesRepair.remove': siteRead(
+    (c) => serviceJobs.removeRepair(jobDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'maintainedAppliance.order.link': siteRead(
+    (c) => serviceJobs.linkApplianceOrder(jobDeps(c), c.actor, id(c), c.params['orderId'] ?? ''),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
 
 const MAINTENANCE_HANDLERS = {
   'maintainedAppliances.list': siteRead(
@@ -3572,6 +3683,7 @@ function supplierInvoiceDeps(c: Context): supplierInvoices.SupplierInvoiceDeps {
     store: c.sites.store,
     clock: c.sites.clock,
     years: new D1RetentionStore(c.env.DB),
+    provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname)?.name ?? null,
   };
 }
 
@@ -3641,6 +3753,29 @@ function settlementDeps(c: Context): supplierSettlements.SettlementDeps {
 function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
   return { ...c.sites, customerPayments: new D1CustomerPaymentStore(c.env.DB) };
 }
+
+const invoiceSendDeps = (c: Context): invoiceSends.EInvoiceSendDeps => ({
+  clock: c.sites.clock,
+  sends: new D1InvoiceSendStore(c.env.DB),
+  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+});
+
+const inboxDeps = (c: Context): eInvoiceInbox.InboxDeps => ({
+  clock: c.sites.clock,
+  receipts: new D1ReceiptStore(c.env.DB),
+  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+});
+
+const letterMailDeps = (c: Context): letterMails.LetterMailDeps => ({
+  ...c.sites,
+  letters: new D1LetterMailStore(c.env.DB),
+  mail: mailSender(c.env),
+});
+
+const interestRateDeps = (c: Context): interestRates.InterestRateDeps => ({
+  interestRates: new D1InterestRateStore(c.env.DB),
+  clock: c.sites.clock,
+});
 
 function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
   return {
@@ -3745,6 +3880,73 @@ const OFFICE_MONEY_HANDLERS = {
       const result = await customerPayments.addPaymentEntry(deps, c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
     }),
+  'eInvoiceInbox.list': siteRead(
+    (c) => eInvoiceInbox.listInbox(inboxDeps(c), c.actor),
+    (value) => value,
+  ),
+  'eInvoiceInbox.read': siteRead(
+    (c) =>
+      eInvoiceInbox.readInboxDocument(
+        inboxDeps(c),
+        c.actor,
+        new URL(c.request.url).searchParams.get('reference'),
+      ),
+    (value) => value,
+  ),
+  'eInvoiceInbox.setAside': siteMutation((c, b) =>
+    eInvoiceInbox.setInboxDocumentAside(inboxDeps(c), c.actor, b),
+  ),
+  'invoiceSends.list': siteRead(
+    (c) => invoiceSends.listInvoiceSends(invoiceSendDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'invoiceSends.send': (c) =>
+    withJson(
+      c,
+      async (body) => {
+        const result = await invoiceSends.sendInvoice(invoiceSendDeps(c), c.actor, id(c), body);
+        return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+      },
+      // The file, with room for the characters JSON escapes.
+      1_100_000,
+    ),
+  'invoiceSends.followUp': siteMutation((c) =>
+    invoiceSends.followUpSend(invoiceSendDeps(c), c.actor, id(c)),
+  ),
+  'invoiceSends.file': siteRead(
+    (c) => invoiceSends.readSentFile(invoiceSendDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'letterMails.list': siteRead(
+    (c) =>
+      letterMails.listLetterMails(
+        letterMailDeps(c),
+        c.actor,
+        c.url.searchParams.get('kind'),
+        c.url.searchParams.get('subjectId'),
+      ),
+    (value) => value,
+  ),
+  'letterMails.send': (c) =>
+    withJson(
+      c,
+      async (body) => {
+        // The demo never e-mails anyone, whatever its configuration says.
+        if (demoRestricted(c.demo)) return demoDisabled(c);
+        const result = await letterMails.sendLetterMail(letterMailDeps(c), c.actor, body);
+        return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+      },
+      // The longest letter, with room for accents and the characters JSON escapes.
+      64_000,
+    ),
+  'letterMails.retry': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : siteMutation((m) => letterMails.retryLetterMail(letterMailDeps(m), m.actor, id(m)))(c),
+  'letterMails.remove': siteRead(
+    (c) => letterMails.removeLetterMail(letterMailDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'customerPayments.saveCollection': siteMutation((c, b) =>
     customerPayments.saveCollection(customerPaymentDeps(c), c.actor, id(c), b),
   ),
@@ -3752,8 +3954,19 @@ const OFFICE_MONEY_HANDLERS = {
     (c) => customerPayments.removePaymentEntry(customerPaymentDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'interestRates.list': siteRead(
+    (c) => interestRates.listInterestRates(interestRateDeps(c), c.actor),
+    (value) => value,
+  ),
+  'interestRates.save': siteMutation((c, b) =>
+    interestRates.saveInterestRate(interestRateDeps(c), c.actor, b),
+  ),
   'quotationFollowUps.list': siteRead(
     (c) => quotationFollowUps.listFollowUps(followUpDeps(c), c.actor),
+    (value) => value,
+  ),
+  'quotationRevision.followUp.get': siteRead(
+    (c) => quotationFollowUps.getFollowUp(followUpDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'quotationRevision.followUp': siteMutation((c, b) =>
@@ -3771,6 +3984,13 @@ const OFFICE_MONEY_HANDLERS = {
     }),
   'supplierInvoiceSettlement.remove': siteRead(
     (c) => supplierSettlements.removeSettlement(settlementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'supplierPaymentFiles.add': added((c, b) =>
+    supplierSettlements.addPaymentFile(settlementDeps(c), c.actor, b),
+  ),
+  'supplierPaymentFile.remove': siteRead(
+    (c) => supplierSettlements.removePaymentFile(settlementDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'paymentHolds.list': siteRead(
@@ -3810,7 +4030,15 @@ const OFFICE_MONEY_HANDLERS = {
   'officeReminders.read': siteRead(
     async (c) =>
       readOfficeReminders(
-        { ...(await inspectionVisitDeps(c)), officeReminders: new D1OfficeReminderStore(c.env.DB) },
+        {
+          ...(await inspectionVisitDeps(c)),
+          officeReminders: new D1OfficeReminderStore(c.env.DB),
+          paperworkSources: {
+            retention: c.sites.retention,
+            photos: c.sites.photos,
+            services: connectedServices(c.env, providersOffered(c).length > 0),
+          },
+        },
         c.actor,
       ),
     (value) => value,
@@ -3904,11 +4132,134 @@ function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
     contracts: new D1PublicContractStore(c.env.DB),
     chain: new D1ChainStore(c.env.DB),
     recognitions: new D1RecognitionStore(c.env.DB),
+    choices: c.sites.choices,
     store: c.sites.store,
     clock: c.sites.clock,
     companyTimeZone: c.sites.companyTimeZone,
   };
 }
+
+/** With what attached files need: the store, and the key they are sealed with (ADR 0189). */
+const attachedDeps = async (
+  c: Context,
+): Promise<Context['sites'] & attachedFiles.AttachedFileDeps> => ({
+  ...c.sites,
+  attached: new D1AttachedFileStore(c.env.DB),
+  sealer: await recordSealer(c.env),
+});
+const publicEventDeps = async (c: Context): Promise<publicContracts.PublicEventDeps> => ({
+  ...(await attachedDeps(c)),
+  ...publicContractDeps(c),
+});
+
+/** Opening, storing and removing a photo of one record, sealed as every attached file is. */
+const attachedPhotoHandlers = <D>(of: {
+  readonly deps: (c: Context) => Promise<D>;
+  readonly open: AttachedPhotoCall<D, attachedFiles.OpenedFile>;
+  readonly add: (
+    deps: D,
+    actor: Actor | null,
+    ownerId: string,
+    upload: {
+      readonly photoId: string;
+      readonly bytes: Uint8Array;
+      readonly declaredType: string | null;
+    },
+  ) => Promise<Result<{ readonly id: string; readonly replayed: boolean }>>;
+  readonly remove: AttachedPhotoCall<D, { readonly removed: true }>;
+}): Record<'get' | 'put' | 'remove', Handler> => ({
+  get: async (c) => {
+    const photoId = c.params['photoId'] ?? '';
+    const result = await of.open(await of.deps(c), c.actor, id(c), photoId);
+    if (!result.ok) return respond(c, result, () => null);
+    const { file, bytes } = result.value;
+    return photoResponse(c, file.content.contentType, bytes.byteLength, bytes);
+  },
+  put: async (c) => {
+    const upload = await photoUpload(c);
+    if (upload instanceof Response) return upload;
+    const photoId = c.params['photoId'] ?? '';
+    const result = await of.add(await of.deps(c), c.actor, id(c), { photoId, ...upload });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  remove: siteRead(
+    async (c) => of.remove(await of.deps(c), c.actor, id(c), c.params['photoId'] ?? ''),
+    (value) => value,
+  ),
+});
+type AttachedPhotoCall<D, T> = (
+  deps: D,
+  actor: Actor | null,
+  ownerId: string,
+  photoId: string,
+) => Promise<Result<T>>;
+
+/** Downloaded, never shown in Flie's own origin: a file from outside may hold anything. */
+function documentResponse(c: Context, { file, bytes }: attachedFiles.OpenedFile): Response {
+  const { contentType } = file.content;
+  const name = downloadName(file.document?.title ?? '', contentType);
+  const response = photoResponse(c, contentType, bytes.byteLength, bytes);
+  response.headers.set('content-disposition', `attachment; filename="${name}"`);
+  response.headers.set('content-security-policy', "default-src 'none'; sandbox");
+  return response;
+}
+
+const eventPhotos = attachedPhotoHandlers({
+  deps: publicEventDeps,
+  open: publicContracts.openEventPhoto,
+  add: publicContracts.addEventPhoto,
+  remove: publicContracts.removeEventPhoto,
+});
+const signedCopies = attachedPhotoHandlers({
+  deps: attachedDeps,
+  open: firePermissions.openSignedCopy,
+  add: firePermissions.addSignedCopy,
+  remove: firePermissions.removeSignedCopy,
+});
+
+/** Files attached to a record (BC40, BC43, BC61 and BC62; ADRs 0188 and 0189). */
+const ATTACHED_FILE_HANDLERS = {
+  'publicEventPhoto.get': eventPhotos.get,
+  'publicEventPhoto.put': eventPhotos.put,
+  'publicEventPhoto.remove': eventPhotos.remove,
+  'signedCopyPhoto.get': signedCopies.get,
+  'signedCopyPhoto.put': signedCopies.put,
+  'signedCopyPhoto.remove': signedCopies.remove,
+  'project.documents.list': siteRead(
+    async (c) => projectDocuments.listProjectDocuments(await attachedDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.documents.announce': added(async (c, b) =>
+    projectDocuments.announceDocument(await attachedDeps(c), c.actor, id(c), b),
+  ),
+  'projectDocument.remove': siteRead(
+    async (c) => projectDocuments.removeDocument(await attachedDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'projectDocument.file.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, DOCUMENT_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const deps = await attachedDeps(c);
+    const result = await projectDocuments.storeDocument(deps, c.actor, id(c), bytes);
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'projectDocument.file.get': async (c) => {
+    const result = await projectDocuments.openDocument(await attachedDeps(c), c.actor, id(c));
+    return result.ok ? documentResponse(c, result.value) : respond(c, result, () => null);
+  },
+  'customer.project.document': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const result = await projectDocuments.openSharedDocument(
+      { ...handoverDeps(c), ...(await attachedDeps(c)) },
+      c.customer,
+      id(c),
+      c.params['documentId'] ?? '',
+    );
+    return result.ok ? documentResponse(c, result.value) : respond(c, result, () => null);
+  },
+} satisfies Partial<Record<RouteId, Handler>>;
 
 const publicAdvanceDeps = (c: Context): publicAdvances.PublicAdvanceDeps => ({
   ...c.sites,
@@ -3947,6 +4298,13 @@ const PUBLIC_CONTRACT_HANDLERS = {
     (c) => publicContracts.getSitePublicContract(publicContractDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'worksite.publicEvents.get': siteRead(
+    async (c) => publicContracts.getSitePublicEvents(await publicEventDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.publicEvents.add': added((c, b) =>
+    publicContracts.recordSiteEvent(publicContractDeps(c), c.actor, id(c), b),
+  ),
   'publicClaim.save': siteMutation((c, b) =>
     publicContracts.savePublicClaim(publicContractDeps(c), c.actor, id(c), b),
   ),
@@ -3960,14 +4318,14 @@ const PUBLIC_CONTRACT_HANDLERS = {
     MAX_LINES_JSON_BYTES,
   ),
   'project.publicEvents.list': siteRead(
-    (c) => publicContracts.getPublicEvents(publicContractDeps(c), c.actor, id(c)),
+    async (c) => publicContracts.getPublicEvents(await publicEventDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'publicEvent.save': siteMutation((c, b) =>
     publicContracts.savePublicEvent(publicContractDeps(c), c.actor, id(c), b),
   ),
   'publicEvent.remove': siteRead(
-    (c) => publicContracts.removePublicEvent(publicContractDeps(c), c.actor, id(c)),
+    async (c) => publicContracts.removePublicEvent(await publicEventDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'publicClaim.remove': siteRead(
@@ -4159,6 +4517,18 @@ const PAY_RECORD_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** What the installation is connected to, as the privacy papers list it: never a name or a secret. */
+function connectedServices(env: Env, signIn: boolean): Readonly<Record<string, boolean>> {
+  return {
+    photos: env.FILES !== undefined || env.FILES_KV !== undefined,
+    mail: mailSender(env) !== null,
+    signIn,
+    attendance: env.CIAO_ADAPTER === 'enabled',
+    catena: env.CATENA_ADAPTER === 'enabled',
+    billRetainment: env.BILLRETAINMENT_ADAPTER === 'enabled',
+  };
+}
+
 /** The drafts of the company's privacy papers and its log of requests and incidents (ADR 0119). */
 function privacyPapersDeps(c: Context): privacyPapers.PrivacyPapersDeps {
   return {
@@ -4166,14 +4536,7 @@ function privacyPapersDeps(c: Context): privacyPapers.PrivacyPapersDeps {
     choices: new D1CompanyChoicesStore(c.env.DB),
     retention: c.sites.retention,
     photos: c.sites.photos,
-    services: {
-      photos: c.env.FILES !== undefined || c.env.FILES_KV !== undefined,
-      mail: mailSender(c.env) !== null,
-      signIn: providersOffered(c).length > 0,
-      attendance: c.env.CIAO_ADAPTER === 'enabled',
-      catena: c.env.CATENA_ADAPTER === 'enabled',
-      billRetainment: c.env.BILLRETAINMENT_ADAPTER === 'enabled',
-    },
+    services: connectedServices(c.env, providersOffered(c).length > 0),
     clock: c.sites.clock,
   };
 }
@@ -5598,7 +5961,9 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WASTE_REMOVAL_HANDLERS,
   ...ACCIDENT_HANDLERS,
   ...MAINTENANCE_HANDLERS,
+  ...SERVICE_JOB_HANDLERS,
   ...ENERGY_EVIDENCE_HANDLERS,
+  ...ATTACHED_FILE_HANDLERS,
   ...INSTALLED_DEVICE_HANDLERS,
   ...VEHICLE_LETTER_HANDLERS,
   ...OFFICE_MONEY_HANDLERS,
@@ -6083,7 +6448,15 @@ export default {
       paperReminders.run === 'done' ? paperReminders.sent + paperReminders.failed : 0;
     const officeMail = await sendOfficeMail({
       choices: nightlySites.choices,
-      log: new D1OfficeMailLog(env.DB),
+      paperworkSources: {
+        retention: nightlySites.retention,
+        photos: nightlySites.photos,
+        services: connectedServices(
+          env,
+          demo !== 'misconfigured' && signInProviders(env).offered.length > 0,
+        ),
+      },
+      log: new D1OfficeMailLog(env.DB, new D1InspectionVisitStore(env.DB, await recordSealer(env))),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),
       clock: deps.clock,

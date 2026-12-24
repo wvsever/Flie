@@ -107,7 +107,24 @@ export type ReadyCode =
   | 'early-start'
   | 'early-start-uninformed'
   // BC80, ADR 0149: nobody planned holds a first-aid record and the card names nobody else.
-  | 'first-aid-open';
+  | 'first-aid-open'
+  // BC56, ADR 0122: installed equipment in Brussels of which no day the network operator was told
+  // is recorded, or on a site without a region; administrators only.
+  | 'operator-before-placing'
+  | 'operator-before-service'
+  | 'operator-region-unknown';
+
+/** Devices the network operator is told of; an oil boiler is not one. */
+export type OperatorDevice = 'solar' | 'battery' | 'heat-pump' | 'charging-point';
+/** An order planned that day with equipment nobody recorded a notice for (BC56, ADR 0122). */
+export interface UntoldDevices {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly region: 'brussels' | null;
+  readonly devices: readonly OperatorDevice[];
+}
 
 /** A step near a transport pipeline with no day recorded (BC27, ADR 0090). */
 export type PipelineStep = 'answers' | 'confirmation' | 'findings';
@@ -154,6 +171,8 @@ export interface ReadyItem {
   readonly confirmBy?: string;
   /** For chain-check: what has no day recorded; the company's name is in `label`. */
   readonly parts?: readonly ChainCheckPart[];
+  /** For the operator codes: which equipment. */
+  readonly devices?: readonly OperatorDevice[];
   /** For coordinator-missing: who appoints, as the site's advice reads it (BC23). */
   readonly appointer?: CoordinatorAdvice['appointer'];
 }
@@ -366,8 +385,12 @@ export interface ReadyCheckAnswer {
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   readonly asbestos?: readonly ReadyAsbestos[];
+  /** Administrators only, while the company keeps its installer's notices (BC56). */
+  readonly untoldDevices?: readonly UntoldDevices[];
   /** Administrators only, while the company keeps flexi-jobs (BC89, ADR 0154). */
   readonly flexiJobs?: true;
+  /** Administrators only, while the company keeps apprentices (BC75, ADR 0180). */
+  readonly apprentices?: true;
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Contracts a customer may still withdraw from (BC79); administrators only. */
@@ -456,6 +479,7 @@ export interface ReadyInputs {
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   readonly asbestos?: readonly ReadyAsbestos[];
+  readonly untoldDevices?: readonly UntoldDevices[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Contracts a customer may still withdraw from (BC79); absent for a supervisor. */
@@ -989,6 +1013,36 @@ function fireItems(inputs: ReadyInputs): ReadyItem[] {
   });
 }
 
+/**
+ * BC56, ADR 0122: in Brussels the installer tells the network operator together with the customer,
+ * solar panels and batteries before they are placed (technical regulation, arts. 3.25, § 7, and
+ * 3.71, § 3), the others before they go into service or, as the same article also says, within
+ * thirty days after (art. 2.5). An open question until the day it was told is recorded.
+ */
+function operatorItems(inputs: ReadyInputs): ReadyItem[] {
+  return (inputs.untoldDevices ?? []).flatMap((order): ReadyItem[] => {
+    const power = (device: OperatorDevice): boolean => device === 'solar' || device === 'battery';
+    const lines: [ReadyCode, readonly OperatorDevice[]][] =
+      order.region === null
+        ? [['operator-region-unknown', order.devices]]
+        : [
+            ['operator-before-placing', order.devices.filter(power)],
+            ['operator-before-service', order.devices.filter((device) => !power(device))],
+          ];
+    return lines
+      .filter(([, devices]) => devices.length > 0)
+      .map(([code, devices]) => ({
+        subject: 'order',
+        id: order.workOrderId,
+        name: order.title,
+        site: order.worksiteLabel,
+        kind: 'unknown',
+        code,
+        devices,
+      }));
+  });
+}
+
 /** Each planned worker and site once, in the order first planned, with what is not ready. */
 export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const shifts = inputs.shifts.filter((shift) => shift.date === inputs.date);
@@ -1037,6 +1091,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   // A site is not ready when an order planned there that day is not; a later one leaves it be.
   const orderSites = new Set([
     ...(inputs.asbestos ?? []).map((order) => order.worksiteId),
+    ...(inputs.untoldDevices ?? []).map((order) => order.worksiteId),
     ...(inputs.groundWorks ?? [])
       .filter((order) => ground.some((item) => item.id === order.workOrderId))
       .map((order) => order.worksiteId),
@@ -1062,7 +1117,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     if (found.length === 0 && !orderSites.has(id)) readySites.push(name);
     items.push(...found);
   }
-  items.push(...ground, ...pipelines, ...asbestos, ...fire);
+  items.push(...ground, ...pipelines, ...asbestos, ...fire, ...operatorItems(inputs));
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]

@@ -27,6 +27,7 @@ export const PRIVACY_KINDS = [
   'attendance',
   'customers',
   'customer-payments',
+  'letter-mails',
   'invoices',
   'installed-devices',
   'counterparties',
@@ -86,6 +87,7 @@ export const PRIVACY_CHOICES = {
   installerNotices: true,
   installerNoticeYears: true,
   workerProductSheets: false,
+  workerServiceJobs: false,
   wasteRegister: false,
   sickPaySize: false,
   sickPaySizeOn: false,
@@ -106,6 +108,7 @@ export const PRIVACY_CHOICES = {
   renovationLoans: true,
   workerItems: true,
   officeMail: false,
+  letterMails: true,
   workerEnergyPhoto: true,
   paySpecialWork: true,
   payShiftHours: true,
@@ -143,6 +146,10 @@ export const PRIVACY_CHOICES = {
   signRoundYears: true,
   pumpingLog: false,
   signalChecklist: false,
+  signedPaperPhotos: true,
+  publicSiteEvents: false,
+  workerCatchUp: false,
+  weatherReturn: false,
   recoveryYearJuly: false,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 
@@ -210,6 +217,15 @@ export function readPrivacyAnswers(
   }
   return { ok: true, answers: { ...read, bases } };
 }
+
+/**
+ * Whether the page lists a change since the draft: a setting that is not in one of the two counts
+ * as empty, as `changesSince` in the browser reads it.
+ */
+export const settingsChanged = (draft: PrivacySettings, now: PrivacySettings): boolean =>
+  [...Object.keys(draft), ...Object.keys(now)].some(
+    (key) => (draft[key] ?? null) !== (now[key] ?? null),
+  );
 
 export function sameSettings(a: PrivacySettings, b: unknown): boolean {
   const other = record(b);

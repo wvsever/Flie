@@ -18,6 +18,7 @@ import { PageRun, RunMessage } from '../shared/page-run';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import { formatQuantity, unitKey } from './invoice-rules';
+import { ProjectStopInvoice } from './project-stop-invoice';
 import { ProjectStopSheet } from './project-stop-sheet';
 import {
   STOP_REASONS,
@@ -54,7 +55,7 @@ const wholePercent = (text: string): number | null =>
  */
 @Component({
   selector: 'flie-project-stop',
-  imports: [FormField, ProjectStopSheet, RouterLink, RunMessage],
+  imports: [FormField, ProjectStopInvoice, ProjectStopSheet, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -286,6 +287,7 @@ const wholePercent = (text: string): number | null =>
               [hours]="hoursLine()"
               [today]="today()"
             />
+            <flie-project-stop-invoice [projectId]="id()" [page]="page" [stop]="stop" [run]="run" />
           }
         }
       }

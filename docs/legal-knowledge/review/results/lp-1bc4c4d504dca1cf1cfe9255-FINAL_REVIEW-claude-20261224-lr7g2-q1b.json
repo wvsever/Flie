@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1bc4c4d504dca1cf1cfe9255",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-q1b"
+  },
+  "baseCommit": "d2bd119a8b7e1cf3eea50b1ca005c920a92ade91",
+  "startedAt": "2026-12-24T19:28:49Z",
+  "completedAt": "2026-12-24T19:33:51Z",
+  "assigned": [
+    "lk-577ae462-a20c-410c-817e-be20f4f4774e",
+    "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-577ae462-a20c-410c-817e-be20f4f4774e",
+      "inputSha256": "9ed0f57a6376faba246e5792e19ea5a0bae2fd9018ad4827dafe2926639c21a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 9 § 4 is not mentioned. It gives the allowance pro rata temporis to workers who were bound for a fixed term of at least 3 months and are involuntarily fully unemployed during the rest days. The actor names only § 3 as an extension beyond workers under contract, so a reader could think former fixed-term workers get nothing. Not blocking: the title limits the record to §§ 1-3, § 4 has its own record (lk-61cb3c93-7f69-46b9-811f-b511e31d9d87), and Constructiv, not the employer, pays.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: \"Art. 9 § 4: the allowance is also granted pro rata temporis to workers who were bound by a contract for a fixed term of at least 3 months and are in full involuntary unemployment during the period of the rest days (see lk-61cb3c93-7f69-46b9-811f-b511e31d9d87).\" Cite p-540370a5781371c6cb256050 and add it to the context passages in the first limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record says that the agreement is not shown to be generally binding, but not what this means for PC 124 employers outside the signatory organisations. Art. 26 of the Act of 5 December 1968 makes the clauses on individual relations of an agreement concluded in a joint body binding on them from 15 days after the deposit notice, unless the individual contract contains a contrary written clause. The notice was published on 17 August 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: \"Without a royal decree the agreement binds the signatory organisations and their member employers (art. 19 of the Act of 5 December 1968); its clauses on individual relations between employer and worker also bind the other PC 124 employers from 15 days after the notice of 17 August 2026, unless the individual employment contract contains a contrary written clause (art. 26).\"",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e47"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b8091147951353753ffdd62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac674d93e127c7d50961746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a944e169d37944f68e92c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bf155de1d511babb4a9e538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540370a5781371c6cb256050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810de7150d9e4e2934dbbe79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b77037521bf22e20af40105",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e796c9308e33012be9f24c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be7941f28631eaec1b8d4ceb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d019273b4502c41c5e01d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d0dd4d632b9d618a503e4f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28ca13532709006a4eee1ff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc21ec9d2c481c6a4295132d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bd71be70e2db8797a71390b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbe1b8ae40c4ec86349a2d3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8be9542b1ff959dc7b5a215",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-484d43d3114f13e8a1ad6189",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbaf41ad8bc31479443fefae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a94bf975356e4547e441caec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee08ed2f68b95b4bcaf935f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3083ccfa31ebbd64494e812b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-634b20584378e56a2efb9a54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e2a59ea9e9e8f7313ec3eae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fba6b603f381e55e7e74f7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fbfff853629a0e54116226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1240f4a203a0decb3b246ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No royal decree making the agreements 200903/CO/124 or 202768/CO/124 generally binding is archived; one web search on 24 December 2026 found none, which is not proof of absence."
+      ],
+      "notes": "Arts. 1-4, 6-9 and 12-19 and the erratum of 24 November 2026 checked against the claims; the 2027 dates, 60-day window, main-period dates, 75- and 50-day thresholds and EUR 60 agree.",
+      "attestation": {
+        "propositionSha256": "9ed0f57a6376faba246e5792e19ea5a0bae2fd9018ad4827dafe2926639c21a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 covers PC 124 employers, their workers and agency workers; the agreement is in force from 1 November 2026 to 31 December 2028 and its first rest days are in 2027.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64",
+      "inputSha256": "59051c1653ad577eb55b775d24440a275944e63123c86db0ead7e90bed6abca2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/exceptions/4",
+          "explanation": "The binding effect of the flexi-job agreement on non-member employers is rightly left open. The text names only art. 19 of the Act of 5 December 1968; art. 26 (supplementary binding of clauses on individual relations, 15 days after the deposit notice, unless a written contrary clause exists) is the provision on which the question turns. No deposit notice for 202768/CO/124 was found in the archive.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally add after 'open question': \"(art. 26 of the same Act makes only clauses on individual relations binding on them, from 15 days after the deposit notice and unless the individual contract contains a contrary written clause)\".",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-634b20584378e56a2efb9a54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e2a59ea9e9e8f7313ec3eae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fba6b603f381e55e7e74f7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fbfff853629a0e54116226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1240f4a203a0decb3b246ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dbf8a6cb566fd52ddf2abdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cd41ea6651679bd205a73b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3c7890ddb4115af8cd290cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bdec29b8a4fd7e2f51dab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-558d216e861e8ce1106c92aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5301d39faeb2e6bc04fcb3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01a6df808098f09f4262bf61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42f807f7a2d75532492c81a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72d14e79719655567263bf72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-297db637ccc0df0b8babec5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c740ec3080198cabd2441b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-342bb18537113dcc2fb44b32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07d9da8d6258c5e262f38e65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e695ef4865e27bd2e32724ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae09644461bf83570ee8fc84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21bfdc48681caaa5b53b6484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49cec96c331f9804de8a421e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-202b79592648a452fdb85218",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1b22c0b2c2d435922c11db8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e81e4218f917906475b0f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21bf352c5b2fae000b3f8bb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0887930aeafcb8e61b6de9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039de929563cba248f2d3cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e16b59d5dbe20a8084be7849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f690931e0c97c0c15ec3f688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36804b13844d9867194b24b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-035ec41ab0312403a353a835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a719c7fa7b86700863a2363",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No royal decree making the agreement 202768/CO/124 generally binding is archived; one web search on 24 December 2026 found none, which is not proof of absence."
+      ],
+      "notes": "The annexed agreement, the amendment of 28 October 2025 and arts. 19, 26 and 31-33 of the Act of 5 December 1968 checked against the claims; they agree.",
+      "attestation": {
+        "propositionSha256": "59051c1653ad577eb55b775d24440a275944e63123c86db0ead7e90bed6abca2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 covers PC 124 employers, their workers and agency workers; the agreement, made generally binding, is in force until 31 December 2026.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d2bd119a8b7e1cf3eea50b1ca005c920a92ade91",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d2bd119a8b7e1cf3eea50b1ca005c920a92ade91",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "cao-deposit-notice-2026-08-17",
+      "sourceSha256": "da639d09f1c9a10abb976cea87e5c225528da42c875719f4730be466d6220327"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "pc124-cao-2026-07-02-rest-days",
+      "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077"
+    },
+    {
+      "sourceId": "pc124-cao-2026-07-16-flexi-jobs",
+      "sourceSha256": "41157be2447cd0c2bbd6090d992925ec2b764692e10d4d5b06bc3b812758885a"
+    },
+    {
+      "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+      "sourceSha256": "492dcd54a43e024e5b4b5e8418a64a4807fae47a2857f2ba903abb45241dffd8"
+    },
+    {
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "sourceSha256": "e95fa2babc1ae192604a0cb9e3e48683f6571e53b9f4e2d95f880d66d2fc30c1"
+    },
+    {
+      "sourceId": "pc124-rest-days-cao-binding-2026-03-05",
+      "sourceSha256": "5d0770eceb94b5177b8555345d19d9a4db9d28659b0c52c42ef4ebf1bf3d8229"
+    },
+    {
+      "sourceId": "pc124-rest-days-royal-decree-2026-10-04",
+      "sourceSha256": "d78841559e653285ce420d21cbb02240f8c6393e346f4b47746fbf248c309864"
+    },
+    {
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813"
+    }
+  ]
+}

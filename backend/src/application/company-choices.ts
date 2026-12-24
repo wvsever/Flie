@@ -73,6 +73,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   workerVehiclePapers: view.workerVehiclePapers,
   workerEnergyPhoto: view.workerEnergyPhoto,
   workerProductSheets: view.workerProductSheets,
+  workerServiceJobs: view.workerServiceJobs,
   economicNoticeCount: view.economicNoticeCount,
   economicNoticeAdvice: view.economicNoticeAdvice,
   diaryTemperature: view.diaryTemperature,
@@ -121,6 +122,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   renovationLoans: view.renovationLoans,
   workerItems: view.workerItems,
   officeMail: view.officeMail,
+  letterMails: view.letterMails,
   sickPaySize: view.sickPaySize,
   sickPaySizeOn: view.sickPaySizeOn,
   sickPayOffice: view.sickPayOffice,
@@ -151,6 +153,10 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   signRoundYears: view.signRoundYears,
   pumpingLog: view.pumpingLog,
   signalChecklist: view.signalChecklist,
+  signedPaperPhotos: view.signedPaperPhotos,
+  publicSiteEvents: view.publicSiteEvents,
+  workerCatchUp: view.workerCatchUp,
+  weatherReturn: view.weatherReturn,
   recoveryYearJuly: view.recoveryYearJuly,
 });
 

@@ -87,6 +87,8 @@ const FILE_TABLES = [
   'waste_removals',
   // Permits (BC16, ADR 0167).
   'site_permits',
+  // Files attached to a record (BC40, BC43, BC61 and BC62, ADRs 0188 and 0189).
+  'attached_files',
 ] as const;
 
 export class D1PhotoStore implements PhotoStore {

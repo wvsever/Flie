@@ -74,15 +74,13 @@ const opened = async (
   sealer: RecordSealer,
   quotationId: string,
   stored: SealedLoan,
-): Promise<RenovationLoan> => ({
-  ...(await openRecord<RenovationLoanFields>(
-    sealer,
-    RENOVATION_LOAN_SCOPE,
-    quotationId,
-    stored.sealed,
-  )),
-  version: stored.version,
-});
+): Promise<RenovationLoan> => {
+  // A record from before the deposit's day was asked has none.
+  const { depositOn = null, ...fields } = await openRecord<
+    Omit<RenovationLoanFields, 'depositOn'> & Partial<RenovationLoanFields>
+  >(sealer, RENOVATION_LOAN_SCOPE, quotationId, stored.sealed);
+  return { ...fields, depositOn, version: stored.version };
+};
 
 export async function getRenovationLoan(
   deps: RenovationLoanDeps,

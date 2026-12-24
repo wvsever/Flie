@@ -23,12 +23,21 @@ import {
   type MaintenanceContract,
 } from './contract-rules';
 import { MaintenanceContractForm } from './maintenance-contract-form';
+import { MaintenanceContractInvoices } from './maintenance-contract-invoices';
+import { MaintenanceContractVisits } from './maintenance-contract-visits';
 import type { Appliance } from './maintenance-rules';
 
 /** One maintenance contract (BC76, ADR 0132): what its renewal asks, its papers and its facts. */
 @Component({
   selector: 'flie-maintenance-contract',
-  imports: [FormField, MaintenanceContractForm, PrintPaper, RouterLink],
+  imports: [
+    FormField,
+    MaintenanceContractForm,
+    MaintenanceContractInvoices,
+    MaintenanceContractVisits,
+    PrintPaper,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (line of advice(); track line) {
@@ -116,6 +125,15 @@ import type { Appliance } from './maintenance-rules';
         }
       </article>
     }
+
+    <flie-maintenance-contract-visits [contract]="contract()" [today]="today()" [run]="run()" />
+
+    <flie-maintenance-contract-invoices
+      [contract]="contract()"
+      [sites]="sites()"
+      [today]="today()"
+      [run]="run()"
+    />
 
     <h3>{{ i18n.t('contracts.change') }}</h3>
     <flie-maintenance-contract-form
@@ -211,6 +229,7 @@ export class MaintenanceContractDetail {
     const { id, version } = this.contract();
     const { worksiteId, label, reference, customer, customerKind, startsOn, endsOn } = fields;
     const { renewalMonths, objectBy, noticeMonths, remindedOn, endedOn } = fields;
+    const { billingMonths, priceCents, visitMonths } = fields;
     void this.run().do(
       () =>
         this.api.send('PUT', `/maintenance-contracts/${id}`, {
@@ -226,6 +245,9 @@ export class MaintenanceContractDetail {
           noticeMonths,
           remindedOn,
           endedOn,
+          billingMonths,
+          priceCents,
+          visitMonths,
           version,
         }),
       'records.saved',

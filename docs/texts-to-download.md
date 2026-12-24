@@ -768,3 +768,11 @@ The texts below are listed for download in `legal-acquisition-retry-2026-12-24.j
 - [ ] Walloon Government decree of 6 June 2024 amending the decree of 16 December 2020 on the signalling of works, Justel file 2024-06-06/35, Belgian Official Gazette of 18 November 2024 ([source](https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=2024060635&table_name=loi)). `walloon-worksite-signalling-amendment-decree-2024-06-06`.
 - [ ] Walloon Government decree of 16 December 2020 on the signalling of works, containers and obstacles on the public road, NUMAC 2021040366, Wallex consolidated text in force from 28 November 2024, French ([source](https://wallex.wallonie.be/eli/arrete/2020/12/16/2021040366/2024/11/28)). `walloon-worksite-signalling-decree-2020-wallex-fr`.
 - [ ] Walloon Government decree of 6 June 2024 amending the decree of 16 December 2020 on the signalling of works, NUMAC 2024010381, Belgian Official Gazette of 18 November 2024, Wallex text, French ([source](https://wallex.wallonie.be/eli/arrete/2024/06/06/2024010381/2024/11/28)). `walloon-worksite-signalling-amendment-decree-2024-06-06-wallex`.
+
+## VAT rates for special buildings, 24 December 2026
+
+Guidance, not law. The rules of [ADR 0174](adr/0174-reduced-vat-rates-for-special-buildings.md) use them; they were read on FisconetPlus and are not saved.
+
+- [ ] Circular 2018/C/6 of 18 January 2018 on school buildings ([source](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8cd2a26a-ff46-45a8-9127-db32824b047c)). BC10.
+- [ ] Circular 2026/C/67 of 16 June 2026, which changes it ([source](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/87b7dee6-b4a3-4ef5-aeaa-3a255a4db0aa)). BC10.
+- [ ] Circular 2022/C/73 of 20 July 2022 on table B, heading XI ([source](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/d2a07a5a-2de2-4624-88fc-066344661183)). BC10.

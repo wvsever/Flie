@@ -11,6 +11,7 @@ import { settle } from '../testing/settle';
 import PumpingYear from './pumping-year';
 import SiteFacilities from './site-facilities';
 import { SiteLogLinks } from './site-log-links';
+import SitePublicEvents from './site-public-events';
 import SitePollution from './site-pollution';
 import SitePumping from './site-pumping';
 import SiteSigns from './site-signs';
@@ -86,6 +87,82 @@ async function sent(method: string, path: string): Promise<Record<string, unknow
 afterEach(() => {
   http.verify();
   fixture.destroy();
+});
+
+describe('SitePublicEvents (BC43)', () => {
+  const path = `/worksites/${SITE}/public-events`;
+  const page = { ...PAGE, decree: 'yes', events: [] as object[] };
+
+  it('records an oral order, keeps it on the phone and shows the 48 hours', async () => {
+    await render(SitePublicEvents, 'supervisor');
+    await answer(path, page);
+    expect(root.querySelector('#field-occurred-at')).toBeNull();
+    fill('kind', 'oral-order');
+    fill('occurred', '2026-03-03');
+    fill('occurred-at', '10:00');
+    fill('description', 'Extra drain (demo)');
+    await press('Save');
+    http
+      .expectOne({ method: 'POST', url: `/api/v1${path}` })
+      .error(new ProgressEvent('error'), { status: 0 });
+    await settle(fixture);
+    http.expectOne({ method: 'GET', url: `/api/v1${path}` }).error(new ProgressEvent('error'));
+    await settle(fixture);
+    expect(text('[data-event]')).toContain('waiting to be sent');
+    expect(text('[data-event]')).toContain('by 5 Mar 2026 at 10:00 (48 hours)');
+    expect(text('[data-event]')).toContain('Period over');
+  });
+
+  it('shows an event’s photos, to add but not to remove (ADR 0189)', async () => {
+    await render(SitePublicEvents, 'supervisor');
+    const event = {
+      id: 'e1',
+      kind: 'circumstance',
+      occurredOn: TODAY,
+      occurredAt: null,
+      description: 'Old foundation (demo)',
+      effect: null,
+      answerBy: null,
+      sentOn: null,
+      photos: ['f1'],
+    };
+    await answer(path, { ...page, events: [event], photosReady: true });
+    expect(root.querySelector('[data-event] img')?.getAttribute('src')).toBe(
+      '/api/v1/public-events/e1/photos/f1',
+    );
+    expect(root.querySelector('[data-event] input[type=file]')).not.toBeNull();
+    expect(root.querySelector('[data-event] .link-button')).toBeNull();
+  });
+
+  it('sends only what belongs to the kind', async () => {
+    await render(SitePublicEvents, 'supervisor');
+    await answer(path, page);
+    fill('effect', 'Two days (demo)');
+    fill('kind', 'failure-record');
+    fill('answer-by', TODAY);
+    fill('description', 'Late planning (demo)');
+    await press('Save');
+    expect(await sent('POST', path)).toMatchObject({
+      kind: 'failure-record',
+      occurredOn: TODAY,
+      occurredAt: null,
+      effect: null,
+      answerBy: TODAY,
+    });
+    await answer(path, page);
+  });
+
+  it('offers no form without a public contract, or while the choice is off', async () => {
+    await render(SitePublicEvents, 'admin');
+    await answer(path, { ...page, decree: null });
+    expect(root.querySelector('form')).toBeNull();
+    expect(root.textContent).toContain('has no public works contract');
+    window.dispatchEvent(new Event('online'));
+    await settle(fixture);
+    await answer(path, { ...page, enabled: false, decree: null });
+    expect(root.querySelector('form')).toBeNull();
+    expect(text('[data-off]')).toContain('does not record this');
+  });
 });
 
 describe('SitePollution', () => {

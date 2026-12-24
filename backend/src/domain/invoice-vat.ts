@@ -1,5 +1,5 @@
 /**
- * The VAT treatment the office confirms per line of a draft invoice (BC10, ADR 0165). The browser
+ * The VAT treatment the office confirms per line of a draft invoice (BC10, ADRs 0165 and 0174). The browser
  * suggests one from the office's answers and versioned rules; the server keeps what was confirmed
  * and sets the tax code that goes with it. No VAT rule is applied here, so none can refuse a line.
  * One thing is checked: under reverse charge the invoice shows no VAT, so the code has none.
@@ -11,6 +11,13 @@ export const VAT_TREATMENTS = [
   'renovation',
   'rebuild',
   'heat-pump',
+  // Royal decree no. 20, table A, headings XL, XXXVI, XXXII and XXXIII; table B, X and XI.
+  'education',
+  'social-housing',
+  'adapted-home',
+  'disability-housing',
+  'public-housing',
+  'social-letting',
 ] as const;
 export type VatTreatment = (typeof VAT_TREATMENTS)[number];
 

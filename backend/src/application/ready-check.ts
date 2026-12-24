@@ -28,6 +28,8 @@
  * Of the hazardous products recorded for the planned sites (BC49, ADR 0114) only the name and whether
  * they contain diisocyanates, where the answer is yes or unknown.
  * Of the facilities card (BC80, ADR 0149) only who gives first aid and from which day.
+ * Of the installed equipment (BC56, ADR 0122) an administrator gets the orders in Brussels, or on a
+ * site without a region, whose equipment has no day the network operator was told.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import {
@@ -55,6 +57,7 @@ import type { FirePermissionStore, PlannedFireWork } from './fire-permissions';
 import type { GroundWorksStore, PipelineWorks } from './ground-works-ports';
 import { readyProducts, type HazardousProductStore, type ReadyProduct } from './hazardous-products';
 import type { Actor } from './identity-ports';
+import type { InstalledDeviceStore, UntoldDevices } from './installed-devices';
 import type { PlanningStore } from './planning-ports';
 import {
   firstDayPerWorker,
@@ -89,6 +92,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly condition: Pick<SiteConditionStore, 'startFacts'>;
   readonly contractChecks: Pick<ContractCheckStore, 'openWithdrawals'>;
   readonly facilities: Pick<SiteFacilitiesStore, 'firstAid'>;
+  readonly devices: Pick<InstalledDeviceStore, 'untoldOn'>;
 }
 
 /**
@@ -268,8 +272,12 @@ export interface ReadyCheckAnswer {
   readonly asbestos?: readonly ReadyAsbestos[];
   /** Administrators only, and only while the company switched the check on (ADR 0045). */
   readonly chainChecks?: readonly ReadyChainCheck[];
+  /** Administrators only, while the company keeps its installer's notices (BC56, ADR 0122). */
+  readonly untoldDevices?: readonly UntoldDevices[];
   /** Administrators only, while the company keeps flexi-jobs: read `/flexi-jobs/day` too (BC89). */
   readonly flexiJobs?: true;
+  /** Administrators only, while the company keeps apprentices: read `/apprentices` too (BC75). */
+  readonly apprentices?: true;
   /**
    * Marked orders near a transport pipeline from that day on, up to PIPELINE_LOOKAHEAD_DAYS ahead
    * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
@@ -665,7 +673,11 @@ export async function readyCheckInputs(
         }
       : {}),
     ...(chainChecks === null ? {} : { chainChecks }),
+    ...(admin && choices.installerNotices
+      ? { untoldDevices: await deps.devices.untoldOn(date) }
+      : {}),
     ...(admin && choices.flexiJobs ? { flexiJobs: true as const } : {}),
+    ...(admin && choices.apprentices ? { apprentices: true as const } : {}),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
     fireWorks: fireWorks.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({

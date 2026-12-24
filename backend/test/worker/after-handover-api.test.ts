@@ -9,6 +9,7 @@ import { call, DEMO, json, ORIGIN, resetDatabase, signIn, workerEnv } from '../s
 // ADR 0130), money held back (BC68, ADR 0131) and maintenance contracts (BC76, ADR 0132).
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
 const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
 const OTHER_EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02';
 const today = localDateIn(new Date(), 'Europe/Brussels');
@@ -420,6 +421,34 @@ describe('money held back and guarantees', () => {
     expect((await audit(id)).at(-1)).toBe('held-amount.removed');
   });
 
+  it('names the subcontractor’s invoice, and loses only the link with it (ADR 0172)', async () => {
+    const invoice = async (projectId: string | null, number: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await env.DB.prepare(
+        `INSERT INTO supplier_invoices (id, kind, company_number, supplier_name, number, issued_on,
+           net_cents, vat_cents, project_id, recorded_by, recorded_at)
+         VALUES (?, 'invoice', '0123456749', 'Roofer (synthetic)', ?, ?, 1000, 0, ?, ?, ?)`,
+      )
+        .bind(id, number, ago(30), projectId, DEMO.admin, ago(30))
+        .run();
+      return id;
+    };
+    const linked = await invoice(null, 'SYNTHETIC-A');
+    const other = await invoice('7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a02', 'SYNTHETIC-B');
+    const fields = held({ side: 'theirs', form: 'money', rule: 'contract' });
+    expect(await reasonOf(post(PATH, { ...fields, supplierInvoiceId: other }))).toEqual([
+      422,
+      'supplierInvoiceId',
+      'unknown',
+    ]);
+    await added(PATH, { ...fields, supplierInvoiceId: linked });
+    expect((await get<Listed>(PATH)).amounts).toMatchObject([{ invoiceNumber: 'SYNTHETIC-A' }]);
+    expect((await remove(`/supplier-invoices/${linked}`)).status).toBe(200);
+    expect((await get<Listed>(PATH)).amounts).toMatchObject([
+      { id: fields['id'], supplierInvoiceId: null, invoiceNumber: null },
+    ]);
+  });
+
   it('refuses what cannot be', async () => {
     for (const [over, field, reason] of [
       [{ side: 'theirs' }, 'rule', 'not-allowed'],
@@ -449,6 +478,78 @@ describe('maintenance contracts', () => {
     objectBy: addDays(today, 35),
     noticeMonths: 2,
     ...over,
+  });
+
+  // ADR 0181: a visit is an ordinary shift, linked to the contract it was planned from.
+  it('plans a visit at the contract’s site once, and forgets it with the shift or the contract', async () => {
+    await choose({ maintenanceRegister: true });
+    // No renewal: the overview names it for its visits alone.
+    const fields = contract({ endsOn: null, renewalMonths: null, objectBy: null, visitMonths: 6 });
+    const id = await added(PATH, fields);
+    const visits = async (): Promise<unknown[]> =>
+      (await get<{ contracts: { visits: unknown[] }[] }>(PATH)).contracts[0]?.visits ?? [];
+    expect(
+      (await get<{ contracts: Fields[] }>('/handover-reminders')).contracts.map((c) => c['id']),
+    ).toEqual([id]);
+    const visit = {
+      id: crypto.randomUUID(),
+      workerId: KIM,
+      date: addDays(today, 7),
+      startsAt: '08:00',
+      endsAt: '10:00',
+    };
+    expect((await post(`${PATH}/${id}/visits`, visit)).status).toBe(201);
+    expect((await post(`${PATH}/${id}/visits`, visit)).status).toBe(200);
+    const { id: shiftId, ...rest } = visit;
+    expect(await visits()).toEqual([
+      { shiftId, ...rest, workerName: expect.any(String) as unknown },
+    ]);
+    const plan = await get<{ shifts: Fields[] }>(`/plan?from=${visit.date}&to=${visit.date}`);
+    expect(plan.shifts).toEqual([
+      expect.objectContaining({ id: shiftId, worksiteId: HARBOUR, note: fields['label'] }),
+    ]);
+
+    const other = await added(PATH, contract());
+    expect(await reasonOf(post(`${PATH}/${other}/visits`, visit))).toEqual([
+      409,
+      undefined,
+      'mutation-reused',
+    ]);
+    expect((await remove(`/plan/shifts/${shiftId}`)).status).toBe(200);
+    expect(await rows('contract_visits')).toBe(0);
+
+    const again = { ...visit, id: crypto.randomUUID() };
+    expect((await post(`${PATH}/${id}/visits`, again)).status).toBe(201);
+    expect((await remove(`${PATH}/${id}`)).status).toBe(200);
+    // The shift stays in the plan: people may count on it.
+    expect(await rows('contract_visits')).toBe(0);
+    expect(await rows('shifts')).toBe(1);
+  });
+
+  it('plans no visit after the contract stopped, for a stranger to the site, or while off', async () => {
+    await choose({ maintenanceRegister: true });
+    const id = await added(PATH, contract({ endedOn: today }));
+    const path = `${PATH}/${id}/visits`;
+    const visit = {
+      id: crypto.randomUUID(),
+      workerId: KIM,
+      date: addDays(today, 1),
+      startsAt: '08:00',
+      endsAt: '10:00',
+    };
+    expect(await reasonOf(post(path, visit))).toEqual([409, undefined, 'contract-ended']);
+    expect((await post(`${PATH}/${crypto.randomUUID()}/visits`, visit)).status).toBe(404);
+    const yard = await added(PATH, contract({ worksiteId: YARD }));
+    expect((await post(`${PATH}/${yard}/visits`, visit)).status).toBeGreaterThanOrEqual(409);
+    await choose({ maintenanceRegister: false });
+    expect(await reasonOf(post(path, visit))).toEqual([409, undefined, 'switched-off']);
+    expect(await rows('shifts')).toBe(0);
+    expect(await rows('contract_visits')).toBe(0);
+  });
+
+  it('refuses an interval of no months', async () => {
+    await choose({ maintenanceRegister: true });
+    expect((await post(PATH, contract({ visitMonths: 0 }))).status).toBe(422);
   });
 
   it('follows the maintenance register, renews against the version, and is named while it runs', async () => {
@@ -503,6 +604,7 @@ it('is for administrators only', async () => {
     [`/held-releases/${id}`]: ['PUT', 'DELETE'],
     '/maintenance-contracts': ['GET', 'POST'],
     [`/maintenance-contracts/${id}`]: ['PUT', 'DELETE'],
+    [`/maintenance-contracts/${id}/visits`]: ['POST'],
     '/handover-reminders': ['GET'],
   };
   for (const [path, methods] of Object.entries(paths))

@@ -15,6 +15,7 @@ const INVOICE = {
   dueOn: null,
   grossCents: 100_000,
   creditedCents: 0,
+  heldCents: 0,
   sellerName: 'Company Example',
   sellerAddress: '',
   sellerVatNumber: 'BE0000000000',
@@ -34,8 +35,12 @@ describe('CustomerPaymentsPage', () => {
         {
           provide: Api,
           useValue: {
-            get: () =>
-              Promise.resolve({ enabled: true, years: 7, truncated: false, invoices: [INVOICE] }),
+            get: (path: string) =>
+              Promise.resolve(
+                path === '/customer-payments'
+                  ? { enabled: true, years: 7, truncated: false, invoices: [INVOICE] }
+                  : { enabled: false, from: null, suggested: null, mails: [] },
+              ),
           },
         },
       ],

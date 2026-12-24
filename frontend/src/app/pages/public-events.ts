@@ -12,21 +12,24 @@ import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { PhotoQueue } from '../offline/photo-queue';
+import { sendOwnedPhotos } from '../offline/send-owned-photos';
 import { afterPaint, holdFocus } from '../shared/focus';
-import { localToday, shiftDays } from '../shared/today';
+import { localToday } from '../shared/today';
 import { REQUEST_LANGUAGES, type RequestLanguage } from './chain-request-text';
 import { decreeApplies, type PublicContract } from './public-contract-rules';
 import { letterOf } from './public-event-letter';
 import {
-  endsOn,
+  EVENT_PHOTOS,
+  eventPhotoOwner,
   eventState,
   figuresBy,
-  PRICE_DAYS,
   PUBLIC_EVENT_KINDS,
-  sendBy,
   type PublicEvent,
   type PublicEventKind,
 } from './public-event-rules';
+import { dueLines } from './public-event-text';
+import { SiteLogPhotos } from './site-log-photos';
 
 const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
 
@@ -37,6 +40,7 @@ const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
  */
 @Component({
   selector: 'flie-public-events',
+  imports: [SiteLogPhotos],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Unscoped so the print rule can hide the rest of the page; it loads with this page only.
   encapsulation: ViewEncapsulation.None,
@@ -95,12 +99,23 @@ const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
             @if (item.state === 'passed') {
               <span class="badge" data-status="expired">{{ i18n.t('publicEvents.passed') }}</span>
             }
+            @if (item.event.siteLabel; as site) {
+              <p class="muted small" data-site>{{ i18n.t('publicEvents.fromSite', { site }) }}</p>
+            }
             <p>{{ item.event.description }}</p>
             <ul>
               @for (line of item.lines; track line) {
                 <li>{{ line }}</li>
               }
             </ul>
+            <flie-site-log-photos
+              [owner]="photoOwner(item.event.id)"
+              [name]="item.name"
+              [photos]="item.event.photos ?? []"
+              [most]="mostPhotos"
+              [ready]="photosReady()"
+              (changed)="photosChanged()"
+            />
             <div class="row-actions">
               @for (action of actions; track action) {
                 <button
@@ -206,6 +221,7 @@ const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
 export class PublicEvents {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
+  private readonly queue = inject(PhotoQueue);
   private readonly company = inject(CompanyProfile);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly contract = input.required<PublicContract>();
@@ -214,6 +230,9 @@ export class PublicEvents {
   protected readonly kinds = PUBLIC_EVENT_KINDS;
   protected readonly languages = REQUEST_LANGUAGES;
   protected readonly actions = ['letter', 'change', 'remove'] as const;
+  protected readonly mostPhotos = EVENT_PHOTOS;
+  protected readonly photoOwner = eventPhotoOwner;
+  protected readonly photosReady = signal(false);
   protected readonly loaded = signal(false);
   protected readonly events = signal<readonly PublicEvent[]>([]);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
@@ -310,27 +329,7 @@ export class PublicEvents {
   private lines(event: PublicEvent, zone: string): string[] {
     const t = this.i18n.t.bind(this.i18n);
     const day = (date: string): string => this.i18n.formatLocalDate(date);
-    const due = sendBy(event, zone);
-    const lines = [
-      due.time === null
-        ? t(`publicEvents.by.${event.kind}`, { day: day(due.day) })
-        : t('publicEvents.byTime', { day: day(due.day), time: due.time }),
-    ];
-    if (event.kind === 'oral-order' && due.time === null) lines.push(t('publicEvents.noTime'));
-    const last = endsOn(event, zone);
-    if (last !== due.day && event.sentOn === null)
-      lines.push(t('publicEvents.runsOn', { day: day(last) }));
-    if (event.kind === 'oral-order')
-      lines.push(
-        t('publicEvents.newPrices', { day: day(shiftDays(event.occurredOn, PRICE_DAYS)) }),
-        t('publicEvents.orderEffect'),
-      );
-    if (event.sentOn !== null) {
-      const late = eventState(event, zone, this.now()) === 'sent-late';
-      lines.push(
-        t(late ? 'publicEvents.sentLate' : 'publicEvents.sent', { day: day(event.sentOn) }),
-      );
-    }
+    const lines = dueLines(event, zone, this.now(), this.i18n);
     const figures = figuresBy(event, this.contract());
     if (figures !== null) {
       if (event.figuresSentOn !== null)
@@ -383,7 +382,23 @@ export class PublicEvents {
   protected opened(event: Event): void {
     if (!(event.target as HTMLDetailsElement).open || this.asked) return;
     this.asked = true;
-    void this.load();
+    void this.queue
+      .load()
+      .then(() => this.load())
+      .then(async () => {
+        if ((await this.sendPhotos()) === 'sent') await this.load();
+      });
+  }
+
+  private sendPhotos(): ReturnType<typeof sendOwnedPhotos> {
+    const owners = this.events().map(({ id }) => eventPhotoOwner(id));
+    return sendOwnedPhotos(this.queue, new Set(owners));
+  }
+
+  /** One was added on this device, or removed at the server. */
+  protected async photosChanged(): Promise<void> {
+    await this.sendPhotos();
+    await this.load();
   }
 
   protected start(event: PublicEvent | null): void {
@@ -467,12 +482,14 @@ export class PublicEvents {
 
   private async load(): Promise<void> {
     try {
-      const { events } = await this.api.get<{ events: PublicEvent[] }>(
-        `/projects/${this.contract().projectId}/public-events`,
-      );
+      const { events, photosReady } = await this.api.get<{
+        events: PublicEvent[];
+        photosReady?: boolean;
+      }>(`/projects/${this.contract().projectId}/public-events`);
       this.today.set(localToday(this.company.timeZone()));
       this.now.set(Date.now());
       this.events.set(events);
+      this.photosReady.set(photosReady ?? false);
       this.loaded.set(true);
     } catch (error: unknown) {
       this.asked = false;

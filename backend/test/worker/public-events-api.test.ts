@@ -53,7 +53,13 @@ describe('public events', () => {
     expect((await put(path, facts())).status).toBe(200);
     expect((await put(path, facts())).status).toBe(200);
     expect(await events()).toEqual([
-      { ...facts({ version: 1, description: 'Move the manhole (synthetic)' }), id },
+      {
+        ...facts({ version: 1, description: 'Move the manhole (synthetic)' }),
+        id,
+        worksiteId: null,
+        siteLabel: null,
+        photos: [],
+      },
     ]);
     expect(await refusal(await put(path, facts({ description: 'Other' })))).toEqual([
       409,
@@ -118,5 +124,119 @@ describe('public events', () => {
       expect((await put(path, facts(), cookie)).status).toBe(403);
       expect((await call(path, { method: 'DELETE', cookie })).status).toBe(403);
     }
+  });
+});
+
+describe('public events recorded on site', () => {
+  const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+  const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+  const siteEvents = (id: string): string => `/api/v1/worksites/${id}/public-events`;
+  let supervisor = '';
+  const post = (body: unknown, cookie = supervisor, site = SITE) =>
+    call(siteEvents(site), { method: 'POST', cookie, body });
+  const page = async (cookie = supervisor) =>
+    json<{ enabled: boolean; decree: string | null; events: Record<string, unknown>[] }>(
+      await call(siteEvents(SITE), { cookie }),
+    );
+  const choose = async (publicSiteEvents: boolean): Promise<void> => {
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    expect((await put('/api/v1/company-choices', { ...current, publicSiteEvents })).status).toBe(
+      200,
+    );
+  };
+  const seen = (id: string, over: Record<string, unknown> = {}) => ({
+    id,
+    kind: 'oral-order',
+    occurredOn: '2026-01-05',
+    occurredAt: '10:00',
+    description: 'Extra drain (synthetic)',
+    effect: 'One day (synthetic)',
+    answerBy: null,
+    ...over,
+  });
+
+  beforeEach(async () => {
+    supervisor = await signIn(DEMO.supervisor);
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+  });
+
+  it('is refused until the company chose it and the project is public works', async () => {
+    const id = crypto.randomUUID();
+    await mark();
+    expect(await page()).toMatchObject({ enabled: false, decree: null, events: [] });
+    expect(await refusal(await post(seen(id)))).toEqual([409, null, 'switched-off']);
+    await choose(true);
+    expect((await call(CONTRACT, { method: 'DELETE', cookie: admin })).status).toBe(200);
+    expect(await page()).toMatchObject({ enabled: true, decree: null, events: [] });
+    expect(await refusal(await post(seen(id)))).toEqual([409, null, 'no-public-contract']);
+    expect((await mark()).status).toBe(200);
+    expect(await refusal(await post(seen(id, { occurredOn: '2999-01-01' })))).toEqual([
+      422,
+      'occurredOn',
+      'future',
+    ]);
+    expect(await events()).toEqual([]);
+  });
+
+  it('arrives once, reaches the office with its site, and stays the office’s to change', async () => {
+    await mark();
+    await choose(true);
+    const id = crypto.randomUUID();
+    // What the office sent is not the site's to say.
+    const first = await post(seen(id, { sentOn: '2026-01-06' }));
+    expect(first.status).toBe(201);
+    expect((await post(seen(id))).status).toBe(200);
+    expect(await events()).toEqual([
+      expect.objectContaining({
+        id,
+        version: 1,
+        sentOn: null,
+        worksiteId: SITE,
+        siteLabel: expect.any(String) as string,
+      }),
+    ]);
+    const own = crypto.randomUUID();
+    expect((await put(`/api/v1/public-events/${own}`, facts())).status).toBe(200);
+    const changed = facts({ version: 1, sentOn: '2026-01-06' });
+    expect((await put(`/api/v1/public-events/${id}`, changed)).status).toBe(200);
+    // A late repeat from the phone changes nothing the office wrote.
+    expect(await json(await post(seen(id)))).toMatchObject({
+      replayed: true,
+      event: { sentOn: '2026-01-06' },
+    });
+    expect(await refusal(await post(seen(own)))).toEqual([409, null, 'mutation-reused']);
+    // The site reads its own events, not what the office recorded.
+    const { events: shown } = await page();
+    expect(shown).toHaveLength(1);
+    expect(shown[0]).toEqual({
+      ...seen(id, { description: 'Move the manhole (synthetic)', effect: null }),
+      sentOn: '2026-01-06',
+      photos: [],
+    });
+    // Switched off, the site reads and adds nothing; a repeat is still confirmed.
+    await choose(false);
+    expect((await page()).events).toEqual([]);
+    expect((await post(seen(id))).status).toBe(200);
+    const audit = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM audit_events WHERE action = 'project.public-event-saved' AND metadata LIKE '%drain%'",
+    ).first<{ n: number }>();
+    expect(audit?.n).toBe(0);
+  });
+
+  it('is for the site’s supervisor and administrators only', async () => {
+    await mark();
+    await choose(true);
+    const worker = await signIn(DEMO.employee);
+    for (const [cookie, site, status] of [
+      [supervisor, YARD, 404],
+      [worker, SITE, 403],
+      [admin, SITE, 201],
+    ] as const)
+      expect((await post(seen(crypto.randomUUID()), cookie, site)).status).toBe(status);
+    expect((await call(siteEvents(SITE), { cookie: worker })).status).toBe(403);
+    expect((await call(siteEvents(YARD), { cookie: supervisor })).status).toBe(404);
+    expect((await call(siteEvents(SITE))).status).toBe(401);
   });
 });

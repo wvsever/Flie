@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8f4f1fef5343767309b4d048",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:13Z",
+  "completedAt": "2026-12-24T20:25:21Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    }
+  ],
+  "assigned": [
+    "lk-d68e318d-61a7-478f-8970-40b77e9f23e9",
+    "lk-df4bb09e-bd32-46f8-8c31-265923abc3db",
+    "lk-e272709e-41bc-41cc-92d5-a7d4b8ff6a8e",
+    "lk-e7248871-bd1f-4bc8-9d07-1ff05c5ff524",
+    "lk-f0c75c64-64e5-4c54-aa68-0aa3c558ec7f",
+    "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d",
+    "lk-f2b89e3e-a739-47f1-bbe6-43070cdbed6e",
+    "lk-f6089f0e-d079-4ac3-bbc8-7833b456f45e",
+    "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+    "lk-fc7b7505-bd2a-4539-b954-e315c56f8080"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d68e318d-61a7-478f-8970-40b77e9f23e9",
+      "inputSha256": "a74070919381edbca1bf84bd8c1f516985fdc7fca9d3728aac317a89c7826f2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4.1.11/2 sits in onderafdeling II 'Gemeenschappelijke bepalingen voor onderafdelingen III tot en met V, VII en VIII' of afdeling IV/1; its first paragraph makes those subsections yield to contrary contractual provisions. The record names neither the subsections (flat-rate compensations of arts. 4.1.11/3-4.1.11/5 and 4.1.11/7-4.1.11/7/1) nor the contractual derogation outside the limitations. The separate EUR 2,000,000 cap for disturbance damage in art. 4.1.11/1 (onderafdeling I) is a different rule (lk-9bbba7ec-f92c-456f-a8df-e8bdb6460144).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in actor/conditions that the cap and non-cumulation rule apply to compensation under onderafdelingen III-V, VII and VIII of afdeling IV/1 and that those subsections apply unless contractual provisions provide otherwise; note the cap amount is not among the indexed amounts.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa72138201df27a64d741adc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef313a77c9eba4eba35507b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05bd152b59ac465bac020be7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375cd6f67c1d59845623ff15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a74070919381edbca1bf84bd8c1f516985fdc7fca9d3728aac317a89c7826f2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company connected to a Flemish distribution network can be a network user claiming statutory compensation from the network operator.",
+        "blind": true
+      },
+      "notes": "Read art. 4.1.11/2 (version 1540833 from 2026-03-21, no future version archived) with arts. 4.1.11/1-4.1.11/7/1 and the table-of-contents headings; wording, cap, proportional reduction and personal-injury exclusion match."
+    },
+    {
+      "propositionId": "lk-df4bb09e-bd32-46f8-8c31-265923abc3db",
+      "inputSha256": "5c84fa232ddc10bdc1776584b28cda9fe1cbb30f0a067a7f728c51b1ca7531e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0446014140a71b8450e00f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b711e41ae1517a940d4c4f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae682ffec70ff4ff862bf4ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government implementing rules (Energiebesluit EPB requirements) not archived or not read; not needed to verify the decree wording"
+      ],
+      "attestation": {
+        "propositionSha256": "5c84fa232ddc10bdc1776584b28cda9fe1cbb30f0a067a7f728c51b1ca7531e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works on Flemish buildings subject to EPB requirements fall within this rule, including non-permit works carried out as part of the works.",
+        "blind": true
+      },
+      "notes": "Art. 11.1.1 version 1312295 (from 2017-03-30, no later or future version archived) §1 fourth paragraph matches; definition of EPB-eisen (art. 1.1.3, 48°) read. Detailed EPB requirements are in the Energiebesluit, outside this record."
+    },
+    {
+      "propositionId": "lk-e272709e-41bc-41cc-92d5-a7d4b8ff6a8e",
+      "inputSha256": "eaa59c2346db2ae641c0ef21b46df86a67898913b7a26f4732b120194b7a26e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-70668accfc93f68ba212726a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a93c19e2a925878ee5db97d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b9417b13c6cae4db403344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VNR technical regulations (rules for the reasoned refusal decision) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "eaa59c2346db2ae641c0ef21b46df86a67898913b7a26f4732b120194b7a26e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for an electricity connection or capacity increase in a Flemish congestion area may receive such a refusal and need the appeal period.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.17/15 version 1538214 (from 2026-02-01, onderafdeling V Flexibele aansluitingsovereenkomsten) read whole; two-month appeal to the Vlaamse Nutsregulator after notification of the refusal matches."
+    },
+    {
+      "propositionId": "lk-e7248871-bd1f-4bc8-9d07-1ff05c5ff524",
+      "inputSha256": "f72b08c8ea8e855b241864b479083a76a66b2569c30cae573bac1846ac8b58bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.3.1 §2 first paragraph (version 1540867 from 2026-03-21) provides that the Vlaamse Nutsregulator 'kan' impose the fines of arts. 13.3.2, 13.3.3, 13.3.4 or 13.3.6 only on a person who was put on notice in writing under §1 and was heard or duly summoned, and must avoid a manifest disproportion; §3 requires a reasoned registered letter and §5 payment within sixty days. The record presents the EUR 1,000 per day fine as imposed directly on every overrun without these procedural preconditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions citing art. 13.3.1 §§1-3 (prior written notice of default, hearing or due summons, proportionality, reasoned registered notification) and the sixty-day payment period of §5, with a quote from passage p-9d3fc8f968acf69ff3990a5d.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation refers to commencement '1 September 2026 for article 11.2/2.1', which is unrelated to art. 13.3.4 (version from 2026-03-21).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the unrelated article 11.2/2.1 reference.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-151e38afd70b887a2ec0ad18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ab17a2d359ba8d5e4db6b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d4d4f834712c3396b00b5e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d3fc8f968acf69ff3990a5d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government implementing rules fixing the reconnection deadlines (arts. 6.1.2 §3, 6.2.2 §3) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f72b08c8ea8e855b241864b479083a76a66b2569c30cae573bac1846ac8b58bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The fine targets network operators and heat or cold network operators, not construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 13.3.4 version 1540869 and art. 13.3.1-13.3.2 read; referenced deadlines are set by the Government under arts. 6.1.2 §3 and 6.2.2 §3."
+    },
+    {
+      "propositionId": "lk-f0c75c64-64e5-4c54-aa68-0aa3c558ec7f",
+      "inputSha256": "f46036b7864a5fc0511bd7b058ef92d7767e2100738a0219443c5cb99aa6b21c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc0111287a8ad2bdcb606fa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f46036b7864a5fc0511bd7b058ef92d7767e2100738a0219443c5cb99aa6b21c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to owners of pre-2013 renewable production installations seeking extension, not to construction activity as such.",
+        "blind": true
+      },
+      "notes": "Read the complete art. 7.1.1 version 1490020 (from 2023-12-17) from the archived JSON, not only the excerpt; §1/1 fee of EUR 4,000 before submission matches (\"re tributie\" is the archived spelling)."
+    },
+    {
+      "propositionId": "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d",
+      "inputSha256": "72a985f9a5d91bf705b88c4eab0347177aee94c526dd031f9c65dc7ec40223bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb745408580e498276a93947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af851b30e6a433aad9e3ebd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df1add3a1a9b777cbb0dce5d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "72a985f9a5d91bf705b88c4eab0347177aee94c526dd031f9c65dc7ec40223bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company fined by VEKA under the listed provisions (e.g. renewable-energy or renovation obligations) could use this procedure.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.4 version 1540874 (from 2026-03-21) read whole; 15-day request period, suspension, 30-day decision period with one 30-day extension and deemed grant match."
+    },
+    {
+      "propositionId": "lk-f2b89e3e-a739-47f1-bbe6-43070cdbed6e",
+      "inputSha256": "b148eeb43bc4a3a42238077b7fc2f12ef784365a31f7c5c21d5436d22a1b1966",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 13.2.1 of the Energy Decree states no penalty level. For facts from 1 September 2026, Criminal Code Book I art. 78 §1 requires reading the penalty as a level penalty and fixes the fine minimum and maximum at the amounts in the special law multiplied by 8 (EUR 8 to 4,000); for earlier facts the fine is increased by the surcharges of the Act of 5 March 1952 applicable at the time. The record gives only the nominal EUR 1-500 and one month to one year, so the stated quantity is not the applicable penalty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "criminal-code-book-1-introduction-act-2024-02-29 art. 78 (passage p-2c025f9cf55afa75c207eb8e)",
+          "proposedCorrection": "Add the art. 78 reading: from 1 September 2026 fine EUR 8 to 4,000 (x8) and the penalty read as a level penalty under art. 78 §1; flag that a maximum of one year imprisonment lies on the boundary of art. 78 §1, 7° (level 2) and 8° (level 1) and leave the level unresolved unless an authoritative source settles it; for earlier facts apply the surcharges of the 1952 Act; add a relationship to the art. 78 record if one exists.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Two distinct offences (obstructing investigations or information duties, and unlicensed supply) are combined; only the first concerns ordinary companies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Consider splitting the obstruction/information offence from the unlicensed-supply offence.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5eecf350562805ad30a86e1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a31b0952c59888273f8658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-872740d7eda3b54a70223c28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b148eeb43bc4a3a42238077b7fc2f12ef784365a31f7c5c21d5436d22a1b1966",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that obstructs a regulator or Government verification under the decree or withholds required information falls within 13.2.1, 1°.",
+        "blind": true
+      },
+      "notes": "Art. 13.2.1 version 1507411 (from 2025-01-01) read; Criminal Code Book I art. 78 (in force 1 September 2026) read in the archived consolidated introduction act."
+    },
+    {
+      "propositionId": "lk-f6089f0e-d079-4ac3-bbc8-7833b456f45e",
+      "inputSha256": "19892a4c5c4c17b6a78086b4e3cd4288210e2f3b342ebbf5ba89aab6e28c82bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11.1.9 §2 derogates from §1: in an agreement with a promoter-builder (and any Woningbouwwet agreement) the promoter-builder always remains the declarant unless three different conditions are met. This is only in the limitations, not in exceptions; it matters for construction companies. The §2 rule is stated separately in lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: §1 transfer does not govern promoter-builder or Woningbouwwet agreements, for which art. 11.1.9 §2 applies (see lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government implementing rules (form and content of the interim report) not archived or not read; not needed to verify the decree wording"
+      ],
+      "attestation": {
+        "propositionSha256": "19892a4c5c4c17b6a78086b4e3cd4288210e2f3b342ebbf5ba89aab6e28c82bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies selling buildings under construction or transferring permits in Flanders are directly concerned by the EPB declarant transfer.",
+        "blind": true
+      },
+      "notes": "Art. 11.1.9 version 1462758 (from 2023-04-01) read whole; four transfer conditions match; definition of aangifteplichtige (art. 1.1.3, 1/1°) read."
+    },
+    {
+      "propositionId": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+      "inputSha256": "fc6bd8bc4ea5726c24f1e42fe71d2d923a45d7e059e483742c3e11eb9132f056",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record joins the prohibition, its two permitted categories and the separate public-domain crossing consent and procedure rule of art. 4.7.1 §2 second and third paragraphs, which is also stated in lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f; the crossing paragraphs apply to any private distribution network and are not part of the exception itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Keep the prohibition and its two exceptions here and refer to the crossing-consent rule by relationship rather than restating it in conditions and exceptions.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06e98f08af011158dcbcd225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-676f6c7ad2801aa2cc389340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c4159b553688da0b29791b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3eaad15925407f74be605a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fc6bd8bc4ea5726c24f1e42fe71d2d923a45d7e059e483742c3e11eb9132f056",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or electrical-installation company that would build or operate a private distribution network (e.g. vehicle charging points) is covered; the record limits scope appropriately.",
+        "blind": true
+      },
+      "notes": "Art. 4.7.1 version 1540846 (from 2026-03-21) and arts. 4.7.2-4.7.4 read; definition of privedistributienet (art. 1.1.3) read; future version of art. 4.1.27 (date to be set) noted."
+    },
+    {
+      "propositionId": "lk-fc7b7505-bd2a-4539-b954-e315c56f8080",
+      "inputSha256": "d3d6feb6389471c614fb7b7ad39efa7fa715b8b2d6978e1c5b29e541ac251623",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93e90cd75056dca2b08e8a73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-586df201b46a69e8f3877521",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82238a1f5889e16df86db364",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Government support programme under art. 8.3.2 §1 not archived"],
+      "attestation": {
+        "propositionSha256": "d3d6feb6389471c614fb7b7ad39efa7fa715b8b2d6978e1c5b29e541ac251623",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to developers, manufacturers or distributors of energy-efficient technologies receiving reference-project support; a construction company is at most the first user.",
+        "blind": true
+      },
+      "notes": "Art. 8.3.2 version 1135936 (from 2011-01-01) read with arts. 8.3.1 and 8.3.3 and the definition of referentieproject (art. 1.1.3, 109°)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.6
+    }
+  ],
+  "notes": "Blind initial review against archived Codex JSON of the Energy Decree (origin/main a62467ad; records and source unchanged since base e035a736) and the archived Criminal Code Book I introduction act."
+}

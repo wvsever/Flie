@@ -33,6 +33,7 @@ describe('company choices', () => {
       workerVehiclePapers: false,
       workerEnergyPhoto: false,
       workerProductSheets: false,
+      workerServiceJobs: false,
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
@@ -85,6 +86,7 @@ describe('company choices', () => {
       renovationLoans: false,
       workerItems: false,
       officeMail: false,
+      letterMails: false,
       sickPaySize: null,
       sickPaySizeOn: null,
       sickPayOffice: null,
@@ -113,6 +115,10 @@ describe('company choices', () => {
       signRoundYears: 5,
       pumpingLog: false,
       signalChecklist: false,
+      signedPaperPhotos: false,
+      publicSiteEvents: false,
+      workerCatchUp: false,
+      weatherReturn: false,
       recoveryYearJuly: false,
     });
   });
@@ -135,19 +141,38 @@ describe('company choices', () => {
     ]);
   });
 
-  it('keeps the checklist and the April recovery year until chosen (ADRs 0167 and 0168)', () => {
-    const added = ['signalChecklist', 'recoveryYearJuly'];
+  it('keeps the checklist, events on site and the April recovery year until chosen (ADRs 0167 and 0168)', () => {
+    const added = [
+      'signalChecklist',
+      'publicSiteEvents',
+      'workerCatchUp',
+      'weatherReturn',
+      'recoveryYearJuly',
+    ];
     const older = Object.fromEntries(
       Object.entries(DEFAULT_CHOICES).filter(([field]) => !added.includes(field)),
     );
-    const on = { ...DEFAULT_CHOICES, signalChecklist: true, recoveryYearJuly: true };
+    const on = {
+      ...DEFAULT_CHOICES,
+      signalChecklist: true,
+      publicSiteEvents: true,
+      workerCatchUp: true,
+      weatherReturn: true,
+      recoveryYearJuly: true,
+    };
     expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
     for (const field of added)
       expect(readChoiceValues({ ...DEFAULT_CHOICES, [field]: 'yes' })).toEqual({
         ok: false,
         field,
       });
-    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['signalChecklist', 'recoveryYear']);
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual([
+      'signalChecklist',
+      'publicSiteEvents',
+      'workerCatchUp',
+      'weatherReturn',
+      'recoveryYear',
+    ]);
   });
 
   it('keeps the current diary tick list when a body leaves the choice out', () => {
