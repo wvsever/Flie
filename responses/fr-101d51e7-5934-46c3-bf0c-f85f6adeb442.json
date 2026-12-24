@@ -1,0 +1,489 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T19:15:34Z",
+  "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "requestCommit": "3552c7e86df3566752778c620b92be2028e5edbe",
+  "resourceUsage": {
+   "processCpuNanoseconds": 474486863,
+   "processPeakRssBytes": 887943168,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 474486612,
+   "waitedChildCpuNanoseconds": 4773000,
+   "waitedChildPeakRssBytes": 887943168
+  },
+  "runAttempt": "1",
+  "runId": "51650681979",
+  "startedAt": "2026-12-24T19:15:34Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-101d51e7-5934-46c3-bf0c-f85f6adeb442",
+ "requestSha256": "02a585058971a1c0abf2af9fb53e6d6ca343cb6ff9275d38c01f3661b0c15315",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3c42c44ab120b886852caaa4e467670efdbccd77cd1e1d724c56a7f1df132ad9",
+   "digestVersion": "2",
+   "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+   "mainCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+   "propositionDigests": {
+    "lk-2106ad91-8f4f-4b6e-8dc9-3c9d27f41c09": "394d1665ce134e542bed63f2dc86ce551623f5ca63293562ae354ab82cf6097e",
+    "lk-25d75bdd-73b2-418a-8874-401c155b92a2": "6183697afd3a291da82d5f32203d1a03af1110b7a7fccc3a6d6fca95da3dc9d8",
+    "lk-33d30d1c-1af4-4f11-8643-afda8253d24f": "9348ae0885c313aed7948b3be983cdff810571865e016022fa95b37ba5232f69",
+    "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8": "50d7e3ee2c3d7579b0e53eca0ba7058ae8dd3d0f09f60ad46d645a9119bcb20f",
+    "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd": "f6b932261e77eaed195725e1e48dd99d4d0ac7db9d0b103d27ac25c5478b9db6",
+    "lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659": "8966decc946a3ef7a0f7a489c37aa3abd5fa5ab855c70ce8df56a54455337ab6"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "87f4fddfe616a75c3f38472ae4d802c2ea73f91566fc0906a8d4f1ab9267ce2e",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "de8f47c29915bc47de79313b2abdf67289880da43b2836daebfad8b16f877cb6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest de8f47c29915; this record has 9348ae0885c3",
+      "propositionId": "lk-33d30d1c-1af4-4f11-8643-afda8253d24f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9348ae0885c313aed7948b3be983cdff810571865e016022fa95b37ba5232f69",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-be8dd1174233b80ad0bd0a5a",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0872781f185ddbad4e2107b9",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0872781f185ddbad4e2107b9",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c5c5255fe54fb54356153af5",
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-33d30d1c-1af4-4f11-8643-afda8253d24f",
+    "valid": true
+   },
+   {
+    "currentDigest": "41f9fa76b5af5dc00bf34295d96c9cf41246c48c7484a891aa4c2400f5995f63",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 41f9fa76b5af; this record has 50d7e3ee2c3d",
+      "propositionId": "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "50d7e3ee2c3d7579b0e53eca0ba7058ae8dd3d0f09f60ad46d645a9119bcb20f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c5c5255fe54fb54356153af5",
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-825b96195398292e33b87c4b",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+    "valid": true
+   },
+   {
+    "currentDigest": "69742a3234074c70603a452a518a396c5c73b134cd35db85cdaffbd5d0adc19c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 69742a323407; this record has f6b932261e77",
+      "propositionId": "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f6b932261e77eaed195725e1e48dd99d4d0ac7db9d0b103d27ac25c5478b9db6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c5c5255fe54fb54356153af5",
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-64908e6d6c793104815fdcca",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "394d1665ce134e542bed63f2dc86ce551623f5ca63293562ae354ab82cf6097e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-be8dd1174233b80ad0bd0a5a",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c5c5255fe54fb54356153af5",
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2106ad91-8f4f-4b6e-8dc9-3c9d27f41c09",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "6183697afd3a291da82d5f32203d1a03af1110b7a7fccc3a6d6fca95da3dc9d8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0872781f185ddbad4e2107b9",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0872781f185ddbad4e2107b9",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c5c5255fe54fb54356153af5",
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-25d75bdd-73b2-418a-8874-401c155b92a2",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "8966decc946a3ef7a0f7a489c37aa3abd5fa5ab855c70ce8df56a54455337ab6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9ea844d37269a374b97995ea",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c5c5255fe54fb54356153af5",
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
