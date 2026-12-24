@@ -1,0 +1,1829 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f3471b67bacacd4cbcae5bf3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-imp1298"
+  },
+  "baseCommit": "10b017d832a76659ba2da8d1c73594508432939d",
+  "startedAt": "2026-12-23T17:04:00Z",
+  "completedAt": "2026-12-23T23:03:01Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    }
+  ],
+  "assigned": [
+    "lk-28fa8957-012d-4d6f-8e85-db22ca80d695",
+    "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+    "lk-346b55f3-7e10-4449-9834-6ef55c25bb11",
+    "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+    "lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9",
+    "lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f",
+    "lk-64b49540-c033-409d-b884-0088894ec8db",
+    "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+    "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+    "lk-a91cd289-a844-4cfb-85a8-39cdb55c2160",
+    "lk-af0a5504-9bc5-43a8-88ae-70646327bd19",
+    "lk-b0c17535-4ae3-4f21-a207-8af17a459cd6",
+    "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+    "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+    "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf",
+    "lk-e45f43dc-080a-4a46-acfc-40f416723c85",
+    "lk-f1ac4a9e-1955-4501-b2cd-4af16779f706",
+    "lk-f2b2085d-ecde-4e66-bf19-d4a97bd4a8ee",
+    "lk-f39acfe4-2022-43de-8c38-4e8d897dccae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-28fa8957-012d-4d6f-8e85-db22ca80d695",
+      "inputSha256": "7c6cee211bf7d46089cf68c3424e4ec8d5444312c55c2fa421db3e962998cb21",
+      "outputSha256": "df9ff836ed8961bc11ec51acf9bef8bc1b24a97f78220b117754774cc3ff349a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299a f1] The 15-year age rule is stated for all energy premiums. Art. 23 (new art. 6.4.1/6, § 2) limits it to the premiums of arts. 6.4.1/1 and 6.4.1/5; the premiums of arts. 6.4.1/1/1, 6.4.1/1/2 and 6.4.1/5/1 have the other condition (grid connection before 2014 or a permit older than five years). The single-desk duty is likewise limited to arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1, and the rebuild exclusion to arts. 6.4.1/1, 6.4.1/1/4 and 6.4.1/5.",
+          "proposedCorrection": "Name the articles in the title, action and conditions, and extend the quotations to include them.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action and conditions name the articles to which the single desk, the 15-year rule and the grid-connection rule apply.",
+          "resolutionEvidence": ["p-4acd3ff82dcc79a686f5f91f", "p-3f251584f34cf0615c8f2f3f"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[claude-20261223-fr1299a f2] That this is the 2022 wording, with a changed age rule since, stands only in the limitations.",
+          "proposedCorrection": "State the version period in timing.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing states that this is the 2022 wording and that a later version has another age rule.",
+          "resolutionEvidence": ["p-4acd3ff82dcc79a686f5f91f", "p-3f251584f34cf0615c8f2f3f"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[claude-20261223-fr1299a f3] e2 stops inside 'Financiën'.",
+          "proposedCorrection": "Extend the quotation.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The quotation runs to the end of the phrase.",
+          "resolutionEvidence": ["p-4acd3ff82dcc79a686f5f91f", "p-3f251584f34cf0615c8f2f3f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+      "inputSha256": "d6044ea681cd357cd726fd61d40b79808968488ddf790e2b3eab3e4a29870eb5",
+      "outputSha256": "bff70a22e43fc496e65775ab2f0f2f58c495cfd2c5ffb85ab2488986d282b1d4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "[claude-20261223-fr1299b f1] Art. 28 has a separate rule for facts that carry only a criminal fine: half the maximum (point 1°), and half the minimum where only a fine is set or can be imposed (point 2°), plus surcharges. The record leaves this out and says that the maximum is never below the criminal maximum fine. For a fine-only offence that gives twice the correct maximum.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the fine-only rule for both the maximum and the minimum with quotations and correct the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The rule for offences that carry only a fine (half of the maximum and minimum) is stated with quotations and the title is corrected.",
+          "resolutionEvidence": ["p-0684d32fe3afaa69f10edd69", "p-e6c5e12176069f9491049034"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299b f2] Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope rule of art. 3 is now a condition of each current record, with a quotation.",
+          "resolutionEvidence": ["p-0684d32fe3afaa69f10edd69", "p-e6c5e12176069f9491049034"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[claude-20261223-fr1299a f1] The rule for offences that carry only a criminal fine is missing. For those, art. 28 sets the maximum and minimum administrative fine at half of the criminal maximum and minimum, plus surcharges. The title's 'at least the criminal fine' is wrong for them.",
+          "proposedCorrection": "State both calculation rules with their quotations and correct the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both calculation rules are stated with quotations and the title is corrected.",
+          "resolutionEvidence": ["p-0684d32fe3afaa69f10edd69", "p-e6c5e12176069f9491049034"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f2] Art. 69 of the Criminal Code and aggravating circumstances, which affect the calculation, are not mentioned.",
+          "proposedCorrection": "Mention them or state them as not covered.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 69 of the Criminal Code and aggravating circumstances are stated as conditions.",
+          "resolutionEvidence": ["p-0684d32fe3afaa69f10edd69", "p-e6c5e12176069f9491049034"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6c5e12176069f9491049034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-346b55f3-7e10-4449-9834-6ef55c25bb11",
+      "inputSha256": "0d3482d7d93e985b27fbef1e1b98de7c1b58232c07b87d88482b291549b10839",
+      "outputSha256": "da5cb166b3a7d628d7042e77c5424f7404cfb396d21fa666d1022574f911ac6f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-fr1299b f1] The record joins three rules with different actors, triggers and penalties: obstructing supervision (art. 104, first paragraph), breaching confidentiality (art. 103) and disregarding a general security decision (art. 104, third paragraph), each in two versions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record per offence.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Arts. 103 and 104 hold separate rules with their own persons, triggers and penalties. Successors: lk-6142f52c-9acf-487e-9a35-3f3a34b086ee (breach of confidentiality (art. 103)); lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18 (obstructing supervision (art. 104, first paragraph)); lk-c615dc04-f69a-4b37-bee7-8ee3d2a69988 (disregarding a general security decision (art. 104, third paragraph)).",
+          "resolutionEvidence": [
+            "p-125400aaff108ac588310d42",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-bec001bd0351034ff2d3ed40",
+            "p-fa7723ef1ea9db8565432c76",
+            "p-1417ddfc7bfa27768abb48a8",
+            "p-85fe6779ec4eab71a7ce8efb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-fr1299b f2] Art. 103 punishes only a deliberate breach ('bewust wordt genegeerd') and lets fining authorities share information with the public prosecutor, the minister and other fining authorities. Neither the intent nor this exception is stated.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the intent requirement and the exception.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The successor on art. 103 (lk-6142f52c) states the deliberate breach and the exception for sharing information.",
+          "resolutionEvidence": [
+            "p-125400aaff108ac588310d42",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-bec001bd0351034ff2d3ed40",
+            "p-fa7723ef1ea9db8565432c76",
+            "p-1417ddfc7bfa27768abb48a8",
+            "p-85fe6779ec4eab71a7ce8efb"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/1/text",
+          "explanation": "[claude-20261223-fr1299b f3] The date for art. 103 rests on art. 85 of the decree of 5 June 2026 (footnote in p-bec001bd), but e7 quotes the footnote on art. 86, which concerns art. 104.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote the art. 85 footnote.",
+          "resolutionNote": "The successor on art. 103 quotes the footnote on art. 85.",
+          "resolutionEvidence": [
+            "p-125400aaff108ac588310d42",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-bec001bd0351034ff2d3ed40",
+            "p-fa7723ef1ea9db8565432c76",
+            "p-1417ddfc7bfa27768abb48a8",
+            "p-85fe6779ec4eab71a7ce8efb"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299b f4] Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope rule of art. 3 is now a condition of each current record, with a quotation.",
+          "resolutionEvidence": [
+            "p-125400aaff108ac588310d42",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-bec001bd0351034ff2d3ed40",
+            "p-fa7723ef1ea9db8565432c76",
+            "p-1417ddfc7bfa27768abb48a8",
+            "p-85fe6779ec4eab71a7ce8efb"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f1] Two offences with different actors are joined: breach of confidentiality by persons who obtained information (art. 103) and obstruction by anyone, with the general security decision (art. 104). The decree of 5 June 2026 amends them separately in arts. 85 and 86.",
+          "proposedCorrection": "Make one record for each offence.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Arts. 103 and 104 hold separate rules with their own persons, triggers and penalties. Successors: lk-6142f52c-9acf-487e-9a35-3f3a34b086ee (breach of confidentiality (art. 103)); lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18 (obstructing supervision (art. 104, first paragraph)); lk-c615dc04-f69a-4b37-bee7-8ee3d2a69988 (disregarding a general security decision (art. 104, third paragraph)).",
+          "resolutionEvidence": [
+            "p-125400aaff108ac588310d42",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-bec001bd0351034ff2d3ed40",
+            "p-fa7723ef1ea9db8565432c76",
+            "p-1417ddfc7bfa27768abb48a8",
+            "p-85fe6779ec4eab71a7ce8efb"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f2] Breach of confidentiality is punishable only when the duty is knowingly disregarded ('bewust wordt genegeerd'). The record states no such condition.",
+          "proposedCorrection": "Add the element of knowledge as a condition with its quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The successor on art. 103 (lk-6142f52c) has the deliberate breach as a condition with its quotation.",
+          "resolutionEvidence": [
+            "p-125400aaff108ac588310d42",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-bec001bd0351034ff2d3ed40",
+            "p-fa7723ef1ea9db8565432c76",
+            "p-1417ddfc7bfa27768abb48a8",
+            "p-85fe6779ec4eab71a7ce8efb"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-fr1299a f3] The exception for sharing information with fining authorities is omitted.",
+          "proposedCorrection": "Add it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception is stated in lk-6142f52c.",
+          "resolutionEvidence": [
+            "p-125400aaff108ac588310d42",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-bec001bd0351034ff2d3ed40",
+            "p-fa7723ef1ea9db8565432c76",
+            "p-1417ddfc7bfa27768abb48a8",
+            "p-85fe6779ec4eab71a7ce8efb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-125400aaff108ac588310d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec001bd0351034ff2d3ed40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7723ef1ea9db8565432c76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1417ddfc7bfa27768abb48a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85fe6779ec4eab71a7ce8efb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change.",
+      "successorIds": [
+        "lk-6142f52c-9acf-487e-9a35-3f3a34b086ee",
+        "lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18",
+        "lk-c615dc04-f69a-4b37-bee7-8ee3d2a69988"
+      ]
+    },
+    {
+      "propositionId": "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+      "inputSha256": "973632056fb7172f2f094f535ab8ec7ccc0c5aee7f8584a49ff2d0e7d53abe5b",
+      "outputSha256": "3e3f28288eed3163e04454b8d8b43a8b3ded844690310d4965177887015a39ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[claude-20261223-fr1299a f1] The record says that no rate is set under art. 6.4.1/1 for later applications, and its last limitation says that in the range only art. 6.4.1/1/1 and payment requests under art. 6.4.1/1/4 remain open. Art. 6.4.1/2, § 2 (p-2a6a4f4d9a382749bbaf7847, 1°) applies the premiums of art. 6.4.1/1, § 2 to applications filed from 1 March 2026 for the common parts of residential buildings, with no end date. The sister record lk-8048817a states this.",
+          "proposedCorrection": "Add this route with its quotation and correct the limitation that calls the range closed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The route for common parts of residential buildings (art. 6.4.1/2, § 2) is stated with its quotation and the limitation is corrected.",
+          "resolutionEvidence": ["p-2a6a4f4d9a382749bbaf7847", "p-4392e24cce9dc9abb9732827"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[claude-20261223-fr1299a f2] For energy certificates of 2019 or 2020 the five-year period of art. 6.4.1/1/4 starts on 1 January 2021; this is not stated.",
+          "proposedCorrection": "Add it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The start of the period on 1 January 2021 for certificates of 2019 or 2020 is stated.",
+          "resolutionEvidence": ["p-2a6a4f4d9a382749bbaf7847", "p-4392e24cce9dc9abb9732827"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-813471889569088b03547deb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09cbbac20817ce33b3c1fb25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3519dac65fe6aacaac2e171b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9",
+      "inputSha256": "09727540e2f8f6dccc8025743c781b52e8594578db7eb3ab762061e390bad026",
+      "outputSha256": "d47ea6467431a3396d156eef7898c01947437f224b0524b5a7a174d68c2ea8b4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-fr1299b f1] The record joins three separately amendable rules: lifting or changing an administrative restoration measure (art. 51), the bar on a second measure for the same damage (art. 59 § 2) and the court's duty to set compatible measures for private damage (art. 59 § 1). They have different actors and triggers.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into three records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Arts. 51, 59 § 1 and 59 § 2 hold separate rules with their own actors and triggers. Successors: lk-19c45514-4f95-44f9-9623-12566348beed (lifting or changing an administrative restoration measure (art. 51)); lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12 (no new measure for the same public damage (art. 59 § 2)); lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0 (claims for private damage (art. 59 § 1)).",
+          "resolutionEvidence": [
+            "p-cdbf79913782c39f7e1094a7",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-a16c32852eed0d0c7bb4d2af",
+            "p-f4c9967f12bc5cbefc9dedc0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "[claude-20261223-fr1299b f2] Art. 59 § 1 adds that a return to the reference state is always deemed compatible with public restoration. The record leaves this out.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add it.",
+          "resolutionNote": "The successor on art. 59 § 1 (lk-7cc670dd) states this as an exception.",
+          "resolutionEvidence": [
+            "p-cdbf79913782c39f7e1094a7",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-a16c32852eed0d0c7bb4d2af",
+            "p-f4c9967f12bc5cbefc9dedc0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299b f3] Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope rule of art. 3 is now a condition of each current record, with a quotation.",
+          "resolutionEvidence": [
+            "p-cdbf79913782c39f7e1094a7",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-a16c32852eed0d0c7bb4d2af",
+            "p-f4c9967f12bc5cbefc9dedc0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cdbf79913782c39f7e1094a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a16c32852eed0d0c7bb4d2af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d75e7f12248c0f907b02a19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c9967f12bc5cbefc9dedc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change.",
+      "successorIds": [
+        "lk-19c45514-4f95-44f9-9623-12566348beed",
+        "lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12",
+        "lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0"
+      ]
+    },
+    {
+      "propositionId": "lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f",
+      "inputSha256": "56d10c7227cc623994fa152a90363f38f47c5da200dc429012857b513bf8fd72",
+      "outputSha256": "c6c8b73432af7dec6e1085e6ad026c25b0a829555aff8cec47ff5c5809664b3f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-fr1299b f1] The record joins the transcription duty for summonses, notifications and settlements (art. 85 § 1) with the notary's duty to record final measures in a separate deed on a transfer (art. 85 § 4). Actor, trigger and consequence differ.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into two records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 85 § 1 (transcription) and § 4 (separate deed on a transfer) have different actors, triggers and consequences. Successors: lk-db838fb0-2e22-4568-9299-9f87b45c3612 (transcription in the mortgage register (art. 85 § 1)); lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37 (the notary's separate deed on a transfer (art. 85 § 4)).",
+          "resolutionEvidence": [
+            "p-4afd6041582b60248bdea64e",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-f744e31c03d8860b622c3226"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[claude-20261223-fr1299b f2] The exception for documents in the measures register covers only the transcription. The notary's separate deed stays compulsory until the certificate of cancellation is in the register (art. 85 § 5).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say so.",
+          "resolutionNote": "Both successors say that the notary's separate deed stays required (§ 5).",
+          "resolutionEvidence": [
+            "p-4afd6041582b60248bdea64e",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-f744e31c03d8860b622c3226"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299b f3] Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope rule of art. 3 is now a condition of each current record, with a quotation.",
+          "resolutionEvidence": [
+            "p-4afd6041582b60248bdea64e",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-f744e31c03d8860b622c3226"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f1] Transcription and the notary's deed are two duties in one record.",
+          "proposedCorrection": "Consider separate records.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 85 § 1 (transcription) and § 4 (separate deed on a transfer) have different actors, triggers and consequences. Successors: lk-db838fb0-2e22-4568-9299-9f87b45c3612 (transcription in the mortgage register (art. 85 § 1)); lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37 (the notary's separate deed on a transfer (art. 85 § 4)).",
+          "resolutionEvidence": [
+            "p-4afd6041582b60248bdea64e",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-f744e31c03d8860b622c3226"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-fr1299a f2] The notary's separate deed remains due even without a transcription (§ 5); this is not clear.",
+          "proposedCorrection": "State it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors say that the notary's separate deed stays required (§ 5).",
+          "resolutionEvidence": [
+            "p-4afd6041582b60248bdea64e",
+            "p-0684d32fe3afaa69f10edd69",
+            "p-f744e31c03d8860b622c3226"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4afd6041582b60248bdea64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f744e31c03d8860b622c3226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change.",
+      "successorIds": [
+        "lk-db838fb0-2e22-4568-9299-9f87b45c3612",
+        "lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37"
+      ]
+    },
+    {
+      "propositionId": "lk-64b49540-c033-409d-b884-0088894ec8db",
+      "inputSha256": "cba22c78a6b61ef1f95a2702c5826c5e0c4d8e5ed5fe488a5d30608239ebd59b",
+      "outputSha256": "2815cb1e760968ae88fd03332c7c624ea32176e1354293d8e6394b562bb5d87e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[claude-20261223-fr1299b f2] Point 4.6.3.3.2 belongs to the special provisions for pellet silos (point 4.6.3.3); the title speaks of any fuel storage room.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name pellet silos in the title.",
+          "resolutionNote": "The title and actor now name pellet silos.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+      "inputSha256": "e6edce88380681c653641a232ad996558c34de9146d3dd7af7d0ed2c949f9579",
+      "outputSha256": "5ea52ec425af4d3566457301e4ee19074d2f1924857b55d7b228e2376ada9404",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is neither quoted nor stated. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-2b875e301a928e0600cc0a97",
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": [
+            "p-2b875e301a928e0600cc0a97",
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. It is neither quoted nor stated as a condition, so the record reads as a rule for every such room, including one in an industrial building under annex 6. Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record does not say so either.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope and the art. 1 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-2b875e301a928e0600cc0a97",
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-fr1299b f2] Point 4.5.2.1 also fixes where the solenoid valve stands (in the boiler room where the gas supply enters, or in open air). That is only mentioned as something to verify.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Link lk-af0a5504-9bc5-43a8-88ae-70646327bd19 or state the location.",
+          "resolutionNote": "The action now states where the solenoid valve stands.",
+          "resolutionEvidence": [
+            "p-2b875e301a928e0600cc0a97",
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+      "inputSha256": "42b9a0edbc691daad8bbef61853219e218e93eb96157ec6942d2265e8eba90fc",
+      "outputSha256": "cb6491f679e0c942ab6f2890628df776e32e6a8d76e21c51c344173d96ea3985",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-a91cd289-a844-4cfb-85a8-39cdb55c2160",
+      "inputSha256": "d1381ee4ec09367fbea1e536d15abe639965cec465e604a9ccc67209598789db",
+      "outputSha256": "b6498fca76580a0d0ff190a994847e6ae4694118865d3c4723c16af2aa7b08b5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[claude-20261223-fr1299a f1] The remark about wrongly decoded characters is out of date; the quotation now reads 'geïnstalleerd'.",
+          "proposedCorrection": "Remove the remark.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The outdated remark was removed.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f2] Art. 1 (new buildings and extensions) and the start on 1 July 2022 are not stated.",
+          "proposedCorrection": "Add both.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299b f1] Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record names the annexes but not this limit. Its exception only covers appliances or equipment installed before 1 July 2022, so it wrongly suggests that a pre-1995 or pre-1998 building is covered for later installations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 1 scope with quotations and the 1 July 2022 insertion of chapter 4 (art. 52 of the royal decree of 20 May 2022).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[claude-20261223-fr1299b f2] The limitation still says that the evidence reproduces the indexed extraction and gives the original spelling separately. After the repair the quotation itself has the correct spelling.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove the outdated note.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The outdated remark was removed.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-af0a5504-9bc5-43a8-88ae-70646327bd19",
+      "inputSha256": "71793498597112cf7a19421a32fb794eff085fde268833af62de26cad874e73a",
+      "outputSha256": "af3d48e9ba72abe0e7f9fbd0577a2488ea8cf1709ecd5ef16878d3679c143dbb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record does not say so either.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope and the art. 1 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[claude-20261223-fr1299b f2] The text names no designer or installer as duty-holder.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that no duty-holder is named.",
+          "resolutionNote": "The actor now says that the text names no duty-holder.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-b0c17535-4ae3-4f21-a207-8af17a459cd6",
+      "inputSha256": "b0ad0b3d8c0069b07e2432da05a7189e6e1705331f686e8bb50cea691857e371",
+      "outputSha256": "2cae5b7fc7b9adaa1282516bcfae4673e87e6bd53294e605ebbd9691c4cf723c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299a f1] The point 4.2 scope is stated, but not art. 1 and the start on 1 July 2022.",
+          "proposedCorrection": "Add both.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] Each statement cites all twelve quotations.",
+          "proposedCorrection": "Link each statement to its own quotations.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299b f1] Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record names the annexes but not this limit. Its exception only covers appliances or equipment installed before 1 July 2022, so it wrongly suggests that a pre-1995 or pre-1998 building is covered for later installations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 1 scope with quotations and the 1 July 2022 insertion of chapter 4 (art. 52 of the royal decree of 20 May 2022).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+      "inputSha256": "e6e1ea60753807c736e3043796d3c0615b32aa5cf55c7a86f693a8fee4465bfe",
+      "outputSha256": "15e9f04a44861f98d717d4b2eed0999621d0ff3a2d74b794f64044e3d945c353",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is neither quoted nor stated. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": [
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[claude-20261223-fr1299a f3] A remark about the accents in 'één' describes the text before the quotations were repaired.",
+          "proposedCorrection": "Remove the remark.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The outdated remark was removed.",
+          "resolutionEvidence": [
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. It is neither quoted nor stated as a condition, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[claude-20261223-fr1299b f2] The note that the extraction replaces the accents of 'één' is outdated: the quotation now has the correct spelling.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove the note.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The outdated remark was removed.",
+          "resolutionEvidence": [
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+      "inputSha256": "54cb80e231e2762b312e436a780aa2dbf698730718a5a7717b6e9acd47d83926",
+      "outputSha256": "2e97f429d68cf7e881b554ed6ee65fee3db100aada44c4f9ca9a7ab68f90185f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf",
+      "inputSha256": "ba2cdfa22ed3683544edb439894f71f478b0dcaaa2436bc79720ffce2b92af8a",
+      "outputSha256": "bb417780f38376a9733d646659c42cc4385b02fc033cc79b932d976963a56e3c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[claude-20261223-fr1299b f2] The text names no designer or installer as duty-holder; the record does not mark this as an inference.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that no duty-holder is named.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The actor now says that the text names no duty-holder.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-e45f43dc-080a-4a46-acfc-40f416723c85",
+      "inputSha256": "1aabf7fe50aa3cae834e63d9b6451334a528d71e78b285e29021a26148fe4d2b",
+      "outputSha256": "fc5250b63088ba9be07b23e5c1f107013a5a5aa8278860e8c07d9d76f4541a0f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-f1ac4a9e-1955-4501-b2cd-4af16779f706",
+      "inputSha256": "09c566146d55296adbe1c2ca1f7b57560b73b6a7d206926b8a6fe510026043df",
+      "outputSha256": "b36f5a9e5f9b050db9410b51160ed02e8da693970bfecf478b7cb87bbd00eadc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "[claude-20261223-fr1299b f1] 'Covered heating departments' does not say which ones: point 4.2 limits chapter 4 to point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record does not state this limit, and its exception, which only covers equipment installed before 1 July 2022, wrongly suggests that such buildings are covered for later equipment.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the annexes and add the art. 1 scope with quotations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-f2b2085d-ecde-4e66-bf19-d4a97bd4a8ee",
+      "inputSha256": "d171eb8ae4444dba1183aba2df8b99d4fd386348cee2f5fd46a704d677c236d2",
+      "outputSha256": "7c1296d88182b3054a9635bba01524ce88072529f554282dfa39cc92f0a8e162",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[claude-20261223-fr1299a f1] Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[claude-20261223-fr1299a f2] The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each claim now cites only the quotations that support it.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[claude-20261223-fr1299b f2] The text names no designer or installer as duty-holder; the record does not mark this as an inference.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that no duty-holder is named.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The actor now says that the text names no duty-holder.",
+          "resolutionEvidence": ["p-cf0feb19503e93013f112731", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-f39acfe4-2022-43de-8c38-4e8d897dccae",
+      "inputSha256": "0d54ee9691f505ed244ad4335619309039da19839d9b663a6762f1f7a94e21cb",
+      "outputSha256": "8113f1d975d8259bd167236c5e3d5dc8109e747a9a7e4bc54a9cc51ebe649c60",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[claude-20261223-fr1299a f1] The point 4.2 scope stands only in a limitation without a quotation, and the start on 1 July 2022 is not stated.",
+          "proposedCorrection": "Quote point 4.2 and state both as condition and timing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-20261223-fr1299b f1] The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. It is neither quoted nor stated as a condition, so the record reads as a rule for every such room, including one in an industrial building under annex 6. Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record does not say so either.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the point 4.2 scope and the art. 1 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The scope of chapter 4 of annex 7 (point 4.2), the limits of art. 1 and the start on 1 July 2022 are stated as conditions and timing, each with its own quotation. Point 5.1.2.2 is archived only as an image, so its content stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "[claude-20261223-fr1299b f2] The text says 'de verwarming van het gebouw en de productie van warm water' (and); the record says 'or' without marking the reading.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote the wording or mark the alternative reading as an interpretation.",
+          "resolutionNote": "The condition quotes the wording with 'en' and marks the reading for only one of the two uses as an interpretation.",
+          "resolutionEvidence": [
+            "p-3263ada213a4e01118f846d1",
+            "p-cf0feb19503e93013f112731",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-334b3fae-7635-467a-83ae-483adc5ab517; fr-629b385c-a616-4ffb-96a5-725be411d8b5"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-334b3fae-7635-467a-83ae-483adc5ab517; fr-629b385c-a616-4ffb-96a5-725be411d8b5"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-216749cb-df06-4776-b74f-3a16e3fff95f; fr-117c5f15-1191-4157-a7c7-141adbe8997c"
+    }
+  ],
+  "notes": "Corrections after the independent final reviews of the repaired quotations (PRs 1298 and 1299). This session wrote these revisions and new records and may not review them."
+}
