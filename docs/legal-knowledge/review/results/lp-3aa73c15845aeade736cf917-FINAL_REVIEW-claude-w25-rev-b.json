@@ -1,0 +1,826 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3aa73c15845aeade736cf917",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+  "startedAt": "2026-12-24T15:10:19Z",
+  "completedAt": "2026-12-24T15:16:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d"
+    }
+  ],
+  "assigned": [
+    "lk-24d45954-c25a-43be-bd55-89469102e827",
+    "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+    "lk-3e4e9036-e2c9-4c4c-b0e7-c09a2a156fc3",
+    "lk-4f827445-cfa9-46ce-909d-e12d940fecfd",
+    "lk-79adeec6-10f4-49f1-a575-19782ab48daa",
+    "lk-b5cdabd4-75a3-4ff2-94ce-05bf964227f4",
+    "lk-bd3fb364-fd9b-4d29-a2b1-b7217177db14",
+    "lk-de1412bd-0bdf-41b9-88a5-440a164eca17",
+    "lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-24d45954-c25a-43be-bd55-89469102e827",
+      "inputSha256": "98a077b1fb3cd8e50e31efe409f62bfb34ba2272e5124a8bbdf3a97b3ebb89bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-101938e5380559684cc1b6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c2b1df27bd60b447f7e0c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e01ee4c578d8e5093daab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921ddff437c66a860408721f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b68ae136d49e81b7e0adc18e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-798cfc84194fa35e36c7186f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26a90002650e434b19cfd856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-132dce364635ab5234b5d65d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "98a077b1fb3cd8e50e31efe409f62bfb34ba2272e5124a8bbdf3a97b3ebb89bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "IV.k interruption sentence quoted correctly; R.T. Gaz art. 20, §§ 3-4 and art. 131 verified in the archived Wallex text; the UNKNOWN on whether mere inaccessibility suffices is justified by ORES section II (limitative R.T. Gaz cases) and is preserved. Other R.T. Gaz interruption bases (art. 100, § 5; planned interruptions) do not concern inaccessibility."
+    },
+    {
+      "propositionId": "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+      "inputSha256": "017f438f535d2f4af688013676a66db3ec76a85e03fac40f2ca04823bd71b153",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: the obligation stated (a change in or to the room housing the connection that affects its accessibility or visibility only in consultation with the GRD; surveillance must always remain possible) is word for word R.T. Gaz art. 105, already stated as binding law for every Walloon gas connection, whatever its capacity, in the ACTIVE record lk-1e2de4d7. The ORES IV.k sentence adds no condition, actor, exception or consequence: the record itself says IV.k repeats the rule word for word. Keeping both states one rule twice for ORES connections below 250 m³(n)/h.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Merge into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 (keep that record): add to it, as it already does for the 2015 ≥250 m³(n)/h regulation, a condition that the 2014 connection regulation below 250 m³(n)/h (IV.k) repeats both sentences as a contract term, with the ORES quote and the section II subordination clause as evidence; then mark lk-3878be20 as merged (MERGED_FROM/MERGED_INTO edges) so that it is no longer active.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f4a23340793d413e2bf6c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-020ddd37f2ca2a286248df8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef29745394a5365abdde89c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f983fcf71024e6b5c5808a67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0": "ee94de64f748f9c9f566ea191e5d4bd3e44b6d8c4977011bf509f39685b4a308"
+      },
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "017f438f535d2f4af688013676a66db3ec76a85e03fac40f2ca04823bd71b153",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "Quotes verified against ORES IV.k and R.T. Gaz art. 105; the content is correct but duplicates lk-1e2de4d7."
+    },
+    {
+      "propositionId": "lk-3e4e9036-e2c9-4c4c-b0e7-c09a2a156fc3",
+      "inputSha256": "605a2e6303aeff9889ea033a481011996a2c54680618b39732e672d27ce13eee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48d5d9316f031b5fc9717540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "605a2e6303aeff9889ea033a481011996a2c54680618b39732e672d27ce13eee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "IV.k consultation sentence and cost sentence verified (they span two passages). Distinct from R.T. Gaz art. 57, § 1 (lk-49b550b4, lk-ca24060f): IV.k requires following the GRD's advice for works in the immediate vicinity of the pipes and adds the cost rule; the record states the relation correctly in its limitations."
+    },
+    {
+      "propositionId": "lk-4f827445-cfa9-46ce-909d-e12d940fecfd",
+      "inputSha256": "a774abaf007ff9fcb16a23ec8718a3653c39fb1eb205c04a1c17a0d4c43ea92f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44412462777644604ebd23b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-423f15af7c1bf536cb4432be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a774abaf007ff9fcb16a23ec8718a3653c39fb1eb205c04a1c17a0d4c43ea92f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz art. 61, § 1 and ORES III.c.5 verified; binding core and operator additions (owner as obligor, GRD's suitability judgment, pressure-reducing installations, free of charge where only that building is served) are correctly distinguished. No other active record states art. 61, § 1 as its rule (lk-0ca82e02 and lk-96a8df1d only refer to it)."
+    },
+    {
+      "propositionId": "lk-79adeec6-10f4-49f1-a575-19782ab48daa",
+      "inputSha256": "9858fb2269c2d895d83a266e6eafd1ad9164e4246119c269be0d47dcb372866f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48d5d9316f031b5fc9717540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-404809cd50f6aa86f21300a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-becc2f06f23ac5612d6ba6b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6ac840b312bb23950c12b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c2b1df27bd60b447f7e0c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e01ee4c578d8e5093daab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921ddff437c66a860408721f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-745c08a6-6658-4489-bc10-6a69d60a40ef": "20c3cc6d422e74b701a05dcb2c86eef5b2d3d5563c2ddfb120add6af4d2a5997"
+      },
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9858fb2269c2d895d83a266e6eafd1ad9164e4246119c269be0d47dcb372866f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz art. 17, § 2 and art. 20, § 3 and ORES IV.k verified; the ORES extension and cost recovery are stated as operator terms and the overlap with lk-745c08a6 (art. 17, § 2 with the ≥250 m³(n)/h regulation) is handled by DEPENDS_ON; this record adds the below-250 contract regime and art. 20, § 3, so it is not a duplicate. Dependency digest checked at the current main."
+    },
+    {
+      "propositionId": "lk-b5cdabd4-75a3-4ff2-94ce-05bf964227f4",
+      "inputSha256": "204bd5634b2d365426e9e146d7af1dc1f3c7925281dd0c2337c3ec13799095bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "204bd5634b2d365426e9e146d7af1dc1f3c7925281dd0c2337c3ec13799095bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "IX.a renewal sentence verified; the R.T. Gaz has no renewal-cost rule. Low construction relevance; tariff authority after 2008 remains unknown as stated."
+    },
+    {
+      "propositionId": "lk-bd3fb364-fd9b-4d29-a2b1-b7217177db14",
+      "inputSha256": "14d128b28f26634d3dbf504c137f9f528d13f116929ba4a4ddf305003d46c230",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3a578d47db1e14c5b70071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea273380d6c8690331a0604",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-166631024b0ff3078cc79cc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f0426f0a6335e47ab987db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f49b19c48c9611ab1c0d3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6655cefb196d3755b37203f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7edf6518ff9da6e4717b9eb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41208395659463b44ba7af5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "14d128b28f26634d3dbf504c137f9f528d13f116929ba4a4ddf305003d46c230",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz art. 109, art. 110, §§ 1-2 and art. 161 and ORES III.c.6 verified. The three-month minimum designation is kept with an explicit 'not determined' scope note, acceptable. Supply-market rule with little bearing on construction work."
+    },
+    {
+      "propositionId": "lk-de1412bd-0bdf-41b9-88a5-440a164eca17",
+      "inputSha256": "feb969376534e93a3fbb9d5221a0f048bd8114d3c48361f9fdc80dcbcd311f13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea273380d6c8690331a0604",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-166631024b0ff3078cc79cc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f0426f0a6335e47ab987db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0bf0196424d395c68ecc681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0fe00dca7551fa38463e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-303671e15cb9b597212357ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7db622b7fac0151615214e26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce2fbd4cd4a3dcfef548d1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-115e7aa8afd0d6ce0f771293",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "feb969376534e93a3fbb9d5221a0f048bd8114d3c48361f9fdc80dcbcd311f13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz art. 97, art. 110, § 1 and art. 123 and ORES III.c.6 verified; art. 98 (proof of conformity before commissioning) read as context. The ≥250 m³(n)/h counterpart lk-49f87315 rests on a different instrument and is not a duplicate."
+    },
+    {
+      "propositionId": "lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5",
+      "inputSha256": "376a13b35ecee192c62eba1c6cff3458721ad7908c30cec4e261f57fa70cb876",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "IX.c contains two distinct rules in two sentences: (1) unless the offer sets special terms, the URD or its agent pays the full offer amount before the connection works (prepayment duty of the URD); (2) except where payment of the connection amounts to ordering it, the connection may be put or kept in service only after full payment of the related invoices (a commissioning and continued-service hold applied by the GRD, which covers the invoices, i.e. the offer amount plus any supplements under IX.b, and can affect a connection already in service). The second sentence is not merely the consequence of breaching the first: it has its own trigger (commissioning or continued service), object (all related invoices, not only the offer amount), actor and exception. The record joins them, and calls the second a 'consequence of non-payment'. The parallel ≥250 m³(n)/h regulation is split into one record per paragraph (lk-62283e95, lk-6c5d6878).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the prepayment duty: unless the offer provides special terms, the URD or its agent pays the full offer amount before the connection works (e1); and (b) the commissioning hold: except where payment of the connection amounts to ordering it, the GRD puts or keeps the connection in service only after full payment of the related invoices (e2, e3), with the IX.b invoicing sentence (e4) as context for (b).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fc55b9227d923639ae1752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): R.T. Gaz of 12 July 2007 listed as the Walloon gas technical regulation, no later revision listed"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CWaPE register (guidance): connection regulation < 250 m³(n)/h, version approved 24 April 2014, listed for all GRDs ('Tous') as latest approved version"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "Later consolidated or amended versions of the R.T. Gaz after the archived Wallex text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "376a13b35ecee192c62eba1c6cff3458721ad7908c30cec4e261f57fa70cb876",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to network users (URD) of gas distribution connections below 250 m³(n)/h; a construction company is concerned as URD of its own premises or site connection, or when acting for the client under contract.",
+        "blind": true
+      },
+      "notes": "Quotes verified against IX.b and IX.c; the content is correct but the record holds two rules."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.4
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

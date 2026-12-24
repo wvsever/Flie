@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5dde7153556a8b6f2fe6f2bc",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+  "startedAt": "2026-12-24T15:10:19Z",
+  "completedAt": "2026-12-24T15:16:42Z",
+  "assigned": [
+    "lk-3542c389-c084-4df9-a32a-0d201cca37d3",
+    "lk-7ed94721-551a-4644-9199-65122ff456a7",
+    "lk-816967d6-a455-4e38-bfe9-3ccab751dbcf",
+    "lk-f80510ad-fb4d-4aad-9b72-1e4fd31efd9c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3542c389-c084-4df9-a32a-0d201cca37d3",
+      "inputSha256": "87e3d8f5d9cdde296bbfbaffa3992d254b5146d7ec3d8826212acd36a75ebdd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "explanation": "The lateral beacons are stated as lit with white or yellowish lamps (art. 4.1.3), which is the wording of the article, but art. 1.4 of the same decree (p-74e9eca71d87a283a22c3ade) lets white or yellowish lamps that signal or delimit the works be replaced by amber flashing lights and makes the lighting work from dusk to dawn and whenever visibility is below about 200 m. That general rule is held in the active record lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f, which this record does not mention, so a reader of this record alone could treat amber flashing beacon lights as non-compliant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e33", "e34"],
+          "proposedCorrection": "Add a limitation (or a relationship) pointing to lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f for the art. 1.4 operating hours of lighting and the permitted replacement of white or yellowish lamps by amber flashing lights."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7c965988ff729d493b9bad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2370dc931f62dac1d304ba39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0300e295946f19451555156",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fe4e9e3c0092a901385962c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-453252e6a5562c611f3f53e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d4966b031a62883b1dc4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fb78e4aabd41adbba7c7986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29eacceba3dda7c1ce469a24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b5d3a4b167b4d65171631b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings; not captured by the text extraction of gazette-1999-05-21-works-signalling-annexes or the Justel consolidation), so the annex types are not verified.",
+        "Any Flemish or Brussels act repealing or replacing the ministerial decree of 7 May 1999 before or from 1 June 2027 (none archived beyond the federal Code of the public road report, which says works signalling is regional)."
+      ],
+      "attestation": {
+        "propositionSha256": "87e3d8f5d9cdde296bbfbaffa3992d254b5146d7ec3d8826212acd36a75ebdd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree's signalling duties fall on whoever signals works on the public road, typically the contractor carrying out road or utility works; the record bounds its force to Flanders and Brussels as unverified and to the art. 73 transitional rule in Wallonia, which matches the archived texts.",
+        "blind": true
+      },
+      "notes": "Checked against the Gazette text (French and Dutch) and the Justel consolidation (updated to 11 February 2021): art. 1.11 category 3 definition, art. 4.1 trigger and all of 4.1.1-4.1.4 a, art. 13 commencement (arts. 3-7 on 1 October 1999), and arts. 72-73 of the Walloon decree of 16 December 2020 (unamended in the consolidation updated to 18 November 2024). All title, condition and quantity claims are entailed. One rule per record holds after the split; the art. 4.1.4 b panel, art. 4.2 and art. 6.3 are referenced to their own records. No other active record states the art. 4.1 signalling set (searched all propositions citing these sources; lk-ff0353e4 is SPLIT history)."
+    },
+    {
+      "propositionId": "lk-f80510ad-fb4d-4aad-9b72-1e4fd31efd9c",
+      "inputSha256": "492abee06f1e3d9649846b1580669f503e9c3636f807bd7387fd614d2eb434a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "explanation": "The lateral beacons are stated as lit with white or yellowish lamps (art. 4.2.3 a), which is the wording of the article, but art. 1.4 of the same decree (p-74e9eca71d87a283a22c3ade) lets white or yellowish lamps that signal or delimit the works be replaced by amber flashing lights and makes the lighting work from dusk to dawn and whenever visibility is below about 200 m. That general rule is held in the active record lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f, which this record does not mention, so a reader of this record alone could treat amber flashing beacon lights as non-compliant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e27", "e28"],
+          "proposedCorrection": "Add a limitation (or a relationship) pointing to lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f for the art. 1.4 operating hours of lighting and the permitted replacement of white or yellowish lamps by amber flashing lights."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7c965988ff729d493b9bad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2370dc931f62dac1d304ba39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0300e295946f19451555156",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fe4e9e3c0092a901385962c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-453252e6a5562c611f3f53e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d4966b031a62883b1dc4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fb78e4aabd41adbba7c7986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29eacceba3dda7c1ce469a24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b5d3a4b167b4d65171631b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a298527228db7e6bd4c7a08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3114b3d29009e609fb30c25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings; not captured by the text extraction of gazette-1999-05-21-works-signalling-annexes or the Justel consolidation), so the annex types are not verified.",
+        "Any Flemish or Brussels act repealing or replacing the ministerial decree of 7 May 1999 before or from 1 June 2027 (none archived beyond the federal Code of the public road report, which says works signalling is regional)."
+      ],
+      "attestation": {
+        "propositionSha256": "492abee06f1e3d9649846b1580669f503e9c3636f807bd7387fd614d2eb434a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree's signalling duties fall on whoever signals works on the public road, typically the contractor carrying out road or utility works; the record bounds its force to Flanders and Brussels as unverified and to the art. 73 transitional rule in Wallonia, which matches the archived texts.",
+        "blind": true
+      },
+      "notes": "Checked against the Gazette text and the Justel consolidation: art. 4.2 trigger (less than a lane, or off the carriageway but influencing it), 4.2.1-4.2.4 a, the D1 sign only where part of the works is on the carriageway, 1.00 m light spacing, the corridor widths with the 1 m reduction, and the 'Dans ce cas / In dit geval' ambiguity, which the record preserves correctly rather than resolving. Commencement and Walloon repeal/transition as for art. 4.1. No duplicate active record found; art. 8.4 (containers) refers to art. 4.2.3 b and is held in lk-ed05f988."
+    },
+    {
+      "propositionId": "lk-7ed94721-551a-4644-9199-65122ff456a7",
+      "inputSha256": "7050f13a80fe763608336169d0adf5427e3fca7185bd6bba3f2afad6ea13b7cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002, art. 26 § 3 (definition of major renovation and the derogations to individual metering): not archived; the record keeps it unknown.",
+        "Any ORES gas connection regulation version later than the CWaPE-approved version of 24 April 2014: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "7050f13a80fe763608336169d0adf5427e3fca7185bd6bba3f2afad6ea13b7cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building or majorly renovating a multi-occupancy Walloon building connected to an ORES gas network meets this condition for its client (the URD), and the record correctly says it binds the URD, not the contractor, unless the contract transfers it.",
+        "blind": true
+      },
+      "notes": "Read the whole ORES regulation (sections I-VI) and R.T. Gaz arts. 133-150: the III.b sentence is quoted exactly with both exceptions, the record labels the regulation as operator conditions subordinate to the R.T. Gaz, and the R.T. Gaz has no counterpart rule on individual grouped meters (searched). The passive actor is stated honestly. Related but distinct records: lk-e1d19b0a (ORES sheet G-04 meter room), lk-0ca82e02 (outside cabinet); no duplicate."
+    },
+    {
+      "propositionId": "lk-816967d6-a455-4e38-bfe9-3ccab751dbcf",
+      "inputSha256": "43fdb45df25c970af206acc00a9353254e81b54eefb3fd236011cdf123df6999",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The ownership exception cites R.T. Gaz art. 137 § 2 and ORES IV.a but not ORES section VI.a, which again makes the GRD owner of the metering device 'sous réserve d'autres dispositions dans un éventuel contrat de raccordement'. ORES VI.b also lets the URD place, at its own cost and within its own installations, devices to check the GRD meter (a control meter only if registered in a specific connection contract), and R.T. Gaz art. 143 lets a URD ask the GRD to integrate extra measuring equipment in the metering device. Neither changes the rule, but they bound what 'alone' covers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Mention ORES VI.a with its contract proviso next to IV.a, and add a limitation that the GRD's exclusive right covers metering devices on its network, not check devices the URD places in its own installation (ORES VI.b; R.T. Gaz art. 143)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ca86ab37df72c48644c78e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85a77715609cc02910da397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e846265266ea120f5f6d2e20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54273c0d913d9076a1d1e516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3a578d47db1e14c5b70071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment of R.T. Gaz art. 137 not shown in the archived Wallex text, and any ORES regulation version after 24 April 2014: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "43fdb45df25c970af206acc00a9353254e81b54eefb3fd236011cdf123df6999",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "For a construction company installing gas installations in Wallonia the rule means the meter is supplied, placed and owned by the GRD, not by the installer; the record states this as binding R.T. Gaz text with the ORES additions labelled as operator conditions.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz art. 137 §§ 1-2 is quoted exactly from the Wallex text (in force from 21 August 2007, no end date); ORES III.b and IV.a quotes are exact. The record correctly says art. 137 § 1 does not mention a person the GRD designates and lets the binding text lead. Related records lk-fe9afb9e (connection ownership and works, ORES IV.a-IV.b, R.T. Gaz art. 4) and lk-9e83eb20 (manoeuvres, R.T. Gaz art. 55, 250 m³(n)/h or more) state different rules; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.8
+    }
+  ],
+  "notes": "Blind final review of four LR5 successor records; context read from the prepared bundle plus the archived Gazette PDF, the Justel consolidations of the 1999 ministerial decree and the 2020 Walloon decree, the whole ORES 2014 regulation and the R.T. Gaz Wallex text. No MAJOR or CRITICAL finding."
+}
