@@ -279,6 +279,12 @@ export type RouteId =
   | 'snag.photo.get'
   | 'snag.photo.put'
   // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
+  | 'workOrder.devices.list'
+  | 'workOrder.devices.add'
+  | 'device.update'
+  | 'device.remove'
+  | 'installerNotices.list'
+  | 'installerNotices.markSent'
   | 'workOrder.firePermission.get'
   | 'workOrder.firePermission.put'
   | 'workOrder.groundWorks.get'
@@ -706,6 +712,14 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/snags/:id/photos/:photoId',
     methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
   },
+  // Installed devices and the installer's notices, a company choice (BC56, ADR 0122).
+  {
+    path: '/work-orders/:id/installed-devices',
+    methods: { GET: 'workOrder.devices.list', POST: 'workOrder.devices.add' },
+  },
+  { path: '/installed-devices/:id', methods: { PUT: 'device.update', DELETE: 'device.remove' } },
+  { path: '/installer-notices', methods: { GET: 'installerNotices.list' } },
+  { path: '/installer-notices/sent', methods: { POST: 'installerNotices.markSent' } },
   // Fire permission in a customer's business (BC61, ADR 0121).
   {
     path: '/work-orders/:id/fire-permission',

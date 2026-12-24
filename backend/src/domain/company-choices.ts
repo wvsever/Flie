@@ -148,6 +148,13 @@ export interface CompanyChoiceValues {
    * default; administrators only, advice only.
    */
   readonly chainCheck: boolean;
+  /**
+   * Whether the office records installed devices and the notices about them in Flie (BC56,
+   * ADR 0122): customers' contact facts. Off by default; while off the server lists and adds none.
+   */
+  readonly installerNotices: boolean;
+  /** Years a device is kept, also while it is off; the company's own choice. */
+  readonly installerNoticeYears: number;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -211,7 +218,8 @@ export type ChoiceCard =
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | 'installerNotices';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -231,6 +239,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'limosaSeen',
   'chainCheck',
   'weatherAbsences',
+  'installerNotices',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -290,6 +299,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalFinds: false,
   regionalEnergyPapers: false,
   chainCheck: false,
+  installerNotices: false,
+  installerNoticeYears: 5,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -313,6 +324,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     limosaSeen: null,
     chainCheck: null,
     weatherAbsences: null,
+    installerNotices: null,
   },
   version: 0,
 };
@@ -323,7 +335,7 @@ type Field = keyof CompanyChoiceValues;
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, the equipment register, the
- * accident log or its years or the weather-list answer, from a page saved before that choice existed,
+ * accident log or its years, the installer's notices or their years or the weather-list answer, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -434,6 +446,16 @@ export function readChoiceValues(
   if (typeof energyPapers !== 'boolean') return { ok: false, field: 'regionalEnergyPapers' };
   const chainCheck = body['chainCheck'] ?? current.chainCheck;
   if (typeof chainCheck !== 'boolean') return { ok: false, field: 'chainCheck' };
+  const installerNotices = body['installerNotices'] ?? current.installerNotices;
+  if (typeof installerNotices !== 'boolean') return { ok: false, field: 'installerNotices' };
+  const installerNoticeYears = body['installerNoticeYears'] ?? current.installerNoticeYears;
+  if (
+    typeof installerNoticeYears !== 'number' ||
+    !Number.isInteger(installerNoticeYears) ||
+    installerNoticeYears < WITHHOLDING_YEARS_MIN ||
+    installerNoticeYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'installerNoticeYears' };
   return {
     ok: true,
     values: {
@@ -472,6 +494,8 @@ export function readChoiceValues(
       regionalFinds: finds,
       regionalEnergyPapers: energyPapers,
       chainCheck,
+      installerNotices,
+      installerNoticeYears,
     },
   };
 }
@@ -517,6 +541,11 @@ export function changedCards(
   if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   if (before.chainCheck !== after.chainCheck) changed.push('chainCheck');
   if (before.weatherAbsences !== after.weatherAbsences) changed.push('weatherAbsences');
+  if (
+    before.installerNotices !== after.installerNotices ||
+    before.installerNoticeYears !== after.installerNoticeYears
+  )
+    changed.push('installerNotices');
   return changed;
 }
 

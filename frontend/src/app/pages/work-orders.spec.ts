@@ -354,6 +354,20 @@ describe('SiteWorkOrders', () => {
     fixture.destroy();
   });
 
+  it('links to installed equipment for administrators, only while the company keeps it', async () => {
+    const link = () => root.querySelector('a[href$="/installed-devices"]');
+    await render([order({ state: 'draft', assigneeWorkerId: null, assigneeName: null })], true);
+    expect(link()).toBeNull();
+    http.expectOne('/api/v1/company-choices').flush({ installerNotices: true });
+    await settle(fixture);
+    expect(link()).not.toBeNull();
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render([order({ state: 'draft', assigneeWorkerId: null, assigneeName: null })], false);
+    http.expectNone('/api/v1/company-choices');
+    expect(link()).toBeNull();
+  });
+
   it('offers only workers on the site on the planned date, and assigns one', async () => {
     await render(
       [order({ state: 'draft', assigneeWorkerId: null, assigneeName: null, version: 1 })],

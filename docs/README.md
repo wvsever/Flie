@@ -133,6 +133,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |
 | Safety-plan papers with a quotation decision | [docs/adr/0120-quotation-safety-plan.md](adr/0120-quotation-safety-plan.md) |
 | Fire permission and safety information in a customer's business (BC61) | [docs/adr/0121-fire-permission.md](adr/0121-fire-permission.md) |
+| Installed equipment and the installer's notices (BC56) | [docs/adr/0122-installer-notices.md](adr/0122-installer-notices.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

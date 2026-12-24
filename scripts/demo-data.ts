@@ -32,6 +32,7 @@ import {
   PURCHASES,
   DIARY_NOTES,
   FIRE_WORK,
+  INSTALLED_WORK,
   GROUND_WORKS,
   SNAG_LINK_LABEL,
   SNAGS,
@@ -2881,6 +2882,8 @@ async function companyChoices(): Promise<{
     equipmentRegister: true,
     // Also on here only (ADR 0112).
     accidentLog: true,
+    // The installer's monthly and quarterly notices; also on here only (ADR 0122).
+    installerNotices: true,
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
@@ -4414,6 +4417,62 @@ async function firePermission(): Promise<boolean> {
 }
 
 /**
+ * The installer's notices (BC56, ADR 0122): at the Gent flats two solar installations and a battery
+ * from last month, one without its EAN code, and an oil boiler. The Overview says that last month's
+ * list is not marked as sent. Invented connections and customers.
+ */
+async function installedDevices(): Promise<boolean> {
+  const content = INSTALLED_WORK[language];
+  const installedOn = addDays(`${today.slice(0, 7)}-01`, -8);
+  const order = async (title: string): Promise<string> => {
+    const id = randomUUID();
+    await api('admin', 'POST', `/worksites/${siteIds.ghent}/work-orders`, {
+      id,
+      title,
+      plannedOn: today,
+    });
+    return id;
+  };
+  const add = (orderId: string, fields: Record<string, unknown>): Promise<unknown> =>
+    api('admin', 'POST', `/work-orders/${orderId}/installed-devices`, {
+      id: randomUUID(),
+      installedOn,
+      ...fields,
+    });
+  const customer = {
+    customerName: content.customer,
+    customerEmail: 'klant@example.invalid',
+    placement: 'new',
+    route: 'own-list',
+  };
+  const solar = await order(content.solar);
+  await add(solar, {
+    ...customer,
+    device: 'solar',
+    ean: '541448820000000001',
+    inServiceOn: addDays(installedOn, 1),
+    inverterVa: 4600,
+    panelsWp: 5250,
+  });
+  await add(solar, { ...customer, device: 'solar', inverterVa: 3000, panelsWp: 3280 });
+  await add(solar, {
+    ...customer,
+    device: 'battery',
+    ean: '541448820000000001',
+    inServiceOn: addDays(installedOn, 1),
+    inverterVa: 3000,
+    capacityWh: 9600,
+  });
+  await add(await order(content.boiler), { device: 'oil-boiler' });
+  const { devices } = await api<{ devices: { ean: string | null; sentOn: string | null }[] }>(
+    'admin',
+    'GET',
+    '/installer-notices',
+  );
+  return devices.length === 4 && devices.filter((device) => device.ean === null).length === 2;
+}
+
+/**
  * The office's ground-works notes (BC27, ADR 0069). At the Gent flats (Flanders), an order
  * planned for tomorrow is marked as mechanical ground works with the plans requested and not yet
  * received: tomorrow's ready-to-start check shows "ground works planned, no plans recorded as
@@ -4968,6 +5027,7 @@ async function main(): Promise<void> {
     const grounded = await groundWorks();
     const groundNotes = await groundWorksNotes();
     const fireAsked = await firePermission();
+    const installed = await installedDevices();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
     const stopped = await weatherStop();
@@ -5352,6 +5412,10 @@ async function main(): Promise<void> {
         groundNotes.klip && groundNotes.pipeline && groundNotes.walloon,
       ],
       ['welding tomorrow in offices that stay in use, signed permission not back', fireAsked],
+      [
+        "last month's solar panels, battery and oil boiler to tell, one without EAN code",
+        installed,
+      ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],
       [

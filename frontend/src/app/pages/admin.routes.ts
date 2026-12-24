@@ -22,6 +22,12 @@ export const ADMIN_ROUTES: Routes = [
     path: 'accidents',
     loadComponent: () => import('./accidents').then((m) => m.Accidents),
   },
+  // Installed devices and the installer's notices, a company choice (BC56, ADR 0122).
+  {
+    path: 'work-orders/:id/installed-devices',
+    loadComponent: () => import('./installed-devices'),
+  },
+  { path: 'installer-notices', loadComponent: () => import('./installer-notices') },
   // An inspection dossier per site (BC37, ADR 0110), opened from the site page.
   {
     path: 'sites/:id/inspection',

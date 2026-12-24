@@ -37,6 +37,7 @@ export type ChoiceCard =
   | 'groundPlansNote'
   | 'equipmentRegister'
   | 'accidentLog'
+  | 'installerNotices'
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
@@ -130,6 +131,9 @@ export interface CompanyChoices {
   /** Whether Flie keeps the accident and first-aid log, and for how many years. */
   readonly accidentLog?: boolean;
   readonly accidentYears?: number;
+  /** Whether installed devices and their notices are kept (ADR 0122), and for how many years. */
+  readonly installerNotices?: boolean;
+  readonly installerNoticeYears?: number;
   /** Is the work on the 1981 weather decree's list (BC6, ADR 0091)? Null while not known. */
   readonly weatherListActivity?: WeatherListActivity | null;
   /** Whether the day a Limosa receipt was seen is recorded; off by default. */
@@ -190,6 +194,10 @@ const PLANS_NOTE: readonly Option<boolean>[] = [
 const EQUIPMENT: readonly Option<boolean>[] = [
   { value: false, label: 'choices.equipment.off', isDefault: true },
   { value: true, label: 'choices.equipment.on', isDefault: false },
+];
+const INSTALLER_NOTICES: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.installed.off', isDefault: true },
+  { value: true, label: 'choices.installed.on', isDefault: false },
 ];
 const ACCIDENTS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.accidents.off', isDefault: true },
@@ -887,6 +895,61 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('accidentLog') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-installed">
+            <h2 id="choice-installed">{{ i18n.t('choices.installed.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.installed.question') }}</legend>
+              @for (option of installerNotices; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="installerNotices"
+                    [value]="option.value"
+                    [checked]="draftInstaller() === option.value"
+                    (change)="draftInstaller.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="notice small" role="note">{{ i18n.t('choices.installed.note') }}</p>
+            <div class="field">
+              <label class="field-label" for="installer-years">{{
+                i18n.t('choices.installed.years')
+              }}</label>
+              <input
+                id="installer-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="installer-years-hint"
+                [value]="draftInstallerYears()"
+                (input)="draftInstallerYears.set(+$any($event.target).value)"
+              />
+              <span id="installer-years-hint" class="muted small">{{
+                i18n.t('choices.installed.yearsHint')
+              }}</span>
+            </div>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.installed.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.installed.who') }}</dd>
+            </dl>
+            @if (stored.installerNotices) {
+              <p>
+                <a routerLink="/installer-notices">{{ i18n.t('choices.installed.link') }}</a>
+              </p>
+            }
+            <p class="muted small" data-changed>{{ changed('installerNotices') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-weather">
             <h2 id="choice-weather">{{ i18n.t('choices.weather.title') }}</h2>
             <fieldset>
@@ -1078,6 +1141,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly noticeCount = NOTICE_COUNT;
   protected readonly equipment = EQUIPMENT;
   protected readonly accidents = ACCIDENTS;
+  protected readonly installerNotices = INSTALLER_NOTICES;
   protected readonly advices = ADVICES;
   protected readonly plansNote = PLANS_NOTE;
   protected readonly weatherList = WEATHER_LIST;
@@ -1116,6 +1180,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftEquipment = signal(false);
   protected readonly draftAccidents = signal(false);
   protected readonly draftAccidentYears = signal(10);
+  protected readonly draftInstaller = signal(false);
+  protected readonly draftInstallerYears = signal(5);
   protected readonly draftWeatherList = signal<WeatherListActivity | null>(null);
   protected readonly draftLimosaSeen = signal(false);
   protected readonly draftChainCheck = signal(false);
@@ -1156,7 +1222,8 @@ export class CompanyChoicesPage implements OnInit {
     () =>
       this.validYears(this.draftYears()) &&
       this.validYears(this.draftPaymentYears()) &&
-      this.validYears(this.draftAccidentYears()),
+      this.validYears(this.draftAccidentYears()) &&
+      this.validYears(this.draftInstallerYears()),
   );
 
   ngOnInit(): void {
@@ -1263,6 +1330,8 @@ export class CompanyChoicesPage implements OnInit {
     this.draftEquipment.set(choices.equipmentRegister ?? false);
     this.draftAccidents.set(choices.accidentLog ?? false);
     this.draftAccidentYears.set(choices.accidentYears ?? 10);
+    this.draftInstaller.set(choices.installerNotices ?? false);
+    this.draftInstallerYears.set(choices.installerNoticeYears ?? 5);
     this.draftWeatherList.set(choices.weatherListActivity ?? null);
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
     this.draftChainCheck.set(choices.chainCheck ?? false);
@@ -1307,6 +1376,8 @@ export class CompanyChoicesPage implements OnInit {
           equipmentRegister: this.draftEquipment(),
           accidentLog: this.draftAccidents(),
           accidentYears: this.draftAccidentYears(),
+          installerNotices: this.draftInstaller(),
+          installerNoticeYears: this.draftInstallerYears(),
           weatherListActivity: this.draftWeatherList(),
           limosaSeen: this.draftLimosaSeen(),
           weatherAbsences: this.draftWeatherAbsences(),

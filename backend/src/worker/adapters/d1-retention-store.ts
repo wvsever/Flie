@@ -18,6 +18,7 @@ import type {
   DeletedLendingNotes,
   DeletedWithholdingChecks,
   DeletedAccidents,
+  DeletedInstalledDevices,
   DeletedCounterpartyPayments,
   DeletedSupplierInvoices,
   DeletedPlans,
@@ -1290,9 +1291,11 @@ export class D1RetentionStore implements RetentionStore {
       bind(`UPDATE purchase_orders SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       // Fire permission (BC61, ADR 0121): the paper itself was never in Flie.
       bind(`DELETE FROM work_order_fire_permissions WHERE work_order_id IN (${orders})`),
+      // Installed devices (BC56, ADR 0122), when their order goes before their own years.
+      bind(`DELETE FROM installed_devices WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, , , , , history, , , , , workOrders] =
+    const [auditEvents, , photos, materials, , signatures, , , , , history, , , , , , workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,
@@ -1585,6 +1588,29 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(beforeDay, limit),
     ]);
     return { accidents: changes(accidents), auditEvents: changes(auditEvents) };
+  }
+
+  async installedDeviceYears(): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT installer_notice_years FROM company_choices WHERE id = 1')
+      .first<{ installer_notice_years: number }>();
+    return row?.installer_notice_years ?? DEFAULT_CHOICES.installerNoticeYears;
+  }
+
+  async deleteOldInstalledDevices(
+    beforeDay: LocalDate,
+    limit: number,
+  ): Promise<DeletedInstalledDevices> {
+    // Without a day, the day it was typed counts: a customer's contact facts always have a period.
+    const day = 'coalesce(installed_on, in_service_on, substr(created_at, 1, 10))';
+    const deleted = await this.db
+      .prepare(
+        `DELETE FROM installed_devices WHERE id IN (
+           SELECT id FROM installed_devices WHERE ${day} < ?1 ORDER BY ${day}, id LIMIT ?2)`,
+      )
+      .bind(beforeDay, limit)
+      .run();
+    return { devices: changes(deleted) };
   }
 
   async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {

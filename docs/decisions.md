@@ -152,3 +152,4 @@
 | [D-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md#d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18) | BC6: whole days not worked because of the weather are recorded only if the company's administrator switches it on |
 | [D-f140303d-50e2-48de-9706-6d4f4d025302](decisions/d-f140303d-50e2-48de-9706-6d4f4d025302.md#d-f140303d-50e2-48de-9706-6d4f4d025302) | BC59: a quotation answers the customer's safety and health plan with two printed papers, advice only (ADR 0120) |
 | [D-1c8d5f27-b794-43f5-a891-a863cdf7c359](decisions/d-1c8d5f27-b794-43f5-a891-a863cdf7c359.md#d-1c8d5f27-b794-43f5-a891-a863cdf7c359) | Fire permission in a customer's business |
+| [D-0efe550f-352e-48ae-9965-2aa8d6e8219a](decisions/d-0efe550f-352e-48ae-9965-2aa8d6e8219a.md#d-0efe550f-352e-48ae-9965-2aa8d6e8219a) | Installed equipment and the installer's notices: a company choice that starts off (BC56) |

@@ -41,6 +41,7 @@ export async function resetDatabase(): Promise<void> {
       'ground_findings',
       'work_order_ground_works',
       'work_order_fire_permissions',
+      'installed_devices',
       'crew_message_recipients',
       'crew_message_versions',
       'crew_messages',

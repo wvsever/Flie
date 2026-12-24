@@ -99,3 +99,4 @@
 | [EV-460daf7a-89f3-457a-831c-5d265df4135c](evidence/ev-460daf7a-89f3-457a-831c-5d265df4135c.md#ev-460daf7a-89f3-457a-831c-5d265df4135c) | Bad-weather days since 1 October, and a check suggested in the chain (BC6, BC3) |
 | [EV-251c55e9-cf7c-4ed9-85a7-2158d691bb55](evidence/ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55.md#ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55) | The two safety-plan papers with a quotation (BC59) |
 | [EV-4b9310f0-69f1-470c-ad70-da33b461c6a6](evidence/ev-4b9310f0-69f1-470c-ad70-da33b461c6a6.md#ev-4b9310f0-69f1-470c-ad70-da33b461c6a6) | Fire permission in a customer's business (BC61) |
+| [EV-7d8e443e-c9a9-4398-b8c4-7b393e769a05](evidence/ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05.md#ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05) | Installed equipment and the installer's notices (BC56) |

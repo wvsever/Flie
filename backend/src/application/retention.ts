@@ -218,6 +218,8 @@ export const SUPPLIER_INVOICES_PER_SWEEP = 100;
 /** Lending notes deleted per run, each with its few audit events (BC26). */
 export const LENDING_NOTES_PER_SWEEP = 100;
 export const ACCIDENTS_PER_SWEEP = 100;
+/** Installed devices deleted in one night (BC56, ADR 0122). */
+export const INSTALLED_DEVICES_PER_SWEEP = 500;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
@@ -241,13 +243,19 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [timeZone, withholdingCheckYears, counterpartyPaymentYears, accidentYears] =
-    await Promise.all([
-      deps.companyTimeZone(),
-      deps.retention.withholdingCheckYears(),
-      deps.retention.counterpartyPaymentYears(),
-      deps.retention.accidentYears(),
-    ]);
+  const [
+    timeZone,
+    withholdingCheckYears,
+    counterpartyPaymentYears,
+    accidentYears,
+    installedDeviceYears,
+  ] = await Promise.all([
+    deps.companyTimeZone(),
+    deps.retention.withholdingCheckYears(),
+    deps.retention.counterpartyPaymentYears(),
+    deps.retention.accidentYears(),
+    deps.retention.installedDeviceYears(),
+  ]);
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
 
@@ -366,13 +374,19 @@ export async function sweepOldRecords(
     checkCutoffDay(today, accidentYears),
     ACCIDENTS_PER_SWEEP,
   );
+  // Installed devices with a customer's contact facts, likewise (BC56, ADR 0122).
+  const installedDevices = await deps.retention.deleteOldInstalledDevices(
+    checkCutoffDay(today, installedDeviceYears),
+    INSTALLED_DEVICES_PER_SWEEP,
+  );
   if (noPeriods) {
     if (
       withholdingChecks.checks === 0 &&
       counterpartyPayments.payments === 0 &&
       supplierInvoices.invoices === 0 &&
       lendingNotes.notes === 0 &&
-      accidentLog.accidents === 0
+      accidentLog.accidents === 0 &&
+      installedDevices.devices === 0
     )
       return null;
     const record: RecordsSweepRecord = {
@@ -388,7 +402,14 @@ export async function sweepOldRecords(
       supplierInvoices,
       lendingNotes,
       accidentLog,
-      years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
+      installedDevices,
+      years: {
+        ...years,
+        withholdingCheckYears,
+        counterpartyPaymentYears,
+        accidentYears,
+        installedDeviceYears,
+      },
     };
     await deps.retention.recordRecordsSweep(record, now);
     return record;
@@ -446,7 +467,14 @@ export async function sweepOldRecords(
     supplierInvoices,
     lendingNotes,
     accidentLog,
-    years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
+    installedDevices,
+    years: {
+      ...years,
+      withholdingCheckYears,
+      counterpartyPaymentYears,
+      accidentYears,
+      installedDeviceYears,
+    },
   };
   await deps.retention.recordRecordsSweep(record, now);
   return record;

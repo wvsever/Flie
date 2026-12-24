@@ -40,6 +40,7 @@ const DEFAULTS: CompanyChoices = {
     groundPlansNote: null,
     equipmentRegister: null,
     accidentLog: null,
+    installerNotices: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
@@ -118,6 +119,7 @@ describe('CompanyChoicesPage', () => {
       'Ground works without utility plans',
       'Equipment inspections',
       'Accidents and first aid',
+      'Installer notices',
       'Weather stops: is your work on the 1981 list?',
       'Limosa receipt seen',
       'Flemish subcontractors: statement and documents',
@@ -213,6 +215,7 @@ describe('CompanyChoicesPage', () => {
     radio('workerInvoiceFields', 'true').click();
     radio('equipmentRegister', 'true').click();
     radio('accidentLog', 'true').click();
+    radio('installerNotices', 'true').click();
     for (const name of [
       'workerTimeOff',
       'workerSignature',
@@ -270,6 +273,8 @@ describe('CompanyChoicesPage', () => {
       equipmentRegister: true,
       accidentLog: true,
       accidentYears: 10,
+      installerNotices: true,
+      installerNoticeYears: 5,
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,

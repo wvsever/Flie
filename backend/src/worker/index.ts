@@ -77,6 +77,7 @@ import * as weekendWork from '../application/weekend-work';
 import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
 import * as firePermissions from '../application/fire-permissions';
 import * as groundWorks from '../application/ground-works';
+import { D1InstalledDeviceStore } from './adapters/d1-installed-device-store';
 import { D1FirePermissionStore } from './adapters/d1-fire-permission-store';
 import { D1GroundWorksStore } from './adapters/d1-ground-works-store';
 import * as projectLinks from '../application/project-links';
@@ -216,6 +217,7 @@ import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store'
 import * as equipmentInspections from '../application/equipment-inspections';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
 import * as accidentLog from '../application/accident-log';
+import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
@@ -2021,6 +2023,41 @@ const ACCIDENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+function deviceDeps(c: Context): installedDevices.InstalledDeviceDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    devices: new D1InstalledDeviceStore(c.env.DB),
+  };
+}
+
+/** Installed devices and the installer's notices, while the company records them (BC56). */
+const INSTALLED_DEVICE_HANDLERS = {
+  'workOrder.devices.list': siteRead(
+    (c) => installedDevices.readOrderDevices(deviceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.devices.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await installedDevices.addDevice(deviceDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'device.update': siteMutation((c, b) =>
+    installedDevices.updateDevice(deviceDeps(c), c.actor, id(c), b),
+  ),
+  'device.remove': siteRead(
+    (c) => installedDevices.removeDevice(deviceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'installerNotices.list': siteRead(
+    (c) => installedDevices.listNoticeDevices(deviceDeps(c), c.actor),
+    (value) => value,
+  ),
+  'installerNotices.markSent': siteMutation((c, b) =>
+    installedDevices.markDevicesSent(deviceDeps(c), c.actor, b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 const SITE_SAFETY_RECORD_HANDLERS = {
   'worksite.safetyRecords.list': siteRead(
     (c) => siteSafetyRecords.listSiteSafetyRecords(siteSafetyRecordDeps(c), c.actor, id(c)),
@@ -3771,6 +3808,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_COORDINATION_HANDLERS,
   ...SITE_SAFETY_RECORD_HANDLERS,
   ...ACCIDENT_HANDLERS,
+  ...INSTALLED_DEVICE_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...SUPPLIER_INVOICE_HANDLERS,

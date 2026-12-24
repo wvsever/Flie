@@ -1108,6 +1108,23 @@ export const FIRE_WORK: Record<
   },
 };
 
+/** Devices placed last month for the installer's lists (BC56, ADR 0122). */
+export const INSTALLED_WORK: Record<
+  DemoLanguage,
+  { readonly solar: string; readonly boiler: string; readonly customer: string }
+> = {
+  nl: {
+    solar: 'Zonnepanelen en batterij plaatsen',
+    boiler: 'Stookolieketel vervangen',
+    customer: 'Voorbeeldklant',
+  },
+  fr: {
+    solar: 'Placer des panneaux solaires et une batterie',
+    boiler: 'Remplacer la chaudière au mazout',
+    customer: 'Client exemple',
+  },
+};
+
 /** The office's note on the read-only snag link it sent the roofer (BC19 second slice). */
 export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
   nl: 'Gestuurd naar de dakwerker',
