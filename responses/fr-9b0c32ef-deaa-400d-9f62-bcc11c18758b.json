@@ -1,0 +1,81 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T16:29:07Z",
+  "executorCommit": "a9410f52410b5a388896aa906f9e4de955411146",
+  "requestCommit": "2073273d9222043fc6ed819ac0ccbb1841872b9c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6906631,
+   "processPeakRssBytes": 47583232,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6907121,
+   "waitedChildCpuNanoseconds": 17760972000,
+   "waitedChildPeakRssBytes": 964300800
+  },
+  "runAttempt": "1",
+  "runId": "51624723164",
+  "startedAt": "2026-12-24T16:28:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 21377,
+   "path": "responses/fr-9b0c32ef-deaa-400d-9f62-bcc11c18758b/review-bundle-index.json",
+   "sha256": "e677502f4df31e245c7998a0a548694ba6aa45984d7a4a2542b41596351997a7"
+  },
+  {
+   "bytes": 199471,
+   "path": "responses/fr-9b0c32ef-deaa-400d-9f62-bcc11c18758b/review-bundle.md",
+   "sha256": "7b3d032f13f854ae537fad8fd85c480823678c4dd17e94358afb97a632d63145"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-9b0c32ef-deaa-400d-9f62-bcc11c18758b",
+ "requestSha256": "69f3a22580854602041cafab2446ded0f801b4efa6c539f320c8d2a881e3a4b5",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at a9410f52410b5a388896aa906f9e4de955411146",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 13.6
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at a9410f52410b5a388896aa906f9e4de955411146",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 5.8
+   }
+  ],
+  "knownReviewExposure": [],
+  "members": [
+   {
+    "digest": "dca2d82df72c74275ea0d4fa688be4fe23d1fc7be7ae950afe06bfcd54f5f12a",
+    "id": "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8"
+   },
+   {
+    "digest": "a374f575d78548dbd84a03b829c01965b60bef66cf8af1acada61de5949de7fd",
+    "id": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4"
+   },
+   {
+    "digest": "d6dc60a4b9567a3f0edcaaf6fa73916f13ea8cebea0645fb76f252f70069ef86",
+    "id": "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419"
+   },
+   {
+    "digest": "0c663984ec28fa413f1ffaf68a1c85568f503db48773491dd0dcb780c421ff9e",
+    "id": "lk-c0691675-1842-43b6-b654-88eb065a6d69"
+   },
+   {
+    "digest": "8120c4ddcf894ceeb3fda0529612527bd35a7d49b0f1aa5ffb8e13e3113836a2",
+    "id": "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b"
+   }
+  ],
+  "note": "review and secondOpinions are hidden; digest-bearing text remains intact. No detected exposure does not prove blindness; attest truthfully."
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-jan1-rev-12",
+ "status": "OK"
+}
