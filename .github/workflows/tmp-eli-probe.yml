@@ -1,0 +1,39 @@
+# Temporary: removed before review. Six or fewer paced requests to compare original-text addresses.
+name: Temporary ELI address probe
+on:
+  push:
+    branches: [claude/project-thread-910pld]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - run: |
+          cat > probe.py <<'PY'
+          import re, time, urllib.request, urllib.error
+          B = "https://www.ejustice.just.fgov.be/eli/"
+          failures = 0
+          for path in ("besluit/2022/07/10/2022015445/staatsblad", "besluit/2022/07/10/2022015445/moniteur",
+                       "wet/2016/04/22/2016003166/staatsblad", "wet/2016/04/22/2016003166/moniteur",
+                       "loi/2016/04/22/2016003166/moniteur"):
+              number = path.split("/")[4].encode()
+              try:
+                  req = urllib.request.Request(B + path, headers={"User-Agent": "Flie-legal-source-acquisition/1.0", "Accept": "text/html"})
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      data = r.read(4000000)
+                      text = re.sub(rb"https?://\S+", b" ", re.sub(rb"<[^>]+>", b" ", re.sub(rb"(?is)<(script|style)\b.*?</\1\s*>", b" ", data)))
+                      title = re.search(rb"(?is)<title[^>]*>(.*?)</title>", data)
+                      check = b"support ID is" in data
+                      print(path, r.status, r.geturl(), len(data), "number shown:", number in text, "human check:", check, title and title[1][:60], re.sub(rb"\s+", b" ", text)[600:1000])
+                      if check: break
+              except urllib.error.HTTPError as e:
+                  print(path, "HTTP", e.code)
+                  if e.code in (401, 403, 429): break
+              except Exception as e:
+                  print(path, type(e).__name__); failures += 1
+                  if failures == 3: break
+              time.sleep(20)
+          PY
+          python3 probe.py
