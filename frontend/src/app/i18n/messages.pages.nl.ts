@@ -1600,7 +1600,7 @@ export const pagesNl: PageMessages = {
   'tender.source.reasons':
     'Wet van 17 juni 2013, art. 29/1, § 1, geteld vanaf de dag waarop de overheid haar brief verstuurde.',
   'tender.source.suspension':
-    'Wet van 17 juni 2013, art. 23, geteld vanaf de laatst verstuurde brief, zodra de motieven gegeven zijn.',
+    'Wet van 17 juni 2013, art. 23, geteld vanaf de laatst verstuurde brief, zodra de motieven gegeven zijn. Wacht niet tot deze dag: zonder wachttermijn mag de overheid het contract meteen sluiten, en daarna kan de rechter het in de regel niet meer schorsen (art. 30). Voor werken tot en met € 2.702.000 is in 2026 en 2027 geen wachttermijn verplicht.',
   'tender.other.workingDay': 'Die dag is geen werkdag; de laatste werkdag ervoor is {date}.',
   'tender.other.short': 'In sommige gevallen (art. 18) is de termijn tien dagen: {date}.',
   'tender.missing.procedure-unknown': 'niet bekend; kies de procedure.',
@@ -1621,7 +1621,7 @@ export const pagesNl: PageMessages = {
   'tender.before.recognition':
     'Erkenning: {own}. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
   'tender.before.recognitionClass':
-    'Erkenning: {own}. Een raming van deze grootte vraagt klasse {class}. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
+    'Erkenning: {own}. Het bedrag van uw offerte bepaalt de klasse, niet de raming; een offerte zo groot als de raming vraagt klasse {class}. U moet de erkenning hebben wanneer het contract gesloten wordt. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
   'tender.before.noRecognition': 'geen opgenomen voor die dag',
   'tender.before.debts': 'Onderaannemers die u noemt: bekijk hun laatste schuldcontrole.',
   'tender.before.debtsLink': 'Open de schuldcontroles',
@@ -1695,7 +1695,7 @@ export const pagesNl: PageMessages = {
   'siteCondition.why':
     'Foto’s van vóór het werk tonen later wat al gebarsten of versleten was. Naast particuliere buren vraagt geen gelezen tekst erom: het is uw eigen bewijs. Flie zegt nooit wie schade heeft veroorzaakt.',
   'siteCondition.road.flanders':
-    'Infrastructuurwerken in Gent: de opdrachtgever of het nutsbedrijf kan voor de start een plaatsbeschrijving laten opmaken, met gedateerde foto’s. Nodig de stad minstens één week vooraf uit. Zonder vaststelling die iedereen aanvaardt, wordt de plaats geacht in goede staat te zijn geweest (stadsreglement van 2021, art. 27). Andere steden zijn niet gelezen.',
+    'Infrastructuurwerken in Gent: de opdrachtgever of het nutsbedrijf kan voor de start een plaatsbeschrijving laten opmaken, met gedateerde foto’s. Nodig je de stad uit, doe dat dan minstens één week vooraf. Zonder vaststelling die iedereen aanvaardt, wordt de plaats geacht in goede staat te zijn geweest; voor werken van categorie 3 in dezelfde staat als de omgeving (stadsreglement van 2021, art. 27). Andere steden zijn niet gelezen.',
   'siteCondition.road.brussels':
     'Werken op de openbare weg in Brussel: wie het bericht van opstarting indient, zet eerst foto’s van bestaande schade in het systeem van de overheid. Zonder die foto’s wordt de plaats geacht in goede staat te zijn (ordonnantie van 3 mei 2018, art. 90). Foto’s in Flie volstaan niet: download ze hier en laad ze daar op.',
   'siteCondition.road.wallonia':
@@ -1991,6 +1991,8 @@ export const pagesNl: PageMessages = {
   'publicEvents.intro':
     'Noteer wat tijd of geld kost, of wat de overheid je verwijt. Flie toont tot wanneer je het moet melden en maakt een ontwerp van brief. Je kijkt die zelf na en verstuurt ze zelf. Noem geen personen.',
   'publicEvents.none': 'Niets genoteerd.',
+  'publicEvents.belowDecree':
+    'De geraamde waarde ligt onder € 30.000. Het koninklijk besluit van 14 januari 2013 geldt dan niet vanzelf: de termijnen hieronder gelden alleen als je opdrachtdocumenten dat zeggen.',
   'publicEvents.add': 'Gebeurtenis noteren',
   'publicEvents.kind': 'Wat er gebeurde',
   'publicEvents.kind.circumstance': 'Onvoorziene omstandigheid',
@@ -2014,14 +2016,22 @@ export const pagesNl: PageMessages = {
     'Meld het schriftelijk uiterlijk op {day}, met de invloed op termijn en kostprijs. Daarna vervalt je recht.',
   'publicEvents.by.authority':
     'Meld het schriftelijk uiterlijk op {day}, met de invloed op termijn en kostprijs. Daarna vervalt je recht.',
-  'publicEvents.by.oral-order': 'Bevestig het bevel schriftelijk, uiterlijk op {day}.',
+  'publicEvents.by.oral-order':
+    'Bevestig het bevel aan de leidend ambtenaar, aangetekend of met een elektronische zending die de dag bewijst, uiterlijk op {day}.',
   'publicEvents.by.failure-record':
     'Verstuur je verweer uiterlijk op {day}. Daarna geldt zwijgen als erkenning van de feiten.',
   'publicEvents.by.diary-entry':
     'Verstuur je opmerkingen uiterlijk op {day}. Daarna word je geacht akkoord te gaan met de vermelding.',
-  'publicEvents.byTime': 'Bevestig het bevel schriftelijk, uiterlijk op {day} om {time} (48 uur).',
+  'publicEvents.byTime':
+    'Bevestig het bevel aan de leidend ambtenaar, aangetekend of met een elektronische zending die de dag bewijst, uiterlijk op {day} om {time} (48 uur).',
   'publicEvents.noTime':
     'Het uur van het bevel is niet genoteerd; daarom telt Flie vanaf het begin van die dag.',
+  'publicEvents.newPrices':
+    'Wil je andere eenheidsprijzen omdat de hoeveelheden sterk wijzigen (art. 80, § 2)? Zeg het op dezelfde manier uiterlijk op {day}, 30 dagen na het bevel.',
+  'publicEvents.orderEffect':
+    'Meld de invloed op termijn en kostprijs zodra je die kent of hoort te kennen (art. 38/15).',
+  'publicEvents.runsOn':
+    'Die dag is geen werkdag. Volgens de telregels loopt de termijn door tot {day}, maar wacht daar niet op.',
   'publicEvents.sent': 'Verstuurd op {day}.',
   'publicEvents.sentLate': 'Verstuurd op {day}, na die termijn.',
   'publicEvents.passed': 'Termijn voorbij',
@@ -2042,7 +2052,7 @@ export const pagesNl: PageMessages = {
   'publicEvents.keepsMarking':
     'Verwijder eerst de schuldvorderingen, de gebeurtenissen en het voorschot.',
   'publicEvents.source':
-    'Koninklijk besluit van 14 januari 2013, art. 38/9 tot 38/16, 44, 80 en 83; geen specialist heeft dit nagekeken. Kalenderdagen: kijk een termijn na die op een weekend of feestdag eindigt. De opdrachtdocumenten kunnen de 30 en 90 dagen niet wijzigen als het besluit volledig op de opdracht van toepassing is. Kijk voor de andere termijnen je opdrachtdocumenten na. Voor kleine opdrachten geldt het besluit maar gedeeltelijk.',
+    'Koninklijk besluit van 14 januari 2013, art. 38/9 tot 38/16, 44, 80 en 83; geen specialist heeft dit nagekeken. Een termijn die op een zaterdag, zondag of feestdag eindigt, loopt door tot de volgende werkdag, behalve de 48 uur (art. 4 en de Europese verordening 1182/71). Laat dit voor een vervaltermijn nakijken. Voor je eigen termijnen toont Flie de vroegste dag: wacht niet langer. De opdrachtdocumenten kunnen de 30 en 90 dagen niet wijzigen als het besluit volledig op de opdracht van toepassing is. Kijk voor de andere termijnen je opdrachtdocumenten na. Onder een raming van € 30.000 geldt het besluit niet, tenzij je opdrachtdocumenten het toepasselijk maken (art. 5 en 6).',
   'wageNotices.title': 'Kennisgevingen over onbetaald loon',
   'wageNotices.intro':
     'Voor een schriftelijke kennisgeving van de sociale inspectie dat een bedrijf dat rechtstreeks of verder in de keten voor jou werkt, het loon van zijn werknemers op zwaarwichtige wijze niet betaalt. Bewaar de kennisgeving zelf elders: Flie bewaart er geen namen of lonen uit.',
@@ -2092,17 +2102,27 @@ export const pagesNl: PageMessages = {
   'wageNotices.source':
     'Loonbeschermingswet van 12 april 1965, art. 35/1 tot 35/6; Sociaal Strafwetboek, art. 49/1. Geen specialist heeft dit nagekeken. Flie beslist niet of je bedrijf aansprakelijk is, betaalt niets en stopt geen contract.',
   'publicContract.source':
-    'Koninklijk besluit van 14 januari 2013, art. 25, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Kalenderdagen: ga na of een termijn die op een weekend of feestdag eindigt, doorloopt. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
+    'Koninklijk besluit van 14 januari 2013, art. 25 tot 33, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Een termijn die op een zaterdag, zondag of feestdag eindigt, loopt door tot de volgende werkdag (art. 4 en de Europese verordening 1182/71). Voor je eigen termijnen toont Flie de vroegste dag: wacht niet langer. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
   'publicContract.noGuarantee': 'Geen borgtocht vastgelegd.',
+  'publicContract.belowDecree':
+    'De geraamde waarde ligt onder € 30.000. Het koninklijk besluit van 14 januari 2013 geldt dan niet vanzelf, alleen wat je opdrachtdocumenten zeggen. Zonder afspraak betaalt de overheid binnen 30 dagen na ontvangst van de factuur; daarna zijn rente en € 40 verschuldigd (wet van 2 augustus 2002, art. 4 tot 6).',
+  'publicContract.estimateMissing':
+    'Vul de geraamde waarde in: onder € 30.000 geldt het koninklijk besluit van 14 januari 2013 niet vanzelf (art. 5).',
   'publicContract.guaranteeNoValue':
     'Borgtocht van {percentage}. Vul de contractwaarde in bij de omvang van het project om de bedragen te zien.',
   'publicContract.guaranteeOf': 'Borgtocht van {percentage} van de contractwaarde: {amount}.',
   'publicContract.guaranteeBelow':
     'Onder een gunningsbedrag van € 50.000 mag de overheid geen borgtocht eisen.',
+  'publicContract.guaranteePost':
+    'Stel de borgtocht binnen 30 dagen nadat de opdracht gesloten is, tenzij de opdrachtdocumenten meer tijd geven. De jaarlijkse sluiting van je bedrijf telt niet mee (art. 27). Doe je het niet, ook niet binnen 15 dagen na een ingebrekestelling, dan kan de overheid het bedrag inhouden met een straf van 2% van het opdrachtbedrag, of een strengere maatregel nemen (art. 29).',
   'publicContract.dueFirst':
     'Vrij te geven borgtocht na de voorlopige oplevering: {first}; na de definitieve oplevering: {second}. Min wat je de overheid eventueel verschuldigd bent.',
   'publicContract.dueAll':
     'Volledig vrij te geven borgtocht: {amount}, min wat je de overheid eventueel verschuldigd bent.',
+  'publicContract.releaseBy':
+    'De overheid geeft de borgtocht die na deze oplevering vrijkomt, vrij uiterlijk op {day}, ook als je niets vraagt. Daarna heb je recht op rente of op de kosten van de borgstelling (art. 33). Stortte je geld, vraag het dan toch terug: die aanvraag geldt als schuldvordering voor de rente.',
+  'publicContract.askAcceptance':
+    'Vroeger of later klaar dan de vastgestelde dag? Meld het aangetekend, of met een elektronische zending die de dag bewijst, aan de leidend ambtenaar en vraag meteen de voorlopige oplevering. De 15 dagen lopen dan vanaf de ontvangst (art. 92, § 2).',
   'publicContract.provisionalBy':
     'Proces-verbaal van voorlopige oplevering, of van weigering, uiterlijk op {day}, zodra de proefresultaten gekend zijn.',
   'publicContract.provisional': 'Voorlopige oplevering op {day}.',
@@ -2127,8 +2147,12 @@ export const pagesNl: PageMessages = {
   'publicContract.paid': 'Betaald op {day}.',
   'publicContract.lateBy':
     'Te laat (dagen): {count}. Als je je eigen verplichtingen nakwam, zijn intrest en € 40 verschuldigd zonder ingebrekestelling (art. 69, §§ 1 en 2).',
+  'publicContract.lateCount': 'Te laat (dagen): {count}.',
   'publicContract.processing.30': '30 dagen',
-  'publicContract.processing.60': '60 dagen, voor een overheid erkend voor gezondheidszorg',
+  'publicContract.processing.60':
+    '60 dagen, voor gezondheidszorg of als de opdrachtdocumenten dat met redenen bepalen',
+  'publicContract.careTerm':
+    'Een overheid erkend voor gezondheidszorg kan in de opdrachtdocumenten ook hoogstens 30 dagen nazicht en daarna 60 dagen betaling vragen (art. 9, § 3/1). Dat volgt Flie niet.',
   'publicContract.field.label': 'Nummer of naam van de schuldvordering',
   'publicContract.field.amount': 'Bedrag zonder btw (€)',
   'publicContract.field.receivedOn': 'Ontvangen door de overheid, met de gedetailleerde staat',
@@ -9042,7 +9066,7 @@ export const pagesNl: PageMessages = {
   'acceptance.guaranteeHint': 'Neem die over uit het contract. Flie raadt ze niet.',
   'acceptance.follows': 'Wat daaruit volgt',
   'acceptance.law':
-    'Bronnen: oud Burgerlijk Wetboek, art. 1792 en 2270; Burgerlijk Wetboek, art. 7.4.56 en 7.4.57, voor contracten vanaf 1 september 2027; wet-Breyne, art. 9. Advies, niet nagekeken door een specialist.',
+    'Bronnen: oud Burgerlijk Wetboek, art. 1792 en 2270; Burgerlijk Wetboek, art. 7.4.56 en 7.4.57, voor contracten vanaf 1 september 2027; voor overheidsopdrachten het koninklijk besluit van 14 januari 2013, art. 84; wet-Breyne, art. 9. Advies, niet nagekeken door een specialist.',
   'acceptance.paper': 'Verslag van oplevering',
   'acceptance.paperHint':
     'Druk het af, vul het in op de werf en teken het met de klant. De open opleverpunten van het project staan erop.',
@@ -9061,6 +9085,10 @@ export const pagesNl: PageMessages = {
     'Tot {until}, geteld vanaf {from} op {start}. Het oud Burgerlijk Wetboek zegt niet vanaf welke oplevering: vraag het je adviseur.',
   'acceptance.ten.new':
     'Gebreken die blijken tot {until}, geteld vanaf {from} op {start}. Een vordering kan tot {claim}.',
+  'acceptance.ten.public':
+    'Tot {until}, geteld vanaf de voorlopige oplevering op {start}, als het koninklijk besluit van 14 januari 2013 geldt (art. 84, § 2) en je opdrachtdocumenten niets anders bepalen.',
+  'acceptance.ten.publicNew':
+    'Het nieuwe Burgerlijk Wetboek telt vanaf de definitieve oplevering, het koninklijk besluit vanaf de voorlopige. Vraag je adviseur welke dag telt.',
   'acceptance.ten.from.provisional': 'de voorlopige oplevering',
   'acceptance.ten.from.final': 'de definitieve oplevering',
   'acceptance.ten.from.single': 'de oplevering',
@@ -10363,7 +10391,7 @@ export const pagesNl: PageMessages = {
   'stop.noClaim.reason':
     'Flie maakt hier geen blad. Na een herroeping, een ernstige tekortkoming of een akkoord gelden andere regels: zie de contractcontrole van de offerte, of vraag raad aan uw adviseur.',
   'stop.noClaim.public':
-    'Flie maakt geen blad voor een overheidsopdracht: daar gelden andere regels.',
+    'Flie maakt geen blad voor een overheidsopdracht: daar gelden andere regels. Neemt de overheid werk weg of legt ze het een tijd stil, kijk dan naar art. 80, § 5, en 38/12 van het koninklijk besluit van 14 januari 2013: je kunt recht hebben op een vergoeding.',
   'stop.noClaim.contract-day': 'Noteer de dag van het contract om het blad te zien.',
   'stop.noClaim.price':
     'Het oude artikel gaat over werk tegen vaste prijs. Noteer dat de prijs vast is om het blad te zien, of vraag raad aan uw adviseur.',

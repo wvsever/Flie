@@ -1617,7 +1617,7 @@ export const pagesFr: PageMessages = {
   'tender.source.reasons':
     'Loi du 17 juin 2013, art. 29/1, § 1er, compté à partir du jour où l’autorité a envoyé sa lettre.',
   'tender.source.suspension':
-    'Loi du 17 juin 2013, art. 23, compté à partir de la dernière lettre envoyée, une fois les motifs donnés.',
+    'Loi du 17 juin 2013, art. 23, compté à partir de la dernière lettre envoyée, une fois les motifs donnés. N’attendez pas ce jour : sans délai d’attente, l’autorité peut conclure le marché tout de suite, et le juge ne peut alors en règle générale plus le suspendre (art. 30). Pour des travaux jusqu’à 2.702.000 € inclus, aucun délai d’attente n’est obligatoire en 2026 et 2027.',
   'tender.other.workingDay':
     'Ce jour n’est pas ouvrable ; le dernier jour ouvrable avant lui est le {date}.',
   'tender.other.short': 'Dans certains cas (art. 18) le délai est de dix jours : {date}.',
@@ -1639,7 +1639,7 @@ export const pagesFr: PageMessages = {
   'tender.before.recognition':
     'Agréation : {own}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
   'tender.before.recognitionClass':
-    'Agréation : {own}. Une estimation de cette taille demande la classe {class}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
+    'Agréation : {own}. C’est le montant de votre offre qui détermine la classe, pas l’estimation ; une offre égale à l’estimation demande la classe {class}. Vous devez avoir l’agréation à la conclusion du marché. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
   'tender.before.noRecognition': 'aucune enregistrée pour ce jour',
   'tender.before.debts':
     'Sous-traitants que vous citez : regardez leur dernier contrôle des dettes.',
@@ -1715,7 +1715,7 @@ export const pagesFr: PageMessages = {
   'siteCondition.why':
     'Des photos prises avant les travaux montrent plus tard ce qui était déjà fissuré ou usé. À côté de voisins particuliers, aucun texte lu ne les demande : c’est votre propre preuve. Flie ne dit jamais qui a causé un dégât.',
   'siteCondition.road.flanders':
-    'Travaux d’infrastructure à Gand : le client ou l’entreprise d’utilité publique peut faire dresser un état des lieux avant le début, avec des photos datées. Invitez la ville au moins une semaine à l’avance. Sans constat accepté par tous, le lieu est présumé avoir été en bon état (règlement communal de 2021, art. 27). Les autres villes n’ont pas été lues.',
+    'Travaux d’infrastructure à Gand : le client ou l’entreprise d’utilité publique peut faire dresser un état des lieux avant le début, avec des photos datées. Si vous invitez la ville, faites-le au moins une semaine à l’avance. Sans constat accepté par tous, le lieu est présumé avoir été en bon état ; pour les travaux de catégorie 3, dans le même état que les alentours (règlement communal de 2021, art. 27). Les autres villes n’ont pas été lues.',
   'siteCondition.road.brussels':
     'Travaux sur la voie publique à Bruxelles : celui qui introduit l’avis de démarrage place d’abord des photos des dégâts existants dans le système de l’administration. Sans elles, le lieu est présumé en bon état (ordonnance du 3 mai 2018, art. 90). Des photos dans Flie ne suffisent pas : téléchargez-les ici et déposez-les là-bas.',
   'siteCondition.road.wallonia':
@@ -2012,6 +2012,8 @@ export const pagesFr: PageMessages = {
   'publicEvents.intro':
     'Notez ce qui coûte du temps ou de l’argent, ou ce que l’autorité vous reproche. Flie indique jusqu’à quand le signaler et prépare la lettre. Vous la vérifiez et l’envoyez vous-même. Ne nommez personne.',
   'publicEvents.none': 'Rien de noté.',
+  'publicEvents.belowDecree':
+    'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.add': 'Noter un événement',
   'publicEvents.kind': 'Ce qui s’est passé',
   'publicEvents.kind.circumstance': 'Circonstance imprévue',
@@ -2035,14 +2037,22 @@ export const pagesFr: PageMessages = {
     'Signalez-le par écrit au plus tard le {day}, avec l’influence sur le délai et le coût. Ensuite, le droit est perdu.',
   'publicEvents.by.authority':
     'Signalez-le par écrit au plus tard le {day}, avec l’influence sur le délai et le coût. Ensuite, le droit est perdu.',
-  'publicEvents.by.oral-order': 'Confirmez l’ordre par écrit, au plus tard le {day}.',
+  'publicEvents.by.oral-order':
+    'Confirmez l’ordre au fonctionnaire dirigeant, par recommandé ou par un envoi électronique qui prouve la date, au plus tard le {day}.',
   'publicEvents.by.failure-record':
     'Envoyez votre défense au plus tard le {day}. Ensuite, le silence vaut reconnaissance des faits.',
   'publicEvents.by.diary-entry':
     'Envoyez vos remarques au plus tard le {day}. Ensuite, vous êtes réputé d’accord avec la mention.',
-  'publicEvents.byTime': 'Confirmez l’ordre par écrit au plus tard le {day} à {time} (48 heures).',
+  'publicEvents.byTime':
+    'Confirmez l’ordre au fonctionnaire dirigeant, par recommandé ou par un envoi électronique qui prouve la date, au plus tard le {day} à {time} (48 heures).',
   'publicEvents.noTime':
     'L’heure de l’ordre n’est pas notée ; Flie compte donc depuis le début de ce jour.',
+  'publicEvents.newPrices':
+    'Vous voulez d’autres prix unitaires parce que les quantités changent fortement (art. 80, § 2) ? Dites-le de la même manière au plus tard le {day}, 30 jours après l’ordre.',
+  'publicEvents.orderEffect':
+    'Signalez l’influence sur le délai et le coût dès que vous la connaissez ou devriez la connaître (art. 38/15).',
+  'publicEvents.runsOn':
+    'Ce jour n’est pas un jour ouvrable. Selon les règles de calcul, le délai court jusqu’au {day}, mais n’attendez pas ce jour.',
   'publicEvents.sent': 'Envoyée le {day}.',
   'publicEvents.sentLate': 'Envoyée le {day}, après ce délai.',
   'publicEvents.passed': 'Délai dépassé',
@@ -2063,7 +2073,7 @@ export const pagesFr: PageMessages = {
   'publicEvents.keepsMarking':
     'Supprimez d’abord les déclarations de créance, les événements et l’avance.',
   'publicEvents.source':
-    'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez un délai qui se termine un week-end ou un jour férié. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. L’arrêté ne s’applique qu’en partie aux petits marchés.',
+    'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Un délai qui se termine un samedi, un dimanche ou un jour férié court jusqu’au jour ouvrable suivant, sauf les 48 heures (art. 4 et règlement européen 1182/71). Faites-le vérifier pour un délai de déchéance. Pour vos propres délais, Flie montre le jour le plus tôt : n’attendez pas plus longtemps. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. Sous une estimation de 30 000 €, l’arrêté ne s’applique pas, sauf si vos documents du marché le rendent applicable (art. 5 et 6).',
   'wageNotices.title': 'Notifications de salaires impayés',
   'wageNotices.intro':
     'Pour une notification écrite de l’inspection sociale selon laquelle une entreprise qui travaille pour vous, directement ou plus bas dans la chaîne, manque gravement au paiement des salaires. Conservez la notification ailleurs : Flie n’en garde ni noms ni salaires.',
@@ -2113,17 +2123,27 @@ export const pagesFr: PageMessages = {
   'wageNotices.source':
     'Loi du 12 avril 1965 sur la protection de la rémunération, art. 35/1 à 35/6 ; Code pénal social, art. 49/1. Aucun spécialiste ne l’a vérifié. Flie ne décide pas si votre entreprise est responsable, ne paie rien et ne met fin à aucun contrat.',
   'publicContract.source':
-    'Arrêté royal du 14 janvier 2013, art. 25, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez si un délai qui se termine un week-end ou un jour férié est prolongé. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
+    'Arrêté royal du 14 janvier 2013, art. 25 à 33, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Un délai qui se termine un samedi, un dimanche ou un jour férié court jusqu’au jour ouvrable suivant (art. 4 et règlement européen 1182/71). Pour vos propres délais, Flie montre le jour le plus tôt : n’attendez pas plus longtemps. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
   'publicContract.noGuarantee': 'Aucun cautionnement enregistré.',
+  'publicContract.belowDecree':
+    'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : seuls vos documents du marché comptent. Sans accord, l’autorité paie dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.estimateMissing':
+    'Indiquez la valeur estimée : sous 30 000 €, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office (art. 5).',
   'publicContract.guaranteeNoValue':
     'Cautionnement de {percentage}. Indiquez la valeur du contrat dans l’étendue du projet pour voir les montants.',
   'publicContract.guaranteeOf': 'Cautionnement de {percentage} de la valeur du contrat : {amount}.',
   'publicContract.guaranteeBelow':
     'Sous un montant d’attribution de 50 000 €, l’autorité ne peut pas exiger de cautionnement.',
+  'publicContract.guaranteePost':
+    'Constituez le cautionnement dans les 30 jours de la conclusion du marché, sauf si les documents du marché donnent plus de temps. La fermeture annuelle de votre entreprise ne compte pas (art. 27). Si vous ne le faites pas, même dans les 15 jours d’une mise en demeure, l’autorité peut retenir le montant avec une pénalité de 2 % du montant du marché, ou prendre une mesure plus sévère (art. 29).',
   'publicContract.dueFirst':
     'Cautionnement à libérer après la réception provisoire : {first} ; après la réception définitive : {second}. Moins ce que vous devez éventuellement à l’autorité.',
   'publicContract.dueAll':
     'Cautionnement à libérer en totalité : {amount}, moins ce que vous devez éventuellement à l’autorité.',
+  'publicContract.releaseBy':
+    'L’autorité libère le cautionnement dû après cette réception au plus tard le {day}, même sans demande de votre part. Ensuite, vous avez droit à des intérêts ou aux frais du cautionnement (art. 33). Si vous avez versé de l’argent, demandez-le quand même : cette demande vaut déclaration de créance pour les intérêts.',
+  'publicContract.askAcceptance':
+    'Terminé avant ou après le jour fixé ? Signalez-le par recommandé, ou par un envoi électronique qui prouve la date, au fonctionnaire dirigeant et demandez en même temps la réception provisoire. Les 15 jours courent alors dès la réception de votre demande (art. 92, § 2).',
   'publicContract.provisionalBy':
     'Procès-verbal de réception provisoire, ou de refus, au plus tard le {day}, dès que les résultats des essais sont connus.',
   'publicContract.provisional': 'Réception provisoire le {day}.',
@@ -2148,8 +2168,12 @@ export const pagesFr: PageMessages = {
   'publicContract.paid': 'Payée le {day}.',
   'publicContract.lateBy':
     'En retard (jours) : {count}. Si vous avez rempli vos propres obligations, un intérêt et 40 € sont dus sans mise en demeure (art. 69, §§ 1 et 2).',
+  'publicContract.lateCount': 'En retard (jours) : {count}.',
   'publicContract.processing.30': '30 jours',
-  'publicContract.processing.60': '60 jours, pour une autorité reconnue pour les soins de santé',
+  'publicContract.processing.60':
+    '60 jours, pour les soins de santé ou si les documents du marché le prévoient avec motivation',
+  'publicContract.careTerm':
+    'Une autorité reconnue pour les soins de santé peut aussi prévoir dans les documents du marché 30 jours de vérification au plus, puis 60 jours de paiement (art. 9, § 3/1). Flie ne suit pas ce cas.',
   'publicContract.field.label': 'Numéro ou nom de la déclaration de créance',
   'publicContract.field.amount': 'Montant hors TVA (€)',
   'publicContract.field.receivedOn': 'Reçue par l’autorité, avec l’état détaillé',
@@ -9128,7 +9152,7 @@ export const pagesFr: PageMessages = {
   'acceptance.guaranteeHint': 'Reprenez-la du contrat. Flie ne la devine pas.',
   'acceptance.follows': 'Ce qui en découle',
   'acceptance.law':
-    'Sources : ancien Code civil, art. 1792 et 2270 ; Code civil, art. 7.4.56 et 7.4.57, pour les contrats conclus dès le 1er septembre 2027 ; loi Breyne, art. 9. Conseil non vérifié par un spécialiste.',
+    'Sources : ancien Code civil, art. 1792 et 2270 ; Code civil, art. 7.4.56 et 7.4.57, pour les contrats conclus dès le 1er septembre 2027 ; pour les marchés publics, l’arrêté royal du 14 janvier 2013, art. 84 ; loi Breyne, art. 9. Conseil non vérifié par un spécialiste.',
   'acceptance.paper': 'Procès-verbal de réception',
   'acceptance.paperHint':
     'Imprimez-le, complétez-le sur chantier et signez-le avec le client. Il reprend les réserves ouvertes du projet.',
@@ -9147,6 +9171,10 @@ export const pagesFr: PageMessages = {
     'Jusqu’au {until}, compté depuis {from} le {start}. L’ancien Code civil ne dit pas depuis quelle réception : demandez à votre conseiller.',
   'acceptance.ten.new':
     'Défauts qui apparaissent jusqu’au {until}, compté depuis {from} le {start}. Une action est possible jusqu’au {claim}.',
+  'acceptance.ten.public':
+    'Jusqu’au {until}, à compter de la réception provisoire du {start}, si l’arrêté royal du 14 janvier 2013 s’applique (art. 84, § 2) et si vos documents du marché ne prévoient rien d’autre.',
+  'acceptance.ten.publicNew':
+    'Le nouveau Code civil compte à partir de la réception définitive, l’arrêté royal à partir de la réception provisoire. Demandez à votre conseiller quel jour compte.',
   'acceptance.ten.from.provisional': 'la réception provisoire',
   'acceptance.ten.from.final': 'la réception définitive',
   'acceptance.ten.from.single': 'la réception',
@@ -10466,7 +10494,7 @@ export const pagesFr: PageMessages = {
   'stop.noClaim.reason':
     'Flie ne prépare pas de feuille ici. Après une rétractation, un manquement grave ou un accord, d’autres règles s’appliquent : voyez les vérifications du contrat dans le devis, ou consultez votre conseiller.',
   'stop.noClaim.public':
-    'Flie ne prépare pas de feuille pour un marché public : d’autres règles s’y appliquent.',
+    'Flie ne prépare pas de feuille pour un marché public : d’autres règles s’y appliquent. Si l’autorité retire du travail ou l’arrête un temps, voyez les art. 80, § 5, et 38/12 de l’arrêté royal du 14 janvier 2013 : vous pouvez avoir droit à une indemnité.',
   'stop.noClaim.contract-day': 'Notez la date du contrat pour voir la feuille.',
   'stop.noClaim.price':
     'L’ancien article concerne les travaux à prix fixe. Notez que le prix est fixe pour voir la feuille, ou consultez votre conseiller.',
