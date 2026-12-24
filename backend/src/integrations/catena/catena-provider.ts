@@ -11,7 +11,7 @@ import type {
   CatenaPage,
   CatenaReader,
 } from '../../application/catena-ports';
-import { problemCode } from '../rsz/rsz-problem';
+import { postToRsz, type RszPostDeps } from '../rsz/rsz-post';
 import {
   CATENA_BASE_URL,
   CATENA_PAGE_SIZE,
@@ -25,16 +25,12 @@ import {
   type CatenaEnvironment,
 } from './catena-contract';
 
-export interface CatenaProviderDeps {
+export interface CatenaProviderDeps extends RszPostDeps {
   readonly environment: CatenaEnvironment;
   /** What the page calls it; the mock passes `mock`. */
   readonly mode?: CatenaMode;
-  readonly accessToken: () => Promise<string>;
-  readonly fetch: typeof fetch;
-  readonly timeoutMs?: number;
 }
 
-const DEFAULT_TIMEOUT_MS = 15_000;
 /** Pages read of one declaration's contracts or relationships; more is said, not hidden. */
 const MAX_PAGES = 4;
 
@@ -45,49 +41,18 @@ export class CatenaProvider implements CatenaReader {
     this.mode = deps.mode ?? deps.environment;
   }
 
-  private async searchPage<T>(
+  private searchPage<T>(
     path: string,
     body: unknown,
     page: number,
     read: (item: unknown) => T | null,
   ): Promise<CatenaAnswer<CatenaPage<T>>> {
-    let token: string;
-    try {
-      token = await this.deps.accessToken();
-    } catch {
-      return { kind: 'unavailable', note: 'no-token' };
-    }
-    let response: Response;
-    let answer: unknown;
-    try {
-      response = await this.deps.fetch(
-        `${CATENA_BASE_URL[this.deps.environment]}${path}?page=${String(page)}&pageSize=${String(CATENA_PAGE_SIZE)}`,
-        {
-          method: 'POST',
-          headers: {
-            authorization: `Bearer ${token}`,
-            'content-type': 'application/json',
-            accept: 'application/json, application/problem+json',
-          },
-          body: JSON.stringify(body),
-          signal: AbortSignal.timeout(this.deps.timeoutMs ?? DEFAULT_TIMEOUT_MS),
-        },
-      );
-      const raw = await response.text();
-      try {
-        answer = JSON.parse(raw) as unknown;
-      } catch {
-        answer = null;
-      }
-    } catch (error: unknown) {
-      const timedOut = error instanceof DOMException && error.name === 'TimeoutError';
-      return { kind: 'unavailable', note: timedOut ? 'timeout' : 'transport-error' };
-    }
-    if (response.status >= 500) return { kind: 'unavailable', note: 'server-error' };
-    if (response.status >= 400)
-      return { kind: 'refused', code: problemCode(answer, response.status) };
-    const value = response.status === 200 ? readPage(answer, read) : null;
-    return value === null ? { kind: 'unreadable' } : { kind: 'read', value };
+    return postToRsz(
+      this.deps,
+      `${CATENA_BASE_URL[this.deps.environment]}${path}?page=${String(page)}&pageSize=${String(CATENA_PAGE_SIZE)}`,
+      body,
+      (answer) => readPage(answer, read),
+    );
   }
 
   /** Every page up to the limit; `total` tells when there were more. */

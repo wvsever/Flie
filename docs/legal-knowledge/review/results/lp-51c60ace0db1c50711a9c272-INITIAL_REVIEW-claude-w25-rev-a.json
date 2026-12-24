@@ -1,0 +1,729 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-51c60ace0db1c50711a9c272",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:35:10Z",
+  "completedAt": "2026-12-23T19:42:24Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-6d324318-4de9-4259-832a-4f4ec44387b9",
+    "lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110",
+    "lk-7917db3b-d90e-443e-8227-2a0755406212",
+    "lk-8481d8b4-0fcb-40f8-b8d5-7a38a761ef3d",
+    "lk-8f7ddf83-e67c-4cd9-97b1-3eb0c50a5367",
+    "lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec",
+    "lk-b2fcdcdb-7eb5-42bf-93bb-2d5a3279d78b",
+    "lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d",
+    "lk-bb590064-21a2-48c1-a13f-4500e422c68e",
+    "lk-bd46f66e-0b59-477d-a37f-9db270fe2f26",
+    "lk-bd62db85-b202-47f2-be85-d3ba2b67c161",
+    "lk-c45d154a-3606-4fc9-a0ca-74a56fda435a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6d324318-4de9-4259-832a-4f4ec44387b9",
+      "inputSha256": "f0f19994228eb6ed60bc8b93398f5082ca1b381e00a9a5bd26133ac82d646948",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1a60f2fc07852e24641927f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f4973c4c515cbeca71bb1be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "f0f19994228eb6ed60bc8b93398f5082ca1b381e00a9a5bd26133ac82d646948",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating a classified depot with tank loading areas or a permit-imposed hydrocarbon separator falls under these VLAREM II provisions in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Quotes e1-e5 match annex 5.17.7 points 3.1, 3.3 and 3.4 (text lines 43046, 43359, 43407, 43413) in the 1 January 2025 version; the explanatory wording of e4 and the open question whether point 3.4 governs the choice of collection system are correctly bounded. One rule (rainwater routing with its separator-unsuitability limits); no active duplicate among the records citing the annex point 3 passages (lk-7917db3b, lk-f0438fd5, lk-e4f81fa1, lk-276e879f, lk-78cdc09e, lk-abac22df state different rules)."
+    },
+    {
+      "propositionId": "lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110",
+      "inputSha256": "1d67813f39494411b1200c0c69fd82dfc9b39edd3d23194922bc8d6715790983",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4.2.3bis.5 VLAREM II (version from 1 January 2025, text line 41315: 'De koolwaterstofafscheider voldoet aan de bepalingen, vermeld in bijlage 5.17.7') makes the annex 5.17.7 separator provisions binding for every hydrocarbon separator within section 4.2.3bis, that is every separator imposed as a condition in the environmental permit of a classified installation (art. 4.2.3bis.1, text line 30240), not only for tank installations. The record limits its actor to 'a tank installation whose liquid-tight areas drain through a hydrocarbon separator' and its scope limitation to chapters 5.6, 5.17.4 and 6.5, and says art. 4.2.3bis was not re-read although it is archived; this understates who is bound (for example construction depots with permit-imposed separators at wash areas, scrap or waste storage). It also leaves the content of the referenced art. 4.2.3bis.4 unstated: the operator inspects the separator at least every three months and keeps a logbook of the inspections, unless the separator has an alarm system (text line 30249), while annex point 3.2.2, 4° requires an alarm system on every separator.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Cite art. 4.2.3bis.1 (p-e0a268e1fb586c12b5a395f2) and art. 4.2.3bis.5 (p-c6c3d3674378628b99850d9e) as the scope basis; state the actor as the operator of a classified installation with a hydrocarbon separator imposed in its environmental permit (including tank installations); state the art. 4.2.3bis.4 content (p-d1a60f2fc07852e24641927f) as the referenced inspection rule and remove the 'not re-read' limitation; keep the six-yearly internal inspection, the double-walled exemption and the 1 January 2028 deadline."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1a60f2fc07852e24641927f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f4973c4c515cbeca71bb1be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "1d67813f39494411b1200c0c69fd82dfc9b39edd3d23194922bc8d6715790983",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating a classified depot with tank loading areas or a permit-imposed hydrocarbon separator falls under these VLAREM II provisions in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Quotes e1, e2, e7, e8 and e11 match annex 5.17.7 points 3.2, 3.2.3 and 3.4. Atomic and no active duplicate; blocking only on the scope basis (art. 4.2.3bis.5)."
+    },
+    {
+      "propositionId": "lk-7917db3b-d90e-443e-8227-2a0755406212",
+      "inputSha256": "2d0c2b58df1213fc90b7aa36f47d8ea7059e102304880772542a7adb74b78cea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "2d0c2b58df1213fc90b7aa36f47d8ea7059e102304880772542a7adb74b78cea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating a classified depot with tank loading areas or a permit-imposed hydrocarbon separator falls under these VLAREM II provisions in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Quotes e1-e4 match annex 5.17.7 points 3.1 and 3.3; the explanatory status of 'het meest geschikte middel' is correctly bounded and the mandatory slopes/gutters sentence and point 3.3 pad features are stated as text. Arts. 5.6.1.1.10 and 5.17.4.1.16, 4° a), b) and g) (text lines 41352-41363, 41797-41808) confirm that the referring articles require liquid-tight zones draining to a collection system 'rekening houdend met' annex 5.17.7. No active duplicate."
+    },
+    {
+      "propositionId": "lk-8481d8b4-0fcb-40f8-b8d5-7a38a761ef3d",
+      "inputSha256": "a7cf157d9e8d712eb41c4cc6af30011b3f6f8578e1d0d1227af0835cf10a5b70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6afd0505d69ba0ef67324c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57f9242f2f2c88889da5e59f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2017aed61506e6027dc736dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d30507da1cb9fc087cb820c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59d3933244af80437ad06d9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "a7cf157d9e8d712eb41c4cc6af30011b3f6f8578e1d0d1227af0835cf10a5b70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and renovation contractors build private heating-oil storage installations governed by VLAREM II chapter 6.5 in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Arts. 6.5.4.2, 6.5.6.1 and 6.5.7.1 (versions from 1 January 2025, text lines 42264, 42333, 42336) match the quotes; scope art. 6.5.1.1 (private installations under 5,000 kg heating a mainly residential building) read; the definition link and the existing-tank reading are correctly marked as interpretation; the Codex 13 December 2026 table of contents shows no later version. Art. 6.5.4.1/1 is in a separate record (lk-32a050d0). No active duplicate."
+    },
+    {
+      "propositionId": "lk-8f7ddf83-e67c-4cd9-97b1-3eb0c50a5367",
+      "inputSha256": "04b8d7d55d2f10b1a063c1f92e37268a6e7671e417dcc67bb0675462a8eb485e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-375bf48a47d8423da93e5437",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f325ab9a0420e92926d68045",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ca963a84c7bc9fb9dbc9d02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb144a37f7e7545035c20ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09df2fa23cdb08b9185d02c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0ab3a78ce993e442259a040",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "04b8d7d55d2f10b1a063c1f92e37268a6e7671e417dcc67bb0675462a8eb485e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors building or renovating classified pools execute the operator's design duty; the rule binds the operator, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 5.32.8.2.1.2 § 4, third paragraph (text line 35811) matches e5, including the pre-1 July 2014 pump/alternative exception; scope art. 5.32.8.1.1 (version 9 March 2024) correctly stated with the hotel/apartment exclusion and its residual obligations; the 'dit artikel' transitional sentence in § 1 is quoted as written. No later version in the Codex 13 December 2026 table of contents. No active duplicate among the art. 5.32.8.2.1.2 successors."
+    },
+    {
+      "propositionId": "lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec",
+      "inputSha256": "d2b71427e78eedfc1ad2461fffce7376074a418b9c5969b679841b59f253470b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4.2.3bis.5 VLAREM II (version from 1 January 2025, text line 41315: 'De koolwaterstofafscheider voldoet aan de bepalingen, vermeld in bijlage 5.17.7') makes the annex 5.17.7 separator provisions binding for every hydrocarbon separator within section 4.2.3bis, that is every separator imposed as a condition in the environmental permit of a classified installation (art. 4.2.3bis.1, text line 30240), not only for tank installations. The record limits its actor to 'a tank installation whose liquid-tight areas drain through a hydrocarbon separator' and its scope limitation to chapters 5.6, 5.17.4 and 6.5, and says art. 4.2.3bis was not re-read although it is archived; this understates who is bound (for example construction depots with permit-imposed separators at wash areas, scrap or waste storage).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Cite art. 4.2.3bis.1 (p-e0a268e1fb586c12b5a395f2) and art. 4.2.3bis.5 (p-c6c3d3674378628b99850d9e) as the scope basis; state the actor as the operator of a classified installation with a hydrocarbon separator imposed in its environmental permit (including tank installations); note the separate art. 4.2.3bis.4 inspection logbook (p-d1a60f2fc07852e24641927f) as related, and replace the 'not re-read' limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1a60f2fc07852e24641927f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f4973c4c515cbeca71bb1be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "d2b71427e78eedfc1ad2461fffce7376074a418b9c5969b679841b59f253470b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating a classified depot with tank loading areas or a permit-imposed hydrocarbon separator falls under these VLAREM II provisions in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Quotes e1, e2 and e9-e12 match annex 5.17.7 points 3.2.3 and 3.4. Atomic and no active duplicate; blocking only on the scope basis (art. 4.2.3bis.5)."
+    },
+    {
+      "propositionId": "lk-b2fcdcdb-7eb5-42bf-93bb-2d5a3279d78b",
+      "inputSha256": "bacb7967b084acedd5efcf97da168054d7bf89061317f2ed65bbc6228fb24c37",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins separate rules of annex 5.17.7 points 3.1 and 3.3 with different subjects and triggers: the liquid-tight loading area with collection and removal of collected liquids, the treatment of rainwater on liquid-tight floors with the separator-unsuitability limits, and the closing of direct sewer or surface-water connections during loading with manual reopening.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as historical with lifecycle SPLIT; the rules are carried by the successors lk-7917db3b-d90e-443e-8227-2a0755406212, lk-6d324318-4de9-4259-832a-4f4ec44387b9, lk-f0438fd5-fba3-4197-8509-d1fc5170b8d5, each reviewed on its own revision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-7917db3b-d90e-443e-8227-2a0755406212",
+        "lk-6d324318-4de9-4259-832a-4f4ec44387b9",
+        "lk-f0438fd5-fba3-4197-8509-d1fc5170b8d5"
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "bacb7967b084acedd5efcf97da168054d7bf89061317f2ed65bbc6228fb24c37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating a classified depot with tank loading areas or a permit-imposed hydrocarbon separator falls under these VLAREM II provisions in the Flemish Region.",
+        "blind": false
+      },
+      "notes": "Original read against the binding text; it joins independently amendable rules and is already marked SPLIT with successor edges. Attested non-blind: the record's lifecycle reason and its successors' limitations state earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d",
+      "inputSha256": "1c9e537cd9d10612ef07789b813f0728d9c4c8692132ca41be581d21426916db",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins the separate design requirements of art. 5.32.8.2.1.2 (§ 1 grab rail, § 3 depth marking and therapy-bath depth, § 4 no dead corners, 30% recycling and the drain with its pre-1 July 2014 exception) and omits § 2 (slip-resistant bottom).",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as historical with lifecycle SPLIT; the rules are carried by the successors lk-075ee496-ef2d-46b4-a6cf-8c6130125402, lk-19189dfb-c7fd-4f1e-a975-84746416710a, lk-c682cd62-f8fe-4524-95ba-9af63526139f, lk-c45d154a-3606-4fc9-a0ca-74a56fda435a, lk-48ad296a-d2f6-4506-9564-d8983b3461f5, lk-2a1c7051-0ed6-41c8-864e-382d1aa4ccf6, lk-8f7ddf83-e67c-4cd9-97b1-3eb0c50a5367, each reviewed on its own revision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-375bf48a47d8423da93e5437",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f325ab9a0420e92926d68045",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ca963a84c7bc9fb9dbc9d02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb144a37f7e7545035c20ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09df2fa23cdb08b9185d02c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c7852cc8c59ebee2e49227c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0ab3a78ce993e442259a040",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-075ee496-ef2d-46b4-a6cf-8c6130125402",
+        "lk-19189dfb-c7fd-4f1e-a975-84746416710a",
+        "lk-c682cd62-f8fe-4524-95ba-9af63526139f",
+        "lk-c45d154a-3606-4fc9-a0ca-74a56fda435a",
+        "lk-48ad296a-d2f6-4506-9564-d8983b3461f5",
+        "lk-2a1c7051-0ed6-41c8-864e-382d1aa4ccf6",
+        "lk-8f7ddf83-e67c-4cd9-97b1-3eb0c50a5367"
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "1c9e537cd9d10612ef07789b813f0728d9c4c8692132ca41be581d21426916db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors building or renovating classified pools execute the operator's design duty; the rule binds the operator, as the record states.",
+        "blind": false
+      },
+      "notes": "Original read against the binding text; it joins independently amendable rules and is already marked SPLIT with successor edges. Attested non-blind: the record's lifecycle reason and its successors' limitations state earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-bb590064-21a2-48c1-a13f-4500e422c68e",
+      "inputSha256": "32d2c53d23f2c2c9964173c1544111750cb74151ce2d4bfc75b4a393c2416198",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins separate rules of annex 5.17.7 points 3.2-3.4: the separator requirement and design, sizing, installation, inspection with the double-walled exemption, and the operator's logbook and documents, each independently amendable.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as historical with lifecycle SPLIT; the rules are carried by the successors lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04, lk-276e879f-643a-4627-91b3-ce215a5e31bc, lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110, lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec, each reviewed on its own revision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1a60f2fc07852e24641927f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f4973c4c515cbeca71bb1be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+        "lk-276e879f-643a-4627-91b3-ce215a5e31bc",
+        "lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110",
+        "lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec"
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "32d2c53d23f2c2c9964173c1544111750cb74151ce2d4bfc75b4a393c2416198",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating a classified depot with tank loading areas or a permit-imposed hydrocarbon separator falls under these VLAREM II provisions in the Flemish Region.",
+        "blind": false
+      },
+      "notes": "Original read against the binding text; it joins independently amendable rules and is already marked SPLIT with successor edges. Attested non-blind: the record's lifecycle reason and its successors' limitations state earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-bd46f66e-0b59-477d-a37f-9db270fe2f26",
+      "inputSha256": "e1c901c89b985d6aa5dfe0776cdd3ccb27ece6dacdc8e74e31eee9dada9ea398",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins art. 6.5.4.1/1 (tank manufacture and construction control) and art. 6.5.4.2 (certified or tested products and parts), two separate obligations, and attaches the art. 6.5.6.1 definition without marking that link as interpretation.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as historical with lifecycle SPLIT; the rules are carried by the successors lk-32a050d0-dcfe-44ac-890c-dd3ea4235ab5, lk-8481d8b4-0fcb-40f8-b8d5-7a38a761ef3d, each reviewed on its own revision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57f9242f2f2c88889da5e59f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6afd0505d69ba0ef67324c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-32a050d0-dcfe-44ac-890c-dd3ea4235ab5",
+        "lk-8481d8b4-0fcb-40f8-b8d5-7a38a761ef3d"
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "e1c901c89b985d6aa5dfe0776cdd3ccb27ece6dacdc8e74e31eee9dada9ea398",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and renovation contractors build private heating-oil storage installations governed by VLAREM II chapter 6.5 in the Flemish Region.",
+        "blind": false
+      },
+      "notes": "Original read against the binding text; it joins independently amendable rules and is already marked SPLIT with successor edges. Attested non-blind: the record's lifecycle reason and its successors' limitations state earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-bd62db85-b202-47f2-be85-d3ba2b67c161",
+      "inputSha256": "9ed2d12da8dd1dd4530f4a45fcc5073f5e33d9bb88b7dcbe7bda48d09668876b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two independent rules of art. 4.2.1.3: § 4 (full separation of wastewater and rainwater when a separated sewer is laid or relaid, with the permit and existing-building exceptions) and § 5 (decreasing priority order for rainwater disposal, public sewer only as last resort).",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as historical with lifecycle SPLIT; the rules are carried by the successors lk-61c469c7-4add-43a6-9ff7-74614e32ea17, lk-fd96c781-7bc4-477f-a652-a438652404d0, each reviewed on its own revision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a4c4b4a236960aa177e98a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac9655d73b7a06f5f25f927",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-61c469c7-4add-43a6-9ff7-74614e32ea17",
+        "lk-fd96c781-7bc4-477f-a652-a438652404d0"
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "9ed2d12da8dd1dd4530f4a45fcc5073f5e33d9bb88b7dcbe7bda48d09668876b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operating classified installations in the Flemish Region discharge rainwater and wastewater under VLAREM II art. 4.2.1.3.",
+        "blind": false
+      },
+      "notes": "Original read against the binding text; it joins independently amendable rules and is already marked SPLIT with successor edges. Attested non-blind: the record's lifecycle reason and its successors' limitations state earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-c45d154a-3606-4fc9-a0ca-74a56fda435a",
+      "inputSha256": "3a24e7eb0b3c60732f0e14324a8487669f44176651b51e523f68c9934e4aceb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-375bf48a47d8423da93e5437",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f325ab9a0420e92926d68045",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ca963a84c7bc9fb9dbc9d02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb144a37f7e7545035c20ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09df2fa23cdb08b9185d02c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c7852cc8c59ebee2e49227c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad publication of the BVR texts that set the VLAREM II versions read (not read; the Codex Vlaanderen consolidation was used, with the 13 December 2026 Codex table of contents for currency)"
+      ],
+      "attestation": {
+        "propositionSha256": "3a24e7eb0b3c60732f0e14324a8487669f44176651b51e523f68c9934e4aceb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors building or renovating classified pools execute the operator's design duty; the rule binds the operator, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 5.32.8.2.1.2 § 3, 2° (text line 35805) matches e3 and e10: therapy bath at most 1.5 m deep; scope and transitional rule correctly stated; no derogation found in the section for this paragraph. No active duplicate (lk-c682cd62 covers § 3, 1°)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ]
+}

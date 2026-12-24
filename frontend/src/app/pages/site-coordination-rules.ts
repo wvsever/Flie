@@ -21,6 +21,7 @@ export const RISK_ACTIVITIES = [
   'heavy-prefabricated',
 ] as const;
 export type RiskActivity = (typeof RISK_ACTIVITIES)[number];
+export type RiskActivityDays = Readonly<Partial<Record<RiskActivity, number>>>;
 export type SiteSurface = 'under-500' | '500-or-more';
 
 /** As `GET /worksites/{id}/coordination` returns them; null is not recorded. */
@@ -30,6 +31,8 @@ export interface SiteCoordination {
   readonly surface: SiteSurface | null;
   readonly annexV: boolean | null;
   readonly riskActivities: readonly RiskActivity[] | null;
+  /** Planned working days per activity, where recorded; absent in an answer kept from before. */
+  readonly riskActivityDays?: RiskActivityDays | null;
   readonly workingDays: number | null;
   readonly peakWorkers: number | null;
   readonly manDays: number | null;
@@ -72,6 +75,13 @@ export interface NoticeAdvice {
   readonly state: 'recorded' | 'likely' | 'not-indicated' | 'unknown';
   /** Which ground of art. 45 the facts meet: 1° risk activities, 2° size of art. 26, § 2. */
   readonly grounds: readonly ('risk' | 'size')[];
+  /** The working days recorded for the site's risk activities, added up; null without any. */
+  readonly activityDays: number | null;
+  /**
+   * Likely only because the site takes more than five days, while the activities, each with its
+   * days recorded, take five or fewer together: art. 45, 1° can be read either way.
+   */
+  readonly readingsDiffer: boolean;
   /** At least 15 calendar days before the start (art. 46, first paragraph). */
   readonly sendBy: string | null;
   /** Posted on site at least 10 calendar days before the start (art. 46, second paragraph). */
@@ -110,12 +120,17 @@ function overManDays(facts: SiteCoordination): Maybe {
  * Art. 45: a prior notice for a site with one or more activities of art. 26, § 1, whose total
  * duration exceeds five working days (1°), or whose expected size is that of art. 26, § 2: more
  * than thirty working days with more than twenty workers at the same time, or more than 500
- * man-days (2°). The duration is read as the site's expected working days, which says "likely"
- * at least as often as reading it as the activities' own days.
+ * man-days (2°). "Waarvan de totale duur" can be the site's duration or the activities' own, so
+ * either one above five days says "likely"; where only the site's is, `readingsDiffer` says so.
  */
 export function noticeAdvice(facts: SiteCoordination): NoticeAdvice {
   const risk: Maybe = facts.riskActivities === null ? null : facts.riskActivities.length > 0;
-  const byRisk = and(risk, above(facts.workingDays, 5));
+  const days = (facts.riskActivities ?? []).map((activity) => facts.riskActivityDays?.[activity]);
+  const recordedDays = days.filter((value) => value !== undefined);
+  const activityDays =
+    recordedDays.length === 0 ? null : recordedDays.reduce((sum, value) => sum + value, 0);
+  const activitiesOver = activityDays !== null && activityDays > 5;
+  const byRisk = and(risk, activitiesOver ? true : above(facts.workingDays, 5));
   const bySize = or(
     and(above(facts.workingDays, 30), above(facts.peakWorkers, 20)),
     overManDays(facts),
@@ -146,6 +161,9 @@ export function noticeAdvice(facts: SiteCoordination): NoticeAdvice {
             ? 'not-indicated'
             : 'unknown',
     grounds,
+    activityDays,
+    readingsDiffer:
+      byRisk === true && bySize !== true && !activitiesOver && recordedDays.length === days.length,
     sendBy,
     postBy,
     late: facts.noticeSentOn !== null && sendBy !== null && facts.noticeSentOn > sendBy,

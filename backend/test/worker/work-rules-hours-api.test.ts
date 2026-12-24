@@ -13,6 +13,7 @@ interface Value {
     days: number[];
     windowStart: string;
     windowEnd: string;
+    dayWindows: { day: number; windowStart: string; windowEnd: string }[];
     minDailyMinutes: number | null;
     maxDailyMinutes: number | null;
     normalWeeklyMinutes: number | null;
@@ -28,6 +29,7 @@ const framework = (overrides: Partial<Value> = {}): Value => ({
     days: [1, 2, 3, 4, 5],
     windowStart: '06:00',
     windowEnd: '19:00',
+    dayWindows: [{ day: 5, windowStart: '06:00', windowEnd: '13:00' }],
     minDailyMinutes: 240,
     maxDailyMinutes: 540,
     normalWeeklyMinutes: 2400,
@@ -97,6 +99,17 @@ describe('work rules hours', () => {
       'windowEnd',
       'before-start',
     ]);
+    const friday = { day: 5, windowStart: '06:00', windowEnd: '13:00' };
+    for (const dayWindows of [
+      'friday',
+      [{ ...friday, day: 6 }],
+      [friday, friday],
+      [{ ...friday, windowEnd: '05:00' }],
+    ])
+      expect(await field({ ...framework(), hours: { ...hours, dayWindows } })).toEqual([
+        'dayWindows',
+        'format',
+      ]);
     expect(await field({ ...framework(), hours: { ...hours, maxDailyMinutes: 120 } })).toEqual([
       'maxDailyMinutes',
       'below-minimum',

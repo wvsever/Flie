@@ -8002,6 +8002,21 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62',
   },
   {
+    id: 'arei-amendment-royal-decree-2026-07-20-gazette',
+    title:
+      'Royal decree of 20 July 2026 amending Book 3 chapter 7.1 of the electrical installations rules (AREI), Dutch and French, as published in the Belgian Official Gazette of 10 August 2026 with the tables that Justel leaves out (excerpt: PDF pages 13 to 26 of a copy of the issue hosted by Unia)',
+    url: 'https://www.unia.be/files/Publicatie-BS-SWP-Dts-10.08.26-p.174.pdf#page=13',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
+    excerptOf: {
+      originalSha256: '4d8aeaa01b7ce9b1541662acbcfb9d5243fa2d86b1c4424949b964404a0044d6',
+      pages: '13-26',
+    },
+    ext: 'pdf',
+    sha256: '4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c',
+  },
+  {
     id: 'arei-amendment-royal-decree-2026-08-13',
     title:
       'Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)',
@@ -13085,6 +13100,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89',
+  },
+  {
+    id: 'be-2024009613-gazette-article',
+    title:
+      'Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-10-28&numac=2024009613',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7699547b0aa2c5827b4d189782357e5f6ad1819977ff93ab6f937ac792cb5770',
   },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
