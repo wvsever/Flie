@@ -39,7 +39,7 @@ BC48, BC49, BC52, BC53, BC57, BC62, BC63 and BC35's special-work hours were alre
 
 ## New tickets
 
-Each is proposed and waits for the owner (item 199).
+The project owner accepted all fifteen on 24 December 2026 ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)).
 
 | Ticket | Priority | Title |
 |---|---|---|

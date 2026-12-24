@@ -10158,6 +10158,119 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /wage-notices:
+    get:
+      operationId: listWageNotices
+      summary: The inspection's notices about unpaid wages, with the companies they can concern (administrators, BC46).
+      description: >-
+        Facts only; the browser works out when joint liability can start and which projects are involved (ADR 0098).
+      responses:
+        '200':
+          description: The notices, latest first, the companies in active projects' chains and the other employers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notices, companies, employers]
+                properties:
+                  notices:
+                    type: array
+                    maxItems: 200
+                    items: { $ref: '#/components/schemas/WageNotice' }
+                  companies:
+                    type: array
+                    items:
+                      type: object
+                      required: [name, companyNumber, projectId, projectLabel, direct]
+                      properties:
+                        name: { type: string }
+                        companyNumber: { type: [string, 'null'] }
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+                        direct:
+                          type: boolean
+                          description: Hired by the company itself, which falls under art. 35/6/3 instead.
+                  employers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, companyNumber]
+                      properties:
+                        id: { type: string, format: uuid }
+                        name: { type: string }
+                        companyNumber: { type: [string, 'null'] }
+        '403': { $ref: '#/components/responses/Problem' }
+  /wage-notices/hours:
+    get:
+      operationId: readEmployerHours
+      summary: The time another employer's workers recorded on the company's sites in a month (administrators, BC46).
+      description: >-
+        Per worker and site, approved or not, on the days this employer engaged the worker. Empty for the company itself
+        and for an unknown employer. Nothing is stored.
+      parameters:
+        - { name: employerId, in: query, required: true, schema: { type: string, format: uuid } }
+        - {
+            name: month,
+            in: query,
+            required: true,
+            schema: { type: string, pattern: '^\d{4}-\d{2}$' },
+          }
+      responses:
+        '200':
+          description: The recorded time.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [hours]
+                properties:
+                  hours:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, workerName, siteLabel, minutes]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        workerName: { type: string }
+                        siteLabel: { type: [string, 'null'] }
+                        minutes: { type: integer, minimum: 0 }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /wage-notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveWageNotice
+      summary: Record a notice about unpaid wages, or change it (administrators, BC46).
+      description: >-
+        The browser chooses the id. version is the one read, 0 for a new notice; a repeat of the same save answers alike,
+        another stored version is 409 stale-version, and 409 too-many-notices at 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WageNoticeFields' }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notice]
+                properties:
+                  notice: { $ref: '#/components/schemas/WageNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWageNotice
+      summary: Remove a notice (administrators, BC46).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /payroll/team-work:
     get:
       operationId: readTeamWork
@@ -16103,6 +16216,32 @@ components:
           description: Only for a record of failure, when the authority set a shorter period.
         sentOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         figuresSentOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    WageNoticeFields:
+      type: object
+      required: [version, companyName, receivedOn]
+      properties:
+        version: { type: integer, minimum: 0 }
+        companyName: { type: string, minLength: 1, maxLength: 120 }
+        companyNumber:
+          { type: [string, 'null'], description: Ten digits with a valid check number. }
+        receivedOn: { $ref: '#/components/schemas/LocalDate' }
+        liabilityFrom:
+          type: [string, 'null']
+          format: date
+          description: The period of joint liability as the notice names it, not worked out.
+        liabilityUntil: { type: [string, 'null'], format: date }
+        reference: { type: [string, 'null'], maxLength: 40 }
+        postedOn:
+          type: [string, 'null']
+          format: date
+          description: The day a copy was put up where the works are done.
+    WageNotice:
+      allOf:
+        - $ref: '#/components/schemas/WageNoticeFields'
+        - type: object
+          required: [id, companyNumber, liabilityFrom, liabilityUntil, reference, postedOn]
+          properties:
+            id: { type: string, format: uuid }
     PublicEvent:
       allOf:
         - $ref: '#/components/schemas/PublicEventFields'

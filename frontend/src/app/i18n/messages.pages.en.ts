@@ -2002,6 +2002,52 @@ export const pagesEn = {
   'publicEvents.keepsMarking': 'Remove the claims and events first.',
   'publicEvents.source':
     'Royal decree of 14 January 2013, arts. 38/9 to 38/16, 44, 80 and 83; no specialist has checked this. Calendar days: check a period that ends on a weekend or public holiday. Contract documents cannot change the 30 and 90 days if the decree covers the contract in full. For the other periods, check your contract documents. The decree applies only partly to small contracts.',
+  'wageNotices.title': 'Notices about unpaid wages',
+  'wageNotices.intro':
+    'For a written notice from the social inspection that a company working for yours, directly or further down, seriously fails to pay its workers’ wages. Keep the notice itself elsewhere: Flie stores no names or wages from it.',
+  'wageNotices.add': 'Record a notice',
+  'wageNotices.none': 'No notice recorded.',
+  'wageNotices.field.companyName': 'Company named in the notice',
+  'wageNotices.field.companyNumber': 'Company number (optional)',
+  'wageNotices.field.receivedOn': 'Day you received the notice',
+  'wageNotices.field.liabilityFrom': 'Start of joint liability, as the notice says (optional)',
+  'wageNotices.field.liabilityUntil': 'End of joint liability, as the notice says (optional)',
+  'wageNotices.field.reference': 'Reference of the notice (optional)',
+  'wageNotices.field.postedOn': 'Day you put up a copy (optional)',
+  'wageNotices.received': 'Received on {day}.',
+  'wageNotices.receivedReference': 'Received on {day}, reference {reference}.',
+  'wageNotices.from': 'The notice says joint liability starts on {day}.',
+  'wageNotices.starts':
+    'Joint liability starts after 14 working days: on {earliest} if Saturday counts, on {latest} if it doesn’t. The law read does not say which, so use the first.',
+  'wageNotices.longest':
+    'It lasts one year at most, so until {day} at the latest. The notice names the exact period.',
+  'wageNotices.until': 'The notice says it ends on {day}.',
+  'wageNotices.adviserBefore':
+    'Talk to your adviser before {day}, and before you pay, hold back money or end a contract.',
+  'wageNotices.adviserNow':
+    'That day has come. Talk to your adviser before you pay, hold back money or end a contract.',
+  'wageNotices.toPost': 'Put up a copy of the notice where the works are done.',
+  'wageNotices.posted': 'Copy put up on {day}.',
+  'wageNotices.projects': 'Projects where it is recorded',
+  'wageNotices.noProjects':
+    'In no active project’s chain of companies. Check who works on your sites.',
+  'wageNotices.direct':
+    'hired by your company: another rule applies, see the statement on wages due in the project’s chain',
+  'wageNotices.hours': 'Hours on your sites',
+  'wageNotices.hoursHint':
+    'If a worker asks you to pay, proving the hours worked for you can limit what you owe. This is the time recorded in Flie, approved or not.',
+  'wageNotices.month': 'Month',
+  'wageNotices.chooseMonth': 'Choose a month',
+  'wageNotices.noHours': 'No time recorded in that month.',
+  'wageNotices.noSite': 'no site',
+  'wageNotices.noEmployer':
+    'Flie holds no time of this company’s workers: it matches no single employer in the dossier.',
+  'wageNotices.removed': 'The notice is removed.',
+  'wageNotices.badOrder': 'A day lies before the day that should come first.',
+  'wageNotices.named':
+    'Does a notice name your own company? Then put up a copy at every place where your workers work.',
+  'wageNotices.source':
+    'Wage Protection Act of 12 April 1965, arts. 35/1 to 35/6; Social Penal Code, art. 49/1. No specialist has checked this. Flie does not decide whether your company is liable, pays nothing and ends no contract.',
   'publicContract.source':
     'Royal decree of 14 January 2013, arts. 25, 69, 92, 93 and 95, as in force since 1 January 2025; no specialist has checked this. Calendar days: check whether a period that ends on a weekend or public holiday runs on. An older contract can follow earlier rules, and your contract documents can set other terms.',
   'publicContract.noGuarantee': 'No guarantee recorded.',

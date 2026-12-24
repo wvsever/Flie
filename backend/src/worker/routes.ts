@@ -302,6 +302,10 @@ export type RouteId =
   | 'privacyLog.add'
   | 'privacyLog.update'
   | 'privacyLog.remove'
+  | 'wageNotices.list'
+  | 'wageNotices.hours'
+  | 'wageNotice.save'
+  | 'wageNotice.remove'
   | 'teamWork.read'
   | 'teamWork.add'
   | 'teamWork.remove'
@@ -1158,6 +1162,12 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/privacy-log/:id',
     methods: { PUT: 'privacyLog.update', DELETE: 'privacyLog.remove' },
+  },
+  { path: '/wage-notices', methods: { GET: 'wageNotices.list' } },
+  { path: '/wage-notices/hours', methods: { GET: 'wageNotices.hours' } },
+  {
+    path: '/wage-notices/:id',
+    methods: { PUT: 'wageNotice.save', DELETE: 'wageNotice.remove' },
   },
   { path: '/payroll/team-work', methods: { GET: 'teamWork.read', POST: 'teamWork.add' } },
   { path: '/payroll/team-work/:id', methods: { DELETE: 'teamWork.remove' } },

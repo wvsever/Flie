@@ -38,6 +38,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'projects/:id/energy',
     loadComponent: () => import('./project-energy').then((m) => m.ProjectEnergy),
   },
+  // The inspection's notices about unpaid wages (BC46, ADR 0098).
+  {
+    path: 'wage-notices',
+    loadComponent: () => import('./wage-notices').then((m) => m.WageNotices),
+  },
   // Hazardous products and their safety data sheets (BC49, ADR 0114).
   {
     path: 'hazardous-products',

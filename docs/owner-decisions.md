@@ -14,8 +14,6 @@ Tick an item on its page when it is decided or done, and remove its row here.
 | 42 | BC11: Dimona at the latest at the start, and the Limosa next action | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 92 | BC5: agreement source, and a weather day the worker could not start marked for the payroll office | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 94 | BC8: safeguards for health data and a specialist's view on the accident declaration | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 199 | Accept, change or decline the proposed tickets BC64 to BC78 | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 200 | BC50: may Flie keep a list per worker of sick-pay certificates sent and refunds received? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 79 | Optionally send question R6 (shared devices and badges) to RSZ | [6. Things only the owner can do](owner-decisions/owner-only.md) |
 
 ## 1. Already built and tested (decided)

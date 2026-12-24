@@ -2040,6 +2040,54 @@ export const pagesNl: PageMessages = {
   'publicEvents.keepsMarking': 'Verwijder eerst de schuldvorderingen en gebeurtenissen.',
   'publicEvents.source':
     'Koninklijk besluit van 14 januari 2013, art. 38/9 tot 38/16, 44, 80 en 83; geen specialist heeft dit nagekeken. Kalenderdagen: kijk een termijn na die op een weekend of feestdag eindigt. De opdrachtdocumenten kunnen de 30 en 90 dagen niet wijzigen als het besluit volledig op de opdracht van toepassing is. Kijk voor de andere termijnen je opdrachtdocumenten na. Voor kleine opdrachten geldt het besluit maar gedeeltelijk.',
+  'wageNotices.title': 'Kennisgevingen over onbetaald loon',
+  'wageNotices.intro':
+    'Voor een schriftelijke kennisgeving van de sociale inspectie dat een bedrijf dat rechtstreeks of verder in de keten voor jou werkt, het loon van zijn werknemers op zwaarwichtige wijze niet betaalt. Bewaar de kennisgeving zelf elders: Flie bewaart er geen namen of lonen uit.',
+  'wageNotices.add': 'Kennisgeving noteren',
+  'wageNotices.none': 'Geen kennisgeving genoteerd.',
+  'wageNotices.field.companyName': 'Bedrijf dat in de kennisgeving staat',
+  'wageNotices.field.companyNumber': 'Ondernemingsnummer (optioneel)',
+  'wageNotices.field.receivedOn': 'Dag waarop je de kennisgeving ontving',
+  'wageNotices.field.liabilityFrom':
+    'Begin van de hoofdelijke aansprakelijkheid volgens de kennisgeving (optioneel)',
+  'wageNotices.field.liabilityUntil':
+    'Einde van de hoofdelijke aansprakelijkheid volgens de kennisgeving (optioneel)',
+  'wageNotices.field.reference': 'Kenmerk van de kennisgeving (optioneel)',
+  'wageNotices.field.postedOn': 'Dag waarop je een kopie uithing (optioneel)',
+  'wageNotices.received': 'Ontvangen op {day}.',
+  'wageNotices.receivedReference': 'Ontvangen op {day}, kenmerk {reference}.',
+  'wageNotices.from': 'Volgens de kennisgeving begint de hoofdelijke aansprakelijkheid op {day}.',
+  'wageNotices.starts':
+    'De hoofdelijke aansprakelijkheid begint na 14 werkdagen: op {earliest} als zaterdag meetelt, op {latest} als dat niet zo is. De gelezen wet zegt niet welke; hou je aan de eerste.',
+  'wageNotices.longest':
+    'Ze duurt hoogstens één jaar, dus uiterlijk tot {day}. De kennisgeving vermeldt de juiste periode.',
+  'wageNotices.until': 'Volgens de kennisgeving eindigt ze op {day}.',
+  'wageNotices.adviserBefore':
+    'Praat met je adviseur vóór {day}, en voor je iets betaalt, inhoudt of een contract stopzet.',
+  'wageNotices.adviserNow':
+    'Die dag is bereikt. Praat met je adviseur voor je iets betaalt, inhoudt of een contract stopzet.',
+  'wageNotices.toPost': 'Hang een kopie van de kennisgeving uit waar de werken gebeuren.',
+  'wageNotices.posted': 'Kopie uitgehangen op {day}.',
+  'wageNotices.projects': 'Projecten waar het genoteerd staat',
+  'wageNotices.noProjects':
+    'In geen enkele keten van bedrijven van een lopend project. Kijk na wie op je werven werkt.',
+  'wageNotices.direct':
+    'ingeschakeld door je bedrijf: daarvoor geldt een andere regel, zie de verklaring over verschuldigd loon in de keten van het project',
+  'wageNotices.hours': 'Uren op je werven',
+  'wageNotices.hoursHint':
+    'Vraagt een werknemer je te betalen, dan kan het bewijs van de uren die voor jou gewerkt zijn beperken wat je verschuldigd bent. Dit is de tijd die in Flie geregistreerd is, goedgekeurd of niet.',
+  'wageNotices.month': 'Maand',
+  'wageNotices.chooseMonth': 'Kies een maand',
+  'wageNotices.noHours': 'Geen tijd geregistreerd in die maand.',
+  'wageNotices.noSite': 'geen werf',
+  'wageNotices.noEmployer':
+    'Flie heeft geen tijd van werknemers van dit bedrijf: het komt niet met één werkgever in het dossier overeen.',
+  'wageNotices.removed': 'De kennisgeving is verwijderd.',
+  'wageNotices.badOrder': 'Een dag ligt voor de dag die eerst moet komen.',
+  'wageNotices.named':
+    'Staat je eigen bedrijf in een kennisgeving? Hang dan een kopie uit op elke plaats waar je werknemers werken.',
+  'wageNotices.source':
+    'Loonbeschermingswet van 12 april 1965, art. 35/1 tot 35/6; Sociaal Strafwetboek, art. 49/1. Geen specialist heeft dit nagekeken. Flie beslist niet of je bedrijf aansprakelijk is, betaalt niets en stopt geen contract.',
   'publicContract.source':
     'Koninklijk besluit van 14 januari 2013, art. 25, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Kalenderdagen: ga na of een termijn die op een weekend of feestdag eindigt, doorloopt. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
   'publicContract.noGuarantee': 'Geen borgtocht vastgelegd.',

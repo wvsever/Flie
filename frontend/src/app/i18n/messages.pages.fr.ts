@@ -2061,6 +2061,54 @@ export const pagesFr: PageMessages = {
   'publicEvents.keepsMarking': 'Supprimez d’abord les déclarations de créance et les événements.',
   'publicEvents.source':
     'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez un délai qui se termine un week-end ou un jour férié. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. L’arrêté ne s’applique qu’en partie aux petits marchés.',
+  'wageNotices.title': 'Notifications de salaires impayés',
+  'wageNotices.intro':
+    'Pour une notification écrite de l’inspection sociale selon laquelle une entreprise qui travaille pour vous, directement ou plus bas dans la chaîne, manque gravement au paiement des salaires. Conservez la notification ailleurs : Flie n’en garde ni noms ni salaires.',
+  'wageNotices.add': 'Noter une notification',
+  'wageNotices.none': 'Aucune notification notée.',
+  'wageNotices.field.companyName': 'Entreprise citée dans la notification',
+  'wageNotices.field.companyNumber': 'Numéro d’entreprise (facultatif)',
+  'wageNotices.field.receivedOn': 'Jour où vous avez reçu la notification',
+  'wageNotices.field.liabilityFrom':
+    'Début de la responsabilité solidaire selon la notification (facultatif)',
+  'wageNotices.field.liabilityUntil':
+    'Fin de la responsabilité solidaire selon la notification (facultatif)',
+  'wageNotices.field.reference': 'Référence de la notification (facultatif)',
+  'wageNotices.field.postedOn': 'Jour où vous avez affiché une copie (facultatif)',
+  'wageNotices.received': 'Reçue le {day}.',
+  'wageNotices.receivedReference': 'Reçue le {day}, référence {reference}.',
+  'wageNotices.from': 'Selon la notification, la responsabilité solidaire commence le {day}.',
+  'wageNotices.starts':
+    'La responsabilité solidaire commence après 14 jours ouvrables : le {earliest} si le samedi compte, le {latest} sinon. La loi lue ne le précise pas ; retenez la première date.',
+  'wageNotices.longest':
+    'Elle dure un an au plus, donc jusqu’au {day} au plus tard. La notification indique la période exacte.',
+  'wageNotices.until': 'Selon la notification, elle prend fin le {day}.',
+  'wageNotices.adviserBefore':
+    'Parlez à votre conseiller avant le {day}, et avant de payer, de retenir une somme ou de mettre fin à un contrat.',
+  'wageNotices.adviserNow':
+    'Ce jour est atteint. Parlez à votre conseiller avant de payer, de retenir une somme ou de mettre fin à un contrat.',
+  'wageNotices.toPost': 'Affichez une copie de la notification là où les travaux sont exécutés.',
+  'wageNotices.posted': 'Copie affichée le {day}.',
+  'wageNotices.projects': 'Projets où elle est notée',
+  'wageNotices.noProjects':
+    'Dans aucune chaîne d’entreprises d’un projet en cours. Vérifiez qui travaille sur vos chantiers.',
+  'wageNotices.direct':
+    'engagée par votre entreprise : une autre règle s’applique, voir la déclaration sur les salaires dus dans la chaîne du projet',
+  'wageNotices.hours': 'Heures sur vos chantiers',
+  'wageNotices.hoursHint':
+    'Si un travailleur vous demande de payer, la preuve des heures prestées pour vous peut limiter ce que vous devez. Voici le temps enregistré dans Flie, approuvé ou non.',
+  'wageNotices.month': 'Mois',
+  'wageNotices.chooseMonth': 'Choisissez un mois',
+  'wageNotices.noHours': 'Aucun temps enregistré ce mois-là.',
+  'wageNotices.noSite': 'aucun chantier',
+  'wageNotices.noEmployer':
+    'Flie n’a pas de temps des travailleurs de cette entreprise : elle ne correspond pas à un seul employeur du dossier.',
+  'wageNotices.removed': 'La notification est supprimée.',
+  'wageNotices.badOrder': 'Un jour précède celui qui doit venir d’abord.',
+  'wageNotices.named':
+    'Votre propre entreprise est citée dans une notification ? Affichez alors une copie à chaque endroit où vos travailleurs travaillent.',
+  'wageNotices.source':
+    'Loi du 12 avril 1965 sur la protection de la rémunération, art. 35/1 à 35/6 ; Code pénal social, art. 49/1. Aucun spécialiste ne l’a vérifié. Flie ne décide pas si votre entreprise est responsable, ne paie rien et ne met fin à aucun contrat.',
   'publicContract.source':
     'Arrêté royal du 14 janvier 2013, art. 25, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez si un délai qui se termine un week-end ou un jour férié est prolongé. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
   'publicContract.noGuarantee': 'Aucun cautionnement enregistré.',

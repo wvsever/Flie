@@ -251,6 +251,7 @@ import * as workingTimeArrangements from '../application/working-time-arrangemen
 import * as wageCategories from '../application/wage-categories';
 import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
 import * as partTime from '../application/part-time';
+import * as wageNotices from '../application/wage-notices';
 import * as teamWork from '../application/team-work';
 import * as travelDays from '../application/travel-days';
 import * as payRecords from '../application/pay-records';
@@ -267,6 +268,7 @@ import { D1CompanyAgreementStore } from './adapters/d1-company-agreement-store';
 import { D1RecognitionStore } from './adapters/d1-recognition-store';
 import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
 import { D1PartTimeStore } from './adapters/d1-part-time-store';
+import { D1WageNoticeStore } from './adapters/d1-wage-notice-store';
 import { D1TeamWorkStore } from './adapters/d1-team-work-store';
 import { D1TravelDayStore } from './adapters/d1-travel-day-store';
 import { D1PayRecordStore } from './adapters/d1-pay-record-store';
@@ -3071,6 +3073,35 @@ const PRIVACY_PAPER_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** The social inspection's notices about unpaid wages (BC46, ADR 0098). */
+function wageNoticeDeps(c: Context): wageNotices.WageNoticeDeps {
+  return { ...c.sites, notices: new D1WageNoticeStore(c.env.DB) };
+}
+
+const WAGE_NOTICE_HANDLERS = {
+  'wageNotices.list': siteRead(
+    (c) => wageNotices.listWageNotices(wageNoticeDeps(c), c.actor),
+    (value) => value,
+  ),
+  'wageNotices.hours': siteRead(
+    (c) =>
+      wageNotices.readEmployerHours(
+        wageNoticeDeps(c),
+        c.actor,
+        c.url.searchParams.get('employerId') ?? '',
+        c.url.searchParams.get('month'),
+      ),
+    (value) => value,
+  ),
+  'wageNotice.save': siteMutation((c, b) =>
+    wageNotices.saveWageNotice(wageNoticeDeps(c), c.actor, id(c), b),
+  ),
+  'wageNotice.remove': siteRead(
+    (c) => wageNotices.removeWageNotice(wageNoticeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Team work on site, confirmed by the office (BC51, ADR 0125). */
 function teamWorkDeps(c: Context): teamWork.TeamWorkDeps {
   return {
@@ -4414,6 +4445,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...TRAVEL_DAY_HANDLERS,
   ...PAY_RECORD_HANDLERS,
   ...PRIVACY_PAPER_HANDLERS,
+  ...WAGE_NOTICE_HANDLERS,
   ...TEAM_WORK_HANDLERS,
   ...PART_TIME_HANDLERS,
   ...PROJECT_CERTIFICATE_HANDLERS,

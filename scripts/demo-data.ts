@@ -1551,6 +1551,14 @@ async function publicContract(): Promise<void> {
     invoiceOn: null,
     paidOn: null,
   });
+  // An inspector's notice about a company two levels down (BC46, ADR 0098).
+  await api('admin', 'PUT', `/wage-notices/${randomUUID()}`, {
+    version: 0,
+    companyName: text.gutters,
+    receivedOn: addDays(today, -6),
+    reference: 'SYNTH-INSP-01',
+    postedOn: addDays(today, -5),
+  });
   // What happened on the contract (BC43, ADR 0097): one still to report, two already answered.
   for (const event of [
     {
@@ -5192,6 +5200,10 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
 ]);
 const DATE_COLUMNS = new Set([
+  // Notices about unpaid wages (BC46).
+  'liability_from',
+  'liability_until',
+  'posted_on',
   // Events on public works (BC43).
   'occurred_on',
   'answer_by',

@@ -126,6 +126,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Privacy papers and log of requests decision | [docs/adr/0119-privacy-papers.md](adr/0119-privacy-papers.md) |
 | Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
 | Events on public works and their deadlines decision | [docs/adr/0097-public-works-events.md](adr/0097-public-works-events.md) |
+| Notices about unpaid wages decision | [docs/adr/0098-unpaid-wages-notice.md](adr/0098-unpaid-wages-notice.md) |
 | Public works contracts decision | [docs/adr/0082-public-works-contracts.md](adr/0082-public-works-contracts.md) |
 | Public tender dates decision | [docs/adr/0126-public-tender-dates.md](adr/0126-public-tender-dates.md) |
 | Street and neighbour photos decision | [docs/adr/0127-street-and-neighbour-photos.md](adr/0127-street-and-neighbour-photos.md) |
