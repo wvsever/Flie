@@ -1,0 +1,634 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T17:50:51Z",
+  "executorCommit": "a12623409a66535fe32f0886c4454e2aa76477e8",
+  "requestCommit": "9b9810c8c66e830aced74074fc3904b40e7d8466",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1160484069,
+   "processPeakRssBytes": 840515584,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1160483851,
+   "waitedChildCpuNanoseconds": 1208694000,
+   "waitedChildPeakRssBytes": 840515584
+  },
+  "runAttempt": "1",
+  "runId": "51637845882",
+  "startedAt": "2026-12-24T17:50:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-d5075a35-e842-4da9-8a9d-d4d3b136e8dd",
+ "requestSha256": "9a0b474dd0a378f66d6226a2778ec13f1633860217e3a3cf4562adfce8a549c8",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "61c28f815b9647e806f7db3140de6880a884521a290e977d4f28c3d26a548af0",
+   "digestVersion": "2",
+   "executorCommit": "a12623409a66535fe32f0886c4454e2aa76477e8",
+   "mainCommit": "a12623409a66535fe32f0886c4454e2aa76477e8",
+   "propositionDigests": {
+    "lk-62f2468a-2207-45d5-8e7b-074b3bae9759": "c77b60d6301ed1ac018c96ba62e429ef27707855c0fa7e0b7193427a58fa7534",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719": "1c47b5839a9ce09554983e958faee2fe38e2d59bed4d7533f15b4497deb23d6c"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "2faa8c6e8fc3cc21b7cd8a993da70e85bf0ed7fe3b027ed9efdd18ae373bb302",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "c8a5e9cc7e8e65f4a975d832a8c42d98ef17a202c73e4293a791df771f9099ac",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c8a5e9cc7e8e; this record has c77b60d6301e",
+      "propositionId": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c77b60d6301ed1ac018c96ba62e429ef27707855c0fa7e0b7193427a58fa7534",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fa4504dd88c364e53a767f6e",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ea43371c55879a264aada94d",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ea43371c55879a264aada94d",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ea43371c55879a264aada94d",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ea43371c55879a264aada94d",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ea43371c55879a264aada94d",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ea43371c55879a264aada94d",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ea43371c55879a264aada94d",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4877576935ea42f3aa2402aa",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ea43371c55879a264aada94d",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-fa4504dd88c364e53a767f6e",
+      "sourceId": "public-holidays-act-1974",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-986609faabbe7913c762783c",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-986609faabbe7913c762783c",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-67ecaf19a1dc2da45b7c35b7",
+      "sourceId": "royal-decree-1974-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-267d9e455235e379c9137f5f",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-cb2041321b97f068b281ac6e",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-267d9e455235e379c9137f5f",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-267d9e455235e379c9137f5f",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-267d9e455235e379c9137f5f",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-d4ab5a3e7943bd6840216d67",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-b1b2620b0375fa0dd3c87764",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-56896541c7333c44d793c993",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-cb2041321b97f068b281ac6e",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+    "valid": true
+   },
+   {
+    "currentDigest": "f1687f8ad43f30f8a605b2b56bee05f50f1b0352f9d94109db6b21e2685f6b77",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f1687f8ad43f; this record has 1c47b5839a9c",
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1c47b5839a9ce09554983e958faee2fe38e2d59bed4d7533f15b4497deb23d6c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8f994aea36f0b3fb7f786498",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8f994aea36f0b3fb7f786498",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8f994aea36f0b3fb7f786498",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-da3dbf7067a2ca7d7b5ae579",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-719be04aa876464aca2df40d",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-719be04aa876464aca2df40d",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0f3516436078da9655d7fa8a",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cf2f751f43d0143cd8c7a445",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cf2f751f43d0143cd8c7a445",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d5ababe5f83bce3283636483",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a69b4039acd31f4d4a276269",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a69b4039acd31f4d4a276269",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-c9193ac3896d8796b5a6f5c2",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-63d3123d63bc90c984f5ded3",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-63d3123d63bc90c984f5ded3",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a20fc9ad7ae77bdaffa6e630",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-a20fc9ad7ae77bdaffa6e630",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-914ef690f303c9b0135d8c17",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-a3dc2c4bcb7313d4faed831d",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-e5361f062f926b56d3ab0dac",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e5361f062f926b56d3ab0dac",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-7926c6e52eb96b8d735a488d",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-7926c6e52eb96b8d735a488d",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-7926c6e52eb96b8d735a488d",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-7926c6e52eb96b8d735a488d",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-7926c6e52eb96b8d735a488d",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-b699af3c3138ed6b484961c7",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-b699af3c3138ed6b484961c7",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-b699af3c3138ed6b484961c7",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-e6c928bee848122efab82903",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-b44440f33bf8ec0b7fe32e8f",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-b44440f33bf8ec0b7fe32e8f",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-ac96c6fd42bc4b2bc5562810",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-5c90e93e41e1fa77bf18743b",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-48b823c28ee12ee5dd86147b",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-48b823c28ee12ee5dd86147b",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-c32737637b3f1b2b4519b300",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-48b823c28ee12ee5dd86147b",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-48b823c28ee12ee5dd86147b",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-ff4fab2d9dc9040a3b4f4f8e",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-58aaff95c440fed03e42dc72",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-cfa653571ac8d1b9138c018e",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-f9067ba0ac580f4270931905",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-f9067ba0ac580f4270931905",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-8afbcd50ed5009305b0cc396",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-8afbcd50ed5009305b0cc396",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-27762598926a4a6086a1fe8e",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-27762598926a4a6086a1fe8e",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-27762598926a4a6086a1fe8e",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-4cbccd595557cf3aa1728443",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-4cbccd595557cf3aa1728443",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-4cbccd595557cf3aa1728443",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e56",
+      "passageId": "p-d5e1d28f638854e61cbfb27a",
+      "sourceId": "pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e57",
+      "passageId": "p-7608da496ba98b97c7b804da",
+      "sourceId": "pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e58",
+      "passageId": "p-b1b2620b0375fa0dd3c87764",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g2-imp",
+ "status": "OK"
+}
