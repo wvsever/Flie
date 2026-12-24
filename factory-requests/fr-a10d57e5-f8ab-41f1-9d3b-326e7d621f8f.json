@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a10d57e5-f8ab-41f1-9d3b-326e7d621f8f",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1736,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-426eb50078217778b92ed545",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "startedAt": "2026-12-24T09:06:41Z",
+      "completedAt": "2026-12-24T09:10:02Z",
+      "assigned": [
+        "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+        "lk-8835da77-d01d-4815-9d40-46e43d64647e",
+        "lk-8bd6d559-2c0d-40f6-97e2-606ca919ac78",
+        "lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c",
+        "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+        "lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6",
+        "lk-a9bf7ebf-34f8-4aa7-882b-53c5e3e63098",
+        "lk-aeef87c6-9105-4fc2-badc-16385da2126c",
+        "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+          "inputSha256": "58a1499ee5ee9523b695985927ea2476d91be5a13e5e388702d4daffac89babb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil",
+              "explanation": "The note says the archived Codex version shows no end date, but the archive gives art. 154 (and arts. 153 and 155) version 1548629 an end of 2999-12-31 followed by a future version (ToekomstigeArtikelVersies 1429134) with text \"...\" and commencement DateToBeDeterminedByFlemishGovernment, i.e. a pending repeal whose date is unknown. The rule is in force now, so this does not change the current reading.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "State in applicationUntil/limitations that the archived Codex shows a future version of arts. 153-155 with text \"...\" and commencement to be set by the Flemish Government; until it commences, the 30-day rule applies.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f5d0c1bcb437888ef9852571",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e354834b6aef262b42c395a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b3e197738f65128461ebd22",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "58a1499ee5ee9523b695985927ea2476d91be5a13e5e388702d4daffac89babb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 154 governs the filing of any interested party, including a construction company, appealing an OVAM decision under art. 153; current Codex version from 20 August 2026 read.",
+            "blind": true
+          },
+          "notes": "Art. 154 par. 1 read with art. 153 (scope: OVAM decisions open to appeal other than the arts. 146-152 procedure, which has its own arts. 147-148). Quotes match. Not a duplicate: other active records combine art. 154 with a specific decision article.",
+          "unreadSources": [
+            "Implementing rules of the Flemish Government on further documents to attach (art. 154 par. 1 second subparagraph) not read"
+          ]
+        },
+        {
+          "propositionId": "lk-8835da77-d01d-4815-9d40-46e43d64647e",
+          "inputSha256": "94b5056975788371be0aba96eaa32e1dd79623b3aac1b4c53f777c837e0ec4b1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-047f3d9906679d60bc8da3a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94513e3a5fa0211579cf3471",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b01a9a10a624bb0e26a21a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "94b5056975788371be0aba96eaa32e1dd79623b3aac1b4c53f777c837e0ec4b1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Addressed to a public authority planning expropriation, not to a construction company; in force in the current Codex version from 1 January 2018.",
+            "blind": true
+          },
+          "notes": "Art. 119 first paragraph matches; the remaining paragraphs (legal effects of expropriation) are a separate rule and correctly left out. Art. 119bis (optional own investigation) is separate."
+        },
+        {
+          "propositionId": "lk-8bd6d559-2c0d-40f6-97e2-606ca919ac78",
+          "inputSha256": "8a8f52eb9585f983df7d7009af42cd0c3b38ea7722b885e0fcda8ba6b6acdd1f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f04e2d01c5de1b6da138b98f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-047f3d9906679d60bc8da3a8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-94513e3a5fa0211579cf3471",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "8a8f52eb9585f983df7d7009af42cd0c3b38ea7722b885e0fcda8ba6b6acdd1f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "OVAM discretion to waive cost recovery under art. 160 against a liable person, who may be a construction company; current version from 8 January 2016.",
+            "blind": true
+          },
+          "notes": "Art. 160bis matches and is an exception to art. 160 (read). No duplicate found."
+        },
+        {
+          "propositionId": "lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c",
+          "inputSha256": "d578e9f2d2418cd88ac3e85ab42526010a0954c2e3da5add8409dde7d80d5046",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action ends with the vague \"alongside remaining statutory obligations\". Art. 102bis par. 1 lists them: a descriptive investigation (2\u00b0) and remediation (3\u00b0) within the term OVAM sets where arts. 104/109 require them, and an inventory of the risk land to OVAM within one year; par. 2 extends the regime to the OCMW transfers. The stated parts are correct.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Replace \"alongside remaining statutory obligations\" with the 2\u00b0 and 3\u00b0 obligations (term set by OVAM) and the one-year inventory, and mention par. 2 (OCMW), or say expressly that these are not covered.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b456f89019a75ff3a172411b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a31db5d01b7746f20ac2ad78",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "d578e9f2d2418cd88ac3e85ab42526010a0954c2e3da5add8409dde7d80d5046",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies only to transfers of risk land between merging municipalities (and their OCMWs); not to construction companies; current version from 20 July 2024.",
+            "blind": true
+          },
+          "notes": "Text matches art. 102bis (version 1510478). Compared with arts. 102, 104, 105; not a duplicate of the art. 102/104/109/115 records, which only cite 102bis as context.",
+          "unreadSources": [
+            "Decree of 22 December 2017 on local government, part 2 title 8 (mergers), not read"
+          ]
+        },
+        {
+          "propositionId": "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+          "inputSha256": "fdc7800b2b0e1da820f120de555ac337a7f7a05d63a00524683f7b9fb3132761",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-47508d24e8eae53c94900b3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c0cfb95a2a0823e42904836",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea1a58badfaa4f98e8fc4c87",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-430f97f28b94b954065538c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e287476522d8097d5552494e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c46604dca28804611dffb53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-62457d9634bc24cb84cc34b9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "fdc7800b2b0e1da820f120de555ac337a7f7a05d63a00524683f7b9fb3132761",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly relevant to earthworks and dredging contractors moving soil materials in Flanders; arts. 136-138 and art. 2, 33\u00b0-38\u00b0 read in their current versions.",
+            "blind": true
+          },
+          "notes": "Art. 137 1\u00b0-4\u00b0 matches; scope art. 136 and definitions art. 2 33\u00b0/34\u00b0 verified. Also read locally rubric 2.3.7 b) in VLAREM II annex 1 (archived 2026-11-03: class 2) and VLAREBO arts. 158-159, which confirm the limitations. No archived future version of art. 137. No duplicate.",
+          "unreadSources": [
+            "Decree of 4 April 2003 on surface minerals and decree of 14 July 1993 (Grindfonds) not archived; the record already limits the claim accordingly"
+          ]
+        },
+        {
+          "propositionId": "lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6",
+          "inputSha256": "eff15ec272e8f4dc05a4e70661f624949122b4f6579e37869fbda3dce6aad0dd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-aefb6bd43d8fda833c42ed90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-657fedf252e783660f96e75e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ca3d0aa2bc6ff3dc3c984d42",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "eff15ec272e8f4dc05a4e70661f624949122b4f6579e37869fbda3dce6aad0dd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Enabling power of the Flemish Government affecting the exemption from art. 104 obligations of transferors, who may be construction companies; current version from 14 February 2009.",
+            "blind": true
+          },
+          "notes": "Art. 107 matches; kind reference is apt. Implementing VLAREBO rules not stated as law.",
+          "unreadSources": [
+            "VLAREBO implementing rules on transferability and expiry of the exemption not checked"
+          ]
+        },
+        {
+          "propositionId": "lk-a9bf7ebf-34f8-4aa7-882b-53c5e3e63098",
+          "inputSha256": "2d8cd439a23114d7879bd99d50a8c9618e56a44d9e8be3ddf72ff3f41905fc78",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7e9c803f27d5726fe378b9f5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3e0cb660bbb4244bdd9bebc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-86b8a28778da001d4911a19b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "2d8cd439a23114d7879bd99d50a8c9618e56a44d9e8be3ddf72ff3f41905fc78",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "OVAM power to act ex officio on land where operator, user and owner (possibly a construction company) are exempt; current version from 22 June 2024.",
+            "blind": true
+          },
+          "notes": "First sentence of art. 157 matches the action; the other sentences (summons, appeal, extra costs, loss of exemption) are quoted or read but not stated as claims, so no compound claim. No duplicate."
+        },
+        {
+          "propositionId": "lk-aeef87c6-9105-4fc2-badc-16385da2126c",
+          "inputSha256": "a423cb002680e27840266690463eb6c1424abea81710e4d2e0441245dcb4445b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9609ae75e2d9cce960765652",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-671db25c4b4906867304aacf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "a423cb002680e27840266690463eb6c1424abea81710e4d2e0441245dcb4445b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a remediation contractor or person carrying out soil remediation whose project needs a project-m.e.r. screening; current version from 1 December 2025.",
+            "blind": true
+          },
+          "notes": "Art. 47bis par. 1 matches; pars. 2-3 and art. 47ter read as context. The actor is the person preparing the project although the provision is a conflict rule; acceptable.",
+          "unreadSources": [
+            "DABM (decree of 5 April 1995) arts. 4.3.3 and 4.3.6 not read"
+          ]
+        },
+        {
+          "propositionId": "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb",
+          "inputSha256": "65141d73570c590f76c3b90a6e5b71883286ac3937faf0c72b12a03103e9180d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b01a9a10a624bb0e26a21a06",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3e1411dcfa159f0f3fa3787e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4fdadd023277946bea214c77",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "65141d73570c590f76c3b90a6e5b71883286ac3937faf0c72b12a03103e9180d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Conditions in the conformity certificate bind whoever carries out remediation works, including construction contractors; current version from 7 July 2017.",
+            "blind": true
+          },
+          "notes": "Art. 52 matches e1 and e2, including the cumulative conditions 1\u00b0-2\u00b0 of the derogation; art. 59 applies arts. 52-53 correspondingly (not asserted). No duplicate."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.8
+        }
+      ],
+      "notes": "Blind initial review against the archived Codex Vlaanderen text of the Soil Decree (current and future versions)."
+    }
+  },
+  "baseCommit": "c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+  "createdAt": "2026-12-24T09:10:26Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
