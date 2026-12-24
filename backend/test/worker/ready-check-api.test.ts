@@ -590,6 +590,15 @@ describe('the ready-to-start check reads the ground works planned that day', () 
         permits: [{ kind: 'other', startLetterSentOn: null }],
       },
     ]);
+    // The state of the street (BC54, ADR 0127) is asked about only while the company records it.
+    expect((await starts())?.[0]).not.toHaveProperty('condition');
+    await env.DB.prepare(
+      "INSERT INTO company_choices (id, version, updated_at) VALUES (1, 1, '2026-01-05T08:00:00Z')",
+    ).run();
+    await env.DB.prepare(
+      "INSERT INTO company_choice_values (name, value) VALUES ('neighbourPhotos', 1)",
+    ).run();
+    expect((await starts())?.[0]?.['condition']).toEqual({ beforeOn: null, accessToSend: 0 });
     // The rest of the check stays about the day itself.
     expect((await json<Answer>(await read(admin))).permits).toEqual([]);
     await publish();

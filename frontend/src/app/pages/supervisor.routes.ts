@@ -19,6 +19,13 @@ export const SUPERVISOR_ROUTES: Routes = [
     path: 'sites/:id/weather-stop',
     loadComponent: () => import('./site-weather-stop').then((m) => m.SiteWeatherStop),
   },
+  // Fire permission in a customer's business (BC61, ADR 0121), opened from the site's work orders.
+  {
+    path: 'work-orders/:id/fire-permission',
+    loadComponent: () => import('./fire-permission'),
+  },
+  // The street and the neighbours before and after the work, a company choice (BC54, ADR 0127).
+  { path: 'sites/:id/condition', loadComponent: () => import('./site-condition') },
   // Purchase requests, orders and deliveries (BC13, ADR 0086), linked from the overview.
   { path: 'purchases', loadComponent: () => import('./purchases') },
   // Economic unemployment per worker (BC42 Part B, ADR 0064), linked from Hours and the Plan page.

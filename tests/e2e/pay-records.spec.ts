@@ -1,0 +1,46 @@
+import { expect, test } from './fixtures';
+import { expectNoAxeViolations, signInAs } from './support';
+
+// BC35, ADR 0118: hours with a supplement and own tools are off until an administrator switches
+// them on under Company choices.
+test('an administrator switches the pay records on, records an hour and removes it', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/settings/choices');
+  const card = page.getByRole('region', { name: 'Payroll office: extra records per worker' });
+  await card.getByLabel('Hours of special, unhealthy or heavy work').check();
+  await card.getByLabel('Whether the worker uses their own tools').check();
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  await expect(card.locator('[data-changed]')).toContainText('Alex Admin');
+
+  await page.goto('/payroll');
+  await page.getByRole('link', { name: 'Hours with a supplement' }).click();
+  const form = page.getByRole('region', { name: 'Record a day' });
+  await form.getByLabel('Worker', { exact: true }).selectOption({ label: 'Robin Worker (demo)' });
+  await form.getByLabel('Kind of work').selectOption('breakers');
+  await form.getByLabel('Time on that work').fill('1:30');
+  await form.getByRole('button', { name: 'Record' }).click();
+  await expect(page.getByRole('status')).toContainText('1:30');
+  await expectNoAxeViolations(page);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download this month (CSV)' }).click();
+  expect((await download).suggestedFilename()).toMatch(/^flie-supplements-\d{4}-\d{2}\.csv$/);
+  await page.getByRole('button', { name: /^Remove for Robin Worker \(demo\): 1:30/ }).click();
+  await expect(page.getByRole('status')).toContainText('Removed for Robin Worker (demo)');
+
+  await page.goto('/payroll/own-tools');
+  const tools = page.getByRole('region', { name: 'Record a worker’s tools' });
+  await tools.getByLabel('Worker', { exact: true }).selectOption({ label: 'Robin Worker (demo)' });
+  await tools.getByRole('button', { name: 'Record' }).click();
+  await expect(page.getByRole('status')).toContainText('Bricklayer');
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: /^Remove for Robin Worker/ }).click();
+
+  await page.goto('/settings/choices');
+  await card.getByLabel('Hours of special, unhealthy or heavy work').uncheck();
+  await card.getByLabel('Whether the worker uses their own tools').uncheck();
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  await page.goto('/payroll/supplement-hours');
+  await expect(page.getByRole('note')).toContainText('does not record this');
+});

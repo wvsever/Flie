@@ -62,3 +62,7 @@ The travel agreement of 5 February 2026 (201204/CO/124, `pc124-cao-2026-02-05-tr
 **Limits, shown on the page:** only days recorded in Flie and still kept are counted, so a total can be too low. No royal decree making the 2026 agreement generally binding was found among the saved sources; whether there is one is unknown. No specialist has validated the count.
 
 Not built: planning or recording the mobility day itself, its pay, and the count for a worker who sees their own total.
+
+## Amendment: supplements and own tools (24 December 2026)
+
+[ADR 0118](0118-pay-records-per-worker.md) records hours with a sector supplement and own tools per worker, as company choices. They are a separate file; the columns of the payroll file do not change.

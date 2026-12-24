@@ -230,7 +230,17 @@ export const AUDIT_RECORD_TYPES = [
   'site-permit',
   'site-safety-record',
   'equipment-inspection',
+  // Hazardous products (BC49) and waste removals (BC52): their events go once the row is gone.
+  'hazardous-product',
+  'waste-removal',
   'accident',
+  // Appliances in service (BC57, ADR 0116): their events, visits' included, go with them.
+  'maintained-appliance',
+  // The state of the street and neighbours, and access notices (BC54, ADR 0127).
+  'condition-round',
+  'access-notice',
+  // Letters about a vehicle's fines (BC60, ADR 0128).
+  'vehicle-letter',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',
@@ -250,6 +260,12 @@ export const AUDIT_RECORD_TYPES = [
   // Wage categories (BC35, ADR 0077), likewise.
   'wage-category',
   'travel-day',
+  // Hours with a supplement and own tools (BC35, ADR 0118), likewise.
+  'supplement-hours',
+  // The log of privacy requests and incidents (BC63, ADR 0119).
+  'privacy-log',
+  'own-tools',
+  'team-work-day',
   // The work rules' hours (BC41, ADR 0063): their events go once the value is removed and the
   // audit period has passed.
   'work-rules-hours',

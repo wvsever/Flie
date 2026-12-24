@@ -14,6 +14,7 @@ import { I18n } from '../i18n/i18n.service';
 import {
   A1_COUNTRIES,
   ownWords,
+  renewPermitBy,
   validity,
   type OwnWordsKind,
   type Validity,
@@ -71,6 +72,11 @@ const BADGE: Readonly<Record<Validity, string>> = {
               }}</span>
             </span>
             <span class="row-meta">{{ details(document) }}</span>
+            @if (renewBy(document); as day) {
+              <span class="row-meta">{{
+                i18n.t('dossier.renewPermitBy', { day: i18n.formatLocalDate(day) })
+              }}</span>
+            }
             @if (editing() === document.id) {
               <form novalidate (submit)="save($event, document)">
                 <label class="small">
@@ -290,6 +296,11 @@ export class DossierDocuments {
 
   protected validityKey(document: DossierDocument): MessageKey {
     return `dossier.validity.${validity(document, this.today())}` as MessageKey;
+  }
+
+  /** The day to ask for a permit's renewal, once its end comes near. */
+  protected renewBy(document: DossierDocument): string | null {
+    return validity(document, this.today()) === 'ending' ? renewPermitBy(document) : null;
   }
 
   protected badge(document: DossierDocument): string {

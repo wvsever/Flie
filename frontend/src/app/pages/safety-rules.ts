@@ -21,6 +21,7 @@ import type {
   SafetyValidity,
   SiteTemporaryMobile,
   TemporaryMobile,
+  TrainingLevel,
 } from '../api/models';
 import { ENDING_DAYS, type Validity } from './dossier-rules';
 import { shiftDays } from '../shared/today';
@@ -32,12 +33,23 @@ export const SAFETY_KINDS: readonly SafetyKind[] = [
   'forklift',
   'crane',
   'first-aid',
+  'diisocyanate-training',
   'other',
 ];
-/** 'other' has no meaning a plan could check, so a site cannot require it. */
+/**
+ * 'other' has no meaning a plan could check, so a site cannot require it; nor the diisocyanate
+ * training, since the site's recorded products say whether it matters there (BC49, ADR 0114).
+ */
 export const REQUIRABLE_KINDS: readonly SafetyKind[] = SAFETY_KINDS.filter(
-  (kind) => kind !== 'other',
+  (kind) => kind !== 'other' && kind !== 'diisocyanate-training',
 );
+export const TRAINING_LEVELS: readonly TrainingLevel[] = ['general', 'intermediate', 'advanced'];
+
+/**
+ * The last day of five years after a diisocyanate training, for the form to suggest: the training
+ * is renewed at least every five years (Flie's reading, not checked by a specialist, ADR 0114).
+ */
+export const trainingEnds = (obtainedOn: string): string => shiftDays(addYears(obtainedOn, 5), -1);
 
 /** How a record stands on a day: the dossier's four states, with the same 30-day window. */
 export function safetyValidity(record: SafetyValidity, day: string): Validity {
@@ -47,7 +59,7 @@ export function safetyValidity(record: SafetyValidity, day: string): Validity {
   return record.validUntil <= shiftDays(day, ENDING_DAYS) ? 'ending' : 'valid';
 }
 
-const covers = (record: SafetyValidity, day: string): boolean => {
+export const covers = (record: SafetyValidity, day: string): boolean => {
   const state = safetyValidity(record, day);
   return state === 'valid' || state === 'ending';
 };

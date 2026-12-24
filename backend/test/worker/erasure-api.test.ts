@@ -143,11 +143,41 @@ describe('erasing a person', () => {
     )
       .bind(crypto.randomUUID(), person.workerId)
       .run();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO supplement_hours (id, worker_id, work_date, supplement, case_no, minutes, created_at) VALUES (?, ?, '2026-03-02', 'trenches', 0, 90, '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), person.workerId),
+      env.DB.prepare(
+        "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'bricklaying', '2026-03-02', '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), person.workerId),
+      env.DB.prepare(
+        "INSERT INTO privacy_log (id, kind, received_on, request_type, worker_id, note, created_at, updated_at) VALUES (?, 'request', '2026-03-02', 'erasure', ?, 'Asked by letter', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), person.workerId),
+    ]);
     await env.DB.prepare(
       "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, '2026-03-02', 'train', 420, '2026-03-03T07:00:00.000Z')",
     )
       .bind(crypto.randomUUID(), person.workerId)
       .run();
+    // Confirmed team work (BC51): a day with someone else stays without them, one alone goes.
+    const [shared, alone] = [crypto.randomUUID(), crypto.randomUUID()];
+    await env.DB.batch([
+      ...[shared, alone].flatMap((id) => [
+        env.DB.prepare(
+          "INSERT INTO team_work_days (id, worksite_id, work_date, outcome, task, confirmed_by, confirmed_at) VALUES (?, ?, '2026-03-02', 'team', 'Formwork (demo)', ?, '2026-03-03T07:00:00.000Z')",
+        ).bind(id, HARBOUR, DEMO.admin),
+        env.DB.prepare(
+          'INSERT INTO team_work_members (team_work_id, worker_id, minutes) VALUES (?, ?, 480)',
+        ).bind(id, person.workerId),
+      ]),
+      env.DB.prepare(
+        "INSERT INTO team_work_members (team_work_id, worker_id, minutes) VALUES (?, '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02', 480)",
+      ).bind(shared),
+      // What the company recorded of a part-time contract (BC55).
+      env.DB.prepare(
+        "UPDATE engagements SET part_time_schedule = 'variable', part_time_weekly_minutes = 1440, part_time_reference_months = 3 WHERE worker_id = ?",
+      ).bind(person.workerId),
+    ]);
     await env.DB.prepare(
       "INSERT INTO dossier_documents (id, worker_id, kind, reference, valid_from, created_at, updated_at) VALUES (?, ?, 'limosa', 'SYNTH-L1', '2026-03-02', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
     )
@@ -215,6 +245,21 @@ describe('erasing a person', () => {
     expect(await count('working_time_arrangements WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('wage_categories WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('travel_days WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('supplement_hours WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('own_tools WHERE worker_id = ?', person.workerId)).toBe(0);
+    // Their privacy request keeps its dates, without what the office noted.
+    expect(await count('privacy_log WHERE worker_id = ? AND note IS NULL', person.workerId)).toBe(
+      1,
+    );
+    expect(await count('team_work_members WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('team_work_days WHERE id = ?', shared)).toBe(1);
+    expect(await count('team_work_days WHERE id = ?', alone)).toBe(0);
+    expect(
+      await count(
+        'engagements WHERE worker_id = ? AND (part_time_schedule IS NOT NULL OR part_time_weekly_minutes IS NOT NULL OR part_time_reference_months IS NOT NULL)',
+        person.workerId,
+      ),
+    ).toBe(0);
     expect(await count('safety_qualifications WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('weather_stop_workers WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('weather_stops WHERE id = ?', stopId)).toBe(1);

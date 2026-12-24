@@ -48,6 +48,17 @@ describe('PhotoQueue', () => {
     expect(await device.keys('photo:')).toEqual([]);
   });
 
+  it('sends a photo of a place next to the site with the time it was taken', async () => {
+    const { queue } = setUp();
+    const item = await queue.add('', photo(), undefined, undefined, 'place-1');
+    if (item === 'full') throw new Error('full');
+    answers = [{ status: 201, body: {} }];
+    expect(await queue.upload(item.id)).toBe(true);
+    expect(sent.map(({ url }) => url)).toEqual([
+      `/api/v1/condition-places/place-1/photos/${item.id}?takenAt=${encodeURIComponent(item.addedAt)}`,
+    ]);
+  });
+
   it('waits after a network failure and marks a refusal for the worker', async () => {
     const { queue } = setUp();
     const first = await queue.add('o1', photo());
