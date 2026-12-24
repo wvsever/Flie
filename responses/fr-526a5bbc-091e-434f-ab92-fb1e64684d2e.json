@@ -1,0 +1,518 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T08:21:35Z",
+  "executorCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "requestCommit": "b2f8d41e166207c42323eef87542d237d5f2de20",
+  "resourceUsage": {
+   "processCpuNanoseconds": 498045743,
+   "processPeakRssBytes": 886706176,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 498045543,
+   "waitedChildCpuNanoseconds": 4285000,
+   "waitedChildPeakRssBytes": 886706176
+  },
+  "runAttempt": "1",
+  "runId": "51544181468",
+  "startedAt": "2026-12-24T08:21:35Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-526a5bbc-091e-434f-ab92-fb1e64684d2e",
+ "requestSha256": "d9e9cf75ad2afa190ec0db8c769fe274b3662720e03babdc3e345245669f5bbc",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "994a841900312803feca06e53db7029229f43ce59bbf89052f6bd310f4841dcb",
+   "digestVersion": "2",
+   "executorCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+   "mainCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+   "propositionDigests": {
+    "lk-abe9260f-9ebf-4edb-a146-28a8d02c5460": "119310b86ae3e056bb9c11d3160a431b49688f19e369aa5c11867c2ad5879b12",
+    "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f": "82735cd87244a35e52fba069a3ed5d55858252402ff5bf31a5898767f0ae3922",
+    "lk-ebfe48db-89f9-4599-bfdc-b71b168c6271": "11662587e0cb62133da7e46e2bfc7dccebd10f0d2fbc841d20dd2cc5c755c885",
+    "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895": "f2a92d8d13b4b4aa1435fb41d198cc3b9491648252675329fe84d6cd469167e7"
+   },
+   "sourcesDigest": "cceb51acecdd71a2e093248e13965db06d67e98b662bbd0f537e0deea34f96aa",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "3b199123162656f8ee6b171c07622121cda683365885c7ee075e7bfbade45b39",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1198fc00a4ea17d40bb3b530a0e8ac8f1b5d7a724a7f2dd8519daa1ed98337f8"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "e983f98c26a32e8626537370e1b77f4299ea4d7eedf73a3d423d8be72e774170",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e983f98c26a3; this record has 119310b86ae3",
+      "propositionId": "lk-abe9260f-9ebf-4edb-a146-28a8d02c5460",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "119310b86ae3e056bb9c11d3160a431b49688f19e369aa5c11867c2ad5879b12",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-290dd9dc39ebb8138a69925a",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-290dd9dc39ebb8138a69925a",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-290dd9dc39ebb8138a69925a",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5e717e14219e1bcf5d6c37db",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-a75689f3439282e2db48e93c",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-290dd9dc39ebb8138a69925a",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-abe9260f-9ebf-4edb-a146-28a8d02c5460",
+    "valid": true
+   },
+   {
+    "currentDigest": "9c4c3a6d4ffbb35faa24f89b5171deee0d7c2beb5e265157d4c6ea320d623df2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9c4c3a6d4ffb; this record has 82735cd87244",
+      "propositionId": "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "82735cd87244a35e52fba069a3ed5d55858252402ff5bf31a5898767f0ae3922",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eca7d7ddde11eee40b17c6e8",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eca7d7ddde11eee40b17c6e8",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-eca7d7ddde11eee40b17c6e8",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-eca7d7ddde11eee40b17c6e8",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-eca7d7ddde11eee40b17c6e8",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-eca7d7ddde11eee40b17c6e8",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-dbe47cd5b70a99de4907cc79",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-dbe47cd5b70a99de4907cc79",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-dbe47cd5b70a99de4907cc79",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6db6d9cfe8a30502780155aa",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6db6d9cfe8a30502780155aa",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-86134ec69646b0ed06219fce",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6db6d9cfe8a30502780155aa",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d5e68ef60a65925295f74e91",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6db6d9cfe8a30502780155aa",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-65da66fa58cbab6683f4e04a",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-65da66fa58cbab6683f4e04a",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-65da66fa58cbab6683f4e04a",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-65da66fa58cbab6683f4e04a",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
+    "valid": true
+   },
+   {
+    "currentDigest": "57ef3ed73554ee66ff09dec487d085a82347212f1c5f57568eaa58bd5bd15b90",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 57ef3ed73554; this record has 11662587e0cb",
+      "propositionId": "lk-ebfe48db-89f9-4599-bfdc-b71b168c6271",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "11662587e0cb62133da7e46e2bfc7dccebd10f0d2fbc841d20dd2cc5c755c885",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-62176f84d4d93e814357c1a1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-62176f84d4d93e814357c1a1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-62176f84d4d93e814357c1a1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-62176f84d4d93e814357c1a1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-62176f84d4d93e814357c1a1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-bb19f0c489db9f3087b57d4d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ebfe48db-89f9-4599-bfdc-b71b168c6271",
+    "valid": true
+   },
+   {
+    "currentDigest": "0cf5f8278411198985f0eee2574cada50902b7e701ce18fb1a0cd2a0d8bd97c6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0cf5f8278411; this record has f2a92d8d13b4",
+      "propositionId": "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f2a92d8d13b4b4aa1435fb41d198cc3b9491648252675329fe84d6cd469167e7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-32946baade452e2bca4537df",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c198baaab7a8d2f41c387fd3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-32946baade452e2bca4537df",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-32946baade452e2bca4537df",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-32946baade452e2bca4537df",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-32946baade452e2bca4537df",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-32946baade452e2bca4537df",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c198baaab7a8d2f41c387fd3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g2-imp",
+ "status": "OK"
+}
