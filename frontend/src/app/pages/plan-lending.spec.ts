@@ -220,8 +220,19 @@ describe('PlanLending', () => {
     expect(root.textContent).toContain('Answered');
     expect(root.textContent).toContain('Lent to Partner Builders (demo)');
     expect(root.textContent).toContain('Prior permission: SYNTH-TOE-1.');
+    expect(root.textContent).toContain('for three months at most');
+    expect(root.querySelector('[data-lending-long]')).toBeNull();
     const buttons = [...root.querySelectorAll('button')].map((b) => b.textContent.trim());
     expect(buttons).toEqual(['Correct', 'Remove']);
+  });
+
+  it('says that a note is longer than construction allows, and still answers the question', async () => {
+    await render(
+      [party('client', false), party('builder', false)],
+      [note('2026-12-07', '2027-06-07')],
+    );
+    expect(root.querySelector('[data-lending-long]')?.textContent).toContain('three months');
+    expect(root.textContent).toContain('Answered');
   });
 
   it('keeps the question open for the days a note does not cover', async () => {

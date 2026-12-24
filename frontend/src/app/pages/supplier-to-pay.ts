@@ -92,6 +92,9 @@ const REFUSALS: ReadonlySet<string> = new Set([
           @if (group.name !== 'settled') {
             <p class="amount">{{ i18n.t('toPay.total', { amount: euro(group.cents) }) }}</p>
           }
+          @if (group.name === 'no-day') {
+            <p class="muted small">{{ i18n.t('toPay.noDayHint') }}</p>
+          }
           <ul class="rows">
             @for (item of group.items; track item.id) {
               <li class="row" [attr.data-invoice]="item.number">

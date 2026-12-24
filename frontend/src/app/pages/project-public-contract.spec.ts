@@ -7,6 +7,7 @@ import type { Project } from '../api/models';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { ProjectPublicContract } from './project-public-contract';
+import { PublicAdvanceNote } from './public-advance-note';
 import { ProjectRecognition } from './project-recognition';
 import type { PublicClaim, PublicContract } from './public-contract-rules';
 
@@ -49,6 +50,15 @@ const CLAIM: PublicClaim = {
   suspendedDays: 0,
   paidOn: null,
   version: 2,
+};
+
+/** Fixed days: whether a period ends in a weekend decides what is late. */
+const PAID_LATE: PublicClaim = {
+  ...CLAIM,
+  receivedOn: '2026-03-02',
+  recordOn: '2026-03-20',
+  invoiceOn: '2026-03-27',
+  paidOn: '2026-04-04',
 };
 
 describe('ProjectPublicContract (BC25)', () => {
@@ -96,9 +106,9 @@ describe('ProjectPublicContract (BC25)', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
-    // The recognition part has its own requests and its own spec.
+    // The recognition part and the advance have their own requests and specs.
     TestBed.overrideComponent(ProjectPublicContract, {
-      remove: { imports: [ProjectRecognition] },
+      remove: { imports: [ProjectRecognition, PublicAdvanceNote] },
       add: { schemas: [CUSTOM_ELEMENTS_SCHEMA] },
     });
     http = TestBed.inject(HttpTestingController);
@@ -170,18 +180,33 @@ describe('ProjectPublicContract (BC25)', () => {
   });
 
   it('shows a late payment with its rule, and the days a late invoice added', async () => {
-    await open(CONTRACT, [CLAIM]);
+    await open(CONTRACT, [PAID_LATE]);
     const claim = text('[data-claim]');
-    // Received 33 days ago, and the invoice two days late: due a day ago.
+    // The invoice two days late moves the payment to Friday 3 April; it came a day later.
     expect(claim).toContain('Claim 1 · €50,000.00 Late');
     expect(claim).toContain('Invoice late by (days): 2.');
     expect(claim).toContain('Late by (days): 1. If you met your own obligations, interest and €40');
     expect(text('details')).toContain('no specialist has checked this');
   });
 
+  it('leaves art. 69 out below an estimate of €30,000, and asks for a missing one', async () => {
+    await open({ ...CONTRACT, estimatedValueCents: 2_500_000 }, [PAID_LATE]);
+    expect(text('[data-terms]')).toContain('below €30,000');
+    expect(text('[data-terms]')).not.toContain('(art. 27)');
+    expect(text('[data-claim]')).toContain('Late by (days): 1.');
+    expect(text('[data-claim]')).not.toContain('art. 69');
+  });
+
+  it('names the days to post the guarantee and to release it', async () => {
+    await open({ ...CONTRACT, estimatedValueCents: null });
+    expect(text('[data-terms]')).toContain('Fill in the estimated value: below €30,000');
+    expect(text('[data-terms]')).toContain('within 30 days after the contract is concluded');
+  });
+
   it('shows which half of the guarantee is due back after the provisional acceptance', async () => {
     await open({ ...CONTRACT, provisionalOn: '2026-09-01' });
     expect(text('[data-terms]')).toContain('after the provisional acceptance: €6,250.00');
+    expect(text('[data-terms]')).toContain('by 16 Sept 2026, also if you do not ask');
     expect(text('[data-terms]')).toContain('Warranty ends on 1 Sept 2027');
   });
 

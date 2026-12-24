@@ -220,6 +220,15 @@ export interface DemoText {
     readonly proof: string;
     readonly ladders: string;
   };
+  /** A spill on a site and groundwater pumped for a basement (BC80, BC84, BC88); invented. */
+  readonly siteLogs: {
+    readonly binder: string;
+    readonly place: string;
+    readonly product: string;
+    readonly measures: string;
+    readonly pumping: string;
+    readonly holder: string;
+  };
   readonly claimLines: {
     readonly gutter: string;
     readonly scaffold: string;
@@ -423,6 +432,8 @@ export interface DemoText {
     readonly nextStep: string;
     readonly contract: string;
   };
+  /** A party who did not deliver (BC86, ADR 0146). */
+  readonly shortcoming: { readonly agreed: string; readonly missing: string };
   /** Lines in the office's registers (ADRs 0137 to 0140); every company named is invented. */
   readonly office: {
     readonly policy: string;
@@ -630,6 +641,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       proof: 'Map opleidingen, tabblad 3 (demo)',
       ladders: 'Werken op ladders en steigers (demo)',
     },
+    siteLogs: {
+      binder: 'Werfmap, tabblad 2 (demo)',
+      place: 'Naast de kraan, aan de inrit (demo)',
+      product: 'hydraulische olie',
+      measures: 'Kraan stilgelegd, slang afgeklemd, korrels gestrooid (demo)',
+      pumping: 'Kelder achterbouw (demo)',
+      holder: 'Bouwheer Voorbeeld (demo)',
+    },
     claimLines: {
       gutter: 'Zinken dakgoot plaatsen',
       scaffold: 'Steiger plaatsen en verwijderen',
@@ -762,6 +781,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       leak: 'Water aan het dakraam na hevige regen (demo)',
       nextStep: 'Dakwerker laten kijken',
       contract: 'Jaarlijks onderhoud gasketel (demo)',
+    },
+    shortcoming: {
+      agreed: 'Dakwerken klaar tegen het einde van vorige week (demo)',
+      missing: 'De dakrand is niet afgewerkt en niemand kwam terug (demo)',
     },
     office: {
       policy: 'Polis materiaal op de werf (demo)',
@@ -961,6 +984,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       proof: 'Dossier formations, onglet 3 (démo)',
       ladders: 'Travail sur échelles et échafaudages (démo)',
     },
+    siteLogs: {
+      binder: 'Classeur de chantier, onglet 2 (démo)',
+      place: 'À côté de la grue, près de l’entrée (démo)',
+      product: 'huile hydraulique',
+      measures: 'Grue arrêtée, flexible pincé, absorbant répandu (démo)',
+      pumping: 'Cave de l’annexe (démo)',
+      holder: 'Maître d’ouvrage Exemple (démo)',
+    },
     claimLines: {
       gutter: 'Pose de gouttières en zinc',
       scaffold: 'Montage et démontage de l’échafaudage',
@@ -1095,6 +1126,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       leak: 'Infiltration au châssis de toit après de fortes pluies (démo)',
       nextStep: 'Faire venir le couvreur',
       contract: 'Entretien annuel de la chaudière gaz (démo)',
+    },
+    shortcoming: {
+      agreed: 'Toiture terminée pour la fin de la semaine passée (démo)',
+      missing: 'La rive de toit n’est pas finie et personne n’est revenu (démo)',
     },
     office: {
       policy: 'Police matériel de chantier (demo)',

@@ -288,10 +288,11 @@ export type CustomerDuty =
   | 'flanders-heat-pump'
   | 'flanders-boiler'
   | 'brussels-power'
+  | 'brussels-other'
   | 'wallonia-charger'
   | 'wallonia-power'
   | 'wallonia-heat-pump'
-  | 'not-recorded';
+  | 'boiler-limits';
 
 export function customerDuty(
   device: Pick<DeviceFields, 'device' | 'route'>,
@@ -305,8 +306,8 @@ export function customerDuty(
     if (device.device === 'charging-point') return 'flanders-charger';
     return device.device === 'heat-pump' ? 'flanders-heat-pump' : 'flanders-boiler';
   }
-  if (device.device === 'oil-boiler') return 'not-recorded';
-  if (place.region === 'brussels') return 'brussels-power';
+  if (device.device === 'oil-boiler') return 'boiler-limits';
+  if (place.region === 'brussels') return power ? 'brussels-power' : 'brussels-other';
   if (power) return 'wallonia-power';
   return device.device === 'charging-point' ? 'wallonia-charger' : 'wallonia-heat-pump';
 }

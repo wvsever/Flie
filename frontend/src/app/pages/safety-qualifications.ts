@@ -27,6 +27,7 @@ import {
   hasFixedValidity,
   pc124Refresher,
   safetyValidity,
+  signTrainingEnds,
   trainingEnds,
   type Refresher,
 } from './safety-rules';
@@ -296,10 +297,14 @@ const BADGE: Readonly<Record<Validity, string>> = {
           <p class="small muted">{{ i18n.t('safety.attestationDate') }}</p>
         }
         @if (kind() === 'basic-safety' && profile()?.pc124BlueCollar === true) {
+          <p class="small muted">{{ i18n.t('safety.basicSafetyWhere') }}</p>
           <p class="small muted">{{ i18n.t('safety.refresher.newVca') }}</p>
         }
         @if (kind() === 'diisocyanate-training') {
           <p class="small muted">{{ i18n.t('safety.fiveYears') }}</p>
+        }
+        @if (kind() === 'first-aid') {
+          <p class="small muted">{{ i18n.t('safety.firstAidYear') }}</p>
         }
         @if (!fixedValidity()) {
           <p class="small muted">{{ i18n.t('safety.noFixedValidity') }}</p>
@@ -422,9 +427,10 @@ export class SafetyQualifications {
 
   /** The last day the form fills in for this kind and day; '' for none. */
   private suggested(): string {
-    return this.kind() === 'diisocyanate-training' && this.obtainedOn() !== ''
-      ? trainingEnds(this.obtainedOn())
-      : '';
+    const day = this.obtainedOn();
+    if (day === '') return '';
+    if (this.kind() === 'road-signs') return signTrainingEnds(day);
+    return this.kind() === 'diisocyanate-training' ? trainingEnds(day) : '';
   }
 
   /** A last day the office typed itself stays. */

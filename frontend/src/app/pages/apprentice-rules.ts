@@ -4,12 +4,14 @@
  * way.
  *
  * For a worker under eighteen, the Labour Act of 16 March 1971 (legal-sources/labour-act-1971):
- * eight hours a day and forty a week (art. 31), no Sunday work (art. 32), an hour's rest when the
+ * eight hours a day and forty a week (art. 31), no work on Sundays, public holidays and one
+ * more day beside the Sunday, so Saturday or Monday (art. 32), an hour's rest when the
  * day is longer than six hours (art. 34), no work between 20:00 and 6:00 (art. 34bis) and twelve
  * hours between two days (art. 34ter). Each has exceptions Flie does not know. A planned shift
  * holds no break, so the rest art. 34 gives is taken off before the hours are compared.
  * Pure functions.
  */
+import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import { shiftDays } from '../shared/today';
 import { weekday } from './economic-unemployment-rules';
 
@@ -43,6 +45,8 @@ export const APPRENTICE_NOTES = [
   'day-hours',
   'week-hours',
   'sunday',
+  'holiday',
+  'saturday',
   'night',
   'rest',
 ] as const;
@@ -140,6 +144,10 @@ export function apprenticeNotes(
         week += worked(day);
         if (worked(day) > DAY) add(workerId, 'day-hours', date);
         if (weekday(date) === 0) add(workerId, 'sunday', date);
+        if (belgianPublicHolidays(Number(date.slice(0, 4))).some((one) => one.date === date))
+          add(workerId, 'holiday', date);
+        // Allowed when the Monday after is free, which may lie outside the shifts given.
+        if (weekday(date) === 6) add(workerId, 'saturday', date);
         if (start < 6 * 60 || end > 20 * 60) add(workerId, 'night', date);
         if (last !== null && midnight + start - last < 12 * 60) add(workerId, 'rest', date);
         if (week > WEEK) add(workerId, 'week-hours', date);

@@ -123,8 +123,11 @@ test('a work order is created, assigned, done and accepted by keyboard, keeping 
   await admin.keyboard.press('Enter');
   const row = orders.getByRole('listitem').filter({ hasText: title });
   await expectFocusOn(admin, row.getByText(title, { exact: true }), 'Create');
+  // The site's crew is read apart from its orders; without it there is nobody to choose yet.
+  await expect(row.getByRole('option', { name: /Robin/ })).toBeAttached();
   await tabTo(admin, row.getByLabel('Assign to'));
   await admin.keyboard.type('Robin');
+  await expect(row.getByRole('button', { name: 'Assign' })).toBeEnabled();
   await tabTo(admin, row.getByRole('button', { name: 'Assign' }));
   await admin.keyboard.press('Enter');
   await expect(row).toContainText('For Robin Worker (demo)');

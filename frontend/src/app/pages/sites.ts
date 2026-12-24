@@ -48,6 +48,9 @@ import { SitePermitReminder } from './site-permit-reminder';
         @if (choices().afterSales) {
           <a routerLink="/after-sales">{{ i18n.t('afterSales.title') }}</a>
         }
+        @if (choices().inspectionVisits) {
+          <a routerLink="/inspection-visits">{{ i18n.t('visitsBy.title') }}</a>
+        }
         @if (admin()) {
           <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a>
         }
@@ -213,6 +216,9 @@ import { SitePermitReminder } from './site-permit-reminder';
                       <a class="small" [routerLink]="['/projects', project.id, 'acceptance']">{{
                         i18n.t('acceptance.title')
                       }}</a>
+                      <a class="small" [routerLink]="['/projects', project.id, 'stop']">{{
+                        i18n.t('stop.title')
+                      }}</a>
                       @if (choices().energyEvidence) {
                         <a class="small" [routerLink]="['/projects', project.id, 'energy']">{{
                           i18n.t('energy.open')
@@ -262,6 +268,7 @@ export class Sites implements OnInit {
     readonly maintenanceRegister?: boolean;
     readonly energyEvidence?: boolean;
     readonly afterSales?: boolean;
+    readonly inspectionVisits?: boolean;
   }>({});
   protected readonly loaded = signal(false);
   protected readonly busy = signal(false);

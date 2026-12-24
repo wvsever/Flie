@@ -111,6 +111,7 @@ interface WorkerRow {
               />
               <span>{{ i18n.t('wageCategories.crewLeader') }}</span>
             </label>
+            <p class="muted small">{{ i18n.t('wageCategories.crewLeaderPay') }}</p>
           }
           <div class="field">
             <label class="field-label" for="wage-from">{{ i18n.t('wageCategories.from') }}</label>

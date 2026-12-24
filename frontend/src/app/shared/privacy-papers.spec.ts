@@ -78,6 +78,43 @@ describe('privacy papers', () => {
     expect(names(some)).not.toContain('Facts for the payroll office');
   });
 
+  // GDPR, arts. 13(2)(a) and 30(1)(f): how long each kind of record is kept.
+  it('names the periods of fine letters and neighbours’ photos only while they are kept', () => {
+    const on: PrivacySettings = {
+      ...SETTINGS,
+      'choice.vehicleLetters': true,
+      'choice.vehicleLetterDays': 90,
+      'choice.vehicleLetterYears': 3,
+      'choice.neighbourPhotos': true,
+      'choice.neighbourPhotoYears': 5,
+    };
+    const html = (settings: PrivacySettings): string =>
+      paperHtml(writePaper('record', 'en', 'Demo', settings, EMPTY));
+    expect(html(on)).toMatch(/90 days after a letter about a fine was answered/);
+    expect(html(on)).toMatch(/3 years after the facts/);
+    expect(html(on)).toMatch(/5 years after the end of the year of the last round/);
+    expect(html({ ...on, 'choice.vehicleLetters': false, 'holds.vehicles': true })).not.toMatch(
+      /after the facts/,
+    );
+  });
+
+  it('lists invoices and installed devices with the customers in the processing record', () => {
+    const settings: PrivacySettings = {
+      ...SETTINGS,
+      'holds.invoices': true,
+      'holds.installedDevices': true,
+      'choice.installerNoticeYears': 5,
+    };
+    expect(kindsKept(settings)).toEqual(expect.arrayContaining(['invoices', 'installed-devices']));
+    const html = paperHtml(writePaper('record', 'en', 'Demo', settings, EMPTY));
+    expect(html).toContain('Devices installed at customers');
+    expect(html).toContain('5 years after the end of the year of installation');
+    expect(html).toContain('seven years (VAT Code, art. 60)');
+    expect(paperHtml(writePaper('workers', 'en', 'Demo', settings, EMPTY))).not.toContain(
+      'Devices installed at customers',
+    );
+  });
+
   it('says what changed since the draft, and treats a missing setting as unset', () => {
     const now = { ...SETTINGS, 'choice.workerTrips': true, 'choice.somethingNew': null };
     expect(changesSince(SETTINGS, now, 'en')).toEqual([

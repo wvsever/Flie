@@ -38,6 +38,11 @@ import { I18n } from '../i18n/i18n.service';
       body.printing-sheet * {
         visibility: hidden;
       }
+      /* What is neither around nor in the sheet takes no room, so no empty page follows. */
+      body.printing-sheet
+        :not(:has(.print-sheet.printing), .print-sheet.printing, .print-sheet.printing *) {
+        display: none;
+      }
       body.printing-sheet .print-sheet.printing,
       body.printing-sheet .print-sheet.printing * {
         visibility: visible;
