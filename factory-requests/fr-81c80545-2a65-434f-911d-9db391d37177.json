@@ -1,0 +1,1113 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-81c80545-2a65-434f-911d-9db391d37177",
+  "sessionId": "claude-20261224-lr7-dates-75",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1790,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b1bd581c7e6293f0236dee39",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-75"
+      },
+      "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+      "startedAt": "2026-12-24T07:33:16Z",
+      "completedAt": "2026-12-24T09:53:54Z",
+      "assigned": [
+        "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+        "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+        "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+        "lk-28388bba-2953-4dc7-b656-8c16251850da",
+        "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9",
+        "lk-336aed9e-f962-4e2c-999a-349d58774457",
+        "lk-3d25d48a-318e-47d3-a89c-49d79960ad74",
+        "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+        "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906",
+        "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+        "lk-514f7002-db09-4d42-bf1f-9cc89d7bfd5b",
+        "lk-51c6054a-1ade-4048-b70d-b61128cc1b66",
+        "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+        "lk-5f917b49-347c-4195-aa2e-119a4caab27d",
+        "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a",
+        "lk-7b2e814c-591b-4a46-bced-9e38f8baa645"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+          "inputSha256": "63cdc3501a3caca9f06dc532e7c67df9a616a8e6ff62bc55e8d1d08b86c3adbe",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 30 June 2017; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 22 June 2017, own transitional article"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c4d1b28b2b7abce02ecdf3bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25bb6a3e15f27d3a6791055e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6b2495e4770a37a2bfa81cbd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)",
+            "Royal decree of 22 June 2017: own entry-into-force and transitional article"
+          ],
+          "notes": "Start date 2017-06-30 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states.",
+          "attestation": {
+            "propositionSha256": "63cdc3501a3caca9f06dc532e7c67df9a616a8e6ff62bc55e8d1d08b86c3adbe",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+          "inputSha256": "fba141dee7d836f34b7eb49dccea35709e162af3ebbfccf345306cec5ba30f32",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Art. 5 of the amending royal decree of 4 September 2023 applies it only to contracts announced, or that should have been announced, from its entry into force on 1 November 2023 (read on marchespublics.wallonie.be; not archived). Older contracts that still run keep release of the bond on request.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 1 November 2023; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 4 September 2023, art. 5"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2f8a6662101a1606299bc905",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da70ac94711832271e868e02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c26f44fcd0365f84ef34456b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-331119b4c763d37c1ad1606e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c47c54acaac189ebdb465ee6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-15d3b25029a75c6db3342d78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6d2ee892029821a5abe586c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4478b77541cf4ed08354d09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ca93f640e61b6bc56d8c66e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e69923ad6181b2140023f09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-054f1f2822c6c3e3c25aaf26",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-253c21c86a32dee3d737559c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a67d679f6949cce4d76cffbc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)"
+          ],
+          "notes": "Start date 2023-11-01 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states. Blind is false because the record text shows an earlier review or its conclusion.",
+          "attestation": {
+            "propositionSha256": "fba141dee7d836f34b7eb49dccea35709e162af3ebbfccf345306cec5ba30f32",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+          "inputSha256": "a499e5405e88d876a8cbca721e27b5f650a03d16180decfd20fceaa732ac05f0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. According to published legal commentary (legalnews.be, not the decree itself), the royal decree of 12 August 2024 applies to contracts announced from 1 January 2025, and older contracts keep the earlier 30 + 30 day system. The limitation leaves this transition open.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 1 January 2025; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 12 August 2024, transitional article"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2aeb1a2342c857e66d1a1ae1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47152112a3d24761f8767186",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-913207692d3b1a497d88c18d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f0d7ee391c254f93ad82a023",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7120ed71c87143950988a6a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-496b6325311adb36538eb9cc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)",
+            "Royal decree of 12 August 2024: transitional article itself (only legal commentary read)"
+          ],
+          "notes": "Start date 2025-01-01 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states. Blind is false because the record text shows an earlier review or its conclusion.",
+          "attestation": {
+            "propositionSha256": "a499e5405e88d876a8cbca721e27b5f650a03d16180decfd20fceaa732ac05f0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+          "inputSha256": "775ac72be7a7a28d49a0bbb739b3ccac3369b1df5453b863142c959a4dc63a79",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 30 June 2017; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 22 June 2017, own transitional article"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-71a4e78024c2ddb7e704d21d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c42aceffc9c7a63c965f8722",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7728f4caaf9233b74c91698",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79ed2856a266ed4661965719",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac228f5e0746d564f9bc57d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5de9f996cbb94918fbf3c5b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b0d549d9254dd0a6e03fb17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-74f4dacf3cbe99cea51b5afe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c637bd9a99e2b743ead9cc5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)",
+            "Royal decree of 22 June 2017: own entry-into-force and transitional article"
+          ],
+          "notes": "Start date 2017-06-30 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states. Blind is false because the record text shows an earlier review or its conclusion.",
+          "attestation": {
+            "propositionSha256": "775ac72be7a7a28d49a0bbb739b3ccac3369b1df5453b863142c959a4dc63a79",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": false
+          },
+          "dependencyDigests": {
+            "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11": "d2e356912c69668495c27aa0361e52c922d59542c4d9c06fcb676ca49fe52686"
+          }
+        },
+        {
+          "propositionId": "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9",
+          "inputSha256": "9fbe6b5ad0db55cd275930c1f2aa9df6c9c4a5706202259e3c1b6c7edb590eed",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 30 June 2017; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 22 June 2017, own transitional article"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ce581678b0f3378542596c53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-923296e35a741f9d43760a8d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dd7b29189fe7b1fd1a325b20",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)",
+            "Royal decree of 22 June 2017: own entry-into-force and transitional article"
+          ],
+          "notes": "Start date 2017-06-30 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states.",
+          "attestation": {
+            "propositionSha256": "9fbe6b5ad0db55cd275930c1f2aa9df6c9c4a5706202259e3c1b6c7edb590eed",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-336aed9e-f962-4e2c-999a-349d58774457",
+          "inputSha256": "7c9d00bf94518fd59b1c03e5612bece06806baa55af9cf60f7f75b96ca15c92e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8cfdaa60b914490ed133fda5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d04da4d86608d92cf6b479c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4142a0de03cd6a59fdde64a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da070d52527e8f0f112e3eb7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-054a5e0c9242b579be43934f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbc951de9dbd883139962086",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24eb0f022bb574667f1d0703",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb3a2d1677a64b7bcf231253",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44c42ae752b8896aed383dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a17050e697340b125590ae0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eac2f8ce51a973bfacd70aed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f063159390d374f01cede65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-98a63e2446dcdc5d3c23560d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d95da548d804d174a369613",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Start date 2021-09-01 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states.",
+          "attestation": {
+            "propositionSha256": "7c9d00bf94518fd59b1c03e5612bece06806baa55af9cf60f7f75b96ca15c92e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to employers and manual workers of Joint Committee 124 (construction) within the scope stated in the source.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-3d25d48a-318e-47d3-a89c-49d79960ad74",
+          "inputSha256": "cb3f275e84d89eff747a6a5e2bc986ef8ef230d2e5e33d2ff87872955c0c45dc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 30 June 2017; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 22 June 2017, own transitional article"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f9ccf6a71aa8d888c875406b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce581678b0f3378542596c53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-923296e35a741f9d43760a8d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)",
+            "Royal decree of 22 June 2017: own entry-into-force and transitional article"
+          ],
+          "notes": "Start date 2017-06-30 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states.",
+          "attestation": {
+            "propositionSha256": "cb3f275e84d89eff747a6a5e2bc986ef8ef230d2e5e33d2ff87872955c0c45dc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+          "inputSha256": "a55993e35df3fd6e74c50c24578bfa11556eb258c14ad4cfe5aa71fcf03237b9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 30 June 2017; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 22 June 2017, own transitional article"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0f7eb757a5509d7280571874",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49626168acd18c7d4c043347",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-041a695ad852bd4638844e55",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-845bc1b8d414d430e5ebe823",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4189327186275384cdffaeff",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49911e86042b0a86f266739b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-13520a31e0b7068cdf33235a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f883e0991051e43ee029f500",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4444dc1806b41c544e15e9f6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)",
+            "Royal decree of 22 June 2017: own entry-into-force and transitional article"
+          ],
+          "notes": "Start date 2017-06-30 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states. Blind is false because the record text shows an earlier review or its conclusion.",
+          "attestation": {
+            "propositionSha256": "a55993e35df3fd6e74c50c24578bfa11556eb258c14ad4cfe5aa71fcf03237b9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906",
+          "inputSha256": "00434fabc7ba69da201b30aff80553669422d7805cc325aa78dfe8a6f44e42ad",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d82efe54064af5d9954df742",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0dce7d590b38522112e11886",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8174f568efdd6658a75468e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1f67ce899a0c795fb0eb277",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4c8bf998245631c246f1b98",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of the Act of 5 March 2002 after 11 July 2022"
+          ],
+          "notes": "Start date 2020-07-30 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states. Blind is false because the record text shows an earlier review or its conclusion.",
+          "attestation": {
+            "propositionSha256": "00434fabc7ba69da201b30aff80553669422d7805cc325aa78dfe8a6f44e42ad",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to employers that post workers to Belgium, or to those who receive them, including in construction works.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+          "inputSha256": "be2e27002f35e541b8ab031cacc40c0794ee42ec03bbeb73205d3777f43b4af5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 30 June 2017; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 22 June 2017, own transitional article"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-99a72111c44daa4a54ba7bd8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ea08666f7360bded75ee32b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1d37975438d494a64903b0d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-225c89d741b8e0b6d291bb9c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)",
+            "Royal decree of 22 June 2017: own entry-into-force and transitional article"
+          ],
+          "notes": "Start date 2017-06-30 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states. Blind is false because the record text shows an earlier review or its conclusion.",
+          "attestation": {
+            "propositionSha256": "be2e27002f35e541b8ab031cacc40c0794ee42ec03bbeb73205d3777f43b4af5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-514f7002-db09-4d42-bf1f-9cc89d7bfd5b",
+          "inputSha256": "ecfc6b8868b0b122fe769313dd1bc6a1dd879f24ef4cb55a54dbdb9bf4615e95",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f48cc3b9071087234b4a5cfb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-97cf4ef9bf02cb59cfaae34f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ef9f186acb43d7a2ccb549b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbc951de9dbd883139962086",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24eb0f022bb574667f1d0703",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb3a2d1677a64b7bcf231253",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44c42ae752b8896aed383dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a17050e697340b125590ae0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eac2f8ce51a973bfacd70aed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8220d9e19788b00445e04ddd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72f270dfdf7203208cea3a5e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a77e2baf103be1ce379f10a1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Start date 2021-09-01 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states.",
+          "attestation": {
+            "propositionSha256": "ecfc6b8868b0b122fe769313dd1bc6a1dd879f24ef4cb55a54dbdb9bf4615e95",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to employers and manual workers of Joint Committee 124 (construction) within the scope stated in the source.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-51c6054a-1ade-4048-b70d-b61128cc1b66",
+          "inputSha256": "efab0d6098674416b89d6ea8b8408e78a028444dc1e2606478450650509bcccb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-07d30d3877be51d2c053ee34",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a39785f9b7637e4b03f8009e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-471f9886df5d2ccab04cbb5d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8cfdaa60b914490ed133fda5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7d04da4d86608d92cf6b479c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbc951de9dbd883139962086",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24eb0f022bb574667f1d0703",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb3a2d1677a64b7bcf231253",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44c42ae752b8896aed383dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a17050e697340b125590ae0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eac2f8ce51a973bfacd70aed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4dd1950edb2ecf2a1ca7dbe3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1e267c82eba7f15ff45852ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-39af250876e80decda994766",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76a41a3a7130d26b0509b0a1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-837a39978a7c5635efc4e7da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dcd28753feee47b36bf29cc4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-16097ccd07911e2f09efefd0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6266986032ed9b460f95ccf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Start date 2021-09-01 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states.",
+          "attestation": {
+            "propositionSha256": "efab0d6098674416b89d6ea8b8408e78a028444dc1e2606478450650509bcccb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to employers and manual workers of Joint Committee 124 (construction) within the scope stated in the source.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+          "inputSha256": "6ee8fb6e50280a45e5fb1e322aa76bb1eab0ee3505122108eaf2e2038d8f4c53",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a transitional entry: this wording applies to contracts announced (or that should have been announced) from 30 June 2017; for contracts announced earlier the older wording can still apply.",
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Royal decree of 22 June 2017, own transitional article"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fe3a368e6f1b061079d04b62",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86d335975f20a00cea1ccdf0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4477ef7fd71466da1de0d397",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)",
+            "Royal decree of 22 June 2017: own entry-into-force and transitional article"
+          ],
+          "notes": "Start date 2017-06-30 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states.",
+          "attestation": {
+            "propositionSha256": "6ee8fb6e50280a45e5fb1e322aa76bb1eab0ee3505122108eaf2e2038d8f4c53",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5f917b49-347c-4195-aa2e-119a4caab27d",
+          "inputSha256": "c9337a155c9f43975848a4eb9d2b361a3553809ddbc7f9d1bda8b1a76f775c30",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a1d3aed68ceddd1511203c79",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-74cb9c0b52ca19c382f9243c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cde0f181825a017783f22ac3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-054f1f2822c6c3e3c25aaf26",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-253c21c86a32dee3d737559c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a67d679f6949cce4d76cffbc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Justel version of the royal decree of 14 January 2013 (amendments after 16 September 2024)"
+          ],
+          "notes": "Start date 2013-07-01 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states.",
+          "attestation": {
+            "propositionSha256": "c9337a155c9f43975848a4eb9d2b361a3553809ddbc7f9d1bda8b1a76f775c30",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to public contracts within the scope of the royal decree of 14 January 2013, which includes public works contracts carried out by construction companies.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a",
+          "inputSha256": "7fe5df1773dbfe8dbca7a74daa812fcd4fcbe177ac1a289b383c42bc8ab9dd5e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d82efe54064af5d9954df742",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0dce7d590b38522112e11886",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of the Act of 5 March 2002 after 11 July 2022"
+          ],
+          "notes": "Start date 2022-07-11 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states. Blind is false because the record text shows an earlier review or its conclusion.",
+          "attestation": {
+            "propositionSha256": "7fe5df1773dbfe8dbca7a74daa812fcd4fcbe177ac1a289b383c42bc8ab9dd5e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to employers that post workers to Belgium, or to those who receive them, including in construction works.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7b2e814c-591b-4a46-bced-9e38f8baa645",
+          "inputSha256": "81e0511f7c3af53a53b3bc467ace7cbe3a93f0fd568c52292c8414d199fa30f6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-c1f67ce899a0c795fb0eb277",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4c8bf998245631c246f1b98",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-03860e821d471c882af66ff6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of the Act of 5 March 2002 after 11 July 2022"
+          ],
+          "notes": "Start date 2022-07-11 checked against the entry-into-force text or amendment marker of the quoted provision; it is not earlier than any wording the record states. Blind is false because the record text shows an earlier review or its conclusion.",
+          "attestation": {
+            "propositionSha256": "81e0511f7c3af53a53b3bc467ace7cbe3a93f0fd568c52292c8414d199fa30f6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to employers that post workers to Belgium, or to those who receive them, including in construction works.",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 14.2,
+          "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 7.2,
+          "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "collective-agreements-act-1968",
+          "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+        },
+        {
+          "sourceId": "pc124-risk-groups-binding-royal-decree-2022-05-01",
+          "sourceSha256": "4f12360a4c97fa2dec926f1d90e88479d6f6ce4e5ce561edae60d97c0d9d52ed"
+        },
+        {
+          "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+          "sourceSha256": "0d195f7886967e61d8bf1fd452b47132a55620f6b4351349479d3dd03138ce22"
+        },
+        {
+          "sourceId": "pc124-training-employment-cao-2021-12-16",
+          "sourceSha256": "eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969"
+        },
+        {
+          "sourceId": "posting-act-2002",
+          "sourceSha256": "9666986e4942dc6b37413d7a2aa4fd0564f64fe41406fd324f300218125840f5"
+        },
+        {
+          "sourceId": "procurement-execution-rules-2013",
+          "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd"
+        }
+      ]
+    }
+  },
+  "baseCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "createdAt": "2026-12-24T09:54:07Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
