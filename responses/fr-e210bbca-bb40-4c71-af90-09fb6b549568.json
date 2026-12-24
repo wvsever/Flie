@@ -1,0 +1,1105 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T08:19:50Z",
+  "executorCommit": "decfbf70ce0840eb7611f3e4626e1feb657f579d",
+  "requestCommit": "54a848e0095c0a517e9f6404b1f4e8e970f17902",
+  "resourceUsage": {
+   "processCpuNanoseconds": 91279255655,
+   "processPeakRssBytes": 1441374208,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 91279255545,
+   "waitedChildCpuNanoseconds": 25220051000,
+   "waitedChildPeakRssBytes": 1441374208
+  },
+  "runAttempt": "1",
+  "runId": "51543638358",
+  "startedAt": "2026-12-24T08:17:10Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 52675,
+   "path": "responses/fr-e210bbca-bb40-4c71-af90-09fb6b549568/plan.json",
+   "sha256": "7e2f41ed2a147f7326d30d535de5c5e5f041d4d47701e8ef3af9a0d9b7d2d664"
+  }
+ ],
+ "operation": "remediation.plan",
+ "requestId": "fr-e210bbca-bb40-4c71-af90-09fb6b549568",
+ "requestSha256": "8664a138694e37ff237de5964fb94e1ac1bf4280c33422fa76b01abd51832931",
+ "result": {
+  "counts": {
+   "IMPROVE": 1,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "constructionRelevance": "INDIRECT",
+    "currentDigest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+    "findings": [
+     {
+      "assessmentId": "qa-3eb72c26a139b2d0960bc640951443957bc08e1bfd3770052ea9d722c4ce38b5",
+      "blockingReasons": [],
+      "finding": {
+       "code": "GRAPH",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+       ],
+       "explanation": "This record states the same rule as lk-5ecbc2c1-e122-4669-ac15-610ec208a24b: same actor (RSZ), same data, same three-year limit, same three starting points and the same commencement clause. This record quotes the inserting Act (art. 203 of the Act of 15 May 2024), the other one the inserted paragraph in the consolidated Act of 27 June 1969 (art. 30bis, § 7/1, passage p-932230bae82cddc3a1f7442d); the wording is identical. Two active records for one rule can drift apart. lk-5ecbc2c1-e122-4669-ac15-610ec208a24b should stay: it quotes the Act that carries the rule, quotes all three starting points in full and states that § 7/1 is future law, dated 1 January 2027 by the publisher.",
+       "id": "f1",
+       "path": "/action/text",
+       "proposedCorrection": "Merge this record into lk-5ecbc2c1-e122-4669-ac15-610ec208a24b. Carry over the evidence from art. 203 of the Act of 15 May 2024 (e1 to e3, with the full sentence), because the kept record names art. 203 without quoting it.",
+       "resolution": "OPEN",
+       "rootCause": "OTHER",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "28d9633dc39d3c7f137b716f4adb8a2dbf7668a66ab853931757fc32d1f0700a",
+      "observationId": "lf-3559314e50680075b12c83f13eec3e3835eb40749558e401c8c9847df1ecd821",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+      "resultSha256": "eabfe640d5491d6541edfc9df5b63eef00b144df2ed4d7b4147ea8cb957993cf",
+      "subcode": "DUPLICATE"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-0cc788118fca018867c06a4c02ae93505e2a364ca4caaef033eb3f983c3313c1"
+    ],
+    "id": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "openSourceGaps": [
+     "Actual commencement instrument under Article 204 and current amended text",
+     "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20",
+     "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition.",
+     "Authentic Article 204 commencement instrument, if issued, and current amendment history.",
+     "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments",
+     "Authentic royal decree fixing chapter 12 commencement and later amendment chain",
+     "Complete semantic comparison against current proposition corpus",
+     "Complete semantic duplicate comparison across current corpus.",
+     "Corpus-wide semantic duplicate and overlap verification.",
+     "Corpus-wide semantic duplicate review",
+     "Corpus-wide semantic duplicate search beyond this package and the displayed context references",
+     "Corpus-wide semantic duplicate/overlap verification.",
+     "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified.",
+     "Exhaustive semantic overlap search not completed",
+     "Full corpus semantic comparison",
+     "Full semantic duplicate comparison",
+     "Potential art. 204 commencement instrument, if one exists.",
+     "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain.",
+     "Royal decree implementing article 204 commencement and current consolidated article 30bis",
+     "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established.",
+     "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments.",
+     "Semantic comparison and canonical selection not completed."
+    ],
+    "pinnedDigest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+    "planningOnlyAssessments": [
+     "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+     "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+     "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+     "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+     "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+     "qa-9a557c6374ff2aaba98619894aed6e3ffd7c54219b4216921d143c65607c66da",
+     "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+     "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+     "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+     "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+     "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate and overlap verification."
+     },
+     {
+      "assessmentId": "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established."
+     },
+     {
+      "assessmentId": "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established."
+     },
+     {
+      "assessmentId": "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established."
+     },
+     {
+      "assessmentId": "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established."
+     },
+     {
+      "assessmentId": "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established."
+     },
+     {
+      "assessmentId": "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established."
+     },
+     {
+      "assessmentId": "qa-09a68e12159888a789beebd948be4dc6b43646b8c4409917296ff3d4a1725093",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established."
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments"
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments"
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments"
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments"
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments"
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments"
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments"
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments"
+     },
+     {
+      "assessmentId": "qa-0f7267ebf1f9f2c1d973166da814536857b862218a8246e4999a559e26b84c43",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Full corpus semantic comparison"
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Exhaustive semantic overlap search not completed"
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain."
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain."
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain."
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain."
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain."
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain."
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain."
+     },
+     {
+      "assessmentId": "qa-2267f92f9e0a2c05d8b215178fcc1e2a13b84434e99531da47cf7283701c493b",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain."
+     },
+     {
+      "assessmentId": "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic duplicate comparison across current corpus."
+     },
+     {
+      "assessmentId": "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments."
+     },
+     {
+      "assessmentId": "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments."
+     },
+     {
+      "assessmentId": "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments."
+     },
+     {
+      "assessmentId": "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments."
+     },
+     {
+      "assessmentId": "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments."
+     },
+     {
+      "assessmentId": "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments."
+     },
+     {
+      "assessmentId": "qa-2ce665e75a47cafb4ac594c04fa127f592272145eb27df171b824bd3ba4ad35a",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments."
+     },
+     {
+      "assessmentId": "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition."
+     },
+     {
+      "assessmentId": "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition."
+     },
+     {
+      "assessmentId": "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition."
+     },
+     {
+      "assessmentId": "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition."
+     },
+     {
+      "assessmentId": "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition."
+     },
+     {
+      "assessmentId": "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition."
+     },
+     {
+      "assessmentId": "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition."
+     },
+     {
+      "assessmentId": "qa-99120ba3a6dc6dce10e351f91a278fa6ac4edd6c42d3a7dd708f872af75c4e11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate/overlap verification."
+     },
+     {
+      "assessmentId": "qa-9a557c6374ff2aaba98619894aed6e3ffd7c54219b4216921d143c65607c66da",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+     },
+     {
+      "assessmentId": "qa-9a557c6374ff2aaba98619894aed6e3ffd7c54219b4216921d143c65607c66da",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+     },
+     {
+      "assessmentId": "qa-9a557c6374ff2aaba98619894aed6e3ffd7c54219b4216921d143c65607c66da",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+     },
+     {
+      "assessmentId": "qa-9a557c6374ff2aaba98619894aed6e3ffd7c54219b4216921d143c65607c66da",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+     },
+     {
+      "assessmentId": "qa-9a557c6374ff2aaba98619894aed6e3ffd7c54219b4216921d143c65607c66da",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+     },
+     {
+      "assessmentId": "qa-9a557c6374ff2aaba98619894aed6e3ffd7c54219b4216921d143c65607c66da",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Potential art. 204 commencement instrument, if one exists."
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+     },
+     {
+      "assessmentId": "qa-a03e2a7eafb689013ea09f5b70a54f641000dd3e0374e7b5e6e08677ba884b15",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Full semantic duplicate comparison"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate search beyond this package and the displayed context references"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Domain-specific applicability evidence for cleaning"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Domain-specific applicability evidence for employment-agencies"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "logistics",
+      "source": "Domain-specific applicability evidence for logistics"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "maintenance",
+      "source": "Domain-specific applicability evidence for maintenance"
+     },
+     {
+      "assessmentId": "qa-c80976c0491e10408b5d05270363ada35db970a2f4e91c16f5ab5869ca854b12",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "manufacturing",
+      "source": "Domain-specific applicability evidence for manufacturing"
+     },
+     {
+      "assessmentId": "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic Article 204 commencement instrument, if issued, and current amendment history."
+     },
+     {
+      "assessmentId": "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic Article 204 commencement instrument, if issued, and current amendment history."
+     },
+     {
+      "assessmentId": "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic Article 204 commencement instrument, if issued, and current amendment history."
+     },
+     {
+      "assessmentId": "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic Article 204 commencement instrument, if issued, and current amendment history."
+     },
+     {
+      "assessmentId": "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic Article 204 commencement instrument, if issued, and current amendment history."
+     },
+     {
+      "assessmentId": "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic Article 204 commencement instrument, if issued, and current amendment history."
+     },
+     {
+      "assessmentId": "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic Article 204 commencement instrument, if issued, and current amendment history."
+     },
+     {
+      "assessmentId": "qa-f3d85240135087be7436add785efa1fb1be88519e238958e50d8d3119a086531",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison and canonical selection not completed."
+     },
+     {
+      "assessmentId": "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate review"
+     },
+     {
+      "assessmentId": "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Royal decree implementing article 204 commencement and current consolidated article 30bis"
+     },
+     {
+      "assessmentId": "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Royal decree implementing article 204 commencement and current consolidated article 30bis"
+     },
+     {
+      "assessmentId": "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Royal decree implementing article 204 commencement and current consolidated article 30bis"
+     },
+     {
+      "assessmentId": "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Royal decree implementing article 204 commencement and current consolidated article 30bis"
+     },
+     {
+      "assessmentId": "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Royal decree implementing article 204 commencement and current consolidated article 30bis"
+     },
+     {
+      "assessmentId": "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Royal decree implementing article 204 commencement and current consolidated article 30bis"
+     },
+     {
+      "assessmentId": "qa-f4496bcd4fe82c96241db744c948c238fc38e18242892c68e52cbb242868d545",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Royal decree implementing article 204 commencement and current consolidated article 30bis"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Actual commencement instrument under Article 204 and current amended text"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Actual commencement instrument under Article 204 and current amended text"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Actual commencement instrument under Article 204 and current amended text"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Actual commencement instrument under Article 204 and current amended text"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Actual commencement instrument under Article 204 and current amended text"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Actual commencement instrument under Article 204 and current amended text"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Actual commencement instrument under Article 204 and current amended text"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Actual commencement instrument under Article 204 and current amended text"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic comparison against current proposition corpus"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific actor, activity and exception analysis"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific actor, activity and exception analysis"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "logistics",
+      "source": "Sector-specific actor, activity and exception analysis"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "maintenance",
+      "source": "Sector-specific actor, activity and exception analysis"
+     },
+     {
+      "assessmentId": "qa-fc28085ef667ab5c6933f5da6b2f8f618039ca9bdea95d40eff289e5fd22d6c2",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "manufacturing",
+      "source": "Sector-specific actor, activity and exception analysis"
+     }
+    ],
+    "supersededBlockedReviews": []
+   }
+  ],
+  "packages": [
+   {
+    "assessmentAsOf": "2026-12-24",
+    "findingTargets": [
+     {
+      "assessmentIds": [
+       "qa-3eb72c26a139b2d0960bc640951443957bc08e1bfd3770052ea9d722c4ce38b5"
+      ],
+      "finding": {
+       "code": "GRAPH",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+       ],
+       "explanation": "This record states the same rule as lk-5ecbc2c1-e122-4669-ac15-610ec208a24b: same actor (RSZ), same data, same three-year limit, same three starting points and the same commencement clause. This record quotes the inserting Act (art. 203 of the Act of 15 May 2024), the other one the inserted paragraph in the consolidated Act of 27 June 1969 (art. 30bis, § 7/1, passage p-932230bae82cddc3a1f7442d); the wording is identical. Two active records for one rule can drift apart. lk-5ecbc2c1-e122-4669-ac15-610ec208a24b should stay: it quotes the Act that carries the rule, quotes all three starting points in full and states that § 7/1 is future law, dated 1 January 2027 by the publisher.",
+       "id": "f1",
+       "path": "/action/text",
+       "proposedCorrection": "Merge this record into lk-5ecbc2c1-e122-4669-ac15-610ec208a24b. Carry over the evidence from art. 203 of the Act of 15 May 2024 (e1 to e3, with the full sentence), because the kept record names art. 203 without quoting it.",
+       "resolution": "OPEN",
+       "rootCause": "OTHER",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "observationId": "lf-3559314e50680075b12c83f13eec3e3835eb40749558e401c8c9847df1ecd821",
+      "openSourceGaps": [
+       "Actual commencement instrument under Article 204 and current amended text",
+       "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20",
+       "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition.",
+       "Authentic Article 204 commencement instrument, if issued, and current amendment history.",
+       "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments",
+       "Authentic royal decree fixing chapter 12 commencement and later amendment chain",
+       "Complete semantic comparison against current proposition corpus",
+       "Complete semantic duplicate comparison across current corpus.",
+       "Corpus-wide semantic duplicate and overlap verification.",
+       "Corpus-wide semantic duplicate review",
+       "Corpus-wide semantic duplicate search beyond this package and the displayed context references",
+       "Corpus-wide semantic duplicate/overlap verification.",
+       "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified.",
+       "Exhaustive semantic overlap search not completed",
+       "Full corpus semantic comparison",
+       "Full semantic duplicate comparison",
+       "Potential art. 204 commencement instrument, if one exists.",
+       "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain.",
+       "Royal decree implementing article 204 commencement and current consolidated article 30bis",
+       "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established.",
+       "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments.",
+       "Semantic comparison and canonical selection not completed."
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "28d9633dc39d3c7f137b716f4adb8a2dbf7668a66ab853931757fc32d1f0700a",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+      "originResultSha256": "eabfe640d5491d6541edfc9df5b63eef00b144df2ed4d7b4147ea8cb957993cf",
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "subcodes": [
+       "DUPLICATE"
+      ]
+     }
+    ],
+    "members": [
+     {
+      "digest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "id": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e"
+     }
+    ],
+    "packageId": "lp-0dfb05717dc2b974856791a6",
+    "protocolVersion": "1.1.0",
+    "scope": "remediation:lp-a652377a49bdddd6ef65d70a:2026-12-24:findings:3ccf69ec1d5b4311433a2beaa9d17b83127363210a924509b490eb6d55296e27"
+   }
+  ],
+  "recheckPackages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
