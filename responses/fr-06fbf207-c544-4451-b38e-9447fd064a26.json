@@ -1,0 +1,335 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T23:09:39Z",
+  "executorCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+  "requestCommit": "22cbb6d96ce109ba56042cb816d68c734fa80d91",
+  "resourceUsage": {
+   "processCpuNanoseconds": 7051784587,
+   "processPeakRssBytes": 867688448,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 7051785102,
+   "waitedChildCpuNanoseconds": 1223534000,
+   "waitedChildPeakRssBytes": 867688448
+  },
+  "runAttempt": "1",
+  "runId": "51683715167",
+  "startedAt": "2026-12-24T23:09:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-06fbf207-c544-4451-b38e-9447fd064a26",
+ "requestSha256": "f8408e1a94a2010874d78e535d6f5b673bfa1e9185f07c2a69fe7835a3a4d08d",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "0abdbf1139e2efa27027a4a8682c111d575ae3d733acb4e4513c34783a63622f",
+   "digestVersion": "2",
+   "executorCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+   "mainCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+   "propositionDigests": {
+    "lk-3b55890d-21e2-4d93-9178-207fb56cc615": "4cecf488faad52b8da3e515e1ce91d9d593b4bd3574678d33f8f48c840277030",
+    "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+    "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a": "9a5e87ecfcd2533260fad27bde956e60126601012718a409098691269c7960a3"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "cc257ca0207097236f9afedce703ddcf7442a46bd8f940ee983d641594aac079",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against ea13c6262a79; main is 3fe631970ceb",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "120c40b88827a30601d9510bf12212cff7567ca07779cacb81fd47a09a82c5fb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 120c40b88827; this record has b90da4f63477",
+      "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+    "valid": true
+   },
+   {
+    "currentDigest": "ca3e31be8776e99bfacfee25295268dce868552af2b9b2c5fbe46d689fb37369",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ca3e31be8776; this record has d1c67e52d436",
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-68bbcc3e8af818211a685ced",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-68bbcc3e8af818211a685ced",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-68bbcc3e8af818211a685ced",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-caf03d8689a4368b86adcbd1",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9a5e87ecfcd2533260fad27bde956e60126601012718a409098691269c7960a3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b199b9e9b730f60da1ad9d9d",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-38995dfabb56c1b9aa0070b3",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "4cecf488faad52b8da3e515e1ce91d9d593b4bd3574678d33f8f48c840277030",
+    "evidence": [
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
