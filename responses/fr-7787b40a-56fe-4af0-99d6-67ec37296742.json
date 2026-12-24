@@ -1,0 +1,706 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T20:58:59Z",
+  "executorCommit": "6d63c3eccc6d30149038df8392942eb2afeee7da",
+  "requestCommit": "0e514a2e7e6be99c42dc977f1f7bf4315baaefd8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1196954697,
+   "processPeakRssBytes": 1022840832,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1196954888,
+   "waitedChildCpuNanoseconds": 5822000,
+   "waitedChildPeakRssBytes": 1022840832
+  },
+  "runAttempt": "1",
+  "runId": "51665588466",
+  "startedAt": "2026-12-24T20:58:58Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-7787b40a-56fe-4af0-99d6-67ec37296742",
+ "requestSha256": "323e63a30ffced85ffc9862c74b947d614f43d55c7b52f0b28296e2eb8f7e722",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "050a8611fc988886fe5d6232856d09ceda51e08a3dba13db9e9f07a10ef1839b",
+   "digestVersion": "2",
+   "executorCommit": "6d63c3eccc6d30149038df8392942eb2afeee7da",
+   "mainCommit": "6d63c3eccc6d30149038df8392942eb2afeee7da",
+   "propositionDigests": {
+    "lk-2034f2c9-017d-4615-91ae-efea66aac9a8": "b13075533fae968e64456314750d939188aee3bfb537dbb58330f2e0619bd33a",
+    "lk-51f48941-bf63-43de-b69d-6f9334ab2109": "e906f6d42c24b0752086388bef7deea52ce6342ae5cd8e0a835baaa2b67fbc91",
+    "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1": "5f8670ddc16385e7726a957a74b4e451e6215bd69e74013a0d93c6286cc91fbd",
+    "lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8": "da333f1a365f6d128ff9c49dcf7b7d37d50aa3a8c776ce1d14406e580210baa6",
+    "lk-a322e43e-741e-4047-87ae-9f13d4d84f86": "bdc1ef7231321ae631e9a26c8061f64043d5693ecebce27e6c5720c346253497"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "b952540b94f3819fd085ba98f55ca9771093101e6fdc13c0408a7d708b1263a1",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "b5e9b2f18ec5aa98e62db6b9382ae6e2247d7e4297a24e9aa4347cfa8f4df662",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b5e9b2f18ec5; this record has b13075533fae",
+      "propositionId": "lk-2034f2c9-017d-4615-91ae-efea66aac9a8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b13075533fae968e64456314750d939188aee3bfb537dbb58330f2e0619bd33a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5b614de046625d0b072833fa",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5b614de046625d0b072833fa",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5b614de046625d0b072833fa",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5b614de046625d0b072833fa",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-5b614de046625d0b072833fa",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e4b315befbfbf3ab1d7d950a",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d3948dc55d5b40e7c952b5cd",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d3948dc55d5b40e7c952b5cd",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d3948dc55d5b40e7c952b5cd",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2034f2c9-017d-4615-91ae-efea66aac9a8",
+    "valid": true
+   },
+   {
+    "currentDigest": "0f8cc9986f72bae22a4a4c86043a6c1d5143446067b2ce07c8dc518f5d6121dd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0f8cc9986f72; this record has e906f6d42c24",
+      "propositionId": "lk-51f48941-bf63-43de-b69d-6f9334ab2109",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e906f6d42c24b0752086388bef7deea52ce6342ae5cd8e0a835baaa2b67fbc91",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ffd948d6158d0332701825ef",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f270eaaad1fea31639de6219",
+      "sourceId": "chamber-doc-51-2773-031",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f270eaaad1fea31639de6219",
+      "sourceId": "chamber-doc-51-2773-031",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2eb9273cb1e0f77eceb10bce",
+      "sourceId": "chamber-doc-51-2773-031",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-34ba5f9348e25dfce5f5cbd5",
+      "sourceId": "chamber-doc-51-2773-031",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-388c5aaf4a48d1356a23f2d0",
+      "sourceId": "chamber-doc-51-2773-031",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-5c2dbcb058f53c9fc2bac54e",
+      "sourceId": "chamber-doc-54-2369-001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-5c2dbcb058f53c9fc2bac54e",
+      "sourceId": "chamber-doc-54-2369-001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-caa341a217bbd77353f137e1",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-caa341a217bbd77353f137e1",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-caa341a217bbd77353f137e1",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-c4d10f29ac3302e06ae61b5d",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-af2bc776ecde7af0812ef8dc",
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-84dc1cf6774fc94efa56cc26",
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-2002e37510ea41d615262ed3",
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f12e5ea84ae8ee23aaef5bda",
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d33d5be9c1e4193480c6f80d",
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-0ad89dea984236ab168b6bbd",
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-3576f68cf1d051ff1f44c828",
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-1b28dc6df286a6ef844dc4b1",
+      "sourceId": "programme-act-2006-12-27-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-1b28dc6df286a6ef844dc4b1",
+      "sourceId": "programme-act-2006-12-27-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-619a6f9554ede8d2bad4aeb5",
+      "sourceId": "chamber-doc-51-2773-031",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-619a6f9554ede8d2bad4aeb5",
+      "sourceId": "chamber-doc-51-2773-031",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-dfc02f48cf3bcca175db3c92",
+      "sourceId": "chamber-doc-51-2773-001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-dfc02f48cf3bcca175db3c92",
+      "sourceId": "chamber-doc-51-2773-001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-dfc02f48cf3bcca175db3c92",
+      "sourceId": "chamber-doc-51-2773-001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-e96ac2ff7e611dac40160f52",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-e96ac2ff7e611dac40160f52",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-fa8af1e6c989865d38304370",
+      "sourceId": "programme-act-2006-12-27-gazette-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-fa8af1e6c989865d38304370",
+      "sourceId": "programme-act-2006-12-27-gazette-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-99b110bec8d7c1674099f2f8",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-99b110bec8d7c1674099f2f8",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-99b110bec8d7c1674099f2f8",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-99b110bec8d7c1674099f2f8",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-99b110bec8d7c1674099f2f8",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-ea592b9d514c4d12326f7f94",
+      "sourceId": "programme-act-2006-12-27-gazette-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-ea592b9d514c4d12326f7f94",
+      "sourceId": "programme-act-2006-12-27-gazette-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-3ee6d05e88ee4137e0b069e9",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-bdf22525f564b1ff1b4f9cd7",
+      "sourceId": "programme-act-2006-12-27-gazette-fr",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-51f48941-bf63-43de-b69d-6f9334ab2109",
+    "valid": true
+   },
+   {
+    "currentDigest": "75c454dcc7140f402408c822673a8e48d5a2ae787dd3b50e86c1d9a9722b014a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 75c454dcc714; this record has 5f8670ddc163",
+      "propositionId": "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5f8670ddc16385e7726a957a74b4e451e6215bd69e74013a0d93c6286cc91fbd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1",
+    "valid": true
+   },
+   {
+    "currentDigest": "932387358f69564c1b587ab74ccfd9f7ea7174df5fcebd32f5aabf001156e859",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 932387358f69; this record has da333f1a365f",
+      "propositionId": "lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "da333f1a365f6d128ff9c49dcf7b7d37d50aa3a8c776ce1d14406e580210baa6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2447abbd8214799f21cc9463",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ffd948d6158d0332701825ef",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8",
+    "valid": true
+   },
+   {
+    "currentDigest": "70f52ae97d07049854e19a0f968b1bdaf51f59964b28aa095fb7c28111bbfc51",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 70f52ae97d07; this record has bdc1ef723132",
+      "propositionId": "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "bdc1ef7231321ae631e9a26c8061f64043d5693ecebce27e6c5720c346253497",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-aeeef0ced697c0a0d1007aa8",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aeeef0ced697c0a0d1007aa8",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aeeef0ced697c0a0d1007aa8",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aeeef0ced697c0a0d1007aa8",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aeeef0ced697c0a0d1007aa8",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-aeeef0ced697c0a0d1007aa8",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-551e07b5f5dfff13ca796013",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-551e07b5f5dfff13ca796013",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-32fb0c4d6e5f9900838228e4",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-32fb0c4d6e5f9900838228e4",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-32fb0c4d6e5f9900838228e4",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-fbb20b225562a202705bfb59",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-fbb20b225562a202705bfb59",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-2451785af2eaf4b45001c283",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-d4495f87122afadeb081cf88",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-d4495f87122afadeb081cf88",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-d4495f87122afadeb081cf88",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-d4495f87122afadeb081cf88",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-7eba38c3e8d5524148ea23f7",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-37df9272ebb51d2fc1e540d9",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-37df9272ebb51d2fc1e540d9",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b70c63f626fb5743a6c2a04e",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-d4495f87122afadeb081cf88",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 5
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 5,
+   "valid": 5
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
