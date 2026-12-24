@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6919d026-ad08-4382-b92a-659faa78898c",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1824,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b892ad9a7d48a03b5e99caaa",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "220400b8f71d5c35511112c2c36055dfb1392805",
+      "startedAt": "2026-12-24T11:14:24Z",
+      "completedAt": "2026-12-24T11:18:11Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        }
+      ],
+      "assigned": [
+        "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf",
+          "inputSha256": "4a758122a894c9bcee4fd23865e4c591bbd75da26077dda5b67ce5a31ec75c80",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The classes turn on the 'totaal nominaal thermisch ingangsvermogen'. The explanatory part of annex 1 (Toelichting, version from 3 November 2026, codex copy of 13 December 2026) adds that when one operator runs several installations of the same rubric in the same classified installation at one location, their capacities are added up. The record neither states this aggregation rule nor links lk-c105908d-bc69-4e63-b462-f8d744b590de, which states it. The word 'total' and the 50% counting rule are correct, so this is a navigation gap, not a legal error.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Add a DEPENDS_ON relationship to lk-c105908d-bc69-4e63-b462-f8d744b590de (or a condition) saying that the capacities of several rubric 31.1 engines or turbines run by the same operator at the same location are added up to obtain the total nominal thermal input.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ebce4aa5304a1412d91801fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-32a956e5f9a96d92793b5555",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a50a5af3cf235ae95b9a869f",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-64f65492eda843ba1e93ba7c",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-313e72fbca6825a3a6c88a65",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-57cdb2e60c39e6e0d9b52a83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd4ca2af4ac1970ea2f18046",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db6d0e8851735a3e420a925f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa84c399daee66f600d4e69c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-501762bcb33abb85834b29b3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec": "2d052c0b7c294b55bc9dfee03a4957303f707824e79c38762ba5d1ad63cce071"
+          },
+          "unreadSources": [
+            "VLAREM II annex 1 rubric 43.3 (named in the overlap remark) not read for this record",
+            "Decree of 25 April 2014 on the environmental permit and its implementing rules (what each class entails) not read",
+            "Earlier (pre-3 November 2026) version of rubric 31.1 not archived"
+          ],
+          "attestation": {
+            "propositionSha256": "4a758122a894c9bcee4fd23865e4c591bbd75da26077dda5b67ce5a31ec75c80",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Flemish construction company may run fixed generators or pumps at a depot or yard that fall under rubric 31.1, while its construction-site engines are excluded by the linked exception record.",
+            "blind": true
+          },
+          "notes": "Classes, thresholds, zone split, 50% emergency-engine rule and the rubric 12.1 reference match rubric 31.1 word for word in the 3 November 2026 version; the Codex copy of 13 December 2026 shows the same text with no later version, and the 1 October 2026 decrees do not change rubric 31.1. The area definition (e13) lists rubric 31.1. Exclusions are linked inbound by EXCEPTION_TO from lk-708923ba and lk-d7e19079. No active duplicate found (lk-0c880dab is the SPLIT original). Dependency digest recomputed on origin/main 220400b8."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.7
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.8
+        }
+      ],
+      "effort": {
+        "toolCalls": 40
+      }
+    }
+  },
+  "baseCommit": "220400b8f71d5c35511112c2c36055dfb1392805",
+  "createdAt": "2026-12-24T11:18:26Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
