@@ -205,6 +205,7 @@ import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as invoices from '../application/invoices';
 import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
+import { PERMIT_FILE_MAX_BYTES } from '../domain/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SiteFacilitiesStore } from './adapters/d1-site-facilities-store';
 import {
@@ -1883,6 +1884,11 @@ function sitePermitDeps(c: Context): sitePermits.SitePermitDeps {
   return { ...c.sites, permits: new D1SitePermitStore(c.env.DB) };
 }
 
+/** With the installation's key, for the permit itself (ADR 0167). */
+async function permitFileDeps(c: Context): Promise<sitePermits.PermitFileDeps> {
+  return { ...sitePermitDeps(c), sealer: await recordSealer(c.env) };
+}
+
 const SITE_PERMIT_HANDLERS = {
   'sitePermits.list': siteRead(
     (c) =>
@@ -1899,6 +1905,29 @@ const SITE_PERMIT_HANDLERS = {
   ),
   'sitePermit.remove': siteMutation((c, b) =>
     sitePermits.removeSitePermit(sitePermitDeps(c), c.actor, id(c), b),
+  ),
+  'sitePermit.file.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, PERMIT_FILE_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const deps = await permitFileDeps(c);
+    const result = await sitePermits.storePermitFile(deps, c.actor, id(c), bytes);
+    return respond(c, result, (value) => value);
+  },
+  // Downloaded, never shown in Flie's own origin: a PDF from outside may hold anything.
+  'sitePermit.file.get': async (c) => {
+    const result = await sitePermits.readPermitFile(await permitFileDeps(c), c.actor, id(c));
+    if (!result.ok) return respond(c, result, () => null);
+    const { value } = result;
+    const response = photoResponse(c, 'application/pdf', value.byteLength, value);
+    response.headers.set('content-disposition', 'attachment; filename="permit.pdf"');
+    response.headers.set('content-security-policy', "default-src 'none'; sandbox");
+    return response;
+  },
+  'sitePermit.file.remove': siteRead(
+    (c) => sitePermits.removePermitFile(sitePermitDeps(c), c.actor, id(c)),
+    (value) => value,
   ),
   'me.sitePermits': siteRead(
     (c) =>

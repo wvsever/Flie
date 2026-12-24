@@ -112,6 +112,8 @@ describe('company choices', () => {
       signRounds: false,
       signRoundYears: 5,
       pumpingLog: false,
+      signalChecklist: false,
+      recoveryYearJuly: false,
     });
   });
 
@@ -131,6 +133,21 @@ describe('company choices', () => {
     expect(changedCards(DEFAULT_CHOICES, { ...DEFAULT_CHOICES, pollutionLog: true })).toEqual([
       'pollutionLog',
     ]);
+  });
+
+  it('keeps the checklist and the April recovery year until chosen (ADRs 0167 and 0168)', () => {
+    const added = ['signalChecklist', 'recoveryYearJuly'];
+    const older = Object.fromEntries(
+      Object.entries(DEFAULT_CHOICES).filter(([field]) => !added.includes(field)),
+    );
+    const on = { ...DEFAULT_CHOICES, signalChecklist: true, recoveryYearJuly: true };
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    for (const field of added)
+      expect(readChoiceValues({ ...DEFAULT_CHOICES, [field]: 'yes' })).toEqual({
+        ok: false,
+        field,
+      });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['signalChecklist', 'recoveryYear']);
   });
 
   it('keeps the current diary tick list when a body leaves the choice out', () => {

@@ -5230,7 +5230,7 @@ export const pagesEn = {
   // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Permits',
   'sitePermits.hint':
-    'Permits a municipality or road authority issued for this site, such as occupying the road with a container, scaffold or crane. Flie keeps the reference and dates, not the document, and requests no permit.',
+    'Permits a municipality or road authority issued for this site, such as occupying the road with a container, scaffold or crane. Flie keeps the reference and dates, and the permit as a PDF if you add it. It requests no permit.',
   'sitePermits.none': 'No permit recorded for this site.',
   'sitePermits.kind.container': 'Container on the public road',
   'sitePermits.kind.scaffold': 'Scaffold on the public road',
@@ -5266,7 +5266,7 @@ export const pagesEn = {
   'sitePermits.remove': 'Remove',
   'sitePermits.removeOne': 'Remove “{name}”',
   'sitePermits.confirmRemove':
-    'Remove “{name}”? Remove only a permit recorded by mistake; extend one that was renewed.',
+    'Remove “{name}”? Remove only a permit recorded by mistake; extend one that was renewed. Its PDF is removed too.',
   'sitePermits.removed': 'Permit removed.',
   'sitePermits.siteArchived': 'This site is archived, so no permit can be recorded for it.',
   'sitePermits.tooMany': 'This site already has 50 permits recorded. Remove old ones first.',
@@ -11399,4 +11399,125 @@ export const pagesEn = {
   'invoices.extraMissing':
     'Extra work: no approval by the customer is recorded for version {version}. You can still bill it.',
   'invoices.addWhole': 'Add all {count} unbilled lines of “{title}”',
+  'sitePermits.file.add': 'Add the permit as a PDF (at most 5 MB)',
+  'sitePermits.file.replace': 'Replace the PDF',
+  'sitePermits.file.of': 'PDF of “{name}”',
+  'sitePermits.file.open': 'Download the permit (PDF)',
+  'sitePermits.file.openOne': 'Download “{name}” (PDF)',
+  'sitePermits.file.saved': 'PDF stored, encrypted.',
+  'sitePermits.file.remove': 'Remove the PDF',
+  'sitePermits.file.removeOne': 'Remove the PDF of “{name}”',
+  'sitePermits.file.confirmRemove':
+    'Remove the PDF of “{name}”? The permit’s dates and conditions stay.',
+  'sitePermits.file.removed': 'PDF removed.',
+  'sitePermits.file.noStorage':
+    'This installation has no file storage, so the permit cannot be stored here.',
+  'sitePermits.file.stale':
+    'Somebody changed this permit meanwhile. Reload the page and try again.',
+  'sitePermits.file.copy':
+    'The PDF is a copy to read. For a Brussels execution permit for works on the public road, a digital version or a paper copy is enough on request, together with its changes, its special conditions and the start notice. For other permits we found no rule that a digital version is enough: keep the permit itself at the works. For a planning permit in Brussels or Wallonia, the permit with its file, or a certified copy, must be there. Flie does not check whether this file is complete. An AI reading; no lawyer checked it.',
+  'guiding.open': 'Checklist for the person who guides traffic',
+  'guiding.title.until': 'Guiding traffic at our works',
+  'guiding.title.from': 'Guiding traffic at our works (signal person)',
+  'guiding.law': 'rule',
+  'guiding.advice': 'advice',
+  'guiding.named':
+    'Only the person whom the company named for this task guides traffic. Not sure? Ask the office first.',
+  'guiding.task':
+    'You guide traffic only here, for the safety of the people who work at these works. You are not the police and not a school-crossing supervisor.',
+  'guiding.instructed': 'Start only when someone has explained this task to you.',
+  'guiding.age18': 'You must be at least 18.',
+  'guiding.young': 'Under 18? Ask the office first.',
+  'guiding.disc.until':
+    'Stop traffic with the disc that shows sign C3 on both sides: at least 15 cm across, reflective or lit.',
+  'guiding.disc.from':
+    'Use the disc with sign C3, or a red light that you swing from side to side. Ask the office which disc the new rules want.',
+  'guiding.vest.until':
+    'Wear your high-visibility vest. Everyone who works on or beside the road wears one too.',
+  'guiding.vest.flanders':
+    'Wear a reflective safety vest with “signaalgever” on the front and the back.',
+  'guiding.vest.brussels':
+    'Wear a reflective safety vest with “signaalgever” or “signaleur” on the front and the back.',
+  'guiding.vest.wallonia':
+    'Wear a reflective safety vest with “signaleur” on the front and the back.',
+  'guiding.vest.unknown':
+    'Wear a reflective safety vest with “signaalgever” (Flanders, Brussels) or “signaleur” (Wallonia, Brussels) on the front and the back.',
+  'guiding.powers.until':
+    'You may stop traffic with the disc and give directions that keep the people at the works safe. You do not check papers and do not order parked cars to move: call the police for that.',
+  'guiding.powers.from':
+    'You may stop traffic or send it another way. You do not check papers and do not order parked cars to move: call the police for that.',
+  'guiding.police': 'Orders of the police always come first.',
+  'guiding.lights':
+    'Do not guide traffic where traffic lights work, or on a motorway, an expressway or their slip roads.',
+  'guiding.stand':
+    'Do not stand on a lane that is open to traffic. Stand where drivers see you in time and where you can step away.',
+  'guiding.bothSides':
+    'Do machines or loads hinder road users? Then signal persons stand on both sides of every dangerous spot, unless the permit says otherwise.',
+  'guiding.signsFirst': 'Work starts only when the signs are up.',
+  'guiding.permitKept': 'If the signs need an authorisation, it is at the works.',
+  'guiding.permitShown': 'Show that authorisation when the police or the road authority asks.',
+  'guiding.check':
+    'Look at the signs every day, and after storm or snow. Put right what fell, is dirty or is missing, or call the office.',
+  'guiding.endOfDay':
+    'When you leave: cover or remove signs that are not needed. If there are lamps, switch them on for the dark. If there is a board with a name and telephone number, leave it readable.',
+  'guiding.footer':
+    'An AI reading of the rules, not legal advice; no lawyer checked it. Your permit can ask more. Flie keeps no answers.',
+  'choices.signalChecklist.title': 'Checklist for guiding traffic',
+  'choices.signalChecklist.question':
+    'Do you show crews a checklist for the person who guides traffic?',
+  'choices.signalChecklist.on':
+    'Yes, beside a permit for the street, and to print on the site’s page.',
+  'choices.signalChecklist.what':
+    'Nothing. The checklist is text to read; there is nothing to tick.',
+  'choices.signalChecklist.law':
+    'The Road Code lets the works supervisor stop traffic with a disc. New regional rules start on 1 June 2027, and the checklist follows the site’s region and the date. An AI reading; no lawyer checked it.',
+  'choices.recoveryYear.title': 'Year for catch-up rest',
+  'choices.recoveryYear.question': 'When does your year for giving catch-up rest start?',
+  'choices.recoveryYear.off': 'On 1 April',
+  'choices.recoveryYear.on':
+    'On 1 July: we install heating, ventilation, air conditioning or sanitary fittings.',
+  'choices.recoveryYear.what': 'Only this choice. The page Yearly hours counts from that day.',
+  'choices.recoveryYear.law':
+    'PC 124 agreement of 12 June 2014, art. 6. It does not say which year applies to a company that also does other works: ask your payroll office. An AI reading; no lawyer checked it.',
+  'overtime.loading': 'Reading the recovery year and the rest days…',
+  'overtime.voluntary': 'Voluntary overtime in {year}',
+  'overtime.estimate':
+    'This is an estimate from the recorded time: the real number of voluntary hours can be lower or higher. The maximum is 360 hours a calendar year (Labour Act, art. 25bis).',
+  'overtime.year2026':
+    'For 2026 we count from 1 January. The employment service says that recovery hours (relance-uren) from January to March count towards the 360. For other voluntary hours from those months this is our reading of “per calendar year”.',
+  'overtime.voluntaryHours':
+    'Hours above the limits while a voluntary overtime agreement ran: {hours}',
+  'overtime.voluntaryCompanyWeek':
+    'Counted from your company’s shorter normal week: {hours}. That count applies when a collective agreement sets that week.',
+  'overtime.above':
+    'Above 360 on this count. Check which of these hours were voluntary: hours under royal decree no. 213, an exceptional increase of work, an unforeseen need or a variable schedule do not count.',
+  'overtime.older':
+    'This agreement started before 1 June 2026. If it was given before 1 April 2026, or for six months, it stopped on its end date and was not renewed by itself: a new written agreement for one year is needed (Act of 18 May 2026, art. 8). A one-year agreement signed from 1 April 2026 stays valid.',
+  'overtime.noneAgreed':
+    'No recorded time this year for a worker with a voluntary overtime agreement.',
+  'overtime.without':
+    'Workers with hours above the limits and no voluntary overtime agreement recorded this year: {n}. Without a written agreement beforehand, no hour is voluntary overtime.',
+  'overtime.noArrangements':
+    'The recorded agreements could not be read, so voluntary overtime is not counted.',
+  'overtime.recovery': 'Recovery year {from} to {to}',
+  'overtime.recoveryAbout':
+    'For manual workers of PC 124 (agreement of 12 June 2014, art. 6). An administrator chooses under Company choices whether the year starts on 1 April or 1 July.',
+  'overtime.due':
+    'This period ends on {to}. Workers with 8 hours or more above the limits: {n}. Check whether they still have to get rest.',
+  'overtime.over': 'Hours above the limits: {hours}',
+  'overtime.overAgreed':
+    'Hours above the limits: {hours}, of which {agreed} while a voluntary overtime agreement ran',
+  'overtime.rest': 'Catch-up rest days: {given} given, {planned} planned',
+  'overtime.construction': 'Construction catch-up rest, apart: {n} days',
+  'overtime.internal':
+    'The hours worked may at no time in the period be more than 143 hours above the average (Labour Act, art. 26bis § 1bis; 280 for certain road works). Flie does not calculate this: check it with your payroll office.',
+  'overtime.recoveryNone': 'No hours above the limits and no catch-up rest in this period.',
+  'overtime.noSubtract':
+    'Flie does not subtract the two. Voluntary overtime needs no rest. For some other hours the worker can choose not to take rest. A rest day here may have been given for Sunday or public-holiday work. By law the average over the year may not be above 40 hours a week, or the shorter week of a collective agreement; voluntary overtime is left out, and holidays and absences count as worked.',
+  'overtime.restBy':
+    'As a rule, rest for this period must be given by {to}. In some cases the law allows more time (Labour Act, art. 26bis § 3). Rest chosen under royal decree no. 213 has its own term: twelve months after the period in which the hours were worked.',
+  'overtime.late':
+    'For an exceptional increase of work (art. 25) or urgent work for a third party (art. 26 § 2), at most 65 hours may still be recovered until {until}, but not with a flexible schedule (art. 20bis).',
+  'overtime.source':
+    'Advice only. Counted from the recorded time, approved or not; each hour counts on its own date, so these figures can differ a little from the counts above. Flie does not know on which legal ground an hour above the limits was worked. An AI reading of the official texts; no lawyer checked it.',
 } as const;

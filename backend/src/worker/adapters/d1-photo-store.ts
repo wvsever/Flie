@@ -85,6 +85,8 @@ const FILE_TABLES = [
   'hazardous_products',
   // Waste receipts (BC52, ADR 0115).
   'waste_removals',
+  // Permits (BC16, ADR 0167).
+  'site_permits',
 ] as const;
 
 export class D1PhotoStore implements PhotoStore {

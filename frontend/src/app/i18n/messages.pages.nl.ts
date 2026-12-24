@@ -5326,7 +5326,7 @@ export const pagesNl: PageMessages = {
   // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Vergunningen',
   'sitePermits.hint':
-    'Vergunningen die een gemeente of wegbeheerder voor deze werf afleverde, zoals de inname van de openbare weg met een container, stelling of kraan. Flie bewaart de referentie en de data, niet het document, en vraagt zelf geen vergunning aan.',
+    'Vergunningen die een gemeente of wegbeheerder voor deze werf afleverde, zoals de inname van de openbare weg met een container, stelling of kraan. Flie bewaart de referentie en de data, en de vergunning als pdf als je die toevoegt. Het vraagt zelf geen vergunning aan.',
   'sitePermits.none': 'Geen vergunning ingevuld voor deze werf.',
   'sitePermits.kind.container': 'Container op de openbare weg',
   'sitePermits.kind.scaffold': 'Stelling op de openbare weg',
@@ -5362,7 +5362,7 @@ export const pagesNl: PageMessages = {
   'sitePermits.remove': 'Verwijderen',
   'sitePermits.removeOne': '“{name}” verwijderen',
   'sitePermits.confirmRemove':
-    '“{name}” verwijderen? Verwijder alleen een vergunning die per vergissing werd ingevuld; verleng een vergunning die vernieuwd werd.',
+    '“{name}” verwijderen? Verwijder alleen een vergunning die per vergissing werd ingevuld; verleng een vergunning die vernieuwd werd. De pdf gaat mee weg.',
   'sitePermits.removed': 'Vergunning verwijderd.',
   'sitePermits.siteArchived':
     'Deze werf is gearchiveerd, dus er kan geen vergunning voor ingevuld worden.',
@@ -11593,4 +11593,125 @@ export const pagesNl: PageMessages = {
   'invoices.extraMissing':
     'Meerwerk: voor versie {version} is geen goedkeuring van de klant genoteerd. Je kunt het toch factureren.',
   'invoices.addWhole': 'Alle {count} niet-gefactureerde regels van “{title}” toevoegen',
+  'sitePermits.file.add': 'Vergunning toevoegen als pdf (hoogstens 5 MB)',
+  'sitePermits.file.replace': 'Pdf vervangen',
+  'sitePermits.file.of': 'Pdf van “{name}”',
+  'sitePermits.file.open': 'Vergunning downloaden (pdf)',
+  'sitePermits.file.openOne': '“{name}” downloaden (pdf)',
+  'sitePermits.file.saved': 'Pdf versleuteld opgeslagen.',
+  'sitePermits.file.remove': 'Pdf verwijderen',
+  'sitePermits.file.removeOne': 'Pdf van “{name}” verwijderen',
+  'sitePermits.file.confirmRemove':
+    'De pdf van “{name}” verwijderen? De data en voorwaarden van de vergunning blijven.',
+  'sitePermits.file.removed': 'Pdf verwijderd.',
+  'sitePermits.file.noStorage':
+    'Deze installatie heeft geen bestandsopslag, dus de vergunning kan hier niet bewaard worden.',
+  'sitePermits.file.stale':
+    'Iemand heeft deze vergunning intussen gewijzigd. Laad de pagina opnieuw en probeer nog eens.',
+  'sitePermits.file.copy':
+    'De pdf is een kopie om te lezen. Voor een Brusselse uitvoeringsvergunning voor werken op de openbare weg volstaat op verzoek een digitale versie of een kopie op papier, samen met de wijzigingen, de bijzondere voorwaarden en het bericht van opstarting. Voor andere vergunningen vonden we geen regel dat een digitale versie volstaat: bewaar de vergunning zelf bij de werken. Voor een stedenbouwkundige vergunning in Brussel of Wallonië moet de vergunning met het dossier, of een gewaarmerkt afschrift, er liggen. Flie controleert niet of dit bestand volledig is. Een AI-lezing; geen jurist keek ze na.',
+  'guiding.open': 'Checklist voor wie het verkeer regelt',
+  'guiding.title.until': 'Verkeer regelen bij onze werken (werfopzichter)',
+  'guiding.title.from': 'Verkeer regelen bij onze werken (signaalgever)',
+  'guiding.law': 'regel',
+  'guiding.advice': 'advies',
+  'guiding.named':
+    'Alleen wie het bedrijf voor deze taak aanwees, regelt het verkeer. Niet zeker? Vraag het eerst aan het kantoor.',
+  'guiding.task':
+    'Je regelt het verkeer alleen hier, voor de veiligheid van wie aan deze werken werkt. Je bent geen politie en geen gemachtigd opzichter aan een school.',
+  'guiding.instructed': 'Begin pas als iemand je deze taak heeft uitgelegd.',
+  'guiding.age18': 'Je moet minstens 18 jaar zijn.',
+  'guiding.young': 'Jonger dan 18? Vraag het eerst aan het kantoor.',
+  'guiding.disc.until':
+    'Leg het verkeer stil met de schijf met het bord C3 op beide kanten: minstens 15 cm doorsnede, reflecterend of verlicht.',
+  'guiding.disc.from':
+    'Gebruik de schijf met het bord C3, of een rood licht dat je heen en weer zwaait. Vraag het kantoor welke schijf de nieuwe regels vragen.',
+  'guiding.vest.until':
+    'Draag je reflecterend veiligheidsvest. Ook wie op of naast de weg werkt, draagt er een.',
+  'guiding.vest.flanders':
+    'Draag een reflecterend veiligheidsvest met “signaalgever” op de voorkant en de achterkant.',
+  'guiding.vest.brussels':
+    'Draag een reflecterend veiligheidsvest met “signaalgever” of “signaleur” op de voorkant en de achterkant.',
+  'guiding.vest.wallonia':
+    'Draag een reflecterend veiligheidsvest met “signaleur” op de voorkant en de achterkant.',
+  'guiding.vest.unknown':
+    'Draag een reflecterend veiligheidsvest met “signaalgever” (Vlaanderen, Brussel) of “signaleur” (Wallonië, Brussel) op de voorkant en de achterkant.',
+  'guiding.powers.until':
+    'Je mag het verkeer stilleggen met de schijf en aanwijzingen geven voor de veiligheid van wie aan de werken werkt. Je controleert geen papieren en laat geen geparkeerde auto’s verplaatsen: bel daarvoor de politie.',
+  'guiding.powers.from':
+    'Je mag het verkeer stilleggen of omleiden. Je controleert geen papieren en laat geen geparkeerde auto’s verplaatsen: bel daarvoor de politie.',
+  'guiding.police': 'Bevelen van de politie gaan altijd voor.',
+  'guiding.lights':
+    'Regel geen verkeer waar verkeerslichten werken, en niet op een autosnelweg, een autoweg of hun op- en afritten.',
+  'guiding.stand':
+    'Ga niet op een rijstrook staan die open is voor het verkeer. Sta waar bestuurders je op tijd zien en waar je weg kunt.',
+  'guiding.bothSides':
+    'Hinderen machines of lasten de weggebruikers? Dan staan er signaalgevers aan beide kanten van elke gevaarlijke plek, tenzij de vergunning iets anders zegt.',
+  'guiding.signsFirst': 'Het werk begint pas als de signalisatie er staat.',
+  'guiding.permitKept':
+    'Is er een toelating nodig voor de signalisatie, dan ligt ze bij de werken.',
+  'guiding.permitShown': 'Toon die toelating als de politie of de wegbeheerder erom vraagt.',
+  'guiding.check':
+    'Kijk de signalisatie elke dag na, en na storm of sneeuw. Herstel wat omgevallen, vuil of weg is, of bel het kantoor.',
+  'guiding.endOfDay':
+    'Als je vertrekt: dek borden af die niet nodig zijn of neem ze weg. Zijn er lampen, zet ze aan voor het donker. Is er een bord met naam en telefoonnummer, laat het leesbaar staan.',
+  'guiding.footer':
+    'Een AI-lezing van de regels, geen juridisch advies; geen jurist keek ze na. Je vergunning kan meer vragen. Flie bewaart geen antwoorden.',
+  'choices.signalChecklist.title': 'Checklist voor verkeer regelen',
+  'choices.signalChecklist.question': 'Toon je ploegen een checklist voor wie het verkeer regelt?',
+  'choices.signalChecklist.on':
+    'Ja, bij een vergunning voor de straat, en om af te drukken op de werfpagina.',
+  'choices.signalChecklist.what':
+    'Niets. De checklist is tekst om te lezen; er valt niets aan te vinken.',
+  'choices.signalChecklist.law':
+    'De wegcode laat de werfopzichter het verkeer stilleggen met een schijf. Op 1 juni 2027 beginnen nieuwe regionale regels; de checklist volgt het gewest van de werf en de datum. Een AI-lezing; geen jurist keek ze na.',
+  'choices.recoveryYear.title': 'Jaar voor de inhaalrust',
+  'choices.recoveryYear.question': 'Wanneer begint jullie jaar om inhaalrust te geven?',
+  'choices.recoveryYear.off': 'Op 1 april',
+  'choices.recoveryYear.on':
+    'Op 1 juli: wij installeren verwarming, ventilatie, airconditioning of sanitair.',
+  'choices.recoveryYear.what': 'Alleen deze keuze. De pagina Uren per jaar telt vanaf die dag.',
+  'choices.recoveryYear.law':
+    'Cao van PC 124 van 12 juni 2014, art. 6. Ze zegt niet welk jaar geldt voor een bedrijf dat ook andere werken doet: vraag het aan je sociaal secretariaat. Een AI-lezing; geen jurist keek ze na.',
+  'overtime.loading': 'De inhaalperiode en de rustdagen worden gelezen…',
+  'overtime.voluntary': 'Vrijwillige overuren in {year}',
+  'overtime.estimate':
+    'Dit is een schatting op basis van de geregistreerde tijd: het echte aantal vrijwillige uren kan lager of hoger zijn. Het maximum is 360 uur per kalenderjaar (Arbeidswet, art. 25bis).',
+  'overtime.year2026':
+    'Voor 2026 tellen we vanaf 1 januari. De FOD Werkgelegenheid zegt dat relance-uren van januari tot maart meetellen voor de 360. Voor andere vrijwillige uren uit die maanden is dit onze lezing van “per kalenderjaar”.',
+  'overtime.voluntaryHours':
+    'Uren boven de grenzen terwijl een akkoord over vrijwillige overuren liep: {hours}',
+  'overtime.voluntaryCompanyWeek':
+    'Geteld vanaf de kortere normale week van je bedrijf: {hours}. Die telling geldt als een cao die week vastlegt.',
+  'overtime.above':
+    'Boven 360 in deze telling. Kijk na welke van deze uren vrijwillig waren: uren volgens koninklijk besluit nr. 213, een buitengewone vermeerdering van werk, een onvoorziene noodzaak of een wisselend rooster tellen niet mee.',
+  'overtime.older':
+    'Dit akkoord begon vóór 1 juni 2026. Is het gegeven vóór 1 april 2026, of voor zes maanden, dan stopte het op zijn einddatum en werd het niet vanzelf verlengd: er is een nieuw schriftelijk akkoord voor een jaar nodig (wet van 18 mei 2026, art. 8). Een akkoord voor een jaar dat vanaf 1 april 2026 getekend is, blijft geldig.',
+  'overtime.noneAgreed':
+    'Dit jaar geen geregistreerde tijd voor een werknemer met een akkoord over vrijwillige overuren.',
+  'overtime.without':
+    'Werknemers met uren boven de grenzen zonder ingevuld akkoord over vrijwillige overuren dit jaar: {n}. Zonder schriftelijk akkoord vooraf is geen enkel uur een vrijwillig overuur.',
+  'overtime.noArrangements':
+    'De ingevulde akkoorden konden niet gelezen worden, dus vrijwillige overuren zijn niet geteld.',
+  'overtime.recovery': 'Inhaalperiode {from} tot {to}',
+  'overtime.recoveryAbout':
+    'Voor arbeiders van PC 124 (cao van 12 juni 2014, art. 6). Een beheerder kiest bij Keuzes van het bedrijf of het jaar op 1 april of 1 juli begint.',
+  'overtime.due':
+    'Deze periode eindigt op {to}. Werknemers met 8 uur of meer boven de grenzen: {n}. Kijk na of ze nog rust moeten krijgen.',
+  'overtime.over': 'Uren boven de grenzen: {hours}',
+  'overtime.overAgreed':
+    'Uren boven de grenzen: {hours}, waarvan {agreed} terwijl een akkoord over vrijwillige overuren liep',
+  'overtime.rest': 'Inhaalrustdagen: {given} gegeven, {planned} gepland',
+  'overtime.construction': 'Bouwinhaalrust, apart: {n} dagen',
+  'overtime.internal':
+    'De gewerkte uren mogen op geen enkel moment in de periode meer dan 143 uur boven het gemiddelde liggen (Arbeidswet, art. 26bis § 1bis; 280 voor bepaalde wegenwerken). Flie berekent dit niet: kijk het na met je sociaal secretariaat.',
+  'overtime.recoveryNone': 'Geen uren boven de grenzen en geen inhaalrust in deze periode.',
+  'overtime.noSubtract':
+    'Flie trekt de twee niet van elkaar af. Vrijwillige overuren vragen geen rust. Voor sommige andere uren kan de werknemer kiezen om geen rust te nemen. Een rustdag hier kan gegeven zijn voor werk op zondag of een feestdag. Volgens de wet mag het gemiddelde over het jaar niet boven 40 uur per week liggen, of boven de kortere week van een cao; vrijwillige overuren tellen niet mee, en feestdagen en afwezigheden tellen als gewerkt.',
+  'overtime.restBy':
+    'In de regel moet de rust voor deze periode gegeven zijn tegen {to}. In sommige gevallen geeft de wet meer tijd (Arbeidswet, art. 26bis § 3). Rust gekozen volgens koninklijk besluit nr. 213 heeft een eigen termijn: twaalf maanden na de periode waarin de uren gewerkt zijn.',
+  'overtime.late':
+    'Voor een buitengewone vermeerdering van werk (art. 25) of dringend werk voor een derde (art. 26 § 2) mogen hoogstens 65 uren nog ingehaald worden tot {until}, maar niet met een flexibel rooster (art. 20bis).',
+  'overtime.source':
+    'Alleen advies. Geteld uit de geregistreerde tijd, goedgekeurd of niet; elk uur telt op zijn eigen datum, dus deze cijfers kunnen wat verschillen van de tellingen hierboven. Flie weet niet op welke wettelijke grond een uur boven de grenzen gewerkt is. Een AI-lezing van de officiële teksten; geen jurist keek ze na.',
 };

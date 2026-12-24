@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { TimesheetRow } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
@@ -18,13 +17,11 @@ import {
   UNION_AGREEMENT_MS,
   yearlyCounts,
   type Arrangement,
-  type WeekTotals,
   type YearlyCount,
 } from '../shared/working-time';
 import { pc124FitOn, type Pc124Fit, type WorkerCategories } from '../shared/joint-committee';
-
-/** Weekly reads in flight at once, so a year of weeks does not flood the server. */
-const PARALLEL_READS = 4;
+import { OvertimeCounters, type YearRead } from './overtime-counters';
+import { readWeeks } from './week-reads';
 
 /**
  * The yearly counts of royal decree no. 213, art. 7 for administrators (BC22, ADR 0044): per
@@ -36,7 +33,7 @@ const PARALLEL_READS = 4;
  */
 @Component({
   selector: 'flie-yearly-hours',
-  imports: [RouterLink],
+  imports: [RouterLink, OvertimeCounters],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -131,6 +128,9 @@ const PARALLEL_READS = 4;
           }
         </ul>
         <p class="muted small">{{ i18n.t('yearly.source') }}</p>
+        @if (read(); as read) {
+          <flie-overtime-counters [read]="read" [today]="today" [categories]="categories()" />
+        }
       } @else {
         <p class="muted">{{ i18n.t('yearly.loading') }}</p>
       }
@@ -141,14 +141,14 @@ export class YearlyHoursPage implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
-  private readonly today = localToday(this.company.timeZone());
+  protected readonly today = localToday(this.company.timeZone());
   /** This year and the year before. */
   protected readonly years = [Number(this.today.slice(0, 4)), Number(this.today.slice(0, 4)) - 1];
   protected readonly year = signal(this.years[0] ?? 0);
   /** Every worker's counts; `counts` leaves out those the PC 124 notes do not fit (BC29). */
   private readonly allCounts = signal<YearlyCount[] | null>(null);
   /** Manual or not per engagement and the company's committee (ADR 0050 amendment). */
-  private readonly categories = signal<WorkerCategories | null>(null);
+  protected readonly categories = signal<WorkerCategories | null>(null);
   /** The day the fit is read on: the year's last day, or today for this year. */
   private readonly fitDay = computed(() => {
     const last = `${String(this.year())}-12-31`;
@@ -165,6 +165,8 @@ export class YearlyHoursPage implements OnInit {
   protected readonly leftOut = computed(
     () => (this.allCounts() ?? []).filter((count) => this.fit(count.workerId) === 'no').length,
   );
+  /** What was read for the year, shared with the counters below the list. */
+  protected readonly read = signal<YearRead | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly saturdayLimit = SATURDAY_YEAR_MS;
   protected readonly extraLimit = EXTRA_YEAR_MS;
@@ -228,37 +230,20 @@ export class YearlyHoursPage implements OnInit {
     const load = ++this.loads;
     const year = this.year();
     this.allCounts.set(null);
+    this.read.set(null);
     this.error.set(null);
     const mondays = this.mondays(year);
-    const weeks: WeekTotals[] = [];
-    let next = 0;
-    let failed = false;
-    // Stops after a failed read, or once a later choice of year started its own reads.
-    const read = async (): Promise<void> => {
-      while (next < mondays.length && !failed && load === this.loads) {
-        const monday = mondays[next++] ?? '';
-        try {
-          const { timesheets } = await this.api.get<{ timesheets: TimesheetRow[] }>(
-            `/timesheets?week=${monday}`,
-          );
-          weeks.push({ monday, rows: timesheets });
-        } catch (error: unknown) {
-          failed = true;
-          throw error;
-        }
-      }
-    };
     try {
-      const [, arrangements] = await Promise.all([
-        Promise.all(Array.from({ length: Math.min(PARALLEL_READS, mondays.length) }, read)),
+      const [weeks, arrangements] = await Promise.all([
+        readWeeks(this.api, mondays, () => load === this.loads),
         this.api
           .get<{ arrangements: Arrangement[] }>('/working-time/arrangements')
           .then((body) => body.arrangements)
-          .catch((): Arrangement[] => []),
+          .catch(() => null),
       ]);
       if (load !== this.loads) return;
-      weeks.sort((a, b) => a.monday.localeCompare(b.monday));
-      this.allCounts.set(yearlyCounts({ year, weeks, arrangements }));
+      this.allCounts.set(yearlyCounts({ year, weeks, arrangements: arrangements ?? [] }));
+      this.read.set({ year, weeks, arrangements });
     } catch (error: unknown) {
       if (load !== this.loads) return;
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
