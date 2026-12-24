@@ -150,10 +150,18 @@ class ReviewedImportAdmissionTests(unittest.TestCase):
             git("add", ".")
             git("commit", "-m", "tamper")
             tampered = git("rev-parse", "HEAD").decode().strip()
+            git("checkout", "-b", "overlapping", base)
+            write("docs/legal-knowledge/generated/coverage.json", '{"count": 7}\n')
+            git("add", ".")
+            git("commit", "-m", "main regenerates a file of the import")
+            overlapping = git("rev-parse", "HEAD").decode().strip()
             store = m._git.GitStore(root.as_uri(), max_files=300)
             try:
                 m.verify_tree(store, original, tree, original, prepared, patch, declared, {"act-a": "html"})
                 m.verify_tree(store, original, tree, base, head, patch, declared, {"act-a": "html"})
+                self.assertEqual(m.overwritten_paths(store, original, tree, base), [])
+                self.assertEqual(m.overwritten_paths(store, original, tree, overlapping),
+                                 ["docs/legal-knowledge/generated/coverage.json"])
                 with self.assertRaisesRegex(ValueError, "CURRENT_HEAD_DIFFERS_FROM_PREPARED_PATCH"):
                     m.verify_tree(store, original, tree, base, tampered, patch, declared, {"act-a": "html"})
                 with self.assertRaises(ValueError):
