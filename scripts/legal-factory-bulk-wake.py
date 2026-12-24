@@ -66,7 +66,7 @@ def accepted_candidate(receipt, raw, sid):
 
 
 def current_candidates(candidates, results, state):
-    """Leave out reviews of since-changed records: the planner refuses them, so they must not fill the hint."""
+    """Leave out reviews of records that changed, or that depend on a changed record: the planner refuses them, so they must not fill the hint."""
     return [c for c in candidates if state(json.loads(results[c[1]])) == "MATCH"]
 
 
@@ -128,7 +128,7 @@ def read_hint():
             candidates.append(candidate)
             results[sid] = raw
     accepted = len(candidates)
-    candidates = current_candidates(candidates, results, digest_state(health, store, candidates))
+    candidates = current_candidates(candidates, results, digest_state(health, store, results.values()))
     report["outdatedSubmissions"] = accepted - len(candidates)
     report.update(hint_plan(candidates, settings["target"], settings["maximum"], health.BULK_MAX_FILES,
                             now=datetime.datetime.now(datetime.timezone.utc),
@@ -136,11 +136,16 @@ def read_hint():
     return report
 
 
-def digest_state(health, store, candidates):
+def digest_state(health, store, results):
     """Return the planner's own input digest check, bound to the checked-out main commit."""
     main = (health.exact_git_read(store, "rev-parse", "HEAD") or b"").decode().strip()
     directory = health.remote.queue.PROP_DIR
-    blobs = health.tree_blobs(store, main, {f"{directory}/{pid}.json" for c in candidates for pid in c[2]})
+    wanted = set()
+    for raw in results:
+        result = json.loads(raw)
+        wanted.update(item["propositionId"] for item in result["items"])
+        wanted.update(target for target, _ in health.bound_dependencies(result))
+    blobs = health.tree_blobs(store, main, {f"{directory}/{pid}.json" for pid in wanted})
     health.prefetch_blobs(store, blobs.values())
     digest = health.remote.queue.review_module().proposition_digest
     # One batch process: starting Git once per record would take longer than this advisory step may run.

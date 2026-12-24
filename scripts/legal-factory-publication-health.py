@@ -470,8 +470,36 @@ def input_digest_diagnostic(result, main_read, digest_fn):
             continue
         if actual != expected:
             changed.append(pid)
-    return {"state": "CHANGED" if changed else "UNVERIFIED" if missing else "MATCH",
-            "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen)}
+    outdated = [] if changed or missing else changed_dependencies(result, main_read, digest_fn)
+    return {"state": ("CHANGED" if changed else "UNVERIFIED" if missing
+                      else "DEPENDENCY_CHANGED" if outdated else "MATCH"),
+            "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen),
+            **({"changedDependencies": outdated} if outdated else {})}
+
+
+def bound_dependencies(result):
+    """Dependency digests a review asserts, as publish.prepare enforces them (protocol 1.0.0 bound none)."""
+    if (not isinstance(result, dict) or result.get("protocolVersion") == "1.0.0"
+            or result.get("phase") == "IMPROVEMENT" or not isinstance(result.get("items"), list)):
+        return []
+    return sorted({(target, digest) for item in result["items"] if isinstance(item, dict)
+                   and isinstance(item.get("dependencyDigests"), dict)
+                   for target, digest in item["dependencyDigests"].items()
+                   if re.fullmatch(r"lk-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", target)
+                   and isinstance(digest, str)})
+
+
+def changed_dependencies(result, main_read, digest_fn):
+    """Dependencies that changed or disappeared on main after the review: publish.prepare refuses the whole batch."""
+    outdated = set()
+    for target, expected in bound_dependencies(result):
+        current = json_object(main_read(f"{remote.queue.PROP_DIR}/{target}.json"))
+        try:
+            if current is None or digest_fn(current) != expected:
+                outdated.add(target)
+        except (ValueError, TypeError, KeyError, AttributeError):
+            outdated.add(target)
+    return sorted(outdated)
 
 
 def review_only_inventory(receipt, payloads, result_raw):
@@ -529,7 +557,8 @@ def staged_recovery_triage(row):
         blockers.append("MAIN_PATH_RECONCILIATION_REQUIRED")
     digest = row.get("inputDigestCheck", {}).get("state")
     if digest != "MATCH":
-        blockers.append("INPUT_DIGEST_CHANGED" if digest == "CHANGED" else "INPUT_DIGEST_UNVERIFIED")
+        blockers.append({"CHANGED": "INPUT_DIGEST_CHANGED", "DEPENDENCY_CHANGED": "REVIEW_DEPENDENCY_CHANGED"}.get(
+            digest, "INPUT_DIGEST_UNVERIFIED"))
     return {"state": "REQUIRES_RECONCILIATION" if blockers else "CANDIDATE_FOR_PREPARE_CHECKS",
             "blockers": sorted(set(blockers))}
 
@@ -770,6 +799,7 @@ def staged_report(store, repo, remote_name, main_commit, ids):
     for rid in ids:
         result = json_object(store.read(f"submissions/{rid}/result.json"))
         items = result.get("items") if result else None
+        proposition_paths.update(f"{remote.queue.PROP_DIR}/{target}.json" for target, _ in bound_dependencies(result))
         if isinstance(items, list):
             for item in items:
                 pid = item.get("propositionId") if isinstance(item, dict) else None
@@ -809,7 +839,7 @@ def staged_report(store, repo, remote_name, main_commit, ids):
 
 BULK_SESSION = "flie-bulk-publication"
 BULK_MAX_FILES = 280
-BULK_SPLIT_ERRORS = {"PUBLICATION_CHECKS_FAILED", "DIGEST_CHANGED",
+BULK_SPLIT_ERRORS = {"PUBLICATION_CHECKS_FAILED", "DIGEST_CHANGED", "PUBLICATION_EVIDENCE_BINDING_INVALID",
                      "DUPLICATE_SUBMISSION", "RESULT_SUBMISSION_NOT_BOUND"}
 
 

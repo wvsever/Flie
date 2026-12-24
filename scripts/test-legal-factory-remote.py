@@ -1654,6 +1654,9 @@ class PublicationCheckpointTest(unittest.TestCase):
         split = health.review_publication_plan(staged, now)
         self.assertEqual(split["trigger"], "SPLIT_RETRY")
         self.assertEqual(len(split["submissionRequestIds"]), 2)
+        for row in staged["rows"]:  # one outdated review must not quarantine the rest of its batch
+            row["preparations"][0].update(status="STALE", errors=["PUBLICATION_EVIDENCE_BINDING_INVALID"])
+        self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "SPLIT_RETRY")
         for row in staged["rows"]:
             row["preparations"][0]["submissionCount"] = 1
         self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
@@ -1674,6 +1677,7 @@ class PublicationCheckpointTest(unittest.TestCase):
                          {"state": "CANDIDATE_FOR_PREPARE_CHECKS", "blockers": []})
         for changes, blocker in (
                 ({"inputDigestCheck": {"state": "CHANGED"}}, "INPUT_DIGEST_CHANGED"),
+                ({"inputDigestCheck": {"state": "DEPENDENCY_CHANGED"}}, "REVIEW_DEPENDENCY_CHANGED"),
                 ({"inputDigestCheck": {}}, "INPUT_DIGEST_UNVERIFIED"),
                 ({"claimLiveNow": True}, "CLAIM_RECONCILIATION_REQUIRED"),
                 ({"laterClaimFences": [4]}, "CLAIM_RECONCILIATION_REQUIRED"),
@@ -2040,6 +2044,19 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual(health.input_digest_diagnostic(
             result, lambda _: json.dumps(prop(1, "changed")).encode(), DIGEST)["state"], "CHANGED")
         self.assertEqual(health.input_digest_diagnostic(result, lambda _: None, DIGEST)["state"], "UNVERIFIED")
+        # A review also goes stale when a record it depends on changes: publish.prepare refuses the whole batch.
+        dependency = prop(2)
+        result["items"][0]["dependencyDigests"] = {pid(2): DIGEST(dependency)}
+
+        def state(current, **fields):
+            found = health.input_digest_diagnostic(
+                dict(result, **fields), lambda path: json.dumps(
+                    proposal if pid(1) in path else current).encode() if current or pid(1) in path else None, DIGEST)
+            return found["state"], found.get("changedDependencies")
+        self.assertEqual(state(dependency), ("MATCH", None))
+        self.assertEqual(state(prop(2, "changed")), ("DEPENDENCY_CHANGED", [pid(2)]))
+        self.assertEqual(state(None), ("DEPENDENCY_CHANGED", [pid(2)]))
+        self.assertEqual(state(None, protocolVersion="1.0.0"), ("MATCH", None))
 
     def test_staged_diagnostic_binds_bytes_and_original_fence_without_authorizing_recovery(self):
         spec = importlib.util.spec_from_file_location(
