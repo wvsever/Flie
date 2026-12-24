@@ -1,0 +1,2658 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4176545c-cb3c-4c21-850b-be09dbdfbbe9",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1893,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-67e79f9a0982553ca05635d3",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+      "startedAt": "2026-12-24T11:44:27Z",
+      "completedAt": "2026-12-24T11:57:50Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "ghent-infrastructure-works-regulation-2021",
+          "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+        },
+        {
+          "sourceId": "public-road-code-royal-decree-2024",
+          "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce"
+        },
+        {
+          "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+          "sourceSha256": "e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf"
+        }
+      ],
+      "assigned": [
+        "lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0",
+        "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+        "lk-242db395-7219-482f-860d-5e32f7751679",
+        "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+        "lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb",
+        "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+        "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb",
+        "lk-de8ffefa-90f8-4c80-a518-632270a82272",
+        "lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f"
+      ],
+      "blocked": [],
+      "items": [
+        {
+          "propositionId": "lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0",
+          "inputSha256": "b38692ab7735384f5f18f94602676f5dbb909d879bb60e833e2e83650b7c7d3c",
+          "outputSha256": "430ceb131e827fec617a36b3ac7762564bb730de45a069ac9e59136f31b01100",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus b f1] Art. 30 of the regulation lets the City stop the work for breaches of the art. 29 rules on hours and site transport, may impose or take hindrance-reduction measures at the client's cost, and requires the client to stipulate contractual penalties against the contractor; the record does not mention this consequence.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation noting the art. 30 consequences (stopping the works, measures at the client's cost, contractual penalties) without stating them as part of this rule.",
+              "resolutionNote": "Added a limitation stating the art. 30 consequences (p-2423092d1cfc36ffc3be8a5e): the City may stop the work for breaches of the art. 29 hours and related activities such as site transport, may impose hindrance-reduction measures and take them itself at the client's cost, and the client provides for, applies and on request shows monetary penalties in its contract (recorded in lk-0d710966-0c00-4a5b-813d-000249f9176f); stated as context, not as part of the rule.",
+              "resolutionEvidence": [
+                "p-2423092d1cfc36ffc3be8a5e"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b285d69e351670c4c9e74b50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7ef260ef3c287ae5df51e714",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2423092d1cfc36ffc3be8a5e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": []
+        },
+        {
+          "propositionId": "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+          "inputSha256": "15552e9fb3d02b65c8784081164283a515b37102b0514395c35c8b57f23ae6f1",
+          "outputSha256": "8f9794dbf42a7a93fac58a13ba352c7db8181dd63eb9a8fa8cbb3b5374e37acd",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus a f1] The record joins the effect of the authorisation (it gives no priority over other occupations; the holder can check conflicts via GIPOD, the portal or the IPR) with a separate power of a different actor: the competent service (IPR) may at any time refuse the use at a given place or date because of conflict with other occupations or other hindrance risks and ask the holder to remove signalling already placed immediately. Different actor, trigger and consequence; independently amendable.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Keep as SPLIT history; create one successor for the no-priority effect with the holder's means of checking conflicts (e1, e2) and one for the IPR's power to refuse a use and request immediate removal of signalling (e3), each with the chapter III commencement limitation.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "The reviewers disagreed (a: SPLIT; b: PASS with a minor finding). The text supports a split: art. 66, \u00a7 2, third paragraph states the effect of the authorisation ('De jaartoelating verleent als zodanig geen prioriteit ...'), the fourth paragraph gives a different actor a power ('De bevoegde dienst (IPR) kan het gebruik ... steeds weigeren ... en de houder ... verzoeken om reeds geplaatste signalisatie onmiddellijk te verwijderen') (p-a40fdfe94250776da4819ed5). Split into lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643, lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa (no priority, with the holder's means of checking conflicts; IPR refusal and removal power), each with the chapter III commencement limitation; original kept as SPLIT.",
+              "resolutionEvidence": [
+                "p-a40fdfe94250776da4819ed5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus b f1] The sentence that the holder can check via GIPOD, the portal or the IPR whether a planned occupation conflicts with others is an information statement without its own legal consequence; listed as a condition it reads as a prerequisite of the IPR's refusal power, which art. 66 \u00a7 2 does not make it.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Move the GIPOD/portal check from conditions to a limitation or note; keep the no-priority effect and the IPR refusal and removal power as the record's content.",
+              "resolutionNote": "The GIPOD/portal/IPR check is no longer a condition of the refusal power: it is stated as information in the no-priority successor lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643 (action text, with a limitation that it is neither a condition nor a duty); the refusal power successor lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa keeps only the refusal grounds as its condition.",
+              "resolutionEvidence": [
+                "p-a40fdfe94250776da4819ed5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a40fdfe94250776da4819ed5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "successorIds": [
+            "lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643",
+            "lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa"
+          ],
+          "notes": "LR5 improvement 2026-12-24: split into lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643, lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa; original kept as SPLIT. No typed edges to this record exist in the corpus (only the lifecycle successorIds of its own SPLIT predecessor name it)."
+        },
+        {
+          "propositionId": "lk-242db395-7219-482f-860d-5e32f7751679",
+          "inputSha256": "83f01346d22f2a9b3e6cc242a939707d5f172a7e8efb08d8259107664fad6c1a",
+          "outputSha256": "c70654e61e0c4dd2480e3ae2619f6159a752e171a2dd21e1244e8823292f3f26",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus b f1] Art. 30 lets the City stop the work for breaches of the art. 29 rules on the hours of execution and related activities, with measures at the client's cost and contractual penalties the client must stipulate; the record does not mention this consequence.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation noting the art. 30 consequences without stating them as part of this rule.",
+              "resolutionNote": "Added the same art. 30 limitation (p-2423092d1cfc36ffc3be8a5e) as context, not as part of the start-up rule.",
+              "resolutionEvidence": [
+                "p-2423092d1cfc36ffc3be8a5e"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b285d69e351670c4c9e74b50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2423092d1cfc36ffc3be8a5e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": []
+        },
+        {
+          "propositionId": "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+          "inputSha256": "a0ac108eaf1caae69d481c51eb18b4a3ecda2808415c9293619e3f010d4361c7",
+          "outputSha256": "41982bbbb851beb440106b6577a6b0e55ffd91f2b8cde8ff8ded8b77efa40225",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus a f1] The record joins separately amendable art. 28 principles with different triggers and actors: (1) all site transport uses the higher road network as far as possible (impersonal, every site); (2) for projects requiring large logistic movements transport over water must always be considered; (3) for a water-bound site the client (opdrachtgever) must show that water transport (or site set-up) is factually impossible. Rule 1 has no link to the water-transport trigger, and the record gives no reason for keeping them together.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Keep this record as SPLIT history and create successors: one for the higher-road-network principle (e1), and one (or two) for the water-transport consideration for large logistic projects and the client proof for a water-bound site (e2, e3), each with the shared art. 28 context (e4-e6) and art. 69 timing.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Verified in art. 28, Ghent supplementary provision (p-7ef260ef3c287ae5df51e714): 'Het werftransport maakt zoveel mogelijk gebruik van het hoger wegennet', 'Bij projecten die grote logistieke bewegingen vereisen, moet steeds de mogelijkheid van transport over water overwogen worden' and 'Als het om een watergebonden werf gaat, toont de opdrachtgever de feitelijke onmogelijkheid ... aan' have different triggers and, for the last, an own actor. Split into three successors lk-ad28743a-bd60-4ce7-b726-547b8dbb1920, lk-eff50574-7e9a-459e-aaac-defb1baf0ce1, lk-f438df9f-53d0-40df-a12a-7260e61dddcb, each with the art. 28 permit and hindrance-policy reservation and the art. 69 timing; original kept as SPLIT.",
+              "resolutionEvidence": [
+                "p-7ef260ef3c287ae5df51e714",
+                "p-71377f919189b37521664418"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus a f2] The Flie note speaks of 'these windows', wording copied from the time-window records; this rule sets no time window.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Reword the Flie note for this rule (for example: a planner could see the company's own note of this Ghent site-transport principle).",
+              "resolutionNote": "The successors carry a Flie note for a site-transport principle (or, for the water-bound site, a proof requirement) instead of the copied 'these windows' wording; the original keeps its text as history.",
+              "resolutionEvidence": [
+                "p-7ef260ef3c287ae5df51e714"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus b f1] The record joins three separately amendable art. 28 principles with different triggers and actors: (1) all site transport uses the higher road network as far as possible; (2) for projects requiring large logistic movements the possibility of water transport must always be considered; (3) for a water-bound site the client (opdrachtgever) must show the factual impossibility of water transport or site set-up. The protocol requires a distinct trigger or actor to get its own record.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Keep this record as SPLIT history and create successors: higher road network for site transport (e1); consideration of water transport for projects with large logistic movements (e2); client's burden to show impossibility of water transport for a water-bound site (e3, actor opdrachtgever). Each keeps the art. 28 permit/hindrance-policy reservation (e5, e6) and art. 69 timing (e7).",
+              "resolutionNote": "Same three-way split as for the other reviewer's atomicity finding: successors lk-ad28743a-bd60-4ce7-b726-547b8dbb1920, lk-eff50574-7e9a-459e-aaac-defb1baf0ce1, lk-f438df9f-53d0-40df-a12a-7260e61dddcb; the water-bound-site successor names the client (opdrachtgever) as actor.",
+              "resolutionEvidence": [
+                "p-7ef260ef3c287ae5df51e714",
+                "p-71377f919189b37521664418"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7ef260ef3c287ae5df51e714",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "successorIds": [
+            "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920",
+            "lk-eff50574-7e9a-459e-aaac-defb1baf0ce1",
+            "lk-f438df9f-53d0-40df-a12a-7260e61dddcb"
+          ],
+          "notes": "LR5 improvement 2026-12-24: split into lk-ad28743a-bd60-4ce7-b726-547b8dbb1920, lk-eff50574-7e9a-459e-aaac-defb1baf0ce1, lk-f438df9f-53d0-40df-a12a-7260e61dddcb; original kept as SPLIT. No typed edges to this record exist in the corpus (only the lifecycle successorIds of its own SPLIT predecessor name it)."
+        },
+        {
+          "propositionId": "lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb",
+          "inputSha256": "624e77408b6fc5fd16bd30922453f93b053e77cb320d4775e0628d20520741d9",
+          "outputSha256": "7d91014ba5be929c93ea900772db0a8735d99f9e82ddc200b93920a16f1bc2b6",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus a f1] The Flie note speaks of 'these windows', wording copied from the time-window records; this rule sets no time window.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Reword the Flie note for this rule (for example: a planner could see the company's own note of this Ghent site-transport principle).",
+              "resolutionNote": "The Flie note now refers to this Ghent site-transport principle, not to time windows; the tractor prohibition (art. 28) sets no time window.",
+              "resolutionEvidence": [
+                "p-7ef260ef3c287ae5df51e714"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7ef260ef3c287ae5df51e714",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": []
+        },
+        {
+          "propositionId": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+          "inputSha256": "d03bd502d487afda5cf4d7730aa241076b13564b69c976fce62e37103212dfa1",
+          "outputSha256": "97fdfdb2ebc90f6886fad962cb0220f48b49594070fb5b4277185d2ab4f78d08",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus a f1] The record joins separately amendable rules of art. 66 \u00a7 2 with different triggers and deadlines: (1) each planned use is notified via GIPOD or the City portal within the term the college sets in the authorisation; (2) urgent works are registered via GIPOD or the portal at the latest the day after the works, without prejudice to arts. 26.2 and 26.3; (3) if the holder cannot meet those terms, the occupation may go ahead only with the competent service's prior e-mail consent; (4) a portal technical problem preventing timely notification is reported to the IPR without delay. The urgent-works registration has its own trigger and deadline, and the record does not explain keeping them together.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Keep as SPLIT history; create successors for the planned-use notification (e1), the urgent-works registration by the day after (e2), and the fallback rules when the terms cannot be met (prior e-mail consent, e3) and for a portal technical problem (e4), each with the chapter III commencement limitation.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Verified in art. 66, \u00a7 2, first and second paragraphs (p-a40fdfe94250776da4819ed5): four sentences with their own trigger (each planned use; urgent works; inability to meet 'voormelde termijnen'; a technical portal problem) and deadline or consequence. Split into lk-2f038ede-36d4-4e02-af32-f5804280a7f0, lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, lk-52992ebc-e294-4b31-a252-7d25d6976a12 (planned-use notification within the college-set term; urgent-works registration at the latest the day after, without prejudice to arts. 26.2-26.3; prior e-mail consent; report of a portal failure to the IPR without delay), each with the chapter III commencement limitation; original kept as SPLIT.",
+              "resolutionEvidence": [
+                "p-a40fdfe94250776da4819ed5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus b f1] The record joins four separately amendable rules of art. 66 \u00a7 2, first and second paragraphs, with different triggers: (1) each planned use is notified via the portal unless via GIPOD, within the term the college sets; (2) urgent works are registered via GIPOD or the portal at the latest the day after the works, without prejudice to arts. 26.2-26.3; (3) if the holder cannot meet these terms for any reason the planned occupation may go ahead only with the competent service's prior consent by e-mail; (4) a technical portal problem preventing timely notification is reported to the IPR without delay. Different triggers (planned use, urgent works, inability to meet the term, portal failure) and consequences call for separate records under the protocol.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Keep this record as SPLIT history and create successors for: planned-use notification within the college-set term (e1); next-day registration of urgent works (e2); prior e-mail consent where the terms cannot be met (e3); immediate report of a portal failure to the IPR (e4). Each keeps the chapter III commencement unknown (art. 69).",
+              "resolutionNote": "Same four-way split as for the other reviewer's atomicity finding: successors lk-2f038ede-36d4-4e02-af32-f5804280a7f0, lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, lk-52992ebc-e294-4b31-a252-7d25d6976a12.",
+              "resolutionEvidence": [
+                "p-a40fdfe94250776da4819ed5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a40fdfe94250776da4819ed5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-091a92886ab9536122b2c69e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "successorIds": [
+            "lk-2f038ede-36d4-4e02-af32-f5804280a7f0",
+            "lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08",
+            "lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8",
+            "lk-52992ebc-e294-4b31-a252-7d25d6976a12"
+          ],
+          "notes": "LR5 improvement 2026-12-24: split into lk-2f038ede-36d4-4e02-af32-f5804280a7f0, lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, lk-52992ebc-e294-4b31-a252-7d25d6976a12; original kept as SPLIT. No typed edges to this record exist in the corpus (only the lifecycle successorIds of its own SPLIT predecessor name it)."
+        },
+        {
+          "propositionId": "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb",
+          "inputSha256": "12b3cd4346ff70efa8c724d50ee33152ceb9c47f92d0708b1f2270298257b96b",
+          "outputSha256": "0261cbeb35a2ec8e854a3c363919088e5bff41f5d8a8bdfdeae9a4aaa49677e2",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus a f1] Art. 66 \u00a7 1, first paragraph, holds two separately amendable rules with different triggers and consequences: a use restriction (the authorisation may be used only for the permitted works or signalling within the holder's own activities) and a liability rule triggered by using subcontractors (the holder stays directly liable towards the City for compliance with the regulation). The record joins them in one action without a reason for not splitting.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Keep as SPLIT history; create one successor for the use restriction (e1) and one for the holder's direct liability when it uses subcontractors (e2), each with the chapter III commencement limitation.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Verified in art. 66, \u00a7 1, first paragraph (p-8a6e7707ab7cc4c4298a5711): the first sentence limits the use of the authorisation, the second makes the holder that uses subcontractors directly liable towards the City; different trigger and consequence. Split into lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f (use restriction; liability when using subcontractors, kind reference), each with the chapter III commencement limitation; original kept as SPLIT with successorIds, successors carry SPLIT_FROM.",
+              "resolutionEvidence": [
+                "p-8a6e7707ab7cc4c4298a5711"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus b f1] The record joins two separately amendable rules of art. 66 \u00a7 1, first paragraph: the use restriction (the annual authorisation may be used only for the permitted works/signalling within the holder's own activities) and the liability rule triggered by subcontracting (a holder that uses subcontractors stays directly liable towards the City for compliance with the regulation). The trigger and the legal consequence differ, so the protocol requires separate records.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Keep this record as SPLIT history and create two successors: the use restriction (e1, kind obligation/prohibition) and the holder's direct liability towards the City when using subcontractors (e2), each with the chapter III commencement unknown (art. 69).",
+              "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f.",
+              "resolutionEvidence": [
+                "p-8a6e7707ab7cc4c4298a5711"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8a6e7707ab7cc4c4298a5711",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "successorIds": [
+            "lk-3a859c30-447f-41b4-bc85-cb7560b1c07f",
+            "lk-6f17797d-58d0-4de1-b5e9-549d63554e4f"
+          ],
+          "notes": "LR5 improvement 2026-12-24: split into lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f; original kept as SPLIT. No typed edges to this record exist in the corpus (only the lifecycle successorIds of its own SPLIT predecessor name it)."
+        },
+        {
+          "propositionId": "lk-de8ffefa-90f8-4c80-a518-632270a82272",
+          "inputSha256": "1af70d3083486d0296b11c628ea694a836ee31510ce86d1bf50f1f6385d7dd3d",
+          "outputSha256": "a62dacc5f9b2d233a38ea511765b8f300a3600834029d59ace360eeea5af00c5",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus b f1] Art. 66 \u00a7 3 (chapter III) states that the information duties of arts. 26.2 and 26.3 apply under an annual authorisation unless the college sets other conditions when granting it; the exception as worded ('further regulated by that authorisation') could be read as displacing the card duty, while the linked provision keeps it as the default.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e10"
+              ],
+              "proposedCorrection": "Add to the exception that under art. 66 \u00a7 3 the art. 26.3 information duty still applies to works under an annual authorisation unless the college sets other conditions, chapter III commencement being unknown.",
+              "resolutionNote": "Added evidence e11 quoting art. 66, \u00a7 3 (p-091a92886ab9536122b2c69e): 'De informatieplicht van artikelen 26.2 en 26.3 zijn van toepassing, tenzij het college ... bij de toekenning van de jaartoelating andere voorwaarden vaststelt'. The exception now says the card duty stays the default under an annual authorisation unless the college sets other conditions (cross-reference lk-43f2f1b0-24a0-4b20-983a-9f331671229f), chapter III commencement unknown.",
+              "resolutionEvidence": [
+                "e11",
+                "e10",
+                "p-091a92886ab9536122b2c69e"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4976ed2df784129f371f56a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1bd6e7be8caecfab79431f39",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-091a92886ab9536122b2c69e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": []
+        },
+        {
+          "propositionId": "lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f",
+          "inputSha256": "dcc7420094d13c7f23c397775fd02c56d57c6cdb29b36dd415d7997630d51cb4",
+          "outputSha256": "5dca1ee9b3d526fdcef85605dca38ef2b2043475d30ab4035ad286f704dcb12a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus a f1] The royal decree of 1 December 1975 that art. 28 cites is repealed by art. 84 of the royal decree of 3 June 2024 on the Code of the public road, which enters into force on 1 June 2027 (art. 86 as amended by the royal decree of 30 June 2026). From that date the art. 45 cross-reference points to a repealed provision; the Ghent rule itself is unchanged. The current Flemish version of art. 45 (45.1 and 45.4 on loads; 45.2 on covering bulk crop and fodder loads) does not alter the record.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the limitation that the 1975 decree is repealed from 1 June 2027 by the Code of the public road and that the successor federal or regional load rules were not analysed.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in the archived consolidated text of the royal decree of 3 June 2024 on the Code of the public road: art. 84 (p-0ea0792f6046419d413c6e50) repeals the royal decree of 1 December 1975, and art. 86 (p-72333dac1a20a6467933c6d7) as amended by art. 58 of the royal decree of 30 June 2026 (p-8f5d2ffcb91bb51354e24fc9) sets entry into force on 1 June 2027. Added to the art. 45 limitation that from that date the cross-reference points to a repealed provision, that the Ghent rule itself is unchanged and that successor federal or regional load rules were not analysed.",
+              "resolutionEvidence": [
+                "p-0ea0792f6046419d413c6e50",
+                "p-72333dac1a20a6467933c6d7",
+                "p-8f5d2ffcb91bb51354e24fc9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "MINOR",
+              "path": "/limitations/4",
+              "explanation": "[Opus a f2] The Flie note speaks of 'these windows', wording copied from the time-window records; this rule sets no time window.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Reword the Flie note for this rule (for example: a planner could see the company's own note of this Ghent site-transport principle).",
+              "resolutionNote": "The Flie note now refers to this Ghent site-transport principle, not to time windows.",
+              "resolutionEvidence": [
+                "p-7ef260ef3c287ae5df51e714"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7ef260ef3c287ae5df51e714",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ea0792f6046419d413c6e50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72333dac1a20a6467933c6d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f5d2ffcb91bb51354e24fc9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": []
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9493 propositions, no errors"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9493 records, 0 errors, 0 cycles"
+        },
+        {
+          "command": "validate.proposition fr-df570da4-2ab7-4a0f-af5f-d420a8eac6b0; validate.history fr-9be20c79-eb18-425c-91fa-254f300de461",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "allValid true for 20 records; no ERROR diagnostics"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scr-claude-w25-imp-lp-67e79f9a0982553ca05635d3/result",
+          "result": "PASS",
+          "kind": "SCHEMA"
+        }
+      ],
+      "notes": "Successor records: lk-7ff0d588-464f-4cf9-bed6-64443aee17bb -> lk-3a859c30-447f-41b4-bc85-cb7560b1c07f, lk-6f17797d-58d0-4de1-b5e9-549d63554e4f; lk-667bf021-c292-4914-8aaa-ac74f96982d0 -> lk-2f038ede-36d4-4e02-af32-f5804280a7f0, lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, lk-52992ebc-e294-4b31-a252-7d25d6976a12; lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5 -> lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643, lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa; lk-306e2eb3-3238-4099-8f24-a636c58d4a90 -> lk-ad28743a-bd60-4ce7-b726-547b8dbb1920, lk-eff50574-7e9a-459e-aaac-defb1baf0ce1, lk-f438df9f-53d0-40df-a12a-7260e61dddcb. No typed edges point to any split original. Possible twins, not edited: the garbled clause \"and dates the office types stay the company's own records\" in the Flie limitation of unassigned chapter III records lk-148fdf4b-7510-4720-b31f-e4df6862da01, lk-34213295-6ece-421d-85d7-f434d2cef4ab, lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26, lk-4009a054-2ed3-4733-ba50-b711010dfaa1, lk-43f2f1b0-24a0-4b20-983a-9f331671229f, lk-56462e53-31b0-4239-975c-26c9e2bcf5c9, lk-8d2627e4-c413-42ff-afc2-d102ae391465, lk-8ebbf712-c252-45ab-b7a3-5f0e29ad165a (dropped in the new successors); lk-8ebbf712-c252-45ab-b7a3-5f0e29ad165a also cites art. 78.1.1 of the 1975 Road Code without the 1 June 2027 repeal."
+    },
+    "propositions": {
+      "lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, arts. 28 and 29 (Ghent supplementary provisions): in school environments and on major school cycle routes, site transport is avoided at school start and end times (school days 7:30-8:30 and 15:30-16:30, Wednesday 11:30-12:30); exceptionally this may be departed from with the City's agreement after prior discussion with the competent service and with the necessary flanking measures to guarantee the safety of pedestrians and cyclists",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In schoolomgevingen en op belangrijke schoolfietsroutes worden werftransporten vermeden tijden de begin- en\neinduren van de scholen (d.i. op schooldagen tussen 7u30 en 8u30, tussen 15u30 en 16u30 uur en op woensdag\ntussen 11u30 en 12u30)."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Uitzonderlijk kan hiervan afgeweken worden mits akkoord van de Stad Gent na\nvoorafgaande bespreking met de bevoegde dienst en mits de nodige flankerende maatregelen om de veiligheid\nvan voetgangers en fietsers te garanderen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In schoolomgevingen en op belangrijke schoolfietsroutes worden werftransporten vermeden tijden de begin- en\neinduren van de scholen, zoals nader bepaald onder artikel 29."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verkeer van en naar werven (werftransport), moeten in Gent de volgende principes nageleefd worden."
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk\nvoorzien zijn in de Code of die hiervan afwijken."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor\nde uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):"
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The client of utility or infrastructure works in Ghent and its contractor; art. 28 states the site-transport principles impersonally.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Avoid site transport in school environments and on major school cycle routes at school start and end times.",
+          "evidenceIds": [
+            "e3",
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "School times are school days 7:30-8:30 and 15:30-16:30, and Wednesday 11:30-12:30.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Exceptionally, with the City's agreement after prior discussion with the competent service and with the necessary flanking measures to guarantee pedestrian and cyclist safety.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Execution conditions are also set in the applicable permit(s), and under its hindrance-reduction policy the City may always impose conditions not expressly provided in the Code or deviating from it (art. 28, Ghent supplementary provision).",
+            "evidenceIds": [
+              "e6",
+              "e5"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "School times 7:30-8:30, 15:30-16:30 and Wednesday 11:30-12:30.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 30 of the regulation (passage p-2423092d1cfc36ffc3be8a5e) lets the City stop the work when the code's arrangements on the hours for executing the works and the related activities such as site transport (art. 29) are not respected; during the stoppage it may impose hindrance-reduction measures and, if they are not followed in time, take them itself at the client's cost; the client provides for monetary penalties in its contract with the contractor, applies them and on the City's request shows that they were applied (recorded in lk-0d710966-0c00-4a5b-813d-000249f9176f). These consequences are context and not part of this rule.",
+          "For Flie: a planner could see the company's own note of these windows on a Ghent site, for example to plan deliveries; no automatic routing, tracking or block is implied.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-65b93859-8a85-4a37-b0c0-25dec156da2b, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of arts. 28 and 29 with different triggers and exceptions; this record states one of them. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: added the art. 30 consequences of a breach of the art. 29 hours as context (final review claude-w25-rev-b, package lp-fe76d1d47e62209137695a57).",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+            "evidenceIds": [
+              "e3",
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+        "kind": "reference",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 2, third and fourth paragraphs (chapter III): the annual authorisation as such gives no priority over other occupations of public space; the holder can check via GIPOD, the City's digital portal or direct contact with the IPR whether a planned occupation conflicts with others; the IPR may always refuse the use of the authorisation at a given place or date because of a conflict with other occupations or other hindrance risks, and ask the holder to remove signalling already placed immediately",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Via GIPOD, het digitaal portaal van de Stad Gent of rechtstreekse contactname met de bevoegde\ndienst (IPR) kan de houder van de jaartoelating nagaan of de geplande inname al dan niet conflicteert\nmet andere innames."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De jaartoelating verleent als zodanig geen prioriteit ten opzichte van andere\ninnames van publieke ruimte."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bevoegde dienst (IPR) kan het gebruik van de jaartoelating op een bepaalde plaats en/of datum\nsteeds weigeren wegens conflict met andere innames of andere hinderrisico\u2019s, en de houder van de\njaartoelating verzoeken om reeds geplaatste signalisatie onmiddellijk te verwijderen."
+          }
+        ],
+        "actor": {
+          "text": "The competent service (IPR) of the City of Ghent, which may refuse a use, and the holder of an annual authorisation.",
+          "evidenceIds": [
+            "e3",
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "States the effect of the authorisation (no priority) and the IPR's power to refuse a use and to ask for immediate removal of signalling already placed.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The holder can check via GIPOD, the City's digital portal or direct contact with the IPR whether the planned occupation conflicts with other occupations.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The refusal may be based on a conflict with other occupations or other hindrance risks, at a given place and/or date.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The IPR may refuse at any time (steeds); removal of signalling already placed is requested immediately (onmiddellijk).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records.",
+          "Kind reference: the record states the effect of the authorisation and a power of the authority; the text says the IPR may request removal and states no separate sanction in this paragraph.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-6095ba47-8604-4349-88d0-4bab55e9ce40, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of art. 66, \u00a7\u00a7 1-2 with different actors and triggers; this record states one of them. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: split into lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643 (no priority, with the holder's means of checking conflicts as information) and lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa (IPR power to refuse a use and request removal of signalling). This record keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two separately amendable rules of art. 66, \u00a7 2, third and fourth paragraphs (the no-priority effect of the authorisation, with the holder's means of checking conflicts, and the IPR's power to refuse a use and request immediate removal of signalling), with different actors; an Opus final review (claude-w25-rev-a, package lp-fe76d1d47e62209137695a57) found these must be separate records, and the other (claude-w25-rev-b) found the conflict check was misfiled as a condition of the refusal power. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643",
+            "lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa"
+          ]
+        }
+      },
+      "lk-242db395-7219-482f-860d-5e32f7751679": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-242db395-7219-482f-860d-5e32f7751679",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 29 (Ghent supplementary provision): the start-up of works, including placing the necessary signalling, takes place outside peak hours, taking into account the reasonably expected morning and evening peaks (usually 7:00-9:00 and 16:30-18:30), except at locations where the start-up causes no traffic hindrance",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het opstarten van werken (inclusief het plaatsen van de nodige signalisatie) gebeurt buiten de spitsuren, tenzij\nop locaties waar de opstart geen verkeershinder veroorzaakt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-b285d69e351670c4c9e74b50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Hierbij moet rekening gehouden worden met de\nredelijkerwijze te verwachten ochtend- en avondspitsuren (doorgaans tussen 7u00 \u2013 9u00 en 16u30 \u2013 18u30)."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk\nvoorzien zijn in de Code of die hiervan afwijken."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor\nde uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The text is impersonal; it concerns the start-up of utility and infrastructure works in Ghent, which the client and its contractor organise.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Start up works, including placing signalling, outside the reasonably expected morning and evening peak hours.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Peak hours are the reasonably expected morning and evening peaks, usually 7:00-9:00 and 16:30-18:30.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Not required at locations where the start-up causes no traffic hindrance.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Execution conditions are also set in the applicable permit(s), and under its hindrance-reduction policy the City may always impose conditions not expressly provided in the Code or deviating from it (art. 28, Ghent supplementary provision).",
+            "evidenceIds": [
+              "e4",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Peak hours usually 7:00-9:00 and 16:30-18:30.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "Art. 29 also lets the City restrict the working hours and, where necessary on a reasoned request, extend them (passage p-b285d69e351670c4c9e74b50); the working-hours rule itself is recorded in lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75. \"Traffic hindrance\" is defined in art. 57 of the regulation.",
+          "Art. 30 of the regulation (passage p-2423092d1cfc36ffc3be8a5e) lets the City stop the work when the code's arrangements on the hours for executing the works and the related activities such as site transport (art. 29) are not respected; during the stoppage it may impose hindrance-reduction measures and, if they are not followed in time, take them itself at the client's cost; the client provides for monetary penalties in its contract with the contractor, applies them and on the City's request shows that they were applied (recorded in lk-0d710966-0c00-4a5b-813d-000249f9176f). These consequences are context and not part of this rule.",
+          "For Flie: a planner could see the company's own note of these windows on a Ghent site, for example to plan deliveries; no automatic routing, tracking or block is implied.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-65b93859-8a85-4a37-b0c0-25dec156da2b, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of arts. 28 and 29 with different triggers and exceptions; this record states one of them. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: added the art. 30 consequences of a breach of the art. 29 hours as context (final review claude-w25-rev-b, package lp-fe76d1d47e62209137695a57).",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-2f038ede-36d4-4e02-af32-f5804280a7f0": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2f038ede-36d4-4e02-af32-f5804280a7f0",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 2, first paragraph, first sentence (chapter III): unless notification can go through GIPOD, each use of the annual authorisation is notified through the City of Ghent's digital portal within the term the college of mayor and aldermen sets when granting the authorisation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a72. Tenzij de melding via GIPOD kan verlopen, moet elk gebruik van de jaartoelating via het digitaal\nportaal van de Stad Gent gemeld worden binnen de termijn die het college van burgemeester en\nschepenen bij de toekenning van de jaartoelating vaststelt."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Notifies each use of the annual authorisation through the City's digital portal, or through GIPOD where notification can go through GIPOD.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Notification goes through the City's digital portal unless it can go through GIPOD.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Within the term the college of mayor and aldermen sets when granting the authorisation.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "The notification term is set in each authorisation and is not in the regulation.",
+          "The registration of urgent works, the prior e-mail consent when the terms cannot be met and the report of a portal failure, from the same paragraphs, are recorded in lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08, lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8 and lk-52992ebc-e294-4b31-a252-7d25d6976a12.",
+          "LR5 improvement 2026-12-24: split from lk-667bf021-c292-4914-8aaa-ac74f96982d0, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined four separately amendable rules of art. 66, \u00a7 2, first and second paragraphs (planned-use notification, urgent-works registration, prior e-mail consent when the terms cannot be met, report of a portal failure) with different triggers or actors; this record states one of them. The original keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-306e2eb3-3238-4099-8f24-a636c58d4a90": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 28 (Ghent supplementary provision): site transport uses the higher road network as far as possible; for projects requiring large logistic movements the possibility of transport over water must always be considered, and for a water-bound site the client shows that water transport (or site set-up) is in fact impossible",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het werftransport maakt zoveel mogelijk gebruik\nvan het hoger wegennet."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij projecten die grote logistieke bewegingen vereisen, moet steeds de mogelijkheid\nvan transport over water overwogen worden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als het om een watergebonden werf gaat, toont de opdrachtgever\nde feitelijke onmogelijkheid van watertransport (of werfinrichting) aan."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verkeer van en naar werven (werftransport), moeten in Gent de volgende principes nageleefd worden."
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk\nvoorzien zijn in de Code of die hiervan afwijken."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor\nde uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):"
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The client of utility or infrastructure works in Ghent and its contractor; art. 28 states the site-transport principles impersonally. The proof for a water-bound site lies with the client (opdrachtgever).",
+          "evidenceIds": [
+            "e4",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Route site transport over the higher road network as far as possible and consider transport over water for projects with large logistic movements.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Water transport must be considered for projects requiring large logistic movements.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "For a water-bound site, the client shows the factual impossibility of water transport (or site set-up).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Execution conditions are also set in the applicable permit(s), and under its hindrance-reduction policy the City may always impose conditions not expressly provided in the Code or deviating from it (art. 28, Ghent supplementary provision).",
+            "evidenceIds": [
+              "e6",
+              "e5"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "For Flie: a planner could see the company's own note of these windows on a Ghent site, for example to plan deliveries; no automatic routing, tracking or block is implied.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-65b93859-8a85-4a37-b0c0-25dec156da2b, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of arts. 28 and 29 with different triggers and exceptions; this record states one of them. The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+          "LR5 improvement 2026-12-24: split into lk-ad28743a-bd60-4ce7-b726-547b8dbb1920 (higher road network), lk-eff50574-7e9a-459e-aaac-defb1baf0ce1 (water transport for projects with large logistic movements) and lk-f438df9f-53d0-40df-a12a-7260e61dddcb (client's proof for a water-bound site); the successors also replace the copied 'these windows' Flie note. This record keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining three separately amendable art. 28 principles (higher road network for all site transport, consideration of water transport for projects with large logistic movements, the client's proof of impossibility for a water-bound site), with different triggers and actors; two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found these must be separate records. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920",
+            "lk-eff50574-7e9a-459e-aaac-defb1baf0ce1",
+            "lk-f438df9f-53d0-40df-a12a-7260e61dddcb"
+          ]
+        }
+      },
+      "lk-3a859c30-447f-41b4-bc85-cb7560b1c07f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3a859c30-447f-41b4-bc85-cb7560b1c07f",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 1, first paragraph, first sentence (chapter III): the annual authorisation may be used only for the permitted works or signalling, within the own activities of the undertaking that holds it",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-8a6e7707ab7cc4c4298a5711",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a71. De jaartoelating mag enkel gebruikt worden voor de toegestane werken/signalisatie, in het kader\nvan de eigen activiteiten van de onderneming die er de houder van is."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Uses the annual authorisation only for the permitted works or signalling, within its own activities.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "The second sentence of the same paragraph (the holder that uses subcontractors stays directly liable towards the City) is recorded in lk-6f17797d-58d0-4de1-b5e9-549d63554e4f.",
+          "LR5 improvement 2026-12-24: split from lk-7ff0d588-464f-4cf9-bed6-64443aee17bb, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined two separately amendable rules of art. 66, \u00a7 1, first paragraph (use restriction and subcontractor liability) with different triggers or actors; this record states one of them. The original keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb",
+        "kind": "prohibition",
+        "title": "Ghent NINF regulation, art. 28 (Ghent supplementary provision): no site transport by tractor takes place inside the built-up area, in school environments or on school cycle routes",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Er gebeurt geen werftransport met tractoren binnen de bebouwde kom, in schoolomgevingen en op\nschoolfietsroutes."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verkeer van en naar werven (werftransport), moeten in Gent de volgende principes nageleefd worden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk\nvoorzien zijn in de Code of die hiervan afwijken."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor\nde uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The client of utility or infrastructure works in Ghent and its contractor; art. 28 states the site-transport principles impersonally.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Do not carry out site transport with tractors inside the built-up area, in school environments or on school cycle routes.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Execution conditions are also set in the applicable permit(s), and under its hindrance-reduction policy the City may always impose conditions not expressly provided in the Code or deviating from it (art. 28, Ghent supplementary provision).",
+            "evidenceIds": [
+              "e4",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "For Flie: a planner could see the company's own note of this Ghent site-transport principle; no automatic routing, tracking or block is implied.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-65b93859-8a85-4a37-b0c0-25dec156da2b, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of arts. 28 and 29 with different triggers and exceptions; this record states one of them. The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-52992ebc-e294-4b31-a252-7d25d6976a12": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-52992ebc-e294-4b31-a252-7d25d6976a12",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 2, second paragraph, second sentence (chapter III): if a technical problem with the City of Ghent's digital portal prevents timely notification, this is reported without delay to the competent service (IPR)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de tijdige melding verhinderd wordt door een technisch probleem met het\ndigitaal portaal, moet dit onverwijld gemeld worden aan de bevoegde dienst (IPR)."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation (art. 66, \u00a7 2 governs the use of the annual authorisation; the sentence is impersonal).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Reports the technical problem with the digital portal to the competent service (IPR).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A technical problem with the digital portal prevents timely notification.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Without delay (onverwijld).",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "The notification whose timeliness is concerned is recorded in lk-2f038ede-36d4-4e02-af32-f5804280a7f0; the sentence does not say whether the report replaces the prior e-mail consent of lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, which stays unknown.",
+          "LR5 improvement 2026-12-24: split from lk-667bf021-c292-4914-8aaa-ac74f96982d0, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined four separately amendable rules of art. 66, \u00a7 2, first and second paragraphs (planned-use notification, urgent-works registration, prior e-mail consent when the terms cannot be met, report of a portal failure) with different triggers or actors; this record states one of them. The original keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 2, first paragraph, second sentence (chapter III): urgent works are registered via GIPOD or the City of Ghent's portal at the latest the day after the works, without prejudice to the partly derogating provision of arts. 26.2 and 26.3",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De registratie van dringende werken via\nGIPOD of het portaal van de Stad Gent gebeurt ten laatste de dag na de werken, onverminderd de\nnaleving van de deels afwijkende bepaling bij artikelen 26.2 en 26.3."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation (art. 66, \u00a7 2 governs the use of the annual authorisation).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Registers urgent works via GIPOD or the City's portal.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The works are urgent works.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Without prejudice to compliance with the partly derogating provision of arts. 26.2 and 26.3.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At the latest the day after the works.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "The art. 26.3 rules referred to are recorded in the successors of lk-5e377930-6684-40f9-baff-e1dc453e9cbb; art. 66, \u00a7 3 on the information duties of arts. 26.2 and 26.3 under an annual authorisation is recorded in lk-43f2f1b0-24a0-4b20-983a-9f331671229f.",
+          "The planned-use notification of the same paragraph is recorded in lk-2f038ede-36d4-4e02-af32-f5804280a7f0.",
+          "LR5 improvement 2026-12-24: split from lk-667bf021-c292-4914-8aaa-ac74f96982d0, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined four separately amendable rules of art. 66, \u00a7 2, first and second paragraphs (planned-use notification, urgent-works registration, prior e-mail consent when the terms cannot be met, report of a portal failure) with different triggers or actors; this record states one of them. The original keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-667bf021-c292-4914-8aaa-ac74f96982d0": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 2, first and second paragraphs (chapter III): unless notification can go through GIPOD, each use of the annual authorisation is notified through the City of Ghent's digital portal within the term the college sets when granting the authorisation; urgent works are registered via GIPOD or the portal at the latest the day after the works, without prejudice to arts. 26.2 and 26.3; if the holder cannot meet these terms for any reason, the planned occupation may go ahead only with the competent service's prior consent by e-mail, and a technical problem with the portal that prevents timely notification is reported to the IPR without delay",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a72. Tenzij de melding via GIPOD kan verlopen, moet elk gebruik van de jaartoelating via het digitaal\nportaal van de Stad Gent gemeld worden binnen de termijn die het college van burgemeester en\nschepenen bij de toekenning van de jaartoelating vaststelt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De registratie van dringende werken via\nGIPOD of het portaal van de Stad Gent gebeurt ten laatste de dag na de werken, onverminderd de\nnaleving van de deels afwijkende bepaling bij artikelen 26.2 en 26.3."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de houder van de jaartoelating voormelde termijnen om welke reden dan ook niet kan\nnaleven, kan de geplande inname enkel doorgaan met voorafgaande toestemming per mail van de\nbevoegde dienst."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de tijdige melding verhinderd wordt door een technisch probleem met het\ndigitaal portaal, moet dit onverwijld gemeld worden aan de bevoegde dienst (IPR)."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation.",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Notifies each use of the authorisation through GIPOD or the City's digital portal and registers urgent works.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Notification goes through the City's digital portal unless it can go through GIPOD.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "If the holder cannot meet the terms for any reason, the planned occupation goes ahead only with the competent service's prior consent by e-mail.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "If a technical problem with the digital portal prevents timely notification, this is reported to the competent service (IPR) without delay.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Planned use: within the term the college sets when granting the authorisation; urgent works: registration at the latest the day after the works, without prejudice to the partly derogating provision of arts. 26.2 and 26.3.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records.",
+          "The notification term for planned works is set in each authorisation and is not in the regulation.",
+          "The art. 26.3 rules referred to are recorded in the successors of lk-5e377930-6684-40f9-baff-e1dc453e9cbb.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-6095ba47-8604-4349-88d0-4bab55e9ce40, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of art. 66, \u00a7\u00a7 1-2 with different actors and triggers; this record states one of them. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: split into lk-2f038ede-36d4-4e02-af32-f5804280a7f0 (planned-use notification), lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08 (urgent-works registration), lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8 (prior e-mail consent when the terms cannot be met) and lk-52992ebc-e294-4b31-a252-7d25d6976a12 (report of a portal failure). This record keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining four separately amendable rules of art. 66, \u00a7 2, first and second paragraphs (planned-use notification, urgent-works registration by the day after, prior e-mail consent when the terms cannot be met, report of a portal failure to the IPR), with different triggers and deadlines; two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found these must be separate records. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-2f038ede-36d4-4e02-af32-f5804280a7f0",
+            "lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08",
+            "lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8",
+            "lk-52992ebc-e294-4b31-a252-7d25d6976a12"
+          ]
+        }
+      },
+      "lk-6f17797d-58d0-4de1-b5e9-549d63554e4f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6f17797d-58d0-4de1-b5e9-549d63554e4f",
+        "kind": "reference",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 1, first paragraph, second sentence (chapter III): a holder of an annual authorisation that uses subcontractors stays directly liable towards the City of Ghent for compliance with the regulation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-8a6e7707ab7cc4c4298a5711",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de houder van de\njaartoelating beroep doet op onderaannemers, blijft hij ten aanzien van de Stad Gent rechtstreeks\naansprakelijk voor de naleving van dit reglement."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation that uses subcontractors.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Remains directly liable towards the City of Ghent for compliance with the regulation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The holder of the annual authorisation uses subcontractors.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "Kind reference: the record states a liability rule, not a separate duty to act; the paragraph states no sanction of its own.",
+          "The first sentence of the same paragraph (use only for the permitted works or signalling within the holder's own activities) is recorded in lk-3a859c30-447f-41b4-bc85-cb7560b1c07f.",
+          "LR5 improvement 2026-12-24: split from lk-7ff0d588-464f-4cf9-bed6-64443aee17bb, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined two separately amendable rules of art. 66, \u00a7 1, first paragraph (use restriction and subcontractor liability) with different triggers or actors; this record states one of them. The original keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 1, first paragraph (chapter III): the annual authorisation may be used only for the permitted works or signalling, within the own activities of the undertaking that holds it; a holder that uses subcontractors stays directly liable towards the City of Ghent for compliance with the regulation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-8a6e7707ab7cc4c4298a5711",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a71. De jaartoelating mag enkel gebruikt worden voor de toegestane werken/signalisatie, in het kader\nvan de eigen activiteiten van de onderneming die er de houder van is."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-8a6e7707ab7cc4c4298a5711",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de houder van de\njaartoelating beroep doet op onderaannemers, blijft hij ten aanzien van de Stad Gent rechtstreeks\naansprakelijk voor de naleving van dit reglement."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Uses the authorisation only for the permitted works or signalling within its own activities, and remains directly liable towards the City for compliance with the regulation when it uses subcontractors.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The liability rule applies where the holder uses subcontractors.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-6095ba47-8604-4349-88d0-4bab55e9ce40, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of art. 66, \u00a7\u00a7 1-2 with different actors and triggers; this record states one of them. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: split into lk-3a859c30-447f-41b4-bc85-cb7560b1c07f (use restriction) and lk-6f17797d-58d0-4de1-b5e9-549d63554e4f (direct liability when the holder uses subcontractors). This record keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two separately amendable rules of art. 66, \u00a7 1, first paragraph (the use restriction and the holder's direct liability when it uses subcontractors), with different triggers and consequences; two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found these must be separate records. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-3a859c30-447f-41b4-bc85-cb7560b1c07f",
+            "lk-6f17797d-58d0-4de1-b5e9-549d63554e4f"
+          ]
+        }
+      },
+      "lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643",
+        "kind": "reference",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 2, third paragraph (chapter III): the annual authorisation as such gives no priority over other occupations of public space; the holder can check via GIPOD, the City's digital portal or direct contact with the IPR whether a planned occupation conflicts with other occupations",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De jaartoelating verleent als zodanig geen prioriteit ten opzichte van andere\ninnames van publieke ruimte."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Via GIPOD, het digitaal portaal van de Stad Gent of rechtstreekse contactname met de bevoegde\ndienst (IPR) kan de houder van de jaartoelating nagaan of de geplande inname al dan niet conflicteert\nmet andere innames."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The annual authorisation as such gives no priority over other occupations of public space; the holder can check via GIPOD, the City's digital portal or direct contact with the competent service (IPR) whether the planned occupation conflicts with other occupations.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "Kind reference: the record states the effect of the authorisation; the sentence on checking conflicts is information on the means available to the holder, not a condition or a duty.",
+          "The IPR's power to refuse a use and to request removal of signalling (fourth paragraph) is recorded in lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa.",
+          "LR5 improvement 2026-12-24: split from lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined two separately amendable rules of art. 66, \u00a7 2, third and fourth paragraphs (the no-priority effect of the authorisation and the IPR power to refuse a use and request removal of signalling) with different triggers or actors; this record states one of them. The original keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 28 (Ghent supplementary provision): site transport uses the higher road network as far as possible",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het werftransport maakt zoveel mogelijk gebruik\nvan het hoger wegennet."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verkeer van en naar werven (werftransport), moeten in Gent de volgende principes nageleefd worden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk\nvoorzien zijn in de Code of die hiervan afwijken."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor\nde uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The client of utility or infrastructure works in Ghent and its contractor; art. 28 states the site-transport principles impersonally.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Route site transport over the higher road network as far as possible.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Execution conditions are also set in the applicable permit(s), and under its hindrance-reduction policy the City may always impose conditions not expressly provided in the Code or deviating from it (art. 28, Ghent supplementary provision).",
+            "evidenceIds": [
+              "e4",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "The water-transport principles of the same provision are recorded in lk-eff50574-7e9a-459e-aaac-defb1baf0ce1 and lk-f438df9f-53d0-40df-a12a-7260e61dddcb.",
+          "For Flie: a planner could see the company's own note of this Ghent site-transport principle; no automatic routing, tracking or block is implied.",
+          "LR5 improvement 2026-12-24: split from lk-306e2eb3-3238-4099-8f24-a636c58d4a90, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined three separately amendable rules of art. 28 (higher road network, water transport for large logistic projects, the client's proof for a water-bound site) with different triggers or actors; this record states one of them. The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-de8ffefa-90f8-4c80-a518-632270a82272": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-de8ffefa-90f8-4c80-a518-632270a82272",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 26.3 (category 3 and urgent works, Ghent partly derogating provision): for category 3 and urgent works that are not part of a wider project or development, the contractor puts a card in the letterboxes of the residents of the premises in the direct vicinity at the latest on the day the work starts, stating the client's name, a description of the work (including, where applicable, general information on temporary and final repair), the execution term, a contact of the utility company or client (at least a phone number) and, where applicable, that the phone number for questions about the site signalling is on a board along the site",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of\nproject, gelden aangepaste regels."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-1bd6e7be8caecfab79431f39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Andere of bijkomende voorwaarden inzake informatie en communicatie kunnen via de vereiste vergunning(en)\nopgelegd worden of van toepassing zijn op basis van afspraken tussen de Stad Gent en de opdrachtgever van\nde werken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Ook moet de aannemer ten laatste de dag dat het werk start een kaart bussen bij de bewoners van\nde panden in de directe omgeving van het werk met:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u2022 Naam van de opdrachtgever"
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u2022 Beschrijving van het werk (inclusief indien van toepassing: informatie (dit mag algemeen zijn) over\ntijdelijk en definitief herstel)"
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u2022 de uitvoeringstermijn"
+          },
+          {
+            "id": "e8",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u2022 Contact van het nutsbedrijf / de opdrachtgever (minstens een telefoonnummer)"
+          },
+          {
+            "id": "e9",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u2022 Indien van toepassing: melding dat het telefoonnummer voor vragen over de werfsignalisatie\nterug te vinden is op een bord langs de werf"
+          },
+          {
+            "id": "e10",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-1bd6e7be8caecfab79431f39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor werken van categorie 3 en dringende werken die uitvoerbaar zijn met een jaartoelating, zoals voorzien in\nHoofdstuk III van dit reglement, wordt de informatieplicht nader geregeld door de jaartoelating."
+          },
+          {
+            "id": "e11",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-091a92886ab9536122b2c69e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a73. De informatieplicht van artikelen 26.2 en 26.3 zijn van toepassing, tenzij het college van\nburgemeester en schepenen bij de toekenning van de jaartoelating andere voorwaarden vaststelt."
+          }
+        ],
+        "actor": {
+          "text": "The contractor (aannemer) of the category 3 or urgent work in Ghent.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Deliver a card to the letterboxes of the residents of the premises in the direct vicinity of the work.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The adapted rules of art. 26.3 apply to urgent works and category 3 works that are not part of a wider project or development (Ghent supplementary provision of art. 26); works that are part of one are not covered by this record (see the general art. 26 rules in lk-af5874ec-2555-4a6b-9dcd-179269958290).",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The card states the client's name, a description of the work (including, where applicable, information, which may be general, on temporary and final repair), the execution term, a contact of the utility company or client (at least a phone number) and, where applicable, a note that the phone number for questions about the site signalling is on a board along the site.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Other or additional information and communication conditions may be imposed through the required permit(s) or follow from agreements between the City and the client of the works.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For category 3 and urgent works executable under an annual authorisation (chapter III), the information duty is further regulated by that authorisation (art. 26.3); art. 66, \u00a7 3 (chapter III) states that the information duties of arts. 26.2 and 26.3 apply unless the college of mayor and aldermen sets other conditions when granting the annual authorisation, so this card duty stays the default unless the authorisation provides otherwise (recorded in lk-43f2f1b0-24a0-4b20-983a-9f331671229f). Chapter III enters into force on a date the college sets (art. 69), which is unknown.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At the latest on the day the work starts.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "For Flie: a checkbox on the work order could record that the card was delivered, if the company switches such a step on; nothing is added to the worker's screen by default.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-5e377930-6684-40f9-baff-e1dc453e9cbb, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined four separately amendable rules of art. 26.3 with different triggers and addressees; this record states one of them, and adds the scope qualifier of the Ghent supplementary provision of art. 26 (works not part of a wider project or development). The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: the annual-authorisation exception now states, from art. 66, \u00a7 3, that the art. 26.3 information duty still applies unless the college sets other conditions when granting the authorisation (final review claude-w25-rev-b, package lp-fe76d1d47e62209137695a57).",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+            "evidenceIds": [
+              "e4"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-eff50574-7e9a-459e-aaac-defb1baf0ce1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-eff50574-7e9a-459e-aaac-defb1baf0ce1",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 28 (Ghent supplementary provision): for projects requiring large logistic movements, the possibility of transport over water must always be considered",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij projecten die grote logistieke bewegingen vereisen, moet steeds de mogelijkheid\nvan transport over water overwogen worden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verkeer van en naar werven (werftransport), moeten in Gent de volgende principes nageleefd worden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk\nvoorzien zijn in de Code of die hiervan afwijken."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor\nde uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The client of utility or infrastructure works in Ghent and its contractor; art. 28 states the site-transport principles impersonally.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Consider the possibility of transport over water.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The project requires large logistic movements.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Execution conditions are also set in the applicable permit(s), and under its hindrance-reduction policy the City may always impose conditions not expressly provided in the Code or deviating from it (art. 28, Ghent supplementary provision).",
+            "evidenceIds": [
+              "e4",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "The archived regulation uses 'large logistic movements' (grote logistieke bewegingen) only in this provision and does not define it; it does not say who must consider water transport or how the consideration is shown; that stays unknown. The client's proof for a water-bound site is recorded in lk-f438df9f-53d0-40df-a12a-7260e61dddcb.",
+          "For Flie: a planner could see the company's own note of this Ghent site-transport principle; no automatic routing, tracking or block is implied.",
+          "LR5 improvement 2026-12-24: split from lk-306e2eb3-3238-4099-8f24-a636c58d4a90, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined three separately amendable rules of art. 28 (higher road network, water transport for large logistic projects, the client's proof for a water-bound site) with different triggers or actors; this record states one of them. The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-f438df9f-53d0-40df-a12a-7260e61dddcb": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f438df9f-53d0-40df-a12a-7260e61dddcb",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 28 (Ghent supplementary provision): for a water-bound site, the client (opdrachtgever) shows the factual impossibility of water transport (or site set-up)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als het om een watergebonden werf gaat, toont de opdrachtgever\nde feitelijke onmogelijkheid van watertransport (of werfinrichting) aan."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verkeer van en naar werven (werftransport), moeten in Gent de volgende principes nageleefd worden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk\nvoorzien zijn in de Code of die hiervan afwijken."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor\nde uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The client (opdrachtgever) of the works; art. 28 states the site-transport principles, of which this is one.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Show the factual impossibility of water transport (or site set-up).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The site is a water-bound site (watergebonden werf).",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Execution conditions are also set in the applicable permit(s), and under its hindrance-reduction policy the City may always impose conditions not expressly provided in the Code or deviating from it (art. 28, Ghent supplementary provision).",
+            "evidenceIds": [
+              "e4",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "The archived regulation uses 'water-bound site' (watergebonden werf) only in this provision and does not define it, nor does it say to whom, when or in what form the impossibility is shown; that stays unknown.",
+          "For Flie: a planner could see the company's own note of this Ghent proof requirement on a site; no automatic routing, tracking or block is implied.",
+          "LR5 improvement 2026-12-24: split from lk-306e2eb3-3238-4099-8f24-a636c58d4a90, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined three separately amendable rules of art. 28 (higher road network, water transport for large logistic projects, the client's proof for a water-bound site) with different triggers or actors; this record states one of them. The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8",
+        "kind": "prohibition",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 2, second paragraph, first sentence (chapter III): if the holder of the annual authorisation cannot meet the aforementioned terms for any reason, the planned occupation may go ahead only with the competent service's prior consent by e-mail",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de houder van de jaartoelating voormelde termijnen om welke reden dan ook niet kan\nnaleven, kan de geplande inname enkel doorgaan met voorafgaande toestemming per mail van de\nbevoegde dienst."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an annual authorisation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Does not let the planned occupation go ahead without the competent service's prior consent by e-mail.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The holder cannot meet the aforementioned terms, for whatever reason.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The consent must be given before the occupation (voorafgaande toestemming).",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "'The aforementioned terms' (voormelde termijnen) refers to the terms of the first paragraph of art. 66, \u00a7 2, recorded in lk-2f038ede-36d4-4e02-af32-f5804280a7f0 and lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08; which of them a given case concerns was not analysed further.",
+          "LR5 improvement 2026-12-24: split from lk-667bf021-c292-4914-8aaa-ac74f96982d0, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined four separately amendable rules of art. 66, \u00a7 2, first and second paragraphs (planned-use notification, urgent-works registration, prior e-mail consent when the terms cannot be met, report of a portal failure) with different triggers or actors; this record states one of them. The original keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa",
+        "kind": "reference",
+        "title": "Ghent NINF regulation, art. 66, \u00a7 2, fourth paragraph (chapter III): the competent service (IPR) may always refuse the use of the annual authorisation at a given place and/or date because of a conflict with other occupations or other hindrance risks, and ask the holder to remove signalling already placed immediately",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bevoegde dienst (IPR) kan het gebruik van de jaartoelating op een bepaalde plaats en/of datum\nsteeds weigeren wegens conflict met andere innames of andere hinderrisico\u2019s, en de houder van de\njaartoelating verzoeken om reeds geplaatste signalisatie onmiddellijk te verwijderen."
+          }
+        ],
+        "actor": {
+          "text": "The competent service (IPR) of the City of Ghent; the request to remove signalling is addressed to the holder of the annual authorisation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May refuse the use of the annual authorisation at a given place and/or date, and may ask the holder to remove signalling already placed immediately.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The refusal is based on a conflict with other occupations or other hindrance risks, at a given place and/or date.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The IPR may refuse at any time (steeds); removal of signalling already placed is requested immediately (onmiddellijk).",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "Kind reference: the record states a power of the authority; the text says the IPR may request removal and states no separate sanction in this paragraph.",
+          "The no-priority effect of the authorisation (third paragraph) is recorded in lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643.",
+          "LR5 improvement 2026-12-24: split from lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined two separately amendable rules of art. 66, \u00a7 2, third and fourth paragraphs (the no-priority effect of the authorisation and the IPR power to refuse a use and request removal of signalling) with different triggers or actors; this record states one of them. The original keeps its text and history."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record, from the same archived text."
+          }
+        ]
+      },
+      "lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 28 (Ghent supplementary provision): site routes are kept as clean as possible, among other things by covering loads that can cause much dust, in accordance with art. 45 of the royal decree of 1 December 1975",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Werfroutes worden zo proper mogelijk gehouden, o.m. door afdekking van ladingen die veel stofhinder kunnen\ngeven, conform artikel 45 van het KB van 1/12/1975."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verkeer van en naar werven (werftransport), moeten in Gent de volgende principes nageleefd worden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk\nvoorzien zijn in de Code of die hiervan afwijken."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-7ef260ef3c287ae5df51e714",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor\nde uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The client of utility or infrastructure works in Ghent and its contractor; art. 28 states the site-transport principles impersonally.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Keep site routes as clean as possible, among other things by covering loads that can cause much dust.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Execution conditions are also set in the applicable permit(s), and under its hindrance-reduction policy the City may always impose conditions not expressly provided in the Code or deviating from it (art. 28, Ghent supplementary provision).",
+            "evidenceIds": [
+              "e4",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The regulation is in force from 1 April 2021, except chapter III (art. 69).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "The rule refers to art. 45 of the royal decree of 1 December 1975 (road traffic regulation, archived as road-code-1975, which has regional versions of art. 45); that article was not analysed for this record and its content is not stated here. According to the archived consolidated text of the royal decree of 3 June 2024 on the Code of the public road (public-road-code-royal-decree-2024), its art. 84 repeals the royal decree of 1 December 1975, and its art. 86, as amended by art. 58 of the royal decree of 30 June 2026, puts it into force on 1 June 2027; from that date the cross-reference in art. 28 points to a repealed provision. The Ghent rule itself is unchanged; the successor federal or regional load rules were not analysed.",
+          "Art. 28 also states a principle on loading and unloading on the carriageway (sufficient and safe passage for pedestrians and cyclists), which is not part of this record.",
+          "For Flie: a planner could see the company's own note of this Ghent site-transport principle; no automatic routing, tracking or block is implied.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-65b93859-8a85-4a37-b0c0-25dec156da2b, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of arts. 28 and 29 with different triggers and exceptions; this record states one of them. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: added the repeal of the royal decree of 1 December 1975 from 1 June 2027 to the art. 45 limitation, and replaced the copied 'these windows' Flie note (final review claude-w25-rev-a, package lp-fe76d1d47e62209137695a57).",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "createdAt": "2026-12-24T11:58:02Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
