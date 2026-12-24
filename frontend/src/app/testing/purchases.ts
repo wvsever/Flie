@@ -1,4 +1,4 @@
-import type { PurchaseDelivery, PurchaseOrder, PurchaseRequest } from '../api/models';
+import type { OrderInvoice, PurchaseDelivery, PurchaseOrder, PurchaseRequest } from '../api/models';
 
 /** Synthetic purchases for the specs (BC13): ten boards asked and ordered, eight delivered. */
 export const purchaseRequest = (over: Partial<PurchaseRequest> = {}): PurchaseRequest => ({
@@ -72,5 +72,22 @@ export const purchaseOrder = (over: Partial<PurchaseOrder> = {}): PurchaseOrder 
     },
   ],
   deliveries: [],
+  ...over,
+});
+
+/** An invoice for all ten boards, matched to the order and not approved. */
+export const orderInvoice = (over: Partial<OrderInvoice> = {}): OrderInvoice => ({
+  invoiceId: 'i1',
+  orderId: 'o1',
+  kind: 'invoice',
+  number: 'F-1',
+  issuedOn: '2026-12-03',
+  netCents: 12_500,
+  state: 'open',
+  reason: null,
+  approvedByName: null,
+  approvedAt: null,
+  version: 1,
+  lines: [{ orderLine: 1, quantityThousandths: 10_000 }],
   ...over,
 });

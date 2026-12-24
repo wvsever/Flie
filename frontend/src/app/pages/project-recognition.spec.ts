@@ -81,6 +81,7 @@ describe('ProjectRecognition (BC31)', () => {
     contract: PublicContract,
     recognitions: CompanyRecognition[],
     parties: ChainParty[],
+    projects: Project[] = [PROJECT],
   ): Promise<void> {
     fixture.componentRef.setInput('project', PROJECT);
     fixture.componentRef.setInput('contract', contract);
@@ -105,6 +106,7 @@ describe('ProjectRecognition (BC31)', () => {
         },
       ],
     });
+    http.expectOne('/api/v1/projects').flush({ projects });
     await settle(fixture);
   }
 
@@ -130,6 +132,25 @@ describe('ProjectRecognition (BC31)', () => {
     fixture.componentRef.setInput('contract', { ...CONTRACT, category: null });
     await settle(fixture);
     expect(tidy(root())).toContain('Choose the category from the contract documents');
+  });
+
+  it('adds up the active projects against what the class held allows at the same time', async () => {
+    const works = [
+      PROJECT,
+      { ...PROJECT, id: 'p2', contractValueExclVatCents: 230_000_000 },
+      { ...PROJECT, id: 'p3', contractValueExclVatCents: null },
+      { ...PROJECT, id: 'p4', contractValueExclVatCents: 990_000_000, state: 'archived' as const },
+    ];
+    await show({ ...CONTRACT, category: 'D' }, [own('D', 2)], [], works);
+    const line = (): string => tidy(root().querySelector('[data-together]'));
+    expect(line()).toContain('class 2 allows €2,640,000.00 without VAT');
+    expect(line()).toContain('add up to €2,700,000.00 (2 counted)');
+    expect(line()).toContain('without a recorded value: 1.');
+    expect(line()).toContain('That is above the limit.');
+    // No class held, so there is no limit to compare with.
+    fixture.componentRef.setInput('contract', { ...CONTRACT, category: 'S1' });
+    await settle(fixture);
+    expect(root().querySelector('[data-together]')).toBeNull();
   });
 
   it('shows each subcontractor’s recognition, and the level that is too deep', async () => {

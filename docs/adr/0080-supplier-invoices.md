@@ -20,7 +20,7 @@ A contractor receives structured invoices over Peppol. BC34 wants the payment st
 
 Migration `0115_supplier_invoices.sql`, four routes and one lazily loaded page.
 
-Not in this slice: receiving over Peppol, orders and deliveries (BC13), costs per project, which payment paid which document, foreign suppliers, currencies other than the euro, and evidence that an invoice was approved.
+Not in this slice: receiving over Peppol, costs per project, which payment paid which document, foreign suppliers, currencies other than the euro, and evidence that an invoice was approved. Matching to orders and deliveries, with a person's approval, followed the same day ([ADR 0086 amendment](0086-purchases-and-deliveries.md#amendment-the-suppliers-invoice-23-december-2026)).
 
 Not known: whether the company's years for payments suit these records; no specialist has checked it. The legal period for keeping the invoice itself does not depend on Flie.
 

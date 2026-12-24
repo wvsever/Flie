@@ -111,6 +111,21 @@ export class D1ChainStore implements ChainStore {
     return rows.results.map(toParty);
   }
 
+  async listDirect(projectIds: readonly string[]): Promise<ChainParty[]> {
+    if (projectIds.length === 0) return [];
+    // One JSON parameter, so the number of projects never meets D1's bound-parameter limit.
+    const rows = await this.db
+      .prepare(
+        `SELECT p.* FROM project_chain_parties p
+         JOIN project_chain_parties o ON o.id = p.parent_id AND o.own_company = 1
+         WHERE p.project_id IN (SELECT value FROM json_each(?))
+         ORDER BY p.name COLLATE NOCASE, p.id LIMIT 1000`,
+      )
+      .bind(JSON.stringify(projectIds))
+      .all<Row>();
+    return rows.results.map(toParty);
+  }
+
   async get(id: string): Promise<ChainParty | null> {
     const row = await this.db
       .prepare('SELECT * FROM project_chain_parties WHERE id = ?')

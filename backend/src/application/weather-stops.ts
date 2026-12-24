@@ -8,9 +8,11 @@
  *
  * What: the server keeps the stop, its crew and the planned times of that day, and returns each
  * worker's recorded time of the day. The browser works out the hours lost and words the advice.
+ * A whole day not worked (told not to come, could not start) is kept the same way, only while the
+ * company's choice `weatherAbsences` is on; while it is off, none is taken or returned.
  * Flie decides no wage, files nothing and refuses no other work because of a stop.
  */
-import { localDateIn, isLocalDate, type LocalDate } from '../domain/dates';
+import { localDateIn, isLocalDate, startOfLocalDay, type LocalDate } from '../domain/dates';
 import type { TimeRange } from '../domain/planning';
 import { hasPermission } from '../domain/roles';
 import { isDiaryDay } from '../domain/site-diary';
@@ -21,8 +23,10 @@ import {
   plannedAt,
   readNewStop,
   STOPS_PER_SITE_DAY,
+  type StopKind,
   type StopWeather,
 } from '../domain/weather-stops';
+import type { CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
 import { fail, ok, type Result } from './result';
@@ -36,6 +40,7 @@ export interface WeatherStopDeps extends TimeDeps {
   readonly weatherStops: WeatherStopStore;
   readonly planning: Pick<PlanningStore, 'latestRevisions'>;
   readonly siteDiary: Pick<SiteDiaryStore, 'people'>;
+  readonly choices: Pick<CompanyChoicesStore, 'get'>;
 }
 
 /** A stretch of recorded time on the stop's day; `here` is false for time at another site. */
@@ -59,6 +64,7 @@ export interface WeatherStopJson {
   readonly worksiteId: string;
   readonly siteLabel: string;
   readonly date: LocalDate;
+  readonly kind: StopKind;
   readonly weather: StopWeather;
   readonly stoppedAt: string;
   readonly resumedAt: string | null;
@@ -87,6 +93,8 @@ export interface SiteStops {
   readonly stops: readonly WeatherStopJson[];
   /** Whether the caller may still record or change a stop of this day. */
   readonly canWrite: boolean;
+  /** Whether the company also records whole days not worked because of the weather. */
+  readonly absences: boolean;
 }
 
 export interface StopOutcome {
@@ -97,6 +105,9 @@ export interface StopOutcome {
 
 /** The most days one list of stops covers: a month. */
 export const STOP_LIST_DAYS = 31;
+
+const absencesOn = async (deps: Pick<WeatherStopDeps, 'choices'>): Promise<boolean> =>
+  (await deps.choices.get())?.weatherAbsences ?? false;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type Body = Readonly<Record<string, unknown>>;
@@ -193,6 +204,7 @@ const stopJson = (stop: WeatherStop, time: TimeByDay, everywhere: boolean): Weat
   worksiteId: stop.worksiteId,
   siteLabel: stop.siteLabel,
   date: stop.date,
+  kind: stop.kind,
   weather: stop.weather,
   stoppedAt: stop.stoppedAt,
   resumedAt: stop.resumedAt,
@@ -233,11 +245,12 @@ export async function readSiteStops(
   const scope = await stopScope(deps, actor, worksiteId, date);
   if (!scope.ok) return scope;
   const day = scope.value.date;
-  const [stops, plan, assigned, time] = await Promise.all([
+  const [stops, plan, assigned, time, absences] = await Promise.all([
     deps.weatherStops.between(day, day, worksiteId),
     planOf(deps, worksiteId, day),
     deps.store.listAssignmentsOn(day),
     timeByDay(deps, day, day),
+    absencesOn(deps),
   ]);
   const ids = new Set([
     ...plan.keys(),
@@ -258,8 +271,11 @@ export async function readSiteStops(
       .sort(
         (a, b) => a.workerName.localeCompare(b.workerName) || a.workerId.localeCompare(b.workerId),
       ),
-    stops: stops.map((stop) => stopJson(stop, time, scope.value.admin)),
+    stops: stops
+      .filter((stop) => absences || stop.kind === 'stopped')
+      .map((stop) => stopJson(stop, time, scope.value.admin)),
     canWrite: scope.value.siteActive && isStopDay(day, scope.value.today),
+    absences,
   });
 }
 
@@ -296,14 +312,24 @@ export async function recordStop(
     return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
   const now = Date.parse(deps.clock.now());
   const timeZone = await deps.companyTimeZone();
-  const read = readNewStop(body, date, now, (iso) => localDateIn(new Date(iso), timeZone));
+  const read = readNewStop(
+    body,
+    date,
+    now,
+    (iso) => localDateIn(new Date(iso), timeZone),
+    startOfLocalDay(date, timeZone),
+  );
   if (!read.ok) return fail({ kind: 'invalid', ...read.refusal });
   const fields = read.value;
+  const wholeDay = fields.kind !== 'stopped';
+  if (wholeDay && !(await absencesOn(deps)))
+    return fail({ kind: 'conflict', reason: 'choice-off' });
 
   const same = (stop: WeatherStop): boolean =>
     stop.recordedBy === recorder.userId &&
     stop.worksiteId === worksiteId &&
     stop.date === date &&
+    stop.kind === fields.kind &&
     stop.stoppedAt === fields.stoppedAt &&
     stop.weather === fields.weather;
   const existing = await deps.weatherStops.get(id);
@@ -328,8 +354,9 @@ export async function recordStop(
   ]);
   let crew = fields.workerIds;
   if (crew === null) {
-    const time = await timeByDay(deps, date, date);
-    crew = [...new Set([...plan.keys(), ...workersAt(time, worksiteId)])].sort();
+    // Someone with time at the site did start, so a whole day not worked takes the plan only.
+    const there = wholeDay ? [] : workersAt(await timeByDay(deps, date, date), worksiteId);
+    crew = [...new Set([...plan.keys(), ...there])].sort();
     if (crew.length === 0) return fail({ kind: 'invalid', field: 'workerIds', reason: 'required' });
   } else if (crew.some((workerId) => !known.has(workerId))) {
     const time = await timeByDay(deps, date, date);
@@ -347,6 +374,7 @@ export async function recordStop(
     id,
     worksiteId,
     date,
+    kind: fields.kind,
     weather: fields.weather,
     stoppedAt: fields.stoppedAt,
     keptAvailable: fields.keptAvailable,
@@ -381,6 +409,7 @@ export async function actOnStop(
     return fail({ kind: 'forbidden' });
   const stop = UUID.test(stopId) ? await deps.weatherStops.get(stopId) : null;
   if (stop === null) return fail({ kind: 'not-found' });
+  const wholeDay = stop.kind !== 'stopped';
   const scope = await stopScope(deps, actor, stop.worksiteId, stop.date);
   if (!scope.ok) return scope;
   const { admin } = scope.value;
@@ -401,7 +430,11 @@ export async function actOnStop(
   if (!isStopDay(stop.date, scope.value.today))
     return fail({ kind: 'invalid', field: 'date', reason: 'diary-window' });
   if (version !== stop.version) return fail({ kind: 'conflict', reason: 'stale-version' });
-  if (stop.withdrawn) return fail({ kind: 'conflict', reason: 'invalid-transition' });
+  if (wholeDay && !(await absencesOn(deps)))
+    return fail({ kind: 'conflict', reason: 'choice-off' });
+  // A whole day not worked has no resumption; recorded wrongly, it is withdrawn.
+  if (stop.withdrawn || (wholeDay && body['action'] !== 'withdraw'))
+    return fail({ kind: 'conflict', reason: 'invalid-transition' });
   const now = Date.parse(deps.clock.now());
   const timeZone = await deps.companyTimeZone();
   const applied = applyStopAction(stop, body, now, (iso) => localDateIn(new Date(iso), timeZone));
@@ -423,15 +456,19 @@ export async function actOnStop(
 }
 
 /**
- * The stops of the days `from` to `to` at every site, withdrawn ones left out, with each
- * worker's recorded time. Time is read only when there is a stop. For the payroll week too.
+ * The records of the days `from` to `to` at every site, withdrawn ones left out, with each
+ * worker's recorded time. Time is read only when there is one. The payroll week takes `stopped`
+ * only: the file's weather kind is for a day that started (ADR 0091).
  */
 export async function stopsWithTime(
   deps: WeatherStopDeps,
   from: LocalDate,
   to: LocalDate,
+  wholeDays = false,
 ): Promise<WeatherStopJson[]> {
-  const stops = (await deps.weatherStops.between(from, to)).filter((stop) => !stop.withdrawn);
+  const stops = (await deps.weatherStops.between(from, to)).filter(
+    (stop) => !stop.withdrawn && (wholeDays || stop.kind === 'stopped'),
+  );
   const first = stops[0];
   const last = stops[stops.length - 1];
   if (first === undefined || last === undefined) return [];
@@ -451,5 +488,5 @@ export async function listStops(
   if (!isLocalDate(from)) return fail({ kind: 'invalid', field: 'from', reason: 'date' });
   if (!isLocalDate(to) || to < from || to >= addDays(from, STOP_LIST_DAYS))
     return fail({ kind: 'invalid', field: 'to', reason: 'range' });
-  return ok(await stopsWithTime(deps, from, to));
+  return ok(await stopsWithTime(deps, from, to, await absencesOn(deps)));
 }
