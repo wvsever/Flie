@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8d7678d81c174d5b6b358a3c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+  "startedAt": "2026-12-24T11:14:24Z",
+  "completedAt": "2026-12-24T11:18:31Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "sourceSha256": "2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be",
+    "lk-9416b8b4-ea67-4093-b390-e3681d0cf08c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be",
+      "inputSha256": "937534a4d66373ae7dc94b49766171f123e52822132d844933339e53cc612fb4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 6.5.5.2, § 1 ties the certificate and the green/orange/red plate to the control of art. 6.5.5.1, and art. 6.5.5.1, § 1 (version from 1 January 2025) imposes that periodic control only on installations with underground tanks; the record does not say so, so a reader could take the orange-plate regime to apply to above-ground private tanks as well.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add to condition 1 that the periodic control of art. 6.5.5.1, § 1 concerns storage installations with underground tanks, and leave open whether plates issued to above-ground tanks under the pre-2025 regime still run.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a783767d004529cb8cfae335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f774c254dc9bd083620d9643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1b8263da9b39dd08ffdd0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48ead7d927e1c88ddc1ddafc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf0de7125a59d718274109e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f37022dfce21877f1d50eaf6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4 red plate after an orange period, consistent with the exception text"
+        },
+        {
+          "passageId": "p-bd4ee306f6371a70a33b263d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16b379fdfbeda21d91791e40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78498d83e9de3a3fd789bb48",
+          "outcome": "CONTEXT_ONLY",
+          "note": "underground-only scope of the control that triggers the plate"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d86e3ec80f050ff0c60047ea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "12-10 consolidation, same version"
+        },
+        {
+          "passageId": "p-c8430a7dae0c8ac146b799bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78d4ece84ee513e464b845b5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "12-10 consolidation, § 3 identical"
+        },
+        {
+          "passageId": "p-1efc1dbcdc1e31c2448a190a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d33015d5fba66adff4d74f8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "13 December 2026 consolidation, art. 6.5.1.1 unchanged"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation and of the amending decree of 6 September 2024 (only the archived Codex Vlaanderen texts were read)",
+        "Amendments to VLAREM II chapter 6.5 after the archived 13 December 2026 consolidation"
+      ],
+      "attestation": {
+        "propositionSha256": "937534a4d66373ae7dc94b49766171f123e52822132d844933339e53cc612fb4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 6.5 is in force in Flanders from 1 January 2025 and governs private heating-oil tanks that Belgian heating and renovation contractors install, repair or work around; the duty-holders are the operator and the recognised technician or expert.",
+        "blind": true
+      },
+      "notes": "Quotations match art. 6.5.5.2, §§ 1 and 3 and art. 6.5.1.1 in flemish-vlarem-ii-1995 and in the archived 13 December 2026 consolidation (text and table of contents, versions 01/01/2025 - ...). Checked the amending decree of 6 September 2024 (arts. 61, 62 repealing old 6.5.5.3, 72 entry into force 1 January 2025): no transitional rule for orange plates. Also read arts. 6.5.1.5, 6.5.5.4 and 6.5.7.1-6.5.7.2 in the 13 December 2026 consolidation. One rule (the § 3 regime with its own derogation); no ACTIVE duplicate found in propositions/ (lk-cba02c0f is SPLIT; lk-0a39ecb5 covers the red/missing-plate filling ban, a different rule). No DEPENDS_ON or EXCEPTION_TO edges."
+    },
+    {
+      "propositionId": "lk-9416b8b4-ea67-4093-b390-e3681d0cf08c",
+      "inputSha256": "478d54f4de3497ec79d9be1aaf594abfba7d9855604b1f1111819807c4b714c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9133059840163eac5e6d5a88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78498d83e9de3a3fd789bb48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.5.7.2 only; annex 5.17.2 text in the same passage not used"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48ead7d927e1c88ddc1ddafc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a415c60624b0f3d74a573ed0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.5.7.1 existing tanks does not touch periodicity"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f774c254dc9bd083620d9643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd7f8653e56bd91ff1fc778b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1965ff0fa69bb07a1f544837",
+          "outcome": "CONTEXT_ONLY",
+          "note": "12-10 consolidation, § 1 identical"
+        },
+        {
+          "passageId": "p-40c226b3e6cc5d2b2d905a70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d7718e818d3f64fa890b685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d2ada636db580da099ce914",
+          "outcome": "CONTEXT_ONLY",
+          "note": "13 December 2026 consolidation, § 1 identical"
+        },
+        {
+          "passageId": "p-5abee8071a13501d75d33af8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation and of the amending decree of 6 September 2024 (only the archived Codex Vlaanderen texts were read)",
+        "Amendments to VLAREM II chapter 6.5 after the archived 13 December 2026 consolidation"
+      ],
+      "attestation": {
+        "propositionSha256": "478d54f4de3497ec79d9be1aaf594abfba7d9855604b1f1111819807c4b714c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 6.5 is in force in Flanders from 1 January 2025 and governs private heating-oil tanks that Belgian heating and renovation contractors install or maintain; the control is carried out by a recognised technician or expert.",
+        "blind": true
+      },
+      "notes": "Quotations match art. 6.5.5.1, § 1 and art. 6.5.7.2 in flemish-vlarem-ii-1995, the 10 and 13 December 2026 consolidations and arts. 60, 67 and 72 of the amending decree of 6 September 2024. The record correctly leaves the duty-holder unnamed (passive wording) and does not compute an anchor for later controls. Overlap: lk-2d3cfaa0 (ACTIVE) states art. 6.5.7.2 as its own rule; here it is only the exception to the five-yearly rule, so not a true duplicate; an EXCEPTION_TO edge from lk-2d3cfaa0 to this record could be added in a later change of that record. No DEPENDS_ON or EXCEPTION_TO edges."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.7
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
