@@ -1,0 +1,763 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-30a8f1840a47677b433ab040",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T04:03:09Z",
+  "completedAt": "2026-12-24T04:08:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "pipelines-act-1965",
+      "sourceSha256": "b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8"
+    },
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    }
+  ],
+  "assigned": [
+    "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+    "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+    "lk-414514ef-d478-4eef-a966-7e743739c36b",
+    "lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31",
+    "lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281",
+    "lk-aa0e49a5-3bda-4bc5-b708-c844a6b02ed4",
+    "lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474",
+    "lk-df80d045-18eb-4208-b816-cbbd10fe8a13",
+    "lk-e8a45c5b-e92e-4329-9570-c2836e548b95",
+    "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+      "inputSha256": "2163a6109307672767454ea90965d58fb56eea28b27699371b90f07d48aacf0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 4, third paragraph, also says the transporters inform the contractor of the general and specific safety measures to be observed; the action does not mention that the contractor receives and must take account of them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the transporters communicate general and specific safety measures, which the contractor takes into account when agreeing the extra measures."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 21 September 1988 (pipelines-works-royal-decree-1988), French/German texts and authentic Gazette text not read"
+      ],
+      "attestation": {
+        "propositionSha256": "2163a6109307672767454ea90965d58fb56eea28b27699371b90f07d48aacf0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4 binds any contractor (art. 1, 4°) carrying out works within art. 1, 1° near a permitted transport installation where chapter III does not apply, which covers ordinary excavation and earthworks by construction companies.",
+        "blind": true
+      },
+      "notes": "Checked against the full archived Justel text: arts. 1, 2, 3, 4, 5, 5/1, 6-6/4, 7, 8 and the amendment list (last amending KB 22-04-2019, in force 01-07-2019). Art. 4 quotations, scope (art. 2), definitions and the art. 5/1 exclusion are correct. Art. 5 (waiting for information, trial trenches) is a separate record (lk-608832f4), so the split is consistent."
+    },
+    {
+      "propositionId": "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+      "inputSha256": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record packs two actors and two triggers: the client or designer duties at design stage (art. 6/2, § 1: central-point check, immediate notice, consultation, passing information to the contractor) and the contractor duties before and during execution (§ 2 notice and telephone confirmation; § 3 waiting for information, trial trenches, findings document, marking). These are independently amendable requirements; for chapter II the same content is split into arts. 3 (lk-e2500539), 4 (lk-09c76cb5) and 5 (lk-608832f4).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) art. 6/2, § 1 client/designer duties; (b) art. 6/2, § 2 contractor notice, transporter consultation and telephone confirmation; (c) art. 6/2, § 3 protected-zone preconditions, trial trenches, findings document and marking duty. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "§ 3 also requires the contractor to take all protection and conservation measures before working and makes it responsible for maintaining the marking of the route as fixed in the findings document; where the transporter does not come on site it sends its assessment in writing. These are omitted, and § 1 last paragraph (client passes information and measures to the contractor) is not stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add these elements in the successors."
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing entry reads the § 2 consultation as invitation of the contractor only; § 1 has a parallel invitation of the client or designer within fifteen working days of the design-stage notice, and both paragraphs allow a later agreed date and a different rule where the utility operator is bound by a binding deadline.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State each consultation period in its own successor with the agreed-later-date and binding-deadline wording."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42fe6b048470d71868897e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 21 September 1988 (pipelines-works-royal-decree-1988), French/German texts and authentic Gazette text not read",
+        "List of operators recognised by the federal energy minister (art. 6): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III applies where the client is a transporter or recognised utility operator; contractors working for such clients are construction companies.",
+        "blind": true
+      },
+      "notes": "Quotations verified against the archived text of arts. 1, 6, 6/1, 6/2 and 6/3; content is accurate but compound."
+    },
+    {
+      "propositionId": "lk-414514ef-d478-4eef-a966-7e743739c36b",
+      "inputSha256": "258a2c98cc57273635259a4cf80fa7a1df9711fcb895304149f3676d4cec0a89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 6/3, § 1 also requires the contractor to have taken all protection and conservation measures before working, makes it responsible for maintaining the route marking fixed in the findings document, and provides that a transporter not coming on site sends a written assessment; these are not in the action.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the protection-measures condition, the marking duty and the written assessment where the transporter does not attend."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42fe6b048470d71868897e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd03c10ae62bc1d5673e42f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 21 September 1988 (pipelines-works-royal-decree-1988), French/German texts and authentic Gazette text not read"
+      ],
+      "attestation": {
+        "propositionSha256": "258a2c98cc57273635259a4cf80fa7a1df9711fcb895304149f3676d4cec0a89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds contractors carrying out small planned works (connections, maintenance, small excavations) with machinery for transporters or recognised utility operators near permitted transport installations.",
+        "blind": true
+      },
+      "notes": "Quotations and the art. 1, 9° and 11° definitions verified against the archived text; the limitation correctly bounds the odd cross-reference to paragraph 2 (manual works, lk-80ae8983). One actor and one trigger; the notice and the protected-zone preconditions are one sequential procedure in a single paragraph."
+    },
+    {
+      "propositionId": "lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31",
+      "inputSha256": "a53f0e0e8d41e246b292deee471b91fcdb4b6698684b7ce67ab6a3de3a7398a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The purchase request of art. 12, first and second paragraphs (owner asks the minister that the easement holder buy the occupied land, art. 14 applies failing agreement) is an independent right, not a condition of the relocation request and notice.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the limitations or to its own record."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Ondoordringbare muur\" and \"ondoordringbare omheining\" are defined in art. 1, 72° and 73°: fences of meadows, fields or woods are never impenetrable fences. The actor text also adds \"their contractor\", whereas the text gives the right to the owner or the person entitled to build or enclose, and the limitation itself says a contractor's role was not established.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 1, 72°-73° definitions and drop \"or their contractor\" from the actor text.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8a999ae06461bc0ec502cde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3a03e43e7e0f39852745745",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-501d06a2775a9bbc231b24fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree setting the purchase-request period of art. 12, first paragraph: not identified in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "a53f0e0e8d41e246b292deee471b91fcdb4b6698684b7ce67ab6a3de3a7398a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns owners or persons entitled to build on private land crossed by a permitted gas transport pipeline; a construction project on such land triggers the six-month notice.",
+        "blind": true
+      },
+      "notes": "Art. 12 (replaced by act of 8 May 2014, art. 26, in force 1 March 2017) verified in the archived Justel text updated to 20 July 2026; no future version is listed for arts. 11 or 12."
+    },
+    {
+      "propositionId": "lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281",
+      "inputSha256": "9090ccc808ff18208fee41bb991ab65c014954b16d177a591f255e27e23ab815",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title also states the permit holder's general right to work on the public domain (first paragraph), which is a different rule from the relocation and cost allocation of the third paragraph that the action states; the King's right (second paragraph) is rightly kept as context.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Shorten the title to the third paragraph and keep the first paragraph as context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-819c7dab541423cbc8eb333a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc91632bf9e2dcbf906b81a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a992b53d90a8d0e00b9176",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 8 May 2014 text of the uncommenced art. 9 paragraphs: not shown in the consolidated copy"
+      ],
+      "attestation": {
+        "propositionSha256": "9090ccc808ff18208fee41bb991ab65c014954b16d177a591f255e27e23ab815",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when the State, a province or a municipality has a gas transport installation on its public domain moved, for example for road works; a construction company is affected only as the authority's contractor, as the record says.",
+        "blind": true
+      },
+      "notes": "Art. 9 verified in the archived text: only the first three paragraphs are in force; the 2014 insertions (act of 8 May 2014, art. 23) have an undetermined entry into force and paragraphs 8-11 were partly annulled by Constitutional Court judgment 08/2016 for regional public domain. Definitions in art. 1, 47°-49° read."
+    },
+    {
+      "propositionId": "lk-aa0e49a5-3bda-4bc5-b708-c844a6b02ed4",
+      "inputSha256": "e27a212911fd6d0f17788f3935086d37dead74bad9ab306fb6cad9c8c7150151",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins five independently amendable provisions with different actors and consequences: the King's delegation for works near pipelines (art. 16, first paragraph, 8°), the permit holder's duty of means (art. 17/1, § 2), the King's power to attach criminal penalties to designated decree provisions (art. 20/1, § 2), the administrative fine (art. 17/2, § 1, 2°) and the criminal penalty (art. 19).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into a reference record for art. 16, first paragraph, 8° (legal basis of the 1988 decree), a sanction record for art. 17/2, § 1, 2° (administrative fine, cumulation cap of four times the maximum, civil liability of undertakings), and a sanction record for art. 19 (criminal penalty, recidivism, arts. 523 and 525 for intentional damage); keep art. 17/1 and art. 20/1, § 2 as context or their own records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/2",
+          "explanation": "Art. 19 (eight days to one month, fine €2.48 to €2,478.94) and the art. 20/1, § 2 cap (six months, €495.79) are special-law penalties without a penalty level. From 1 September 2026 Criminal Code Book I, art. 78, § 1, reads a maximum of eight days to twelve months imprisonment or a fine above €25 as a level 1 penalty and multiplies the fine amounts of the special law by 8 (facts before that date: surcharge decimes of the Act of 5 March 1952). The record states the nominal amounts as the penalty and says the multiplier was \"not established\", although the instruments settle it (open question 49: ×8; the ×10 reading is parliamentary, not law).",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the art. 19 amounts as nominal and add: for facts from 1 September 2026 read under Criminal Code art. 78, § 1 as a level 1 penalty with fine €19.84 to €19,831.52 (×8); earlier facts with the surcharge decimes then applicable. Same for the art. 20/1, § 2 cap (×8: €3,966.32).",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "explanation": "Art. 19 also doubles the fine and raises imprisonment to fifteen days to three years on recidivism, and its third paragraph applies arts. 523 and 525 of the Criminal Code to intentional damage of any gas transport installation; art. 17/2 caps cumulated administrative fines at four times the maximum and makes undertakings civilly liable. These are omitted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add them in the sanction successors."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12e29a511cc5fc53a9f5da48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21ff3b2bb7fa13d8b42af425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d97d61ab7b28f7dd6632fde3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10ffbbab1c1f6c49001eecea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5ffa2b7f18fd23bd3d7e4b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f9ca5aeefd788a3ff215383",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c77c30827c443fddf28b42cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7609c7d50a594ee00b7c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8614dc5b71d595161424522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfa2db442a03726a42c2d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a10ca2bb29e9230b5493b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23be97f8ecf0ecb2ea793b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfbde299ea804137a1d591a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e56931c129aa21cdc0b316e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60d3ca0162820a8fb22442f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba6a0cbb4b4516e1cb61d956",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Criminal Code Book I art. 78 (criminal-code-book-1-introduction-act-2024-02-29): level conversion and ×8 fine multiplier from 1 September 2026"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree designating competent officials under art. 17/2, § 2 and any decree under art. 20/1, § 2: not archived",
+        "Criminal Code Book II replacement of old arts. 523 and 525 referred to in art. 19: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "e27a212911fd6d0f17788f3935086d37dead74bad9ab306fb6cad9c8c7150151",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The sanctions and delegation reach contractors who breach the 1988 decree near transport pipelines.",
+        "blind": true
+      },
+      "notes": "Read arts. 2, 16 (both versions), 17/1, 17/2, 18, 19, 20, 20/1 (entry-into-force note: § 2 in force 24 October 2000) and Criminal Code Book I art. 78 (in force 1 September 2026)."
+    },
+    {
+      "propositionId": "lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474",
+      "inputSha256": "0219e9140bee64befd6edaaba2825f237c7325d64c4e46c8d52f0f3c4be61c53",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Section IV.h is packed into one obligation with different actors and triggers: the owner's registered-letter removal request and the GRD's check, the GRD-only removal rule, the GRD's unilateral removal right for safety, fraud or one year of non-use, and the cost allocation (owner versus URD). The cost allocation is itself internally inconsistent in the text (removal at URD request charged to the owner, disconnection and restoration at URD request charged to the URD; unilateral removal \"aux frais de l'URD\"), which the limitation notes but which is mixed into one rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) owner removal request by registered letter and GRD-only removal; (b) GRD unilateral removal or disconnection right after warning the owner; (c) removal cost allocation with the textual inconsistency kept as UNKNOWN.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents operator connection conditions (a CWaPE-approved DSO regulation subordinate to the R.T. Gaz, binding by contract) without marking them as not law; only the limitations say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the title as an operator connection condition, not law, as done for the ORES G-02/G-04 records.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2659f5d527a56564ad27c875",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98082d1ca5e5346e73a17eb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1477f30d22ccc14c50cab5a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a744600f7d05cd998042faa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation R.T. Gaz (AGW 12 July 2007, walloon-gas-distribution-technical-regulation-2007): archived but not read for this review",
+        "Current ORES connection regulation version on the ORES website: not archived; in-force status of the 2014 text unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "0219e9140bee64befd6edaaba2825f237c7325d64c4e46c8d52f0f3c4be61c53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to demolition projects in the ORES Walloon area, where the owner (client) must have the connection removed by the GRD; the contractor acts for the owner.",
+        "blind": false
+      },
+      "notes": "Verified against the Poppler extraction of the archived PDF, sections I, II and IV.a-IV.i. Attested non-blind because the record was listed in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-df80d045-18eb-4208-b816-cbbd10fe8a13",
+      "inputSha256": "a9cf4315d6a9679f8648cf6458e8d327b18e6c16778664b0e2ddde43c70511b1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins four sections and several independent rules: ownership of the connection (IV.a), GRD-only maintenance and works (IV.b), the owner's duty to keep the connection usable and accessible (IV.b), GRD-only manoeuvres and outside valves with a URD valve exception and cost rule (IV.d), and the ban on moving GRD equipment (IV.b, IV.f). Different actors (anyone other than the GRD; the URD or owner) and different consequences.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) GRD-only works on and maintenance of its part of the connection, with ownership as condition; (b) GRD-only manoeuvres with the URD downstream-valve exception and the manoeuvre cost rule; (c) URD/owner prohibition on moving or repositioning the connection or meter and duty to keep it usable and accessible.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents operator connection conditions (a CWaPE-approved DSO regulation subordinate to the R.T. Gaz, binding by contract) without marking them as not law; only the limitations say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the title as an operator connection condition, not law, as done for the ORES G-02/G-04 records.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3a578d47db1e14c5b70071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13cc891a98fd29f5359b73ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-388df628274d6eee5a393b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-949e43d6201a99e054e98adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a32d53d3926363ec8b9cebb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdeeb8fae935f7906e796052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2659f5d527a56564ad27c875",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation R.T. Gaz (AGW 12 July 2007, walloon-gas-distribution-technical-regulation-2007): archived but not read for this review",
+        "Current ORES connection regulation version on the ORES website: not archived; in-force status of the 2014 text unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "a9cf4315d6a9679f8648cf6458e8d327b18e6c16778664b0e2ddde43c70511b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to renovation or groundworks near ORES gas connections in Wallonia, where only the GRD or its mandated contractor may work on the connection.",
+        "blind": true
+      },
+      "notes": "Verified against sections IV.a, IV.b, IV.d and IV.f of the archived PDF; quotations accurate."
+    },
+    {
+      "propositionId": "lk-e8a45c5b-e92e-4329-9570-c2836e548b95",
+      "inputSha256": "c98ae93a5803c9dbe3b1d01e4bddf8de421aecce0e56ca083789283f8af15805",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins at least six duties with different triggers: prior consultation of the GRD for works near the connection (IV.e, IV.f), communication of the URD's safety prescriptions before works or tests on its installations (IV.e), informing third parties on works or transfer of real rights (IV.e, IV.f), taking precautions and requesting removal before demolition (IV.f), immediate reporting of damage or non-conformity (IV.f) and reporting to the insurer after a loss (IV.f).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) prior consultation of the GRD for works near the connection; (b) removal request before demolition at the owner's cost (consider linking with the IV.h successor); (c) immediate damage reporting to the GRD, with the liability consequence of late notice; keep the third-party information, safety-prescription and insurer duties as separate records or context.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "IV.f adds that without timely notification of damage the GRD's liability cannot be engaged; this consequence is omitted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add it to the damage-reporting successor."
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents operator connection conditions (a CWaPE-approved DSO regulation subordinate to the R.T. Gaz, binding by contract) without marking them as not law; only the limitations say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the title as an operator connection condition, not law, as done for the ORES G-02/G-04 records.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-949e43d6201a99e054e98adb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a32d53d3926363ec8b9cebb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdeeb8fae935f7906e796052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2659f5d527a56564ad27c875",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98082d1ca5e5346e73a17eb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1477f30d22ccc14c50cab5a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation R.T. Gaz (AGW 12 July 2007, walloon-gas-distribution-technical-regulation-2007): archived but not read for this review",
+        "Current ORES connection regulation version on the ORES website: not archived; in-force status of the 2014 text unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "c98ae93a5803c9dbe3b1d01e4bddf8de421aecce0e56ca083789283f8af15805",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to excavation and demolition near ORES gas connections in Wallonia; duties fall on the URD or owner and the contractor acts for them.",
+        "blind": true
+      },
+      "notes": "Verified against sections IV.e and IV.f of the archived PDF; quotations accurate."
+    },
+    {
+      "propositionId": "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0",
+      "inputSha256": "504cd3bb83c6212eae05a1e76c198e07d47a096a5fd44223213ad8a031add24f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 19, third paragraph, of the Act applies arts. 523 and 525 of the (old) Criminal Code to intentional damage or destruction of any gas transport installation, which is the sanction most directly attached to this prohibition; it is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to art. 19, third paragraph, in the limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8a992b53d90a8d0e00b9176",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a999ae06461bc0ec502cde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3a03e43e7e0f39852745745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6c2b17e6745f9a833369df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbd1e477b77cb159f0f21bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7a45e71836b8e18e62d674b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "504cd3bb83c6212eae05a1e76c198e07d47a096a5fd44223213ad8a031add24f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any construction company working on land or public domain occupied by a permitted gas transport installation must not do anything that may damage it or its operation.",
+        "blind": true
+      },
+      "notes": "Art. 11 (first sentence replaced by act of 8 May 2014, art. 25, in force 1 March 2017; second and third paragraphs repealed) and art. 2 scope verified in the archived text; no future version of art. 11."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ]
+}
