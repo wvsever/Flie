@@ -1,0 +1,60 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:33:20Z",
+  "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "requestCommit": "c3a9938f1fd084470d9d1281b3ab09cc899502f8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 30320229,
+   "processPeakRssBytes": 1410678784,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 30320349,
+   "waitedChildCpuNanoseconds": 16163000,
+   "waitedChildPeakRssBytes": 1410678784
+  },
+  "runAttempt": "1",
+  "runId": "51615161066",
+  "startedAt": "2026-12-24T15:33:20Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 790,
+   "path": "responses/fr-f525509c-d946-4edf-8e7e-1f773d4ba99f/plan.json",
+   "sha256": "42940c7ab7c678dc5c5886cb823d1227bb095545a4d9c3a633fcdcbb64a610ec"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-f525509c-d946-4edf-8e7e-1f773d4ba99f",
+ "requestSha256": "ca05e0350e97ff079345cd04d50fadedbb721ffcfc87ceb9b8ed7aef17e8fade",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 0,
+   "NO_EDIT": 0,
+   "RECHECK": 1,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "214e912ebafe6235ce594309d41cdea2b65af68ff5571077dd1c011920d47170",
+    "id": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "pinnedDigest": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+    "readinessReasons": [],
+    "reason": "missing or changed package revision",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-1e6125d07c3a38d8cfb84f4f-FINAL_REVIEW-claude-20261224-lr7-dates-101.json"
+     }
+    ],
+    "route": "RECHECK"
+   }
+  ],
+  "packages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
