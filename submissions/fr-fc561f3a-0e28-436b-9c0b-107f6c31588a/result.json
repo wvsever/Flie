@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-026feb23c6f33ce797716066",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "startedAt": "2026-12-24T08:27:57Z",
+  "completedAt": "2026-12-24T08:27:57Z",
+  "assigned": [
+    "lk-04d6f150-79c4-439e-beda-f3322143847b",
+    "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+    "lk-14fad8d6-f6b0-425d-8d98-6d385ca05ab1",
+    "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+    "lk-3c073326-274c-41a4-b7e3-217331ef2a2a",
+    "lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba",
+    "lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a",
+    "lk-62e29324-da47-4caf-824c-dee7f27924b9",
+    "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+    "lk-98628534-b3b9-40be-a772-20a71cb5b72d",
+    "lk-9c245777-4bd8-40a0-b16b-6098eb3df50e",
+    "lk-a0e51658-3309-4c6d-b596-b84d52da1b3d",
+    "lk-ab73aeef-314d-4919-ba48-1c6ebc06a9f1",
+    "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
+    "lk-b1ae1a11-ff4a-4c4d-8955-33a9bba2dea8",
+    "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+    "lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88",
+    "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+    "lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5",
+    "lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a",
+    "lk-c3dc6a5e-5961-48aa-a30c-6aa198fe2426",
+    "lk-cdf16042-0bae-485c-9609-f7a238c273ed",
+    "lk-d8a8fb64-b07e-462c-8db5-cf4247636ed1",
+    "lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89",
+    "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04d6f150-79c4-439e-beda-f3322143847b",
+      "inputSha256": "17827507e0ed62dec1aded5ae918174a644be7bfcecda7dee04240180e27c58d",
+      "outputSha256": "97102b233df049ec4b8ad10363520e83ea52b252e100bc154eacfd883abe1c73",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and action presented the 2007 wording, amended in 2013 and 2026, as a current instruction to pay to a postal account.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title and action are marked as the original wording until 31 August 2013, the lifecycle is HISTORICAL and limitations that called the later text unverified are corrected. The reference to the current record stays in the limitations, not in the title.",
+          "resolutionEvidence": [
+            "p-043dc82d3e2cb88de31fdf2c",
+            "p-c965d1374b1549b8d5246d64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The known start and end dates of the wording were missing from the structured dates.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "legalValidity gives 1 January 2008 and, exclusive, 1 September 2013, with a note on the postal account, which ended on 15 December 2025.",
+          "resolutionEvidence": [
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-043dc82d3e2cb88de31fdf2c",
+            "p-c965d1374b1549b8d5246d64"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+      "inputSha256": "29a06fd80e6b3e61ba2d95058673945aa944569cf074dc9f7deb329b81041af8",
+      "outputSha256": "0494102d39b553cc9ac789733b7998d7d296d416cf27356afaf355d646c5c5bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The entry listed several codes per rank without saying that rights opened from 1 July 2026 have only one code for the 2nd to 5th worker.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The single codes with G1 and 12 quarters are added, with a quote per rank.",
+          "resolutionEvidence": [
+            "p-cc9a65f625a39ac31de4d5a7",
+            "p-0554004cb249ebe2ca916014"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation said arts. 336 and 342 of the Programme Act (I) are not archived; the Act and the royal decree of 16 May 2003 are.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names both consolidations and keeps only the transitional rules as not found.",
+          "resolutionEvidence": [
+            "p-dadb3e8409468677178e2c0b",
+            "p-200fefb1ebc12c6d3d9d39a0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The entry named the 20 quarters without the maximum of 12 for rights opened from 1 July 2026 (remark on the sibling record).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The maximum of 12 quarters and the required number of workers are added from the RSZ text and the royal decree.",
+          "resolutionEvidence": [
+            "p-9841dcaecd625a5d18945c4a",
+            "p-200fefb1ebc12c6d3d9d39a0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc9a65f625a39ac31de4d5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0554004cb249ebe2ca916014",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dadb3e8409468677178e2c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-14fad8d6-f6b0-425d-8d98-6d385ca05ab1",
+      "inputSha256": "c17a0bda6358904bb40c85a5421654ce694f60a0167a2f524ecd53174f729cb9",
+      "outputSha256": "2284b3401b45bb4e5a80b74e2b88e2087f77565c3389dc5594647db9362d8bac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "A repealed article was presented in the title and action as an existing power of RSZ.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title and action are marked historical, the lifecycle is HISTORICAL, and the limitation describes the different current grounds of art. 30bis, § 5.",
+          "resolutionEvidence": [
+            "p-50922e6c6af405d324353960",
+            "p-d256381376ae461ceb970f84"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The known repeal date was missing from the structured dates.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "legalValidity gives 1 January 2008 and, exclusive, 12 November 2020.",
+          "resolutionEvidence": [
+            "p-b74ad4a3ac742c2d167ca9b0",
+            "p-50922e6c6af405d324353960"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+      "inputSha256": "00c30f85368d9953cbb300caf931355ea5c79e28228f6049eaddea6583a99383",
+      "outputSha256": "59e99b46f62a2f9ebeeb12a728779acb0fd4fb13a28c077178c38be496313a44",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The entry said the earlier wording of § 4 was not archived; art. 65 of the Programme Act of 22 December 2023 prints it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The entry states that the notice and fifteen-day rule were the same, and that the earlier text referred to the database of paragraph 2 without mentioning its evidential value.",
+          "resolutionEvidence": [
+            "p-79932ee0d71129741260fe12",
+            "p-dc87e38539ba4a87762e31f5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/7",
+          "explanation": "The limitation said the earlier wording and the Act of 30 May 2026 were not archived; both are.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names both archived texts.",
+          "resolutionEvidence": [
+            "p-79932ee0d71129741260fe12",
+            "p-dc87e38539ba4a87762e31f5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3c073326-274c-41a4-b7e3-217331ef2a2a",
+      "inputSha256": "680dfb8aa16f946a27155b02b274c2e70fe6fc7fb5ade8bba9466b1a17d1f8fa",
+      "outputSha256": "e2f1f35ae6ba8c636404345047596e735e5fbf2c02246b9360216100b2709a7c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation said the Data Protection Authority advice was not archived; advice 142/2026 is.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation summarises the advice, including its request to delete the reference to its own security standards and the replacement in art. 1 of the signed decree.",
+          "resolutionEvidence": [
+            "p-3f238f838f8bc4529a23abea",
+            "p-fa9db657261f7722d3a8c3f1",
+            "p-2a5b1f55f9e824590f2cf451"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/7",
+          "explanation": "The follow-up repeated that the advice was unarchived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "It now says that the archived advice names no start date.",
+          "resolutionEvidence": [
+            "p-fa9db657261f7722d3a8c3f1",
+            "p-2a5b1f55f9e824590f2cf451"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f238f838f8bc4529a23abea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa9db657261f7722d3a8c3f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5b1f55f9e824590f2cf451",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba",
+      "inputSha256": "0abe32bcf0535eee5e4fc373762c8d38ef4a693d41c83b86e0c963eb7e9e615d",
+      "outputSha256": "21d4bebc845dd2f48b4a81bfa991c45f18b385151d22c2cae622094d8ad7a547",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation said arts. 336 and 342 are not archived, and the record presented the A/B test as RSZ guidance only although art. 15/1 of the royal decree of 16 May 2003 lays it down.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation is corrected and a condition states the legal test, with art. 344 of the Programme Act (I) and the one-month rule of art. 16, § 7.",
+          "resolutionEvidence": [
+            "p-e1090602b2acc0bab4a9c0da",
+            "p-eb61fc235205d54108b266fa",
+            "p-200fefb1ebc12c6d3d9d39a0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1090602b2acc0bab4a9c0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb61fc235205d54108b266fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a",
+      "inputSha256": "32d750174b5af6d9cc3f2c28c7d1f3d62cce076c0323e7173a56b0ef0827cc86",
+      "outputSha256": "6e2664e709966b44ae12fc4a9766a3ef256ce6a9ec9fd948b21f959fd23a2e02",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation confused the fifth paragraph of § 2, to which the new text refers, with § 5 of art. 30bis on the surcharge.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation now separates the two and says that § 2 as a whole was repealed.",
+          "resolutionEvidence": [
+            "p-c0a67699300c93bd898a795a",
+            "p-2e81f493b150b2b7a3791242"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0a67699300c93bd898a795a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-62e29324-da47-4caf-824c-dee7f27924b9",
+      "inputSha256": "c2a1cae5ecb9cea861a576f3111329d2ad35ff5cbb232d14664a0f1b4c9e3e2d",
+      "outputSha256": "b4b54b33ce7e0732d2da1c9f15c383427a6dd024ea02b97f5af976e2f4fea617",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/1/text",
+          "explanation": "The entry said the RSVZ page leaves out tax debts together with RSZ and RSVZ debts, although the cited passage covers that case.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The entry and a new condition state the RSVZ rule; only RSVZ debts with tax debts remain without a percentage on the page.",
+          "resolutionEvidence": [
+            "p-ce1e3209ab973ec87bfae7b9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation repeated the mistake and left out the legal ground for the RSVZ part dropping out.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation is corrected and a condition cites art. 15/1, § 1, 5° of royal decree no. 38.",
+          "resolutionEvidence": [
+            "p-598ed73ca5f65638c93131da"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The 35% and 15% were stated without the legal limit to the debts at the moment of payment (remark on the sibling record).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states the limit for RSZ, fund and tax debts and its absence, according to the RSZ notice, for self-employed social debts.",
+          "resolutionEvidence": [
+            "p-07a31f6a647d23be01194a45",
+            "p-ca666b97bb201a4a20e8cb9b",
+            "p-336c6516056c7f964822f266"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce1e3209ab973ec87bfae7b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+      "inputSha256": "83dd93ec6bdfa1801dc95e15b6a85e70209e9ead85051e196cb77c169b820e08",
+      "outputSha256": "a4006a1913c277291c41d621951c8be46f94e7e302ff8773088ccbd68d19b6fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The binding royal decree of 25 December 2023 was called an unarchived, unverified lead, while it is archived with the agreement annexed.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitations 3 and 5 name the archived decree; a new timing entry states general binding force from 1 July 2023 under art. 32 of the Act of 5 December 1968.",
+          "resolutionEvidence": [
+            "p-9afaa515fc4c689bd0e3cc7a",
+            "p-170e5d5eb1ec0ea4b82c41d5",
+            "p-4ff111a395ef8108b12423c4",
+            "p-bc696f8ead638c1101099069",
+            "p-19d76d8d6c7e89ed79ec3554",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9afaa515fc4c689bd0e3cc7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-170e5d5eb1ec0ea4b82c41d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff111a395ef8108b12423c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc696f8ead638c1101099069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-98628534-b3b9-40be-a772-20a71cb5b72d",
+      "inputSha256": "338f93ecd7f555aa24e750ef70a553e131c19f9b9d4427989235a2def92e921b",
+      "outputSha256": "824db58b204cce55aa761cf98c98e86d880d11c3af8488e823d13be1054a6740",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "The six-week case named customer service at building-materials traders without the exclusion of transport in art. 7, second paragraph, 2°.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing and title state that transport is excluded, with a quote of art. 7.",
+          "resolutionEvidence": [
+            "p-dbaf41ad8bc31479443fefae"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbaf41ad8bc31479443fefae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9c245777-4bd8-40a0-b16b-6098eb3df50e",
+      "inputSha256": "4849eba954d4fef82ef32dbbce6950dec9e2e66156cf445ab57478aebefa3eef",
+      "outputSha256": "ba5ed2d7ba10b582cf3ce7627a4a1d5d7aa2361784d864a8bec17940bb54e93a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The rule for persons hired during a moderation period (art. 59, § 6 and art. 60, § 6) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states that they are deemed to have undergone the index adjustments since the start of the period, with quotes of both paragraphs.",
+          "resolutionEvidence": [
+            "p-4706fdcae1579d7590d21e03",
+            "p-d42c6588c92330adc657a591"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4706fdcae1579d7590d21e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d42c6588c92330adc657a591",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a0e51658-3309-4c6d-b596-b84d52da1b3d",
+      "inputSha256": "76dccefa3028bfc58879f441d0730445ec73fe9097a307db5230e791960eacf1",
+      "outputSha256": "5a9e81112453eb0df27ad29b1f5e31f8cfb5613683249ce027ac79adbd9ec9e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "RSZ guidance was recorded as a legal exception and too widely: the relief requires that no channel works and that the employer did not cause the failure. The FAQ on a forgotten IN was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The text is moved to the conditions as guidance with its limits and the FAQ rule, marked as written for cleaning; exceptions are empty.",
+          "resolutionEvidence": [
+            "p-247a43fafc1c1c262ba9acf9",
+            "p-b76043a35b1691c05c290d6d",
+            "p-acdc708404197f2bf4df9764",
+            "p-9261597446c6e84e22dc01ae",
+            "p-9e9fda5b5d508c7a3bbcfb43",
+            "p-704ad14f90013fc9041292c9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The guide describes the Check in and out at work webservice, not the current Checkinatwork service, which the entry did not say.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The entry names the service and the announced date of 1 April 2027; the limitation says the same.",
+          "resolutionEvidence": [
+            "p-acdc708404197f2bf4df9764"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-247a43fafc1c1c262ba9acf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b76043a35b1691c05c290d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9261597446c6e84e22dc01ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e9fda5b5d508c7a3bbcfb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ab73aeef-314d-4919-ba48-1c6ebc06a9f1",
+      "inputSha256": "7b553f8b132254c47d23c6293686a0c5d67d7146900da55226677c47702c77a9",
+      "outputSha256": "53020f9288ba7410a750f8e5f09f890cb9b5bb96b2042bd1c634bc447c6fb73f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The entry said without exception that full-time workers are declared in days only. RSZ also requires hours for listed groups, among them agency workers and partial resumption after illness.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "All groups listed by RSZ are added with quotes.",
+          "resolutionEvidence": [
+            "p-b7713c094591d0f1aace4ebb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The entry excluded all working-time-reduction rest days from code 1, although RSZ puts those paid when taken under code 1.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The entry separates codes 1, 12 and 20. It also names the diamond and fuel sectors, which RSZ puts under code 12, and the use of code 20 with loss of pay.",
+          "resolutionEvidence": [
+            "p-65da66fa58cbab6683f4e04a",
+            "p-bcc293263721ab70ed8da14f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7713c094591d0f1aace4ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcc293263721ab70ed8da14f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
+      "inputSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
+      "outputSha256": "5209aa7ce727e4fa95ac423f77245976cdb5399d2520616f313f8380ddf7f08d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The title promised release from article 54 joint liability as a whole, while § 4 names only §§ 1 and 2 and not the stepped liability of § 8.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title is limited to §§ 1 and 2 and an exception describes § 8; whether correct withholding also releases from § 8 is recorded as not stated in § 4.",
+          "resolutionEvidence": [
+            "p-db38d9a6a5ee242177fc6071"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b1ae1a11-ff4a-4c4d-8955-33a9bba2dea8",
+      "inputSha256": "8e75e4b340d1e5e93b1e57f233b5f2f596d515c404ca00010de479baa663c841",
+      "outputSha256": "21d12559981e92cd950dbc22b1c2d4fcc4ed7b699d37d67d83df892c2f4c6d9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor was limited to payment when the employment ends, while art. 23bis covers all holiday pay under art. 46 of the 1967 decree, which is also due at a military call-up, career break or time credit.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor lists the cases of art. 46 § 1; limitation 2 says that the text still names agreement no. 77bis for time credit.",
+          "resolutionEvidence": [
+            "p-98d4334e48577c8559e3f01d",
+            "p-774c94e04414badb26e18144"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d4334e48577c8559e3f01d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-774c94e04414badb26e18144",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+      "inputSha256": "02b00e9a8df7990a9ae5825ca603733c3cc674767510f86ab467c4a1ac3aaa04",
+      "outputSha256": "9bc7d888c57fdc205ed2d7da7c99066d8f7b49ed7a7cd4a9701b43a753c5631f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action presented the rule of the old Checkinatwork service as an open-ended duty, while RSZ says agency workers register themselves in the successor service.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action and title are limited to the current service and the action states the successor rule with both start dates.",
+          "resolutionEvidence": [
+            "p-ece70ab99569aedae306df63",
+            "p-0641e6d451465f0caf204963",
+            "p-58a882a36626cf89fd8e3060",
+            "p-acdc708404197f2bf4df9764"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88",
+      "inputSha256": "6d201f30f691609e02deaf6de2544941325d7c3deddc5df2a18c15e8e6cfae27",
+      "outputSha256": "7dabfeb697828f9b76502c22cd3c4c23d051c786912b91eb904b7ff42acdd6d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The list of replaced chapters omitted chapters X, XII, XIII and XV, so the 2011 rules on supplements, shifts and travel seemed to continue.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation says that chapters II to XVII are replaced from 1 July 2014.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-c4cff17a2a082e1f1c296475"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "Same omission in the timing entry.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreements 123049 (art. 8) and 123377 (art. 11) are added with quotes, and the entry says that only chapters I and XVIII are not replaced.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-29b88c4a09599f34b1290995",
+            "p-c4cff17a2a082e1f1c296475",
+            "p-952176e8187fc951aa2fc823",
+            "p-2df1826967734ad49ebf559c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The link between the dredging agreement and art. 3 was presented as an identification by the reader, while art. 3 of that agreement states it; the note that no proposition records the contents was out of date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation and the dredging condition state the link from the text of the agreement; the records on the ready-mix rules are named.",
+          "resolutionEvidence": [
+            "p-1ec3a6c108d4c166b9866019"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec3a6c108d4c166b9866019",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+      "inputSha256": "1e2c4f083f4fd64f75a6664d7988e30e50927a409f72f38150991daab5291afd",
+      "outputSha256": "c332c833e1e35a2cd6a8aef872f51c54f2e366b18ed6b03da8596a9ac93a3cf5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record had no condition stating the defined, cumulative scope of art. 22, 2°, so ordinary building maintenance could be read as covered.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states the three cumulative elements with a link to the scope record; the title names the limit.",
+          "resolutionEvidence": [
+            "p-c5fc14d2c5c093cce4712085"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5",
+      "inputSha256": "cbb507ad1e0e021bd243bd0c0f1bc1fe7203d2c971f73478bc797493e811f7a9",
+      "outputSha256": "8efb707d8a203fd0c25e48d6d45af6e054b5e9ab73de5ebf304427f7d1fa3654",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The duty to pay was stated without the loss of pay for unjustified absence on the working day before or after the holiday (art. 10).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 10, with the justified absences and the notification duty of art. 11.",
+          "resolutionEvidence": [
+            "p-e799380183306ec5f30bb9b1",
+            "p-db7e52db2677454f22c87610"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e799380183306ec5f30bb9b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7e52db2677454f22c87610",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a",
+      "inputSha256": "f2d00ab86ead267f27684e641b40ce8202ae19a74821d24d5b3426b9a5ee67f9",
+      "outputSha256": "0dbe410de9afc3d929933bd2459673738b9dcc88dc4f06b8876d2e58c951357c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The entry suggested that art. 78 of the Act may govern contracts below EUR 30,000. Art. 92 subjects them exclusively to provisions that do not include art. 78.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception now excludes both art. 78 and art. 73 of the decree, and the limitation that art. 92 was not checked is removed.",
+          "resolutionEvidence": [
+            "p-a87745043ee071a5a07da9ba"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "The replacement rule left out the reservation for corrective measures of art. 70 of the Act, which art. 73, § 1 of the decree makes expressly.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The reservation is added to the condition and the title, limited to the situations of arts. 67 and 69 that art. 70 names.",
+          "resolutionEvidence": [
+            "p-1e2472f6449727724a0f92d9",
+            "p-05ef94cff7628ce3e4929b6c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e2472f6449727724a0f92d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05ef94cff7628ce3e4929b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c3dc6a5e-5961-48aa-a30c-6aa198fe2426",
+      "inputSha256": "a11a464ade82b7143169929db5254d5b68c7a94c582c844edfe5759c7d2f7063",
+      "outputSha256": "5ff16038b97c77184cffd72db2167e3c7dc74c066fe26f1ec79d7225e61a3b64",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The days must be taken on the fixed dates, but the three cases of art. 7 in which work is allowed were not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states the three cases and the right to compensatory rest, with links to the records on arts. 7 and 8.",
+          "resolutionEvidence": [
+            "p-dbaf41ad8bc31479443fefae",
+            "p-a94bf975356e4547e441caec"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbaf41ad8bc31479443fefae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a94bf975356e4547e441caec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cdf16042-0bae-485c-9609-f7a238c273ed",
+      "inputSha256": "99057c742fceb87528f6c2d94ef2d717663e2afb1de9872783b0c4151b01b2f2",
+      "outputSha256": "fce811b0bf5f700f6aac61727141893eaeaaf9d151e432d443fb29daa42087cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Only the standby allowance of art. 9 was stated; pay for tasks ordered during the watch and for exceptional day-and-night watches, at the worker's own wage, was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both rules are added to the action as exceptions to the standby rate, with quotes; limitation 7 agrees with it.",
+          "resolutionEvidence": [
+            "p-de596aa1e535c9f47289e1d2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de596aa1e535c9f47289e1d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d8a8fb64-b07e-462c-8db5-cf4247636ed1",
+      "inputSha256": "a24060edb2138b1a1cdd5964e411bbf32006e5849fae85bde690148c2602e058",
+      "outputSha256": "f2bb179cb17810ee8e417081291c838a79543ad371b51fe75c2f899e22d9acb7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Action and title made the employer hand over the stamped cards on dismissal. Art. 6 is passive and refers to the stamps agreement, under which the collection body sends the document to the worker after the reference year.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action and title name the collection body; the dates, the rule for posted workers (art. 14) and the binding force of the stamps agreement are added; limitations 3 and 6 are corrected.",
+          "resolutionEvidence": [
+            "p-43d5c786f145b7d240f499d4",
+            "p-59206bc2ca404f7f97f6fb10",
+            "p-86b0d51516299fee0733f35e",
+            "p-e95e3a7d1f0bdd36b33230ed",
+            "p-2adc7c8aee3ca2770448b434",
+            "p-d10d46e958a471bce2ddb2db",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d5c786f145b7d240f499d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59206bc2ca404f7f97f6fb10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b0d51516299fee0733f35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e95e3a7d1f0bdd36b33230ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2adc7c8aee3ca2770448b434",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10d46e958a471bce2ddb2db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89",
+      "inputSha256": "d47c355e53c56720d9b47401e594fbdecdd1830d68b3b8a965ab4dc365eab479",
+      "outputSha256": "5472859a918a358d7dad97df84a045ab0aef07d9359dd7a566837873d155d4ae",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exclusion of employers with an equivalent company pension scheme was missing. Annex 2, art. 4 also makes staying outside from 2026 depend on a request by 15 September 2025, which the auditor had not read.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Two exceptions state the exclusion of art. 10 § 1 and the request rule of annex 2, art. 4; a limitation says that the equivalence test is not stated.",
+          "resolutionEvidence": [
+            "p-fa19c87496731ddf5a20fa86",
+            "p-53df2c7a5c3642992b1c948f",
+            "p-35a283af671aea619a1675b6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa19c87496731ddf5a20fa86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53df2c7a5c3642992b1c948f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35a283af671aea619a1675b6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+      "inputSha256": "ef25d42fcea610f24a253750d678a2211ca3d0e5635fa1805ee6a18e003e06c5",
+      "outputSha256": "f9ac42252739324903c9e96920c44b8c7d8c9a6e20668fb35ce931433a1a28ee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record had no condition stating the defined, cumulative scope of art. 22, 2°, so ordinary building maintenance could be read as covered.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states the three cumulative elements with a link to the scope record; the title names the limit.",
+          "resolutionEvidence": [
+            "p-c5fc14d2c5c093cce4712085"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-f48c21f0-b870-47d3-9255-c986e286a72c and validate.history fr-2e792014-8712-425a-929f-9b2015089bb0",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}
