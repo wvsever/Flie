@@ -1,0 +1,552 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-411a455c-8ed6-4543-94c0-d17f925caf85",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1650,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-4460830e643c63252a6a0674",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "startedAt": "2026-12-24T08:26:12Z",
+      "completedAt": "2026-12-24T08:31:08Z",
+      "assigned": [
+        "lk-4ffc43d8-9545-4bbb-899e-02e1027b2342",
+        "lk-75d178c5-2899-409e-91f3-bbc8498bd678",
+        "lk-79756110-dc6d-4aab-846e-63a91da8e25e",
+        "lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c",
+        "lk-ca24060f-521f-4f10-bdb7-4c192fedf94d",
+        "lk-e91caf59-3e3b-4341-8828-ca27d28e84f3",
+        "lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-4ffc43d8-9545-4bbb-899e-02e1027b2342",
+          "inputSha256": "7fc3a62c718ef93eda28067f124e6a2391061ec669bf8206f0b100be96b93899",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "explanation": "ORES IV.f puts the removal 'aux frais du propri\u00e9taire de l'immeuble', but the same IV.f lets the URD make the request and ORES IV.h provides that, where removal is made at the URD's request, the disconnection and restoration costs are borne by the URD; R.T. Gaz art. 106, \u00a7 1 only contemplates a written request of the owner. The cost line reads as if the owner always pays.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e4"
+              ],
+              "proposedCorrection": "Add to the quantity or a limitation: under ORES IV.h, where the URD requests removal, the disconnection and restoration costs are borne by the URD (see lk-fb37e62b-41c6-4357-9562-c5294e17f131); the binding R.T. Gaz art. 106 provides for the owner's written request and the owner's costs.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a32d53d3926363ec8b9cebb5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cdeeb8fae935f7906e796052",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2659f5d527a56564ad27c875",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-98082d1ca5e5346e73a17eb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f983fcf71024e6b5c5808a67",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aba027f90bf1fa4111eebc13",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5f097187cb8879c0e15ce814",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74f05af0f3e377ebee5f36d2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "walloon-gas-distribution-technical-regulation-2007: later amendments or a replacement of the R.T. Gaz after the archived Wallex page (the page shows 'En vigueur du 21/08/2007 au ...' with no amendment notes; consolidation status as of 24 December 2026 not verified)",
+            "ores-gas-connection-regulation-2014: any later ORES connection regulation published on the operator's website (only the 2014 text with the 16 May 2014 erratum is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "7fc3a62c718ef93eda28067f124e6a2391061ec669bf8206f0b100be96b93899",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out demolition, renovation or excavation work for a client on Walloon premises connected to the ORES gas distribution network (below 250 m\u00b3(n)/h) meets these duties as the client's contractor, and as URD for its own premises.",
+            "blind": true
+          },
+          "notes": "Quotations match ORES IV.f and R.T. Gaz art. 106 \u00a7\u00a7 1-2 (archived HTML, Titre III, Section 3.3). Precaution duty and the demolition removal request are one sentence-pair of IV.f, the latter an application of the former; operator text is correctly labelled as non-law. No duplicate: lk-fb37e62b covers removal on request generally, lk-074fe988 the 250 m\u00b3(n)/h+ regulation."
+        },
+        {
+          "propositionId": "lk-75d178c5-2899-409e-91f3-bbc8498bd678",
+          "inputSha256": "bc867370d0964c5c8b331aa7bf47551d1f198f05ea5001151421f2ec15d65ee5",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins two distinct rules from different sections with different actors: (1) the URD's or building owner's prohibition on moving or repositioning GRD equipment, connection or meter (ORES IV.f, e1, with the IV.b meter sentence e3), which is the mirror of the GRD-exclusive works rule already stated in lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a through the same R.T. Gaz art. 4, \u00a7 1 (e4); and (2) the positive duty of the URD or land owner to keep the connection works and pipes on its land usable and not to do or allow acts that damage them or make access substantially harder (ORES IV.b, e2). The corpus states the same two rules separately for the 250 m\u00b3(n)/h+ regulation (lk-0d80b8b8-f612-4be4-8ea0-418d8d6aa241 and lk-2edc1442-057c-4a3e-9eeb-53c21fac4781). The 'prohibition' kind also does not fit the positive maintenance duty.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Split into (a) a prohibition record: the URD or owner must not move or reposition GRD equipment (ORES IV.f; IV.b meter sentence), with R.T. Gaz art. 4, \u00a7 1 and art. 55, \u00a7 1 as the binding basis, or merge this half into lk-fe9afb9e if it is treated as the same GRD-exclusivity rule; and (b) an obligation record: the URD or land owner keeps the connection works on its land usable and does not do or allow acts that damage them or make access technically or economically substantially harder (ORES IV.b), cross-referencing R.T. Gaz art. 105 (changes to the room affecting accessibility or visibility only in concertation with the GRD) and lk-3878be20.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "For the access part the closest binding text, R.T. Gaz art. 105 (any change in or to the room containing the connection that affects its accessibility or visibility may be carried out only in concertation with the GRD; surveillance must always remain possible), is not cited; conditions/0 restates the IV.b meter sentence rather than stating a condition.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite R.T. Gaz art. 105 in the access successor and move the IV.b meter sentence to the action or evidence of the prohibition successor.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a32d53d3926363ec8b9cebb5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cdeeb8fae935f7906e796052",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2659f5d527a56564ad27c875",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-13cc891a98fd29f5359b73ee",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-388df628274d6eee5a393b92",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-949e43d6201a99e054e98adb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ff3a578d47db1e14c5b70071",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-650e816b6a5aaa33b02ff89f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d9d4addaf3f4218f7018b58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aef29745394a5365abdde89c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "R.T. Gaz art. 105 read in the archived HTML"
+            }
+          ],
+          "unreadSources": [
+            "walloon-gas-distribution-technical-regulation-2007: later amendments or a replacement of the R.T. Gaz after the archived Wallex page (the page shows 'En vigueur du 21/08/2007 au ...' with no amendment notes; consolidation status as of 24 December 2026 not verified)",
+            "ores-gas-connection-regulation-2014: any later ORES connection regulation published on the operator's website (only the 2014 text with the 16 May 2014 erratum is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "bc867370d0964c5c8b331aa7bf47551d1f198f05ea5001151421f2ec15d65ee5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out demolition, renovation or excavation work for a client on Walloon premises connected to the ORES gas distribution network (below 250 m\u00b3(n)/h) meets these duties as the client's contractor, and as URD for its own premises.",
+            "blind": true
+          },
+          "notes": "Quotations match ORES IV.b/IV.f and R.T. Gaz art. 4, \u00a7 1; operator text is correctly labelled."
+        },
+        {
+          "propositionId": "lk-79756110-dc6d-4aab-846e-63a91da8e25e",
+          "inputSha256": "42eb2f0be1fe12142a916363540c7d52f82f1f59b4ce903107ac6e0e97446084",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/quantities",
+              "explanation": "Besides the GRD-only interventions and manoeuvres rule with its URD tap/valve exception (R.T. Gaz art. 55, \u00a7\u00a7 1 and 3; ORES IV.d), the record states a separate cost-allocation rule with a different actor and trigger: the GRD may charge the URD for interventions and manoeuvres at its request, subject to public-service obligations (art. 55, \u00a7 2), and under ORES IV.d manoeuvres at the URD's request or after an incident originating in its installations are charged to it while normal operating interventions fall in the tariff. The record itself points to the separate art. 55, \u00a7 2 cost record (lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0) kept apart from the \u00a7\u00a7 1 and 3 record (lk-9e83eb20-f9b3-4f85-9beb-99658593e0e0) for the 250 m\u00b3(n)/h+ regulation.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e7"
+              ],
+              "proposedCorrection": "Keep this record for the GRD-only interventions and manoeuvres (art. 55, \u00a7 1; ORES IV.d) with the art. 55, \u00a7 3 and ORES IV.d valve exceptions and the contractual-derogation sentence; move art. 55, \u00a7 2 and the ORES IV.d cost paragraphs (e4, e5, e7) to a separate cost record for ORES connections below 250 m\u00b3(n)/h, mirroring lk-4e8201fb.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-388df628274d6eee5a393b92",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-949e43d6201a99e054e98adb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a32d53d3926363ec8b9cebb5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cdeeb8fae935f7906e796052",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f241f212ee9582b37e1add1f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37703ac9ca0e77655c627255",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8b9cb10c362bbe7458cebd37",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fe3b92f504ac68991c54cb1c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "walloon-gas-distribution-technical-regulation-2007: later amendments or a replacement of the R.T. Gaz after the archived Wallex page (the page shows 'En vigueur du 21/08/2007 au ...' with no amendment notes; consolidation status as of 24 December 2026 not verified)",
+            "ores-gas-connection-regulation-2014: any later ORES connection regulation published on the operator's website (only the 2014 text with the 16 May 2014 erratum is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "42eb2f0be1fe12142a916363540c7d52f82f1f59b4ce903107ac6e0e97446084",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out demolition, renovation or excavation work for a client on Walloon premises connected to the ORES gas distribution network (below 250 m\u00b3(n)/h) meets these duties as the client's contractor, and as URD for its own premises.",
+            "blind": true
+          },
+          "notes": "Quotations match R.T. Gaz art. 55 \u00a7\u00a7 1-3 and ORES IV.d; the differing tap/valve descriptions and ORES VIII are disclosed as unreconciled. Art. 55, \u00a7 4 (only the GRD restores supply after an incident) is context, not stated."
+        },
+        {
+          "propositionId": "lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c",
+          "inputSha256": "427fb43f40f5e9ab031e5d8d70fbb517ab596ae68a7c381dd5dd114f503b4e11",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-cdeeb8fae935f7906e796052",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2659f5d527a56564ad27c875",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-98082d1ca5e5346e73a17eb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-784d064b74afe765d0ea30d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8a0b2a266237c875147a6bda",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd01eb1b05553e1f3ac72fe9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "walloon-gas-distribution-technical-regulation-2007: later amendments or a replacement of the R.T. Gaz after the archived Wallex page (the page shows 'En vigueur du 21/08/2007 au ...' with no amendment notes; consolidation status as of 24 December 2026 not verified)",
+            "ores-gas-connection-regulation-2014: any later ORES connection regulation published on the operator's website (only the 2014 text with the 16 May 2014 erratum is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "427fb43f40f5e9ab031e5d8d70fbb517ab596ae68a7c381dd5dd114f503b4e11",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out demolition, renovation or excavation work for a client on Walloon premises connected to the ORES gas distribution network (below 250 m\u00b3(n)/h) meets these duties as the client's contractor, and as URD for its own premises.",
+            "blind": true
+          },
+          "notes": "R.T. Gaz art. 56, \u00a7 2 quoted exactly and leads; ORES IV.f extension to the owner and the liability consequence are labelled as operator conditions. Same structure as lk-b8011bb2 for the 250 m\u00b3(n)/h+ regulation; no true duplicate for ORES connections."
+        },
+        {
+          "propositionId": "lk-ca24060f-521f-4f10-bdb7-4c192fedf94d",
+          "inputSha256": "797dfe4966d9ea341561c3a2d21fdb2017d2f4addcf2a9d42d753f95911cb83d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "ORES IV.k contains a related, stronger duty for works or constructions in the immediate vicinity of the pipes: the URD must consult the GRD and follow its advice and bears the cost of resulting changes (stated in lk-3e4e9036). The record does not cross-reference it, and its binding R.T. Gaz art. 57, \u00a7 1 statement repeats lk-49b550b4-7673-45bd-8e8a-8514c5bdffe8, which states that rule for every Walloon connection.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation cross-referencing lk-3e4e9036 (ORES IV.k: consult the GRD and follow its advice for works in the immediate vicinity of the pipes) and keep the R.T. Gaz part framed as the shared binding basis stated in lk-49b550b4.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-949e43d6201a99e054e98adb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a32d53d3926363ec8b9cebb5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cdeeb8fae935f7906e796052",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2659f5d527a56564ad27c875",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-98082d1ca5e5346e73a17eb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f1da1dd0c5501ee4e9c5e314",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4862f4c9f106164e806e8253",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "walloon-gas-distribution-technical-regulation-2007: later amendments or a replacement of the R.T. Gaz after the archived Wallex page (the page shows 'En vigueur du 21/08/2007 au ...' with no amendment notes; consolidation status as of 24 December 2026 not verified)",
+            "ores-gas-connection-regulation-2014: any later ORES connection regulation published on the operator's website (only the 2014 text with the 16 May 2014 erratum is archived)",
+            "Walloon rules on consultation of cable and pipe plans before works (not archived in this bundle; record states they were not read)"
+          ],
+          "attestation": {
+            "propositionSha256": "797dfe4966d9ea341561c3a2d21fdb2017d2f4addcf2a9d42d753f95911cb83d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out demolition, renovation or excavation work for a client on Walloon premises connected to the ORES gas distribution network (below 250 m\u00b3(n)/h) meets these duties as the client's contractor, and as URD for its own premises.",
+            "blind": true
+          },
+          "notes": "R.T. Gaz art. 57, \u00a7 1 and ORES IV.e/IV.f quotations match; the ORES 'pour le compte de' extension is correctly attributed to the operator text."
+        },
+        {
+          "propositionId": "lk-e91caf59-3e3b-4341-8828-ca27d28e84f3",
+          "inputSha256": "5d347a47eded224408122a47d22a025b64b1180c078e7ecdb4cbffa30d6e6d80",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a32d53d3926363ec8b9cebb5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cdeeb8fae935f7906e796052",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2659f5d527a56564ad27c875",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-98082d1ca5e5346e73a17eb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4862f4c9f106164e806e8253",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-897e1d06ef435e5357b60362",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "walloon-gas-distribution-technical-regulation-2007: later amendments or a replacement of the R.T. Gaz after the archived Wallex page (the page shows 'En vigueur du 21/08/2007 au ...' with no amendment notes; consolidation status as of 24 December 2026 not verified)",
+            "ores-gas-connection-regulation-2014: any later ORES connection regulation published on the operator's website (only the 2014 text with the 16 May 2014 erratum is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "5d347a47eded224408122a47d22a025b64b1180c078e7ecdb4cbffa30d6e6d80",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out demolition, renovation or excavation work for a client on Walloon premises connected to the ORES gas distribution network (below 250 m\u00b3(n)/h) meets these duties as the client's contractor, and as URD for its own premises.",
+            "blind": true
+          },
+          "notes": "R.T. Gaz art. 57, \u00a7 2 quoted exactly and leads; the ORES IV.e/IV.f information duty, including the change-of-real-rights trigger, is attributed to the operator text alone. One information duty with alternative triggers in one source sentence; not compound."
+        },
+        {
+          "propositionId": "lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a",
+          "inputSha256": "c77425d6b499a01f1a2ee80c293bb0e87342c0bd48c0dac7f89ad30c60caea6d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record says anyone other than the GRD or its mandated contractor may not place the GRD-owned part of the connection. R.T. Gaz art. 95, \u00a7 1 lets the URD carry out all or part of the preparatory or finishing works on private land, excluding the service line itself, and ORES III.c.5 lets the GRD ask the URD to lay the connection pipe outside buildings on private land up to 1 m from the wall penetration, or a sleeve, following GRD prescriptions, and lets the wall penetration be entrusted to the URD or owner (lk-a22e6ca1, lk-f153d0db). These are relevant to a contractor working for the URD.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation or exception: R.T. Gaz art. 95, \u00a7 1 (URD may do preparatory or finishing works on private land, except the service line) and ORES III.c.5 (pipe laying at the GRD's request up to 1 m from the wall penetration; wall penetration), cross-referencing lk-a22e6ca1 and lk-f153d0db.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-58a6bc8b1d19e2083b736af4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c97651b46759f330a4fc97fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff3a578d47db1e14c5b70071",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-13cc891a98fd29f5359b73ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-388df628274d6eee5a393b92",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-949e43d6201a99e054e98adb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-650e816b6a5aaa33b02ff89f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d9d4addaf3f4218f7018b58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4ecf10dd07e1487be84b8c9c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-595e416f9183a80a7919511e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f241f212ee9582b37e1add1f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e4c008a2a10c019ff4fb1b94",
+              "outcome": "CONTEXT_ONLY",
+              "note": "R.T. Gaz art. 95, \u00a7 1 read in the archived HTML"
+            }
+          ],
+          "unreadSources": [
+            "walloon-gas-distribution-technical-regulation-2007: later amendments or a replacement of the R.T. Gaz after the archived Wallex page (the page shows 'En vigueur du 21/08/2007 au ...' with no amendment notes; consolidation status as of 24 December 2026 not verified)",
+            "ores-gas-connection-regulation-2014: any later ORES connection regulation published on the operator's website (only the 2014 text with the 16 May 2014 erratum is archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "c77425d6b499a01f1a2ee80c293bb0e87342c0bd48c0dac7f89ad30c60caea6d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company carrying out demolition, renovation or excavation work for a client on Walloon premises connected to the ORES gas distribution network (below 250 m\u00b3(n)/h) meets these duties as the client's contractor, and as URD for its own premises.",
+            "blind": true
+          },
+          "notes": "R.T. Gaz arts. 4, \u00a7 1 and 54, \u00a7 2 and ORES IV.a/IV.b quotations match; ownership is a condition, not a separate rule."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.7
+        }
+      ],
+      "notes": "Blind final review of the LR5 successors of lk-e8a45c5b and lk-df80d045. Verified against the archived R.T. Gaz HTML (Wallex, arts. 1-4, 48, 54-58, 95, 105-108, 200-202) and the full ORES 2014 PDF sections I, II and IV. No penalty provisions apply."
+    }
+  },
+  "baseCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "createdAt": "2026-12-24T08:31:25Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
