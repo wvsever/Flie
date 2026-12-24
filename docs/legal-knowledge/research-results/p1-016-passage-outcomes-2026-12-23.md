@@ -71,6 +71,14 @@ Every gap in the table above was researched on 24 December 2026. The table keeps
 | `p-e275cfbb905878e7f39d649c` | Art. 10 | [lk-7bed7147](../propositions/lk-7bed7147-3702-41f0-a591-856b1eae7865.json) |
 | `p-afbbbca6a379b2bcccfa9445` | Art. 115 | [lk-3baf4efa](../propositions/lk-3baf4efa-0f86-4df1-a141-dfb7ce05c074.json) |
 
+## Closing state, 24 December 2026
+
+At main `533b3c5160`, 184 of the 197 assigned passages are cited by at least one record and the other 13 have an outcome in this report without a record of their own. All 20 gap passages now have a record.
+
+222 active records cite an assigned passage. For 197 of them the latest published review of the current text passes. The other 25 have no published review of their current text yet, or one that asks for a change. They are older records from other work, or records that other work changed after their review; they stay in the Factory's review queue. A passing review is not a RESEARCH_REVIEWED status, and policy can ask for a second review.
+
+Not established: whether every claim in a passage that a record cites is recorded.
+
 ## Notes and unknowns
 
 - The leads of the 22 December reconciliation: arts. 16 and 25 (who pays for contamination) had no record and are now recorded. Arts. 13 and 14 have no record and remain leads. Art. 15 only empowers the Government. The exceptions of art. 23 §§ 2 and 3 are in lk-50adef83 and lk-101215c9; art. 23 § 5 only applies art. 12 § 5. Arts. 105 and 110 are largely covered; the duty they exempt from (arts. 104 § 2 and 109 § 2) is now recorded. Art. 132 is cited only as supporting evidence.
