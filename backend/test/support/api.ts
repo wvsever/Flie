@@ -104,6 +104,7 @@ export async function resetDatabase(): Promise<void> {
       'held_releases',
       'held_amounts',
       'public_advances',
+      'payment_holds',
       'project_acceptances',
       'appliance_visits',
       'maintained_appliances',

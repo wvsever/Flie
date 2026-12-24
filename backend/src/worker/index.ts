@@ -280,6 +280,9 @@ import * as customerPayments from '../application/customer-payments';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
 import * as quotationFollowUps from '../application/quotation-follow-ups';
 import { D1FollowUpStore } from './adapters/d1-follow-up-store';
+import * as paymentHolds from '../application/payment-holds';
+import { D1PaymentHoldStore } from './adapters/d1-payment-hold-store';
+import { recordSealer } from './adapters/record-cipher';
 import * as bankruptcyFiles from '../application/bankruptcy-files';
 import { D1BankruptcyStore } from './adapters/d1-bankruptcy-store';
 import { readOfficeReminders } from '../application/office-reminders';
@@ -3127,6 +3130,11 @@ function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
   };
 }
 
+async function paymentHoldDeps(c: Context): Promise<paymentHolds.PaymentHoldDeps> {
+  const paymentHoldStore = new D1PaymentHoldStore(c.env.DB, await recordSealer(c.env));
+  return { ...c.sites, paymentHolds: paymentHoldStore };
+}
+
 function bankruptcyDeps(c: Context): bankruptcyFiles.BankruptcyDeps {
   return { ...c.sites, bankruptcies: new D1BankruptcyStore(c.env.DB) };
 }
@@ -3169,6 +3177,24 @@ const OFFICE_MONEY_HANDLERS = {
     }),
   'supplierInvoiceSettlement.remove': siteRead(
     (c) => supplierSettlements.removeSettlement(settlementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'paymentHolds.list': siteRead(
+    async (c) => paymentHolds.listPaymentHolds(await paymentHoldDeps(c), c.actor),
+    (value) => value,
+  ),
+  'paymentHolds.companies': siteRead(
+    async (c) => paymentHolds.claimedCompanies(await paymentHoldDeps(c), c.actor),
+    (value) => value,
+  ),
+  'paymentHolds.add': added(async (c, b) =>
+    paymentHolds.addPaymentHold(await paymentHoldDeps(c), c.actor, b),
+  ),
+  'paymentHold.update': siteMutation(async (c, b) =>
+    paymentHolds.updatePaymentHold(await paymentHoldDeps(c), c.actor, id(c), b),
+  ),
+  'paymentHold.remove': siteRead(
+    async (c) => paymentHolds.removePaymentHold(await paymentHoldDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'bankruptcyFiles.list': siteRead(

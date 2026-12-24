@@ -58,6 +58,8 @@ describe('SupplierInvoicesPage (BC38, ADR 0080)', () => {
   });
   afterEach(() => {
     vi.restoreAllMocks();
+    // Whether a creditor claims this money (BC82, claim-warning in payment-holds.spec.ts).
+    http.match('/api/v1/payment-holds/companies');
     http.verify();
     fixture.destroy();
   });

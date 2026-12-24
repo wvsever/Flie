@@ -130,6 +130,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/before-payment',
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
   },
+  // Creditors' claims on what the company owes, a company choice (BC82, ADR 0158).
+  {
+    path: 'payment-holds',
+    loadComponent: () => import('./payment-holds').then((m) => m.PaymentHoldsPage),
+  },
   // The obligation inventory and coverage matrix (BC32, ADR 0072), linked from Obligations.
   {
     path: 'obligations/inventory',

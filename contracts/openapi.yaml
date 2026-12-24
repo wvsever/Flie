@@ -9281,6 +9281,123 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /payment-holds:
+    get:
+      operationId: listPaymentHolds
+      summary: Letters by which a creditor claims what the company owes to another company (administrators, BC82, ADR 0158).
+      description: >-
+        Open letters first. The facts are stored encrypted (ADR 0153); 503 personal-data-key-missing without the
+        installation's key, 503 personal-data-unreadable when a stored text does not open. While the company choice
+        paymentHolds is off, enabled is false and what is still there is listed so that it can be removed. A reading that
+        returns a letter is audited.
+      responses:
+        '200':
+          description: The letters.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, holds]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 10 }
+                  holds: { type: array, items: { $ref: '#/components/schemas/PaymentHold' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPaymentHold
+      summary: Record a letter under an id the browser chose (administrators).
+      description: >-
+        409 switched-off while the company choice is off, too-many-records above 500. Flie blocks no payment and sends no
+        declaration.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PaymentHoldFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: The same request came before; nothing changed. }
+        '201':
+          description: The stored letter.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hold: { $ref: '#/components/schemas/PaymentHold' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /payment-holds/companies:
+    get:
+      operationId: listClaimedCompanies
+      summary: The companies with an open claim, for the warning before a payment (administrators).
+      description: Company numbers and how many claims, nothing else of a letter; empty while the company choice is off.
+      responses:
+        '200':
+          description: The companies.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [companies]
+                properties:
+                  companies:
+                    type: array
+                    items:
+                      type: object
+                      required: [companyNumber, claims]
+                      properties:
+                        companyNumber: { type: string }
+                        claims: { type: integer, minimum: 1 }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /payment-holds/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePaymentHold
+      summary: Change a letter against the version read (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PaymentHoldFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored letter.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hold: { $ref: '#/components/schemas/PaymentHold' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePaymentHold
+      summary: Remove a letter, also while the choice is off or the key is missing (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/public-advance:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -17245,6 +17362,32 @@ components:
         reservations: { type: [string, 'null'], maxLength: 1000 }
         finalOn: { type: [string, 'null'], format: date }
         guaranteeEndsOn: { type: [string, 'null'], format: date }
+    PaymentHoldFields:
+      type: object
+      required: [partyName, companyNumber, claimantKind, claimant, receivedOn, kind]
+      properties:
+        partyName: { type: string, minLength: 1, maxLength: 160 }
+        companyNumber:
+          { type: string, description: 'A Belgian company number; stored as ten digits.' }
+        claimantKind: { type: string, enum: [bailiff, tax, other] }
+        claimant: { type: string, minLength: 1, maxLength: 160 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        receivedOn: { type: string, format: date }
+        kind:
+          type: string
+          enum: [hold, pay-over, other]
+          description: other for a claim with rules of its own, such as collective debt settlement; no last day is shown.
+        amountCents: { type: [integer, 'null'], minimum: 1, maximum: 100000000000 }
+        declaredOn: { type: [string, 'null'], format: date }
+        closedOn: { type: [string, 'null'], format: date }
+    PaymentHold:
+      allOf:
+        - $ref: '#/components/schemas/PaymentHoldFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     PublicAdvanceFields:
       type: object
       required: [excludedKind, vat, ownSetOff]

@@ -9,6 +9,8 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'not-after-today': 'records.error.future',
   order: 'records.error.order',
   required: 'records.error.required',
+  'personal-data-key-missing': 'records.error.noKey',
+  'personal-data-unreadable': 'records.error.unreadable',
   'above-held': 'held.error.above',
   'below-releases': 'held.error.below',
   'site-archived': 'afterSales.error.archived',

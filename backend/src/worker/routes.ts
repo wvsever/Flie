@@ -90,6 +90,11 @@ export type RouteId =
   | 'bankruptcyFiles.add'
   | 'bankruptcyFile.update'
   | 'bankruptcyFile.remove'
+  | 'paymentHolds.list'
+  | 'paymentHolds.add'
+  | 'paymentHolds.companies'
+  | 'paymentHold.update'
+  | 'paymentHold.remove'
   | 'officeReminders.read'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
@@ -770,6 +775,13 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/invoices/:id/collection', methods: { PUT: 'customerPayments.saveCollection' } },
   { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
+  // Letters that a creditor claims what the company owes, a company choice (BC82, ADR 0158).
+  { path: '/payment-holds', methods: { GET: 'paymentHolds.list', POST: 'paymentHolds.add' } },
+  { path: '/payment-holds/companies', methods: { GET: 'paymentHolds.companies' } },
+  {
+    path: '/payment-holds/:id',
+    methods: { PUT: 'paymentHold.update', DELETE: 'paymentHold.remove' },
+  },
   // Files for a claim in a bankruptcy, a company choice (BC77, ADR 0136).
   {
     path: '/bankruptcy-files',

@@ -109,6 +109,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   apprentice: 'SELECT 1 FROM apprentices r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
+  'payment-hold': 'SELECT 1 FROM payment_holds r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
   'held-amount': 'SELECT 1 FROM held_amounts r WHERE r.id = a.resource_id',
   'maintenance-contract': 'SELECT 1 FROM maintenance_contracts r WHERE r.id = a.resource_id',
@@ -1930,19 +1931,35 @@ export class D1RetentionStore implements RetentionStore {
     };
   }
 
-  async deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog> {
+  async deleteOldPrivacyLog(
+    beforeDay: LocalDate,
+    limit: number,
+    holdsBefore: LocalDate,
+  ): Promise<DeletedPrivacyLog> {
     // Only closed lines: an open one still needs an answer, however old it is.
     const old = `SELECT p.id FROM privacy_log p WHERE p.closed_on < ?1
       ORDER BY p.closed_on, p.id LIMIT ?2`;
-    const [auditEvents, entries] = await this.db.batch([
+    const holds = `SELECT h.id FROM payment_holds h WHERE h.closed_on < ?1
+      ORDER BY h.closed_on, h.id LIMIT ?2`;
+    const [auditEvents, entries, , paymentHolds] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'privacy-log' AND resource_id IN (${old})`,
         )
         .bind(beforeDay, limit),
       this.db.prepare(`DELETE FROM privacy_log WHERE id IN (${old})`).bind(beforeDay, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'payment-hold' AND resource_id IN (${holds})`,
+        )
+        .bind(holdsBefore, limit),
+      this.db.prepare(`DELETE FROM payment_holds WHERE id IN (${holds})`).bind(holdsBefore, limit),
     ]);
-    return { entries: changes(entries), auditEvents: changes(auditEvents) };
+    return {
+      entries: changes(entries),
+      auditEvents: changes(auditEvents),
+      paymentHolds: changes(paymentHolds),
+    };
   }
 
   async deleteOldInstalledDevices(

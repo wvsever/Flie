@@ -81,6 +81,8 @@ describe('PaymentAdvicePage (BC3, ADR 0053)', () => {
 
   afterEach(() => {
     // Only checks are read: the page stores nothing and sends nothing.
+    // Whether a creditor claims this money (BC82, claim-warning in payment-holds.spec.ts).
+    http.match('/api/v1/payment-holds/companies');
     http.verify();
     fixture.destroy();
   });
