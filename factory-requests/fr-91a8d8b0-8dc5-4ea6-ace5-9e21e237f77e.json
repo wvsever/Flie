@@ -1,0 +1,1417 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-91a8d8b0-8dc5-4ea6-ace5-9e21e237f77e",
+  "sessionId": "claude-20261224-fr20",
+  "operation": "submit.result",
+  "parameters": {
+    "packageId": "lp-fd78c28057d180c8a14aa4b2",
+    "fence": 1633,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-fd78c28057d180c8a14aa4b2",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-fr20"
+      },
+      "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+      "startedAt": "2026-12-24T07:41:26Z",
+      "completedAt": "2026-12-24T07:47:18Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-dabm-decree-1995",
+          "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        {
+          "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+          "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        {
+          "sourceId": "flemish-soil-decree-2006",
+          "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        }
+      ],
+      "assigned": [
+        "lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04",
+        "lk-3baf4efa-0f86-4df1-a141-dfb7ce05c074",
+        "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+        "lk-7bed7147-3702-41f0-a591-856b1eae7865",
+        "lk-8a13f9bc-64e2-446d-992d-26cb0d5a7674",
+        "lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f",
+        "lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04",
+          "inputSha256": "89d1323761149f470c8fb7a7bb2ee71fc5e63f44d4a304e3e0065164b24810c7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/3/text",
+              "explanation": "Rubric 2.2.8 stands under heading 2.2 'Opslag en nuttige toepassing van afvalstoffen' and rubric 2.3.7 under heading 2.3 'Opslag en verwijdering van afvalstoffen'. The record presents 2.3.7 only as a different row for the same material and says the choice between them is not stated. The headings point to useful application (recovery) against disposal. Both rows give category A, so the soil category does not change; only the extra mark I differs.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote headings 2.2 and 2.3 and say that 2.2.8 stands under storage and useful application and 2.3.7 under storage and disposal; keep the mixed-site case as open.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The action lists bankruptcy as a trigger, but the actor field names only the operator and the transferor. Soil Decree arts. 34 and 123, § 1, give the initiative on bankruptcy to the curator, within sixty days of establishing that the bankrupt trader or company owns risk land; the trigger is the bankruptcy of the owner of the land, not of an operator who does not own it. The row and legend themselves are rendered correctly, hence minor.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add to the actor or a condition: on bankruptcy of a trader or company that owns the risk land the curator takes the initiative (arts. 34 and 123, § 1).",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/conditions/6/text",
+              "explanation": "VLAREBO art. 21 speaks of column 8 of the classification list, and the record follows that wording. In the archived VLAREM II annex 1 (legend, version from 3 November 2026) the column headed 'VLAREBO' is numbered column 7. A reader who opens the current list looks in the wrong column.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that the column meant is the one headed 'VLAREBO', numbered column 7 in the list from 3 November 2026.",
+              "rootCause": "STALE_VERSION",
+              "evidenceIds": [
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9723218f4fa006bb1b43e109",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70d53f886007e65e35b939fd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58b4efd727e27563f01c87bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-35a38358699402ccf52ef2b4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a6bbefe1a5dee5e9f26f2ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8f120b80aa7e25e8b3d5f39",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a3cdf867b23d11a83f77919",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-69d966f71da0e8828495b495",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a3db7343f2b9138aa331d20",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1f580e7776e7b703968adb6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-864ee21f1c7656767cdd93b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ed03268162a6e284f069ec81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3cd2049d10a34e66593de49b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c728a530bf1d49eef8e78a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e287476522d8097d5552494e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c46604dca28804611dffb53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-62457d9634bc24cb84cc34b9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be03bb96565b3f776998d094",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3b8677900575155d26288ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b310363f8e6cd87ad77ae885",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-403138232dbe0e5bd7f90790",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a697b216c87cb46fc87513c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6f426300e5d99da503f20f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5ec9643f4e6c5838931d3e99",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ebd4450c8c76bf131a38bf47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bb2dea57996875406ae9a152",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b269763a12d276b4dec9e91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c384dca2577112959bf4efd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1525021332a20f911ba28f64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-efab74f12874401c32b08165",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91b257234afbfd0f06fd8b1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5cade6f85b76336e5eb0d9e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7070783f5b21753df632941f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f2d99b657b6a45f74ca1c09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-495fa598aba771ad91d1021b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-409966f54ae2115b642d6c8b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd4ca2af4ac1970ea2f18046",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+            "lk-7016b71a-2f4a-42a2-af92-000000000004": "159a259d807491954fbc0aab571f14ee9f5f084502c29616622667a15e622cde",
+            "lk-7f3e39cc-e918-4491-a7e2-f38299378b16": "e9a663f78e3730aded5e59402a00c5cd898fdad7c1b53e500c3aba17890f54db"
+          },
+          "attestation": {
+            "propositionSha256": "89d1323761149f470c8fb7a7bb2ee71fc5e63f44d4a304e3e0065164b24810c7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies in Flanders to operators and transferors of land with a dredged-material storage or treatment installation begun before 1 June 2015, which includes dredging and hydraulic construction companies.",
+            "blind": true
+          },
+          "notes": "Row 2.2.8 a) and b) = A in both archived texts; art. 21 scope and exclusions, art. 62 schedule (current version from 6 December 2026), art. 31 owner term and art. 64, § 1, compared word for word.",
+          "unreadSources": [
+            "VLAREM I annex 1 (classification list) as in force on 31 May 2015: not archived. Annex I footnote (4) makes its explanations, remarks and exceptions apply to this rubric; an extra exception can exist. The record states this as UNKNOWN.",
+            "Flemish Government designations of temporary and mobile installations (DABM art. 5.1.1, 10° and 11°): not read for this rubric. The record states this."
+          ]
+        },
+        {
+          "propositionId": "lk-3baf4efa-0f86-4df1-a141-dfb7ce05c074",
+          "inputSha256": "ef8572e1aa2ca5944bcef00d5340210e879d64cffea001728c046999acc3cfef",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/1/text",
+              "explanation": "'A later request for exemption on ground 2° or 3° is then too late' follows directly after the lapse of the sixty days, so it can be read as too late once that term has passed. Under art. 105, § 3, and art. 110, § 3, only the transfer itself is the cut-off; after sixty days without a decision the transfer may take place but need not have.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Write: if the transfer then takes place, a request on ground 2° or 3° filed after it is inadmissible; the lapse of the sixty days itself does not close the possibility.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e8",
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations/4",
+              "explanation": "The record does not say what counts as a transfer and calls the rule relevant to a company that sells or buys. Soil Decree art. 2, 18°, also covers, among others, granting or ending a long lease, a building right or usufruct, a concession, and mergers or contributions, and excludes for instance expropriation.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the definition of art. 2, 18°, as a condition and widen the relevance note accordingly.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The note on the acquirer omits VLAREBO art. 145: an exemption that the transferor obtained under art. 105, § 1, 2° or 3°, or art. 110, § 1, 2° or 3°, passes to the acquirer by operation of law under three conditions. The text does not say whether that also holds in the accelerated procedure.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention VLAREBO art. 145 and keep its application to art. 115 as UNKNOWN.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4354cc07d9f506ab2132af49",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-afbbbca6a379b2bcccfa9445",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e9c803f27d5726fe378b9f5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-60b98cefc002b168be51130b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ac023e6425904203235d8f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-406a0ecbb067e42a2119058e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ef0a1ff512405e9cbd4fc1c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50367b1c1969f5df9732e841",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f02d650f177625ccc07565eb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-653956a194dfd0d17bd96fe9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a31db5d01b7746f20ac2ad78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d96ad39b76af3009d5e3c281",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5803b5221c7ce3804a8e1e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aaa729f70ffdbec0071a2e19",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ebf46cecadaf3691d40b3e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-935153af3461d9e9d7bda7d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d76d07c7466737d8f38e671d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8881315440d742f4bfe95c7a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6a9228aef82a386affbb111",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6b8e210b7f4525e4e4c4908b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b82063272e8429464dca946",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cc6f670adecf049a59f2ce5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92dd74a43c0e9dfe587778da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b456f89019a75ff3a172411b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c384dca2577112959bf4efd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1525021332a20f911ba28f64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77998c50b6b7b940c7ccf92c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-71ac7ad8dbf2b217fbe8d3f9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-65e8bf9e35721e3e66d14632",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-41d654304ea9ba8512553091",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a": "303310581aaeb4f7b14aaa1631755abdbfbc69cdc713f6dfe8a7e138ee9a4744",
+            "lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79": "2350d7ebbde71f14aa85f8ab1a5694ea89224a0e30a2a45ebb837d1fe473a740",
+            "lk-fab47f37-2b5b-40a6-96c1-6ad7d5978e25": "3382d350e9fbc04b2feb4148e93240b22b820a44be65d43d6d35bed5c7aae024"
+          },
+          "attestation": {
+            "propositionSha256": "ef8572e1aa2ca5944bcef00d5340210e879d64cffea001728c046999acc3cfef",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to any transferor of risk land in Flanders who uses art. 115, including a construction company that owns or uses such land.",
+            "blind": true
+          },
+          "notes": "Art. 115 complete, arts. 105 and 110 complete, arts. 12, 23, 82undecies, 102, 102bis, 104, 109, 164 and VLAREBO arts. 143 to 148 read. The reading that the cut-off is the transfer under art. 115 is marked as a reading. The future version of art. 115 keeps § 6."
+        },
+        {
+          "propositionId": "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+          "inputSha256": "b5a3bd80b2442ea81c9224b9b8bd7fa450e444f379f2f07c0e16464e265630cb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The action lists bankruptcy as a trigger, but the actor field names only the operator and the transferor. Soil Decree arts. 34 and 123, § 1, give the initiative on bankruptcy to the curator, within sixty days of establishing that the bankrupt trader or company owns risk land; the trigger is the bankruptcy of the owner of the land, not of an operator who does not own it. The row and legend themselves are rendered correctly, hence minor.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add to the actor or a condition: on bankruptcy of a trader or company that owns the risk land the curator takes the initiative (arts. 34 and 123, § 1).",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/conditions/3/text",
+              "explanation": "VLAREBO art. 21 speaks of column 8 of the classification list, and the record follows that wording. In the archived VLAREM II annex 1 (legend, version from 3 November 2026) the column headed 'VLAREBO' is numbered column 7. A reader who opens the current list looks in the wrong column.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that the column meant is the one headed 'VLAREBO', numbered column 7 in the list from 3 November 2026.",
+              "rootCause": "STALE_VERSION",
+              "evidenceIds": [
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-92db4e3b25536d257e3fc1bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99e973e7180e48e80a4900cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf0b7b9f6252e91e27aeb1ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdf4b4ceb02273c4f8ed5d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22816d4edede6200c82a2a4e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c81a2455c3fa037b4d5e4138",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be03bb96565b3f776998d094",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3b8677900575155d26288ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b310363f8e6cd87ad77ae885",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-403138232dbe0e5bd7f90790",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a697b216c87cb46fc87513c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6f426300e5d99da503f20f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5ec9643f4e6c5838931d3e99",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ebd4450c8c76bf131a38bf47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bb2dea57996875406ae9a152",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b269763a12d276b4dec9e91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c384dca2577112959bf4efd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1525021332a20f911ba28f64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-efab74f12874401c32b08165",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91b257234afbfd0f06fd8b1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5cade6f85b76336e5eb0d9e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7070783f5b21753df632941f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f2d99b657b6a45f74ca1c09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-495fa598aba771ad91d1021b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-409966f54ae2115b642d6c8b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd4ca2af4ac1970ea2f18046",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+            "lk-68560b7a-ee04-474c-8c26-c877d10d2a05": "1a940b9b74f52fda0aa0eaa42ad71070b664eb13251f18f3ac6d691a04d0a642",
+            "lk-7016b71a-2f4a-42a2-af92-000000000003": "0297ef66f4d1c06fdc514314c08b8b371335905c56107b994b4752b9ce2bfae7"
+          },
+          "attestation": {
+            "propositionSha256": "b5a3bd80b2442ea81c9224b9b8bd7fa450e444f379f2f07c0e16464e265630cb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies in Flanders to operators and transferors of land with such a discharge begun before 1 June 2015, whatever their sector, so also a construction company.",
+            "blind": true
+          },
+          "notes": "Row 52.1.1, 2° = O in both archived texts; neighbouring rows 52.1.1, 3°, 52.1.2 and 52.2 read; art. 31 terms for operator and owner, art. 21 and art. 64, § 1, compared.",
+          "unreadSources": [
+            "VLAREM I annex 1 (classification list) as in force on 31 May 2015: not archived. Annex I footnote (4) makes its explanations, remarks and exceptions apply to this rubric; an extra exception can exist. The record states this as UNKNOWN.",
+            "Flemish Government designations of temporary and mobile installations (DABM art. 5.1.1, 10° and 11°): not read for this rubric. The record states this.",
+            "Annex 2B to title I of VLAREM as in force on 31 May 2015: not archived, so which substances fall under the row cannot be decided. The record states this as UNKNOWN."
+          ]
+        },
+        {
+          "propositionId": "lk-7bed7147-3702-41f0-a591-856b1eae7865",
+          "inputSha256": "35305574cc1708d260fd31f2972ffb68f48502b27596a076e87ab4e093b6cc9f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1/text",
+              "explanation": "Art. 10, §§ 2 and 3, allow the step down only if the higher quality cannot be reached 'wegens de kenmerken van de bodemverontreiniging of van de verontreinigde gronden' (because of the characteristics of the contamination or of the land) by using these techniques. The summary leaves that cause out. § 4 has no such cause and imposes use restrictions 'zo nodig' (where needed). Background to the claim, not the claim itself.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the cause for §§ 2 and 3 and 'where needed' for § 4.",
+              "rootCause": "OVERGENERALISED",
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f247e1779c97bf6574f7acfd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e275cfbb905878e7f39d649c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6901bd5a748ba38dd8bdf1d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-92dd74a43c0e9dfe587778da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cfc966c107c479403edefab8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d52ebd4676ffa99bbb35f11c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d3cfa16dedc9829cc8fc3012",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f8093801139fcdb6c77ed66",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c8d4b2b5bf76c70a4f17ed82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0fffab56f6c8758982a5c02b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-efab74f12874401c32b08165",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e2f784662346b38d79d865a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a700792ba55658b28121cc80",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-01f355ff9393b8252cab1019",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d20fa8782c8bd5c6a173584",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bcb362d4612071d6ae150623",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bacf8683910d5749eca62bf4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16cb955802ca20b7ae2d7d5b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e534a73a551ea978e1634366",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-292473e84b99ea6b00d6bbdc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6126be75542f236d9435a1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4904b2337effea02cafe27ec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db81d485ae02e4900589b970",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a8969f1c5ffec58f557c8391",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d53e42076a1d438d43add331",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d5d5f6767db0f72258535099",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-54076ee7e52792b8470f7af2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b898e97265c8694de3e620e7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b87cdec89e56e0a08bd82462",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1a4a912de91de26c4547b4e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c384dca2577112959bf4efd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1525021332a20f911ba28f64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d": "dff7723a1a86fda607313cc8033a34608e45604ff5d1027f593adb53ab53a0a7"
+          },
+          "attestation": {
+            "propositionSha256": "35305574cc1708d260fd31f2972ffb68f48502b27596a076e87ab4e093b6cc9f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to every selection of remediation techniques under the Flemish Soil Decree, including where a construction company is liable to remediate or draws up or carries out the project.",
+            "blind": true
+          },
+          "notes": "Art. 10 and art. 21 complete, arts. 14, 24, 27, 27bis, 131, 144 and VLAREBO art. 48 read. The record rightly keeps the technique's cost (part of the test) apart from the person's means. No derogation from § 6 found in the archived decree other than art. 164.",
+          "unreadSources": [
+            "Flemish Government rules on the financial-capacity arrangement of art. 14, § 2: not found in the archived VLAREBO. No effect on the claim; the record states it."
+          ]
+        },
+        {
+          "propositionId": "lk-8a13f9bc-64e2-446d-992d-26cb0d5a7674",
+          "inputSha256": "7d17b547255e59402d5f01b6a703ecfa3ecb09c0d64c51f6e42a59471df78b17",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/conditions/2/text",
+              "explanation": "VLAREBO art. 21 speaks of column 8 of the classification list, and the record follows that wording. In the archived VLAREM II annex 1 (legend, version from 3 November 2026) the column headed 'VLAREBO' is numbered column 7. A reader who opens the current list looks in the wrong column.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that the column meant is the one headed 'VLAREBO', numbered column 7 in the list from 3 November 2026.",
+              "rootCause": "STALE_VERSION",
+              "evidenceIds": [
+                "e5",
+                "e8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c906e22c66b096a7057ac557",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f0216ae822f6264ce3f2c042",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-79cbabc71f7ce2357734b776",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-935bc585d513ad41f4d0e95d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78dea8af94d7194f806eee93",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5a7c1f8237100c416522709",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-757c06bebab98b46a7829818",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f2d99b657b6a45f74ca1c09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-626b95a9c550efcb30e39df0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ca687835df7a3441098758f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd4ca2af4ac1970ea2f18046",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db6d0e8851735a3e420a925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aa84c399daee66f600d4e69c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46b5c172e1d82971fde71f49",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-17ee056513ada598990056a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1afd1036620cb13d9ec93f34",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c384dca2577112959bf4efd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1525021332a20f911ba28f64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6": "b83317f56b297adf0ec850a8d3256b8812b0c541c7516233cc7849e99a63665d"
+          },
+          "attestation": {
+            "propositionSha256": "7d17b547255e59402d5f01b6a703ecfa3ecb09c0d64c51f6e42a59471df78b17",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Concerned operators of designated permit-bound installations in Flanders; kept as history, since both dates have passed.",
+            "blind": true
+          },
+          "notes": "Art. 33bis, legend S 1° to 3° with the list a) to k), VLAREBO arts. 21 and 64, § 3, and art. 20 of annex 1 to the enforcement decree compared item by item. The historical state is justified for the dates, and the record says that the article is not repealed and is still listed as an infringement.",
+          "unreadSources": [
+            "Decree of 25 May 2012, art. 17, named in the legend: not archived. It may hold transitional rules for legend S, 3°; the record states this as UNKNOWN.",
+            "Versions of art. 33bis and of the legend in force in 2014 and 2015: not archived. The wording then in force cannot be confirmed; both dates are repeated in the current text.",
+            "Column mark S per rubric and transitional law of the enforcement decree: not checked; the record states this."
+          ]
+        },
+        {
+          "propositionId": "lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f",
+          "inputSha256": "b6b7c8f6025c7aa73179eb5b1c8f2655d5f3297d12423c9004e780ac1bde766d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/6/text",
+              "explanation": "Art. 135 ends with 'voor zover de saneringswerken plaatsvinden binnen een strook vanaf de bovenste rand van het talud van het oppervlaktewaterlichaam tot vijf meter landinwaarts'. The quotation holds it, but the condition text does not mention it. It most naturally limits the exclusions, in which case the statement on art. 71 holds, but the sentence can also be read as limiting the whole application of chapters V and VI.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the proviso (strip from the top edge of the bank to five metres inland) and say that it is read as limiting the exclusions, with the other reading left open.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e798684dbd816210e1a15012",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b51ed21f3af3d19725177c4d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-adf8cd445b5793ef34ccfdc2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c6bb15ae4cf71fe39368198",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ae1e9889991d2ea5fa1c5623",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e287476522d8097d5552494e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c46604dca28804611dffb53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70b06ad5ea768b87c0b27ffc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-01db6e6f5e3b37041b7d4428",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-94111334c6b96bccb6b2b89b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b73e47a5baa06e2deda8505b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-268a926d5ed17ad29ad4e22e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b626190e0ed247c9d1224a8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a32f04c7e54d98cff270adaa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-81d62e577ed243d5f0959153",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a65c9fa6445f9a26a5102a5f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4904b2337effea02cafe27ec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-92b8e6603f8519790c870847",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8387e0db2304f7b2e170da4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76be2f9b6b5921836e87a65a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53e6c903270f6ba36db6b2ec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39b0036224c24fe3e46cd17d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-430f97f28b94b954065538c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c05d700f7ac597955bb054",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-872cf3769468a34dd4deb6a1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-826913472e6f9978d714cb7c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-10f70e7be6b9885a127dbaf6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1af062c4eecd6482b8862f9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-41d3e33e8faad16a3d971093",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c384dca2577112959bf4efd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1525021332a20f911ba28f64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d666803d2d24c4f6dc8d369",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aeb9447882a808f53b660a05",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46c7dcb6c51ce0a8740627f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-782098f44f9e4f28bf726989",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-918b900ca695a25bed6f9efd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-17685048-6e38-4b93-b391-935ea8d267dc": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+            "lk-df50f958-d21b-4b53-8ddb-1e20a6504e10": "46b2a62593805d97e28776e0b2cc803377f136e06381e7f344cdfdc179ef9faa"
+          },
+          "attestation": {
+            "propositionSha256": "b6b7c8f6025c7aa73179eb5b1c8f2655d5f3297d12423c9004e780ac1bde766d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies in Flanders to whoever has to carry out imposed aftercare, which can be a construction company as operator, user or owner, not as mere contractor.",
+            "blind": true
+          },
+          "notes": "Art. 71 (current and future version), arts. 92, 97, 104, 109, 115, 122, 135, 161bis and VLAREBO arts. 8 to 12/1 read. The duty depends on OVAM's request and on the person who has to carry out the aftercare, as stated. The VLAREBO rules serve as context and have their own records, so no split is needed.",
+          "unreadSources": [
+            "Flemish Government derogations under art. 97, § 3, and art. 164: not checked. The record states this."
+          ]
+        },
+        {
+          "propositionId": "lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd",
+          "inputSha256": "a1da960eee75970d3838959c5d500c20baccffee5e0023c4c81b0cd65f97505f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The action lists bankruptcy as a trigger, but the actor field names only the operator and the transferor. Soil Decree arts. 34 and 123, § 1, give the initiative on bankruptcy to the curator, within sixty days of establishing that the bankrupt trader or company owns risk land; the trigger is the bankruptcy of the owner of the land, not of an operator who does not own it. The row and legend themselves are rendered correctly, hence minor.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add to the actor or a condition: on bankruptcy of a trader or company that owns the risk land the curator takes the initiative (arts. 34 and 123, § 1).",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/conditions/3/text",
+              "explanation": "VLAREBO art. 21 speaks of column 8 of the classification list, and the record follows that wording. In the archived VLAREM II annex 1 (legend, version from 3 November 2026) the column headed 'VLAREBO' is numbered column 7. A reader who opens the current list looks in the wrong column.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that the column meant is the one headed 'VLAREBO', numbered column 7 in the list from 3 November 2026.",
+              "rootCause": "STALE_VERSION",
+              "evidenceIds": [
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-92db4e3b25536d257e3fc1bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99e973e7180e48e80a4900cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf0b7b9f6252e91e27aeb1ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdf4b4ceb02273c4f8ed5d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22816d4edede6200c82a2a4e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c81a2455c3fa037b4d5e4138",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be03bb96565b3f776998d094",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3b8677900575155d26288ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b310363f8e6cd87ad77ae885",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-403138232dbe0e5bd7f90790",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a697b216c87cb46fc87513c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6f426300e5d99da503f20f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5ec9643f4e6c5838931d3e99",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ebd4450c8c76bf131a38bf47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bb2dea57996875406ae9a152",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b269763a12d276b4dec9e91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c384dca2577112959bf4efd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1525021332a20f911ba28f64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-efab74f12874401c32b08165",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91b257234afbfd0f06fd8b1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5cade6f85b76336e5eb0d9e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7070783f5b21753df632941f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f2d99b657b6a45f74ca1c09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-495fa598aba771ad91d1021b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-409966f54ae2115b642d6c8b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd4ca2af4ac1970ea2f18046",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+            "lk-68560b7a-ee04-474c-8c26-c877d10d2a05": "1a940b9b74f52fda0aa0eaa42ad71070b664eb13251f18f3ac6d691a04d0a642",
+            "lk-7016b71a-2f4a-42a2-af92-000000000003": "0297ef66f4d1c06fdc514314c08b8b371335905c56107b994b4752b9ce2bfae7"
+          },
+          "attestation": {
+            "propositionSha256": "a1da960eee75970d3838959c5d500c20baccffee5e0023c4c81b0cd65f97505f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies in Flanders to operators and transferors of land with such a discharge begun before 1 June 2015, whatever their sector, so also a construction company.",
+            "blind": true
+          },
+          "notes": "Row 52.2, 2° = O in both archived texts, with the agriculture exception and its proviso; row 52.1.1, 2° = O; art. 31 terms, art. 21 and art. 64, § 1, compared. Consistent with the sibling record on rubric 52.1.1, 2°.",
+          "unreadSources": [
+            "VLAREM I annex 1 (classification list) as in force on 31 May 2015: not archived. Annex I footnote (4) makes its explanations, remarks and exceptions apply to this rubric; an extra exception can exist. The record states this as UNKNOWN.",
+            "Flemish Government designations of temporary and mobile installations (DABM art. 5.1.1, 10° and 11°): not read for this rubric. The record states this.",
+            "Annex 2B to title I of VLAREM as in force on 31 May 2015: not archived, so which substances fall under the row cannot be decided. The record states this as UNKNOWN."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 6.0
+        }
+      ]
+    }
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "createdAt": "2026-12-24T07:47:26Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
