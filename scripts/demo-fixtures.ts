@@ -407,6 +407,15 @@ export interface DemoText {
     readonly heatPump: string;
     readonly product: string;
   };
+  /** A house handed over, a leak reported later and a contract that renews (BC64, 65, 68, 76). */
+  readonly afterHandover: {
+    readonly reservation: string;
+    readonly buyer: string;
+    readonly customer: string;
+    readonly leak: string;
+    readonly nextStep: string;
+    readonly contract: string;
+  };
   /** Two invented hazardous products (BC49, ADR 0114). */
   readonly products: {
     readonly foam: string;
@@ -716,6 +725,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       heatPump: 'Warmtepomp dak (demo)',
       product: 'Isolatieplaat Voorbeeld 100 (demo)',
     },
+    afterHandover: {
+      reservation: 'Voegwerk aan de achtergevel nog af te werken (demo)',
+      buyer: 'Koper woning (demo)',
+      customer: 'Klant Voorbeeld (demo)',
+      leak: 'Water aan het dakraam na hevige regen (demo)',
+      nextStep: 'Dakwerker laten kijken',
+      contract: 'Jaarlijks onderhoud gasketel (demo)',
+    },
     products: {
       foam: 'PU-schuim Voorbeeld (demo)',
       primer: 'Primer Voorbeeld (demo)',
@@ -1018,6 +1035,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       boiler: 'Chaudière gaz, chaufferie (démo)',
       heatPump: 'Pompe à chaleur, toit (démo)',
       product: 'Panneau isolant Exemple 100 (démo)',
+    },
+    afterHandover: {
+      reservation: 'Joints de la façade arrière à terminer (démo)',
+      buyer: 'Acquéreur de la maison (démo)',
+      customer: 'Client Exemple (démo)',
+      leak: 'Infiltration au châssis de toit après de fortes pluies (démo)',
+      nextStep: 'Faire venir le couvreur',
+      contract: 'Entretien annuel de la chaudière gaz (démo)',
     },
     products: {
       foam: 'Mousse PU Exemple (démo)',

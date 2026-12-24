@@ -220,6 +220,15 @@ import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
 import * as equipmentInspections from '../application/equipment-inspections';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as afterSales from '../application/after-sales';
+import { D1AfterSalesStore } from './adapters/d1-after-sales-store';
+import { handoverReminders } from '../application/handover-reminders';
+import * as heldAmounts from '../application/held-amounts';
+import { D1HeldAmountStore } from './adapters/d1-held-amount-store';
+import * as maintenanceContracts from '../application/maintenance-contracts';
+import { D1MaintenanceContractStore } from './adapters/d1-maintenance-contract-store';
+import * as projectAcceptances from '../application/project-acceptances';
+import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
 import * as energyEvidence from '../application/energy-evidence';
@@ -2340,6 +2349,145 @@ const SITE_SAFETY_RECORD_HANDLERS = {
     }),
   'equipmentInspection.remove': siteRead(
     (c) => equipmentInspections.removeEquipmentInspection(equipmentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+const acceptanceDeps = (c: Context): projectAcceptances.ProjectAcceptanceDeps => ({
+  ...c.sites,
+  acceptances: new D1ProjectAcceptanceStore(c.env.DB),
+});
+const afterSalesDeps = (c: Context): afterSales.AfterSalesDeps => ({
+  ...c.sites,
+  afterSales: new D1AfterSalesStore(c.env.DB),
+});
+const heldDeps = (c: Context): heldAmounts.HeldAmountDeps => ({
+  ...c.sites,
+  held: new D1HeldAmountStore(c.env.DB),
+});
+const contractDeps = (c: Context): maintenanceContracts.MaintenanceContractDeps => ({
+  ...c.sites,
+  contracts: new D1MaintenanceContractStore(c.env.DB),
+});
+
+/** An added record: 201, or 200 with what is stored when the same request came before. */
+const added =
+  <T extends { readonly replayed: boolean }>(
+    run: (c: Context, body: unknown) => Promise<Result<T>>,
+  ): Handler =>
+  (c) =>
+    withJson(c, async (body) => {
+      const result = await run(c, body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    });
+
+/** Work after handover: dates, complaints, money held back and contracts (BC64, 65, 68, 76). */
+const HANDED_OVER_HANDLERS = {
+  'project.acceptance.get': siteRead(
+    (c) => projectAcceptances.getAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.acceptance.save': siteMutation((c, b) =>
+    projectAcceptances.saveAcceptance(acceptanceDeps(c), c.actor, id(c), b),
+  ),
+  'project.acceptance.remove': siteRead(
+    (c) => projectAcceptances.removeAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'afterSales.list': siteRead(
+    (c) => afterSales.listAfterSales(afterSalesDeps(c), c.actor),
+    (value) => value,
+  ),
+  'afterSales.add': added((c, b) => afterSales.addAfterSales(afterSalesDeps(c), c.actor, b)),
+  'afterSalesFile.update': siteMutation((c, b) =>
+    afterSales.updateAfterSales(afterSalesDeps(c), c.actor, id(c), b),
+  ),
+  'afterSalesFile.remove': siteRead(
+    (c) => afterSales.removeAfterSales(afterSalesDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'afterSalesPhoto.get': async (c) => {
+    const result = await afterSales.readAfterSalesPhoto(
+      afterSalesDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { photo, object } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+  },
+  'afterSalesPhoto.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const result = await afterSales.uploadAfterSalesPhoto(afterSalesDeps(c), c.actor, {
+      fileId: id(c),
+      photoId: c.params['photoId'] ?? '',
+      declaredType: (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null,
+      bytes,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'afterSalesPhoto.remove': siteRead(
+    (c) =>
+      afterSales.removeAfterSalesPhoto(
+        afterSalesDeps(c),
+        c.actor,
+        id(c),
+        c.params['photoId'] ?? '',
+      ),
+    (value) => value,
+  ),
+  'heldAmounts.list': siteRead(
+    (c) => heldAmounts.listHeld(heldDeps(c), c.actor),
+    (value) => value,
+  ),
+  'heldAmounts.add': added((c, b) => heldAmounts.addHeld(heldDeps(c), c.actor, b)),
+  'heldAmount.update': siteMutation((c, b) =>
+    heldAmounts.updateHeld(heldDeps(c), c.actor, id(c), b),
+  ),
+  'heldAmount.remove': siteRead(
+    (c) => heldAmounts.removeHeld(heldDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'heldAmount.releases.add': added((c, b) =>
+    heldAmounts.addRelease(heldDeps(c), c.actor, id(c), b),
+  ),
+  'heldRelease.update': siteMutation((c, b) =>
+    heldAmounts.updateRelease(heldDeps(c), c.actor, id(c), b),
+  ),
+  'heldRelease.remove': siteRead(
+    (c) => heldAmounts.removeRelease(heldDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'maintenanceContracts.list': siteRead(
+    (c) => maintenanceContracts.listContracts(contractDeps(c), c.actor),
+    (value) => value,
+  ),
+  'maintenanceContracts.add': added((c, b) =>
+    maintenanceContracts.addContract(contractDeps(c), c.actor, b),
+  ),
+  'maintenanceContract.update': siteMutation((c, b) =>
+    maintenanceContracts.updateContract(contractDeps(c), c.actor, id(c), b),
+  ),
+  'maintenanceContract.remove': siteRead(
+    (c) => maintenanceContracts.removeContract(contractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'handoverReminders.get': siteRead(
+    (c) =>
+      handoverReminders(
+        { ...afterSalesDeps(c), ...acceptanceDeps(c), ...heldDeps(c), ...contractDeps(c) },
+        c.actor,
+      ),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -4543,6 +4691,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...VEHICLE_LETTER_HANDLERS,
   ...OFFICE_MONEY_HANDLERS,
   ...CONDITION_HANDLERS,
+  ...HANDED_OVER_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...SUPPLIER_INVOICE_HANDLERS,
@@ -4916,6 +5065,14 @@ export default {
     );
     console.log(
       JSON.stringify({ level: 'info', message: 'site condition maintenance', ...condition }),
+    );
+    // Complaints after handover (BC64, ADR 0130): the years on Company choices. Counts only.
+    const complaints = await afterSales.afterSalesMaintenance(
+      { ...nightlySites, afterSales: new D1AfterSalesStore(env.DB) },
+      now,
+    );
+    console.log(
+      JSON.stringify({ level: 'info', message: 'after-sales maintenance', ...complaints }),
     );
     // Letters about a vehicle's fines (BC60, ADR 0128): the periods on Company choices. Counts only.
     const letters = await vehicleLetters.vehicleLetterMaintenance(

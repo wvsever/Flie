@@ -1,0 +1,109 @@
+/**
+ * Maintenance contracts and their renewal (BC76, ADR 0132) as the page shows them, after art.
+ * VI.91 of the Economic Law Code. Advice worked out in the browser; nothing is sent or renewed by
+ * itself. Pure functions.
+ */
+import { belgianPublicHolidays } from '../shared/belgian-holidays';
+import { shiftDays } from '../shared/today';
+import { addMonths } from './maintenance-rules';
+
+export interface ContractFields {
+  readonly worksiteId: string;
+  readonly label: string;
+  readonly reference: string | null;
+  readonly customer: string | null;
+  readonly customerKind: 'consumer' | 'business' | null;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly renewalMonths: number | null;
+  readonly objectBy: string | null;
+  readonly noticeMonths: number | null;
+  readonly remindedOn: string | null;
+  readonly endedOn: string | null;
+}
+export interface MaintenanceContract extends ContractFields {
+  readonly id: string;
+  readonly version: number;
+  readonly siteLabel: string;
+  readonly siteAddress: string | null;
+}
+
+/** Art. VI.91, § 1/1 applies from this day (act of 20 April 2026). */
+export const REMINDER_LAW_FROM = '2027-05-01';
+/** Art. VI.91, § 2: after a tacit renewal a consumer's notice is two months at most. */
+export const LONGEST_NOTICE = 2;
+
+export type ReminderAdvice =
+  /** No tacit renewal, a business customer, or a contract of a month or less. */
+  | { readonly kind: 'none' }
+  /** The kind of customer or the last day to object is not recorded. */
+  | { readonly kind: 'unknown' }
+  | {
+      readonly kind: 'duty' | 'unclear' | 'not-yet';
+      /** The last day the reminder may arrive. */
+      readonly by: string;
+      /** That day is a Saturday, Sunday or public holiday. */
+      readonly dayOff: boolean;
+      readonly remindedOn: string | null;
+    };
+
+export function isDayOff(date: string): boolean {
+  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return (
+    weekday === 0 ||
+    weekday === 6 ||
+    belgianPublicHolidays(Number(date.slice(0, 4))).some((holiday) => holiday.date === date)
+  );
+}
+
+/**
+ * The reminder a consumer gets fifteen days before the last day to object, at the latest. The act
+ * holds no transitional rule: when only the last day to object falls after its start, Flie says it
+ * is unclear.
+ */
+export function reminderAdvice(contract: ContractFields): ReminderAdvice {
+  const { renewalMonths, customerKind, startsOn, endsOn, objectBy, endedOn } = contract;
+  if (renewalMonths === null || customerKind === 'business' || endedOn !== null)
+    return { kind: 'none' };
+  // The first day of a second month: a contract of one month ends the day before.
+  if (endsOn !== null && endsOn < addMonths(startsOn, 1)) return { kind: 'none' };
+  if (customerKind === null || objectBy === null) return { kind: 'unknown' };
+  const by = shiftDays(objectBy, -15);
+  return {
+    kind: by >= REMINDER_LAW_FROM ? 'duty' : objectBy >= REMINDER_LAW_FROM ? 'unclear' : 'not-yet',
+    by,
+    dayOff: isDayOff(by),
+    remindedOn: contract.remindedOn,
+  };
+}
+
+/** The contract after one tacit renewal: later days, and no reminder sent yet. */
+export function renewed(contract: ContractFields): ContractFields | null {
+  const { renewalMonths, endsOn, objectBy } = contract;
+  if (renewalMonths === null || endsOn === null) return null;
+  // The day after the end moves by whole months, so a month's last day stays a last day.
+  const move = (date: string): string =>
+    shiftDays(addMonths(shiftDays(date, 1), renewalMonths), -1);
+  return {
+    ...contract,
+    endsOn: move(endsOn),
+    objectBy: objectBy === null ? null : move(objectBy),
+    remindedOn: null,
+  };
+}
+
+/** The next day that matters: the reminder not yet sent, the last day to object, or the end. */
+export function nextDay(
+  contract: ContractFields,
+  today: string,
+): { readonly kind: 'remind' | 'object' | 'ends' | 'renewed'; readonly on: string } | null {
+  if (contract.endedOn !== null || contract.endsOn === null) return null;
+  const { endsOn, objectBy, renewalMonths, remindedOn } = contract;
+  if (endsOn < today) return { kind: renewalMonths === null ? 'ends' : 'renewed', on: endsOn };
+  const advice = reminderAdvice(contract);
+  if ('by' in advice && remindedOn === null && objectBy !== null && objectBy >= today)
+    return { kind: 'remind', on: advice.by };
+  if (renewalMonths !== null && objectBy !== null && objectBy >= today)
+    return { kind: 'object', on: objectBy };
+  return { kind: 'ends', on: endsOn };
+}

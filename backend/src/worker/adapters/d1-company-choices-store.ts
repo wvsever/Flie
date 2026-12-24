@@ -117,6 +117,7 @@ const ROW_FLAGS = [
   'payOwnTools',
   'privacyLog',
   'maintenanceRegister',
+  'afterSales',
   'energyEvidence',
   'customerPayments',
   'bankruptcyFiles',
@@ -137,6 +138,7 @@ const ROW_NUMBERS = [
   'neighbourPhotoYears',
   'vehicleLetterDays',
   'vehicleLetterYears',
+  'afterSalesYears',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 /** Texts and answers from a list; the server checks each before it is stored. */
 const ROW_TEXTS = [
@@ -154,6 +156,7 @@ const ROW_CARDS = [
   'payRecords',
   'privacyLog',
   'maintenanceRegister',
+  'afterSales',
   'energyEvidence',
   'customerPayments',
   'bankruptcyFiles',

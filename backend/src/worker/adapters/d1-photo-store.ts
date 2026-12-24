@@ -167,7 +167,9 @@ export class D1PhotoStore implements PhotoStore {
              -- Photos of ground findings (BC27, ADR 0066).
              UNION ALL SELECT size_bytes FROM ground_finding_photos
              -- Photos of the street and the neighbours (BC54, ADR 0127).
-             UNION ALL SELECT size_bytes FROM condition_photos)`,
+             UNION ALL SELECT size_bytes FROM condition_photos
+             -- Photos of complaints after handover (BC64, ADR 0130).
+             UNION ALL SELECT size_bytes FROM after_sales_photos)`,
       )
       .all<{ bytes: number; n: number }>();
     return { bytes: rows.results[0]?.bytes ?? 0, count: rows.results[0]?.n ?? 0 };

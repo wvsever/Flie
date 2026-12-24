@@ -222,6 +222,13 @@ export interface CompanyChoiceValues {
    */
   readonly maintenanceRegister: boolean;
   /**
+   * Whether administrators keep a file per complaint after handover, with photos (BC64, ADR 0130).
+   * Off by default; while off nothing is listed, added or changed.
+   */
+  readonly afterSales: boolean;
+  /** Years a closed file is kept after the year it was closed, also while it is off. */
+  readonly afterSalesYears: number;
+  /**
    * Whether administrators collect, per project, what counts for the energy performance
    * declaration (BC62, ADR 0117). Off by default, on the same terms.
    */
@@ -321,6 +328,8 @@ export const SITE_PHOTO_YEARS = [1, 30] as const;
 export const VEHICLE_LETTER_DAYS = [30, 365] as const;
 /** The range an administrator can choose from. */
 export const VEHICLE_LETTER_YEARS = [1, 3] as const;
+/** The range an administrator can choose from. */
+export const AFTER_SALES_YEARS = [1, 11] as const;
 
 /** The cards whose last change is recorded; the withholding card holds two values. */
 export type ChoiceCard =
@@ -348,6 +357,7 @@ export type ChoiceCard =
   | 'payRecords'
   | 'privacyLog'
   | 'maintenanceRegister'
+  | 'afterSales'
   | 'energyEvidence'
   | 'customerPayments'
   | 'bankruptcyFiles'
@@ -381,6 +391,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'payRecords',
   'privacyLog',
   'maintenanceRegister',
+  'afterSales',
   'energyEvidence',
   'customerPayments',
   'bankruptcyFiles',
@@ -464,6 +475,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   chainCheck: false,
   asbestosCheck: false,
   maintenanceRegister: false,
+  afterSales: false,
+  afterSalesYears: 10,
   energyEvidence: false,
   customerPayments: false,
   bankruptcyFiles: false,
@@ -508,6 +521,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     payRecords: null,
     privacyLog: null,
     maintenanceRegister: null,
+    afterSales: null,
     energyEvidence: null,
     customerPayments: null,
     bankruptcyFiles: null,
@@ -613,7 +627,7 @@ function readAddedChoices(
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
- * privacy log or its years, `maintenanceRegister`, `energyEvidence`, the equipment register, the
+ * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, the equipment register, the
  * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51 or BC55, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -777,6 +791,16 @@ export function readChoiceValues(
   if (typeof asbestosCheck !== 'boolean') return { ok: false, field: 'asbestosCheck' };
   const maintenanceRegister = body['maintenanceRegister'] ?? current.maintenanceRegister;
   if (typeof maintenanceRegister !== 'boolean') return { ok: false, field: 'maintenanceRegister' };
+  const afterSales = body['afterSales'] ?? current.afterSales;
+  if (typeof afterSales !== 'boolean') return { ok: false, field: 'afterSales' };
+  const afterSalesYears = body['afterSalesYears'] ?? current.afterSalesYears;
+  if (
+    typeof afterSalesYears !== 'number' ||
+    !Number.isInteger(afterSalesYears) ||
+    afterSalesYears < AFTER_SALES_YEARS[0] ||
+    afterSalesYears > AFTER_SALES_YEARS[1]
+  )
+    return { ok: false, field: 'afterSalesYears' };
   const energyEvidence = body['energyEvidence'] ?? current.energyEvidence;
   if (typeof energyEvidence !== 'boolean') return { ok: false, field: 'energyEvidence' };
   const customerPayments = body['customerPayments'] ?? current.customerPayments;
@@ -847,6 +871,8 @@ export function readChoiceValues(
       chainCheck,
       asbestosCheck,
       maintenanceRegister,
+      afterSales,
+      afterSalesYears,
       energyEvidence,
       customerPayments,
       bankruptcyFiles,
@@ -920,6 +946,8 @@ export function changedCards(
   if (before.privacyLog !== after.privacyLog || before.privacyLogYears !== after.privacyLogYears)
     changed.push('privacyLog');
   if (before.maintenanceRegister !== after.maintenanceRegister) changed.push('maintenanceRegister');
+  if (before.afterSales !== after.afterSales || before.afterSalesYears !== after.afterSalesYears)
+    changed.push('afterSales');
   if (before.energyEvidence !== after.energyEvidence) changed.push('energyEvidence');
   if (before.customerPayments !== after.customerPayments) changed.push('customerPayments');
   if (before.bankruptcyFiles !== after.bankruptcyFiles) changed.push('bankruptcyFiles');

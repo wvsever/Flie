@@ -115,3 +115,7 @@
 | [EV-3b8c73e5-5196-40e8-a453-a0a9187e0555](evidence/ev-3b8c73e5-5196-40e8-a453-a0a9187e0555.md#ev-3b8c73e5-5196-40e8-a453-a0a9187e0555) | Money in and out: payments, quotations, supplier invoices and bankruptcies (BC66, BC69, BC70, BC77) |
 | [EV-85494e08-c2fe-423b-bbd7-9f910f6c8f58](evidence/ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58.md#ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58) | Photos of the street and the neighbours, and access notices (BC54) |
 | [EV-60ef5106-e5b7-459d-b1ad-7aec2fec9c39](evidence/ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39.md#ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39) | Dates of a public tender on its quotation (BC58) |
+| [EV-d033f2ae-c285-4b33-b663-5a82982aaacb](evidence/ev-d033f2ae-c285-4b33-b663-5a82982aaacb.md#ev-d033f2ae-c285-4b33-b663-5a82982aaacb) | Acceptance and guarantee dates (BC65) |
+| [EV-7c43f621-36a2-419e-a729-6508987d836f](evidence/ev-7c43f621-36a2-419e-a729-6508987d836f.md#ev-7c43f621-36a2-419e-a729-6508987d836f) | Complaints and repairs after handover (BC64) |
+| [EV-b3871fb5-c1ba-4a38-bcca-0026baf6c511](evidence/ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511.md#ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511) | Money held back and guarantees (BC68) |
+| [EV-171bd4c7-a348-4160-bde6-037e586b011d](evidence/ev-171bd4c7-a348-4160-bde6-037e586b011d.md#ev-171bd4c7-a348-4160-bde6-037e586b011d) | Maintenance contracts and their renewal (BC76) |

@@ -64,6 +64,9 @@ export function maintenanceError(error: unknown): MessageKey {
         </p>
       }
       @if (enabled()) {
+        <p>
+          <a routerLink="/maintenance/contracts">{{ i18n.t('contracts.title') }}</a>
+        </p>
         <section class="card" aria-labelledby="maintenance-todo">
           <h2 id="maintenance-todo">{{ i18n.t('maintenance.todo') }}</h2>
           <ul class="rows">

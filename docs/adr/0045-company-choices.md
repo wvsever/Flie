@@ -181,3 +181,7 @@ Three more cards. The first holds facts about the company for the sick-pay refun
 ## Amendment: safety data sheets on the phone, and waste removals (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with [ADR 0114](0114-hazardous-products.md) and [ADR 0115](0115-waste-removals.md). The card on what a worker's phone shows gains one line, off by default: the safety data sheets of the sites a worker is assigned to today (`worker_product_sheets`, migration 0160). One more card, off by default, decides whether the company keeps its waste removals per site in Flie (`waste_register`, migration 0161); the server lists and accepts nothing while it is off.
+
+## Amendment: complaints and repairs after handover (24 December 2026)
+
+After the project owner accepted BC64 ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)), one more card, off by default, asks whether the company keeps complaints and repairs after handover in Flie, and for how many years a closed one stays, 1 to 11 and 10 by default ([ADR 0130](0130-after-sales.md)). Both are rows of `company_choice_values`, so no column is added. The card on boilers and cooling in service now also covers maintenance contracts ([ADR 0132](0132-maintenance-contracts.md)). A body without the fields keeps the stored values.

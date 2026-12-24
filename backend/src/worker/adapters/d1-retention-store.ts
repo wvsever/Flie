@@ -97,6 +97,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
+  'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
+  'held-amount': 'SELECT 1 FROM held_amounts r WHERE r.id = a.resource_id',
+  'maintenance-contract': 'SELECT 1 FROM maintenance_contracts r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'purchase-request': 'SELECT 1 FROM purchase_requests r WHERE r.id = a.resource_id',
   'purchase-order': 'SELECT 1 FROM purchase_orders r WHERE r.id = a.resource_id',
@@ -235,6 +238,10 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM purchase_orders t WHERE t.worksite_id = s.id)
   -- An appliance in service (BC57) keeps its address; one that ended goes first, below.
   OR EXISTS (SELECT 1 FROM maintained_appliances t WHERE t.worksite_id = s.id)
+  -- So do a maintenance contract that runs (BC76) and a complaint after handover (BC64), which
+  -- goes after the years on Company choices.
+  OR EXISTS (SELECT 1 FROM maintenance_contracts t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM after_sales_files t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -468,6 +475,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
          AND n.kind = v.kind AND n.done_on > v.done_on) >= 2
      ORDER BY v.done_on, v.id LIMIT ?3)`,
   },
+  // Maintenance contracts (BC76, ADR 0132) somebody ended, or whose period ended without a renewal,
+  // before the cutoff day.
+  {
+    sql: `DELETE FROM maintenance_contracts WHERE id IN (
+     SELECT c.id FROM maintenance_contracts c
+     WHERE COALESCE(c.ended_on, CASE WHEN c.renewal_months IS NULL THEN c.ends_on END) < ?1
+     ORDER BY c.id LIMIT ?3)`,
+  },
   // A site's declarations of works go with it; the site follows once none is left.
   {
     sql: `DELETE FROM site_declarations WHERE worksite_id IN (
@@ -612,6 +627,26 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
      ORDER BY p.id LIMIT ?3)`,
   })),
+  // Its acceptance dates (BC65, ADR 0129) and the money held back with the requests to release it
+  // (BC68, ADR 0131), requests first, on the same terms.
+  ...[
+    'held_releases WHERE held_id IN (SELECT id FROM held_amounts WHERE project_id IN',
+    'held_amounts WHERE (project_id IN',
+    'project_acceptances WHERE (project_id IN',
+  ].map((from) => ({
+    sql: `DELETE FROM ${from} (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
+     ORDER BY p.id LIMIT ?3))`,
+  })),
   // Its public contract's claims, then the contract (BC25, ADR 0082), on the same terms.
   {
     sql: `DELETE FROM public_claims WHERE project_id IN (
@@ -660,6 +695,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_certificates t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_energy_files t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_acceptances t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM held_amounts t WHERE t.project_id = p.id)
        -- A withholding check names it as the purpose of the consultation (ADR 0041 update of
        -- 5 December 2026), so the project and its chain stay until the check's own years have
        -- passed and the nightly run deleted it (ADR 0045).
