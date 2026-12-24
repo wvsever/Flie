@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-42d225515237f9023a90d40c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "572786ab558c1ab76d2559477d1e27bc0c378aec",
+  "startedAt": "2026-12-24T09:06:41Z",
+  "completedAt": "2026-12-24T09:09:00Z",
+  "assigned": [
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Flemish government decree of 16 October 2026 (technical amendments, art. 68) brings into force arts. 5 and 9 of the decree of 17 May 2024 amending the Soil Decree on the entry into force of its own art. 22. The 17 May 2024 amending decree is not archived, so whether those articles are the source of the future versions of arts. 11 and 153-155 (removal of this appeal) is unknown; the limitation on the unknown commencement could name this lead.",
+          "missingSource": "Flemish decree of 17 May 2024 amending various provisions of the Soil Decree of 27 October 2006 (not archived)",
+          "proposedCorrection": "Add to the limitations that the decree of 17 May 2024 amending the Soil Decree, whose arts. 5 and 9 are commenced by art. 68 of the government decree of 16 October 2026, was not read, so the link between it and the future versions of arts. 11 and 153-155 stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 17 May 2024 amending various provisions of the Soil Decree (not archived): source of the future versions and their commencement unknown",
+        "Implementing rules of the Flemish Government under Soil Decree art. 4, § 2 (digital route) and art. 154, § 1, second paragraph (further documents) were not read",
+        "Authentic Belgian Official Gazette text of the Soil Decree and of the act behind the 20 August 2026 version of art. 154 were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating, using or owning contaminated land in the Flemish Region can be the person OVAM points to its remediation duty under art. 11 and thus an interested party who may appeal.",
+        "blind": true
+      },
+      "notes": "Verified against the archived Codex JSON (flemish-soil-decree-2006): art. 11 version 1329942, art. 153 version 1124492, art. 154 version 1548629 (only archived version), art. 155 version 1548630, art. 4 version 1329939, arts. 146-147 and the future versions 1429109 and 1429133-1429135. All eleven quotations match; actor, form, copy requirement, thirty-day term, start and end computation, non-suspensive effect and the arts. 146-152 carve-out are correctly stated, and unknowns (implementing rules, digital route, art. 155 scope, earlier versions, future commencement) are preserved. lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e states art. 154, § 1 generically, not the art. 11 appeal, so it is not a true duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 572786ab558c1ab76d2559477d1e27bc0c378aec",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 572786ab558c1ab76d2559477d1e27bc0c378aec",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ]
+}
