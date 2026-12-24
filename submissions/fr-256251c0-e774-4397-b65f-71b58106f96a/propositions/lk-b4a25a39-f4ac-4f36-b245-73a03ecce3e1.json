@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+  "kind": "deadline",
+  "title": "Claim and payment deadlines for prolonged outage compensation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-e76a59148df89d5c3826137c",
+      "versionId": "1540832",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 3. De netgebruiker dient de aanvraag voor de vergoeding in bij de distributienetbeheerder, op straffe van onontvankelijkheid binnen dertig dagen die volgen op de langdurige onderbreking. Binnen zestig dagen die volgen op de indiening van de aanvraag, wordt de vergoeding door de distributienetbeheerder betaald als de aanvraag gegrond is."
+    }
+  ],
+  "actor": {
+    "text": "Network user and distribution network operator",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Submit compensation claim to the distribution network operator within statutory period; operator pays within stated period if claim is well founded.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Qualifying prolonged interruption under article 4.1.11/5; qualification and exemptions require separate verification.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Late claim is inadmissible.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Claim within 30 days following prolonged interruption; payment within 60 days following claim submission if well founded.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Article 4.1.11/5 §3. Only this assigned passage is cited; verify paragraphs 1–2, applicable amount, indexation and technical-regulation exceptions.",
+    "LR5 improvement 2026-12-24: split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 (art. 4.1.11/5 § 3, first sentence: network user's claim within 30 days, on pain of inadmissibility) and lk-980fbcef-94d1-415d-b74d-63853d1810e8 (§ 3, second sentence: operator pays a well-founded claim within 60 days) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) found that this record joined two rules with different actors. This record keeps its text and history and should not be used on its own.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two rules of art. 4.1.11/5 § 3 with different actors (network user's 30-day claim, operator's 60-day payment); two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b), rev-a SPLIT finding f1. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87",
+      "lk-980fbcef-94d1-415d-b74d-63853d1810e8"
+    ]
+  }
+}
