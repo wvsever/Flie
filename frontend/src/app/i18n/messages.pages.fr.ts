@@ -1166,7 +1166,7 @@ export const pagesFr: PageMessages = {
     'Construire ou fournir une habitation que le client commence à payer avant l’achèvement. Transformation ou agrandissement seulement si le contrat transfère aussi la propriété et si les travaux coûtent au moins 80 % du prix de vente et plus de 18 600 € (arrêté royal du 21 octobre 1971, art. 1er, § 5).',
   'contract.fact.offPremises': 'Signé en dehors de votre établissement',
   'contract.hint.offPremises':
-    'Par exemple au domicile du client, ou convenu là et signé juste après.',
+    'Par exemple au domicile du client, ou convenu là et signé juste après. Accepté par e-mail, téléphone ou en ligne ? Choisissez alors « Demander au conseiller » : le client peut aussi avoir 14 jours (Code de droit économique, art. VI.47).',
   'contract.fact.newOrConverted': 'Construction neuve ou transformation importante',
   'contract.hint.newOrConverted':
     'Le Code ne dit pas quand une transformation est importante. En cas de doute, demandez à votre conseiller.',
@@ -1269,7 +1269,7 @@ export const pagesFr: PageMessages = {
   'contract.note.premises-ask':
     'On ne sait pas où le contrat est signé, ni donc si le client peut se rétracter. En cas de doute, demandez à votre conseiller.',
   'contract.note.premises-no':
-    'Signé dans votre établissement : le droit de rétractation des contrats signés ailleurs ne joue pas.',
+    'Signé dans votre établissement : le droit de rétractation des contrats signés ailleurs ne joue pas. Accepté par e-mail, téléphone ou en ligne ? Le client peut alors quand même avoir 14 jours (art. VI.47) : demandez à votre conseiller.',
   'contract.note.withdrawal-ask':
     'On ne sait pas s’il s’agit d’une construction neuve ou d’une transformation importante, ni donc si le client peut se rétracter. Demandez à votre conseiller avant la signature.',
   'contract.note.withdrawal-none':
@@ -3945,7 +3945,13 @@ export const pagesFr: PageMessages = {
   'installed.powerW': 'Puissance (kW)',
   'installed.customer': 'Client',
   'installed.customerHint':
-    'Un nom ou un numéro de TVA, et une adresse e-mail ou un numéro de téléphone.',
+    'Pour un particulier : prénom et nom. Pour une entreprise : un nom ou un numéro de TVA. Aussi une adresse e-mail ou un numéro de téléphone.',
+  'installed.boiler.flanders':
+    'Flandre : pas de chaudière au mazout dans une construction neuve ou une rénovation énergétique lourde dont le permis est demandé à partir du 1er janvier 2022. Dans les autres bâtiments, seulement si le réseau de gaz n’est pas dans la rue ou ne peut pas être raccordé (décret flamand sur l’énergie, art. 11.1/1.3).',
+  'installed.boiler.brussels':
+    'Bruxelles : depuis le 1er juin 2025, une nouvelle chaudière à combustible liquide ne peut fonctionner qu’avec un combustible liquide renouvelable, avec un rendement et des émissions de particules équivalents à une chaudière gaz à condensation. Une construction neuve dont le permis est demandé à partir du 1er janvier 2025 se chauffe uniquement à l’électricité ou aux énergies renouvelables. Des dérogations existent : demandez à Bruxelles Environnement (code bruxellois de l’air, du climat et de l’énergie, art. 2.2.28).',
+  'installed.boiler.wallonia':
+    'Wallonie : à partir du 1er janvier 2031, une chaudière au mazout ne peut plus être placée dans un bâtiment existant (décret sur la performance énergétique des bâtiments, art. 71/1, inséré par le décret du 2 juillet 2026). Demandez à la région les règles pour les constructions neuves.',
   'installed.customerName': 'Nom ou entreprise',
   'installed.customerFirstName': 'Prénom',
   'installed.customerEmail': 'E-mail',
@@ -4655,8 +4661,10 @@ export const pagesFr: PageMessages = {
     'Les pompes sont commandées automatiquement, pour que la nappe ne baisse pas plus que chaque phase ne l’exige.',
   'siteWater.cascade':
     'Dans cet ordre : pomper moins ou rendre l’eau au sol, l’utiliser, la rejeter dans une eau de surface ou une évacuation d’eau de pluie, et seulement ensuite à l’égout.',
+  'siteWater.return':
+    'De l’eau est-elle pompée d’une fouille pendant plus de 30 jours, et est-elle assez propre ? Alors une partie au moins retourne au sol si c’est possible à moins de 200 m de conduite (500 m pour la classe 1 de plus de six mois). Si la nappe est aussi rabattue à plus de 6 m sous le sol : au moins 75 %. Le permis peut en décider autrement. Pas pour des travaux autorisés ou notifiés avant le 1er juillet 2025 et commencés au plus tard le 31 décembre 2026.',
   'siteWater.sewer':
-    'Plus de 10 m³ par heure à l’égout public exige l’autorisation expresse de l’exploitant de la station d’épuration à laquelle il est raccordé.',
+    'Pas de rejet à l’égout public si une eau de surface ou une évacuation d’eau de pluie se trouve à moins de 200 m. Plus de 10 m³ par heure à l’égout public exige l’autorisation expresse de l’exploitant de la station d’épuration à laquelle il est raccordé.',
   'siteWater.stop':
     'Ne rabattez pas la nappe plus longtemps que la phase ne l’exige. Si le projet s’arrête plus de quatre semaines, adaptez le rabattement selon un plan approuvé par un expert.',
   'siteWater.sample':
@@ -5097,19 +5105,19 @@ export const pagesFr: PageMessages = {
   'ready.readySites': 'Chantiers prêts : {names}.',
   'startNotices.title': 'Avis avant le début d’un chantier',
   'startNotices.hint':
-    'Pour les chantiers dont le premier jour planifié tombe dans les 60 jours. Le dernier jour est compté en jours calendrier à rebours de ce premier jour du planning, et bouge donc avec lui. Flie n’envoie rien et ne décide pas si l’avis s’applique à vos travaux. Non validé par un spécialiste.',
+    'Pour les chantiers dont le premier jour planifié tombe dans les 60 jours. Le dernier jour est compté en jours calendrier à rebours de ce premier jour du planning, et bouge donc avec lui. Non compté ici : à Bruxelles, le titulaire d’une autorisation d’exécution de chantier en voirie annonce le début, ou l’abandon du chantier, au moins cinq jours ouvrables avant (ordonnance du 3 mai 2018, art. 56). Flie n’envoie rien et ne décide pas si l’avis s’applique à vos travaux. Non validé par un spécialiste.',
   'startNotices.due': 'Au plus tard le {date}',
   'startNotices.late': 'Devait être fait le {date} au plus tard',
   'startNotices.doneOn': 'Fait le {date}',
   'startNotices.done': 'Fait aujourd’hui',
   'startNotices.rule.gipod-entered':
-    'encodez les travaux dans GIPOD, pour « {permit} ». Début prévu le {start}. Quatre semaines avant, pour des travaux de plus d’un jour qui occupent une bande de circulation ou ferment une rue, ou qui ouvrent plus de 3 m² ou 10 mètres de voirie (arrêté du 9 décembre 2016, art. 3/1 et 3/4). Les terrassements plus petits ou urgents ont des délais plus courts, les plus grands des délais plus longs.',
+    'encodez les travaux dans GIPOD, pour « {permit} ». Début prévu le {start}. Quatre semaines avant, pour des travaux de plus d’un jour qui occupent une bande de circulation ou ferment une rue, ou qui ouvrent plus de 3 m² ou 10 mètres de voirie (arrêté du 9 décembre 2016, art. 3/1 et 3/4). Les plus grands travaux : deux mois avant, ou six si d’autres conduites doivent peut-être être déplacées. Terrassements plus petits : le jour ouvrable précédent ; les urgents ont leurs propres délais. Pour des travaux de plus de 50 m², aussi une demande de projet 60 jours avant, sauf si une réunion de coordination a eu lieu six mois avant (décret GIPOD, art. 11/1).',
   'startNotices.rule.brussels-notice':
     'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant l’ouverture du chantier (arrêté du 8 septembre 2011, art. 4).',
   'startNotices.rule.brussels-letter':
     'envoyez la lettre de début par recommandé, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant (CoBAT, art. 194/2).',
   'startNotices.rule.wallonia-letter':
-    'le titulaire du permis avertit le collège communal et le fonctionnaire délégué du début, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Quinze jours avant (CoDT, art. D.IV.71).',
+    'le titulaire du permis avertit le collège communal et le fonctionnaire délégué du début, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Quinze jours avant (CoDT, art. D.IV.71). Pour une construction nouvelle ou une emprise au sol plus grande, le collège communal valide aussi l’implantation indiquée sur place, avant le jour du début (art. D.IV.72) ; en Communauté germanophone, la commune l’indique elle-même.',
   'startNotices.rule.wallonia-notice':
     'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Avant l’ouverture du chantier (CoDT, art. D.IV.70).',
   'ready.noClaim':
@@ -7459,7 +7467,7 @@ export const pagesFr: PageMessages = {
   'premium.note.region-unknown':
     'La région de ce chantier n’est pas renseignée ; Flie n’affiche donc aucune règle de prime. Complétez-la sur la page du chantier.',
   'premium.note.wallonia':
-    'Non pris en charge : Flie ne dispose pas du texte des règles wallonnes applicables depuis le 1er octobre 2026. Utilisez les formulaires de la région.',
+    'Flie ne fait pas de fiche de prime pour la Wallonie. Depuis le 1er octobre 2026, la région accorde des prêts pour les nouveaux dossiers, plus des primes. Le client a-t-il commandé les travaux avant le 14 février 2025, avec un devis daté et signé ou une autre preuve de la commande ? Une ancienne prime reste alors peut-être possible : demande au plus tard le 30 septembre 2027. Dans le régime sans audit, les pompes à chaleur, le chauffage à la biomasse et les chauffe-eau solaires doivent être réalisés et facturés au plus tard le 31 décembre 2026. Demandez-le à la région.',
   'premium.note.no-lines': 'Aucune ligne de facture n’est encore indiquée pour une prime.',
   'premium.note.applied-unknown':
     'Les règles techniques ont changé le 1er mars 2026. Tant que vous n’indiquez pas quand le client introduit sa demande, la fiche applique les règles en vigueur depuis cette date.',
@@ -7481,6 +7489,8 @@ export const pagesFr: PageMessages = {
     'L’entrepreneur qui a réalisé les travaux complète et signe le formulaire de la région. En cas de sous-traitance, c’est le sous-traitant.',
   'premium.note.apply-by.flanders':
     'La facture peut avoir au maximum deux ans lors de la demande : jusqu’au {date}.',
+  'premium.note.pump-apply-by':
+    'Pour les pompes à chaleur et les chauffe-eau thermodynamiques, les investisseurs et les propriétaires occupants des catégories de revenus 1 et 2 demandent la prime au plus tard le 31 décembre 2027, même si la facture a moins de deux ans. Demandez au client à quel groupe il appartient.',
   'premium.note.apply-by.brussels':
     'S’il s’agit de la facture finale, le client introduit sa demande dans les 12 mois : au plus tard le {date}.',
   'premium.note.brussels-particulars': 'La facture doit aussi mentionner : {items}.',
@@ -7505,6 +7515,10 @@ export const pagesFr: PageMessages = {
     '{line} : on ne sait pas si la prime flamande d’adaptation accepte encore des demandes. La fiche mentionne seulement les travaux.',
   'premium.note.pump-statement':
     '{line} : les règles demandent aussi une déclaration que l’émission se fait à 55 °C au maximum. Le formulaire pour logements ne la prévoit pas ; mentionnez-la sur la facture.',
+  'premium.note.pump-only-heating':
+    '{line} : pour une pompe à chaleur air-eau, les règles demandent aussi une déclaration qu’elle est le seul chauffage central du bâtiment.',
+  'premium.note.asbestos-cost':
+    '{line} : les règles demandent aussi le coût de l’enlèvement de l’amiante. Indiquez ce montant séparément sur la facture.',
   'premium.note.together':
     '{line} : ceci ne compte qu’avec {kinds}, et aucune ligne de ce type n’est indiquée sur cette facture.',
   'premium.save': 'Enregistrer la fiche',
@@ -8256,7 +8270,7 @@ export const pagesFr: PageMessages = {
   'waste.note.brussels-own':
     'Plus de 500 kg avec votre propre transport à Bruxelles : conservez le document de traçabilité. Lecture de Brudalex, art. 1.5, par Flie, non vérifiée par un spécialiste.',
   'waste.note.flemish-2027':
-    'La liste flamande des déchets à trier peut différer à partir du 1er janvier 2027 ; Flie n’a que le texte jusqu’en 2026.',
+    'À partir du 1er janvier 2027, la Flandre demande aussi de trier la laine de verre, la laine de roche et les matériaux bitumineux de toiture ou d’étanchéité (VLAREMA, art. 4.3.2, 30° à 32°).',
   'waste.invoice': 'Facture de ces déchets',
   'waste.invoices': 'Factures de déchets de ce chantier',
   'waste.invoicesHint':
@@ -8413,7 +8427,9 @@ export const pagesFr: PageMessages = {
   'maintenance.facts': 'L’appareil',
   'maintenance.next': 'Ce qui découle des règles',
   'maintenance.service.no-rule':
-    'Flie ne contient pas de règle pour les chaudières de ce chantier : seule la règle flamande y est, et elle sert quand la région du chantier est notée comme Flandre.',
+    'Flie ne contient pas de règle pour les chaudières de ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre. Si la région manque, notez-la sur le chantier.',
+  'maintenance.service.brussels':
+    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. L’attestation va à Bruxelles Environnement dans les 30 jours. Lu dans la version de novembre 2024 ; Flie ne compte pas de dates pour Bruxelles, et les modifications ultérieures n’ont pas été vérifiées.',
   'maintenance.service.unknown':
     'Le délai dépend du combustible et de la puissance, et l’un des deux n’est pas noté.',
   'maintenance.service.no-interval':
@@ -8436,6 +8452,12 @@ export const pagesFr: PageMessages = {
     'Un contrôle d’étanchéité tous les {months} mois. Aucun contrôle ni installation n’est noté ; le prochain jour n’est donc pas connu.',
   'maintenance.leak.recheck':
     'Une fuite a été réparée : du personnel certifié recontrôle au plus tard le {date}, et pas avant 24 heures de fonctionnement.',
+  'maintenance.leak.flanders':
+    'La Flandre demande davantage (VLAREM II, art. 5.16.3.3 et 6.8.1.2) à partir de 5 tonnes d’équivalent CO₂ de gaz fluoré, ou 10 si l’appareil est étiqueté hermétiquement scellé. Mesures pour trouver et colmater une fuite dans les 14 jours ; pas d’appoint avant la réparation et un contrôle d’étanchéité ; un nouveau contrôle dans le mois, mais pas le jour de la réparation. Perte de 5 % au plus par année civile. Plus de 10 % deux années de suite : mise hors service dans les 12 mois, et avis écrit au service flamand de contrôle de l’environnement dans les 14 jours. L’entreprise de froid avertit le propriétaire par écrit si la perte est trop élevée (VLAREL, art. 53/7). Climatisation de plus de 70 kW : un contrôle tous les cinq ans. Ces textes flamands citent encore l’ancien règlement européen 517/2014.',
+  'maintenance.leak.brussels':
+    'Bruxelles a ses propres contrôles pour les installations soumises à permis d’environnement ou à déclaration, aussi avec du propane, de l’ammoniac ou du CO₂ comme fluide. Ils peuvent être plus stricts : le guide de Bruxelles Environnement (février 2025) cite un contrôle visuel chaque mois, un entretien chaque année et des contrôles d’étanchéité à partir de 3 kg. Ce guide explique les règles ; il n’est pas la loi elle-même. Regardez dans le permis et demandez à Bruxelles Environnement.',
+  'maintenance.leak.wallonia':
+    'La Wallonie peut demander plus que ce règlement européen. Flie ne contient pas les règles wallonnes sur le froid : demandez à l’administration wallonne.',
   'maintenance.leak.source':
     'Règlement (UE) 2024/573, art. 4 et 5. Les registres sont conservés cinq ans au moins (art. 7).',
   'maintenance.plan': 'Planifier un bon de travail',
@@ -9391,7 +9413,7 @@ export const pagesFr: PageMessages = {
   'held.rule.contract': 'Comme le contrat le prévoit',
   'held.rule.breyne': 'Loi Breyne : la moitié à chaque réception',
   'held.ruleHint':
-    'La règle Breyne vaut pour un entrepreneur agréé qui construit ou vend un logement à un particulier.',
+    'Pour un entrepreneur qui répond aux exigences de l’agréation pour ces travaux et qui construit ou vend un logement à un particulier (loi Breyne, art. 12). Sinon, une garantie d’achèvement s’applique.',
   'held.condition': 'Condition du contrat',
   'held.conditionHint': 'Par exemple : la moitié à la réception provisoire.',
   'held.conditionIs': 'Condition : {text}',
@@ -9435,7 +9457,7 @@ export const pagesFr: PageMessages = {
   'held.doc.ask.final':
     'La réception définitive a eu lieu le {date}. Nous vous demandons de libérer {amount} de la garantie.',
   'held.doc.breyne':
-    'Selon l’article 3 de l’arrêté royal du 21 octobre 1971, vous le faites dans les quinze jours de cette demande.',
+    'Selon l’article 3 de l’arrêté royal du 21 octobre 1971, vous donnez cette mainlevée à la Caisse des Dépôts et Consignations dans les quinze jours de cette demande.',
   'held.doc.contract': 'Le contrat prévoit : {text}',
   'contracts.title': 'Contrats d’entretien',
   'contracts.hint':
@@ -9450,7 +9472,8 @@ export const pagesFr: PageMessages = {
   'contracts.reference': 'Numéro du contrat',
   'contracts.customer': 'Client',
   'contracts.kind': 'Type de client',
-  'contracts.kindHint': 'Les règles sur la reconduction tacite protègent les consommateurs.',
+  'contracts.kindHint':
+    'Les règles de rappel et de préavis de l’art. VI.91 (Code de droit économique) protègent les consommateurs. Entre entreprises, une clause de reconduction tacite sans préavis raisonnable est présumée abusive (art. VI.91/5, 2°). Pour une association de copropriétaires, demandez à votre conseiller quelles règles s’appliquent.',
   'contracts.kind.consumer': 'Consommateur',
   'contracts.kind.business': 'Entreprise',
   'contracts.startsOn': 'Commence le',
@@ -10354,29 +10377,34 @@ export const pagesFr: PageMessages = {
   'choices.workerRequests.law':
     'Le crédit-temps, un travail plus prévisible et les motifs d’un licenciement ont chacun leur propre délai de réponse (CCT n° 103 et 109 ; loi du 7 octobre 2022).',
   'choices.workerRequests.link': 'Ouvrir les demandes écrites',
-  'contract.fact.urgentRepair': 'Réparation urgente pour laquelle le client vous a appelé',
+  'contract.fact.urgentRepair':
+    'Réparation ou entretien urgent pour lequel le client vous a appelé',
   'contract.hint.urgentRepair':
-    'Pour une telle réparation, il n’y a pas de droit de rétractation (Code de droit économique, art. VI.73, 8°). Il subsiste pour les autres travaux commandés lors de la même visite. Flie ne juge pas ce qui est urgent.',
+    'Pour de tels travaux, il n’y a pas de droit de rétractation (Code de droit économique, art. VI.73, 8°). Il subsiste pour les autres travaux de la même visite et pour les biens autres que les pièces nécessaires. Flie ne juge pas ce qui est urgent.',
   'contract.fact.withdrawalInfoOn': 'Information sur la rétractation remise le',
   'contract.fact.earlyStartAskedOn': 'Le client a demandé par écrit de commencer plus tôt le',
   'contract.fact.withdrawnOn': 'Le client vous a communiqué sa rétractation le',
   'contract.fact.donePercent': 'Part des travaux réalisée ce jour-là (%)',
   'contract.hint.donePercent':
-    'Votre propre estimation, par rapport à l’ensemble du contrat. Gardez ce qui le montre, comme des photos et des heures.',
+    'Votre propre estimation, par rapport à l’ensemble du contrat. Gardez ce qui le montre, comme des photos et des heures. Les travaux ont-ils commencé avant la demande du client ? Demandez à votre conseiller si cette partie compte.',
   'contract.note.withdrawal-urgent':
-    'Enregistré comme réparation urgente demandée par le client : pas de droit de rétractation pour cette réparation. Les autres travaux commandés lors de la même visite le gardent.',
+    'Enregistré comme réparation ou entretien urgent demandé par le client : pas de droit de rétractation pour ces travaux. Il subsiste pour les autres travaux de la même visite et pour les biens autres que les pièces nécessaires.',
   'contract.note.withdrawal-urgent-ask':
-    'Demandez à votre conseiller si c’est une réparation urgente. D’ici là, traitez-la comme des travaux dont le client peut se rétracter.',
+    'Demandez à votre conseiller si c’est une réparation ou un entretien urgent. D’ici là, traitez-le comme des travaux dont le client peut se rétracter.',
   'contract.note.info-missing':
     'Aucun jour n’est enregistré pour l’information sur la rétractation. Si le client ne l’a pas reçue, il peut se rétracter jusqu’au {until}, ou 14 jours après que vous la remettez.',
   'contract.note.early-ask':
     'Pour commencer avant la fin du {date}, faites d’abord demander cela par écrit au client. Sans cette demande, un client qui se rétracte ne paie rien pour les travaux réalisés.',
   'contract.note.early-asked':
     'Le client a demandé le {asked} de commencer avant la fin du délai. Gardez la page signée avec le contrat.',
+  'contract.note.early-asked-uninformed':
+    'Le client a demandé le {asked} de commencer avant la fin du délai, mais aucun jour n’est enregistré pour l’information sur la rétractation. Sans cette information, un client qui se rétracte ne paie rien pour les travaux réalisés pendant le délai.',
   'contract.note.withdrawn':
     'Le client s’est rétracté le {date}. Remboursez ce que vous avez reçu pour le {due}. La feuille ci-dessous calcule la part des travaux réalisés.',
+  'contract.note.withdrawn-done':
+    'Le client s’est rétracté le {date}, alors que les travaux étaient entièrement réalisés après sa propre demande de commencer plus tôt. Le droit de rétractation peut alors avoir pris fin (art. VI.73, 1°). Demandez conseil avant de refuser ou de rembourser.',
   'contract.note.withdrawn-late':
-    'La rétractation du {date} est arrivée après le dernier jour. Demandez conseil avant de refuser ou de rembourser.',
+    'Vous avez appris la rétractation le {date}, après le dernier jour. Un client qui l’a envoyée avant la fin du délai est dans les temps (art. VI.69, § 2). Demandez conseil avant de refuser ou de rembourser.',
   'early.title': 'Commencer pendant que le client peut se rétracter',
   'early.hint':
     'Imprimez cette page et faites-la signer par le client avec le contrat, avant le début des travaux. Notez ensuite le jour dans les contrôles ci-dessus.',
@@ -10384,10 +10412,14 @@ export const pagesFr: PageMessages = {
   'early.open': 'Ouvrir le devis',
   'early.planLine':
     '{site}, {days} : le client peut se rétracter jusqu’au {until} et aucune demande écrite de commencer n’est enregistrée.',
+  'early.planLine.information':
+    '{site}, {days} : le client peut se rétracter jusqu’au {until} ou plus tard, et aucun jour n’est enregistré pour l’information sur la rétractation. Sans elle, un client qui se rétracte ne paie rien pour ces travaux, même après avoir demandé de commencer plus tôt.',
   'early.planNote':
     'Vous pouvez planifier et travailler ces jours-là. Si le client se rétracte sans avoir demandé par écrit de commencer plus tôt, il ne paie rien pour ces travaux. La page à signer se trouve dans le devis.',
   'ready.code.early-start':
     'Le client peut se rétracter jusqu’au {until} et n’a pas demandé par écrit de commencer. Imprimez la demande (Code de droit économique, art. VI.65, § 2). Non vérifié par un spécialiste.',
+  'ready.code.early-start-uninformed':
+    'Le client peut se rétracter jusqu’au {until} ou plus tard, et aucun jour n’est enregistré pour l’information sur la rétractation. Sans elle, un client qui se rétracte ne paie rien pour ces travaux (Code de droit économique, art. VI.71, § 4). Non vérifié par un spécialiste.',
   'early.source':
     'Code de droit économique, art. VI.65, § 2, et VI.68 à VI.73. Il n’existe pas de modèle officiel pour cette demande et aucun spécialiste n’a vérifié le texte.',
   'early.paper.title': 'Demande de commencer pendant le délai de rétractation',
@@ -10404,6 +10436,10 @@ export const pagesFr: PageMessages = {
   'early.sheet.withdrawn': 'Le client a communiqué sa rétractation à l’entreprise le {date}.',
   'early.sheet.refund':
     'Remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.doubt.late':
+    'L’entreprise l’a appris après le dernier jour. Demandez d’abord à votre conseiller si la rétractation est encore valable. Si oui, remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.doubt.done':
+    'Les travaux étaient entièrement réalisés après la demande du client de commencer plus tôt. Demandez d’abord à votre conseiller si le client peut encore se rétracter (art. VI.73, 1°). Si oui, remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
   'early.sheet.price': 'Prix total du devis, TVA comprise : {price}.',
   'early.sheet.amount':
     'Part des travaux réalisée : {percent} %. Le montant proportionnel est de {amount}.',
@@ -10623,11 +10659,11 @@ export const pagesFr: PageMessages = {
   'loan.approvedOn': 'Projet approuvé par le prêteur le',
   'loan.signedOn': 'Prêt signé le',
   'loan.rule.swcs':
-    'À la demande, les travaux n’ont pas commencé, rien n’a été versé à l’entrepreneur et aucun engagement contractuel n’a été pris. Tous les travaux sont réalisés dans les deux ans de la signature du prêt. Source : règlement général des crédits SWCS, arrêté du 8 octobre 2026, art. III-5, III-9 et IV-5.',
+    'La SWCS l’indique sur son site : avant la signature du prêt, les travaux ne peuvent pas débuter et aucun acompte ne peut être versé (30 septembre 2026 ; consigne du prêteur, pas une loi). Son règlement demande aussi qu’aucun engagement contractuel n’ait été pris, sans dire jusqu’à quel jour : demandez à la SWCS quand le contrat d’entreprise peut être signé. Tous les travaux sont réalisés dans les deux ans de la signature du prêt. Les documents fournis avec la demande datent de moins de six mois. Source : règlements des crédits SWCS, arrêté du 8 octobre 2026 : règlement général, art. III-5, III-9 et IV-5 ; règlement spécifique, art. III-7.',
   'loan.rule.flw':
-    'Le client introduit sa demande avant le contrat, et les travaux ne commencent pas tant que le Fonds n’a pas validé le projet technique. Source : Fonds du Logement de Wallonie, règlement spécifique des crédits du 8 octobre 2026, art. 3 et 22.',
+    'Le client introduit sa demande avant le contrat, et les travaux ne commencent pas tant que le Fonds n’a pas validé le projet technique. Tous les travaux sont réalisés dans les deux ans de la signature du prêt ; le Fonds peut ajouter un an. Source : Fonds du Logement de Wallonie, règlement spécifique des crédits du 8 octobre 2026, art. 3 et 22.',
   'loan.rule.flanders':
-    'Le prêt repose sur des devis de 6 mois au plus à la demande, ou de 12 mois pour une association de copropriétaires. Il est versé sur des factures datées à partir de la demande. Source : arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 7.9.2/0/15 et 7.9.2/0/16. Une modification du 12 décembre 2025 n’a pas été lue.',
+    'Le prêt repose sur des devis de 6 mois au plus à la demande, ou de 12 mois pour une association de copropriétaires. Il est versé sur des factures datées à partir de la demande, et prélevé au plus tard 36 mois après la signature. Source : arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 7.9.2/0/15 et 7.9.2/0/16. Une modification du 12 décembre 2025 n’a pas été lue.',
   'loan.rule.other':
     'Flie ne connaît pas les règles de ce prêteur. Demandez-lui ce qui peut être signé, payé ou commencé avant l’octroi du prêt.',
   'loan.event.accepted': 'devis accepté le {day}',
@@ -10638,6 +10674,8 @@ export const pagesFr: PageMessages = {
     'Signé, facturé ou planifié avant la demande de prêt : {events}. Demandez au prêteur ce que cela implique pour le prêt avant de continuer.',
   'loan.note.before-approval':
     'Planifié avant l’accord du prêteur sur le projet : {events}. Demandez au prêteur quand les travaux peuvent commencer.',
+  'loan.note.before-signature':
+    'Facturé ou planifié avant la signature du prêt, ou aucune signature n’est notée : {events}. La SWCS ne veut ni acompte ni travaux avant ce jour. Demandez à la SWCS avant de continuer.',
   'loan.note.apply-first':
     'Aucune date de demande n’est encore notée. Demandez au client si la demande est introduite avant de faire signer, de facturer ou de planifier les travaux.',
   'loan.note.old-6':
@@ -11047,13 +11085,13 @@ export const pagesFr: PageMessages = {
   'pollution.tell.flanders.found':
     'Flandre : prévenez le client et convenez de qui demande à la commune ou à l’OVAM ce qu’il faut faire.',
   'pollution.tell.brussels.caused':
-    'Bruxelles : la personne qui l’a causée la déclare au plus vite à Bruxelles Environnement.',
+    'Bruxelles : la personne qui l’a causée prévient au plus vite trois parties : Bruxelles Environnement, l’exploitant, et le propriétaire ou autre titulaire d’un droit réel sur le terrain, s’il est connu.',
   'pollution.tell.brussels.found':
-    'Bruxelles : prévenez le propriétaire ou l’exploitant du terrain.',
+    'Bruxelles : prévenez au plus vite à la fois le propriétaire (ou autre titulaire d’un droit réel) et l’exploitant du terrain. Si vous ne pouvez pas les identifier, prévenez Bruxelles Environnement. Dès qu’ils le savent, ils doivent eux-mêmes le déclarer à Bruxelles Environnement.',
   'pollution.tell.wallonia.caused':
-    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Demandez qui appelle l’autorité.',
+    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Demandez qui appelle l’autorité. Si la pollution dépasse les valeurs légales, l’exploitant ou le gardien du terrain prévient aussitôt le fonctionnaire chargé de la surveillance et le collège communal (décret du 1er mars 2018, art. 6). Demandez à votre conseiller si vous êtes le gardien pendant les travaux.',
   'pollution.tell.wallonia.found':
-    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain.',
+    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Si la pollution dépasse les valeurs légales, l’exploitant ou le gardien du terrain prévient aussitôt le fonctionnaire chargé de la surveillance et le collège communal (décret du 1er mars 2018, art. 6). Demandez à votre conseiller si vous êtes le gardien pendant les travaux.',
   'pollution.reportBy':
     'Flandre : déclarez tout de suite, n’attendez pas ce jour. Le {date} est le 30e jour, le dernier pour la procédure courte.',
   'pollution.askAuthority':
@@ -11064,7 +11102,7 @@ export const pagesFr: PageMessages = {
   'pollution.paperTitle': 'Pollution sur le chantier : les faits',
   'pollution.none': 'Aucune pollution notée sur ce chantier.',
   'pollution.law':
-    'Sources : décret flamand sur le sol du 27 octobre 2006 (cas de dommages), ordonnance bruxelloise du 5 mars 2009, art. 4, arrêté wallon du 5 juillet 2018, art. 28. Flie ne décide pas s’il faut déclarer. Aucun spécialiste n’a vérifié cette lecture.',
+    'Sources : décret flamand sur le sol du 27 octobre 2006 (cas de dommages), ordonnance bruxelloise du 5 mars 2009, art. 4, décret wallon sur les sols du 1er mars 2018, art. 6, et arrêté du 5 juillet 2018, art. 28. Flie ne décide pas s’il faut déclarer. Aucun spécialiste n’a vérifié cette lecture.',
   'signs.title': 'Signalisation autour de notre travail',
   'signs.hint':
     'Qui répond de la signalisation, les tournées de contrôle et les appels. Flie ne demande aucune localisation et ne dit jamais que la signalisation est conforme.',
@@ -11176,6 +11214,8 @@ export const pagesFr: PageMessages = {
   'pumping.consentOf': 'Accord de déversement du {date}, référence {reference}.',
   'pumping.return':
     'Plus de 10 m³ par heure dans l’égout public : une déclaration à la Vlaamse Milieumaatschappij peut être due avant le 15 mars de l’année suivante. Vérifiez qui l’introduit.',
+  'pumping.capacityUnknown':
+    'Le débit de la pompe n’est pas noté. Au-delà de 10 m³ par heure à l’égout public, l’exploitant de la station d’épuration doit donner son accord et une déclaration peut être due avant le 15 mars de l’année suivante. Notez le débit.',
   'pumping.law':
     'Sources : VLAREM II, art. 5.53.6.1.2 et 5.53.6.1.3, et le décret flamand sur la politique intégrée de l’eau, art. 4.2.1.1.6 et 4.2.4.1. Aucun spécialiste n’a vérifié cette lecture.',
   'pumping.error.number': 'Tapez un nombre en m³, comme 12,5.',

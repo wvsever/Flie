@@ -23,7 +23,7 @@
 import { lastDayAfter } from '../shared/last-day';
 import { shiftDays } from '../shared/today';
 
-export const CONTRACT_RULES_VERSION = 3;
+export const CONTRACT_RULES_VERSION = 4;
 
 export type Answer = 'yes' | 'no' | 'adviser';
 export const ANSWERS: readonly Answer[] = ['yes', 'no', 'adviser'];
@@ -150,7 +150,9 @@ export type NoteId =
   | 'info-missing'
   | 'early-ask'
   | 'early-asked'
+  | 'early-asked-uninformed'
   | 'withdrawn'
+  | 'withdrawn-done'
   | 'withdrawn-late';
 
 /** warn: look at this; ask: not known; ok: recorded and in order; info: what the text says. */
@@ -237,12 +239,34 @@ export const longestWithdrawal = (signedOn: string): string =>
 /** Why Flie names no amount for the work done before a withdrawal. */
 export type NoAmount = 'request' | 'information' | 'share';
 
+/** Why the customer may no longer withdraw: only an adviser can say. */
+export type WithdrawalDoubt = 'late' | 'done';
+
+/**
+ * `late`: the company heard of it after the last day; a customer who sent it in time is in time (art.
+ * VI.69, § 2). `done`: everything was done after the customer's own request (art. VI.73, 1°).
+ */
+export function withdrawalDoubt(checks: ContractChecks): WithdrawalDoubt | null {
+  const { signedOn, withdrawalInfoOn, earlyStartAskedOn: asked, withdrawnOn, donePercent } = checks;
+  if (withdrawnOn === null) return null;
+  if (signedOn !== null) {
+    const last =
+      withdrawalInfoOn === null
+        ? longestWithdrawal(signedOn)
+        : withdrawalEnd({ signedOn, withdrawalInfoOn }).date;
+    if (withdrawnOn > last) return 'late';
+  }
+  return donePercent === 100 && asked !== null && asked <= withdrawnOn ? 'done' : null;
+}
+
 export interface Settlement {
   /** Art. VI.70, § 1: fourteen days after the company was told; never moved to a later day. */
   readonly refundBy: string;
   /** Art. VI.71, § 3: the share of the total price, in cents. */
   readonly amountCents: number | null;
   readonly without: NoAmount | null;
+  /** Set: ask the adviser before anything is paid back. */
+  readonly doubt: WithdrawalDoubt | null;
 }
 
 /** What follows from a withdrawal; null while none is recorded. */
@@ -250,7 +274,8 @@ export function settlement(checks: ContractChecks, priceCents: number): Settleme
   const { withdrawnOn, earlyStartAskedOn: asked, withdrawalInfoOn: informed } = checks;
   if (withdrawnOn === null) return null;
   const refundBy = shiftDays(withdrawnOn, WITHDRAWAL_DAYS);
-  const none = (without: NoAmount): Settlement => ({ refundBy, amountCents: null, without });
+  const doubt = withdrawalDoubt(checks);
+  const none = (without: NoAmount): Settlement => ({ refundBy, amountCents: null, without, doubt });
   if (asked === null || asked > withdrawnOn) return none('request');
   // Art. VI.71, § 4, 1°, a: without the information the customer bears no cost either.
   if (informed === null || informed > withdrawnOn) return none('information');
@@ -259,6 +284,7 @@ export function settlement(checks: ContractChecks, priceCents: number): Settleme
     refundBy,
     amountCents: Math.round((priceCents * checks.donePercent) / 100),
     without: null,
+    doubt,
   };
 }
 
@@ -449,18 +475,21 @@ function withdrawalNotes(checks: ContractChecks): ContractNote[] {
       dates: { until: longestWithdrawal(signedOn) },
     });
   if (withdrawnOn !== null) {
-    const late = withdrawnOn > (withdrawalInfoOn === null ? longestWithdrawal(signedOn) : date);
+    const doubt = withdrawalDoubt(checks);
     notes.push({
-      id: late ? 'withdrawn-late' : 'withdrawn',
-      tone: late ? 'ask' : 'warn',
+      id: doubt === null ? 'withdrawn' : `withdrawn-${doubt}`,
+      tone: doubt === null ? 'warn' : 'ask',
       source,
-      article: 'VI.69; VI.70',
+      article: doubt === 'done' ? 'VI.70; VI.73, 1°' : 'VI.69; VI.70',
       dates: { date: withdrawnOn, due: shiftDays(withdrawnOn, WITHDRAWAL_DAYS) },
     });
   } else
     notes.push({
-      id: earlyStartAskedOn === null ? 'early-ask' : 'early-asked',
-      tone: earlyStartAskedOn === null ? 'info' : 'ok',
+      ...(earlyStartAskedOn === null
+        ? { id: 'early-ask', tone: 'info' }
+        : withdrawalInfoOn === null
+          ? { id: 'early-asked-uninformed', tone: 'warn' }
+          : { id: 'early-asked', tone: 'ok' }),
       source,
       article: 'VI.65, § 2; VI.71, § 4',
       dates: { date, asked: earlyStartAskedOn ?? date },

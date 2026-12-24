@@ -248,6 +248,14 @@ const isLarge = ({ litresPerHour }: Pick<PumpingJob, 'litresPerHour'>): boolean 
 export const needsConsent = (job: Pick<PumpingJob, 'litresPerHour' | 'route'>): boolean =>
   job.route === 'sewer-plant' && isLarge(job);
 /** Water policy decree, arts. 4.2.1.1.6 and 4.2.4.1: a return may be due before 15 March. */
+/** Pumping into a public sewer, or nobody knows where, without a recorded flow: say it, not nothing. */
+export const capacityUnknown = (
+  job: Pick<PumpingJob, 'litresPerHour' | 'route' | 'region'>,
+): boolean =>
+  job.litresPerHour === null &&
+  (job.region === undefined || job.region === null || job.region === 'flanders') &&
+  (job.route === null || job.route === 'sewer' || job.route === 'sewer-plant');
+
 export const mayNeedReturn = (
   job: Pick<PumpingJob, 'litresPerHour' | 'route' | 'region'>,
 ): boolean =>

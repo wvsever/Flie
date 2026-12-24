@@ -1148,7 +1148,7 @@ export const pagesNl: PageMessages = {
     'Een woning bouwen of leveren waarvoor de klant betaalt voor ze klaar is. Verbouwen of uitbreiden alleen als het contract ook de eigendom overdraagt en de werken minstens 80% van de verkoopprijs en meer dan € 18.600 kosten (koninklijk besluit van 21 oktober 1971, art. 1, § 5).',
   'contract.fact.offPremises': 'Ondertekend buiten uw verkoopruimte',
   'contract.hint.offPremises':
-    'Bijvoorbeeld bij de klant thuis, of daar besproken en meteen daarna getekend.',
+    'Bijvoorbeeld bij de klant thuis, of daar besproken en meteen daarna getekend. Aanvaard per e-mail, telefoon of online? Kies dan “Vraag het de adviseur”: ook dan kan de klant 14 dagen hebben (Wetboek van economisch recht, art. VI.47).',
   'contract.fact.newOrConverted': 'Nieuw gebouw of ingrijpende verbouwing',
   'contract.hint.newOrConverted':
     'Het Wetboek zegt niet wanneer een verbouwing ingrijpend is. Vraag het bij twijfel aan uw adviseur.',
@@ -1252,7 +1252,7 @@ export const pagesNl: PageMessages = {
   'contract.note.premises-ask':
     'Niet bekend waar het contract wordt getekend, dus ook niet of de klant kan herroepen. Vraag het bij twijfel aan uw adviseur.',
   'contract.note.premises-no':
-    'Getekend in uw verkoopruimte: het herroepingsrecht voor contracten die elders worden getekend speelt niet.',
+    'Getekend in uw verkoopruimte: het herroepingsrecht voor contracten die elders worden getekend speelt niet. Aanvaard per e-mail, telefoon of online? Dan kan de klant toch 14 dagen hebben (art. VI.47): vraag uw adviseur.',
   'contract.note.withdrawal-ask':
     'Niet bekend of dit een nieuw gebouw of een ingrijpende verbouwing is, dus ook niet of de klant kan herroepen. Vraag het uw adviseur voor de ondertekening.',
   'contract.note.withdrawal-none':
@@ -3907,7 +3907,14 @@ export const pagesNl: PageMessages = {
   'installed.capacityWh': 'Bruikbare capaciteit (kWh)',
   'installed.powerW': 'Vermogen (kW)',
   'installed.customer': 'Klant',
-  'installed.customerHint': 'Een naam of een btw-nummer, en een e-mailadres of een telefoonnummer.',
+  'installed.customerHint':
+    'Voor een particulier: voor- en achternaam. Voor een bedrijf: een naam of een btw-nummer. Ook een e-mailadres of een telefoonnummer.',
+  'installed.boiler.flanders':
+    'Vlaanderen: geen stookolieketel in een nieuwbouw of ingrijpende energetische renovatie met een vergunning aangevraagd vanaf 1 januari 2022. In andere gebouwen alleen als er geen aardgasnet in de straat is of als het gebouw er niet op aangesloten kan worden (Energiedecreet, art. 11.1/1.3).',
+  'installed.boiler.brussels':
+    'Brussel: sinds 1 juni 2025 mag een nieuwe ketel op vloeibare brandstof alleen op hernieuwbare vloeibare brandstof werken, met een rendement en deeltjesuitstoot gelijkwaardig aan een gascondensatieketel. Nieuwbouw met een vergunning aangevraagd vanaf 1 januari 2025 verwarmt alleen met elektriciteit of hernieuwbare energie. Er zijn afwijkingen: vraag het aan Leefmilieu Brussel (Brussels wetboek van lucht, klimaat en energie, art. 2.2.28).',
+  'installed.boiler.wallonia':
+    'Wallonië: vanaf 1 januari 2031 mag er geen stookolieketel meer geplaatst worden in een bestaand gebouw (decreet over de energieprestatie van gebouwen, art. 71/1, ingevoegd door het decreet van 2 juli 2026). Vraag het gewest naar de regels voor nieuwbouw.',
   'installed.customerName': 'Naam of bedrijf',
   'installed.customerFirstName': 'Voornaam',
   'installed.customerEmail': 'E-mail',
@@ -4612,8 +4619,10 @@ export const pagesNl: PageMessages = {
     'De pompen worden automatisch gestuurd, zodat het grondwater niet verder daalt dan elke bouwfase vraagt.',
   'siteWater.cascade':
     'In deze volgorde: minder oppompen of het water weer in de grond brengen, het nuttig gebruiken, lozen in oppervlaktewater of een regenwaterafvoer, en pas dan in de riolering.',
+  'siteWater.return':
+    'Wordt er langer dan 30 dagen water uit een bouwput gepompt en is het zuiver genoeg? Dan gaat minstens een deel terug in de grond als dat kan binnen 200 m leiding (500 m voor klasse 1 van meer dan zes maanden). Wordt het grondwater ook meer dan 6 m onder het maaiveld verlaagd: minstens 75%. De vergunning kan anders bepalen. Niet voor werken die vóór 1 juli 2025 zijn vergund of gemeld en uiterlijk op 31 december 2026 zijn gestart.',
   'siteWater.sewer':
-    'Meer dan 10 m³ per uur in de openbare riolering vraagt de uitdrukkelijke toelating van de exploitant van de zuiveringsinstallatie waarop die is aangesloten.',
+    'Niet lozen in de openbare riolering als er binnen 200 m oppervlaktewater of een regenwaterafvoer ligt. Meer dan 10 m³ per uur in de openbare riolering vraagt de uitdrukkelijke toelating van de exploitant van de zuiveringsinstallatie waarop die is aangesloten.',
   'siteWater.stop':
     'Verlaag het grondwater niet langer dan de fase vraagt. Ligt het project langer dan vier weken stil, pas de bemaling dan aan volgens een plan dat een deskundige goedkeurt.',
   'siteWater.sample':
@@ -5052,19 +5061,19 @@ export const pagesNl: PageMessages = {
   'ready.readySites': 'Werven klaar: {names}.',
   'startNotices.title': 'Meldingen voor een werf start',
   'startNotices.hint':
-    'Voor werven waarvan de eerste geplande dag binnen 60 dagen valt. De laatste dag is geteld in kalenderdagen terug vanaf die eerste dag in de planning, en schuift dus mee met de planning. Flie verstuurt niets en beslist niet of de melding voor uw werken geldt. Niet gevalideerd door een specialist.',
+    'Voor werven waarvan de eerste geplande dag binnen 60 dagen valt. De laatste dag is geteld in kalenderdagen terug vanaf die eerste dag in de planning, en schuift dus mee met de planning. Hier niet meegeteld: in Brussel meldt de houder van een uitvoeringsvergunning voor een bouwplaats op de weg de start, of dat de werken niet doorgaan, minstens vijf werkdagen vooraf (ordonnantie van 3 mei 2018, art. 56). Flie verstuurt niets en beslist niet of de melding voor uw werken geldt. Niet gevalideerd door een specialist.',
   'startNotices.due': 'Uiterlijk op {date}',
   'startNotices.late': 'Moest uiterlijk op {date}',
   'startNotices.doneOn': 'Gedaan op {date}',
   'startNotices.done': 'Vandaag gedaan',
   'startNotices.rule.gipod-entered':
-    'voer de werken in GIPOD in, voor “{permit}”. Start gepland op {start}. Vier weken vooraf, voor werken van meer dan een dag die een rijstrook innemen of een straat afsluiten, of die meer dan 3 m² of 10 meter weg openleggen (besluit van 9 december 2016, art. 3/1 en 3/4). Kleinere of dringende grondwerken hebben kortere termijnen, de grootste langere.',
+    'voer de werken in GIPOD in, voor “{permit}”. Start gepland op {start}. Vier weken vooraf, voor werken van meer dan een dag die een rijstrook innemen of een straat afsluiten, of die meer dan 3 m² of 10 meter weg openleggen (besluit van 9 december 2016, art. 3/1 en 3/4). De grootste werken: twee maanden vooraf, of zes als andere leidingen misschien verplaatst moeten worden. Kleinere grondwerken: de werkdag ervoor; dringende hebben eigen termijnen. Voor werken groter dan 50 m² ook een projectaanvraag 60 dagen vooraf, tenzij er zes maanden vooraf een coördinatievergadering was (GIPOD-decreet, art. 11/1).',
   'startNotices.rule.brussels-notice':
     'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen voor de opening van de werf (besluit van 8 september 2011, art. 4).',
   'startNotices.rule.brussels-letter':
     'verstuur de startbrief aangetekend, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen vooraf (BWRO, art. 194/2).',
   'startNotices.rule.wallonia-letter':
-    'de vergunninghouder meldt de start aan de gemeente en de gemachtigde ambtenaar, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Vijftien dagen vooraf (CoDT, art. D.IV.71).',
+    'de vergunninghouder meldt de start aan de gemeente en de gemachtigde ambtenaar, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Vijftien dagen vooraf (CoDT, art. D.IV.71). Voor een nieuw gebouw of een grotere grondoppervlakte keurt het gemeentecollege ook de op het terrein uitgezette inplanting goed, vóór de startdag (art. D.IV.72); in de Duitstalige Gemeenschap zet de gemeente ze zelf uit.',
   'startNotices.rule.wallonia-notice':
     'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Voor de opening van de werf (CoDT, art. D.IV.70).',
   'ready.noClaim':
@@ -7390,7 +7399,7 @@ export const pagesNl: PageMessages = {
   'premium.note.region-unknown':
     'Het gewest van deze werf is niet ingevuld, dus Flie toont geen premieregels. Vul het in op de pagina van de werf.',
   'premium.note.wallonia':
-    'Niet ondersteund: Flie heeft geen tekst van de Waalse regels die sinds 1 oktober 2026 gelden. Gebruik de formulieren van het gewest zelf.',
+    'Flie maakt geen premieblad voor Wallonië. Sinds 1 oktober 2026 geeft het gewest voor nieuwe dossiers leningen, geen premies. Bestelde de klant de werken vóór 14 februari 2025, met een gedateerde en getekende offerte of een ander bewijs van de bestelling? Dan is een oude premie misschien nog mogelijk: aanvragen tot en met 30 september 2027. In de regeling zonder audit moeten warmtepompen, verwarming op biomassa en zonneboilers uiterlijk op 31 december 2026 geplaatst en gefactureerd zijn. Vraag het aan het gewest.',
   'premium.note.no-lines': 'Er is nog geen factuurlijn voor een premie aangeduid.',
   'premium.note.applied-unknown':
     'De technische regels zijn op 1 maart 2026 gewijzigd. Zolang je niet invult wanneer de klant aanvraagt, gebruikt de fiche de regels vanaf die dag.',
@@ -7412,6 +7421,8 @@ export const pagesNl: PageMessages = {
     'De aannemer die het werk uitvoerde, vult het formulier van het gewest in en ondertekent het. Bij onderaanneming is dat de onderaannemer.',
   'premium.note.apply-by.flanders':
     'De factuur mag bij de aanvraag hoogstens twee jaar oud zijn: tot {date}.',
+  'premium.note.pump-apply-by':
+    'Voor warmtepompen en warmtepompboilers vragen investeerders en eigenaar-bewoners uit inkomenscategorie 1 of 2 de premie uiterlijk op 31 december 2027 aan, ook als de factuur nog geen twee jaar oud is. Vraag de klant tot welke groep die behoort.',
   'premium.note.apply-by.brussels':
     'Als dit de eindfactuur is, dient de klant de aanvraag binnen 12 maanden in: uiterlijk op {date}.',
   'premium.note.brussels-particulars': 'De factuur moet ook vermelden: {items}.',
@@ -7436,6 +7447,10 @@ export const pagesNl: PageMessages = {
     '{line}: het is niet bekend of de Vlaamse aanpassingspremie nog aanvragen aanvaardt. De fiche vermeldt alleen de werken.',
   'premium.note.pump-statement':
     '{line}: de regels vragen ook een verklaring dat de afgifte op hoogstens 55 °C gebeurt. Het formulier voor woningen heeft daar geen lijn voor, dus zet het op de factuur.',
+  'premium.note.pump-only-heating':
+    '{line}: voor een lucht-waterwarmtepomp vragen de regels ook een verklaring dat ze de enige centrale verwarming van het gebouw is.',
+  'premium.note.asbestos-cost':
+    '{line}: de regels vragen ook de kostprijs van de asbestverwijdering. Zet dat bedrag apart op de factuur.',
   'premium.note.together':
     '{line}: dit telt alleen samen met {kinds}, en op deze factuur is zo geen lijn aangeduid.',
   'premium.save': 'Fiche opslaan',
@@ -8183,7 +8198,7 @@ export const pagesNl: PageMessages = {
   'waste.note.brussels-own':
     'Meer dan 500 kg met eigen vervoer in Brussel: bewaar het traceerbaarheidsdocument. Flie’s lezing van Brudalex, art. 1.5, niet nagekeken door een specialist.',
   'waste.note.flemish-2027':
-    'De Vlaamse lijst van te sorteren afval kan verschillen vanaf 1 januari 2027; Flie heeft alleen de tekst tot en met 2026.',
+    'Vanaf 1 januari 2027 moet u in Vlaanderen ook glaswol, rotswol en bitumineus dakbedekkings- of afdichtingsmateriaal apart sorteren (VLAREMA, art. 4.3.2, 30° tot 32°).',
   'waste.invoice': 'Factuur voor dit afval',
   'waste.invoices': 'Afvalfacturen van deze werf',
   'waste.invoicesHint':
@@ -8339,7 +8354,9 @@ export const pagesNl: PageMessages = {
   'maintenance.facts': 'Het toestel',
   'maintenance.next': 'Wat uit de regels volgt',
   'maintenance.service.no-rule':
-    'Flie heeft geen regel voor ketels op deze werf: alleen de Vlaamse staat in Flie, en die geldt als het gewest van de werf als Vlaanderen genoteerd is.',
+    'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
+  'maintenance.service.brussels':
+    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Gelezen in de versie van november 2024; Flie telt voor Brussel geen dagen, en latere wijzigingen zijn niet nagekeken.',
   'maintenance.service.unknown':
     'De termijn hangt af van de brandstof en het vermogen, en een ervan is niet genoteerd.',
   'maintenance.service.no-interval':
@@ -8361,6 +8378,12 @@ export const pagesNl: PageMessages = {
     'Om de {months} maanden een lekcontrole. Er is geen controle of installatie genoteerd, dus is de volgende dag niet bekend.',
   'maintenance.leak.recheck':
     'Er is een lek hersteld: gecertificeerd personeel controleert opnieuw uiterlijk op {date}, en niet voor 24 draaiuren.',
+  'maintenance.leak.flanders':
+    'Vlaanderen vraagt meer (VLAREM II, art. 5.16.3.3 en 6.8.1.2) vanaf 5 ton CO₂-equivalent gefluoreerd gas, of 10 ton als het toestel het etiket hermetisch afgesloten draagt. Maatregelen om een lek te vinden en te dichten binnen 14 dagen; niet bijvullen vóór de herstelling en een lekcontrole; een nieuwe controle binnen een maand, maar niet op de dag van de herstelling. Lekverlies hoogstens 5% per kalenderjaar. Meer dan 10% twee jaar na elkaar: buiten bedrijf binnen 12 maanden, en binnen 14 dagen schriftelijk melden aan de afdeling milieuhandhaving. Het koeltechnisch bedrijf waarschuwt de eigenaar schriftelijk als het verlies te hoog is (VLAREL, art. 53/7). Airco boven 70 kW: om de vijf jaar een keuring. Deze Vlaamse teksten verwijzen nog naar de vroegere EU-verordening 517/2014.',
+  'maintenance.leak.brussels':
+    'Brussel heeft eigen controles voor installaties die een milieuvergunning of aangifte nodig hebben, ook met propaan, ammoniak of CO₂ als koelmiddel. Ze kunnen strenger zijn: de gids van Leefmilieu Brussel (februari 2025) noemt elke maand een visuele controle, elk jaar onderhoud en lekcontroles vanaf 3 kg. Die gids legt de regels uit; hij is niet de wet zelf. Kijk in de vergunning en vraag het aan Leefmilieu Brussel.',
+  'maintenance.leak.wallonia':
+    'Wallonië kan meer vragen dan deze EU-verordening. Flie heeft de Waalse regels voor koeling niet: vraag het aan de Waalse administratie.',
   'maintenance.leak.source':
     'Verordening (EU) 2024/573, art. 4 en 5. Registers worden minstens vijf jaar bewaard (art. 7).',
   'maintenance.plan': 'Een werkbon plannen',
@@ -9306,7 +9329,7 @@ export const pagesNl: PageMessages = {
   'held.rule.contract': 'Zoals het contract zegt',
   'held.rule.breyne': 'Wet-Breyne: de helft bij elke oplevering',
   'held.ruleHint':
-    'De Breyne-regel is voor een erkende aannemer die een woning bouwt of verkoopt aan een particulier.',
+    'Voor een aannemer die voor deze werken aan de erkenningseisen voldoet en een woning bouwt of verkoopt aan een particulier (wet-Breyne, art. 12). Anders geldt een voltooiingswaarborg.',
   'held.condition': 'Voorwaarde in het contract',
   'held.conditionHint': 'Bijvoorbeeld: de helft bij de voorlopige oplevering.',
   'held.conditionIs': 'Voorwaarde: {text}',
@@ -9350,7 +9373,7 @@ export const pagesNl: PageMessages = {
   'held.doc.ask.final':
     'De definitieve oplevering vond plaats op {date}. We vragen je {amount} van de waarborg vrij te geven.',
   'held.doc.breyne':
-    'Volgens artikel 3 van het koninklijk besluit van 21 oktober 1971 doe je dat binnen vijftien dagen na deze aanvraag.',
+    'Volgens artikel 3 van het koninklijk besluit van 21 oktober 1971 geef je deze vrijgave door aan de Deposito- en Consignatiekas binnen vijftien dagen na deze aanvraag.',
   'held.doc.contract': 'Het contract zegt: {text}',
   'contracts.title': 'Onderhoudscontracten',
   'contracts.hint':
@@ -9365,7 +9388,8 @@ export const pagesNl: PageMessages = {
   'contracts.reference': 'Contractnummer',
   'contracts.customer': 'Klant',
   'contracts.kind': 'Soort klant',
-  'contracts.kindHint': 'De regels over stilzwijgende verlenging beschermen consumenten.',
+  'contracts.kindHint':
+    'De regels over herinnering en opzegging van art. VI.91 (Wetboek van economisch recht) beschermen consumenten. Tussen ondernemingen wordt een beding dat stilzwijgend verlengt zonder redelijke opzegtermijn vermoed onrechtmatig te zijn (art. VI.91/5, 2°). Vraag voor een vereniging van mede-eigenaars uw adviseur welke regels gelden.',
   'contracts.kind.consumer': 'Consument',
   'contracts.kind.business': 'Onderneming',
   'contracts.startsOn': 'Begint op',
@@ -10257,29 +10281,34 @@ export const pagesNl: PageMessages = {
   'choices.workerRequests.law':
     'Tijdskrediet, voorspelbaarder werk en de redenen van een ontslag hebben elk een eigen antwoorddag (cao’s nr. 103 en 109; wet van 7 oktober 2022).',
   'choices.workerRequests.link': 'Open de schriftelijke vragen',
-  'contract.fact.urgentRepair': 'Dringende herstelling waarvoor de klant u liet komen',
+  'contract.fact.urgentRepair':
+    'Dringende herstelling of dringend onderhoud waarvoor de klant u liet komen',
   'contract.hint.urgentRepair':
-    'Voor zo’n herstelling is er geen herroepingsrecht (Wetboek van economisch recht, art. VI.73, 8°). Voor ander werk dat bij hetzelfde bezoek besteld wordt, blijft het bestaan. Flie beoordeelt niet wat dringend is.',
+    'Voor zulk werk is er geen herroepingsrecht (Wetboek van economisch recht, art. VI.73, 8°). Voor ander werk van hetzelfde bezoek, en voor andere goederen dan de nodige onderdelen, blijft het bestaan. Flie beoordeelt niet wat dringend is.',
   'contract.fact.withdrawalInfoOn': 'Herroepingsinformatie overhandigd op',
   'contract.fact.earlyStartAskedOn': 'Klant vroeg schriftelijk om vroeger te starten op',
   'contract.fact.withdrawnOn': 'Klant meldde de herroeping op',
   'contract.fact.donePercent': 'Deel van het werk dat die dag klaar was (%)',
   'contract.hint.donePercent':
-    'Uw eigen schatting, vergeleken met de hele overeenkomst. Bewaar wat het aantoont, zoals foto’s en uren.',
+    'Uw eigen schatting, vergeleken met de hele overeenkomst. Bewaar wat het aantoont, zoals foto’s en uren. Begon het werk vóór de vraag van de klant? Vraag uw adviseur of dat deel meetelt.',
   'contract.note.withdrawal-urgent':
-    'Geregistreerd als dringende herstelling waarvoor de klant u liet komen: geen herroepingsrecht voor die herstelling. Ander werk dat bij hetzelfde bezoek besteld is, houdt dat recht.',
+    'Geregistreerd als dringende herstelling of dringend onderhoud waarvoor de klant u liet komen: geen herroepingsrecht voor dat werk. Voor ander werk van hetzelfde bezoek, en voor andere goederen dan de nodige onderdelen, blijft dat recht.',
   'contract.note.withdrawal-urgent-ask':
-    'Vraag uw adviseur of dit een dringende herstelling is. Behandel het tot dan als werk waarvoor de klant kan herroepen.',
+    'Vraag uw adviseur of dit een dringende herstelling of dringend onderhoud is. Behandel het tot dan als werk waarvoor de klant kan herroepen.',
   'contract.note.info-missing':
     'Er is geen dag geregistreerd voor de herroepingsinformatie. Kreeg de klant ze niet, dan kan die herroepen tot {until}, of tot 14 dagen nadat u ze overhandigt.',
   'contract.note.early-ask':
     'Wilt u starten voor het einde van {date}, laat de klant dat dan eerst schriftelijk vragen. Zonder die vraag betaalt een klant die herroept niets voor het uitgevoerde werk.',
   'contract.note.early-asked':
     'De klant vroeg op {asked} om te starten voor de termijn afloopt. Bewaar het getekende blad bij de overeenkomst.',
+  'contract.note.early-asked-uninformed':
+    'De klant vroeg op {asked} om te starten voor de termijn afloopt, maar er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor het werk binnen de termijn.',
   'contract.note.withdrawn':
     'De klant heeft herroepen op {date}. Betaal wat u ontving terug tegen {due}. Het blad hieronder berekent het deel voor het uitgevoerde werk.',
+  'contract.note.withdrawn-done':
+    'De klant heeft herroepen op {date}, toen het werk volledig klaar was na de eigen vraag om vroeger te starten. Het herroepingsrecht kan dan geëindigd zijn (art. VI.73, 1°). Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
   'contract.note.withdrawn-late':
-    'De herroeping van {date} kwam na de laatste dag. Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
+    'U vernam de herroeping op {date}, na de laatste dag. Een klant die ze verstuurde voor de termijn afliep, is op tijd (art. VI.69, § 2). Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
   'early.title': 'Starten terwijl de klant kan herroepen',
   'early.hint':
     'Druk dit blad af en laat de klant het samen met de overeenkomst tekenen, voor het werk start. Noteer daarna de dag bij de controles hierboven.',
@@ -10287,10 +10316,14 @@ export const pagesNl: PageMessages = {
   'early.open': 'Offerte openen',
   'early.planLine':
     '{site}, {days}: de klant kan herroepen tot {until} en er is geen schriftelijke vraag om te starten geregistreerd.',
+  'early.planLine.information':
+    '{site}, {days}: de klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk, ook na de vraag om vroeger te starten.',
   'early.planNote':
     'U kunt deze dagen plannen en werken. Herroept de klant zonder schriftelijk om de vroege start te hebben gevraagd, dan betaalt die niets voor dat werk. Het blad om te tekenen staat bij de offerte.',
   'ready.code.early-start':
     'De klant kan herroepen tot {until} en heeft niet schriftelijk gevraagd om te starten. Druk de vraag af (Wetboek van economisch recht, art. VI.65, § 2). Niet nagekeken door een specialist.',
+  'ready.code.early-start-uninformed':
+    'De klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk (Wetboek van economisch recht, art. VI.71, § 4). Niet nagekeken door een specialist.',
   'early.source':
     'Wetboek van economisch recht, art. VI.65, § 2, en VI.68 tot VI.73. Voor deze vraag bestaat geen officieel model en geen specialist heeft de tekst nagekeken.',
   'early.paper.title': 'Vraag om te starten tijdens de herroepingstermijn',
@@ -10307,6 +10340,10 @@ export const pagesNl: PageMessages = {
   'early.sheet.withdrawn': 'De klant meldde de herroeping aan de onderneming op {date}.',
   'early.sheet.refund':
     'Betaal terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
+  'early.sheet.doubt.late':
+    'Het bedrijf vernam dit na de laatste dag. Vraag eerst uw adviseur of de herroeping nog geldt. Zo ja, betaal dan terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
+  'early.sheet.doubt.done':
+    'Het werk was volledig klaar na de vraag van de klant om vroeger te starten. Vraag eerst uw adviseur of de klant nog kan herroepen (art. VI.73, 1°). Zo ja, betaal dan terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
   'early.sheet.price': 'Totale prijs in de offerte, btw inbegrepen: {price}.',
   'early.sheet.amount':
     'Uitgevoerd deel van het werk: {percent}%. Het evenredige bedrag is {amount}.',
@@ -10522,11 +10559,11 @@ export const pagesNl: PageMessages = {
   'loan.approvedOn': 'Project goedgekeurd door de kredietgever op',
   'loan.signedOn': 'Lening ondertekend op',
   'loan.rule.swcs':
-    'Bij de aanvraag is het werk niet begonnen, is niets aan de aannemer betaald en is geen contract gesloten. Al het werk is klaar binnen twee jaar na de ondertekening van de lening. Bron: algemeen kredietreglement SWCS, besluit van 8 oktober 2026, art. III-5, III-9 en IV-5.',
+    'De SWCS zegt op haar site: vóór de ondertekening van de lening mag het werk niet beginnen en mag geen voorschot betaald worden (30 september 2026; richtlijn, geen wet). Haar kredietreglement vraagt ook dat er geen contract gesloten is, zonder te zeggen tot welke dag: vraag de SWCS wanneer het aannemingscontract getekend mag worden. Al het werk is klaar binnen twee jaar na de ondertekening van de lening. Documenten bij de aanvraag zijn minder dan zes maanden oud. Bron: kredietreglementen SWCS, besluit van 8 oktober 2026: algemeen reglement, art. III-5, III-9 en IV-5; bijzonder reglement, art. III-7.',
   'loan.rule.flw':
-    'De klant vraagt de lening aan vóór het contract, en het werk begint pas nadat het Fonds het technisch project heeft goedgekeurd. Bron: Fonds du Logement de Wallonie, bijzonder kredietreglement van 8 oktober 2026, art. 3 en 22.',
+    'De klant vraagt de lening aan vóór het contract, en het werk begint pas nadat het Fonds het technisch project heeft goedgekeurd. Al het werk is klaar binnen twee jaar na de ondertekening van de lening; het Fonds kan een jaar toevoegen. Bron: Fonds du Logement de Wallonie, bijzonder kredietreglement van 8 oktober 2026, art. 3 en 22.',
   'loan.rule.flanders':
-    'De lening steunt op offertes die bij de aanvraag hoogstens 6 maanden oud zijn, of 12 maanden voor een vereniging van mede-eigenaars. Ze wordt uitbetaald op facturen die dateren vanaf de aanvraag. Bron: Energiebesluit van 19 november 2010, art. 7.9.2/0/15 en 7.9.2/0/16. Een wijziging van 12 december 2025 is niet gelezen.',
+    'De lening steunt op offertes die bij de aanvraag hoogstens 6 maanden oud zijn, of 12 maanden voor een vereniging van mede-eigenaars. Ze wordt uitbetaald op facturen die dateren vanaf de aanvraag, en opgenomen uiterlijk 36 maanden na de ondertekening. Bron: Energiebesluit van 19 november 2010, art. 7.9.2/0/15 en 7.9.2/0/16. Een wijziging van 12 december 2025 is niet gelezen.',
   'loan.rule.other':
     'Flie kent de regels van deze kredietgever niet. Vraag de kredietgever wat al getekend, betaald of begonnen mag zijn voor de lening is toegekend.',
   'loan.event.accepted': 'offerte aanvaard op {day}',
@@ -10537,6 +10574,8 @@ export const pagesNl: PageMessages = {
     'Getekend, gefactureerd of gepland vóór de aanvraag van de lening: {events}. Vraag de kredietgever wat dit betekent voor de lening voor u verdergaat.',
   'loan.note.before-approval':
     'Gepland vóór de kredietgever het project goedkeurde: {events}. Vraag de kredietgever wanneer het werk mag beginnen.',
+  'loan.note.before-signature':
+    'Gefactureerd of gepland vóór de ondertekening van de lening, of er is geen ondertekening genoteerd: {events}. De SWCS wil vóór die dag geen voorschot en geen werk. Vraag het de SWCS voor u verdergaat.',
   'loan.note.apply-first':
     'Er is nog geen dag van aanvraag genoteerd. Vraag de klant of de aanvraag ingediend is voor u laat tekenen, factureert of het werk plant.',
   'loan.note.old-6':
@@ -10945,12 +10984,13 @@ export const pagesNl: PageMessages = {
   'pollution.tell.flanders.found':
     'Vlaanderen: licht de opdrachtgever in en spreek af wie de gemeente of OVAM vraagt wat nodig is.',
   'pollution.tell.brussels.caused':
-    'Brussel: wie het veroorzaakte, meldt het zo snel mogelijk aan Leefmilieu Brussel.',
-  'pollution.tell.brussels.found': 'Brussel: licht de eigenaar of exploitant van de grond in.',
+    'Brussel: wie het veroorzaakte, meldt het zo snel mogelijk aan drie partijen: Leefmilieu Brussel, de exploitant, en de eigenaar of andere houder van een zakelijk recht op de grond, als die bekend is.',
+  'pollution.tell.brussels.found':
+    'Brussel: licht zo snel mogelijk zowel de eigenaar (of andere houder van een zakelijk recht) als de exploitant van de grond in. Kunt u niet achterhalen wie dat zijn, meld het dan aan Leefmilieu Brussel. Zodra zij het weten, moeten zij het zelf aan Leefmilieu Brussel melden.',
   'pollution.tell.wallonia.caused':
-    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Vraag wie de overheid belt.',
+    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Vraag wie de overheid belt. Ligt de verontreiniging boven de wettelijke waarden, dan licht de exploitant of bewaarder van de grond meteen de toezichthoudende ambtenaar en het gemeentecollege in (decreet van 1 maart 2018, art. 6). Vraag uw adviseur of u tijdens de werken de bewaarder bent.',
   'pollution.tell.wallonia.found':
-    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in.',
+    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Ligt de verontreiniging boven de wettelijke waarden, dan licht de exploitant of bewaarder van de grond meteen de toezichthoudende ambtenaar en het gemeentecollege in (decreet van 1 maart 2018, art. 6). Vraag uw adviseur of u tijdens de werken de bewaarder bent.',
   'pollution.reportBy':
     'Vlaanderen: meld meteen, wacht niet op deze dag. {date} is dag 30, de laatste dag voor de korte procedure.',
   'pollution.askAuthority':
@@ -10961,7 +11001,7 @@ export const pagesNl: PageMessages = {
   'pollution.paperTitle': 'Verontreiniging op de werf: de feiten',
   'pollution.none': 'Geen verontreiniging genoteerd op deze werf.',
   'pollution.law':
-    'Bronnen: Vlaams Bodemdecreet van 27 oktober 2006 (schadegevallen), Brusselse ordonnantie van 5 maart 2009, art. 4, Waals besluit van 5 juli 2018, art. 28. Flie beslist niet of iets gemeld moet worden. Geen specialist heeft deze lezing nagekeken.',
+    'Bronnen: Vlaams Bodemdecreet van 27 oktober 2006 (schadegevallen), Brusselse ordonnantie van 5 maart 2009, art. 4, Waals bodemdecreet van 1 maart 2018, art. 6, en besluit van 5 juli 2018, art. 28. Flie beslist niet of iets gemeld moet worden. Geen specialist heeft deze lezing nagekeken.',
   'signs.title': 'Signalisatie rond ons werk',
   'signs.hint':
     'Wie verantwoordelijk is voor de signalisatie, de controlerondes en de oproepen. Flie vraagt geen locatie en zegt nooit dat de signalisatie in orde is met de regels.',
@@ -11071,6 +11111,8 @@ export const pagesNl: PageMessages = {
   'pumping.consentOf': 'Toelating om te lozen van {date}, kenmerk {reference}.',
   'pumping.return':
     'Meer dan 10 m³ per uur in de openbare riolering: mogelijk moet er voor 15 maart van het volgende jaar een aangifte bij de Vlaamse Milieumaatschappij. Ga na wie die indient.',
+  'pumping.capacityUnknown':
+    'Het debiet van de pomp is niet genoteerd. Boven 10 m³ per uur in de openbare riolering moet de exploitant van de zuiveringsinstallatie toestemmen en kan een aangifte nodig zijn vóór 15 maart van het volgende jaar. Vul het debiet in.',
   'pumping.law':
     'Bronnen: VLAREM II, art. 5.53.6.1.2 en 5.53.6.1.3, en het decreet integraal waterbeleid, art. 4.2.1.1.6 en 4.2.4.1. Geen specialist heeft deze lezing nagekeken.',
   'pumping.error.number': 'Typ een getal in m³, zoals 12,5.',

@@ -1135,7 +1135,7 @@ export const pagesEn = {
     'Building or supplying a home the customer starts paying before it is finished. Renovation or extension only when the contract also transfers ownership and the works cost at least 80% of the sale price and more than €18,600 (royal decree of 21 October 1971, art. 1, § 5).',
   'contract.fact.offPremises': 'Signed away from your premises',
   'contract.hint.offPremises':
-    'For example at the customer’s home, or agreed there and signed right after.',
+    'For example at the customer’s home, or agreed there and signed right after. Accepted by e-mail, telephone or online? Then choose “Ask the adviser”: the customer may have 14 days too (Economic Law Code, art. VI.47).',
   'contract.fact.newOrConverted': 'New building or substantial conversion',
   'contract.hint.newOrConverted':
     'The Code does not say when a conversion is substantial. When in doubt, ask your adviser.',
@@ -1232,7 +1232,7 @@ export const pagesEn = {
   'contract.note.premises-ask':
     'Not known where the contract is signed, so not known whether the customer can withdraw. Ask your adviser when in doubt.',
   'contract.note.premises-no':
-    'Signed at your premises: the withdrawal right for contracts signed elsewhere does not come in.',
+    'Signed at your premises: the withdrawal right for contracts signed elsewhere does not come in. Accepted by e-mail, telephone or online? Then the customer may still have 14 days (art. VI.47): ask your adviser.',
   'contract.note.withdrawal-ask':
     'Not known whether this is a new building or a substantial conversion, so not known whether the customer can withdraw. Ask your adviser before signing.',
   'contract.note.withdrawal-none':
@@ -3840,7 +3840,14 @@ export const pagesEn = {
   'installed.capacityWh': 'Usable capacity (kWh)',
   'installed.powerW': 'Power (kW)',
   'installed.customer': 'Customer',
-  'installed.customerHint': 'A name or a VAT number, and an e-mail address or a phone number.',
+  'installed.customerHint':
+    'For a private person: first and last name. For a business: a name or a VAT number. Also an e-mail address or a phone number.',
+  'installed.boiler.flanders':
+    'Flanders: no oil boiler in a new building or a major energy renovation with a permit requested from 1 January 2022. In other buildings only when the gas network is not in the street or cannot be reached (Energy Decree, art. 11.1/1.3).',
+  'installed.boiler.brussels':
+    'Brussels: since 1 June 2025 a new boiler on liquid fuel may run only on renewable liquid fuel and must be as efficient and as clean in particles as a gas condensing boiler. New buildings with a permit requested from 1 January 2025 heat with electricity or renewable energy only. Exceptions exist: ask Brussels Environment (Brussels air, climate and energy code, art. 2.2.28).',
+  'installed.boiler.wallonia':
+    'Wallonia: from 1 January 2031 an oil boiler may no longer be placed in an existing building (decree on the energy performance of buildings, art. 71/1, inserted by the decree of 2 July 2026). Ask your region for the rules on new buildings.',
   'installed.customerName': 'Last name or company',
   'installed.customerFirstName': 'First name',
   'installed.customerEmail': 'E-mail',
@@ -4533,8 +4540,10 @@ export const pagesEn = {
     'The pumps are controlled automatically, so the groundwater drops no further than each building phase needs.',
   'siteWater.cascade':
     'In this order: pump less or return the water to the ground, use it, discharge it to surface water or a rainwater drain, and only then to the sewer.',
+  'siteWater.return':
+    'Is water pumped for more than 30 days from a building pit, and is it clean enough? Then at least part goes back into the ground when that is possible within 200 m of pipe (500 m for class 1 of more than six months). If the water is also lowered more than 6 m below ground level: at least 75%. The permit may say otherwise. Not for works permitted or notified before 1 July 2025 and started by 31 December 2026.',
   'siteWater.sewer':
-    'More than 10 m³ an hour to a public sewer needs the express consent of the operator of the treatment plant it leads to.',
+    'No discharge to a public sewer when surface water or a rainwater drain lies within 200 m. More than 10 m³ an hour to a public sewer needs the express consent of the operator of the treatment plant it leads to.',
   'siteWater.stop':
     'Lower the groundwater no longer than the phase needs. If the project stops for more than four weeks, adjust the dewatering to a plan approved by an expert.',
   'siteWater.sample':
@@ -4966,19 +4975,19 @@ export const pagesEn = {
   'ready.readySites': 'Sites ready: {names}.',
   'startNotices.title': 'Notices before a site starts',
   'startNotices.hint':
-    'For sites whose first planned day is within 60 days. The last day is counted in calendar days back from that first day in the plan, so it moves when the plan moves. Flie sends nothing and does not decide whether the notice applies to your works. Not validated by a specialist.',
+    'For sites whose first planned day is within 60 days. The last day is counted in calendar days back from that first day in the plan, so it moves when the plan moves. Not counted here: in Brussels the holder of a permit to carry out road works reports the start, or that the works are given up, at least five working days before (ordinance of 3 May 2018, art. 56). Flie sends nothing and does not decide whether the notice applies to your works. Not validated by a specialist.',
   'startNotices.due': 'Due by {date}',
   'startNotices.late': 'Was due by {date}',
   'startNotices.doneOn': 'Done on {date}',
   'startNotices.done': 'Done today',
   'startNotices.rule.gipod-entered':
-    'enter the works in GIPOD, for “{permit}”. Start planned on {start}. Four weeks before, for works of more than a day that take up a lane or close a street, or that open up more than 3 m² or 10 metres of road (government decree of 9 December 2016, arts. 3/1 and 3/4). Smaller or urgent ground works have shorter terms, the largest ones longer.',
+    'enter the works in GIPOD, for “{permit}”. Start planned on {start}. Four weeks before, for works of more than a day that take up a lane or close a street, or that open up more than 3 m² or 10 metres of road (government decree of 9 December 2016, arts. 3/1 and 3/4). The largest works: two months before, or six if other lines may have to move. Smaller ground works: the working day before; urgent ones have their own terms. For works above 50 m², also a project request 60 days before, unless a coordination meeting was held six months before (GIPOD decree, art. 11/1).',
   'startNotices.rule.brussels-notice':
     'post the notice on site, if “{permit}” is an urban planning permit. Start planned on {start}. At least eight days before the site opens (government decree of 8 September 2011, art. 4).',
   'startNotices.rule.brussels-letter':
     'send the start letter by registered post, if “{permit}” is an urban planning permit. Start planned on {start}. At least eight days before (COBAT, art. 194/2).',
   'startNotices.rule.wallonia-letter':
-    'the permit holder notifies the municipality and the delegated official of the start, if “{permit}” is a planning permit. Start planned on {start}. Fifteen days before (CoDT, art. D.IV.71).',
+    'the permit holder notifies the municipality and the delegated official of the start, if “{permit}” is a planning permit. Start planned on {start}. Fifteen days before (CoDT, art. D.IV.71). For a new building or a larger footprint, also have the position marked on site validated by the municipal college before the start day (art. D.IV.72); in the German-speaking Community the municipality marks it itself.',
   'startNotices.rule.wallonia-notice':
     'post the notice on site, if “{permit}” is a planning permit. Start planned on {start}. Before the site opens (CoDT, art. D.IV.70).',
   'ready.noClaim':
@@ -7261,7 +7270,7 @@ export const pagesEn = {
   'premium.note.region-unknown':
     'The region of this site is not recorded, so Flie shows no premium rules. Record it on the site’s page.',
   'premium.note.wallonia':
-    'Not supported: Flie has no text of the Walloon rules that apply since 1 October 2026. Use the region’s own forms.',
+    'Flie makes no premium sheet for Wallonia. Since 1 October 2026 the region gives loans for new files, not premiums. Did the customer order the works before 14 February 2025, with a dated and signed quotation or other proof of the order? Then an old premium may still be possible: apply by 30 September 2027. Under the scheme without an audit, heat pumps, biomass heating and solar water heaters must be done and invoiced by 31 December 2026. Ask the region.',
   'premium.note.no-lines': 'No invoice line is marked for a premium yet.',
   'premium.note.applied-unknown':
     'The technical rules changed on 1 March 2026. Until you say when the customer applies, the sheet uses the rules from that day.',
@@ -7283,6 +7292,8 @@ export const pagesEn = {
     'The contractor who did the work fills in and signs the region’s form. For subcontracted work, that is the subcontractor.',
   'premium.note.apply-by.flanders':
     'The invoice may be at most two years old when the customer applies: until {date}.',
+  'premium.note.pump-apply-by':
+    'For heat pumps and heat pump boilers, investors and owner-occupiers in income category 1 or 2 apply by 31 December 2027 at the latest, even if the invoice is less than two years old. Ask the customer which group they are in.',
   'premium.note.apply-by.brussels':
     'If this is the final invoice, the customer applies within 12 months: by {date}.',
   'premium.note.brussels-particulars': 'The invoice must also show: {items}.',
@@ -7307,6 +7318,10 @@ export const pagesEn = {
     '{line}: whether the Flemish adaptation premium still takes applications is not known. The sheet only names the works.',
   'premium.note.pump-statement':
     '{line}: the rules also ask a statement that the heating runs at 55 °C at most. The region’s form for homes has no such line, so put it on the invoice.',
+  'premium.note.pump-only-heating':
+    '{line}: for an air-to-water heat pump the rules also ask a statement that it is the building’s only central heating.',
+  'premium.note.asbestos-cost':
+    '{line}: the rules also ask what the asbestos removal cost. Put that amount on the invoice as its own line.',
   'premium.note.together':
     '{line}: this counts only together with {kinds}, and no such line is marked on this invoice.',
   'premium.save': 'Save sheet',
@@ -8044,7 +8059,7 @@ export const pagesEn = {
   'waste.note.brussels-own':
     'More than 500 kg with your own transport in Brussels: keep the traceability document. Flie’s reading of Brudalex, art. 1.5, not checked by a specialist.',
   'waste.note.flemish-2027':
-    'Flanders’ list of waste to sort may differ from 1 January 2027; Flie has only the text up to 2026.',
+    'From 1 January 2027 Flanders also asks to sort glass wool, rock wool, and bituminous roofing and sealing material (VLAREMA, art. 4.3.2, 30° to 32°).',
   'waste.invoice': 'Invoice for this waste',
   'waste.invoices': 'Waste invoices for this site',
   'waste.invoicesHint':
@@ -8200,7 +8215,9 @@ export const pagesEn = {
   'maintenance.facts': 'The appliance',
   'maintenance.next': 'What follows from the rules',
   'maintenance.service.no-rule':
-    'Flie does not hold a rule for boilers at this site: only the Flemish one is in Flie, and it is used when the site’s region is recorded as Flanders.',
+    'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders. If the region is missing, record it with the site.',
+  'maintenance.service.brussels':
+    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. The certificate goes to Brussels Environment within 30 days. Read in the version of November 2024; Flie counts no dates for Brussels, and later changes were not checked.',
   'maintenance.service.unknown':
     'The interval depends on the fuel and the power, and one of them is not recorded.',
   'maintenance.service.no-interval':
@@ -8222,6 +8239,12 @@ export const pagesEn = {
     'A leak check every {months} months. No check or installation is recorded, so the next day is not known.',
   'maintenance.leak.recheck':
     'A leak was repaired: certified staff check again by {date}, and not before 24 running hours.',
+  'maintenance.leak.flanders':
+    'Flanders asks more (VLAREM II, arts. 5.16.3.3 and 6.8.1.2) from 5 tonnes CO₂ equivalent of fluorinated gas, or 10 when the unit is labelled hermetically sealed. Measures to find and close a leak within 14 days; no top-up before the repair and a leak check; another check within a month, but not on the day of the repair. Leak loss at most 5% per calendar year. Above 10% two years in a row: out of service within 12 months, and written notice to the environmental enforcement division within 14 days. The cooling company warns the owner in writing when the loss is too high (VLAREL, art. 53/7). Air conditioning above 70 kW: an inspection every five years. These Flemish texts still cite the former EU regulation 517/2014.',
+  'maintenance.leak.brussels':
+    'Brussels has its own checks for installations that need an environmental permit or declaration, also with propane, ammonia or CO₂ as refrigerant. They can be stricter: the guide of Brussels Environment (February 2025) names a visual check every month, maintenance every year and leak checks from 3 kg. That guide explains the rules; it is not the law itself. Look in the permit and ask Brussels Environment.',
+  'maintenance.leak.wallonia':
+    'Wallonia may ask more than this EU regulation. Flie does not hold the Walloon rules for cooling: ask the Walloon administration.',
   'maintenance.leak.source':
     'Regulation (EU) 2024/573, art. 4 and 5. Records are kept five years at least (art. 7).',
   'maintenance.plan': 'Plan a work order',
@@ -9156,7 +9179,7 @@ export const pagesEn = {
   'held.rule.contract': 'As the contract says',
   'held.rule.breyne': 'Breyne Act: half at each acceptance',
   'held.ruleHint':
-    'The Breyne rule is for a recognised contractor who sells or builds a home for a private buyer.',
+    'For a contractor who meets the recognition requirements for these works and sells or builds a home for a private buyer (Breyne Act, art. 12). Otherwise a completion guarantee applies.',
   'held.condition': 'Condition in the contract',
   'held.conditionHint': 'For example: half at the provisional acceptance.',
   'held.conditionIs': 'Condition: {text}',
@@ -9199,7 +9222,7 @@ export const pagesEn = {
   'held.doc.ask.final':
     'The final acceptance took place on {date}. We ask you to release {amount} of the guarantee.',
   'held.doc.breyne':
-    'Under article 3 of the royal decree of 21 October 1971 you do so within fifteen days of this request.',
+    'Under article 3 of the royal decree of 21 October 1971 you give this release to the Deposit and Consignment Office within fifteen days of this request.',
   'held.doc.contract': 'The contract says: {text}',
   'contracts.title': 'Maintenance contracts',
   'contracts.hint':
@@ -9214,7 +9237,8 @@ export const pagesEn = {
   'contracts.reference': 'Contract number',
   'contracts.customer': 'Customer',
   'contracts.kind': 'Kind of customer',
-  'contracts.kindHint': 'The rules on tacit renewal protect consumers.',
+  'contracts.kindHint':
+    'The reminder and notice rules of art. VI.91 (Economic Law Code) protect consumers. Between businesses, a clause that renews by itself without a reasonable notice period is presumed unlawful (art. VI.91/5, 2°). For an association of co-owners, ask your adviser which rules apply.',
   'contracts.kind.consumer': 'Consumer',
   'contracts.kind.business': 'Business',
   'contracts.startsOn': 'Starts on',
@@ -10101,29 +10125,33 @@ export const pagesEn = {
   'choices.workerRequests.law':
     'Time credit, more predictable work and the reasons of a dismissal each have their own answer day (national agreements nos. 103 and 109; Act of 7 October 2022).',
   'choices.workerRequests.link': 'Open the written requests',
-  'contract.fact.urgentRepair': 'Urgent repair the customer called you for',
+  'contract.fact.urgentRepair': 'Urgent repair or maintenance the customer called you for',
   'contract.hint.urgentRepair':
-    'For such a repair there is no right of withdrawal (Economic Law Code, art. VI.73, 8°). The right stays for other work ordered at the same visit. Flie does not judge what is urgent.',
+    'For such work there is no right of withdrawal (Economic Law Code, art. VI.73, 8°). The right stays for other work from the same visit, and for goods other than the parts needed. Flie does not judge what is urgent.',
   'contract.fact.withdrawalInfoOn': 'Withdrawal information handed over on',
   'contract.fact.earlyStartAskedOn': 'Customer asked in writing to start early on',
   'contract.fact.withdrawnOn': 'Customer told you of the withdrawal on',
   'contract.fact.donePercent': 'Share of the work done that day (%)',
   'contract.hint.donePercent':
-    'Your own estimate, compared with the whole contract. Keep what shows it, such as photos and hours.',
+    'Your own estimate, compared with the whole contract. Keep what shows it, such as photos and hours. Did work start before the customer’s request? Ask your adviser whether that part counts.',
   'contract.note.withdrawal-urgent':
-    'Recorded as an urgent repair the customer called you for: no right of withdrawal for that repair. Other work ordered at the same visit keeps it.',
+    'Recorded as urgent repair or maintenance the customer called you for: no right of withdrawal for that work. Other work from the same visit, and goods other than the parts needed, keep it.',
   'contract.note.withdrawal-urgent-ask':
-    'Ask your adviser whether this counts as an urgent repair. Until then, treat it as work the customer can withdraw from.',
+    'Ask your adviser whether this counts as urgent repair or maintenance. Until then, treat it as work the customer can withdraw from.',
   'contract.note.info-missing':
     'No day is recorded for the withdrawal information. If the customer did not get it, they can withdraw until {until}, or 14 days after you hand it over.',
   'contract.note.early-ask':
     'To start before the end of {date}, have the customer ask for it in writing first. Without that request, a customer who withdraws pays nothing for the work done.',
   'contract.note.early-asked':
     'The customer asked on {asked} to start before the period ends. Keep the signed page with the contract.',
+  'contract.note.early-asked-uninformed':
+    'The customer asked on {asked} to start before the period ends, but no day is recorded for the withdrawal information. Without that information, a customer who withdraws pays nothing for the work done in the period.',
   'contract.note.withdrawn':
     'The customer withdrew on {date}. Pay back what you received by {due}. The sheet below works out the share for the work done.',
+  'contract.note.withdrawn-done':
+    'The customer withdrew on {date}, when the work was fully done after their own request to start early. The right to withdraw may have ended by then (art. VI.73, 1°). Ask your adviser before you refuse or pay back.',
   'contract.note.withdrawn-late':
-    'The withdrawal of {date} came after the last day. Ask your adviser before you refuse or pay back.',
+    'You heard of the withdrawal on {date}, after the last day. A customer who sent it before the period ended is in time (art. VI.69, § 2). Ask your adviser before you refuse or pay back.',
   'early.title': 'Starting while the customer can withdraw',
   'early.hint':
     'Print this page and have the customer sign it with the contract, before the work starts. Then record the day under the checks above.',
@@ -10131,10 +10159,14 @@ export const pagesEn = {
   'early.open': 'Open the quotation',
   'early.planLine':
     '{site}, {days}: the customer can withdraw until {until} and no written request to start is recorded.',
+  'early.planLine.information':
+    '{site}, {days}: the customer can withdraw until {until} or later, and no day is recorded for the withdrawal information. Without it, a customer who withdraws pays nothing for this work, even after asking to start early.',
   'early.planNote':
     'You can plan and work these days. If the customer withdraws without having asked for the early start in writing, they pay nothing for that work. The page to sign is on the quotation.',
   'ready.code.early-start':
     'The customer can withdraw until {until} and has not asked in writing to start. Print the request (Economic Law Code, art. VI.65, § 2). Not checked by a specialist.',
+  'ready.code.early-start-uninformed':
+    'The customer can withdraw until {until} or later, and no day is recorded for the withdrawal information. Without it, a customer who withdraws pays nothing for this work (Economic Law Code, art. VI.71, § 4). Not checked by a specialist.',
   'early.source':
     'Economic Law Code, arts. VI.65, § 2, and VI.68 to VI.73. There is no official model for this request, and no specialist has checked the wording.',
   'early.paper.title': 'Request to start during the withdrawal period',
@@ -10150,6 +10182,10 @@ export const pagesEn = {
   'early.sheet.title': 'After the withdrawal',
   'early.sheet.withdrawn': 'The customer told the company of the withdrawal on {date}.',
   'early.sheet.refund': 'Pay back what the customer paid by {due}, the same way they paid.',
+  'early.sheet.doubt.late':
+    'The company heard of it after the last day. Ask your adviser first whether the withdrawal still counts. If it does, pay back what the customer paid by {due}, the same way they paid.',
+  'early.sheet.doubt.done':
+    'The work was fully done after the customer’s request to start early. Ask your adviser first whether the customer can still withdraw (art. VI.73, 1°). If so, pay back what the customer paid by {due}, the same way they paid.',
   'early.sheet.price': 'Total price in the quotation, tax included: {price}.',
   'early.sheet.amount': 'Share of the work done: {percent}%. The proportionate amount is {amount}.',
   'early.sheet.without.request':
@@ -10358,11 +10394,11 @@ export const pagesEn = {
   'loan.approvedOn': 'Project approved by the lender on',
   'loan.signedOn': 'Loan signed on',
   'loan.rule.swcs':
-    'At the application the work has not begun, nothing was paid to the contractor and no contract was made. All work is done within two years after the loan is signed. Source: SWCS general credit rules, decree of 8 October 2026, arts. III-5, III-9 and IV-5.',
+    'SWCS says on its site: before the loan is signed, the work may not begin and no deposit may be paid (30 September 2026; guidance, not law). Its credit rules also ask that no contract was made, without saying until which day: ask SWCS when the works contract may be signed. All work is done within two years after the loan is signed. Documents given with the application are less than six months old. Source: SWCS credit rules, decree of 8 October 2026: general rules, arts. III-5, III-9 and IV-5; specific rules, art. III-7.',
   'loan.rule.flw':
-    'The customer applies before the contract, and the work does not start until the Fund has approved the technical project. Source: Walloon Housing Fund, specific credit rules of 8 October 2026, arts. 3 and 22.',
+    'The customer applies before the contract, and the work does not start until the Fund has approved the technical project. All work is done within two years after the loan is signed; the Fund can add one year. Source: Walloon Housing Fund, specific credit rules of 8 October 2026, arts. 3 and 22.',
   'loan.rule.flanders':
-    'The loan rests on quotations of at most 6 months old at the application, or 12 months for an association of co-owners. It is paid on invoices dated from the application. Source: Flemish Energy Decree of 19 November 2010, arts. 7.9.2/0/15 and 7.9.2/0/16. A change of 12 December 2025 has not been read.',
+    'The loan rests on quotations of at most 6 months old at the application, or 12 months for an association of co-owners. It is paid on invoices dated from the application, and the last payment comes at most 36 months after the loan is signed. Source: Flemish Energy Decree of 19 November 2010, arts. 7.9.2/0/15 and 7.9.2/0/16. A change of 12 December 2025 has not been read.',
   'loan.rule.other':
     'Flie does not know this lender’s rules. Ask the lender what may be signed, paid or started before the loan is granted.',
   'loan.event.accepted': 'quotation accepted on {day}',
@@ -10373,6 +10409,8 @@ export const pagesEn = {
     'Signed, invoiced or planned before the loan application: {events}. Ask the lender what this means for the loan before going on.',
   'loan.note.before-approval':
     'Planned before the lender approved the project: {events}. Ask the lender when work may start.',
+  'loan.note.before-signature':
+    'Invoiced or planned before the loan was signed, or no signature is recorded: {events}. SWCS wants no deposit and no work before that day. Ask SWCS before going on.',
   'loan.note.apply-first':
     'No day of application is recorded yet. Ask the customer whether the application is in before you let them sign, send an invoice or plan the work.',
   'loan.note.old-6':
@@ -10773,12 +10811,13 @@ export const pagesEn = {
   'pollution.tell.flanders.found':
     'Flanders: tell the client and agree who asks the municipality or OVAM what is needed.',
   'pollution.tell.brussels.caused':
-    'Brussels: whoever caused it reports it to Brussels Environment as soon as possible.',
-  'pollution.tell.brussels.found': 'Brussels: tell the owner or operator of the land.',
+    'Brussels: whoever caused it tells three parties as soon as possible: Brussels Environment, the operator, and the owner or other holder of a right in rem on the land, if known.',
+  'pollution.tell.brussels.found':
+    'Brussels: tell both the owner (or other holder of a right in rem) and the operator of the land as soon as possible. If you cannot find out who they are, tell Brussels Environment. They must report to Brussels Environment themselves once they know.',
   'pollution.tell.wallonia.caused':
-    'Wallonia: whoever carries out the works tells the client, the operator or the guard of the land. Ask them who calls the authority.',
+    'Wallonia: whoever carries out the works tells the client, the operator or the guard of the land. Ask them who calls the authority. If pollution is above the legal values, the operator or guard of the land tells the supervising official and the municipal college at once (decree of 1 March 2018, art. 6). Ask your adviser whether you are the guard during the works.',
   'pollution.tell.wallonia.found':
-    'Wallonia: whoever carries out the works tells the client, the operator or the guard of the land.',
+    'Wallonia: whoever carries out the works tells the client, the operator or the guard of the land. If pollution is above the legal values, the operator or guard of the land tells the supervising official and the municipal college at once (decree of 1 March 2018, art. 6). Ask your adviser whether you are the guard during the works.',
   'pollution.reportBy':
     'Flanders: report at once, do not wait for this day. {date} is day 30, the last day for the short procedure.',
   'pollution.askAuthority':
@@ -10789,7 +10828,7 @@ export const pagesEn = {
   'pollution.paperTitle': 'Pollution on site: the facts',
   'pollution.none': 'No pollution recorded on this site.',
   'pollution.law':
-    'Sources: Flemish Soil Decree of 27 October 2006 (damage cases), Brussels ordinance of 5 March 2009, art. 4, Walloon decree of 5 July 2018, art. 28. Flie does not decide whether something must be reported. No specialist checked this reading.',
+    'Sources: Flemish Soil Decree of 27 October 2006 (damage cases), Brussels ordinance of 5 March 2009, art. 4, Walloon soil decree of 1 March 2018, art. 6, and government decree of 5 July 2018, art. 28. Flie does not decide whether something must be reported. No specialist checked this reading.',
   'signs.title': 'Signs around our work',
   'signs.hint':
     'Who answers for the signs, the rounds along them and the calls about them. Flie asks no location and never says that the signs comply.',
@@ -10899,6 +10938,8 @@ export const pagesEn = {
   'pumping.consentOf': 'Consent to discharge of {date}, reference {reference}.',
   'pumping.return':
     'More than 10 m³ per hour into the public sewer: a return to the Flemish Environment Agency may be due before 15 March of the next year. Check who files.',
+  'pumping.capacityUnknown':
+    'The pump’s flow is not recorded. Above 10 m³ per hour into the public sewer, the treatment plant’s operator must agree and a return may be due before 15 March of the next year. Fill in the flow.',
   'pumping.law':
     'Sources: VLAREM II, arts. 5.53.6.1.2 and 5.53.6.1.3, and the Flemish decree on integrated water policy, arts. 4.2.1.1.6 and 4.2.4.1. No specialist checked this reading.',
   'pumping.error.number': 'Type a number in m³, such as 12,5.',

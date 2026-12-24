@@ -177,6 +177,10 @@ describe('contractNotes', () => {
     const asked = ids({ ...atHome, earlyStartAskedOn: '2027-03-01' });
     expect(asked).toContain('early-asked');
     expect(asked).not.toContain('early-ask');
+    // Art. VI.71, § 4, 1°, a: the request alone is not enough.
+    const uninformed = { ...atHome, earlyStartAskedOn: '2027-03-01', withdrawalInfoOn: null };
+    expect(note('early-asked-uninformed', uninformed)?.tone).toBe('warn');
+    expect(ids(uninformed)).not.toContain('early-asked');
   });
 
   it('gives an urgent repair no right to withdraw, and asks while in doubt', () => {
@@ -207,6 +211,8 @@ describe('contractNotes', () => {
     const uninformed = { ...atHome, withdrawalInfoOn: null };
     expect(ids({ ...uninformed, withdrawnOn: '2028-03-15' })).toContain('withdrawn');
     expect(ids({ ...uninformed, withdrawnOn: '2028-03-16' })).toContain('withdrawn-late');
+    const done = { ...atHome, earlyStartAskedOn: '2027-03-01', donePercent: 100 };
+    expect(ids({ ...done, withdrawnOn: '2027-03-10' })).toContain('withdrawn-done');
   });
 });
 
@@ -227,6 +233,7 @@ describe('settlement', () => {
       refundBy: '2027-03-24',
       amountCents: 200_000,
       without: null,
+      doubt: null,
     });
     expect(settlement({ ...withdrawn, withdrawnOn: null }, 800_000)).toBeNull();
   });
@@ -238,11 +245,22 @@ describe('settlement', () => {
       refundBy: '2027-03-24',
       amountCents: null,
       without: 'request',
+      doubt: null,
     });
     expect(without({ earlyStartAskedOn: '2027-03-11' })?.without).toBe('request');
     expect(without({ withdrawalInfoOn: null })?.without).toBe('information');
     expect(without({ donePercent: null })?.without).toBe('share');
     expect(without({ donePercent: 0 })?.amountCents).toBe(0);
+  });
+
+  it('asks the adviser first when the withdrawal is late or everything was done', () => {
+    const doubt = (patch: Partial<ContractChecks>) =>
+      settlement({ ...withdrawn, ...patch }, 800_000)?.doubt;
+    expect(doubt({ withdrawnOn: '2027-03-15' })).toBeNull();
+    expect(doubt({ withdrawnOn: '2027-03-16' })).toBe('late');
+    expect(doubt({ donePercent: 100 })).toBe('done');
+    // Without the customer's request the right does not end with the work.
+    expect(doubt({ donePercent: 100, earlyStartAskedOn: null })).toBeNull();
   });
 
   it('belongs to work at a home only', () => {

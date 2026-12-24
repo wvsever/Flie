@@ -105,6 +105,7 @@ export type ReadyCode =
   // BC79, ADR 0145: planned while a private customer can still withdraw, with no recorded request
   // to start; administrators only.
   | 'early-start'
+  | 'early-start-uninformed'
   // BC80, ADR 0149: nobody planned holds a first-aid record and the card names nobody else.
   | 'first-aid-open';
 
@@ -1029,7 +1030,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     id: start.worksiteId,
     name: start.worksiteLabel,
     kind: 'gap',
-    code: 'early-start',
+    code: start.missing === 'request' ? 'early-start' : 'early-start-uninformed',
     endedOn: start.until,
     quotationId: start.quotationId,
   }));

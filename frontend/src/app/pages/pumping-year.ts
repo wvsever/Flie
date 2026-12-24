@@ -15,7 +15,13 @@ import { PageRun, RunMessage } from '../shared/page-run';
 import { PrintPaper } from '../shared/print-paper';
 import { localToday } from '../shared/today';
 import { cubicMetres } from './cubic-metres';
-import { mayNeedReturn, yearVolume, type PumpingJob, type PumpingYearPage } from './site-log-rules';
+import {
+  capacityUnknown,
+  mayNeedReturn,
+  yearVolume,
+  type PumpingJob,
+  type PumpingYearPage,
+} from './site-log-rules';
 
 /**
  * Pumped groundwater of a calendar year, per site and where it went (BC88, ADR 0152), for the
@@ -122,6 +128,7 @@ export default class PumpingYear implements OnInit {
           ...(yearEndMissing ? [this.i18n.t('pumping.yearEndMissing')] : []),
           ...(lower ? [this.i18n.t('pumping.lower')] : []),
           ...(single ? [this.i18n.t('pumping.single')] : []),
+          ...(capacityUnknown(job) ? [this.i18n.t('pumping.capacityUnknown')] : []),
           ...(mayNeedReturn(job)
             ? [
                 this.i18n.t(

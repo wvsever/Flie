@@ -21,6 +21,7 @@ describe('earlyStarts', () => {
       earlyStarts([contract], [shift('2027-03-05'), shift('2027-03-04'), shift('2027-03-04')]),
     ).toEqual([
       {
+        missing: 'request',
         quotationId: 'q1',
         projectLabel: 'Bathroom (synthetic)',
         worksiteId: 's1',
@@ -41,5 +42,13 @@ describe('earlyStarts', () => {
     ).toEqual(['2027-03-04']);
     expect(days({}, shift('2027-03-15'), shift('2027-03-16'))).toEqual(['2027-03-15']);
     expect(days({}, shift('2027-02-26'), shift('2027-03-04', 's2'))).toEqual([]);
+  });
+
+  it('keeps a line while no day is recorded for the withdrawal information', () => {
+    const asked = { ...contract, earlyStartAskedOn: '2027-03-04', withdrawalInfoOn: null };
+    expect(earlyStarts([asked], [shift('2027-03-03'), shift('2027-03-04')])).toMatchObject([
+      { missing: 'request', days: ['2027-03-03'] },
+      { missing: 'information', days: ['2027-03-04'] },
+    ]);
   });
 });

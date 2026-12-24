@@ -1,7 +1,8 @@
 /**
- * Shifts planned while the customer can still withdraw, without a recorded request to start (BC79,
- * ADR 0145). The company may plan them: without the request, a customer who withdraws bears no cost
- * for that work (Economic Law Code, arts. VI.65, § 2, and VI.71, § 4, 1°). Pure functions.
+ * Shifts planned while the customer can still withdraw, without a recorded request to start or
+ * without a day for the withdrawal information (BC79, ADR 0145). The company may plan them: when
+ * either is missing, a customer who withdraws bears no cost for that work (Economic Law Code, arts.
+ * VI.65, § 2, and VI.71, § 4, 1°, a and b). Pure functions.
  */
 import { withdrawalEnd, type WithdrawalDays } from './contract-check-rules';
 
@@ -19,8 +20,10 @@ export interface EarlyShift {
   readonly date: string;
 }
 
-/** One line per contract and site, with the last day to withdraw and the days planned before it. */
+/** One line per contract, site and missing fact, with the last day to withdraw and the days planned before it. */
 export interface EarlyStart {
+  /** What is not recorded; the request is named first. */
+  readonly missing: 'request' | 'information';
   readonly quotationId: string;
   readonly projectLabel: string;
   readonly worksiteId: string;
@@ -38,21 +41,29 @@ export function earlyStarts(
     const asked = contract.earlyStartAskedOn;
     const early = shifts.filter(
       ({ worksiteId, date }) =>
-        contract.worksiteIds.includes(worksiteId) &&
-        date >= contract.signedOn &&
-        date <= until &&
-        (asked === null || asked > date),
+        contract.worksiteIds.includes(worksiteId) && date >= contract.signedOn && date <= until,
     );
-    const sites = new Map(early.map((shift) => [shift.worksiteId, shift.worksiteLabel]));
-    return [...sites].map(([worksiteId, worksiteLabel]) => ({
-      quotationId: contract.quotationId,
-      projectLabel: contract.projectLabel,
-      worksiteId,
-      worksiteLabel,
-      until,
-      days: [
-        ...new Set(early.filter((s) => s.worksiteId === worksiteId).map((s) => s.date)),
-      ].sort(),
-    }));
+    const requested = ({ date }: EarlyShift): boolean => asked !== null && asked <= date;
+    const lines = (missing: EarlyStart['missing'], open: readonly EarlyShift[]): EarlyStart[] => {
+      const sites = new Map(open.map((shift) => [shift.worksiteId, shift.worksiteLabel]));
+      return [...sites].map(([worksiteId, worksiteLabel]) => ({
+        missing,
+        quotationId: contract.quotationId,
+        projectLabel: contract.projectLabel,
+        worksiteId,
+        worksiteLabel,
+        until,
+        days: [
+          ...new Set(open.filter((s) => s.worksiteId === worksiteId).map((s) => s.date)),
+        ].sort(),
+      }));
+    };
+    return [
+      ...lines(
+        'request',
+        early.filter((shift) => !requested(shift)),
+      ),
+      ...lines('information', contract.withdrawalInfoOn === null ? early.filter(requested) : []),
+    ];
   });
 }
