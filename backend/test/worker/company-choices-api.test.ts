@@ -95,6 +95,11 @@ const DEFAULTS = {
   flexiJobs: false,
   studentContracts: false,
   workerRequests: false,
+  companySize: null,
+  paymentHolds: false,
+  paymentHoldYears: 5,
+  inspectionVisits: false,
+  inspectionVisitYears: 5,
 };
 
 let admin = '';
@@ -160,6 +165,9 @@ describe('company choices (ADR 0045)', () => {
         flexiJobs: null,
         studentContracts: null,
         workerRequests: null,
+        companySize: null,
+        paymentHolds: null,
+        inspectionVisits: null,
         wasteRegister: null,
       },
       version: 0,
@@ -376,6 +384,11 @@ describe('company choices (ADR 0045)', () => {
         flexiJobs: 0,
         studentContracts: 0,
         workerRequests: 0,
+        companySize: null,
+        paymentHolds: 0,
+        paymentHoldYears: 5,
+        inspectionVisits: 0,
+        inspectionVisitYears: 5,
       },
       {
         changed: ['agencyAttendance'],
@@ -465,6 +478,11 @@ describe('company choices (ADR 0045)', () => {
         flexiJobs: 0,
         studentContracts: 0,
         workerRequests: 0,
+        companySize: null,
+        paymentHolds: 0,
+        paymentHoldYears: 5,
+        inspectionVisits: 0,
+        inspectionVisitYears: 5,
       },
     ]);
   });

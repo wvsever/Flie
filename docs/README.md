@@ -153,6 +153,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Parties who do not deliver decision | [docs/adr/0146-shortcomings.md](adr/0146-shortcomings.md) |
 | Stopped jobs decision | [docs/adr/0147-stopped-jobs.md](adr/0147-stopped-jobs.md) |
 | Renovation loans decision | [docs/adr/0148-renovation-loans.md](adr/0148-renovation-loans.md) |
+| Advance on a public contract decision | [docs/adr/0157-public-contract-advance.md](adr/0157-public-contract-advance.md) |
+| Claims on a payment decision | [docs/adr/0158-claims-on-a-payment.md](adr/0158-claims-on-a-payment.md) |
+| Visits by an inspectorate decision | [docs/adr/0159-inspection-visits.md](adr/0159-inspection-visits.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

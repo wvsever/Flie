@@ -308,7 +308,32 @@ export interface CompanyChoiceValues {
   readonly studentContracts: boolean;
   /** Whether workers' written requests with an answer day are recorded, encrypted (BC91). */
   readonly workerRequests: boolean;
+  /**
+   * The company's size class under the Public Procurement Act, art. 12/3 (BC81, ADR 0157): it sets
+   * the percentage of an advance on a public contract. Null is not known.
+   */
+  readonly companySize: CompanySize | null;
+  /**
+   * Whether administrators record letters that hold back a payment to a company (BC82, ADR 0158):
+   * somebody's debt. Off by default; while off nothing is listed, added or changed.
+   */
+  readonly paymentHolds: boolean;
+  /** Years a closed letter is kept, also while it is off; the company's own choice. */
+  readonly paymentHoldYears: number;
+  /**
+   * Whether the company follows up visits by an inspectorate and stop orders (BC92, ADR 0159). Off
+   * by default, on the same terms.
+   */
+  readonly inspectionVisits: boolean;
+  /** Years a closed visit is kept, also while it is off; the company's own choice. */
+  readonly inspectionVisitYears: number;
 }
+
+/** Under ten, fifty and two hundred and fifty people, each with its ceilings; else none of them. */
+export const COMPANY_SIZES = ['micro', 'small', 'medium', 'large'] as const;
+export type CompanySize = (typeof COMPANY_SIZES)[number];
+/** The range an administrator can choose from, for held payments and for visits. */
+export const LETTER_YEARS = [1, 10] as const;
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
 export const WORKER_SCREEN_FIELDS = [
@@ -411,7 +436,10 @@ export type ChoiceCard =
   | 'apprentices'
   | 'flexiJobs'
   | 'studentContracts'
-  | 'workerRequests';
+  | 'workerRequests'
+  | 'companySize'
+  | 'paymentHolds'
+  | 'inspectionVisits';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -456,6 +484,9 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'flexiJobs',
   'studentContracts',
   'workerRequests',
+  'companySize',
+  'paymentHolds',
+  'inspectionVisits',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -559,6 +590,11 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   flexiJobs: false,
   studentContracts: false,
   workerRequests: false,
+  companySize: null,
+  paymentHolds: false,
+  paymentHoldYears: 5,
+  inspectionVisits: false,
+  inspectionVisitYears: 5,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -607,6 +643,9 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     flexiJobs: null,
     studentContracts: null,
     workerRequests: null,
+    companySize: null,
+    paymentHolds: null,
+    inspectionVisits: null,
   },
   version: 0,
 };
@@ -633,6 +672,12 @@ function isHttpsUrl(value: string): boolean {
   }
 }
 
+const isLetterYears = (value: unknown): value is number =>
+  typeof value === 'number' &&
+  Number.isInteger(value) &&
+  value >= LETTER_YEARS[0] &&
+  value <= LETTER_YEARS[1];
+
 type Added = Pick<
   CompanyChoiceValues,
   | 'sickPaySize'
@@ -653,9 +698,14 @@ type Added = Pick<
   | 'flexiJobs'
   | 'studentContracts'
   | 'workerRequests'
+  | 'companySize'
+  | 'paymentHolds'
+  | 'paymentHoldYears'
+  | 'inspectionVisits'
+  | 'inspectionVisitYears'
 >;
 
-/** The values of BC50, BC55, BC51 and the office's registers (ADRs 0141 to 0144, 0154 to 0156); one a body leaves out keeps its current value. */
+/** The values of BC50, BC55, BC51, the office's registers (ADRs 0141 to 0144, 0154 to 0156) and BC81, BC82 and BC92 (ADRs 0157 to 0159); one a body leaves out keeps its current value. */
 function readAddedChoices(
   body: Readonly<Record<string, unknown>>,
   current: CompanyChoiceValues,
@@ -712,6 +762,17 @@ function readAddedChoices(
   if (typeof studentContracts !== 'boolean') return { field: 'studentContracts' };
   const workerRequests = sent('workerRequests');
   if (typeof workerRequests !== 'boolean') return { field: 'workerRequests' };
+  const companySize = sent('companySize');
+  if (companySize !== null && !(COMPANY_SIZES as readonly unknown[]).includes(companySize))
+    return { field: 'companySize' };
+  const paymentHolds = sent('paymentHolds');
+  if (typeof paymentHolds !== 'boolean') return { field: 'paymentHolds' };
+  const paymentHoldYears = sent('paymentHoldYears');
+  if (!isLetterYears(paymentHoldYears)) return { field: 'paymentHoldYears' };
+  const inspectionVisits = sent('inspectionVisits');
+  if (typeof inspectionVisits !== 'boolean') return { field: 'inspectionVisits' };
+  const inspectionVisitYears = sent('inspectionVisitYears');
+  if (!isLetterYears(inspectionVisitYears)) return { field: 'inspectionVisitYears' };
   return {
     values: {
       sickPaySize: size as SickPaySize | null,
@@ -733,6 +794,11 @@ function readAddedChoices(
       flexiJobs,
       studentContracts,
       workerRequests,
+      companySize: companySize as CompanySize | null,
+      paymentHolds,
+      paymentHoldYears,
+      inspectionVisits,
+      inspectionVisitYears,
     },
   };
 }
@@ -743,7 +809,7 @@ function readAddedChoices(
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
  * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, the equipment register, the
- * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55 or ADRs 0141 to 0144, from a page saved before that choice existed,
+ * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -1098,6 +1164,9 @@ export function changedCards(
   if (differs('flexiJobs')) changed.push('flexiJobs');
   if (differs('studentContracts')) changed.push('studentContracts');
   if (differs('workerRequests')) changed.push('workerRequests');
+  if (differs('companySize')) changed.push('companySize');
+  if (differs('paymentHolds', 'paymentHoldYears')) changed.push('paymentHolds');
+  if (differs('inspectionVisits', 'inspectionVisitYears')) changed.push('inspectionVisits');
   return changed;
 }
 

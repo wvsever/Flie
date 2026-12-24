@@ -140,6 +140,8 @@ const ROW_FLAGS = [
   'flexiJobs',
   'studentContracts',
   'workerRequests',
+  'paymentHolds',
+  'inspectionVisits',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
   'privacyLogYears',
@@ -150,6 +152,8 @@ const ROW_NUMBERS = [
   'vehicleLetterYears',
   'afterSalesYears',
   'sickPayListYears',
+  'paymentHoldYears',
+  'inspectionVisitYears',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 /** Texts and answers from a list; the server checks each before it is stored. */
 const ROW_TEXTS = [
@@ -160,6 +164,7 @@ const ROW_TEXTS = [
   'sickPaySender',
   'partTimeAgreement',
   'partTimeAppNotice',
+  'companySize',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 type RowTexts = Pick<CompanyChoiceValues, (typeof ROW_TEXTS)[number]>;
 const ROW_CARDS = [
@@ -188,6 +193,9 @@ const ROW_CARDS = [
   'flexiJobs',
   'studentContracts',
   'workerRequests',
+  'companySize',
+  'paymentHolds',
+  'inspectionVisits',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>

@@ -50,6 +50,9 @@ export type RouteId =
   | 'project.publicContract.get'
   | 'project.publicContract.save'
   | 'project.publicContract.remove'
+  | 'project.publicAdvance.get'
+  | 'project.publicAdvance.save'
+  | 'project.publicAdvance.remove'
   | 'worksite.publicContract.get'
   | 'project.publicEvents.list'
   | 'publicEvent.save'
@@ -87,6 +90,21 @@ export type RouteId =
   | 'bankruptcyFiles.add'
   | 'bankruptcyFile.update'
   | 'bankruptcyFile.remove'
+  | 'paymentHolds.list'
+  | 'paymentHolds.add'
+  | 'paymentHolds.companies'
+  | 'paymentHold.update'
+  | 'paymentHold.remove'
+  | 'inspectionVisits.list'
+  | 'inspectionVisits.add'
+  | 'inspectionVisit.update'
+  | 'inspectionVisit.remove'
+  | 'inspectionVisit.shifts'
+  | 'inspectionVisitRepair.finish'
+  | 'inspectionVisitPhoto.get'
+  | 'inspectionVisitPhoto.put'
+  | 'inspectionVisitPhoto.remove'
+  | 'worksite.inspectionRepairs'
   | 'officeReminders.read'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
@@ -802,6 +820,36 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/invoices/:id/collection', methods: { PUT: 'customerPayments.saveCollection' } },
   { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
+  // Letters that a creditor claims what the company owes, a company choice (BC82, ADR 0158).
+  { path: '/payment-holds', methods: { GET: 'paymentHolds.list', POST: 'paymentHolds.add' } },
+  { path: '/payment-holds/companies', methods: { GET: 'paymentHolds.companies' } },
+  {
+    path: '/payment-holds/:id',
+    methods: { PUT: 'paymentHold.update', DELETE: 'paymentHold.remove' },
+  },
+  // Visits by an inspectorate, a company choice (BC92, ADR 0159).
+  {
+    path: '/inspection-visits',
+    methods: { GET: 'inspectionVisits.list', POST: 'inspectionVisits.add' },
+  },
+  {
+    path: '/inspection-visits/:id',
+    methods: { PUT: 'inspectionVisit.update', DELETE: 'inspectionVisit.remove' },
+  },
+  { path: '/inspection-visits/:id/shifts', methods: { GET: 'inspectionVisit.shifts' } },
+  {
+    path: '/inspection-visits/:id/repairs/:lineId/finish',
+    methods: { POST: 'inspectionVisitRepair.finish' },
+  },
+  {
+    path: '/inspection-visits/:id/photos/:photoId',
+    methods: {
+      GET: 'inspectionVisitPhoto.get',
+      PUT: 'inspectionVisitPhoto.put',
+      DELETE: 'inspectionVisitPhoto.remove',
+    },
+  },
+  { path: '/worksites/:id/inspection-repairs', methods: { GET: 'worksite.inspectionRepairs' } },
   // Files for a claim in a bankruptcy, a company choice (BC77, ADR 0136).
   {
     path: '/bankruptcy-files',
@@ -1105,6 +1153,15 @@ const ROUTES: readonly RouteDefinition[] = [
       GET: 'project.publicContract.get',
       PUT: 'project.publicContract.save',
       DELETE: 'project.publicContract.remove',
+    },
+  },
+  // The advance on a public contract (BC81, ADR 0157).
+  {
+    path: '/projects/:id/public-advance',
+    methods: {
+      GET: 'project.publicAdvance.get',
+      PUT: 'project.publicAdvance.save',
+      DELETE: 'project.publicAdvance.remove',
     },
   },
   { path: '/worksites/:id/public-contract', methods: { GET: 'worksite.publicContract.get' } },

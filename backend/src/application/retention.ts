@@ -261,6 +261,7 @@ export async function sweepOldRecords(
     sickPayListYears: choices.sickPayListYears,
     installedDeviceYears: choices.installerNoticeYears,
     privacyLogYears: choices.privacyLogYears,
+    paymentHoldYears: choices.paymentHoldYears,
   };
   const {
     withholdingCheckYears,
@@ -269,6 +270,7 @@ export async function sweepOldRecords(
     sickPayListYears,
     installedDeviceYears,
     privacyLogYears,
+    paymentHoldYears,
   } = choiceYears;
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
@@ -395,6 +397,7 @@ export async function sweepOldRecords(
   const privacyLog = await deps.retention.deleteOldPrivacyLog(
     checkCutoffDay(today, privacyLogYears),
     ACCIDENTS_PER_SWEEP,
+    checkCutoffDay(today, paymentHoldYears),
   );
   // Installed devices with a customer's contact facts, likewise (BC56, ADR 0122), and customers'
   // renovation loans by their last change, also while that choice is off (BC83, ADR 0148).
@@ -415,6 +418,7 @@ export async function sweepOldRecords(
       accidentLog.accidents === 0 &&
       sickPayClaims.claims === 0 &&
       privacyLog.entries === 0 &&
+      privacyLog.paymentHolds === 0 &&
       installedDevices.devices === 0 &&
       installedDevices.renovationLoans === 0
     )

@@ -103,6 +103,11 @@ describe('company choices', () => {
       flexiJobs: false,
       studentContracts: false,
       workerRequests: false,
+      companySize: null,
+      paymentHolds: false,
+      paymentHoldYears: 5,
+      inspectionVisits: false,
+      inspectionVisitYears: 5,
     });
   });
 

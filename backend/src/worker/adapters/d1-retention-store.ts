@@ -114,6 +114,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   shortcoming: 'SELECT 1 FROM shortcomings r WHERE r.id = a.resource_id',
+  'payment-hold': 'SELECT 1 FROM payment_holds r WHERE r.id = a.resource_id',
+  'inspection-visit': 'SELECT 1 FROM inspection_visits r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
   'held-amount': 'SELECT 1 FROM held_amounts r WHERE r.id = a.resource_id',
   'maintenance-contract': 'SELECT 1 FROM maintenance_contracts r WHERE r.id = a.resource_id',
@@ -254,9 +256,9 @@ const SITE_REFERENCED = `((
   OR EXISTS (SELECT 1 FROM condition_rounds t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM site_access_notices t WHERE t.worksite_id = s.id)
   -- Ground findings (BC27) go with their work order, which keeps the site already.
-  OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)) OR (
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.
-  OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
+  EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
   -- An earlier rejection may name another site than its receipt does now (ADR 0037 amendment).
   OR EXISTS (SELECT 1 FROM expense_receipt_rejections t WHERE t.worksite_id = s.id)
   -- Purchase requests and orders (BC13) keep their site until their own period removes them.
@@ -270,6 +272,8 @@ const SITE_REFERENCED = `((
   -- goes after the years on Company choices.
   OR EXISTS (SELECT 1 FROM maintenance_contracts t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM after_sales_files t WHERE t.worksite_id = s.id)
+  -- And a visit by an inspectorate (BC92), which goes after its own years there.
+  OR EXISTS (SELECT 1 FROM inspection_visits t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -1969,19 +1973,35 @@ export class D1RetentionStore implements RetentionStore {
     };
   }
 
-  async deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog> {
+  async deleteOldPrivacyLog(
+    beforeDay: LocalDate,
+    limit: number,
+    holdsBefore: LocalDate,
+  ): Promise<DeletedPrivacyLog> {
     // Only closed lines: an open one still needs an answer, however old it is.
     const old = `SELECT p.id FROM privacy_log p WHERE p.closed_on < ?1
       ORDER BY p.closed_on, p.id LIMIT ?2`;
-    const [auditEvents, entries] = await this.db.batch([
+    const holds = `SELECT h.id FROM payment_holds h WHERE h.closed_on < ?1
+      ORDER BY h.closed_on, h.id LIMIT ?2`;
+    const [auditEvents, entries, , paymentHolds] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'privacy-log' AND resource_id IN (${old})`,
         )
         .bind(beforeDay, limit),
       this.db.prepare(`DELETE FROM privacy_log WHERE id IN (${old})`).bind(beforeDay, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'payment-hold' AND resource_id IN (${holds})`,
+        )
+        .bind(holdsBefore, limit),
+      this.db.prepare(`DELETE FROM payment_holds WHERE id IN (${holds})`).bind(holdsBefore, limit),
     ]);
-    return { entries: changes(entries), auditEvents: changes(auditEvents) };
+    return {
+      entries: changes(entries),
+      auditEvents: changes(auditEvents),
+      paymentHolds: changes(paymentHolds),
+    };
   }
 
   async deleteOldInstalledDevices(

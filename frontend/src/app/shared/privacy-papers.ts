@@ -70,7 +70,11 @@ function groupsPresent(settings: PrivacySettings): Set<Group> {
     settings['choice.workerSignature'] === true
   )
     present.add('customers');
-  if (settings['holds.counterparties'] === true || settings['choice.bankruptcyFiles'] === true)
+  if (
+    settings['holds.counterparties'] === true ||
+    settings['choice.bankruptcyFiles'] === true ||
+    settings['choice.paymentHolds'] === true
+  )
     present.add('traders');
   return present;
 }
