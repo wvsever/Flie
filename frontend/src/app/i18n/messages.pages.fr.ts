@@ -9985,4 +9985,65 @@ export const pagesFr: PageMessages = {
   'choices.apprentices.law':
     'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Flie avertit seulement et ne bloque rien.',
   'choices.apprentices.link': 'Ouvrir les apprentis et jeunes travailleurs',
+  'contract.fact.urgentRepair': 'Réparation urgente pour laquelle le client vous a appelé',
+  'contract.hint.urgentRepair':
+    'Pour une telle réparation, il n’y a pas de droit de rétractation (Code de droit économique, art. VI.73, 8°). Il subsiste pour les autres travaux commandés lors de la même visite. Flie ne juge pas ce qui est urgent.',
+  'contract.fact.withdrawalInfoOn': 'Information sur la rétractation remise le',
+  'contract.fact.earlyStartAskedOn': 'Le client a demandé par écrit de commencer plus tôt le',
+  'contract.fact.withdrawnOn': 'Le client vous a communiqué sa rétractation le',
+  'contract.fact.donePercent': 'Part des travaux réalisée ce jour-là (%)',
+  'contract.hint.donePercent':
+    'Votre propre estimation, par rapport à l’ensemble du contrat. Gardez ce qui le montre, comme des photos et des heures.',
+  'contract.note.withdrawal-urgent':
+    'Enregistré comme réparation urgente demandée par le client : pas de droit de rétractation pour cette réparation. Les autres travaux commandés lors de la même visite le gardent.',
+  'contract.note.withdrawal-urgent-ask':
+    'Demandez à votre conseiller si c’est une réparation urgente. D’ici là, traitez-la comme des travaux dont le client peut se rétracter.',
+  'contract.note.info-missing':
+    'Aucun jour n’est enregistré pour l’information sur la rétractation. Si le client ne l’a pas reçue, il peut se rétracter jusqu’au {until}, ou 14 jours après que vous la remettez.',
+  'contract.note.early-ask':
+    'Pour commencer avant la fin du {date}, faites d’abord demander cela par écrit au client. Sans cette demande, un client qui se rétracte ne paie rien pour les travaux réalisés.',
+  'contract.note.early-asked':
+    'Le client a demandé le {asked} de commencer avant la fin du délai. Gardez la page signée avec le contrat.',
+  'contract.note.withdrawn':
+    'Le client s’est rétracté le {date}. Remboursez ce que vous avez reçu pour le {due}. La feuille ci-dessous calcule la part des travaux réalisés.',
+  'contract.note.withdrawn-late':
+    'La rétractation du {date} est arrivée après le dernier jour. Demandez conseil avant de refuser ou de rembourser.',
+  'early.title': 'Commencer pendant que le client peut se rétracter',
+  'early.hint':
+    'Imprimez cette page et faites-la signer par le client avec le contrat, avant le début des travaux. Notez ensuite le jour dans les contrôles ci-dessus.',
+  'early.request': 'Demande de commencer plus tôt',
+  'early.open': 'Ouvrir le devis',
+  'early.planLine':
+    '{site}, {days} : le client peut se rétracter jusqu’au {until} et aucune demande écrite de commencer n’est enregistrée.',
+  'early.planNote':
+    'Vous pouvez planifier et travailler ces jours-là. Si le client se rétracte sans avoir demandé par écrit de commencer plus tôt, il ne paie rien pour ces travaux. La page à signer se trouve dans le devis.',
+  'ready.code.early-start':
+    'Le client peut se rétracter jusqu’au {until} et n’a pas demandé par écrit de commencer. Imprimez la demande (Code de droit économique, art. VI.65, § 2). Non vérifié par un spécialiste.',
+  'early.source':
+    'Code de droit économique, art. VI.65, § 2, et VI.68 à VI.73. Il n’existe pas de modèle officiel pour cette demande et aucun spécialiste n’a vérifié le texte.',
+  'early.paper.title': 'Demande de commencer pendant le délai de rétractation',
+  'early.paper.contract': 'Contrat : {subject}, signé le {date}.',
+  'early.paper.ask':
+    'Je demande expressément à l’entreprise de commencer les travaux avant la fin de mon délai de rétractation de 14 jours.',
+  'early.paper.done':
+    'Je reconnais que je n’ai plus de droit de rétractation une fois que l’entreprise a pleinement exécuté le contrat.',
+  'early.paper.share':
+    'Si je me rétracte avant, je paie une part du prix total pour les travaux réalisés jusqu’au jour où j’en informe l’entreprise.',
+  'early.paper.right': 'Je peux encore me rétracter jusqu’au {until} inclus, sans donner de motif.',
+  'early.paper.sign': 'Date, nom et signature du client :',
+  'early.sheet.title': 'Après la rétractation',
+  'early.sheet.withdrawn': 'Le client a communiqué sa rétractation à l’entreprise le {date}.',
+  'early.sheet.refund':
+    'Remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.price': 'Prix total du devis, TVA comprise : {price}.',
+  'early.sheet.amount':
+    'Part des travaux réalisée : {percent} %. Le montant proportionnel est de {amount}.',
+  'early.sheet.without.request':
+    'Aucune demande écrite de commencer plus tôt n’est enregistrée avant la rétractation ; Flie n’affiche donc aucun montant pour les travaux réalisés. Demandez conseil.',
+  'early.sheet.without.information':
+    'Aucun jour n’est enregistré pour l’information sur la rétractation ; Flie n’affiche donc aucun montant pour les travaux réalisés : un client qui ne l’a pas reçue ne supporte aucun coût. Demandez conseil.',
+  'early.sheet.without.share':
+    'Notez la part des travaux réalisée pour voir le montant proportionnel.',
+  'early.sheet.note':
+    'Si le prix total est excessif, la part est calculée sur la valeur du marché. Flie ne rembourse rien et ne juge pas la rétractation.',
 };

@@ -13858,6 +13858,27 @@ paths:
                     items: { $ref: '#/components/schemas/VehiclePaperReminder' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+  /open-withdrawals:
+    get:
+      operationId: listOpenWithdrawals
+      summary: Signed contracts whose private customer may still withdraw (BC79, ADR 0145).
+      description: >-
+        Contracts signed, or whose information was given, in the last 21 days, from the facts the office typed. The
+        browser works out the last day. Administrators only.
+      responses:
+        '200':
+          description: The contracts, oldest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [contracts]
+                properties:
+                  contracts:
+                    type: array
+                    items: { $ref: '#/components/schemas/OpenWithdrawal' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /ready-check:
     get:
       operationId: getReadyCheckInputs
@@ -13941,6 +13962,10 @@ paths:
                                   none is recorded or the company's choice is off (ADR 0031 amendment).
                                 type: string
                                 format: date
+                  withdrawals:
+                    description: Administrators only; contracts a customer may still withdraw from.
+                    type: array
+                    items: { $ref: '#/components/schemas/OpenWithdrawal' }
                   documents:
                     type: array
                     items:
@@ -21499,6 +21524,17 @@ components:
         reasonsAskedOn: { type: [string, 'null'], format: date }
         reasonsSentOn: { type: [string, 'null'], format: date }
         version: { type: integer, minimum: 0 }
+    OpenWithdrawal:
+      type: object
+      required:
+        [quotationId, projectLabel, worksiteIds, signedOn, withdrawalInfoOn, earlyStartAskedOn]
+      properties:
+        quotationId: { type: string, format: uuid }
+        projectLabel: { type: string }
+        worksiteIds: { type: array, items: { type: string, format: uuid } }
+        signedOn: { type: string, format: date }
+        withdrawalInfoOn: { type: [string, 'null'], format: date }
+        earlyStartAskedOn: { type: [string, 'null'], format: date }
     ContractChecks:
       type: object
       description: Facts typed by the office. Null is not recorded. Amounts are euro cents, tax included.
@@ -21537,6 +21573,27 @@ components:
         firstReleaseOn: { type: [string, 'null'], format: date }
         finalOn: { type: [string, 'null'], format: date }
         secondReleaseOn: { type: [string, 'null'], format: date }
+        urgentRepair: { type: [string, 'null'], enum: ['yes', 'no', adviser, null] }
+        withdrawalInfoOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day the withdrawal information was given (BC79).,
+          }
+        earlyStartAskedOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day of the customer's written request to start within the period.,
+          }
+        withdrawnOn: { type: [string, 'null'], format: date }
+        donePercent:
+          {
+            type: [integer, 'null'],
+            minimum: 0,
+            maximum: 100,
+            description: The share of the work done when the customer withdrew.,
+          }
         version: { type: integer, minimum: 0 }
     Quotation:
       type: object

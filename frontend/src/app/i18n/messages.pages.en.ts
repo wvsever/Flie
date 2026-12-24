@@ -9731,4 +9731,62 @@ export const pagesEn = {
   'choices.apprentices.law':
     'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Flie only warns and blocks nothing.',
   'choices.apprentices.link': 'Open the apprentices and young workers',
+  'contract.fact.urgentRepair': 'Urgent repair the customer called you for',
+  'contract.hint.urgentRepair':
+    'For such a repair there is no right of withdrawal (Economic Law Code, art. VI.73, 8°). The right stays for other work ordered at the same visit. Flie does not judge what is urgent.',
+  'contract.fact.withdrawalInfoOn': 'Withdrawal information handed over on',
+  'contract.fact.earlyStartAskedOn': 'Customer asked in writing to start early on',
+  'contract.fact.withdrawnOn': 'Customer told you of the withdrawal on',
+  'contract.fact.donePercent': 'Share of the work done that day (%)',
+  'contract.hint.donePercent':
+    'Your own estimate, compared with the whole contract. Keep what shows it, such as photos and hours.',
+  'contract.note.withdrawal-urgent':
+    'Recorded as an urgent repair the customer called you for: no right of withdrawal for that repair. Other work ordered at the same visit keeps it.',
+  'contract.note.withdrawal-urgent-ask':
+    'Ask your adviser whether this counts as an urgent repair. Until then, treat it as work the customer can withdraw from.',
+  'contract.note.info-missing':
+    'No day is recorded for the withdrawal information. If the customer did not get it, they can withdraw until {until}, or 14 days after you hand it over.',
+  'contract.note.early-ask':
+    'To start before the end of {date}, have the customer ask for it in writing first. Without that request, a customer who withdraws pays nothing for the work done.',
+  'contract.note.early-asked':
+    'The customer asked on {asked} to start before the period ends. Keep the signed page with the contract.',
+  'contract.note.withdrawn':
+    'The customer withdrew on {date}. Pay back what you received by {due}. The sheet below works out the share for the work done.',
+  'contract.note.withdrawn-late':
+    'The withdrawal of {date} came after the last day. Ask your adviser before you refuse or pay back.',
+  'early.title': 'Starting while the customer can withdraw',
+  'early.hint':
+    'Print this page and have the customer sign it with the contract, before the work starts. Then record the day under the checks above.',
+  'early.request': 'Request to start early',
+  'early.open': 'Open the quotation',
+  'early.planLine':
+    '{site}, {days}: the customer can withdraw until {until} and no written request to start is recorded.',
+  'early.planNote':
+    'You can plan and work these days. If the customer withdraws without having asked for the early start in writing, they pay nothing for that work. The page to sign is on the quotation.',
+  'ready.code.early-start':
+    'The customer can withdraw until {until} and has not asked in writing to start. Print the request (Economic Law Code, art. VI.65, § 2). Not checked by a specialist.',
+  'early.source':
+    'Economic Law Code, arts. VI.65, § 2, and VI.68 to VI.73. There is no official model for this request, and no specialist has checked the wording.',
+  'early.paper.title': 'Request to start during the withdrawal period',
+  'early.paper.contract': 'Contract: {subject}, signed on {date}.',
+  'early.paper.ask':
+    'I expressly ask the company to start the work before my withdrawal period of 14 days has ended.',
+  'early.paper.done':
+    'I acknowledge that I no longer have a right of withdrawal once the company has fully performed the contract.',
+  'early.paper.share':
+    'If I withdraw before that, I pay a share of the total price for the work done up to the day I tell the company.',
+  'early.paper.right': 'I can still withdraw up to and including {until}, without giving a reason.',
+  'early.paper.sign': 'Date, name and signature of the customer:',
+  'early.sheet.title': 'After the withdrawal',
+  'early.sheet.withdrawn': 'The customer told the company of the withdrawal on {date}.',
+  'early.sheet.refund': 'Pay back what the customer paid by {due}, the same way they paid.',
+  'early.sheet.price': 'Total price in the quotation, tax included: {price}.',
+  'early.sheet.amount': 'Share of the work done: {percent}%. The proportionate amount is {amount}.',
+  'early.sheet.without.request':
+    'No written request to start early is recorded before the withdrawal, so Flie shows no amount for the work done. Ask your adviser.',
+  'early.sheet.without.information':
+    'No day is recorded for the withdrawal information, so Flie shows no amount for the work done: a customer who did not get it bears no cost. Ask your adviser.',
+  'early.sheet.without.share': 'Record the share of the work done to see the proportionate amount.',
+  'early.sheet.note':
+    'If the total price is excessive, the share is worked out on the market value instead. Flie pays nothing back and does not judge the withdrawal.',
 } as const;

@@ -515,6 +515,8 @@ export type RouteId =
   | 'quotation.tender.remove'
   | 'quotation.contractChecks.get'
   | 'quotation.contractChecks.save'
+  // Contracts a customer may still withdraw from (BC79, ADR 0145).
+  | 'openWithdrawals.list'
   | 'liabilityInsurance.get'
   | 'liabilityInsurance.save'
   | 'quotationRevision.save'
@@ -1200,6 +1202,7 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'quotation.tender.remove',
     },
   },
+  { path: '/open-withdrawals', methods: { GET: 'openWithdrawals.list' } },
   {
     path: '/quotations/:id/contract-checks',
     methods: { GET: 'quotation.contractChecks.get', PUT: 'quotation.contractChecks.save' },

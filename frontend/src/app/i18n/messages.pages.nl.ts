@@ -9887,4 +9887,65 @@ export const pagesNl: PageMessages = {
   'choices.apprentices.law':
     'De arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Flie waarschuwt alleen en houdt niets tegen.',
   'choices.apprentices.link': 'Open de leerlingen en jonge werknemers',
+  'contract.fact.urgentRepair': 'Dringende herstelling waarvoor de klant u liet komen',
+  'contract.hint.urgentRepair':
+    'Voor zo’n herstelling is er geen herroepingsrecht (Wetboek van economisch recht, art. VI.73, 8°). Voor ander werk dat bij hetzelfde bezoek besteld wordt, blijft het bestaan. Flie beoordeelt niet wat dringend is.',
+  'contract.fact.withdrawalInfoOn': 'Herroepingsinformatie overhandigd op',
+  'contract.fact.earlyStartAskedOn': 'Klant vroeg schriftelijk om vroeger te starten op',
+  'contract.fact.withdrawnOn': 'Klant meldde de herroeping op',
+  'contract.fact.donePercent': 'Deel van het werk dat die dag klaar was (%)',
+  'contract.hint.donePercent':
+    'Uw eigen schatting, vergeleken met de hele overeenkomst. Bewaar wat het aantoont, zoals foto’s en uren.',
+  'contract.note.withdrawal-urgent':
+    'Geregistreerd als dringende herstelling waarvoor de klant u liet komen: geen herroepingsrecht voor die herstelling. Ander werk dat bij hetzelfde bezoek besteld is, houdt dat recht.',
+  'contract.note.withdrawal-urgent-ask':
+    'Vraag uw adviseur of dit een dringende herstelling is. Behandel het tot dan als werk waarvoor de klant kan herroepen.',
+  'contract.note.info-missing':
+    'Er is geen dag geregistreerd voor de herroepingsinformatie. Kreeg de klant ze niet, dan kan die herroepen tot {until}, of tot 14 dagen nadat u ze overhandigt.',
+  'contract.note.early-ask':
+    'Wilt u starten voor het einde van {date}, laat de klant dat dan eerst schriftelijk vragen. Zonder die vraag betaalt een klant die herroept niets voor het uitgevoerde werk.',
+  'contract.note.early-asked':
+    'De klant vroeg op {asked} om te starten voor de termijn afloopt. Bewaar het getekende blad bij de overeenkomst.',
+  'contract.note.withdrawn':
+    'De klant heeft herroepen op {date}. Betaal wat u ontving terug tegen {due}. Het blad hieronder berekent het deel voor het uitgevoerde werk.',
+  'contract.note.withdrawn-late':
+    'De herroeping van {date} kwam na de laatste dag. Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
+  'early.title': 'Starten terwijl de klant kan herroepen',
+  'early.hint':
+    'Druk dit blad af en laat de klant het samen met de overeenkomst tekenen, voor het werk start. Noteer daarna de dag bij de controles hierboven.',
+  'early.request': 'Vraag om vroeger te starten',
+  'early.open': 'Offerte openen',
+  'early.planLine':
+    '{site}, {days}: de klant kan herroepen tot {until} en er is geen schriftelijke vraag om te starten geregistreerd.',
+  'early.planNote':
+    'U kunt deze dagen plannen en werken. Herroept de klant zonder schriftelijk om de vroege start te hebben gevraagd, dan betaalt die niets voor dat werk. Het blad om te tekenen staat bij de offerte.',
+  'ready.code.early-start':
+    'De klant kan herroepen tot {until} en heeft niet schriftelijk gevraagd om te starten. Druk de vraag af (Wetboek van economisch recht, art. VI.65, § 2). Niet nagekeken door een specialist.',
+  'early.source':
+    'Wetboek van economisch recht, art. VI.65, § 2, en VI.68 tot VI.73. Voor deze vraag bestaat geen officieel model en geen specialist heeft de tekst nagekeken.',
+  'early.paper.title': 'Vraag om te starten tijdens de herroepingstermijn',
+  'early.paper.contract': 'Overeenkomst: {subject}, getekend op {date}.',
+  'early.paper.ask':
+    'Ik vraag de onderneming uitdrukkelijk om met het werk te beginnen voor mijn herroepingstermijn van 14 dagen voorbij is.',
+  'early.paper.done':
+    'Ik erken dat ik geen herroepingsrecht meer heb zodra de onderneming de overeenkomst volledig heeft uitgevoerd.',
+  'early.paper.share':
+    'Herroep ik eerder, dan betaal ik een deel van de totale prijs voor het werk dat klaar is op de dag dat ik dat aan de onderneming meld.',
+  'early.paper.right': 'Ik kan nog herroepen tot en met {until}, zonder reden te geven.',
+  'early.paper.sign': 'Datum, naam en handtekening van de klant:',
+  'early.sheet.title': 'Na de herroeping',
+  'early.sheet.withdrawn': 'De klant meldde de herroeping aan de onderneming op {date}.',
+  'early.sheet.refund':
+    'Betaal terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
+  'early.sheet.price': 'Totale prijs in de offerte, btw inbegrepen: {price}.',
+  'early.sheet.amount':
+    'Uitgevoerd deel van het werk: {percent}%. Het evenredige bedrag is {amount}.',
+  'early.sheet.without.request':
+    'Er is geen schriftelijke vraag om vroeger te starten geregistreerd van voor de herroeping, dus toont Flie geen bedrag voor het uitgevoerde werk. Vraag raad aan uw adviseur.',
+  'early.sheet.without.information':
+    'Er is geen dag geregistreerd voor de herroepingsinformatie, dus toont Flie geen bedrag voor het uitgevoerde werk: een klant die ze niet kreeg, draagt geen kosten. Vraag raad aan uw adviseur.',
+  'early.sheet.without.share':
+    'Noteer het uitgevoerde deel van het werk om het evenredige bedrag te zien.',
+  'early.sheet.note':
+    'Is de totale prijs buitensporig, dan wordt het deel berekend op de marktwaarde. Flie betaalt niets terug en beoordeelt de herroeping niet.',
 };

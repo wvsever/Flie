@@ -147,7 +147,8 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
                 (item.label ?? '') +
                 (item.site ?? '') +
                 (item.permitKind ?? '') +
-                (item.country ?? '')
+                (item.country ?? '') +
+                (item.quotationId ?? '')
             ) {
               <li class="small">
                 <span
@@ -419,6 +420,10 @@ export class ReadyCheckSection {
           }),
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
+      case 'early-start':
+        return this.i18n.t('ready.code.early-start', {
+          until: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
+        });
       case 'coordinator-missing':
         return `${this.i18n.t('ready.code.coordinator-missing')} ${this.i18n.t(
           `coordination.appointer.${item.appointer ?? 'unknown'}` as MessageKey,
@@ -488,6 +493,7 @@ export class ReadyCheckSection {
     if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
     // The chain of companies is on the Sites page, under its project.
     if (item.code === 'chain-check') return '/sites';
+    if (item.quotationId !== undefined) return `/quotations/${item.quotationId}`;
     if (item.subject === 'site') return `/sites/${item.id}`;
     return item.code === 'no-engagement' ? '/workers' : '/dossier';
   }
@@ -498,6 +504,7 @@ export class ReadyCheckSection {
     if (item.code.startsWith('fire-')) return 'ready.openFire';
     if (item.subject === 'order') return 'ready.openGroundWorks';
     if (item.code === 'chain-check') return 'ready.openChain';
+    if (item.quotationId !== undefined) return 'early.open';
     if (item.subject === 'site') return 'ready.openSite';
     return item.code === 'no-engagement' ? 'ready.openWorkers' : 'ready.openDossier';
   }

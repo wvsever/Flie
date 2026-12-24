@@ -1862,6 +1862,7 @@ const SITE_PERMIT_HANDLERS = {
           choices: new D1CompanyChoicesStore(c.env.DB),
           products: new D1HazardousProductStore(c.env.DB),
           condition: new D1SiteConditionStore(c.env.DB),
+          contractChecks: new D1ContractCheckStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -1975,6 +1976,10 @@ const QUOTATION_HANDLERS = {
   ),
   'quotation.contractChecks.get': siteRead(
     (c) => contractChecks.getContractChecks(contractCheckDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'openWithdrawals.list': siteRead(
+    (c) => contractChecks.listOpenWithdrawals({ ...c.sites, ...contractCheckDeps(c) }, c.actor),
     (value) => value,
   ),
   'quotation.contractChecks.save': siteMutation((c, b) =>

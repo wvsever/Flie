@@ -1,4 +1,4 @@
-import type { ContractCheckStore, Seller } from '../../application/contract-checks';
+import type { ContractCheckStore, OpenWithdrawal, Seller } from '../../application/contract-checks';
 import type {
   Answer,
   ContractChecks,
@@ -25,6 +25,11 @@ interface Row {
   first_release_on: string | null;
   final_on: string | null;
   second_release_on: string | null;
+  urgent_repair: Answer | null;
+  withdrawal_info_on: string | null;
+  early_start_asked_on: string | null;
+  withdrawn_on: string | null;
+  done_percent: number | null;
   version: number;
 }
 
@@ -46,6 +51,11 @@ const toChecks = (r: Row): ContractChecks => ({
   firstReleaseOn: r.first_release_on,
   finalOn: r.final_on,
   secondReleaseOn: r.second_release_on,
+  urgentRepair: r.urgent_repair,
+  withdrawalInfoOn: r.withdrawal_info_on,
+  earlyStartAskedOn: r.early_start_asked_on,
+  withdrawnOn: r.withdrawn_on,
+  donePercent: r.done_percent,
   version: r.version,
 });
 
@@ -67,6 +77,11 @@ const COLUMNS: Readonly<Record<Exclude<keyof Row, 'version'>, (f: ContractFacts)
   first_release_on: (f) => f.firstReleaseOn,
   final_on: (f) => f.finalOn,
   second_release_on: (f) => f.secondReleaseOn,
+  urgent_repair: (f) => f.urgentRepair,
+  withdrawal_info_on: (f) => f.withdrawalInfoOn,
+  early_start_asked_on: (f) => f.earlyStartAskedOn,
+  withdrawn_on: (f) => f.withdrawnOn,
+  done_percent: (f) => f.donePercent,
 };
 const NAMES = Object.keys(COLUMNS);
 const values = (facts: ContractFacts): unknown[] =>
@@ -195,5 +210,26 @@ export class D1ContractCheckStore implements ContractCheckStore {
       .prepare('SELECT seller_name, seller_address FROM invoice_settings WHERE id = 1')
       .first<{ seller_name: string; seller_address: string }>();
     return row === null ? null : { name: row.seller_name, address: row.seller_address };
+  }
+
+  async openWithdrawals(since: string): Promise<OpenWithdrawal[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT q.id AS quotationId, p.label AS projectLabel, c.signed_on AS signedOn,
+           c.withdrawal_info_on AS withdrawalInfoOn, c.early_start_asked_on AS earlyStartAskedOn,
+           (SELECT json_group_array(s.id) FROM worksites s WHERE s.project_id = p.id) AS worksiteIds
+         FROM quotation_contract_checks c JOIN quotations q ON q.id = c.quotation_id
+         JOIN projects p ON p.id = q.project_id
+         WHERE c.off_premises = 'yes' AND c.new_or_converted = 'no'
+           AND c.urgent_repair IS NOT 'yes' AND c.withdrawn_on IS NULL
+           AND c.signed_on IS NOT NULL AND max(c.signed_on, COALESCE(c.withdrawal_info_on, '')) >= ?
+         ORDER BY c.signed_on, q.id LIMIT 200`,
+      )
+      .bind(since)
+      .all<Omit<OpenWithdrawal, 'worksiteIds'> & { worksiteIds: string }>();
+    return rows.results.map((row) => ({
+      ...row,
+      worksiteIds: JSON.parse(row.worksiteIds) as string[],
+    }));
   }
 }
