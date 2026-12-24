@@ -1,0 +1,272 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T19:12:41Z",
+  "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "requestCommit": "ba09fe0600eeb3e952ffe1f012ad172561d0513c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 7257944721,
+   "processPeakRssBytes": 847208448,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 7257944471,
+   "waitedChildCpuNanoseconds": 1564937000,
+   "waitedChildPeakRssBytes": 847208448
+  },
+  "runAttempt": "1",
+  "runId": "51650439996",
+  "startedAt": "2026-12-24T19:12:32Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-6bd5a8f8-a21c-4ba1-a108-83f6a95251bb",
+ "requestSha256": "c899a3ef4ecde38e745cfd52061b668d9a97c5f08751f46703dc8c54ca34e283",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "924a0ce2eaabbdaa5e7496588dfb648f3970d097f37070aae1626d0e50cc026c",
+   "digestVersion": "2",
+   "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+   "mainCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+   "propositionDigests": {
+    "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64": "59051c1653ad577eb55b775d24440a275944e63123c86db0ead7e90bed6abca2"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "f78787d5632a39aa53b745514157072c2ede16abd60b95b5b905bb708d9d7664",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f747f414260300c2006c2ac622a097e26e61f99bd9751bebf47712cefd37d322",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f747f4142603; this record has 59051c1653ad",
+      "propositionId": "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "59051c1653ad577eb55b775d24440a275944e63123c86db0ead7e90bed6abca2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2cd41ea6651679bd205a73b9",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-58bdec29b8a4fd7e2f51dab1",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-01a6df808098f09f4262bf61",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-01a6df808098f09f4262bf61",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-42f807f7a2d75532492c81a0",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-42f807f7a2d75532492c81a0",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-42f807f7a2d75532492c81a0",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-72d14e79719655567263bf72",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-297db637ccc0df0b8babec5b",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-07d9da8d6258c5e262f38e65",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-21bfdc48681caaa5b53b6484",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b1b22c0b2c2d435922c11db8",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e14c380063eee24b2bc23893",
+      "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-aa28c3572e19e38f7dad0588",
+      "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-81adee40570179287ab541c3",
+      "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-43803c41e23c3814476710f5",
+      "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-e94e3231a2fd2049aec1685c",
+      "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-d0887930aeafcb8e61b6de9f",
+      "sourceId": "pc124-cao-2026-07-16-flexi-jobs",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-384076158ee5caffb9ca3388",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-aa28c3572e19e38f7dad0588",
+      "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f690931e0c97c0c15ec3f688",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f690931e0c97c0c15ec3f688",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f690931e0c97c0c15ec3f688",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-f690931e0c97c0c15ec3f688",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-a5301d39faeb2e6bc04fcb3a",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-a5301d39faeb2e6bc04fcb3a",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-a5301d39faeb2e6bc04fcb3a",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-a5301d39faeb2e6bc04fcb3a",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-e695ef4865e27bd2e32724ae",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-ae09644461bf83570ee8fc84",
+      "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-035ec41ab0312403a353a835",
+      "sourceId": "pc124-rest-days-cao-binding-2026-03-05",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g2-imp",
+ "status": "OK"
+}
