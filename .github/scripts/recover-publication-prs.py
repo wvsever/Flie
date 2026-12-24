@@ -21,6 +21,7 @@ RID = re.compile(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
 SHA = re.compile(r"[0-9a-f]{40}")
 MAX_CANDIDATES = 20
 MAX_CREATIONS = 3
+MAX_NEWEST = 10  # recovery slots that always go to the newest bulk requests
 MAX_PR_PAGES = 20
 MAX_PUBLICATION_SUBMISSIONS = 50
 BULK_SESSION = "flie-bulk-publication"
@@ -405,6 +406,30 @@ def candidates(repo, seen):
     return sorted(result.items())
 
 
+def newest_bulk_requests(repo, request_tip):
+    """Newest bulk request IDs first, from the append-only request branch. An ordering hint only."""
+    rows = api("GET", f"/repos/{repo}/commits?sha={request_tip}&per_page={MAX_NEWEST}")
+    if not isinstance(rows, list):
+        raise ValueError("invalid bulk request history")
+    subjects = [((row.get("commit") or {}).get("message") or "").split("\n", 1)[0] for row in rows]
+    return [s.rsplit(" ", 1)[1] for s in subjects if s.startswith("Bulk publication request ")]
+
+
+def recovery_window(rows, offset, newest=()):
+    """At most MAX_CANDIDATES rows: the newest requests first, then a rotating part of the others.
+
+    Finished publications keep their branch, so rotation alone skipped a new publication in more and more runs.
+    """
+    heads = dict(rows)
+    first = [(rid, heads[rid]) for rid in dict.fromkeys(newest) if rid in heads][:MAX_NEWEST]
+    taken = {rid for rid, _ in first}
+    rest = [row for row in rows if row[0] not in taken]
+    if rest:
+        offset %= len(rest)
+        rest = rest[offset:] + rest[:offset]
+    return first + rest[:MAX_CANDIDATES - len(first)]
+
+
 def bulk_pr_matches(pull, repo, branch, head, rid):
     return (pull.get("state") == "open" and pull.get("draft") is False
             and (pull.get("user") or {}).get("login") == "github-actions[bot]"
@@ -472,6 +497,7 @@ def wake_bulk_queue(repo):
 
 def run(repo, apply=False, offset=0, bulk_only=False):
     ref = tip(repo, RESPONSE_REF)
+    newest = []
     if bulk_only:
         # Restrict automatic recovery to retained bulk requests. Check exact
         # PR history rather than relying on an unbounded global pull listing.
@@ -488,11 +514,10 @@ def run(repo, apply=False, offset=0, bulk_only=False):
         request_ids = {name[:-5] for name, entry in reader.entries(directory[2]).items()
                        if name.endswith(".json") and RID.fullmatch(name[:-5]) and entry[0] == "blob"}
         rows = [(rid, head) for rid, head in candidates(repo, set()) if rid in request_ids]
+        newest = newest_bulk_requests(repo, request_tip)
     else:
         rows = candidates(repo, prior_publications(repo))
-    if rows:
-        offset %= len(rows)
-        rows = (rows[offset:] + rows[:offset])[:MAX_CANDIDATES]
+    rows = recovery_window(rows, offset, newest)
     created = failures = enqueued = 0
     outcomes = {}
     reader = TreeReader(repo)
