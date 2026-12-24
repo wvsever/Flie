@@ -1,0 +1,292 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T11:50:50Z",
+  "executorCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "requestCommit": "a82bb73e1d7350e01a43d514e16b1153ddfb89f8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8387751455,
+   "processPeakRssBytes": 783630336,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8387751254,
+   "waitedChildCpuNanoseconds": 1896778000,
+   "waitedChildPeakRssBytes": 783630336
+  },
+  "runAttempt": "1",
+  "runId": "51578769590",
+  "startedAt": "2026-12-24T11:50:38Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-1600a604-3be4-4381-a0c4-b23e52c9e14b",
+ "requestSha256": "e06cabc1c9e1c6e25196647fe88bd7d5ee7700ec7405c3fa78da858a2c620073",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "24652ca29c0e0abf50c255faeab1aae0f75a4a271669eb4249c463b79d18c3f2",
+   "digestVersion": "2",
+   "executorCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+   "mainCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+   "propositionDigests": {
+    "lk-0a590caf-b692-4f61-8999-c69c133694d3": "611881aa3e72d97435c739d392b8846acc91c57e683ece5cc72779677df0ab81",
+    "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d": "15ba6d015cb9e5346f20be94034b566a93d513a61b08b67ff93dd2880e555d4b",
+    "lk-36d8ed7d-2579-45f9-9942-d6b8276ca883": "74a83f80bd49cf1fb2fdc8e3aebf79e7f16509197034cbce1bfecf87096d1c4b",
+    "lk-601ce02f-7a5f-4d15-965c-a604b69afb69": "4077140d1c8fba617adb98947f694b753f2397c7cb7ced77b2140238ac771d8d",
+    "lk-8ab9956e-0b65-414a-b64b-c664b1609b35": "a5a40321e235c097f3aba594e1e83209d930616265e9901d8b912f3eec9aa3aa",
+    "lk-bf1664f9-22e9-40d7-9e45-4520ec76ccc1": "e69333bcc65463ad8b9f914ddac5ae2bc1c6dc9c9eb0b0d6080e20a7297fcaf4",
+    "lk-ca9079e1-a16d-4ff5-952a-8243218d5570": "7db1a8f15d453a9a055f01e35e921fc1d3a6c6b9dcb31416252f4674c966d1e3",
+    "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5": "d65f2c044791c2e83d22f5f6e7508a15d904dc1327c2e3f81cb4c7d8fb5cd703"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "599ef107bbef9f4e8aa7344990e969318aba4d433f096e650b4fdae3e1876292",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "6a2a6f6803175d30e7508bc6f9eaf5041a07b47e0568ac95f289408015d9630d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6a2a6f680317; this record has 15ba6d015cb9",
+      "propositionId": "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "15ba6d015cb9e5346f20be94034b566a93d513a61b08b67ff93dd2880e555d4b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3e07410383b2dc4ba49bb2f4",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3e07410383b2dc4ba49bb2f4",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4d5a9580fdd441b95fc96f25",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ab7d065d548b1916e576fd23",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ab7d065d548b1916e576fd23",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bffe24dce684bc21b33769d5",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d",
+    "valid": true
+   },
+   {
+    "currentDigest": "e8bdc9f1bce605972a86e9cf022c2833955f5293ba388fb09a1383e402e29d8d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e8bdc9f1bce6; this record has 74a83f80bd49",
+      "propositionId": "lk-36d8ed7d-2579-45f9-9942-d6b8276ca883",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "74a83f80bd49cf1fb2fdc8e3aebf79e7f16509197034cbce1bfecf87096d1c4b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-62075e0ea8740e95b256eb31",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-36d8ed7d-2579-45f9-9942-d6b8276ca883",
+    "valid": true
+   },
+   {
+    "currentDigest": "464958564a46429682dbd88823469eb1b38518759d1b3074fdbad54a7f921d15",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 464958564a46; this record has 4077140d1c8f",
+      "propositionId": "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4077140d1c8fba617adb98947f694b753f2397c7cb7ced77b2140238ac771d8d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b34a6dc234f24bef79bc07a6",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b34a6dc234f24bef79bc07a6",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+    "valid": true
+   },
+   {
+    "currentDigest": "60aac7d49dda46a2816605ff659b5b5c96c35d20ff2eae880e137b8edcda2efb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 60aac7d49dda; this record has d65f2c044791",
+      "propositionId": "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d65f2c044791c2e83d22f5f6e7508a15d904dc1327c2e3f81cb4c7d8fb5cd703",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "611881aa3e72d97435c739d392b8846acc91c57e683ece5cc72779677df0ab81",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0a590caf-b692-4f61-8999-c69c133694d3",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a5a40321e235c097f3aba594e1e83209d930616265e9901d8b912f3eec9aa3aa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b34a6dc234f24bef79bc07a6",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8ab9956e-0b65-414a-b64b-c664b1609b35",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "e69333bcc65463ad8b9f914ddac5ae2bc1c6dc9c9eb0b0d6080e20a7297fcaf4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bf1664f9-22e9-40d7-9e45-4520ec76ccc1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "7db1a8f15d453a9a055f01e35e921fc1d3a6c6b9dcb31416252f4674c966d1e3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b34a6dc234f24bef79bc07a6",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ca9079e1-a16d-4ff5-952a-8243218d5570",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 8,
+   "valid": 8
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
