@@ -1,0 +1,869 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d8e838e5ef33719da7b32ed",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "8cad74914ab40878e46286630cb9a690120d578a",
+  "startedAt": "2026-12-24T00:08:21Z",
+  "completedAt": "2026-12-24T00:21:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "sourceSha256": "1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f"
+    },
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    }
+  ],
+  "assigned": [
+    "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+    "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+    "lk-03695294-0af8-44da-a206-8aded5456f58",
+    "lk-3008a560-4ea0-4234-ae2d-4443b5180d43",
+    "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+    "lk-4417537f-e4be-4711-af21-026b962bd593",
+    "lk-9f6b910c-49be-439a-91a8-ada3ca35be7b",
+    "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+    "lk-d40e2153-569b-4cf6-a904-4353a7bbb9d7",
+    "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+      "inputSha256": "c79dcdf1d38f7d3379ad072100ebc9422a93194a7838bf63a651404e4102ef2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor puts the duty on a coordinated site on the lead impétrant under ordinance art. 54 without saying, as lk-4417537f and lk-3008a560 do, that Book II, title 4 on coordination has not entered into force (decree art. 49, para. 1, 1°, read in the archived text); the limitations mention the deferral only in the commencement note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor that the art. 54 lead-impétrant rule presupposes a coordination procedure, which is not yet in force (decree art. 49, para. 1, 1°).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9731d3d25c302b95cf23506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 4 April 2019 annexes 1 and 4-6 (Gazette images; road classes etc.) not read in full"
+      ],
+      "attestation": {
+        "propositionSha256": "c79dcdf1d38f7d3379ad072100ebc9422a93194a7838bf63a651404e4102ef2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the impétrant (including the executing contractor) of a Brussels public-road site under Book III for tunnel and open-air tram-line works.",
+        "blind": true
+      },
+      "notes": "Art. 39, paras. 2 and 3, art. 49, para. 2 of the decree and ordinance arts. 2, 53-55 and 64 re-read in the archived texts; quotations, hours and commencement correct. No other ACTIVE record states para. 2."
+    },
+    {
+      "propositionId": "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+      "inputSha256": "355ced2cb3f74728e1e3c0b494ae3a5b2bab21379c6bd2849b44efb3298acab9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 57, first paragraph lists four minimum items; the record omits the fourth: 'desgevallend, de aanvullende informatie zoals bedoeld in de uitvoeringsvergunning of in de bijzondere uitvoeringsvoorwaarden' (where applicable, the additional information required by the execution permit or the particular execution conditions).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the fourth item to the action and title.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The forty-working-day advance notice sentence continues: 'Die bepaling heeft geen betrekking op de mogelijkheden voorzien in het derde streepje van het eerste lid', so the advance notice need not cover the complaint channels; the record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the forty-working-day notice does not concern the third indent of the first paragraph (complaint options).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitations say entry into force and the implementing decree were not verified or read, but both are archived: decree art. 49, para. 1 puts the ordinance in force on 1 October 2019 and art. 57 is not deferred; decree art. 27 sets the form (display panels under annex 5, placed within the art. 57, second paragraph deadline) and art. 28 lets the permit impose leaflets and an information meeting.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the 'not verified/not read' statements with the archived decree arts. 27, 28 and 49 (annex 5 itself is a Gazette image).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d06b2470ce2a867278862b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86dc04833ab12f1c9339fec7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree arts. 26-28: art. 27 display panels (annex 5) within the art. 57, second paragraph deadline; art. 28 leaflets and information meeting."
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 49, para. 1: ordinance in force 1 October 2019; art. 57 not deferred."
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 53 scope of Book III."
+        }
+      ],
+      "unreadSources": ["Decree of 4 April 2019 annex 5 (display panels, Gazette image) not read"],
+      "attestation": {
+        "propositionSha256": "355ced2cb3f74728e1e3c0b494ae3a5b2bab21379c6bd2849b44efb3298acab9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the verzoeker or its delegate (which may be the contractor) of a Brussels public-road worksite.",
+        "blind": true
+      },
+      "notes": "Art. 57 re-read in full in the archived Dutch text with arts. 2, 53-55 and decree arts. 27, 28, 49; quotations and deadlines correct. Art. 53 scope correctly left open. No other ACTIVE record states art. 57 (lk-96cad648 is the art. 81 fine)."
+    },
+    {
+      "propositionId": "lk-03695294-0af8-44da-a206-8aded5456f58",
+      "inputSha256": "f8b07a305606ba3c9a58dfc9fbf8b0daf31fcea2cdf335a374abc3ca48a79764",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61304d5982032b95b02c3d93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f8b07a305606ba3c9a58dfc9fbf8b0daf31fcea2cdf335a374abc3ca48a79764",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site staff and contractors on Brussels public-road worksites are subject to these supervisory powers.",
+        "blind": true
+      },
+      "notes": "Art. 80, paras. 1-2 re-read in the archived Dutch text; decree art. 49, para. 1 defers only art. 80, para. 4, second paragraph. Accurate; paras. 3-4 are separate records."
+    },
+    {
+      "propositionId": "lk-3008a560-4ea0-4234-ae2d-4443b5180d43",
+      "inputSha256": "02a43dde3513e68c811ff3e72c9227b3a810f7f17ea4a1a120a31d97aa38e3e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61c678e37032ae026816a900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "02a43dde3513e68c811ff3e72c9227b3a810f7f17ea4a1a120a31d97aa38e3e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the verzoeker, including the executing contractor, of Brussels public-road sites subject to a permit or particular conditions.",
+        "blind": true
+      },
+      "notes": "Art. 63, para. 1 with arts. 2, 53-55 and decree arts. 3, 34-38 and 49 re-read; all twelve measures and the scope correct; para. 2 is a separate record."
+    },
+    {
+      "propositionId": "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+      "inputSha256": "19549142f7f1c06027a62ab36ae17476f2b1b2adff258be135064da6369b8ea4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor puts the duty on a coordinated site on the lead impétrant under ordinance art. 54 without saying, as lk-4417537f and lk-3008a560 do, that Book II, title 4 on coordination has not entered into force (decree art. 49, para. 1, 1°, read in the archived text); the limitations mention the deferral only in the commencement note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor that the art. 54 lead-impétrant rule presupposes a coordination procedure, which is not yet in force (decree art. 49, para. 1, 1°).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80d4272e852ed84996a179e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "19549142f7f1c06027a62ab36ae17476f2b1b2adff258be135064da6369b8ea4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the impétrant (including the executing contractor) of Brussels public-road sites using pile driving, debris crushing or jackhammers.",
+        "blind": true
+      },
+      "notes": "Art. 39, para. 4 and art. 49 of the decree and ordinance arts. 53-55 and 64 re-read; windows, emergency and permit exceptions correct; mayor's-exception reading is flagged as a reading."
+    },
+    {
+      "propositionId": "lk-4417537f-e4be-4711-af21-026b962bd593",
+      "inputSha256": "29d89f0cd007d0002ec18091558eccc89f846ea9337d2b0a9b424e84bf4a3d84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0": "d3a87151c4c975dffed52b86e83f43728d08137ba205c37850bc58d9a7d45fb6",
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd": "c79dcdf1d38f7d3379ad072100ebc9422a93194a7838bf63a651404e4102ef2e",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2": "19549142f7f1c06027a62ab36ae17476f2b1b2adff258be135064da6369b8ea4"
+      },
+      "attestation": {
+        "propositionSha256": "29d89f0cd007d0002ec18091558eccc89f846ea9337d2b0a9b424e84bf4a3d84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the verzoeker, including the executing contractor, of Brussels public-road worksites.",
+        "blind": false
+      },
+      "notes": "Non-blind (known exposure); verified independently. Art. 64, para. 1, arts. 2, 53-55, 81, para. 2, 4° and decree arts. 39, 49 re-read; no art. 64, para. 1 exemption in the decree; art. 53 question rightly left open."
+    },
+    {
+      "propositionId": "lk-9f6b910c-49be-439a-91a8-ada3ca35be7b",
+      "inputSha256": "ebed26201cd62d5e66707fbcd7f477fc51af3ae24990b63db81f84aa1ac80af8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7dd31382994bb1b5a799163f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce88e7f7a492fa2aa7e3b95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a925b773632311443dfadba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1911a582d60d5db9e05b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated Brussels risk-activity list (Government decree of 17 December 2009) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ebed26201cd62d5e66707fbcd7f477fc51af3ae24990b63db81f84aa1ac80af8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot for non-hazardous (including inert) construction waste in Brussels falls within the rubric.",
+        "blind": true
+      },
+      "notes": "Brudalex art. 5.3 table (rubric 47 row, class 1B above 2,000 m², inert exclusion) and arts. 5.7 and header re-read; the oddity that para. 1 does not name rubric 47 and the UNKNOWN currency of the 2009 list are disclosed. Not a duplicate of lk-5805c998 (classified-installations list)."
+    },
+    {
+      "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+      "inputSha256": "06df2b28d08cde9b40c9c47d9fd5b30c345bf1cdf7c7f733ce1c4d37962d7f6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The French text is archived (brussels-air-climate-energy-code-2013-fr, same update to 28 March 2025) and matches the Dutch text, so the limitation that it was not compared can go; but because the archived consolidation stops at 28 March 2025 and the record itself notes that the transposition of Directive (EU) 2023/1791 was not checked, applicationUntil OPEN_ENDED overstates what is known after that date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set applicationUntil to UNKNOWN after 28 March 2025 (consolidation date) and update the French-text limitation.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-008d2d314f2a415b4a60c865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18c42f0ca0528422d5005130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a5648e6224b6649a9b92e94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de86add3eae973e51450ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d6ae1fdcf9f148cff21d883",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e780a9d4d86a4b540b15b7c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23d30ae2ca6dc6084c8739d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "French text of art. 2.5.7 (same consolidation, updated to 28 March 2025): same content."
+        }
+      ],
+      "unreadSources": [
+        "Any Brussels transposition of Directive (EU) 2023/1791 after 28 March 2025 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "06df2b28d08cde9b40c9c47d9fd5b30c345bf1cdf7c7f733ce1c4d37962d7f6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies that are large enterprises (250 persons or the EUR 50/43 million criteria) under the Brussels code.",
+        "blind": true
+      },
+      "notes": "Art. 2.5.7 re-read in both archived language versions; definitions, deadlines and both exemptions correct; deleted exemption '[2 ...]2' correctly not stated."
+    },
+    {
+      "propositionId": "lk-d40e2153-569b-4cf6-a904-4353a7bbb9d7",
+      "inputSha256": "c82df063e4adae5f2e612b5935ab6337c13f05d9a4ecc16ba8c23715955315ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f0486a9efbb3b6f222c0044",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8472ad5ad8e3b9464339b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6872354fed11a95f092e08ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b9b9a2d18feb320c241ce6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5c55e3ec9739a6bf12c034b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d13d934b36a9bb3671938e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-180df51dda5bcc5f252becfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628544ef645a1ebcce64f842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffefc435d93281376bda9034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c5cb27cd05c03ebf250cdbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Pesticides ordinance art. 10 (access ban, marking, notice 24 hours before)."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dd42f0e2-9cb3-4a54-b8a2-8d07f64cf59d": "30a304475df0eeb0bcd74cbeef35d19096d71cabd11e41eab46643f2260fd3d7",
+        "lk-1613e42d-8905-475c-8a15-abc902afe187": "0de9ee541b5357b58cf6e5a54756259a5dd643f79a4a242527bba5d842e2b5f3"
+      },
+      "attestation": {
+        "propositionSha256": "c82df063e4adae5f2e612b5935ab6337c13f05d9a4ecc16ba8c23715955315ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction or landscaping company treating publicly accessible spaces in Brussels with non-low-risk plant protection products.",
+        "blind": true
+      },
+      "notes": "Decree of 6 June 2024 read in full (arts. 1-9) and pesticides ordinance art. 10 re-read; 1 August 2025 count correct; dependency targets lk-dd42f0e2 and lk-1613e42d checked against the same texts."
+    },
+    {
+      "propositionId": "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+      "inputSha256": "d3a87151c4c975dffed52b86e83f43728d08137ba205c37850bc58d9a7d45fb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor puts the duty on a coordinated site on the lead impétrant under ordinance art. 54 without saying, as lk-4417537f and lk-3008a560 do, that Book II, title 4 on coordination has not entered into force (decree art. 49, para. 1, 1°, read in the archived text); the limitations mention the deferral only in the commencement note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor that the art. 54 lead-impétrant rule presupposes a coordination procedure, which is not yet in force (decree art. 49, para. 1, 1°).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e21"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Level 1 and 2 sites are said to be unverified, but ordinance art. 85 is archived: they are coordinated sites with at least one phase interrupting car or public-transport traffic in at least one direction for at least 15 (level 1) or 29 (level 2) consecutive calendar days, for the phase(s) concerned, as the permit specifies; because coordination (Book II, title 4) is not yet in force, the category may currently be empty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the art. 85 definition (phase-based, coordinated sites only) in the condition and note the link with the deferred coordination title.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a96fc111150d2f862d311cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5808ddedaacb651a390e9227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9731d3d25c302b95cf23506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 85: levels 1 and 2 of coordinated sites."
+        }
+      ],
+      "unreadSources": ["Decree of 4 April 2019 annex 1 road classes (Gazette image) not read"],
+      "attestation": {
+        "propositionSha256": "d3a87151c4c975dffed52b86e83f43728d08137ba205c37850bc58d9a7d45fb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the impétrant (including the executing contractor) of Brussels public-road sites under Book III; general site hours.",
+        "blind": true
+      },
+      "notes": "Art. 39, paras. 1 and 3, art. 49, para. 2 of the decree, the Gazette annex wording and ordinance arts. 2, 53-55, 64 and 85 re-read; hours and 1 December 2020 deferral correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.0,
+      "detail": "run by the remote factory executor at 8cad74914ab40878e46286630cb9a690120d578a"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run by the remote factory executor at 8cad74914ab40878e46286630cb9a690120d578a"
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle and full local reads of the archived sources; lk-4417537f attested non-blind (known exposure)."
+}
