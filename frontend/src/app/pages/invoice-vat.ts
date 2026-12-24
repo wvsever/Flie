@@ -216,7 +216,7 @@ type PerLine<T> = Readonly<Record<string, T>>;
                   }
                 </select>
               </div>
-              <p class="small" role="status" data-vat-reason>
+              <p class="small" data-vat-reason>
                 @if (row.suggestion.treatment; as treatment) {
                   <strong
                     >{{

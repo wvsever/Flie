@@ -127,4 +127,5 @@
 | [EV-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980](evidence/ev-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980.md#ev-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980) | Facilities, pollution, signs and pumping on a site (BC80, BC84, BC87, BC88) |
 | [EV-883223f4-18fc-4ac1-843e-b81e50b34797](evidence/ev-883223f4-18fc-4ac1-843e-b81e50b34797.md#ev-883223f4-18fc-4ac1-843e-b81e50b34797) | The nine points for a self-employed person (BC85) |
 | [EV-776f4c40-3114-45c2-ae39-7471ef96b671](evidence/ev-776f4c40-3114-45c2-ae39-7471ef96b671.md#ev-776f4c40-3114-45c2-ae39-7471ef96b671) | Low-emission derogations and permits (BC21) |
+| [EV-75781086-e36b-485b-998d-e90dcd6badbd](evidence/ev-75781086-e36b-485b-998d-e90dcd6badbd.md#ev-75781086-e36b-485b-998d-e90dcd6badbd) | VAT treatment per invoice line and premium facts on a quotation (BC10, BC17) |
 | [EV-3a1b94b5-1d45-4928-92a0-979011066f41](evidence/ev-3a1b94b5-1d45-4928-92a0-979011066f41.md#ev-3a1b94b5-1d45-4928-92a0-979011066f41) | Public contract terms and changing rooms (BC25, BC80) |

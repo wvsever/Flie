@@ -3934,7 +3934,13 @@ async function invoices(codes: {
   issued.push(await issue(credit));
 
   const third = await draft();
-  await progress(third, 2, 1500);
+  const claim = await progress(third, 2, 1500);
+  // The office confirmed the VAT treatment Flie suggests for an old home (BC10, ADR 0165).
+  await api('admin', 'PUT', `/invoices/${third.id}/vat`, {
+    version: third.version,
+    rulesVersion: 1,
+    lines: [{ lineId: claim, treatment: 'renovation', taxCodeId: reduced }],
+  });
 
   type Quoted = {
     id: string;

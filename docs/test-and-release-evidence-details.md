@@ -133,4 +133,5 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980"></a>[Facilities, pollution, signs and pumping on a site (BC80, BC84, BC87, BC88)](evidence/ev-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980.md)
 - <a id="ev-883223f4-18fc-4ac1-843e-b81e50b34797"></a>[The nine points for a self-employed person (BC85)](evidence/ev-883223f4-18fc-4ac1-843e-b81e50b34797.md)
 - <a id="ev-776f4c40-3114-45c2-ae39-7471ef96b671"></a>[Low-emission derogations and permits (BC21)](evidence/ev-776f4c40-3114-45c2-ae39-7471ef96b671.md)
+- <a id="ev-75781086-e36b-485b-998d-e90dcd6badbd"></a>[VAT treatment per invoice line and premium facts on a quotation (BC10, BC17)](evidence/ev-75781086-e36b-485b-998d-e90dcd6badbd.md)
 - <a id="ev-3a1b94b5-1d45-4928-92a0-979011066f41"></a>[Public contract terms and changing rooms (BC25, BC80)](evidence/ev-3a1b94b5-1d45-4928-92a0-979011066f41.md)
