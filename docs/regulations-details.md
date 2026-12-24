@@ -397,6 +397,8 @@ Built on 6 December 2026 ([ADR 0036](adr/0036-site-permits.md)): the "notice pos
 
 **Progress:** 23 December 2026, the Flemish dust rules. Read in `flemish-vlarem-ii-1995-codex-2026-12-13`: VLAREM II, chapter 6.12 (arts. 6.12.1 to 6.12.8) and annex 6.12, inserted by the Flemish government decree of 18 March 2016, art. 168, in force since 5 September 2016. Contractors must meet arts. 6.12.2 to 6.12.7 since 1 January 2017 (art. 6.12.8). The copy shows no first day for art. 6.12.5. The owner accepted showing them as advice on Flemish sites ([ADR 0075](adr/0075-flemish-dust-rules.md)). An AI reading of the saved copy, not legal advice and not validated by a specialist.
 
+**Progress:** 23 December 2026: VLAREM II arts. 5.2.2.4bis.1 to 5.2.2.4bis.10 and rubric 2.2.2, h), on crushing a site's own rubble there, were read by an AI and are shown as advice on a Flemish site when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-a-rubble-crusher-on-a-flemish-site)). No engine rule, nothing recorded, not validated by a specialist.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**
@@ -576,6 +578,8 @@ Proposed, not built: an electrical-inspection reference in the handover dossier 
 
 Not in the copies: whether a seal already placed may be removed, and the French text. The proposal above is unchanged. Status: research candidate; read in part; no rule.
 
+**Progress:** 23 December 2026: the check before use, the signed plans for homes, the firm's own temporary installation and the intervals are shown as advice beside a project's certificates when the company switches it on ([ADR 0079](adr/0079-project-certificates.md#amendment-23-december-2026-the-check-of-an-electrical-installation)). No reminder, no BA4/BA5 kind, no engine rule, not validated by a specialist.
+
 ## REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46
 
 **Gas installations (P1)**
@@ -616,6 +620,8 @@ The proposal above is unchanged: the two reference kinds fit a Walloon project o
 
 Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](belgian-construction-plan.md#ticket-bc27)): the handover checklist may cite art. 72 of the Flemish decree for a Flemish project from 26 July 2026, and art. 98, § 3 of the R.T.GAZ for a Walloon project, in place of "no legal basis shown" and of the ORES source line above. The route through Cerga or an inspection body stays sourced to operator guides. An optional on-site checklist for mechanical ground works near gas may cite chapter 8. Not saved or not in the copies: the special technical provisions, the Brussels rules, whether the 1971 wording still applies in Brussels and Wallonia, and a current G6/02. Status: research candidate; law read for Flanders and Wallonia; no rule.
 
+**Progress:** 23 December 2026: Brussels is partly answered. The gas technical regulation approved by Brugel decision 414 (`brugel-decision-414-2026-gas-technical-regulation`), art. 3.20, § 2, asks the network user for a report by an "installateur habilité" or a recognised inspection body before a connection is put into service; it applies from 1 January 2027, and the version before it was not read for this. The rules of the three regions are shown as advice beside a project's certificates when the company switches it on ([ADR 0079](adr/0079-project-certificates.md#amendment-23-december-2026-papers-for-a-new-gas-installation-per-region)). No engine rule, not validated by a specialist.
+
 ## REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8
 
 **Chemicals: REACH and CLP (P1)**
@@ -630,7 +636,7 @@ Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](be
 
 **Flanders: soil movement (grondverzet) (P1)**
 
-**Scope:** the technical report and soil management report for excavated soil above set volumes, transport with a transport document, and soil management organisations. **Possible Flie function:** per site in Flanders, record the technical report reference, the soil management organisation and each transport document; show what is missing before ground works start. **Instruments to read:** the Soil Decree of 27 October 2006 and VLAREBO (Flemish government decree of 14 December 2007), chapter on the use of excavated soil. **Overlap:** [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](#reg-21d350fa-36ce-433c-9ee8-9e67afa27362) (regional environment) and [BC27](belgian-construction-plan.md#ticket-bc27) (ground works). **Tests:** below and above the volume threshold, transport without a document, site outside Flanders. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `flemish-soil-decree-2006`, `flemish-vlarebo-2007`.
+**Scope:** the technical report and soil management report for excavated soil above set volumes, transport with a transport document, and soil management organisations. **Possible Flie function:** per site in Flanders, record the technical report reference, the soil management organisation and each transport document; show what is missing before ground works start. **Instruments to read:** the Soil Decree of 27 October 2006 and VLAREBO (Flemish government decree of 14 December 2007), chapter on the use of excavated soil. **Overlap:** [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](#reg-21d350fa-36ce-433c-9ee8-9e67afa27362) (regional environment) and [BC27](belgian-construction-plan.md#ticket-bc27) (ground works). **Tests:** below and above the volume threshold, transport without a document, site outside Flanders. **Status:** research candidate. VLAREBO arts. 158 to 200 were read on 23 December 2026 by an AI and are shown as advice on a site's page when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-excavated-soil-in-flanders)); no engine rule, nothing recorded, not validated by a specialist. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `flemish-soil-decree-2006`, `flemish-vlarebo-2007`.
 
 ## REG-13bb05c1-4dc9-4261-abea-04c747b06c05
 
@@ -654,11 +660,15 @@ Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](be
 
 **Progress:** 6 December 2026 ([analysis](legal-analysis-2026-12-05.md#waste-soil-energy-heritage-and-premiums), [legal sources](legal-sources.md)). The status line's "nothing read" is outdated. Read on 5 December 2026: the Brussels waste ordinance of 14 June 2012 and Brudalex of 1 December 2016 (texts to February 2025). Brudalex sets a traceability document with listed fields (art. 1.4), which an invoice with those fields can replace (art. 1.4, § 3), and a producer carrying its own waste up to 500 kg does not register as a waste carrier (art. 3.1.1). Brussels asbestos rules were not read. Status: research candidate; no rule.
 
+**Progress:** 23 December 2026: sorting, the traceability document, the 500 kg limit for own waste, the firm's own collection point and the waste register are shown as advice on a Brussels site when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-construction-waste-in-brussels)). Flie records no waste streams and no disposal evidence. No engine rule, not validated by a specialist.
+
 ## REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740
 
 **Asbestos by region (P1)**
 
 **Scope:** asbestos inventories before demolition or renovation, removal plans and permits, notifications, the competence of the removal company and disposal evidence, which differ between Flanders, Brussels and Wallonia and sit beside the federal worker-protection rules. **Possible Flie function:** per site, record whether an inventory exists, its reference and date, and the removal company's competence; warn when asbestos works are planned without them. **Instruments to read:** each region's asbestos and materials rules; Code of well-being at work, Book VI, Title 3 (asbestos). **Overlap:** the Flemish VLAREMA reading in [legal sources](legal-sources.md#construction-waste-and-asbestos-in-flanders-vlarema-and-the-materials-decree) and the prior notice of [BC23](belgian-construction-plan.md#ticket-bc23); this entry owns the regional asbestos catalogue. **Tests:** each region, building date unknown, inventory missing, works not concerned. **Status:** research candidate; only the Flemish texts named above are read; no rule.
+
+**Progress:** 23 December 2026: the federal worker-protection side was read again in the Code of well-being at work, Book VI, titles 3 and 4, with the changes in force since 22 December 2025, and is shown as advice on a site when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-asbestos-in-every-region)). The regions' own rules, this entry's subject, are not part of it. No engine rule, not validated by a specialist.
 
 ## REG-4819b631-7f3c-4896-8dbc-69b6f477665c
 
@@ -674,6 +684,8 @@ Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](be
 - **The EPB declaration** is filed within twelve months of the building's first use or the end of the works, and in any case at the latest six years after the permit was granted or the notification filed (art. 11.1.8, version from 1 March 2026). It is the duty of the party named in the decree, not of the contractor.
 
 The Brussels code was not read for this entry. Proposed, not built: per site, a list of the technical sheets and photos the reporter asks for. Flie does not calculate energy performance. Status: research candidate; Flanders and Wallonia read in part; no rule.
+
+**Progress:** 23 December 2026: the Brussels code was read for this entry (arts. 2.2.8 to 2.2.11), and Walloon art. 20 on what the contractor gives the PEB manager. What each region asks is shown as advice beside a project's certificates when the company switches it on ([ADR 0079](adr/0079-project-certificates.md#amendment-23-december-2026-papers-for-the-energy-performance-declaration)). **Correction to the Flemish note above:** the term of twelve months, with six years as its limit, is for new buildings; for other works the term is six years after the permit or notification (art. 11.1.8, § 1/1, version from 1 March 2026). No engine rule, not validated by a specialist.
 
 ## REG-632154b9-1590-46b5-90ea-d48b126b1246
 

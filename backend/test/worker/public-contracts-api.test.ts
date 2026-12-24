@@ -245,19 +245,25 @@ describe('public contracts', () => {
     ]);
     const site = (id: string, cookie: string) =>
       call(`/api/v1/worksites/${id}/public-contract`, { cookie });
-    expect(await json(await site(SITE, supervisor))).toEqual({ contract: null, claims: [] });
+    expect(await json(await site(SITE, supervisor))).toEqual({
+      contract: null,
+      claims: [],
+      subcontractors: [],
+    });
     await put(PATH, terms());
     await put(claimPath(crypto.randomUUID()), facts());
     for (const cookie of [supervisor, admin])
       expect(await json(await site(SITE, cookie))).toEqual({
         contract: {
           authority: 'Town of Example (synthetic)',
+          category: null,
           processingDays: 30,
           warrantyMonths: 12,
           completedOn: null,
           provisionalOn: null,
           finalOn: null,
         },
+        subcontractors: [],
         claims: [
           {
             label: '1',

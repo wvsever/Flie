@@ -373,6 +373,10 @@ export type RouteId =
   | 'supplierInvoices.record'
   | 'supplierInvoice.link'
   | 'supplierInvoice.remove'
+  | 'supplierInvoice.order'
+  | 'supplierInvoice.match'
+  | 'supplierInvoice.unmatch'
+  | 'supplierInvoice.decide'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -992,6 +996,15 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/supplier-invoices/:id', methods: { DELETE: 'supplierInvoice.remove' } },
   { path: '/supplier-invoices/:id/project', methods: { PUT: 'supplierInvoice.link' } },
+  {
+    path: '/supplier-invoices/:id/order',
+    methods: {
+      GET: 'supplierInvoice.order',
+      PUT: 'supplierInvoice.match',
+      DELETE: 'supplierInvoice.unmatch',
+    },
+  },
+  { path: '/supplier-invoices/:id/approval', methods: { POST: 'supplierInvoice.decide' } },
   // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',

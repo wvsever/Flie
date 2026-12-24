@@ -32,6 +32,7 @@ const CHOICES: CompanyChoices = {
     accidentLog: null,
     weatherList: null,
     limosaSeen: null,
+    chainCheck: null,
   },
   version: 0,
 };

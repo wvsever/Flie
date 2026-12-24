@@ -42,6 +42,11 @@ export const thresholdCents = (code: string): number =>
 const CLASS_MAX_CENTS = [
   16_200_000, 33_000_000, 60_000_000, 108_000_000, 217_200_000, 387_000_000, 639_600_000,
 ];
+/** Art. 3, § 3: the most works at the same time per class, 1 to 8, public and private, without VAT. */
+const SIMULTANEOUS_MAX_CENTS = [
+  81_900_000, 264_000_000, 480_000_000, 840_000_000, 1_740_000_000, 3_120_000_000, 5_160_000_000,
+  31_200_000_000,
+];
 /** The amounts above apply from this day; earlier ones are not recorded in Flie. */
 export const CLASSES_FROM = '2024-06-01';
 
@@ -115,6 +120,42 @@ export function classAdvice(
   const held = classHeld(recognitions, category, today);
   const kind = held !== null && held >= needed ? 'covered' : 'not-covered';
   return { kind, needed, held, amountCents: valueCents };
+}
+
+export interface SimultaneousWorks {
+  readonly maxCents: number;
+  readonly totalCents: number;
+  /** Active projects that count in the total, and those without a recorded value. */
+  readonly counted: number;
+  readonly withoutValue: number;
+  readonly over: boolean;
+}
+
+/**
+ * The recorded contract values of the active projects against the limit of the class held. A rough
+ * sum: Flie does not know how much of each project is still to be carried out, nor other works.
+ */
+export function simultaneousWorks(
+  held: number,
+  projects: readonly {
+    readonly state: string;
+    readonly contractValueExclVatCents: number | null;
+  }[],
+): SimultaneousWorks | null {
+  const maxCents = SIMULTANEOUS_MAX_CENTS[held - 1];
+  if (maxCents === undefined) return null;
+  const values = projects
+    .filter((project) => project.state === 'active')
+    .map((project) => project.contractValueExclVatCents);
+  const known = values.filter((value) => value !== null);
+  const totalCents = known.reduce((sum, value) => sum + value, 0);
+  return {
+    maxCents,
+    totalCents,
+    counted: known.length,
+    withoutValue: values.length - known.length,
+    over: totalCents > maxCents,
+  };
 }
 
 /** Royal decree of 26 September 1991, art. 14, § 6: ask for the extension by this day. */

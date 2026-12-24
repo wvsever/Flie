@@ -1105,11 +1105,30 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [certificates]
+                required: [certificates, gasRegions, energyRegions, electricalCheck]
                 properties:
                   certificates:
                     type: array
                     items: { $ref: '#/components/schemas/ProjectCertificate' }
+                  gasRegions:
+                    type: array
+                    description: >-
+                      The regions of the project's active sites whose papers for a new gas
+                      installation the page explains; empty while the company left
+                      regionalGasProof off.
+                    items: { type: string, enum: [flanders, wallonia, brussels] }
+                  energyRegions:
+                    type: array
+                    description: >-
+                      The same regions, for the energy performance declaration; empty while the
+                      company left regionalEnergyPapers off.
+                    items: { type: string, enum: [flanders, wallonia, brussels] }
+                  electricalCheck:
+                    type: boolean
+                    description: >-
+                      Whether the page explains when an electrical installation is checked: the
+                      company switched federalElectricalCheck on and an active site of the project
+                      is in Belgium.
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
     post:
@@ -1205,10 +1224,11 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: getSitePublicContract
-      summary: The days of the public works contract behind a site, without amounts (BC25, ADR 0082).
+      summary: A site's public works contract, its days and subcontractors, no amounts (BC25, BC31).
       description: >-
         Administrators and the site's supervisors today; another site is 404. The contract is null
-        when the site has no project or its project is not marked.
+        when the site has no project or its project is not marked. A subcontractor is a name, its
+        level in the chain and whether its dossier holds a recognition today.
       responses:
         '200':
           description: The authority and the days.
@@ -1216,13 +1236,14 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [contract, claims]
+                required: [contract, claims, subcontractors]
                 properties:
                   contract:
                     type: [object, 'null']
                     required:
                       [
                         authority,
+                        category,
                         processingDays,
                         warrantyMonths,
                         completedOn,
@@ -1231,6 +1252,7 @@ paths:
                       ]
                     properties:
                       authority: { type: string }
+                      category: { type: [string, 'null'] }
                       processingDays: { type: integer, enum: [30, 60] }
                       warrantyMonths: { type: integer }
                       completedOn: { type: [string, 'null'], format: date }
@@ -1248,6 +1270,15 @@ paths:
                         invoiceOn: { type: [string, 'null'], format: date }
                         suspendedDays: { type: integer }
                         paidOn: { type: [string, 'null'], format: date }
+                  subcontractors:
+                    type: array
+                    items:
+                      type: object
+                      required: [name, level, recognition]
+                      properties:
+                        name: { type: string }
+                        level: { type: [integer, 'null'], minimum: 1 }
+                        recognition: { type: string, enum: [recorded, ended, not-recorded] }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/recognitions:
@@ -3944,6 +3975,8 @@ paths:
         plan has them on receipt. Without workerIds the crew is who is planned at the site or has time there that day.
         409 site-archived or too-many-stops (20 per site and day); 422 for a future or other day's time, more than six
         days ago (diary-window), or a worker who was not planned, assigned or recorded at the site (not-at-site).
+        Without a kind it is stopped. told-not-to-come and could-not-start are whole days not worked, taken only while
+        the company's choice weatherAbsences is on (409 choice-off); without workerIds they take who is planned.
         Records facts only: Flie decides no wage and blocks nothing.
       requestBody:
         required: true
@@ -3951,12 +3984,16 @@ paths:
           application/json:
             schema:
               type: object
-              required: [id, date, weather, stoppedAt]
+              required: [id, date, weather]
               properties:
                 id: { type: string, format: uuid }
                 date: { type: string, format: date }
+                kind: { $ref: '#/components/schemas/StopKind' }
                 weather: { $ref: '#/components/schemas/StopWeather' }
-                stoppedAt: { type: string, format: date-time }
+                stoppedAt:
+                  type: string
+                  format: date-time
+                  description: Required for kind stopped; ignored for the two others, which cover the whole day.
                 keptAvailable: { type: boolean }
                 workerIds:
                   type: array
@@ -4015,7 +4052,8 @@ paths:
         From the version the person saw, for today or the six days before; same access as recording. resume needs
         resumedAt after the stop on the same day and may be sent again with a corrected time; keep-available needs
         keptAvailable. A repeated mutation id answers 200 with the stop as it is. 409 stale-version, mutation-reused, or
-        invalid-transition for a withdrawn stop.
+        invalid-transition for a withdrawn stop. A whole day not worked can only be withdrawn, and only while the
+        company's choice weatherAbsences is on (409 choice-off).
       parameters:
         - $ref: '#/components/parameters/Id'
       requestBody:
@@ -6276,7 +6314,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [from, to, complete, requests, orders]
+                required: [from, to, complete, requests, orders, invoices]
                 properties:
                   from: { type: string, format: date }
                   to: { type: string, format: date }
@@ -6284,6 +6322,10 @@ paths:
                   requests:
                     type: array
                     items: { $ref: '#/components/schemas/PurchaseRequest' }
+                  invoices:
+                    type: array
+                    description: The invoices matched to these orders; empty for a supervisor.
+                    items: { $ref: '#/components/schemas/OrderInvoice' }
                   orders:
                     type: array
                     items: { $ref: '#/components/schemas/PurchaseOrder' }
@@ -7368,7 +7410,20 @@ paths:
                     {
                       type: array,
                       items:
-                        { type: string, enum: [dust, dewatering, walloon-soil, brussels-soil] },
+                        {
+                          type: string,
+                          enum:
+                            [
+                              dust,
+                              dewatering,
+                              walloon-soil,
+                              brussels-soil,
+                              flemish-soil,
+                              flemish-crusher,
+                              brussels-waste,
+                              asbestos,
+                            ],
+                        },
                     }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
@@ -7568,6 +7623,7 @@ paths:
                 riskActivities:
                   type: [array, 'null']
                   items: { $ref: '#/components/schemas/RiskActivity' }
+                riskActivityDays: { $ref: '#/components/schemas/RiskActivityDays' }
                 workingDays: { type: [integer, 'null'], minimum: 1, maximum: 3650 }
                 peakWorkers: { type: [integer, 'null'], minimum: 1, maximum: 10000 }
                 manDays: { type: [integer, 'null'], minimum: 1, maximum: 1000000 }
@@ -8350,7 +8406,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, regionalWalloonSoil, regionalBrusselsSoil, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8406,8 +8462,17 @@ paths:
                 accidentYears: { type: integer, minimum: 1, maximum: 30 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
+                weatherAbsences: { type: boolean }
                 regionalWalloonSoil: { type: boolean }
                 regionalBrusselsSoil: { type: boolean }
+                regionalFlemishSoil: { type: boolean }
+                regionalFlemishCrusher: { type: boolean }
+                regionalGasProof: { type: boolean }
+                federalAsbestos: { type: boolean }
+                federalElectricalCheck: { type: boolean }
+                regionalBrusselsWaste: { type: boolean }
+                regionalEnergyPapers: { type: boolean }
+                chainCheck: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -9726,6 +9791,24 @@ paths:
                   groundPlansNote:
                     type: boolean
                     description: The company's choice whether the check notes plans not recorded as received (ADR 0045, ADR 0069).
+                  chainChecks:
+                    type: array
+                    description: >-
+                      Administrators only, and only while the company's choice chainCheck is on: companies hired
+                      directly on the project of a planned Flemish site whose contract covers the day and whose
+                      statement or documents have no day recorded (ADR 0031 amendment of 23 December 2026).
+                    items:
+                      type: object
+                      required: [partyId, name, worksiteIds, statementReceived, documentsSettled]
+                      properties:
+                        partyId: { type: string, format: uuid }
+                        name: { type: string }
+                        worksiteIds:
+                          type: array
+                          items: { type: string, format: uuid }
+                        statementReceived: { type: boolean }
+                        documentsSettled:
+                          { type: boolean, description: Complete or reported missing. }
                   pipelineWorks:
                     type: array
                     description: >-
@@ -9771,6 +9854,7 @@ paths:
                           surface,
                           annexV,
                           riskActivities,
+                          riskActivityDays,
                           workingDays,
                           peakWorkers,
                           manDays,
@@ -9789,6 +9873,7 @@ paths:
                             type: [array, 'null'],
                             items: { $ref: '#/components/schemas/RiskActivity' },
                           }
+                        riskActivityDays: { $ref: '#/components/schemas/RiskActivityDays' }
                         workingDays: { type: [integer, 'null'] }
                         peakWorkers: { type: [integer, 'null'] }
                         manDays: { type: [integer, 'null'] }
@@ -10149,6 +10234,96 @@ paths:
         '200': { description: The project it is now linked to. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices/{id}/order:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSupplierInvoiceOrder
+      summary: The purchase order a received invoice belongs to, compared with what arrived (administrators, BC13, ADR 0086).
+      responses:
+        '200':
+          description: The document, its order and the comparison as they now are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceMatch' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: matchSupplierInvoice
+      summary: Choose the order and the quantities invoiced or credited per line (administrators, BC13).
+      description: >-
+        Version 0 for a document without an order yet. A change opens an approved document again.
+        An identical resend replays; another version is 409 version-mismatch.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderId, version, lines]
+              properties:
+                orderId: { type: string, format: uuid }
+                version: { type: integer, minimum: 0 }
+                lines:
+                  type: array
+                  minItems: 1
+                  maxItems: 30
+                  items: { $ref: '#/components/schemas/InvoicedLine' }
+      responses:
+        '200':
+          description: The document, its order and the comparison as they now are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceMatch' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: unmatchSupplierInvoice
+      summary: Take a received invoice off its order (administrators, BC13).
+      parameters:
+        - { name: version, in: query, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: The document, its order and the comparison as they now are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceMatch' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices/{id}/approval:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: decideSupplierInvoice
+      summary: Approve a matched invoice, or take the approval back (administrators, BC13).
+      description: >-
+        When more was invoiced than arrived, or the amount differs from the order's prices,
+        approving without a reason is 422 with reason differs. A document without an order is 409
+        no-order. Approving pays and books nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, version]
+              properties:
+                action: { type: string, enum: [approve, reopen] }
+                version: { type: integer, minimum: 1 }
+                reason: { type: [string, 'null'], maxLength: 300 }
+      responses:
+        '200':
+          description: The document, its order and the comparison as they now are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceMatch' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /withholding-check-retention:
     get:
@@ -11603,6 +11778,13 @@ components:
           explosives,
           heavy-prefabricated,
         ]
+    RiskActivityDays:
+      description: >-
+        The planned working days of the site's risk activities, by activity; only activities in riskActivities
+        are kept, and null means none is recorded.
+      type: [object, 'null']
+      propertyNames: { $ref: '#/components/schemas/RiskActivity' }
+      additionalProperties: { type: integer, minimum: 1, maximum: 3650 }
     AccidentFields:
       type: object
       required:
@@ -11833,6 +12015,7 @@ components:
           surface,
           annexV,
           riskActivities,
+          riskActivityDays,
           workingDays,
           peakWorkers,
           manDays,
@@ -11853,6 +12036,7 @@ components:
         annexV: { type: [boolean, 'null'] }
         riskActivities:
           { type: [array, 'null'], items: { $ref: '#/components/schemas/RiskActivity' } }
+        riskActivityDays: { $ref: '#/components/schemas/RiskActivityDays' }
         workingDays: { type: [integer, 'null'] }
         peakWorkers: { type: [integer, 'null'] }
         manDays: { type: [integer, 'null'] }
@@ -12271,8 +12455,17 @@ components:
           accidentYears,
           weatherListActivity,
           limosaSeen,
+          weatherAbsences,
           regionalWalloonSoil,
           regionalBrusselsSoil,
+          regionalFlemishSoil,
+          regionalFlemishCrusher,
+          regionalGasProof,
+          federalAsbestos,
+          federalElectricalCheck,
+          regionalBrusselsWaste,
+          regionalEnergyPapers,
+          chainCheck,
           changes,
           version,
         ]
@@ -12381,12 +12574,46 @@ components:
             Whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt (ADR 0031
             amendment of 23 December 2026). False by default: a new day is refused (409 choice-off) and stored days are
             left out of every answer except the person's export. Switching it off deletes no day.
+        weatherAbsences:
+          type: boolean
+          description: >-
+            Whether supervisors and administrators record who was told not to come because of the weather, or arrived
+            and could not start (ADR 0091 amendment of 24 December 2026). False by default: a new record is refused (409
+            choice-off) and stored ones are left out of every answer except the person's export. Switching it off
+            deletes nothing.
         regionalWalloonSoil:
           type: boolean
           description: Whether sites in Wallonia show the rules for excavated soil (BC39); off by default.
         regionalBrusselsSoil:
           type: boolean
           description: Whether sites in Brussels show the rules for excavated soil (BC39); off by default.
+        regionalFlemishSoil:
+          type: boolean
+          description: Whether sites in Flanders show the rules for excavated soil (BC39); off by default.
+        regionalFlemishCrusher:
+          type: boolean
+          description: Whether sites in Flanders show the rules for a rubble crusher on site (BC39); off by default.
+        regionalGasProof:
+          type: boolean
+          description: Whether a project's certificates show, per region, what the gas network operator asks before a new indoor installation is used (BC40); off by default.
+        regionalEnergyPapers:
+          type: boolean
+          description: Whether a project's certificates show, per region, the papers for the energy performance declaration (BC40); off by default.
+        regionalBrusselsWaste:
+          type: boolean
+          description: Whether sites in Brussels show the rules on sorting, carrying and tracing construction waste (BC39); off by default.
+        federalElectricalCheck:
+          type: boolean
+          description: Whether a project's certificates show when an electrical installation is checked before use (BC40); off by default.
+        federalAsbestos:
+          type: boolean
+          description: Whether every active site in Belgium shows the rules on asbestos before and during works (BC39); off by default.
+        chainCheck:
+          type: boolean
+          description: >-
+            Whether the ready-to-start check names, to administrators, a direct subcontractor on a planned Flemish site
+            whose statement or documents have no day recorded (ADR 0031 amendment of 23 December 2026). False by
+            default; advice only.
         changes:
           type: object
           required:
@@ -12407,6 +12634,8 @@ components:
               accidentLog,
               weatherList,
               limosaSeen,
+              chainCheck,
+              weatherAbsences,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -12422,6 +12651,8 @@ components:
             regionalRules: { $ref: '#/components/schemas/CompanyChoiceChange' }
             groundPlansNote: { $ref: '#/components/schemas/CompanyChoiceChange' }
             limosaSeen: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            chainCheck: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            weatherAbsences: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     FirstAidCard:
       type: object
@@ -14284,6 +14515,12 @@ components:
           startedAt: { type: string, format: date-time }
           endedAt: { type: [string, 'null'], format: date-time }
           here: { type: boolean, description: False for time at another site; administrators only. }
+    StopKind:
+      type: string
+      enum: [stopped, told-not-to-come, could-not-start]
+      description: >-
+        stopped, the work had started; or a whole day not worked, because the crew was told not to come or arrived and
+        could not start (ADR 0091 amendment). The last two are returned only while the choice weatherAbsences is on.
     WeatherStop:
       type: object
       required:
@@ -14292,6 +14529,7 @@ components:
           worksiteId,
           siteLabel,
           date,
+          kind,
           weather,
           stoppedAt,
           resumedAt,
@@ -14307,8 +14545,12 @@ components:
         worksiteId: { type: string, format: uuid }
         siteLabel: { type: string }
         date: { type: string, format: date }
+        kind: { $ref: '#/components/schemas/StopKind' }
         weather: { $ref: '#/components/schemas/StopWeather' }
-        stoppedAt: { type: string, format: date-time }
+        stoppedAt:
+          type: string
+          format: date-time
+          description: The start of the local day for a whole day not worked.
         resumedAt: { type: [string, 'null'], format: date-time }
         keptAvailable:
           type: boolean
@@ -14333,7 +14575,7 @@ components:
                 description: Recorded as other staff than manual on that day (ADR 0050); no hours are counted for them.
     SiteWeatherStops:
       type: object
-      required: [worksiteId, siteLabel, date, crew, stops, canWrite]
+      required: [worksiteId, siteLabel, date, crew, stops, canWrite, absences]
       properties:
         worksiteId: { type: string, format: uuid }
         siteLabel: { type: string }
@@ -14353,6 +14595,9 @@ components:
           type: array
           items: { $ref: '#/components/schemas/WeatherStop' }
         canWrite: { type: boolean }
+        absences:
+          type: boolean
+          description: Whether the company records whole days not worked because of the weather.
     SiteDiaryEntry:
       type: object
       required: [weather, note, dayMark, measures, version, updatedByName, updatedAt]
@@ -15629,6 +15874,77 @@ components:
         deliveries:
           type: array
           items: { $ref: '#/components/schemas/PurchaseDelivery' }
+    InvoicedLine:
+      type: object
+      required: [orderLine, quantityThousandths]
+      properties:
+        orderLine: { type: integer, minimum: 1, maximum: 30 }
+        quantityThousandths: { type: integer, minimum: 1, maximum: 1000000000 }
+    OrderInvoice:
+      type: object
+      description: A received invoice or credit note matched to a purchase order (BC13, ADR 0086).
+      required:
+        [
+          invoiceId,
+          orderId,
+          kind,
+          number,
+          issuedOn,
+          netCents,
+          state,
+          reason,
+          approvedByName,
+          approvedAt,
+          version,
+          lines,
+        ]
+      properties:
+        invoiceId: { type: string, format: uuid }
+        orderId: { type: string, format: uuid }
+        kind: { type: string, enum: [invoice, credit-note] }
+        number: { type: string }
+        issuedOn: { type: string, format: date }
+        netCents: { type: integer }
+        state: { type: string, enum: [open, approved] }
+        reason: { type: [string, 'null'] }
+        approvedByName: { type: [string, 'null'] }
+        approvedAt: { type: [string, 'null'], format: date-time }
+        version: { type: integer }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/InvoicedLine' }
+    InvoiceMatch:
+      type: object
+      required: [invoice, match, order, others, comparison]
+      properties:
+        invoice: { $ref: '#/components/schemas/SupplierInvoice' }
+        match:
+          oneOf: [{ $ref: '#/components/schemas/OrderInvoice' }, { type: 'null' }]
+        order:
+          oneOf: [{ $ref: '#/components/schemas/PurchaseOrder' }, { type: 'null' }]
+        others:
+          type: array
+          items: { $ref: '#/components/schemas/OrderInvoice' }
+        comparison:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [lines, expectedCents, amountDiffers]
+              properties:
+                lines:
+                  type: array
+                  description: Order lines of which more was invoiced, less what was credited, than arrived.
+                  items:
+                    type: object
+                    required: [orderLine, invoicedThousandths, receivedThousandths]
+                    properties:
+                      orderLine: { type: integer }
+                      invoicedThousandths: { type: integer }
+                      receivedThousandths: { type: integer }
+                expectedCents:
+                  type: [integer, 'null']
+                  description: The quantities at the order's prices; null while a price is missing.
+                amountDiffers: { type: boolean }
     PurchaseDelivery:
       type: object
       description: What arrived for an order on one day; a withdrawn one no longer counts.
