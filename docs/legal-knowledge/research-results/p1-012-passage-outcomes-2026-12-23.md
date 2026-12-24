@@ -42,6 +42,18 @@ Low importance for a construction company, or outside the scope chosen for this 
 | `p-540e0d6393a737e5f0f406c3` | Art. 6.2/3.1 | An application for guarantees of origin contains the completed form and supporting documents, including a metering diagram showing the relevant energy flows and meter locations, an inspection report meeting art. 6.2/3.3, for waste-fed installations the OVAM information form, and the data of the person to whom the guarantees are to be granted. | LOW |
 | `p-748597dc7674d9b6163404bf` | Art. 7.6.2 | Biomethane investment support is granted only for installations whose construction or renewal expenditure dates from after VEKA's principle decision. Design, engineering and permit-application expenditure may predate that decision, but only if it dates from after the principle application. | LOW |
 
+## Follow-up, 24 December 2026
+
+Every gap in the table above was researched on 24 December 2026. The table keeps the state of 23 December. The new records are PROPOSED with `review: null` and need an independent reviewer. A record can cite a passage as context only.
+
+| Passage | Article | Records that cite it now |
+|---|---|---|
+| `p-6f9939da64e95115f261b736` | Art. 6.2/3.12 | [lk-505b76f4](../propositions/lk-505b76f4-eb0b-42fc-83c2-148af3a5acf6.json), [lk-b3026116](../propositions/lk-b3026116-c061-444b-84a1-b66763b364d5.json) |
+| `p-2f7f8f71cd7ffedbe5a19a20` | Art. 6.1.3/2 | [lk-2d59dacc](../propositions/lk-2d59dacc-316d-43b8-8aa5-df50206d408b.json), [lk-5c5e4f08](../propositions/lk-5c5e4f08-f7a9-4553-bc96-6b40fe19682f.json), [lk-62477b7a](../propositions/lk-62477b7a-ac87-437d-ba62-9c869c834b7e.json) |
+| `p-3e5e2bf23a491936487cd332` | Art. 6.1.7 | [lk-293147fe](../propositions/lk-293147fe-0140-4e15-a59b-0b1cadbc3ef6.json), [lk-8f74b0b6](../propositions/lk-8f74b0b6-b6c4-45a6-ab58-fbf306989d1b.json), [lk-cdfcdcda](../propositions/lk-cdfcdcda-2342-4dff-979c-70e4b6a7f125.json) |
+| `p-540e0d6393a737e5f0f406c3` | Art. 6.2/3.1 | [lk-430d450d](../propositions/lk-430d450d-63c6-4e58-9715-1b398f8f9153.json), [lk-ffb708ce](../propositions/lk-ffb708ce-fe48-483e-b9d1-c824323f996f.json) |
+| `p-748597dc7674d9b6163404bf` | Art. 7.6.2 | [lk-fb285b2c](../propositions/lk-fb285b2c-3574-4bed-a872-14eec54696c1.json) |
+
 ## Notes and unknowns
 
 - Art. 9.1.11 also had limits for offices and schools before 2017 (§ 2) and a separate table for public organisations; both are recorded because the assigned passages start or end inside them.
