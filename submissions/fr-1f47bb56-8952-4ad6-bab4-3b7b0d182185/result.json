@@ -1,0 +1,450 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-426eb50078217778b92ed545",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+  "startedAt": "2026-12-24T09:06:41Z",
+  "completedAt": "2026-12-24T09:12:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+    "lk-8835da77-d01d-4815-9d40-46e43d64647e",
+    "lk-8bd6d559-2c0d-40f6-97e2-606ca919ac78",
+    "lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c",
+    "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+    "lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6",
+    "lk-a9bf7ebf-34f8-4aa7-882b-53c5e3e63098",
+    "lk-aeef87c6-9105-4fc2-badc-16385da2126c",
+    "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+      "inputSha256": "58a1499ee5ee9523b695985927ea2476d91be5a13e5e388702d4daffac89babb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The archive holds future versions of arts. 153, 154 and 155 (ids 1429133-1429135) shown only as dots, with commencement DateToBeDeterminedByFlemishGovernment; the note 'later amendments not checked' should instead say that a future version with unknown commencement removes this text. OPEN_ENDED is still right today.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Note in applicationUntil/limitations that the archived future version of art. 154 (commencement to be set by the Flemish Government) no longer contains this text; amending act not read.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "For a deadline record, the start and expiry of the thirty days are governed by art. 4 § 1 (start day by notification method; expiry at midnight, rolled to the next working day after a Saturday, Sunday or public holiday), and art. 4 § 2 allows digital procedures under Government rules; the record does not mention this.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a timing/condition citing art. 4 § 1 for computing the thirty-day term and art. 4 § 2 for possible digital submission.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "58a1499ee5ee9523b695985927ea2476d91be5a13e5e388702d4daffac89babb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be an interested party appealing an OVAM decision (e.g. as operator, user, owner or transferor) under art. 153.",
+        "blind": true
+      },
+      "notes": "Art. 154 § 1 (version 1548629 from 2026-08-20) quoted accurately; scope via art. 153 (excludes the arts. 146-152 regime) correctly limited by the actor text. Read arts. 4, 146, 150, 153-155 current and future versions. No duplicate: other records that use art. 154 tie it to a specific appealable decision."
+    },
+    {
+      "propositionId": "lk-8835da77-d01d-4815-9d40-46e43d64647e",
+      "inputSha256": "94b5056975788371be0aba96eaa32e1dd79623b3aac1b4c53f777c837e0ec4b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-94513e3a5fa0211579cf3471",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01a9a10a624bb0e26a21a06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-047f3d9906679d60bc8da3a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "94b5056975788371be0aba96eaa32e1dd79623b3aac1b4c53f777c837e0ec4b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on the public authority planning an expropriation, not on a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 119 first paragraph (version 1315784 from 2018-01-01) quoted and stated accurately; no future version archived. The second and third paragraphs (effects of expropriation on the remediation duty) are separate rules and rightly not claimed."
+    },
+    {
+      "propositionId": "lk-8bd6d559-2c0d-40f6-97e2-606ca919ac78",
+      "inputSha256": "8a8f52eb9585f983df7d7009af42cd0c3b38ea7722b885e0fcda8ba6b6acdd1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-047f3d9906679d60bc8da3a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04e2d01c5de1b6da138b98f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-94513e3a5fa0211579cf3471",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8a8f52eb9585f983df7d7009af42cd0c3b38ea7722b885e0fcda8ba6b6acdd1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the liable person (arts. 16 or 25) from whom OVAM recovers ex officio costs under art. 160; the waiver concerns that recovery.",
+        "blind": true
+      },
+      "notes": "Art. 160bis (version 1280395 from 2016-01-08) read with art. 160 (version from 2015-01-01): discretionary waiver when recovery costs exceed the recoverable amount; stated accurately. No future versions archived."
+    },
+    {
+      "propositionId": "lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c",
+      "inputSha256": "d578e9f2d2418cd88ac3e85ab42526010a0954c2e3da5add8409dde7d80d5046",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "'alongside remaining statutory obligations' is vague: § 1 second paragraph 2° and 3° require a descriptive investigation and remediation within terms set by OVAM where arts. 104/109 so require, the third paragraph requires an inventory of risk land to OVAM within one year after the merger, and § 2 extends the regime to transfers between OCMWs. None of this is wrong in the record, only unstated.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Name the 2° and 3° follow-up duties and the one-year inventory, or state that they are separate records; mention § 2 (OCMW transfers) in scope or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31db5d01b7746f20ac2ad78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)",
+        "Local Government Decree of 22 December 2017, part 2, title 8 (merger rules) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d578e9f2d2418cd88ac3e85ab42526010a0954c2e3da5add8409dde7d80d5046",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to transfers of risk land between merging municipalities (and their OCMWs), not to a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 102bis (version 1510478 from 2024-07-20) read in full with arts. 102, 104, 105, 109. Core exception and three-year exploratory-investigation term stated correctly."
+    },
+    {
+      "propositionId": "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+      "inputSha256": "fdc7800b2b0e1da820f120de555ac337a7f7a05d63a00524683f7b9fb3132761",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c0cfb95a2a0823e42904836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47508d24e8eae53c94900b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea1a58badfaa4f98e8fc4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-62457d9634bc24cb84cc34b9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)",
+        "Surface Minerals Decree of 4 April 2003 and Gravel Fund Decree of 14 July 1993 (not archived; definitions for 1 and 2 unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "fdc7800b2b0e1da820f120de555ac337a7f7a05d63a00524683f7b9fb3132761",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthworks, dredging and aggregate supply by construction companies involve the materials listed, so the chapter exclusion directly affects them.",
+        "blind": true
+      },
+      "notes": "Art. 137 (version 1329973 from 2019-04-01), art. 136, art. 138 (version from 2026-03-23), art. 139 and art. 2, 33°-36° read; no future versions of these articles archived. Limitation on VLAREM II rubric 2.3.7 b) verified in the archived annex 1 (version 2026-11-03): class 2. VLAREBO arts. 158-159 read; art. 159 does not repeat the exclusion, as the record says. Limitations are accurate and well bounded."
+    },
+    {
+      "propositionId": "lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6",
+      "inputSha256": "eff15ec272e8f4dc05a4e70661f624949122b4f6579e37869fbda3dce6aad0dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-657fedf252e783660f96e75e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefb6bd43d8fda833c42ed90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca3d0aa2bc6ff3dc3c984d42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "eff15ec272e8f4dc05a4e70661f624949122b4f6579e37869fbda3dce6aad0dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Empowers the Flemish Government to make rules; it imposes nothing on a construction company by itself.",
+        "blind": true
+      },
+      "notes": "Art. 107 (version 1124467 from 2009-02-14) quoted and stated accurately; the exemption it refers to is granted under art. 105. No future version of art. 107 archived (art. 108 has one). Implementing VLAREBO rules not assessed and not claimed."
+    },
+    {
+      "propositionId": "lk-a9bf7ebf-34f8-4aa7-882b-53c5e3e63098",
+      "inputSha256": "2d8cd439a23114d7879bd99d50a8c9618e56a44d9e8be3ddf72ff3f41905fc78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3e0cb660bbb4244bdd9bebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e9c803f27d5726fe378b9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b8a28778da001d4911a19b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2d8cd439a23114d7879bd99d50a8c9618e56a44d9e8be3ddf72ff3f41905fc78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the exempted operator, user or owner of the land concerned, and OVAM's ex officio action follows from that exemption.",
+        "blind": true
+      },
+      "notes": "Art. 157 first sentence (version 1505153 from 2024-06-22) stated accurately: discretionary OVAM power where operator, user and owner are not bound under arts. 12/23, 105/110 or 133. The partial-exemption, summons/appeal, additional-cost and lapse rules in the same article are separate and not claimed. Read arts. 156, 158, 160."
+    },
+    {
+      "propositionId": "lk-aeef87c6-9105-4fc2-badc-16385da2126c",
+      "inputSha256": "a423cb002680e27840266690463eb6c1424abea81710e4d2e0441245dcb4445b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "§ 1 is a conflict rule fixing which procedure governs, not a duty of the person preparing the project; the actor could be described as the initiator/commissioner of the project (and OVAM under § 3), and the action could name DABM arts. 4.3.3 § 1 2° and 4.3.6 instead of 'cited provision'.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name DABM art. 4.3.3 § 1 2° and art. 4.3.6 in the action and describe the actor as the initiator/commissioner of the soil remediation project.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-671db25c4b4906867304aacf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9609ae75e2d9cce960765652",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a423cb002680e27840266690463eb6c1424abea81710e4d2e0441245dcb4445b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company commissioning or executing a soil remediation project that includes screening-listed activities falls under this procedure.",
+        "blind": true
+      },
+      "notes": "Art. 47bis § 1 (version 1535204 from 2025-12-01) stated accurately as a derogation from DABM art. 4.3.6. Checked the archived DABM: art. 4.3.3 § 1 2° (version from 2026-04-06) now speaks of 'een milieubeoordeling of een screening' and art. 4.3.6 (version from 2026-08-20) of 'screening'; the cross-reference still matches."
+    },
+    {
+      "propositionId": "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb",
+      "inputSha256": "65141d73570c590f76c3b90a6e5b71883286ac3937faf0c72b12a03103e9180d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e1411dcfa159f0f3fa3787e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fdadd023277946bea214c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b01a9a10a624bb0e26a21a06",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and of the act that will set the commencement of the future versions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "65141d73570c590f76c3b90a6e5b71883286ac3937faf0c72b12a03103e9180d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Remediation works executed by a construction company must follow the conditions OVAM sets in the conformity certificate.",
+        "blind": true
+      },
+      "notes": "Art. 52 (version 1319824 from 2017-07-07) read in full; core action and the discretionary, cumulative-condition derogation are stated accurately. Art. 59 does apply arts. 52-53 correspondingly. No future version archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.7,
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.4,
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  },
+  "notes": "Blind initial review; archived binding texts read directly from legal-sources. No true duplicates found among other propositions."
+}
