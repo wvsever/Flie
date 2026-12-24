@@ -66,6 +66,7 @@ export const KIND_IDS = [
   'work-orders',
   'photos',
   'signatures',
+  'acceptances',
   'receipts',
   'purchases',
   'mileage',
@@ -385,6 +386,26 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     groups: ['customers'],
     when: ['choice.workerSignature', 'holds.signatures'],
     periods: [WORK_ORDERS],
+  },
+  acceptances: {
+    name: {
+      nl: 'Getekende opleveringen',
+      fr: 'Réceptions signées',
+      en: 'Signed acceptances',
+    },
+    data: {
+      nl: 'Naam en handtekening van de klant en van wie voor het bedrijf tekent',
+      fr: 'Nom et signature du client et de la personne qui signe pour l’entreprise',
+      en: 'Name and signature of the customer and of who signs for the company',
+    },
+    purpose: {
+      nl: 'De oplevering van de werken bewijzen',
+      fr: 'Prouver la réception des travaux',
+      en: 'Proving the acceptance of the works',
+    },
+    groups: ['customers', 'office'],
+    when: ['holds.acceptances'],
+    periods: [ENDED],
   },
   receipts: {
     name: { nl: 'Onkostenbonnetjes', fr: 'Notes de frais', en: 'Expense receipts' },
@@ -1257,6 +1278,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Bewaartermijn van controles op de inhoudingsplicht',
     fr: 'Conservation des contrôles de l’obligation de retenue',
     en: 'How long withholding checks are kept',
+  },
+  'choice.customerDefects': {
+    nl: 'Klanten melden zelf een gebrek',
+    fr: 'Les clients signalent eux-mêmes un défaut',
+    en: 'Customers report a defect themselves',
   },
   'choice.paymentYears': {
     nl: 'Bewaartermijn van betalingen',

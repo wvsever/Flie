@@ -136,7 +136,7 @@ describe('acceptance records', () => {
     expect((await send('POST', PATH, signed)).status).toBe(200);
     const other = {
       ...signed,
-      signatures: { ...(signed.signatures), client: { ...client, name: 'Somebody' } },
+      signatures: { ...signed.signatures, client: { ...client, name: 'Somebody' } },
     };
     expect(await reasonOf(await send('POST', PATH, other))).toEqual([
       409,

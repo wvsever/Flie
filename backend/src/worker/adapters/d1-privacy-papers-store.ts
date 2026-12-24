@@ -18,6 +18,7 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
   identifiers: ['worker_official_ids'],
   photos: ['work_order_photos', 'snag_photos', 'ground_finding_photos'],
   signatures: ['work_order_signatures'],
+  acceptances: ['acceptance_records WHERE sealed IS NOT NULL'],
   receipts: ['expense_receipts'],
   purchases: ['purchase_requests', 'purchase_orders'],
   mileage: ['vehicle_trips'],

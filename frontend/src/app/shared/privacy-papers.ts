@@ -65,6 +65,7 @@ function groupsPresent(settings: PrivacySettings): Set<Group> {
   if (
     settings['holds.customers'] === true ||
     settings['holds.signatures'] === true ||
+    settings['holds.acceptances'] === true ||
     settings['holds.invoices'] === true ||
     settings['holds.installedDevices'] === true ||
     settings['choice.installerNotices'] === true ||
@@ -217,6 +218,7 @@ const KIND_OF_HOLDS: Readonly<Record<string, KindId>> = {
   identifiers: 'identifiers',
   photos: 'photos',
   signatures: 'signatures',
+  acceptances: 'acceptances',
   receipts: 'receipts',
   purchases: 'purchases',
   mileage: 'mileage',
