@@ -1,0 +1,156 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:50:13Z",
+  "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "requestCommit": "975888cfaa7d2c4d64cd1900c97861671c32215c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6377679026,
+   "processPeakRssBytes": 823316480,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6377678775,
+   "waitedChildCpuNanoseconds": 1438890000,
+   "waitedChildPeakRssBytes": 823316480
+  },
+  "runAttempt": "1",
+  "runId": "51618355698",
+  "startedAt": "2026-12-24T15:50:05Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-88cb1338-03a7-40f2-bf57-7503930730cf",
+ "requestSha256": "5cc000a1af2abf41c926dce921578ff4c89734e7fde2b0e581357c0ea3463609",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "dc69388fcd49615c227d4fca8da244484a8cf478cfd3afd1ea9a768c6dcf50c4",
+   "digestVersion": "2",
+   "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "mainCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "propositionDigests": {
+    "lk-3228140e-b2b6-415b-91e0-36b355e56ede": "ec25b897a2a1e7f41d8e96aaedcaf3d352c048c150a51d8f8b82998341e8966f",
+    "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9": "b1e8d3663e910824ba2e1bafdb1621b2ada0b4c4d2717f0520dd2df8c2ea4e4c",
+    "lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3": "81ea57d42e50eea5955f1e92c634920b9998a85fac4d7bc981a7eca48ed7bb66"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "6e90a5f8f74ab90638123b832a3f3afc0e7c2fbcee0296b7dbc3dbe642b49e7d",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1dde4e8ceb80dc679fac784a09dd3f955e880f9f52150e619bc45983dea028d5"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "66ad0a361f81a82cc93a55f061ab9607c7a11bcbe1bbcbce776488f11576e7ee",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 66ad0a361f81; this record has b1e8d3663e91",
+      "propositionId": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b1e8d3663e910824ba2e1bafdb1621b2ada0b4c4d2717f0520dd2df8c2ea4e4c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-58061a16b7c2c842845af468",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-58061a16b7c2c842845af468",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "81ea57d42e50eea5955f1e92c634920b9998a85fac4d7bc981a7eca48ed7bb66",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-58061a16b7c2c842845af468",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-58061a16b7c2c842845af468",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ec25b897a2a1e7f41d8e96aaedcaf3d352c048c150a51d8f8b82998341e8966f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-58061a16b7c2c842845af468",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-58061a16b7c2c842845af468",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3228140e-b2b6-415b-91e0-36b355e56ede",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
