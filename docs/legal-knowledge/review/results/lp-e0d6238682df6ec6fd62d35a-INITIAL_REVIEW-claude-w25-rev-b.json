@@ -1,0 +1,1125 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e0d6238682df6ec6fd62d35a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:58:21Z",
+  "completedAt": "2026-12-24T14:04:20Z",
+  "assigned": [
+    "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+    "lk-4084abca-a8a8-4b7d-a185-d121e5313972",
+    "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+    "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+    "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+    "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+    "lk-8f427eb9-57b8-4aa5-ba15-71db5fa8c2fa",
+    "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+    "lk-afe34239-0d12-42db-ba41-5d4e4e117c63",
+    "lk-ee0fc065-f7c6-4374-b213-3473425c2152"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "inputSha256": "71df48187582989c323ced9f5c1027f4e3b9b240811d136997e87d9d2d968800",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is KNOWN 2026-08-13, the start of the archived Energy Decree definitions version, while the note and limitations themselves say that the duty's start per building type depends on the unarchived ministerial decision of art. 9.2.10/1 and that earlier versions may have applied. The value is not a start of application of the duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider recording applicationFrom as UNKNOWN (start depends on the ministerial date per building type under art. 9.2.10/1), keeping the version dates in the note.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title gives only the advertised case ('at the latest at the first advertising'); art. 9.2.8, § 1, second paragraph, 2°, sets a different moment when there is no advertising (before the private deed, or before the authentic deed). The timing claims state both cases correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Title: '... must have an EPC, available at the latest at the first advertising or, without advertising, before the private or authentic deed'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision under Energiebesluit art. 9.2.10/1 setting the start date per type of non-residential building and unit: not found in the archived consolidated ministerial decree of 28 December 2018 (flemish-energy-ministerial-decision), so the start of the duty stays unknown.",
+        "Belgian Official Gazette text of the Energiebesluit and Energy Decree versions: only the Codex Vlaanderen consolidation was read; earlier article versions are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "71df48187582989c323ced9f5c1027f4e3b9b240811d136997e87d9d2d968800",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer that transfers a Flemish non-residential building in full ownership by notarial transfer is the transferor addressed by art. 9.2.8, § 1.",
+        "blind": true
+      },
+      "notes": "Checked against Energiebesluit art. 9.2.8 (v1536418), 9.2.6, 9.2.7/1, 9.2.10, 9.2.10/0, 9.2.10/1, art. 1.1.1 (v1545945 and future v1552302: definitions unchanged) and Energy Decree art. 1.1.3 (v1547365: 92°/1/0/1, 68°/1/0); quotations, exclusions, derogations and validity periods match; no future version of 9.2.8 and not amended by the decree of 29 May 2026. No ACTIVE duplicate found. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-4084abca-a8a8-4b7d-a185-d121e5313972",
+      "inputSha256": "82f0e0c6f4eea803b1c4953355cc0ba96e16c7e28200bd66c439f8b3096b5c2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The second timing entry states the separate minimum-label duty of art. 9.2.7/3 from 1 January 2030 (held in lk-afe34239-0d12-42db-ba41-5d4e4e117c63). It is not timing of the art. 9.2.7/1 option and repeats another record's rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e19"],
+          "proposedCorrection": "Move the 2030 minimum-label sentence to limitations as a cross-reference to lk-afe34239-0d12-42db-ba41-5d4e4e117c63.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6158115506872f339a218dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a810d94968fa91705c0b9f7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2510fdc77964fbbcd8a144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "71df48187582989c323ced9f5c1027f4e3b9b240811d136997e87d9d2d968800"
+      },
+      "unreadSources": [
+        "Annexes to the ministerial decree of 28 December 2018 (calculation methods, certificate models): linked annex files not acquired."
+      ],
+      "attestation": {
+        "propositionSha256": "82f0e0c6f4eea803b1c4953355cc0ba96e16c7e28200bd66c439f8b3096b5c2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or holds a real right in a small non-residential unit in Flanders (for example an office) may use this certificate type.",
+        "blind": true
+      },
+      "notes": "Checked against Energiebesluit art. 9.2.7/1 (v1536416, all paragraphs), 9.2.6, 9.2.7/3, 9.2.7/4, art. 1.1.1 definitions 35°/2, 60°/1, 72°/0/1 (unchanged in v1552302), Energy Decree art. 1.1.3, 30°/1, and ministerial decree art. 74/1, § 2. Claims match; the open reading on 72°/0/1 is correctly kept open. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+      "inputSha256": "cadd5b918a9528c87223481ac65ebad7cbffb81deb5aa8fc50e411df6e9724fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is KNOWN 2026-08-13, the start of the archived Energy Decree definitions version, while the note and limitations themselves say that the duty's start per building type depends on the unarchived ministerial decision of art. 9.2.10/1 and that earlier versions may have applied. The value is not a start of application of the duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider recording applicationFrom as UNKNOWN (start depends on the ministerial date per building type under art. 9.2.10/1), keeping the version dates in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "71df48187582989c323ced9f5c1027f4e3b9b240811d136997e87d9d2d968800"
+      },
+      "unreadSources": [
+        "Ministerial decision under Energiebesluit art. 9.2.10/1 setting the start date per type of non-residential building and unit: not found in the archived consolidated ministerial decree of 28 December 2018 (flemish-energy-ministerial-decision), so the start of the duty stays unknown.",
+        "Belgian Official Gazette text of the Energiebesluit and Energy Decree versions: only the Codex Vlaanderen consolidation was read; earlier article versions are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "cadd5b918a9528c87223481ac65ebad7cbffb81deb5aa8fc50e411df6e9724fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer that transfers a Flemish non-residential building in full ownership is the transferor who must show the EPC on request.",
+        "blind": true
+      },
+      "notes": "First sentence of art. 9.2.8, § 1, third paragraph, verified verbatim; atomic successor of the split record; exceptions and the open effect of art. 9.2.10/0 on the third paragraph correctly stated; art. 9.2.5/3 duty correctly kept separate. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+      "inputSha256": "4fece37eeb53d4d03a814cd0762988decd8a7312f70e6d3dc9a9825eb07cfb90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-609e4169c01eeba81c9fb795",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577e1d4283865f6b31f4876b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a102b19557759d714702e491",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6644f6b45226971b393eb41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-020248adadf2388664566010",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-624b68c3e54b32e74c07441f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Codex/Official Gazette text of the Flemish Government decree of 11 December 2026 mentioned in applicationUntil: not archived (context only)."
+      ],
+      "attestation": {
+        "propositionSha256": "4fece37eeb53d4d03a814cd0762988decd8a7312f70e6d3dc9a9825eb07cfb90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company owns or manages an apartment or multifunctional building in Flanders with a shared heating, cooling or hot-water installation and carries out the cost allocation.",
+        "blind": true
+      },
+      "notes": "Art. 3/1.5.1, §§ 1 and 3 (v1407443, no end or future version), verified verbatim; the three-step metering order and the § 1 scope are correct; the actor is correctly marked as not named; art. 3/1.4.1 (v1512708) quoted only as context. The mention of an unarchived decree of 11 December 2026 is labelled unverified and concerns only context. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+      "inputSha256": "52499f11e1ed7e4fbc31344f846c96641315c9b00878734cc7735285cfaac1ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6c9cafc75113798a9697da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending act that inserts the 2027 wording of art. 6.2.3/1: not archived; transitional rules unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "52499f11e1ed7e4fbc31344f846c96641315c9b00878734cc7735285cfaac1ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An allocation rule for holders of CHP certificates for qualitative CHP installations of at least 500 kW; not a duty of ordinary construction activity.",
+        "blind": true
+      },
+      "notes": "Art. 6.2.3/1 v1414450 (2021-01-01 to 2026-12-31), first, third and fourth paragraphs, and art. 6.2.3, first paragraph, verified verbatim; future v1551288 (from 2027-01-01: a quarter of an hour, 400/200 kW) read and correctly placed out of this record; the 500 kW boundary reading is right. lk-46bd2fb9 is SPLIT and lk-67681ac8 and lk-bff377a4 hold other wordings or duties, so no duplicate. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+      "inputSha256": "357f37e78d276a39a8aa5edd5ea9862422873b633e2fa1a23284aca3540e99be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The archived version 1454275 applies, per the publisher comment, only to files submitted from 1 January 2023; under it the 2013 trigger of § 2 has no practical effect. The 2013/2014 cohorts it describes were governed by earlier versions that are not archived. The record says this in legalValidity and limitations, but the timing claim reads as if the archived text governed those cohorts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to the timing entry that the archived version governs files from 1 January 2023 only and that the text of the versions applicable to 2013–2022 files is unknown.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 9.1.12/3 names no actor: § 2 concerns office and school buildings 'van publieke organisaties' and § 1 is impersonal ('halen minimaal'). 'Public organisation constructing' is an inference; the title also names no article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'Not named; the requirement attaches to new office and school buildings of public organisations (the EPB declarant bears it under the EPB rules, not read here)'. Title: add 'Energiebesluit art. 9.1.12/3, § 2'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-423535d35efda6188f7b01cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69297d33c7b22397b5547641",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energiebesluit art. 9.1.12/3 before 1 January 2023 (applicable to 2013–2022 files): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "357f37e78d276a39a8aa5edd5ea9862422873b633e2fa1a23284aca3540e99be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A historical requirement for buildings of public organisations; a contractor is not the addressee and the rule decides no current compliance.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.12/3 v1454275 read in full including the publisher comment; § 2 and the § 1 office/school sentence verified verbatim. No duplicate: lk-423535d3 holds the § 1 requirement. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-8f427eb9-57b8-4aa5-ba15-71db5fa8c2fa",
+      "inputSha256": "76ca4e2b5c5eb93371b3c7daba01f2f634e6ad625ea38a557a177fa9431eef16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8ba08e59d2efc77a0b27b9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bb1ee39739d8713b1f0210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964ecd31950fe025a6d8b53e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96015cebe287db853db2588",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "76ca4e2b5c5eb93371b3c7daba01f2f634e6ad625ea38a557a177fa9431eef16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addressed to the electricity or gas network operator, not to a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 3.1.61, § 3, first and second paragraphs (v1377049, no future version, not amended by the decree of 29 May 2026) verified verbatim; linking exception correctly limited to linking; Energy Decree art. 4.1.22/5 (v1507360) list correctly summarised as context. The third paragraph duty is in lk-af13785c, so no duplicate. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+      "inputSha256": "34b380592426886290f2ab97c820b6d2bed44f2232083e7d08a74dbe0f1b30db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is KNOWN 2026-08-13, the start of the archived Energy Decree definitions version, while the note and limitations themselves say that the duty's start per building type depends on the unarchived ministerial decision of art. 9.2.10/1 and that earlier versions may have applied. The value is not a start of application of the duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider recording applicationFrom as UNKNOWN (start depends on the ministerial date per building type under art. 9.2.10/1), keeping the version dates in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "71df48187582989c323ced9f5c1027f4e3b9b240811d136997e87d9d2d968800"
+      },
+      "unreadSources": [
+        "Ministerial decision under Energiebesluit art. 9.2.10/1 setting the start date per type of non-residential building and unit: not found in the archived consolidated ministerial decree of 28 December 2018 (flemish-energy-ministerial-decision), so the start of the duty stays unknown.",
+        "Belgian Official Gazette text of the Energiebesluit and Energy Decree versions: only the Codex Vlaanderen consolidation was read; earlier article versions are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "34b380592426886290f2ab97c820b6d2bed44f2232083e7d08a74dbe0f1b30db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer that draws up a private deed for the transfer in full ownership of a Flemish non-residential building is addressed by art. 9.2.8, § 2.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.8, § 2, verified verbatim; the actor ('iedereen die ... opmaakt') and the conditional 'in voorkomend geval' are correctly stated; § 3 and 9.2.8/1 kept separate. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-afe34239-0d12-42db-ba41-5d4e4e117c63",
+      "inputSha256": "161991a382d438a971eb115a77401642a261d64e9c659e46a33bbe93ad12fbde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "161991a382d438a971eb115a77401642a261d64e9c659e46a33bbe93ad12fbde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns, or holds a long lease or building right on, a small non-residential unit in Flanders (for example its office) must meet the label duty from 2030.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.7/3 v1508363 read in full (no future version, not amended by the decree of 29 May 2026); actor, label table D/C/C and E/D/C for 2030/2035/2040, the art. 9.2.6/3 opt-in, the demolition exemption and the arts. 9.2.7/0 and 9.2.7/4 routes match the text; open point on 72°/0/1 correctly kept. Demolition detail is held in lk-c8fc7cc6, cross-referenced, not duplicated. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    },
+    {
+      "propositionId": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+      "inputSha256": "7833fe11139d9209b9b2f2fa902924c6be5c16dbfee4c8e751f3f06ad8530312",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is KNOWN 2026-08-13, the start of the archived Energy Decree definitions version, while the note and limitations themselves say that the duty's start per building type depends on the unarchived ministerial decision of art. 9.2.10/1 and that earlier versions may have applied. The value is not a start of application of the duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider recording applicationFrom as UNKNOWN (start depends on the ministerial date per building type under art. 9.2.10/1), keeping the version dates in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "71df48187582989c323ced9f5c1027f4e3b9b240811d136997e87d9d2d968800"
+      },
+      "unreadSources": [
+        "Ministerial decision under Energiebesluit art. 9.2.10/1 setting the start date per type of non-residential building and unit: not found in the archived consolidated ministerial decree of 28 December 2018 (flemish-energy-ministerial-decision), so the start of the duty stays unknown.",
+        "Belgian Official Gazette text of the Energiebesluit and Energy Decree versions: only the Codex Vlaanderen consolidation was read; earlier article versions are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "7833fe11139d9209b9b2f2fa902924c6be5c16dbfee4c8e751f3f06ad8530312",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer that owns or holds a real right in a Flemish non-residential building transferred by notarial deed must hand over the EPC.",
+        "blind": true
+      },
+      "notes": "Second sentence of art. 9.2.8, § 1, third paragraph, verified verbatim; actor (owner or holder of a real right) correctly differs from the first sentence's transferor; exceptions as in the target record. Blind: no review results or second opinions read; the record's own limitations mention earlier reviews of predecessor digests, which were seen only as part of the digest-bearing text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Blind initial review of the prepared bundle fr-9a820786-fe9a-41ae-8d0c-d62d47fe34eb, verified against the archived Codex Vlaanderen JSON of the Energiebesluit and Energy Decree (unchanged on origin/main 9028dab9) and the archived ministerial decree. All ten records PASS; only MINOR findings."
+}
