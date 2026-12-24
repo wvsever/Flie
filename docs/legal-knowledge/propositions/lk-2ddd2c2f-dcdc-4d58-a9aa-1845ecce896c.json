@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2ddd2c2f-dcdc-4d58-a9aa-1845ecce896c",
   "kind": "financial",
   "title": "Public works, delay penalties (royal decree of 14 January 2013, art. 86, with the Report to the King): unless the execution period was an award criterion (then the contract documents set the method), penalties are R = 0.45 x (M x n squared) / N squared, with M the original contract amount, N the working days fixed for execution and n the days of delay; if M is at most EUR 75,000 and N at most 150 days the denominator becomes 150 x N; a period not in working days is converted by multiplying by 0.7; total penalties are capped at five percent of M (up to ten percent if the period was an award criterion) and penalties totalling under EUR 75 per contract are not charged",
@@ -158,6 +158,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Dit percentage wordt vastgesteld in verhouding tot de relatieve belangrijkheid van het gunningscriterium betreffende de uitvoeringstermijn."
+    },
+    {
+      "id": "e16",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-253c21c86a32dee3d737559c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 juli 2013"
     }
   ],
   "actor": {
@@ -211,14 +221,18 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "9487686f19828ed3daf3ef96ec27348b075f9bffa0d125ecc174230da797def6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 86 and the Report to the King on it were read in full with arts. 5, 6 and 9 of the decree; the formula, the small-contract denominator, the conversion, the caps and the EUR 75 floor are each quoted. It applies to a construction company carrying out public works; the squares are read from 'n2' and 'N2' as the limitation says."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2013-07-01",
+      "evidenceIds": ["e16"],
+      "note": "Start date that the text itself sets, or that Justel shows for it; the archived copy shows no later amendment for the quoted parts of Art. 86."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
