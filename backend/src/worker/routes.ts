@@ -344,6 +344,7 @@ export type RouteId =
   | 'me.day'
   | 'siteLabels.list'
   | 'me.time'
+  | 'me.catchUpRest'
   | 'me.timeEvents.create'
   | 'me.timeEvent.linkSite'
   | 'timesheets.list'
@@ -1551,6 +1552,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
+  { path: '/me/catch-up-rest', methods: { GET: 'me.catchUpRest' } },
   { path: '/me/time-events', methods: { POST: 'me.timeEvents.create' } },
   { path: '/me/time-events/:id/site', methods: { POST: 'me.timeEvent.linkSite' } },
   { path: '/timesheets', methods: { GET: 'timesheets.list' } },
