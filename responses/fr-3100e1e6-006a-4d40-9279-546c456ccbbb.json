@@ -1,0 +1,62 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T09:49:01Z",
+  "executorCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "requestCommit": "2d2e388aa3f7261e7d48fc88f42edb59825adec7",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5411418,
+   "processPeakRssBytes": 39923712,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5411557,
+   "waitedChildCpuNanoseconds": 2155519000,
+   "waitedChildPeakRssBytes": 113348608
+  },
+  "runAttempt": "1",
+  "runId": "51558956930",
+  "startedAt": "2026-12-24T09:48:58Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2484,
+   "path": "responses/fr-3100e1e6-006a-4d40-9279-546c456ccbbb/review-bundle-index.json",
+   "sha256": "9a5422308825f8e7813f2ce73e11bc091efc2f464f965310be4de23725e708eb"
+  },
+  {
+   "bytes": 21597,
+   "path": "responses/fr-3100e1e6-006a-4d40-9279-546c456ccbbb/review-bundle.md",
+   "sha256": "9b39ac51ef59618ebfa433127ae232bd86a01c0ea82a67532d8f6171bece0225"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-3100e1e6-006a-4d40-9279-546c456ccbbb",
+ "requestSha256": "6df0376790be4a69cd06ee86ed3a7442e41bdc8c2f16f6e1cfe45e0fceacb7fe",
+ "result": {
+  "blind": false,
+  "checks": null,
+  "knownReviewExposure": [
+   "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+   "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+   "lk-de944847-848f-4f34-9630-0632961e3cc5"
+  ],
+  "members": [
+   {
+    "digest": "924891ac8bf304d4857c2fa76092daa5729467b518388931fb4cc73174a3e557",
+    "id": "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea"
+   },
+   {
+    "digest": "061a918c7ff862af686984b60be22dabbb121802a35bccc87ebfb9e1c2089f7a",
+    "id": "lk-d79877b2-90cf-4e27-a8bc-b3272a854925"
+   },
+   {
+    "digest": "22dde9285859d8a163349394ae3c1664096f3309c267911fc51d5bcbb13fcba0",
+    "id": "lk-de944847-848f-4f34-9630-0632961e3cc5"
+   }
+  ],
+  "note": "review and secondOpinions are hidden; digest-bearing text remains intact. No detected exposure does not prove blindness; attest truthfully."
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-b26-im6",
+ "status": "OK"
+}
