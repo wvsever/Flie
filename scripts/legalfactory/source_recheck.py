@@ -43,7 +43,9 @@ def validate_links(a, result, item, indexed, passages, raw):
             raise ValueError("source recheck cannot clear conflicts or human escalation")
         if missing_labels(item, a) or item["disposition"] not in ("PASS", "CORRECT", "SPLIT", "MERGE", "SUPERSEDE"):
             raise ValueError("source recheck must explicitly complete the source review")
-        if set(link["reviewedBlockers"]) != missing_labels(previous):
+        # Labels named only in the earlier assessment sidecar may be added. Remediation
+        # planning clears that review only once every sidecar label is listed here too.
+        if not missing_labels(previous) <= set(link["reviewedBlockers"]):
             raise ValueError("source recheck must account for every previous source blocker")
         read = {p["passageId"] for p in item["passages"] if p["outcome"] != "BLOCKED"}
         snapshot = {s["sourceId"]: s["sourceSha256"] for s in result["sourceSnapshot"]}
