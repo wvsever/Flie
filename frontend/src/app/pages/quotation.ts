@@ -872,7 +872,7 @@ export class QuotationPage implements OnInit {
     } catch (error: unknown) {
       this.fail(error);
     }
-    // Still busy while it loads: the next step needs the version just stored, not the one before.
+    // The buttons wait for the new version number; the old one would be refused as stale.
     await this.load();
     this.busy.set(false);
     restore();
