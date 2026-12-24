@@ -712,6 +712,8 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+    outputs:
+      bulk_more: ${{ steps.bulk_plan.outputs.bulk_more }}
     steps:
       - name: Check out main, not the request branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -721,6 +723,7 @@ jobs:
           sparse-checkout: scripts # defer full corpus until preflight confirms work
 
       - name: Admit one durable bulk review publication
+        id: bulk_plan
         if: >-
           vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false' &&
           github.ref == 'refs/heads/main' &&
@@ -819,6 +822,49 @@ jobs:
             .cache/legal-context
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
+
+  continue-bulk:
+    name: Continue bulk publication while reviews wait
+    # One run admits one batch. Without a follow-up the remaining accepted reviews waited for the next submission or
+    # the schedule, which GitHub can delay for hours. A bulk run continues only after it made progress. A publication
+    # run checks the target too, because it can replace a pending bulk run in the publication concurrency group.
+    needs: publish
+    if: >-
+      always() && !cancelled() && needs.publish.result == 'success' &&
+      github.ref == 'refs/heads/main' && vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false' &&
+      (needs.publish.outputs.bulk_more == '1' ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'publication'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true # accepted results are durable; schedule remains the fallback
+    concurrency:
+      group: legal-factory-bulk-wake
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Check out trusted wake-up code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+          sparse-checkout: scripts
+      - name: Check durable bulk review target
+        id: bulk_hint
+        if: needs.publish.outputs.bulk_more != '1'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          FLIE_FACTORY_BULK_TARGET_PROPOSITIONS: ${{ vars.FLIE_FACTORY_BULK_TARGET_PROPOSITIONS }}
+          FLIE_FACTORY_BULK_MAX_PROPOSITIONS: ${{ vars.FLIE_FACTORY_BULK_MAX_PROPOSITIONS }}
+          FLIE_FACTORY_BULK_MAX_AGE_SECONDS: ${{ vars.FLIE_FACTORY_BULK_MAX_AGE_SECONDS }}
+        run: python3 scripts/legal-factory-bulk-wake.py hint
+      - name: Dispatch the next bulk publication
+        if: needs.publish.outputs.bulk_more == '1' || (steps.bulk_hint.outcome == 'success' && steps.bulk_hint.outputs.ready == '1')
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/legal-factory-bulk-wake.py dispatch
 
   recover-publication-prs:
     name: Recover stranded prepared publication PRs
