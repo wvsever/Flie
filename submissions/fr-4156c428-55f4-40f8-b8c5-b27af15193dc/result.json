@@ -1,0 +1,1461 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-589205c8f0b4195eebecb16c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "d6d34197d2808d3d259fde7584c1807937dc0ed3",
+  "startedAt": "2026-12-24T10:27:49Z",
+  "completedAt": "2026-12-24T10:31:36Z",
+  "assigned": [
+    "lk-7b74b769-6d8f-4b83-95ba-0341dd17c20b",
+    "lk-7ded26e6-1205-440e-9693-78943f3b85bb",
+    "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+    "lk-8244915a-0973-4c95-b75b-19714b0b9aae",
+    "lk-82c31c7a-ad79-4481-bfc1-944cba797ec0",
+    "lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87",
+    "lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c",
+    "lk-84261dc1-fba2-4eb2-9771-cb275b282465",
+    "lk-84e7fdf5-106a-4748-bd99-bf0ac6cd268d",
+    "lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef",
+    "lk-8565c57f-9326-4f4d-88d4-426bc800196e",
+    "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7",
+    "lk-93d0ec9f-e042-44c8-8b2f-f861305f3c77",
+    "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e",
+    "lk-9c90e34e-76a2-4cab-befa-2a3105314825",
+    "lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93",
+    "lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a",
+    "lk-a44c9f56-23d1-49db-9c16-66afce5abe3a",
+    "lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba",
+    "lk-a5f51886-3a23-4f97-8aa5-82601328c5f8",
+    "lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da",
+    "lk-a78fcaf9-ea7f-4e5d-9824-0bca1246ff41",
+    "lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4",
+    "lk-ad103d66-5e0a-4c98-8d81-5466b31836f5",
+    "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7b74b769-6d8f-4b83-95ba-0341dd17c20b",
+      "inputSha256": "3aebab4839f05ef878800568156c86b886aa0b1bfda1db59d23ee089cfd245e3",
+      "outputSha256": "20f891a924494cbb6561994321fbc5748cd15ef8f1fccd9eb6e2f2fb88910a38",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start date is later than necessary for the stated rule. The Flemish government decree of 6 September 2024 (in force 1 January 2025) replaced only § 1 of arts. 5.17.4.2.2 and 5.17.4.3.5; the quoted § 2 has the same wording in the decree of 16 May 2014, in force from 1 June 2015. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolutionNote": "Start set to 1 June 2015, proved by the decree of 16 May 2014, which has the same § 2 in both articles. The note says that the 2025 versions only replaced § 1 and names the rules for existing storage.",
+          "resolutionEvidence": [
+            "p-34c43b57ae46c4c0caa471a7",
+            "p-58ad85b3ac3610b519ef8cfa",
+            "p-2a14804b3619a73ff3d62660",
+            "p-d01a909bb3d0d15b0cda6cb9",
+            "p-09fd58a5802b03bb7786899f",
+            "p-8fcb5461c60195d54e4513d3",
+            "p-5eff89dbc8ef7b062ace512d",
+            "p-893ab63fd4143c759914c6dc",
+            "p-80a4ef91bec1c10aedb66767",
+            "p-9f4f9d1c26069a75f657aa5c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34c43b57ae46c4c0caa471a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58ad85b3ac3610b519ef8cfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a14804b3619a73ff3d62660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d01a909bb3d0d15b0cda6cb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09fd58a5802b03bb7786899f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fcb5461c60195d54e4513d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eff89dbc8ef7b062ace512d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7ded26e6-1205-440e-9693-78943f3b85bb",
+      "inputSha256": "4bc963b57ceb902ccf906ed08528c4a9a05e3b721d1386465aa54333112e1569",
+      "outputSha256": "5ccd2409c7aef2d4710a6564c591671e5e77213baf60e5169e6f58a77ce0fa88",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is the start of the quoted version and is right for new stores. Neither the note nor the limitations mention the deferred application for existing stores: arts. 3.2.3.1 and 3.2.3.3 of VLAREM II (passage p-893ab63fd4143c759914c6dc) apply stricter rules adapting to the CLP Regulation to storage that existed on 1 June 2015 only from 1 June 2016, unless the provision itself departs from that. Those dates are past, so the duty today is not misstated. Whether this rule was stricter than the earlier conditions of a given store was not determined.",
+          "resolutionNote": "Date kept. The note now gives 1 June 2016 for existing storage and quotes art. 3.2.3.3.",
+          "resolutionEvidence": [
+            "p-bed215324516fc36b4f4ceb3",
+            "p-aacda7fe0e35fb1c8d864038",
+            "p-34afae6c34865232b4f3d09c",
+            "p-893ab63fd4143c759914c6dc",
+            "p-9c53f5c95fcfaf584dbafa82"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+      "inputSha256": "6ac89ac15328769d1d0eb0896ef3b88944f1490c321f8f245df6ab6cdef99939",
+      "outputSha256": "87dbe28b9c63242a2391ea2dc60e8c8c795cf71b55ef6b4807d8e4c649b8778f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start date is too early for part of the installations covered. Art. 3.2.3.3 lists art. 5.17.3.3.3 among the rules that apply to existing storage only from 1 June 2018, where the running conditions were less strict. Existing storage is storage permitted, notified or present on 1 June 2015 (art. 3.2.3.1). The record gives 23 February 2017 for every fixed tank and does not mention this split entry into force, nor that stricter or derogating permit conditions continue (arts. 3.2.3.2 and 3.2.3.4).",
+          "resolutionNote": "Both dates are now stated: 23 February 2017 for new stores and 1 June 2018 for existing storage with less strict conditions (timing and date note, with arts. 3.2.3.1 and 3.2.3.3 quoted). An exception states that stricter conditions and derogations stay in force (arts. 3.2.3.2 and 3.2.3.4). The date field keeps 23 February 2017, because it holds one date and that is the start of the quoted version.",
+          "resolutionEvidence": [
+            "p-40254d6378318b79cb429433",
+            "p-4ec796e74e46ce39361fe3e8",
+            "p-59aa0bc3814fc6be0d9a62a8",
+            "p-8650d85109c6ddb841583765",
+            "p-9c53f5c95fcfaf584dbafa82",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not state that storage existing on 1 June 2015 under less strict conditions had until 1 June 2018 (art. 3.2.3.3), nor the exceptions of arts. 3.2.3.2 and 3.2.3.4.",
+          "resolutionNote": "The later start for existing storage is stated in the timing and the exceptions of arts. 3.2.3.2 and 3.2.3.4 are added, each with a quotation.",
+          "resolutionEvidence": [
+            "p-40254d6378318b79cb429433",
+            "p-4ec796e74e46ce39361fe3e8",
+            "p-59aa0bc3814fc6be0d9a62a8",
+            "p-8650d85109c6ddb841583765",
+            "p-9c53f5c95fcfaf584dbafa82",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec796e74e46ce39361fe3e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59aa0bc3814fc6be0d9a62a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8650d85109c6ddb841583765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8244915a-0973-4c95-b75b-19714b0b9aae",
+      "inputSha256": "358e7c721a403490fd41cf5736c8973361bf45a7ee7048b879c03620bc1476b2",
+      "outputSha256": "b54854d58e480392b02e70cdeffca4cebab4c23c5392ec05b19d83a39281dd5e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is the start of the quoted version and is right for new stores. Neither the note nor the limitations mention the deferred application for existing stores: arts. 3.2.3.1 and 3.2.3.3 of VLAREM II (passage p-893ab63fd4143c759914c6dc) apply stricter rules adapting to the CLP Regulation to storage that existed on 1 June 2015 only from 1 June 2018 for art. 5.17.4.1.7 § 1 (named in the article) and 1 June 2016 for the rest, unless the provision itself departs from that. Those dates are past, so the duty today is not misstated. Whether this rule was stricter than the earlier conditions of a given store was not determined.",
+          "resolutionNote": "Date kept. The note now gives 1 June 2018 (§ 1) and 1 June 2016 (the rest) for existing storage and quotes art. 3.2.3.3.",
+          "resolutionEvidence": [
+            "p-750236ff5f2b8dee08f70630",
+            "p-17ad8f1c1312123afe34ba72",
+            "p-893ab63fd4143c759914c6dc",
+            "p-9c53f5c95fcfaf584dbafa82"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-750236ff5f2b8dee08f70630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17ad8f1c1312123afe34ba72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-82c31c7a-ad79-4481-bfc1-944cba797ec0",
+      "inputSha256": "8f61526eba91cc434dbcf8890439e9e9efb9c0074b6bdee711e9e5fa0c4c891d",
+      "outputSha256": "a3391919590db2af26a50548b93ec632cd07bc0bb1d08bc8c211bc90adc7e77e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2, in § 3, 4° ('voertuigen' became 'motorvoertuigen'), which this record does not state. The quoted wording has applied unchanged since 1 June 2015 (decree of 16 May 2014, which replaced section 5.17.3 from that date). The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start set to 1 June 2015, proved by the decree of 16 May 2014, which has the quoted text. The later version start stays in the note, with the later date for existing storage.",
+          "resolutionEvidence": [
+            "p-a9a175ff1f42b562d0801121",
+            "p-45e2fe72ece4511d2dad4896",
+            "p-bcd0a58f981c3076044fcd07",
+            "p-44f7b0b850bf80cba58b0d57",
+            "p-52c1f0d87a850dffd41d6220",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9a175ff1f42b562d0801121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f7b0b850bf80cba58b0d57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52c1f0d87a850dffd41d6220",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87",
+      "inputSha256": "decd809dacade8509d39ed8fa5fcd9fe647ec17d3a38ed99b6f8a88288787c81",
+      "outputSha256": "4d966e298daab6406ebae3786a25fa08885d5075eb0258fdbe4e0c85a5eed421",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start 5 September 2016 is the version start of the cited transitional art. 3.2.3.3, not of the rule stated. The articles of subsection 5.17.3.2 that the record states have applied since 1 June 2015 in the quoted wording, and the decree of 18 March 2016 only corrected article references in art. 3.2.3.3, none of which the record states. The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start set to 1 June 2015, proved by the article heading and by the decree of 16 May 2014. The note now says that 5 September 2016 is only the version start of art. 3.2.3.3 and names the later date for existing storage.",
+          "resolutionEvidence": [
+            "p-893ab63fd4143c759914c6dc",
+            "p-33beaf826a54583fdf10ff9f",
+            "p-43d3c03c2e9667feaa40563a",
+            "p-45e2fe72ece4511d2dad4896",
+            "p-f306875d92221782b826f12f",
+            "p-bcd0a58f981c3076044fcd07"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33beaf826a54583fdf10ff9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c",
+      "inputSha256": "2d0367a3b438bf6428af4a35f079295736bd94a172dd7b150d20fd709e3ccef6",
+      "outputSha256": "aa365fd48f5fbcf46747b06d569dff98d0cfa88fd9ade534e8284a5c50b077ef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The version from 8 April 2025 comes from the decree of 21 June 2024, whose art. 47 replaces only § 5 (dewatering water) of art. 6.2.2.1.2. The record states §§ 3 and 4, which that decree did not change, so the date is later than necessary. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolutionNote": "Start set to 1 October 2019, the last change to the wording of § 3 (decree of 3 May 2019, art. 182). The note says that the version from 8 April 2025 only replaced § 5.",
+          "resolutionEvidence": [
+            "p-fe5f12546ef3572901e53383",
+            "p-09787f3f20b4f9d28d51b5c5",
+            "p-27ddae99831f2ceaf0d166c7",
+            "p-7a7c87876183d2c8dbb13b10",
+            "p-0927fee846853838b956c29c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe5f12546ef3572901e53383",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09787f3f20b4f9d28d51b5c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ddae99831f2ceaf0d166c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a7c87876183d2c8dbb13b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0927fee846853838b956c29c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-84261dc1-fba2-4eb2-9771-cb275b282465",
+      "inputSha256": "4edfe7cc6fff43b3dd5ec2b146c4785e4d7d49fd7b1fe61c8bfd560f2f002562",
+      "outputSha256": "25cec88cd9f00a47912ec686712ba5de38c9480c4da541f75df78816634b23b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolutionNote": "Start set to 12 December 2022, the start of the quoted version of art. 5.12.0.2.",
+          "resolutionEvidence": [
+            "p-9736552cc34ff0af1e12946b",
+            "p-329b06dbff83aec5966ce0bf",
+            "p-45df23815e2ad8b4fc5a0050",
+            "p-5ed3eab1f78a6f9d3d9c4be5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolutionNote": "The wrong label \"Art. 5.59.1.2\" is removed. The note now names annex 1, rubric 12.2, and its version date.",
+          "resolutionEvidence": [
+            "p-9736552cc34ff0af1e12946b",
+            "p-329b06dbff83aec5966ce0bf",
+            "p-45df23815e2ad8b4fc5a0050",
+            "p-5ed3eab1f78a6f9d3d9c4be5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed3eab1f78a6f9d3d9c4be5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-84e7fdf5-106a-4748-bd99-bf0ac6cd268d",
+      "inputSha256": "9ed46b53851598a88c1f3b7348d0c4db5281e90dd5bbeaa12f6b73576001358e",
+      "outputSha256": "2d001471f6cf258b435e62d5a5aa681accf6100514b7c6f0a73fb4574a65b41f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The value 2026-12-12 comes only from the new version of the definitions article 1.1.2. The definitions quoted from it are word for word the same in the version of 11 December 2026 and in the older copy. The article that states the rule applies in this wording since 1 June 2015 and the latest quoted wording that really changed (rubric 6.4, 3° with code M2) since 3 November 2026. The date is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start set to 1 June 2015, proved by the article heading and by the decree of 16 May 2014, which has the same article, rubric 6.4 and definition. The note says which quoted texts are later versions.",
+          "resolutionEvidence": [
+            "p-baa7246814e9a438595fa3b9",
+            "p-4a2fc2b0a87252a938eb9ad4",
+            "p-893ab63fd4143c759914c6dc",
+            "p-090402b9f017dd6a114719f9",
+            "p-981413ab8d99dbfcf43acfdd",
+            "p-dfcae8c1ac2cec15bba1487f",
+            "p-7cb7485f37cde7f4bcd2e88d",
+            "p-77f544353ce16e665b9a8413",
+            "p-27cbe38b26c94a6b48b436d4",
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-e1961126c2102ffaadb4764c",
+            "p-0ff62a3fd331e5eebcc43b26"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 5.6.1.3.18 § 1 switches off the \"afstands- en verbodsregels\" of this section for above-ground tanks first classified in rubric 6.4 from 1 June 2015. Whether that reaches this ban as well as the siting bans is not clear from the text; the record does not mention the question.",
+          "resolutionNote": "The open question is now stated and quoted in the note on the start date, because these rules decide from when and for which tanks the prohibitions count: arts. 5.6.1.2.11 § 2, 5.6.1.2.12 § 1, 5.6.1.3.17 § 2 and 5.6.1.3.18 § 1. No exception was added, because the text does not settle it.",
+          "resolutionEvidence": [
+            "p-baa7246814e9a438595fa3b9",
+            "p-4a2fc2b0a87252a938eb9ad4",
+            "p-893ab63fd4143c759914c6dc",
+            "p-090402b9f017dd6a114719f9",
+            "p-981413ab8d99dbfcf43acfdd",
+            "p-dfcae8c1ac2cec15bba1487f",
+            "p-7cb7485f37cde7f4bcd2e88d",
+            "p-77f544353ce16e665b9a8413",
+            "p-27cbe38b26c94a6b48b436d4",
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-e1961126c2102ffaadb4764c",
+            "p-0ff62a3fd331e5eebcc43b26"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090402b9f017dd6a114719f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981413ab8d99dbfcf43acfdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcae8c1ac2cec15bba1487f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cb7485f37cde7f4bcd2e88d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77f544353ce16e665b9a8413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef",
+      "inputSha256": "6aed63000d2de7aa516da20ca9bb5bd33561e5e14532133c80b4a494697564ce",
+      "outputSha256": "1cb98092104c5b993742cf83397317ea880d729cf9f2ba7752d9a9d6f8e314f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start 5 September 2016 is the version start of the cited transitional art. 3.2.3.3, not of the rule stated. The articles of subsection 5.17.3.2 that the record states have applied since 1 June 2015 in the quoted wording, and the decree of 18 March 2016 only corrected article references in art. 3.2.3.3, none of which the record states. The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start changed to 1 June 2015, with quotations from art. 265 of the archived decree of 16 May 2014; the later version start and the 1 June 2016 date for existing storage are explained in the note.",
+          "resolutionEvidence": [
+            "p-bcd0a58f981c3076044fcd07",
+            "p-3235275467318216f19ce605",
+            "p-63e9ded48bb5ed58be664f11",
+            "p-e8b10f70df0296d769602bb3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3235275467318216f19ce605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e9ded48bb5ed58be664f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8565c57f-9326-4f4d-88d4-426bc800196e",
+      "inputSha256": "8325f8c42f7d01d1b53b957f24de7f22a50a87bf505b203b7d0786309b8ab399",
+      "outputSha256": "a3462b38940a456d2f9dab42c4706b5c4152597f9e1ea03ff415d1a9576c7c9e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2, in § 3, 4° ('voertuigen' became 'motorvoertuigen'), which this record does not state. The quoted wording has applied unchanged since 1 June 2015 (decree of 16 May 2014, which replaced section 5.17.3 from that date). The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start changed to 1 June 2015, with quotations from art. 265 of the archived decree of 16 May 2014; the later version start and the 1 June 2016 date for existing storage are explained in the note.",
+          "resolutionEvidence": [
+            "p-893ab63fd4143c759914c6dc",
+            "p-bcd0a58f981c3076044fcd07",
+            "p-44f7b0b850bf80cba58b0d57",
+            "p-19cbd197da6c0bf9f6e54565"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f7b0b850bf80cba58b0d57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19cbd197da6c0bf9f6e54565",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7",
+      "inputSha256": "0ea0a11b4833a5e0853b9e419a72d76df5075c781a335ba237a47271419ced49",
+      "outputSha256": "33ebcae9783784c5ece72d709b93b62f5e4094033121900b4a2d6f4638e23c36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note names Art. 5.60.4 as a quoted article. The quoted text is annex 5.17.6; Art. 5.60.4 is only the mechanical label of the passage before the annex heading and is not a source of this wording. The annex heading shows the date the calculation should rest on; the resulting date is not affected by this.",
+          "resolutionNote": "The note and evidence e13 now use the heading of annex 5.17.6 instead of art. 5.60.4. Checking that heading also showed that the 2025 date came only from unrelated paragraphs, so the start is now 23 February 2017.",
+          "resolutionEvidence": [
+            "p-36009889948c072c96281874",
+            "p-090402b9f017dd6a114719f9",
+            "p-2a14804b3619a73ff3d62660",
+            "p-1fd32894eb36b151289094b8",
+            "p-d79843a422a20cd31df8f708",
+            "p-b0062133dd32db440003ca3b",
+            "p-e0c19538501f2c090de0ecbb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36009889948c072c96281874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090402b9f017dd6a114719f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a14804b3619a73ff3d62660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fd32894eb36b151289094b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d79843a422a20cd31df8f708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0062133dd32db440003ca3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c19538501f2c090de0ecbb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-93d0ec9f-e042-44c8-8b2f-f861305f3c77",
+      "inputSha256": "3580593fd0a3a424ca50e3174980f737dc9e9f991f2ee638d40c0f992c183590",
+      "outputSha256": "d57b2d690ec70ec467ed524e8fabdd298239f706e8ed4b0fd5752465645d32aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note names \"Art. 5.59.1.2\" as the article whose version starts on this date. That is a mechanical extraction label; the version of 3 November 2026 is that of annex 1, block \"Rubriek 1 tot 2.3.4.1\" (for rubric 6.4: \"Rubriek 4 tot 7.14\").",
+          "resolutionNote": "The note now names annex 1, block \"Rubriek 4 tot 7.14\", instead of the index label art. 5.59.1.2.",
+          "resolutionEvidence": [
+            "p-44e9973dcf21be4c7b1a2020"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The quoted row of rubric 6.4, 1° was not amended on 3 November 2026 (only 3° was). The exemption itself, art. 5.6.1.1.4 § 6, applies in this wording since 23 February 2017. The date is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start changed to 23 February 2017, the version start printed for art. 5.6.1.1.4; the note explains the 2026 date and the 2018 date for existing storage.",
+          "resolutionEvidence": [
+            "p-44e9973dcf21be4c7b1a2020",
+            "p-14ba36fcaf5dffc883f50f19",
+            "p-a5848d25454a6dd101e7b01e",
+            "p-090402b9f017dd6a114719f9",
+            "p-f1c618143b89764e5c83b844",
+            "p-893ab63fd4143c759914c6dc",
+            "p-77f544353ce16e665b9a8413"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record explains when the separation distances do not apply but does not mention art. 5.6.1.3.18, which also switches them off for above-ground tanks first classified in rubric 6.4 from 1 June 2015 and for tanks that replace them, nor the similar art. 5.6.1.3.17 § 2 for existing tanks. The title is limited to § 6, so the statement itself stays correct.",
+          "resolutionNote": "Two exceptions added with quotations from arts. 5.6.1.3.18 and 5.6.1.3.17; art. 5.6.1.3.18 § 7 is mentioned in the limitations.",
+          "resolutionEvidence": [
+            "p-0ff62a3fd331e5eebcc43b26",
+            "p-0ecec0351acc30204b3b3fd4",
+            "p-5d2ef5fe76f7d45d0855075e",
+            "p-e1961126c2102ffaadb4764c",
+            "p-8a8d08413bff1aae8efb638f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44e9973dcf21be4c7b1a2020",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ba36fcaf5dffc883f50f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5848d25454a6dd101e7b01e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090402b9f017dd6a114719f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1c618143b89764e5c83b844",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77f544353ce16e665b9a8413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e",
+      "inputSha256": "a15051f2e8477e0e174ef6c558924eb45b6a124129d9a93711721ef9aa953715",
+      "outputSha256": "02fd41f567ff997c78c35bbf31e9d7bd527a100d858cfd14b65488c61504869a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolutionNote": "Start changed to 12 December 2022, the version start printed for art. 5.12.0.2.",
+          "resolutionEvidence": [
+            "p-9736552cc34ff0af1e12946b",
+            "p-808ae771f55caffc4c0af464"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolutionNote": "The note now names annex 1, rubric 12.2, instead of the index label art. 5.59.1.2.",
+          "resolutionEvidence": [
+            "p-329b06dbff83aec5966ce0bf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-808ae771f55caffc4c0af464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9c90e34e-76a2-4cab-befa-2a3105314825",
+      "inputSha256": "13c961c72d1a15fa80c9892b96ded179bd2014e08034a4ff9440374dd9d89d0e",
+      "outputSha256": "a7ace123a3db4031d9c37562625e92067ac87f4a5d9019a9f0ef21f559ebe4c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "Annex 5.17.7, point 2.6 (p-9f032c885f5f4c0eaf3a4c3f), limits the annex to systems to prevent overfilling built from 1 January 2025; unless otherwise provided, systems built before that date follow annex 5.17.7 as it applied before 1 January 2025. The record states the determination before each filling and the availability of the level at the filling zone from 1 January 2025 without this limit. It names only the referring articles as the scope, so it would mislead the operator of an older system about the source and reach of this duty. The older annex text is not archived, so whether it held the same rule is unknown.",
+          "resolutionNote": "Condition added from point 2.6, with quotation: the annex covers systems built from 1 January 2025 and older systems follow the former annex. A limitation says that the former annex is not archived.",
+          "resolutionEvidence": [
+            "p-9f032c885f5f4c0eaf3a4c3f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note names Art. 6.5.7.2 as a quoted article. The quoted text is annex 5.17.7; Art. 6.5.7.2 is only the mechanical label of the passage before the annex heading and is not a source of this wording. The annex heading shows the date the calculation should rest on; the resulting date is not affected by this.",
+          "resolutionNote": "The note and evidence now use the heading of annex 5.17.7 and arts. 70 and 72 of the decree of 6 September 2024 instead of art. 6.5.7.2. The date is unchanged.",
+          "resolutionEvidence": [
+            "p-256b709a51b33a30e8f1e701",
+            "p-a4f55eb337eb0996be2c044a",
+            "p-28bbdbf39532d9e4451d2714",
+            "p-54ff44ac08f26944db24fb6e",
+            "p-9277940993c007a797e02c9a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256b709a51b33a30e8f1e701",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9277940993c007a797e02c9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93",
+      "inputSha256": "d81ba4d4d2a19942563616b1f81210e9e4abac0f14a44f829fa5cff28048164e",
+      "outputSha256": "e7da9ebed7183c0928153e643b85306871c847d71d92fac4e01897e31c11025a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start date is later than necessary for the stated rule. The Flemish government decree of 6 September 2024 (in force 1 January 2025) did not change the quoted paragraphs; the wording 'motorvoertuigen' comes from the decree of 3 May 2019, in force 1 October 2019. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolutionNote": "Start changed to 1 October 2019, proven by arts. 140, 141 and 306 of the archived decree of 3 May 2019; the note explains the 2025 versions and the wider earlier wording.",
+          "resolutionEvidence": [
+            "p-ff884da24ba96705afeb1266",
+            "p-e4a5d4271f93c39334eca002",
+            "p-c61c841647ac93461b6b400e",
+            "p-027b04894b0dd4a6daf91966",
+            "p-e0c19538501f2c090de0ecbb",
+            "p-2a14804b3619a73ff3d62660",
+            "p-7dc5d8d52b58cae05b497935",
+            "p-34b6335e493a5c5abb9e05d4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff884da24ba96705afeb1266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a5d4271f93c39334eca002",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c61c841647ac93461b6b400e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-027b04894b0dd4a6daf91966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c19538501f2c090de0ecbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a14804b3619a73ff3d62660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc5d8d52b58cae05b497935",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b6335e493a5c5abb9e05d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a",
+      "inputSha256": "ca00dde8d9a6030dc61c41dcf53af64ec40373a479bc092ca9960f7b37561811",
+      "outputSha256": "524ba3ffa4c4a536f86d4d3cb9ac92818eaa99941a33b36c6460a24ae1ca95ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "Later than necessary, not wrong for today: art. 5.2.1.8 applies in the quoted version from 23 February 2017. The date 3 November 2026 comes only from annex 1 rubric 2; the decree of 1 October 2026 did not change the quoted heading or the scope of rubric 2.2.2 on which the record relies.",
+          "resolutionNote": "Start changed to 23 February 2017, the version start printed for art. 5.2.1.8; the note explains the 2026 date of the classification list.",
+          "resolutionEvidence": [
+            "p-9779e79e83c4c2b503636ee1",
+            "p-817670bd7e2c3b9626974007"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9779e79e83c4c2b503636ee1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a44c9f56-23d1-49db-9c16-66afce5abe3a",
+      "inputSha256": "9ed87dc95c903302b293e5e03e9f2162beaa05823e3e8db7dc2d4774939d30d8",
+      "outputSha256": "c1298e4a5eb93c3f9150510fc81cfbbd39b925260877f70927f9ce5f2e18d695",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start 1 October 2019 is the version start of the cited related art. 5.17.3.1.2, not of the rule stated in subsection 5.17.3.2, which has applied unchanged since 1 June 2015. The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2 § 3, 4° ('voertuigen' became 'motorvoertuigen'); the part quoted here is unchanged since 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start changed to 1 June 2015, with quotations from art. 265 of the archived decree of 16 May 2014; the later version start and the 1 June 2016 date for existing storage are explained in the note.",
+          "resolutionEvidence": [
+            "p-bcd0a58f981c3076044fcd07",
+            "p-d9dbc9608740057477985f80",
+            "p-19cbd197da6c0bf9f6e54565",
+            "p-e8b10f70df0296d769602bb3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9dbc9608740057477985f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19cbd197da6c0bf9f6e54565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba",
+      "inputSha256": "c298cabeba3ccb7d4e6edfe3b73fa128ffb1cbcdb95e757c8a974a40c5108f2f",
+      "outputSha256": "0cc4015e1e4e569d7a43be917f333c49904afa84a2a46cb986631652c3a63d3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start 1 October 2019 is the version start of the cited related art. 5.17.3.1.2, not of the rule stated in subsection 5.17.3.2, which has applied unchanged since 1 June 2015. The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2 § 3, 4° ('voertuigen' became 'motorvoertuigen'); the part quoted here is unchanged since 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start changed to 1 June 2015, with quotations from art. 265 of the archived decree of 16 May 2014; the later version start and the 1 June 2016 date for existing storage are explained in the note.",
+          "resolutionEvidence": [
+            "p-bcd0a58f981c3076044fcd07",
+            "p-a70bf7bb295783b070beed5c",
+            "p-19cbd197da6c0bf9f6e54565",
+            "p-e8b10f70df0296d769602bb3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a70bf7bb295783b070beed5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19cbd197da6c0bf9f6e54565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a5f51886-3a23-4f97-8aa5-82601328c5f8",
+      "inputSha256": "dc4edc217f7df2b247b839dd6e8ca1d7d834bd68b2baf5c9c488dd486ec01b69",
+      "outputSha256": "c7f75959d9804dd7b6df741b026cf52e02d02c6451f83d2b1b8cb945a6b30ec7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolutionNote": "Start changed to 12 December 2022, the version start printed for art. 5.12.0.2.",
+          "resolutionEvidence": [
+            "p-9736552cc34ff0af1e12946b",
+            "p-808ae771f55caffc4c0af464",
+            "p-b49bcdd51c049d2e1bf568d2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolutionNote": "The note now names annex 1, rubric 12.2, instead of the index label art. 5.59.1.2.",
+          "resolutionEvidence": [
+            "p-329b06dbff83aec5966ce0bf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-808ae771f55caffc4c0af464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b49bcdd51c049d2e1bf568d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da",
+      "inputSha256": "f591fe6399db08b189e4a7dedab3ed37143b3ef8d699615d9efdbcd956f05015",
+      "outputSha256": "2835d011b78b1c2852cf63c85a10d3f8b13ba34b55cef4a1d57ec6137479252a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The version of art. 5.17.3.1.8 from 23 February 2017 differs from the text inserted from 1 June 2015 only in the words 'milieuvergunning', replaced by 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit' in two sentences that this record does not state. The quoted wording has applied since 1 June 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start changed to 1 June 2015, with quotations from art. 265 of the archived decree of 16 May 2014; the later version start and the 1 June 2016 date for existing storage are explained in the note.",
+          "resolutionEvidence": [
+            "p-893ab63fd4143c759914c6dc",
+            "p-bcd0a58f981c3076044fcd07",
+            "p-cba20cf5cf78c6199a40f950",
+            "p-9d68b68cc44c9fbc8b5a936e",
+            "p-507b1da4e4fc1d9e5c39fd1f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba20cf5cf78c6199a40f950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d68b68cc44c9fbc8b5a936e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507b1da4e4fc1d9e5c39fd1f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a78fcaf9-ea7f-4e5d-9824-0bca1246ff41",
+      "inputSha256": "362f204e884a01883d497383a5b7c65a4d041de146fac4b1bebaf5148f106559",
+      "outputSha256": "5ab4f107b91ff10e596f50623ec201b3486df5e4fa2f7ac7e5671758e563aabc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2, in § 3, 4° ('voertuigen' became 'motorvoertuigen'), which this record does not state. The quoted wording has applied unchanged since 1 June 2015 (decree of 16 May 2014, which replaced section 5.17.3 from that date). The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start changed to 1 June 2015, with quotations from art. 265 of the archived decree of 16 May 2014; the later version start and the 1 June 2016 date for existing storage are explained in the note.",
+          "resolutionEvidence": [
+            "p-893ab63fd4143c759914c6dc",
+            "p-bcd0a58f981c3076044fcd07",
+            "p-44f7b0b850bf80cba58b0d57",
+            "p-19cbd197da6c0bf9f6e54565"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f7b0b850bf80cba58b0d57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19cbd197da6c0bf9f6e54565",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4",
+      "inputSha256": "2237860337a104c66d29eb8473f9ffe19c685cdf35c7a17476193d91c37d5a13",
+      "outputSha256": "47b995abd867c25f6c9fa3e9461013a1cb7517276e70a3c1c10df146b44126f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start 5 September 2016 is the version start of the cited transitional art. 3.2.3.3, not of the rule stated. The articles of subsection 5.17.3.2 that the record states have applied since 1 June 2015 in the quoted wording, and the decree of 18 March 2016 only corrected article references in art. 3.2.3.3, none of which the record states. The start is later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start changed to 1 June 2015, with quotations from art. 265 of the archived decree of 16 May 2014; the later version start and the 1 June 2016 date for existing storage are explained in the note.",
+          "resolutionEvidence": [
+            "p-bcd0a58f981c3076044fcd07",
+            "p-0f37bd1e13870cdc24c8480a",
+            "p-e43294f618a699345ca576ff",
+            "p-9e83430645bba77de4abed0d",
+            "p-16746fee9b8c03df6be0f867",
+            "p-e8b10f70df0296d769602bb3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f37bd1e13870cdc24c8480a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e43294f618a699345ca576ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e83430645bba77de4abed0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16746fee9b8c03df6be0f867",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ad103d66-5e0a-4c98-8d81-5466b31836f5",
+      "inputSha256": "1663f6b3baa984a61735aa3b1d4ba963e45fa6181243c6419f096fdd3e47afb2",
+      "outputSha256": "1d412191e84a9028f6ba63649163005bdb6630d2ae3cb1157ebc12b73ee9a3ce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The start date is later than necessary for the stated rule. Art. 5.17.4.2.3 itself is unchanged since 1 June 2015. The 2025 date comes from the exemption articles, where the decree of 6 September 2024 changed only §§ 5-6 of art. 5.17.4.2.11 and §§ 2-3 of art. 5.17.4.2.12, not the quoted exemptions. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolutionNote": "Start changed to 1 June 2015, with quotations from art. 271 of the decree of 16 May 2014; the note explains that the 2025 versions belong to the exemption articles.",
+          "resolutionEvidence": [
+            "p-893ab63fd4143c759914c6dc",
+            "p-2a14804b3619a73ff3d62660",
+            "p-1cb3c5d0cd053e7b65ec7c94",
+            "p-8750d8b2ec452525f926c259",
+            "p-8da3ef28a6ed45f73dcf409a",
+            "p-ff341806cdbf251482f1705d",
+            "p-47fb471020fccadd1f14c93f",
+            "p-1b9588f23a6923c819a8bd22"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a14804b3619a73ff3d62660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb3c5d0cd053e7b65ec7c94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8750d8b2ec452525f926c259",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8da3ef28a6ed45f73dcf409a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff341806cdbf251482f1705d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb471020fccadd1f14c93f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b9588f23a6923c819a8bd22",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce",
+      "inputSha256": "e6e53f10ca783091f4e760c051ee3ea1759811a6437ee847839bd2ce419024af",
+      "outputSha256": "5cde18f56710f71fbc8029abd08dd595601aadfe93dfe94319a1e61498906e94",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolutionNote": "Start changed to 12 December 2022, the version start printed for art. 5.12.0.2.",
+          "resolutionEvidence": [
+            "p-9736552cc34ff0af1e12946b",
+            "p-808ae771f55caffc4c0af464"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolutionNote": "The note now names annex 1, rubric 12.2, instead of the index label art. 5.59.1.2.",
+          "resolutionEvidence": [
+            "p-329b06dbff83aec5966ce0bf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-808ae771f55caffc4c0af464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-bb817a3e-83bb-4038-a234-3d2a80e14611 and validate.history fr-ad245adb-40da-409f-af9c-6153467add4d",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects the mistakes that independent reviewers reported on these records. Agents working for this improver session checked each finding against the archived legal text; findings without archived support were left alone and are not in this package. Changed text needs independent review."
+}
