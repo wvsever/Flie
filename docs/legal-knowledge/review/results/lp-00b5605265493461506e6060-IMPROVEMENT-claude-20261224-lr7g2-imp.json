@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-00b5605265493461506e6060",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "startedAt": "2026-12-24T19:17:37Z",
+  "completedAt": "2026-12-24T19:17:37Z",
+  "assigned": ["lk-f57c7b27-1a52-407c-95ed-b40401ed2c64"],
+  "items": [
+    {
+      "propositionId": "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64",
+      "inputSha256": "f747f414260300c2006c2ac622a097e26e61f99bd9751bebf47712cefd37d322",
+      "outputSha256": "59051c1653ad577eb55b775d24440a275944e63123c86db0ead7e90bed6abca2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record presented every collective rest day as suspended and without wages and did not name the three cases of art. 3 in which work is allowed, nor the compensatory rest of art. 4.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states the three cases, the periods of 7 months and 6 weeks, the C4 statement and what art. 5 leaves open, with links to the two records on arts. 3 and 4. Title and action now speak of rest days that are not worked.",
+          "resolutionEvidence": ["p-f690931e0c97c0c15ec3f688", "p-a5301d39faeb2e6bc04fcb3a"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/4",
+          "explanation": "The Flie limitation said without reservation that the employer pays no wage on the rest days and that they must be recorded as suspension, also for a day that is lawfully worked.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The sentence is limited to rest days that are not worked; hours worked are recorded as work, with compensatory rest.",
+          "resolutionEvidence": ["p-f690931e0c97c0c15ec3f688", "p-a5301d39faeb2e6bc04fcb3a"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The recovery of EUR 60 was stated without its own reference period (calendar year, art. 10, 1°) and without the limit for several employers (art. 14).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both are added to the exception on chapter IV.",
+          "resolutionEvidence": ["p-e695ef4865e27bd2e32724ae", "p-ae09644461bf83570ee8fc84"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record referred to the rest days of art. 2 without saying that the 2026 dates were replaced by regimes A and B.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A timing claim states the replacement and links to the records with the dates.",
+          "resolutionEvidence": ["p-035ec41ab0312403a353a835"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f690931e0c97c0c15ec3f688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5301d39faeb2e6bc04fcb3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e695ef4865e27bd2e32724ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae09644461bf83570ee8fc84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-035ec41ab0312403a353a835",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-6bd5a8f8-a21c-4ba1-a108-83f6a95251bb and validate.history fr-f63687be-d6b8-425c-bed4-c1b0edcf2696",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}
