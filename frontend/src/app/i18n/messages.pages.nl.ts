@@ -2191,6 +2191,22 @@ export const pagesNl: PageMessages = {
   'chain.statement.editFor': 'Dagen wijzigen voor {name}',
   'chain.statement.hint':
     'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
+  'chainWages.title': 'Verklaring over het verschuldigd loon: {count} van {total} niet genoteerd',
+  'chainWages.intro':
+    'Bij bouwwerken kan uw bedrijf aangesproken worden voor het loon dat een bedrijf dat u inschakelde aan zijn werknemers verschuldigd is voor uw werken. Een schriftelijke verklaring die u allebei ondertekende, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt.',
+  'chainWages.none': 'geen ondertekende verklaring genoteerd.',
+  'chainWages.signed': 'ondertekend op {date}.',
+  'chainWages.signedKept': 'ondertekend op {date}, bewaard als {reference}.',
+  'chainWages.signedOn': 'Door beide ondertekend op',
+  'chainWages.reference': 'Waar ze bewaard wordt (optioneel)',
+  'chainWages.record': 'Ondertekening noteren',
+  'chainWages.recordFor': 'Ondertekening van {name} noteren',
+  'chainWages.open': 'Verklaring om te ondertekenen',
+  'chainWages.openFor': 'Verklaring om te ondertekenen met {name}',
+  'chainWages.limit':
+    'De verklaring dekt niet alles. Zodra uw bedrijf weet dat het loon niet volledig betaald wordt, kan het aangesproken worden voor werk vanaf 14 werkdagen later. Flie beslist niet of uw werken onder deze regel vallen, en weet niets van onbetaald loon.',
+  'chainWages.source':
+    'Wet van 12 april 1965 betreffende de bescherming van het loon, art. 35/6/1 tot 35/6/3. Niet nagekeken door een specialist.',
   'chain.request.open': 'Brief om ze op te vragen',
   'chain.request.openFor': 'Brief om de verklaring en documenten op te vragen bij {name}',
   'chain.request.language': 'Taal van de brief',

@@ -344,6 +344,75 @@ describe('ProjectChain', () => {
     party({ id: 'd', parentId: 'r', role: 'subcontractor', name: 'Deeper' }),
   ];
 
+  // BC36, ADR 0031 amendment of 24 December 2026; in every region.
+  it('counts who has no signed statement on wages due, and records a signature', async () => {
+    const { fixture, http, root } = await render(HIRED);
+    const block = root.querySelector('flie-chain-wages');
+    const read = () => block?.textContent.replace(/\s+/g, ' ') ?? '';
+    expect(read()).toContain('Statement on wages due: 1 of 1 not recorded');
+    expect(read()).toContain('Roofing: no signed statement recorded.');
+    expect(read()).not.toContain('Deeper');
+    const press = async (name: string) => {
+      [...(block?.querySelectorAll('button') ?? [])]
+        .find((button) => button.textContent.trim() === name)
+        ?.click();
+      await settle(fixture);
+    };
+    await press('Record the signature');
+    for (const [name, value] of [
+      ['wageStatementSignedOn', '2026-12-10'],
+      ['wageStatementReference', ' SYN-1 '],
+    ] as const) {
+      const field = block?.querySelector<HTMLInputElement>(`input[name=${name}]`);
+      if (!field) throw new Error(`no ${name}`);
+      field.value = value;
+      field.dispatchEvent(new Event('input'));
+    }
+    await press('Save');
+    const request = http.expectOne('/api/v1/chain-parties/r');
+    expect(request.request.body).toEqual({
+      version: 1,
+      wageStatementSignedOn: '2026-12-10',
+      wageStatementReference: 'SYN-1',
+    });
+    request.flush({});
+    await settle(fixture);
+    http.expectOne('/api/v1/projects/p1/chain').flush({
+      parties: HIRED.map((p) =>
+        p.id === 'r'
+          ? {
+              ...p,
+              version: 2,
+              wageStatementSignedOn: '2026-12-10',
+              wageStatementReference: 'SYN-1',
+            }
+          : p,
+      ),
+    });
+    await settle(fixture);
+    expect(read()).toContain('0 of 1 not recorded');
+    expect(read()).toContain('signed on 10 Dec 2026, kept as SYN-1.');
+  });
+
+  it('prints the statement both sign, in the chosen language', async () => {
+    const { fixture, root } = await render(HIRED);
+    const block = root.querySelector('flie-chain-wages');
+    block?.querySelector<HTMLButtonElement>('button[aria-expanded]')?.click();
+    await settle(fixture);
+    const language = block?.querySelector<HTMLSelectElement>('select[name=wageLanguage]');
+    if (!language) throw new Error('no language');
+    language.value = 'nl';
+    language.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    const sheet = block?.querySelector('.wage-statement');
+    expect(sheet?.getAttribute('lang')).toBe('nl');
+    expect(sheet?.textContent).toContain('https://www.minimumlonen.be');
+    expect(sheet?.textContent).toContain(
+      'Roofing bevestigt dat hij het verschuldigd loon aan zijn werknemers betaalt en zal betalen.',
+    );
+    expect(sheet?.querySelectorAll('.signature')).toHaveLength(2);
+  });
+
   it('asks for the Flemish statement only of a company hired directly, on a Flemish site', async () => {
     const { root } = await render(HIRED);
     expect(root.querySelector('flie-chain-statement')).toBeNull();

@@ -49,6 +49,9 @@ export interface ChainParty {
   readonly evidenceAskedOn: LocalDate | null;
   readonly evidenceCompleteOn: LocalDate | null;
   readonly evidenceReportedOn: LocalDate | null;
+  /** Day both signed the statement on wages due (art. 35/6/3), and where it is kept. */
+  readonly wageStatementSignedOn: LocalDate | null;
+  readonly wageStatementReference: string | null;
   readonly version: number;
 }
 
@@ -160,10 +163,13 @@ export function readParty(
         instructionsClauseOn: null,
         instructionsClauseReference: null,
         ...NO_STATEMENT,
+        ...NO_WAGE_STATEMENT,
       },
     };
   const statement = readStatement(body, today, current);
   if (!statement.ok) return statement;
+  const wages = readWageStatement(body, today, current);
+  if (!wages.ok) return wages;
   const clause = readClause(body, current);
   if (!clause.ok) return clause;
   const status = body['declarationStatus'] ?? current?.declarationStatus ?? 'not-declared';
@@ -213,6 +219,7 @@ export function readParty(
       declarationNote: declarationStatus === 'not-required' ? note : null,
       ...clause.fields,
       ...statement.fields,
+      ...wages.fields,
     },
   };
 }
@@ -256,6 +263,38 @@ function readStatement(
   )
     return { ok: false, field: 'evidenceReportedOn', reason: 'before-asked' };
   return { ok: true, fields };
+}
+
+type WageStatementFields = Pick<ChainParty, 'wageStatementSignedOn' | 'wageStatementReference'>;
+const NO_WAGE_STATEMENT: WageStatementFields = {
+  wageStatementSignedOn: null,
+  wageStatementReference: null,
+};
+
+/**
+ * Reads the statement on wages due over what is stored. A signature never lies in the future, and
+ * where the statement is kept is remembered only with the day it was signed.
+ */
+function readWageStatement(
+  body: Readonly<Record<string, unknown>>,
+  today: LocalDate,
+  current?: WageStatementFields,
+):
+  { readonly ok: true; readonly fields: WageStatementFields } | ({ readonly ok: false } & Problem) {
+  const day =
+    body['wageStatementSignedOn'] === undefined
+      ? (current?.wageStatementSignedOn ?? null)
+      : body['wageStatementSignedOn'];
+  if (day === null || day === '') return { ok: true, fields: NO_WAGE_STATEMENT };
+  if (!isLocalDate(day)) return { ok: false, field: 'wageStatementSignedOn', reason: 'date' };
+  if (day > today) return { ok: false, field: 'wageStatementSignedOn', reason: 'future' };
+  const reference =
+    body['wageStatementReference'] === undefined
+      ? (current?.wageStatementReference ?? null)
+      : text(body['wageStatementReference'], 40);
+  if (reference === undefined)
+    return { ok: false, field: 'wageStatementReference', reason: 'length' };
+  return { ok: true, fields: { wageStatementSignedOn: day, wageStatementReference: reference } };
 }
 
 type ClauseFields = Pick<

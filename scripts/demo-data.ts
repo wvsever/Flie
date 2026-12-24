@@ -2636,6 +2636,9 @@ async function projectChain(): Promise<number> {
     statementReceivedOn: weeks[0],
     evidenceAskedOn: weeks[0],
     evidenceCompleteOn: weeks[1],
+    // Both signed the statement on wages due; the electrician has none (BC36, 24 December 2026).
+    wageStatementSignedOn: weeks[0],
+    wageStatementReference: 'SYN-RO-2026-01',
   });
   await add({
     role: 'subcontractor',
@@ -5161,6 +5164,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
 ]);
 const DATE_COLUMNS = new Set([
+  // The statement on wages due in the chain (BC36).
+  'wage_statement_signed_on',
   // Appliances in service and energy evidence (BC57, BC62).
   'ended_on',
   'reported_on',

@@ -179,6 +179,42 @@ describe('the chain of a project', () => {
     expect(await reason(await add({ ...body, name: 'Other' }))).toBe('mutation-reused');
   });
 
+  // BC36, ADR 0031 amendment of 24 December 2026 (Wage Protection Act, art. 35/6/3).
+  it('records the day both signed the statement on wages due, and where it is kept', async () => {
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    const main = await party(
+      await add({ role: 'main-contractor', parentId: client.id, name: 'Main', ownCompany: true }),
+    );
+    const sub = await party(await add({ role: 'subcontractor', parentId: main.id, name: 'Sub' }));
+    const patch = (body: Record<string, unknown>, cookie = admin) =>
+      call(`/api/v1/chain-parties/${sub.id}`, { method: 'PATCH', cookie, body });
+    const stored = async () => {
+      const list = await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin });
+      return (await json<{ parties: Party[] }>(list)).parties.at(-1);
+    };
+    const signed = {
+      wageStatementSignedOn: '2026-01-05',
+      wageStatementReference: 'SYN-1',
+    };
+    const saved = await patch({ version: 1, ...signed });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    // Another change keeps it; clearing the day clears where it was kept.
+    await patch({ version: 2, name: 'Sub (renamed)' });
+    expect(await stored()).toMatchObject(signed);
+    expect(await reason(await patch({ version: 3, wageStatementSignedOn: '2999-01-01' }))).toBe(
+      'future',
+    );
+    expect(await reason(await patch({ version: 3, wageStatementReference: 'x'.repeat(41) }))).toBe(
+      'length',
+    );
+    expect((await patch({ version: 3, wageStatementSignedOn: null }, supervisor)).status).toBe(403);
+    await patch({ version: 3, wageStatementSignedOn: null });
+    expect(await stored()).toMatchObject({
+      wageStatementSignedOn: null,
+      wageStatementReference: null,
+    });
+  });
+
   // BC36 with BC4, ADR 0031 amendment of 23 December 2026.
   it('records the days a statement and its documents were received, and audits no day', async () => {
     const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));

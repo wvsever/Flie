@@ -2214,6 +2214,22 @@ export const pagesFr: PageMessages = {
   'chain.statement.editFor': 'Modifier les jours pour {name}',
   'chain.statement.hint':
     'Flandre : une entreprise qui fait appel à un entrepreneur a besoin de sa déclaration écrite qu’il n’occupe pas de ressortissants de pays tiers en séjour illégal. Si les travaux de cet entrepreneur relèvent de la déclaration de travaux, l’entreprise demande aussi des documents et signale les documents manquants à l’Inspection sociale flamande (loi du 30 avril 1999, art. 12/4, § 1er flamand ; arrêté du 7 décembre 2018, art. 79/1 à 79/3). N’enregistrez que les jours : Flie ne conserve aucun document, nom ou nationalité, ne signale rien et ne décide pas de ce qui s’applique. Les autorités flamandes conseillent de conserver les documents cinq ans ; la loi permet dix ans au plus. Non validé par un spécialiste.',
+  'chainWages.title': 'Déclaration sur la rémunération due : {count} sur {total} non notée(s)',
+  'chainWages.intro':
+    'Pour des travaux de construction, votre entreprise peut être tenue de payer la rémunération qu’une entreprise que vous avez engagée doit à ses travailleurs pour vos travaux. Une déclaration écrite signée par vous deux l’évite. Elle indique à l’autre entreprise où la rémunération due est publiée, et l’autre entreprise confirme qu’elle la paie.',
+  'chainWages.none': 'aucune déclaration signée n’est notée.',
+  'chainWages.signed': 'signée le {date}.',
+  'chainWages.signedKept': 'signée le {date}, conservée sous {reference}.',
+  'chainWages.signedOn': 'Signée par les deux le',
+  'chainWages.reference': 'Où elle est conservée (facultatif)',
+  'chainWages.record': 'Noter la signature',
+  'chainWages.recordFor': 'Noter la signature de {name}',
+  'chainWages.open': 'Déclaration à signer',
+  'chainWages.openFor': 'Déclaration à signer avec {name}',
+  'chainWages.limit':
+    'La déclaration ne couvre pas tout. Dès que votre entreprise sait que la rémunération n’est pas payée entièrement, elle peut être tenue de payer pour le travail effectué à partir de 14 jours ouvrables plus tard. Flie ne décide pas si vos travaux relèvent de cette règle et ne connaît aucune rémunération impayée.',
+  'chainWages.source':
+    'Loi du 12 avril 1965 concernant la protection de la rémunération, art. 35/6/1 à 35/6/3. Non validé par un spécialiste.',
   'chain.request.open': 'Lettre pour les demander',
   'chain.request.openFor': 'Lettre pour demander la déclaration et les documents à {name}',
   'chain.request.language': 'Langue de la lettre',

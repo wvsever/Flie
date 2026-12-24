@@ -2152,6 +2152,22 @@ export const pagesEn = {
   'chain.statement.editFor': 'Change the days for {name}',
   'chain.statement.hint':
     'Flanders: a company that hires a contractor needs its written statement that it employs no illegally staying third-country nationals. If that contractor’s works fall under the declaration of works, the company also asks for documents and reports missing ones to the Flemish Social Inspection (Act of 30 April 1999, Flemish art. 12/4, § 1; decree of 7 December 2018, arts. 79/1 to 79/3). Record only the days: Flie keeps no document, name or nationality, reports nothing and does not decide what applies. The Flemish government advises keeping the documents for five years; the Act allows at most ten. Not validated by a specialist.',
+  'chainWages.title': 'Statement on wages due: {count} of {total} not recorded',
+  'chainWages.intro':
+    'For construction works, your company can be called on to pay the wages that a company you hired owes its workers for your works. A written statement that you both signed takes that away. The statement tells the other company where the wages due are published, and the other company confirms that it pays them.',
+  'chainWages.none': 'no signed statement recorded.',
+  'chainWages.signed': 'signed on {date}.',
+  'chainWages.signedKept': 'signed on {date}, kept as {reference}.',
+  'chainWages.signedOn': 'Signed by both on',
+  'chainWages.reference': 'Where it is kept (optional)',
+  'chainWages.record': 'Record the signature',
+  'chainWages.recordFor': 'Record the signature of {name}',
+  'chainWages.open': 'Statement to sign',
+  'chainWages.openFor': 'Statement to sign with {name}',
+  'chainWages.limit':
+    'The statement does not cover everything. Once your company knows that the wages are not paid in full, it can be called on for work done from 14 working days later. Flie does not decide whether your works fall under this rule, and knows of no unpaid wages.',
+  'chainWages.source':
+    'Act of 12 April 1965 on the protection of wages, arts. 35/6/1 to 35/6/3. Not validated by a specialist.',
   'chain.request.open': 'Letter to ask for them',
   'chain.request.openFor': 'Letter to ask {name} for the statement and documents',
   'chain.request.language': 'Language of the letter',

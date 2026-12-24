@@ -13948,6 +13948,16 @@ components:
           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         evidenceReportedOn:
           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        wageStatementSignedOn:
+          oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+          description: >-
+            Day the company and this contractor both signed the statement on wages due (Wage Protection Act of
+            12 April 1965, art. 35/6/3; ADR 0031 amendment of 24 December 2026). Never in the future, and ignored
+            for the client. Clearing it clears the reference.
+        wageStatementReference:
+          type: [string, 'null']
+          maxLength: 40
+          description: Where the signed statement is kept.
     DossierDocumentInput:
       type: object
       properties:
@@ -15045,6 +15055,8 @@ components:
           evidenceAskedOn,
           evidenceCompleteOn,
           evidenceReportedOn,
+          wageStatementSignedOn,
+          wageStatementReference,
           version,
         ]
       properties:
@@ -15074,6 +15086,8 @@ components:
         evidenceAskedOn: { type: [string, 'null'] }
         evidenceCompleteOn: { type: [string, 'null'] }
         evidenceReportedOn: { type: [string, 'null'] }
+        wageStatementSignedOn: { type: [string, 'null'] }
+        wageStatementReference: { type: [string, 'null'] }
         version: { type: integer, minimum: 1 }
     MaterialUnit:
       type: string

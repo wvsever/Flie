@@ -694,6 +694,9 @@ export interface ChainParty {
   readonly evidenceAskedOn?: string | null;
   readonly evidenceCompleteOn?: string | null;
   readonly evidenceReportedOn?: string | null;
+  /** The statement on wages due that both signed (BC36, migration 0156). */
+  readonly wageStatementSignedOn?: string | null;
+  readonly wageStatementReference?: string | null;
   readonly version: number;
 }
 
