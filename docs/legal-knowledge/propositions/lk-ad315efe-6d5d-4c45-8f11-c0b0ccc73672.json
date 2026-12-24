@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
   "kind": "exception",
-  "title": "Recovery code article 55, § 4: correct withholding releases the principal or contractor from article 54 joint liability",
+  "title": "Recovery code article 55, § 4: correct withholding releases the principal or contractor from the joint liability of article 54, §§ 1 and 2",
   "actor": {
     "text": "Principal or contractor paying a (sub)contractor with fiscal and non-fiscal debts at the moment of payment.",
     "evidenceIds": ["e1"]
@@ -17,7 +17,12 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Article 55, § 4 names only the joint liability of article 54, §§ 1 and 2. It does not name the separate stepped liability of article 54, § 8, under which the principal, the contractor and every intervening subcontractor are jointly and severally liable when sums claimed from a subcontractor under §§ 1 and 2 are not or not fully paid (lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa). Whether correct withholding on one's own payments also releases from § 8 is not stated in § 4.",
+      "evidenceIds": ["e1", "e4", "e5"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
@@ -56,6 +61,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "is verplicht bij die betaling 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde, in te houden"
+    },
+    {
+      "id": "e4",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-db38d9a6a5ee242177fc6071",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de betaling van de sommen die van een onderaannemer worden gevorderd bij toepassing van de hoofdelijke aansprakelijkheid bedoeld in de paragrafen 1 en 2, niet of niet volledig werd verricht, zullen de opdrachtgever"
+    },
+    {
+      "id": "e5",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-db38d9a6a5ee242177fc6071",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "alsook iedere tussenkomende onderaannemer, hiervoor hoofdelijk aansprakelijk zijn."
     }
   ],
   "secondOpinions": [
@@ -72,14 +97,5 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 55 § 4 of the Recovery Code says what is claimed; a quote of § 1 was added for the 15% rate. Current applicability after later amendments is not shown by the saved text."
-  }
+  "review": null
 }

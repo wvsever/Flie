@@ -85,6 +85,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "betrokken persoon riskeert een sanctie bij een"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "30/07/2026 Check in and out at work voor werken in onroerende staat vanaf 1 april 2027"
+    },
+    {
+      "id": "e10",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-9261597446c6e84e22dc01ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Check In and Out at Work: Procedures bij technisch defect, nalatigheid"
+    },
+    {
+      "id": "e11",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-247a43fafc1c1c262ba9acf9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3. Lukt de registratie via geen enkel kanaal? Als het probleem niet veroorzaakt wordt door u of\ndoor middelen die u ter beschikking stelt, maar te wijten is aan de infrastructuur"
+    },
+    {
+      "id": "e12",
+      "sourceId": "rsz-checkinatwork-faq-2025-10-15",
+      "sourceSha256": "27c66c598b0dc3ece5d3685a5605af07710b61cd60ade83147ad282a2f333422",
+      "passageId": "p-9e9fda5b5d508c7a3bbcfb43",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als een werker vergeten is om een IN te registreren bij de start van de activiteiten, moet hij dat doen\nzodra hij zich dat realiseert, als de activiteiten nog bezig zijn. Als de activiteiten echter al zijn voltooid,\nmoet hij de IN niet meer registreren."
+    },
+    {
+      "id": "e13",
+      "sourceId": "rsz-checkinatwork-faq-2025-10-15",
+      "sourceSha256": "27c66c598b0dc3ece5d3685a5605af07710b61cd60ade83147ad282a2f333422",
+      "passageId": "p-704ad14f90013fc9041292c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alleen schoonmaakactiviteiten in opdracht van derden vallen onder deze"
+    },
+    {
+      "id": "e14",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-247a43fafc1c1c262ba9acf9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "medewerkers zich bij het eerstvolgende registratiemoment (begin of einde van het werk)"
     }
   ],
   "actor": {
@@ -97,22 +157,21 @@
   },
   "conditions": [
     {
-      "text": "RSZ's REST user guide 1.4 of 3 September 2026 (rsz-checkinatwork-rest-user-guide-1-4, technical guidance, INSTRUCTION, not law): the webservice accepts only registrations made in real time, not those sent more than 10 minutes late, and confirms each created registration in its answer; a time held in a device and sent later than that is not accepted as a registration.",
-      "evidenceIds": ["e2", "e3", "e4"]
-    }
-  ],
-  "exceptions": [
+      "text": "RSZ's REST user guide 1.4 of 3 September 2026 (rsz-checkinatwork-rest-user-guide-1-4, technical guidance for the service Check in and out at work, which RSZ announces for works in immovable property from 1 April 2027, not for the current Checkinatwork service; INSTRUCTION, not law): that webservice accepts only registrations made in real time, not those sent more than 10 minutes late, and confirms each created registration in its answer; a time held in a device and sent later than that is not accepted as a registration there.",
+      "evidenceIds": ["e2", "e3", "e4", "e9"]
+    },
     {
-      "text": "RSZ procedures v5.0 (INSTRUCTION, not law, undated): a failure of the infrastructure exempts workers from registering at that moment, if verifiable; a forgotten registration cannot be put right; a person who forgot the smartphone or has a flat battery cannot register and risks a sanction.",
-      "evidenceIds": ["e5", "e6", "e7", "e8"]
+      "text": "RSZ procedures v5.0 (for the service Check in and out at work, which RSZ announces for works in immovable property from 1 April 2027, not for the current Checkinatwork service; INSTRUCTION, not law, undated; not a legal derogation): when no channel works because of an infrastructure failure (for example a power cut or internet outage) that is not caused by the employer or by means it provides, workers are exempt from registering at that moment and register at the next registration moment once the failure is fixed; the reason invoked may be verified by the competent services. A forgotten registration cannot be put right; RSZ's FAQ of 15 October 2025 (written for cleaning activities) says that a worker who forgot an IN must still register it as soon as this is noticed while the activities are going on, and no longer once they are over. A person who forgot the smartphone or has a flat battery cannot register and risks a sanction.",
+      "evidenceIds": ["e5", "e6", "e7", "e8", "e9", "e10", "e11", "e14", "e12", "e13"]
     }
   ],
+  "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Read from the archived Justel consolidated text of royal-decree-2014-02-11, updated only to 19 December 2022. The royal decree of 16 September 2026 (checkinatwork-amendment-royal-decree-2026-09-16, in force 1 January 2027) amends arts. 1, 4, 7, 8, 9 and 11 and repeals art. 10 but does not amend art. 2, so this paragraph keeps its wording before and after 1 January 2027 as far as that decree is concerned. Amendments between 19 December 2022 and 16 September 2026, if any, were not checked; the Programme Act of 30 May 2026 (programme-act-2026, arts. 124 to 131) does not amend the decree and requires data to be sent immediately to the database (art. 126, recorded in lk-8d0d007c-fcb1-432b-9199-299fdf755dfe); Justel has no 2027 consolidation yet.",
-    "Relevant to offline operation: an offline-queued check-in is not an official registration until it reaches the RSZ database. Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
-    "Follow-up 2026-12-10: RSZ's REST user guide 1.4 and procedures v5.0 (guidance, not law) were added: late data are not accepted and a forgotten registration cannot be corrected, which agrees with art. 2. The limitation that the Programme Act of 30 May 2026 was not checked was corrected (it does not amend art. 2). Committee report 024 says nothing on device data."
+    "Relevant to offline operation: an offline-queued check-in is not an official registration until it reaches the RSZ database. Research proposition based on the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "Follow-up 2026-12-10: RSZ's REST user guide 1.4 and procedures v5.0 (guidance, not law) were added: late data are not accepted and a forgotten registration cannot be entered afterwards, which agrees with art. 2. Both concern Check in and out at work; until 31 December 2026 art. 4 of the decree still allows anticipatory registration in the current service (lk-cea528cd-24b3-4235-8518-a8dad3138083). No archived legal text provides an exemption for infrastructure failure, so it is recorded as guidance among the conditions, not as an exception. The limitation that the Programme Act of 30 May 2026 was not checked was corrected (it does not amend art. 2). Committee report 024 says nothing on device data."
   ],
   "secondOpinions": [
     {
@@ -122,14 +181,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-checkinatwork-and-check-in-and-out-at-work"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "76dccefa3028bfc58879f441d0730445ec73fe9097a307db5230e791960eacf1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 2 of the royal decree of 11 February 2014 was read in full with the cited pages of RSZ's REST user guide 1.4 and procedures v5.0, which are marked as guidance; every claim has a quote that says it. It applies to a construction company whose app queues check-ins offline: data held in a device are not the official registration."
-  }
+  "review": null
 }
