@@ -1,0 +1,638 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b5d4222a65577240d6fda426",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:00:06Z",
+  "completedAt": "2026-12-24T13:10:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+    "lk-2239b610-2796-49e6-8b7c-f04f09e9e70b",
+    "lk-22b34796-4318-404c-a5fb-31834c94cec4",
+    "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+    "lk-34370481-46ae-4766-975a-19b841a024ea",
+    "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+    "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+    "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+      "inputSha256": "79a574a314cc610b1330fdf59848422bcd99b81857bde59e0429bf987b783443",
+      "outputSha256": "ff018974abde5330d8621caee1253382f3c855f1d56a8306a02b99cae7862025",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[claude-20261224-lr7-dates-67 (lp-a7092bf7c001ab4d56fa0cdc) f1] The recorded start 2024-06-22 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27° and added points 39° and 40° of art. 2; the quoted definitions were not changed. Art. 7, § 1 dates from 23 February 2017, when only the word 'Bestendige' was removed. The stated rule is supported from 2017-02-23. The rule is not hidden today.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Set applicationFrom to 2017-02-23 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e2"
+          ],
+          "id": "f1",
+          "resolutionNote": "Not adopted as proposed. Only one version of art. 2 is archived (Codex 1505113, from 22 June 2024, no end date); the amending act the reviewer names is not archived, so whether the quoted text read the same before that version cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom value is kept and its note now says that this is the only archived version, that an earlier start of the quoted text is UNKNOWN, and from when the other quoted passages start. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e2",
+            "p-91b257234afbfd0f06fd8b1a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9de2e42bd7975cfad06ed3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and the amending decrees of the Soil Decree and VLAREBO: not archived; consolidations read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "notes": "LR5 improvement 2026-12-24: applicationFrom note states art. 2 is archived in one version only (value unchanged)."
+    },
+    {
+      "propositionId": "lk-2239b610-2796-49e6-8b7c-f04f09e9e70b",
+      "inputSha256": "d89927976dc70b87eaf095adb1bbf2fdc3b747677ca8ce31f3909215ad1dc089",
+      "outputSha256": "a6964dbc85d29ef0aea6b13f74d6f85e4aee908fe8d453f5480e34c377082e63",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title calls Chapter XIV 'site-level soil remediation', but 'dit hoofdstuk' in art. 145 is Title III, Chapter XIV 'Sites' as a whole (site designation, site investigation, site-level remediation and Section IV 'Site versus grond'); the action text ('the site chapter') is right.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'Site-level soil remediation (Soil Decree Chapter XIV)' in the title by 'Applying the Sites chapter (Soil Decree Chapter XIV)'.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The Codex table of contents of flemish-soil-decree-2006 heads the chapter 'HOOFDSTUK XIV Sites' (first section 'Afdeling I Vaststelling van een site'), and art. 145, first paragraph, reads 'De toepassing van dit hoofdstuk heeft geen schorsend effect ...'; the title now reads 'Applying the Sites chapter (Soil Decree Chapter XIV)' and the action names Chapter XIV 'Sites'.",
+          "resolutionEvidence": [
+            "e1",
+            "p-d6126be75542f236d9435a1b"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[claude-20261224-lr7-dates-67 (lp-a7092bf7c001ab4d56fa0cdc) f1] The recorded start 2024-06-22 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27° and added points 39° and 40° of art. 2; the quoted definitions were not changed. Art. 145 dates from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e3"
+          ],
+          "id": "f2",
+          "resolutionNote": "Not adopted as proposed. Only one version of art. 2 is archived (Codex 1505113, from 22 June 2024, no end date); the amending act the reviewer names is not archived, so whether the quoted text read the same before that version cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom value is kept and its note now says that this is the only archived version, that an earlier start of the quoted text is UNKNOWN, and from when the other quoted passages start. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e3",
+            "p-91b257234afbfd0f06fd8b1a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6126be75542f236d9435a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and the amending decrees of the Soil Decree and VLAREBO: not archived; consolidations read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "notes": "LR5 improvement 2026-12-24: title and action name Chapter XIV 'Sites' as a whole; applicationFrom note made specific (value unchanged)."
+    },
+    {
+      "propositionId": "lk-22b34796-4318-404c-a5fb-31834c94cec4",
+      "inputSha256": "2372abf5f69d75d9e494f5062688012da939688a9c458eee1d5d68fc5b3ced6f",
+      "outputSha256": "130a6c7a71e7bf141d3671c3cc140500af29b337a696568965134a1b46604820",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] VLAREBO art. 18 (version 1277547) also gives the applicant sixty days after receiving the inadmissibility decision to make the request meet the admissibility requirements, failing which the request is deemed definitively inadmissible; the exception says only that the delivery term does not run, which omits the cure period and leaves open when a cured request counts as admissible.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the exception: the applicant may within sixty days after receipt of the inadmissibility decision make the request compliant; otherwise it is deemed definitively inadmissible (VLAREBO art. 18, second sentence). When the 14/60-day delivery term starts for a cured request is not stated in the text and is unknown.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. VLAREBO art. 18 (Codex 1277547, from 1 February 2016), second paragraph, reads 'Binnen een termijn van zestig dagen na ontvangst van die beslissing zorgt de aanvrager ervoor dat de aanvraag voldoet aan alle ontvankelijkheidsvereisten, vermeld in het eerste lid. Als dat niet het geval is, wordt de aanvraag geacht definitief onontvankelijk te zijn.' Quoted as e7 and stated in the exception; when the delivery term starts for a request made compliant is stated as unknown, since the text does not say.",
+          "resolutionEvidence": [
+            "e4",
+            "e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] VLAREBO art. 18 also gives the applicant sixty days after receipt of the inadmissibility decision to complete the request, failing which it is deemed definitively inadmissible; the exception states only the 14-day inadmissibility notice and adds, without text support, that the delivery term 'does not run on that request'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Add the 60-day cure period of VLAREBO art. 18, second paragraph (quote it), and replace 'the delivery term then does not run on that request' with a statement that the term runs from receipt of an admissible request (art. 5, § 2), so a completed request starts it; when a completed request counts as received is not stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The sixty-day cure period of VLAREBO art. 18, second paragraph, is quoted (e7) and stated in the exception; the unsupported words 'the delivery term then does not run on that request' are replaced by the rule of art. 5, § 2 that the term runs from receipt of the admissible request (e1), with the start for a completed request stated as not given in the text and unknown.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e7"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[claude-20261224-lr7-dates-67 (lp-a7092bf7c001ab4d56fa0cdc) f1] The recorded start 2019-04-01 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 8 December 2017 replaced only art. 4, § 2 from 1 April 2019; the quoted § 1 is older. The newest other quoted text is VLAREBO art. 18 (1 February 2016). The stated rule is supported from 2016-02-01. The rule is not hidden today.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Set applicationFrom to 2016-02-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e6"
+          ],
+          "id": "f3",
+          "resolutionNote": "Not adopted as proposed. Only one version of art. 4 is archived (Codex 1329939, from 1 April 2019, no end date); the amending act the reviewer names is not archived, so whether the quoted text read the same before that version cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom value is kept and its note now says that this is the only archived version, that an earlier start of the quoted text is UNKNOWN, and from when the other quoted passages start. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e6",
+            "p-9be3b495b3658523159c337e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-040af99ade28440742236ad6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c870695c216e9a8f05b3be6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76be2f9b6b5921836e87a65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03bcf20b7265bf527b3f20c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and the amending decrees of the Soil Decree and VLAREBO: not archived; consolidations read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "notes": "LR5 improvement 2026-12-24: exception quotes the VLAREBO art. 18 sixty-day cure period and drops the unsupported 'term does not run' wording; applicationFrom note made specific (value unchanged)."
+    },
+    {
+      "propositionId": "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+      "inputSha256": "8de8c034e128723f989e269b61688c0f5752ef7ff9174c4b4c30fa4063bea363",
+      "outputSha256": "888d1f6de23f43c35c0ce7242087d3661925fb816bd777d7a61b168ce7881abe",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[claude-20261224-lr7-dates-67 (lp-a7092bf7c001ab4d56fa0cdc) f1] The recorded start 2026-03-23 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 27 February 2026 (in force 23 March 2026) only added the second and third paragraphs of art. 138, § 1, which are not quoted; the quoted first paragraph got its present wording on 1 April 2019. The stated rule is supported from 2019-04-01. The rule is not hidden today.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Set applicationFrom to 2019-04-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e5"
+          ],
+          "id": "f1",
+          "resolutionNote": "Not adopted as proposed. Only one version of art. 138 is archived (Codex 1540454, from 23 March 2026, no end date); the amending act the reviewer names is not archived, so whether the quoted text read the same before that version cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom value is kept and its note now says that this is the only archived version, that an earlier start of the quoted text is UNKNOWN, and from when the other quoted passages start. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e5",
+            "p-78c424dada467c41a117b496"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea7c1ab433fc8f6b0b2ad8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e534a73a551ea978e1634366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826913472e6f9978d714cb7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and the amending decrees of the Soil Decree and VLAREBO: not archived; consolidations read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "notes": "LR5 improvement 2026-12-24: applicationFrom note states art. 138 is archived in one version only (value unchanged)."
+    },
+    {
+      "propositionId": "lk-34370481-46ae-4766-975a-19b841a024ea",
+      "inputSha256": "f55525d7c71446a7fb0da934ec4d50d21199fdea71ddd6fffbcc418e762c94be",
+      "outputSha256": "788a21f234826c3699646844c3491e850a42fbb81f59fd975f963cef0e34ab79",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says whether the Flemish Government prescribed other documents was not verified and is unknown, but the archived VLAREBO art. 211 (version 1553785 from 6 December 2026, before that version 1106268) implements the appeal of art. 146: it is sent by registered post or delivered against receipt to the Flemish Government at the address of the legal service, and prescribes a copy of the contested decision only for the art. 153 appeal; no further document is prescribed for the art. 146 appeal in that article.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the 'unknown' sentence by: VLAREBO art. 211 (version from 6 December 2026) addresses the appeal to the Flemish Government at the address of its legal service and prescribes no further document for the art. 146 appeal; other implementing rules were not searched.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. VLAREBO art. 211 in both archived versions (Codex 1106268, 1 June 2008 to 5 December 2026; Codex 1553785, from 6 December 2026) reads 'Het beroep, vermeld in artikel 146 en 153 van het Bodemdecreet, wordt ... betekend of tegen ontvangstbewijs afgegeven aan de Vlaamse Regering, per adres van de juridische dienst.' and requires 'een afschrift van de bestreden beslissing' only 'Bij het beroep, vermeld in artikel 153'. The limitation now states this, both versions and passages named, and keeps unknown only whether another implementing rule prescribes further documents (other rules were not searched).",
+          "resolutionEvidence": [
+            "p-6dd40e711064aa0886ad8a63",
+            "p-09747c0604f598c2358fe659"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf2f5cc5dee46a43a8444b11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd40e711064aa0886ad8a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and the amending decrees of the Soil Decree and VLAREBO: not archived; consolidations read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "notes": "LR5 improvement 2026-12-24: limitation reports VLAREBO art. 211 (both versions) instead of calling the implementing rules unverified; applicationUntil note names art. 153's publisher end."
+    },
+    {
+      "propositionId": "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+      "inputSha256": "4148d33401b5286d20e7bf42126b608142aa130699b1ab320739e55e78d35d89",
+      "outputSha256": "48f7e8c540ed9325468e2e93e1bad12f03e9eb92575fd198198bd6f2e75c7a8c",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[claude-20261224-lr7-dates-67 (lp-a7092bf7c001ab4d56fa0cdc) f1] The recorded start 2024-06-22 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27° and added points 39° and 40° of art. 2; the quoted definitions were not changed. Art. 27, § 1 dates from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e3"
+          ],
+          "id": "f1",
+          "resolutionNote": "Not adopted as proposed. Only one version of art. 2 is archived (Codex 1505113, from 22 June 2024, no end date); the amending act the reviewer names is not archived, so whether the quoted text read the same before that version cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom value is kept and its note now says that this is the only archived version, that an earlier start of the quoted text is UNKNOWN, and from when the other quoted passages start. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e3",
+            "p-91b257234afbfd0f06fd8b1a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45d84bf551180738cd79fd31",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and the amending decrees of the Soil Decree and VLAREBO: not archived; consolidations read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "notes": "LR5 improvement 2026-12-24: applicationFrom note states art. 2 is archived in one version only (value unchanged); applicationUntil note names art. 27's publisher end 2999-12-31 and its condition (same defect as finding f2 on lk-71fc7c4a, fixed here too)."
+    },
+    {
+      "propositionId": "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+      "inputSha256": "42e86dcf7ba3f18e308817ee26a9b4051f4becaa8fd4ec0991a86289a6711767",
+      "outputSha256": "8435408017c0e3504fa39f4433acfafd4d874fa488c88754fc9132d58fb695fe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] VLAREBO art. 143 (OVAM informs the transferor of its decision on the reasoned position within sixty days) and art. 144 (the risk land may be transferred once OVAM has communicated that an art. 105, § 1 element is met and the § 2 derogation does not apply) implement this exemption and govern when the transfer may take place; the record does not mention them.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: the procedure is in VLAREBO arts. 143-144: the transferor sends its reasoned position to OVAM, OVAM decides within sixty days, and the transfer may take place once OVAM has communicated its decision that the ground is met and § 2 does not apply.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. VLAREBO art. 143 (Codex 1356523, from 1 April 2019) reads 'De OVAM stelt de overdrager of de gemandateerde binnen een termijn van zestig dagen na ontvangst van het gemotiveerde standpunt in kennis van haar beslissing.' and art. 144 (Codex 1106201, from 1 June 2008) 'De risicogrond kan overgedragen worden als de OVAM haar beslissing heeft meegedeeld dat aan een van de elementen, vermeld in artikel 105, § 1, ... voldaan is, en dat de afwijking vermeld in artikel 105, § 2, ... niet van toepassing is.' Both quoted (e8, e9) and stated as a timing entry on the implementing procedure.",
+          "resolutionEvidence": [
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The condition paraphrases only art. 104, § 1 (clear indications of new contamination exceeding or threatening to exceed the standards); the exemption also covers the § 2 requirements, which apply where OVAM finds the standards exceeded on the basis of a descriptive investigation report or the land information register.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "State that art. 104 applies where OVAM finds clear indications of new contamination (§ 1, descriptive investigation) or finds the standards exceeded (§ 2, remediation project, undertaking and security), and cite art. 104, § 2 (p-46c7dcb6c51ce0a8740627f6).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Art. 105, § 1 relieves the transferor of the descriptive investigation 'of de vereisten, vermeld in artikel 104, § 2'; art. 104, § 2 (Codex 1505131) applies where OVAM 'van oordeel is dat de bodemsaneringsnormen overschreden zijn'. The condition now states both § 1 and § 2 of art. 104, quoting § 2 from passage p-46c7dcb6c51ce0a8740627f6 (e7).",
+          "resolutionEvidence": [
+            "e4",
+            "e7",
+            "e1"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[claude-20261224-lr7-dates-67 (lp-a7092bf7c001ab4d56fa0cdc) f1] The recorded start 2024-07-20 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 17 May 2024 with various provisions (in force 20 July 2024) only extended the last sentence of art. 105, § 1, 2°; the quoted point 1° and § 2 were not changed. The change of art. 104 of 22 June 2024 only added § 4. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6"
+          ],
+          "id": "f3",
+          "resolutionNote": "Not adopted as proposed. Only one version of arts. 104 and 105 is archived (art. 105 Codex 1511877 from 20 July 2024 and art. 104 Codex 1505131 from 22 June 2024, no end date); the amending act the reviewer names is not archived, so whether the quoted text read the same before that version cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom value is kept and its note now says that this is the only archived version, that an earlier start of the quoted text is UNKNOWN, and from when the other quoted passages start. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e1",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60b98cefc002b168be51130b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d8c64e199667b75fc2b93c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c7dcb6c51ce0a8740627f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and the amending decrees of the Soil Decree and VLAREBO: not archived; consolidations read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 104 condition covers §§ 1 and 2 (e7); timing entry on VLAREBO arts. 143-144 (e8, e9); applicationFrom note made specific (value unchanged)."
+    },
+    {
+      "propositionId": "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06",
+      "inputSha256": "6ea52e5cf7225d4d1bbf7a95d49ad02f95ee0705cbfed325bce61929f0074127",
+      "outputSha256": "775ee7e5e53dc2b4e21e23ee72690f2378da60b9551b190c1f5d63cbc3f34e19",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The condition says whether the Flemish Government prescribed other documents was not read and is unknown, but the archived VLAREBO art. 211 (version 1553785 from 6 December 2026) implements the art. 153 appeal: it is sent by registered post or delivered against receipt to the Flemish Government at the address of its legal service, with a copy of the contested decision on pain of inadmissibility; it prescribes no other document.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in the condition that VLAREBO art. 211 (version from 6 December 2026) addresses the appeal to the Flemish Government at the address of its legal service and requires only the copy of the contested decision; other implementing rules were not searched.",
+          "evidenceIds": [
+            "e5"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. VLAREBO art. 211 in both archived versions (Codex 1106268 until 5 December 2026, e9; Codex 1553785 from 6 December 2026, e10, e11) addresses the art. 153 appeal to the Flemish Government 'per adres van de juridische dienst' and requires 'op straffe van niet-ontvankelijkheid, een afschrift van de bestreden beslissing'; it names no other document. Conditions 0 and 1 now state this; unknown remains only whether another implementing rule prescribes further documents.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f1] The review-intensity reading (art. 155, § 1: marginal review) is not a condition of lodging the appeal; it is a separate rule on the Government's review, held in lk-101b714a, and is already stated as a reading in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e8"
+          ],
+          "proposedCorrection": "Remove conditions[3] and keep the review-intensity reading only in the limitations with a reference to lk-101b714a-cc72-4ae3-836a-5bd982212da1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. The review intensity under art. 155, § 1 (e8) is a rule on the Government's review, not a condition of lodging the appeal; the former condition 3 is removed and the reading stays in limitation 0, which now points to lk-101b714a-cc72-4ae3-836a-5bd982212da1 (art. 155, § 1).",
+          "resolutionEvidence": [
+            "e8"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[claude-20261224-lr7-dates-67 (lp-b2e9c6bde833d43cf965daef) f1] The recorded start 2026-08-20 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 26 June 2026 (in force 20 August 2026), arts. 59 and 60, only removed 'bij aangetekende brief' from art. 154, § 2 and art. 155, § 2; the quoted § 1 texts were not changed. The decree of 8 December 2017 replaced only art. 4, § 2 from 1 April 2019; the quoted § 1 is older. Art. 27, § 1 and art. 154, § 1, first paragraph date from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e8"
+          ],
+          "id": "f3",
+          "resolutionNote": "Not adopted as proposed. Only one version of arts. 154 and 155 is archived (Codex 1548629 and 1548630, from 20 August 2026); the amending act the reviewer names is not archived, so whether the quoted text read the same before that version cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom value is kept and its note now says that this is the only archived version, that an earlier start of the quoted text is UNKNOWN, and from when the other quoted passages start. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e3",
+            "e8"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "[claude-20261224-lr7-dates-67 (lp-b2e9c6bde833d43cf965daef) f2] The note says the archived Codex version shows no end date. The archived text does show a publisher end of 2999-12-31 with a condition (date to be set by the Flemish Government) and a future version in which the appeal is dropped (decree of 18 June 2021). OPEN_ENDED is still fair today, because that date is not set.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that the version ends on a date the Flemish Government still has to set, and that the future version no longer contains this appeal.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "resolutionNote": "Accepted in part. The current versions of arts. 27 (Codex 1248593), 153 (1124492), 154 (1548629) and 155 (1548630) carry EindDatum 2999-12-31 with EindDatumConditie 'DateToBeDeterminedByFlemishGovernment', and the archived future versions (1429113: art. 27, § 1 without the appeal sentence, p-45d84bf551180738cd79fd31; 1429133-1429135: '...') exist. The applicationUntil note now says so and keeps OPEN_ENDED because no end date is set. The decree of 18 June 2021 the reviewer names is not archived and is not cited.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "p-45d84bf551180738cd79fd31",
+            "p-53dd62b63b61ec9bcb5c5ac7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd40e711064aa0886ad8a63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45d84bf551180738cd79fd31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3822e406-7c93-48de-b95e-4255060ffcd3": "48f7e8c540ed9325468e2e93e1bad12f03e9eb92575fd198198bd6f2e75c7a8c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and the amending decrees of the Soil Decree and VLAREBO: not archived; consolidations read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "notes": "LR5 improvement 2026-12-24: review-intensity reading moved out of the conditions; VLAREBO art. 211 stated in both archived versions (e9-e11); applicationFrom and applicationUntil notes corrected (value and status unchanged)."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9486 propositions, worktree at main fd10de9b41d7 with the eight corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9486 records, 3649 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-1da325dd-fbfe-490f-9935-93e3fd4f8942 and validate.history fr-0c6a9caa-9bad-42b2-a8a5-b41d53101bf8",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 8 records at main ba81ddb46241, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-b5d4222a65577240d6fda426, fence 1928 (scope improvement:lp-06545a4367fe482f5a2e4969), routed by improvement.plan fr-e0c3c0a8-4a46-49d8-86c4-c6957cb08221. Findings handled: blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b and FINAL_REVIEW results claude-20261224-lr7-dates-67 (lp-a7092bf7c001ab4d56fa0cdc, lp-b2e9c6bde833d43cf965daef); all findings MINOR; content findings resolved, TIME findings bounded (only one archived version of the latest-starting article; amending acts not archived), none dismissed. No split, merge or supersession. Twin fixed in the package: the applicationUntil note of lk-3822e406 had the same 'no end date' defect as finding f2 on lk-71fc7c4a."
+}
