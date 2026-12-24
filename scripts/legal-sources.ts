@@ -13112,6 +13112,28 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '7699547b0aa2c5827b4d189782357e5f6ad1819977ff93ab6f937ac792cb5770',
   },
+  {
+    id: 'be-2020030794-gazette-article',
+    title:
+      'Erratum of 28 April 2020 to the royal decree of 8 September 2019 on Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2020030794, Dutch Gazette page: two references removed from the Book 3 concordance',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2020-04-28&numac=2020030794',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ce7b2acb1be12ee81ded3cd1513d0fd1f1abf29ed0d8ca656c770bb4f5a73610',
+  },
+  {
+    id: 'be-2022015445-justel-nl',
+    title:
+      'Royal decree of 10 July 2022 inserting chapter 7.22 in Book 1 and amending Books 1 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2022015445, Dutch Justel copy: arts. 1 to 5 and annex, without figures 7.17 to 7.20',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/07/10/2022015445/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1e454c8bdea420fca1dade185047c3d645cef6a18d1fca72bf663a846b326deb',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
