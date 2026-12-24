@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d5855840-ce1c-4a09-8096-9120c0e0c765",
   "kind": "exception",
   "title": "VLAREM II annex 5.17.2, point 6 (construction and control of fixed tanks, version from 1 January 2025): the annex applies to tanks built from 1 January 2025; tanks built earlier meet annex 5.17.2 as it applied before that date unless otherwise provided, except that double-walled tanks built before 2025 meet the rules on monitored penetrations below liquid level from the first general inspection after 1 January 2026 (or get a bund instead); private heating-oil tanks under 5,000 kg are exempt from the monitored-penetration rules; the annex applies to new prototype inspections from 1 January 2025 and running ones are adapted by 1 January 2026",
@@ -116,6 +116,7 @@
     "The annexes 5.17.2, 5.17.3 and 5.17.7 apply to classified tanks of chapter 5.6 and section 5.17.4 and to private heating-oil tanks of chapter 6.5 as the articles refer to them; much of their text addresses tank and system builders and the recognised experts who inspect them.",
     "Extraction anomaly: the annex text is mechanically labelled 'Art. 6.5.7.2' in the passage index because it follows that article; the annex headings in the text ('BIJLAGE 5.17.x. (vanaf 2025-01-01)') show the real location.",
     "The annex's general part and supplementary manhole requirements are covered by lk-deb5acad-1ee4-4256-906a-17370f0b9c32, lk-ef7779ee-54ba-43bc-9d7b-71ab67dc9d42 and lk-910f502f-5d67-4930-a03c-85dcdc6a481b. Points 2-5 (construction files, prototype inspection, technical file, identification plate and the declaration-of-conformity model) were read and not turned into propositions because they address builders and experts.",
+    "LR5 improvement 2026-12-24: split into lk-be0d4e74-5566-4289-8279-f42201c4ea8a (temporal scope), lk-da062a5b-217d-495e-bd77-e7b61fcb953d (double-walled catch-up and private heating-oil exemption, now with the point 1 rule on openings above the maximum fuel level) and lk-74675622-f358-4efd-92bc-bdebc885f8f4 (prototype-inspection transition); this record keeps its original text, evidence and history and is no longer the current statement.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -126,14 +127,14 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "35085559b89d6c69c4006d8de63cb662db4e8ed6fd4fdc830bcd9b0111a8bfed",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: annex 5.17.2 point 6 and the double-walled tank rule in point 1 (version from 1 January 2025) say what is claimed, including the bund alternative and the heating-oil exemption. It concerns a company that operates fixed fuel tanks at a depot or site in Flanders."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining independently operative rules of annex 5.17.2 point 6 for different actors (temporal scope, double-walled catch-up with the private heating-oil exemption, prototype-inspection transition); an Opus initial review (claude-w25-rev-b, package lp-99609775e3a39bb3b04a4f18) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-be0d4e74-5566-4289-8279-f42201c4ea8a",
+      "lk-da062a5b-217d-495e-bd77-e7b61fcb953d",
+      "lk-74675622-f358-4efd-92bc-bdebc885f8f4"
+    ]
   }
 }

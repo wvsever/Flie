@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a89021ca623e7239cec781bb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:12:18Z",
+  "completedAt": "2026-12-24T17:23:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    }
+  ],
+  "assigned": ["lk-69297d33-c7b2-4397-a554-7641c3d4e5f6"],
+  "items": [
+    {
+      "propositionId": "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+      "inputSha256": "357f37e78d276a39a8aa5edd5ea9862422873b633e2fa1a23284aca3540e99be",
+      "outputSha256": "af2a0ab0398b27d26ab7c7e0f06903387513f4bc46aaa51176d5418ba14e399e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 9.1.12/3, § 2, applies the earlier trigger to office and school buildings 'van publieke organisaties'. 'Publieke organisatie' is a defined term (Energy Decree art. 1.1.3, 104°/1, applied to the order by Energiebesluit art. 1.1.1, § 1): it lists federal, Flemish, provincial and municipal authorities with their agencies, intermunicipal bodies, police and emergency zones, public enterprises, but also all educational institutions (onderwijsinstellingen), welfare and health facilities, polders and wateringen and certain cooperation bodies. The record uses the term without this definition, so its scope (for example a private school building) cannot be applied correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "flemish-energy-decree-2009 art. 1.1.3, 104°/1 (version from 13 August 2026; earlier versions not archived)",
+          "proposedCorrection": "Add the definition of publieke organisatie from Energy Decree art. 1.1.3, 104°/1 (via Energiebesluit art. 1.1.1, § 1) as a scope condition with its own evidence, and note that the archived definition is the version from 13 August 2026 while the 2013 trigger concerns earlier files.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Energiebesluit art. 1.1.1, § 1 applies the definitions of the Energy Decree of 8 May 2009 to the order; Energy Decree art. 1.1.3, 104°/1 defines publieke organisatie in points a) to m), including i) 'de onderwijsinstellingen'. A new condition lists the whole definition with its own evidence (e3, e4, e5), and a limitation states that the definition is archived only in the version from 13 August 2026 (art. 1.1.1, § 1 in the version from 20 July 2026 and the Codex text from 7 January 2027) and that the definitions for files from 2013 to 2022 were not read.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "p-c3d6289294de78d0e6eb6f2d",
+            "p-f087d6bd40bd71aa217d0238",
+            "p-1127c4881fdb0f307cc248d5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The text attaches the requirement to the new office or school building of a public organisation, not to the organisation as constructor; the actor 'public organisation constructing' is an inference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the paragraph names no actor and that the requirement concerns the new office or school building of a public organisation (the building owner/declarant is an inference).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. § 2 and § 1, first paragraph, name no addressee. The actor now says so and adds, as context, that Energy Decree art. 11.1.9, § 1 makes the permit holder or the notifier the EPB declarant for a building subject to EPB requirements, marking the link to this requirement as an inference; DEPENDS_ON lk-f4973d45 added.",
+          "resolutionEvidence": ["e1", "e2", "e7", "p-ee9fc4812325e08dc7241f7a"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f3] Paragraph 1, first paragraph, also says that systems installed in such buildings need not meet the conditions of art. 9.1.12/2, 1°, b and c, 2°, b, 3°, a and 4°, a; the record omits this part of the requirement it applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the relaxation of the system conditions to the quantities or a condition, quoting the second sentence of § 1, first paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The second sentence of § 1, first paragraph ('Systemen, geïnstalleerd in dergelijke gebouwen, moeten niet voldoen aan de voorwaarden vermeld in 9.1.12/2, 1°, b en c, 2°, b, 3°, a en 4°, a.') is quoted as e6 and added as a condition.",
+          "resolutionEvidence": ["e6", "p-423535d35efda6188f7b01cc"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The archived version 1454275 applies, per the publisher comment, only to files submitted from 1 January 2023; under it the 2013 trigger of § 2 has no practical effect. The 2013/2014 cohorts it describes were governed by earlier versions that are not archived. The record says this in legalValidity and limitations, but the timing claim reads as if the archived text governed those cohorts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to the timing entry that the archived version governs files from 1 January 2023 only and that the text of the versions applicable to 2013–2022 files is unknown.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The timing entry now states that the 2013 trigger is worded as in version 1454275 (start 1 January 2023), which per the publisher comment first applies to files from 1 January 2023, that the archived Codex version from 7 January 2027 repeats it unchanged (e8, e9), and that the text governing files from 2013 to 2022 is not archived and unknown.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e8",
+            "e9",
+            "p-69297d33c7b22397b5547641",
+            "p-def04b45fc62006b1e9ef5a6",
+            "p-3100e3aa44fd8ec53098f51f"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 9.1.12/3 names no actor: § 2 concerns office and school buildings 'van publieke organisaties' and § 1 is impersonal ('halen minimaal'). 'Public organisation constructing' is an inference; the title also names no article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'Not named; the requirement attaches to new office and school buildings of public organisations (the EPB declarant bears it under the EPB rules, not read here)'. Title: add 'Energiebesluit art. 9.1.12/3, § 2'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Actor corrected as in rev-a f2 (no named addressee; EPB declarant added as context under Energy Decree art. 11.1.9, § 1, with its link to this requirement marked as an inference). The title now names Energiebesluit art. 9.1.12/3, § 2 and the archived versions.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "p-69297d33c7b22397b5547641",
+            "p-ee9fc4812325e08dc7241f7a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69297d33c7b22397b5547641",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-423535d35efda6188f7b01cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f087d6bd40bd71aa217d0238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1127c4881fdb0f307cc248d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-def04b45fc62006b1e9ef5a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3100e3aa44fd8ec53098f51f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef4114942ae0b38831c8bfa5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+      },
+      "unreadSources": [
+        "Versions of Energiebesluit art. 9.1.12/3 before 1 January 2023 (governing files from 2013 to 2022): not archived.",
+        "Energy Decree art. 1.1.3, 104°/1 before 13 August 2026 and Energiebesluit art. 1.1.1, § 1 before 20 July 2026: not archived.",
+        "The instrument that produced the Codex version of art. 9.1.12/3 from 7 January 2027, with its start and transitional clauses: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: definition of public organisation, relaxation of system conditions, version-limited timing, actor and title corrected; § 2 and § 1, first paragraph, verified unchanged in the Codex version from 7 January 2027."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9683 propositions at main dd2fc1026292 with the correction; no error, no warning for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9683 records, 3847 edges, 0 errors, 0 dependency cycles, 36 warnings (on the assigned record only the existing UNRESOLVED_REFERENCES research-gap warning)"
+    },
+    {
+      "command": "Factory validate.proposition fr-f3b5d90e-fafb-4853-a0b9-7fc78bb635e0 and validate.history fr-3d295148-e63d-4ee2-ae7c-59a73f9f70e2",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main dd2fc1026292, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 357f37e78d27 -> af2a0ab0398b"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-a89021ca623e7239cec781bb, fence 2077 (scope improvement:lp-e0d6238682df6ec6fd62d35a), routed by improvement.plan fr-25fedebf-8671-4170-9011-816ec85757e7. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a (CORRECT; f1 MAJOR, f2 and f3 MINOR) and claude-w25-rev-b (PASS; f1 and f2 MINOR); all resolved, none dismissed. No split, merge or new record. Twins: none with the same defect found; lk-21aceebc and lk-0280b608 already state the definition of public organisation; lk-9934b851 and lk-fbd8a1e7 refer to public organisations under Energy Decree art. 7.7.3, § 1, third paragraph, a different reference not checked here."
+}
