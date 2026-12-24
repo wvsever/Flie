@@ -1,0 +1,528 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T04:36:50Z",
+  "executorCommit": "54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+  "requestCommit": "ee634522596b78bfe3bc45db6486c14f9c7d2448",
+  "resourceUsage": {
+   "processCpuNanoseconds": 210585865,
+   "processPeakRssBytes": 795840512,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 210585695,
+   "waitedChildCpuNanoseconds": 4960000,
+   "waitedChildPeakRssBytes": 795840512
+  },
+  "runAttempt": "1",
+  "runId": "51510259592",
+  "startedAt": "2026-12-24T04:36:50Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-bb35c3f6-f1d8-4640-a344-1e29be384580",
+ "requestSha256": "629a25884d91c4792bece14ff1bbbd220412510b0d953630d7518b5ddec1c6c7",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "70a24f42bab8be80f6ed4dd4f44d6dc9104a85100b5a329484af4974ef88f5c9",
+   "digestVersion": "2",
+   "executorCommit": "54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+   "mainCommit": "54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+   "propositionDigests": {
+    "lk-75dc0740-d5c4-41b7-accb-00db6cd27b2d": "715d1b4ef16452fb8bd2e641ab8a42639c12cbeef35b91ee42495616ab4bd29c",
+    "lk-81389cd7-8777-46cc-98e1-5074811f14f6": "eb57a1ca91266115838e4ae211257dc4a02bab0d90370306db81bf47eb59debd",
+    "lk-b14924dc-b55b-4512-b2b2-c4c7be5bf123": "7357bdff7ace13e6baf2472f3bb6a39901b4355ad3193882d20d7c4c0098c788",
+    "lk-b47e7091-d861-4f74-9d4f-d4ac0e95dcc5": "ea40cd4e82c3c9fae9e169bc21bb32d1c8e5e0f8b1aed667e9ce3ba44822c374",
+    "lk-cd2994b9-8dbe-4359-aca5-7a7cd78b7a58": "b742fe92dad76723ec13b51b4f8ac0afca643026f283114b571521e8a1431883",
+    "lk-fdf89cb9-48ec-4ae1-8e75-bd7549fe7e3b": "1f63284319fdf78aa8901499d2e52071e9342dd5024fc77a579eabc31c943adb"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "13e03d7cfeda3730995bb879d5339dbeac052992c49d28a47da2a48ba14a00ad",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "e92812142b10a932e4f15e7b7c17f15524dfa16b48ed02f4a3d7ed2cfd291273"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "9ed98a9e547dec5ba6d158222c461be996ce9a5c0fa027df5694f5fedb5c7005",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9ed98a9e547d; this record has ea40cd4e82c3",
+      "propositionId": "lk-b47e7091-d861-4f74-9d4f-d4ac0e95dcc5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ea40cd4e82c3c9fae9e169bc21bb32d1c8e5e0f8b1aed667e9ce3ba44822c374",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-aa7cda433e75185e5ca8c828",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aa7cda433e75185e5ca8c828",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aa7cda433e75185e5ca8c828",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aa7cda433e75185e5ca8c828",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aa7cda433e75185e5ca8c828",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-aa7cda433e75185e5ca8c828",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aa7cda433e75185e5ca8c828",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-53b5d18ab59c4fdd4354edd7",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-53b5d18ab59c4fdd4354edd7",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-53b5d18ab59c4fdd4354edd7",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-aa7cda433e75185e5ca8c828",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0b600878d9da485606fb7400",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b47e7091-d861-4f74-9d4f-d4ac0e95dcc5",
+    "valid": true
+   },
+   {
+    "currentDigest": "aead3f32631dbc430006539a18c9be826f500034b8d4e7e6a0b47e04c306a325",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest aead3f32631d; this record has 1f63284319fd",
+      "propositionId": "lk-fdf89cb9-48ec-4ae1-8e75-bd7549fe7e3b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1f63284319fdf78aa8901499d2e52071e9342dd5024fc77a579eabc31c943adb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2ce6d20ddd6225878b309727",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2ce6d20ddd6225878b309727",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2ce6d20ddd6225878b309727",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2ce6d20ddd6225878b309727",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2ce6d20ddd6225878b309727",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-feaed264473c5c6439e71334",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-53b5d18ab59c4fdd4354edd7",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-53b5d18ab59c4fdd4354edd7",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2ce6d20ddd6225878b309727",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2ce6d20ddd6225878b309727",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fdf89cb9-48ec-4ae1-8e75-bd7549fe7e3b",
+    "valid": true
+   },
+   {
+    "currentDigest": "df0b0a34c48e33c00480c5243f73d1ec452049776cb5e17370ae04dd857a4e77",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest df0b0a34c48e; this record has b742fe92dad7",
+      "propositionId": "lk-cd2994b9-8dbe-4359-aca5-7a7cd78b7a58",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b742fe92dad76723ec13b51b4f8ac0afca643026f283114b571521e8a1431883",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-99b57e5c732394fca20b3efd",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-99b57e5c732394fca20b3efd",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-99b57e5c732394fca20b3efd",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cd2994b9-8dbe-4359-aca5-7a7cd78b7a58",
+    "valid": true
+   },
+   {
+    "currentDigest": "054f16b4a6c91c8884cab3f8648d3c8780ca4fe0a199bfe945f2cb7473b627d5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 054f16b4a6c9; this record has eb57a1ca9126",
+      "propositionId": "lk-81389cd7-8777-46cc-98e1-5074811f14f6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "eb57a1ca91266115838e4ae211257dc4a02bab0d90370306db81bf47eb59debd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1dc638bf19173ffe0ea61d07",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1dc638bf19173ffe0ea61d07",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1dc638bf19173ffe0ea61d07",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1dc638bf19173ffe0ea61d07",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-81389cd7-8777-46cc-98e1-5074811f14f6",
+    "valid": true
+   },
+   {
+    "currentDigest": "cf76e4267256e5638076202221f09cf68399c9d4ec7d81099dabc01855bcca68",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cf76e4267256; this record has 7357bdff7ace",
+      "propositionId": "lk-b14924dc-b55b-4512-b2b2-c4c7be5bf123",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7357bdff7ace13e6baf2472f3bb6a39901b4355ad3193882d20d7c4c0098c788",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-418f012b73025b0112a69a73",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-418f012b73025b0112a69a73",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-418f012b73025b0112a69a73",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-418f012b73025b0112a69a73",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b14924dc-b55b-4512-b2b2-c4c7be5bf123",
+    "valid": true
+   },
+   {
+    "currentDigest": "852dd89a1ff0dc65e94d9f435b5dfc4daa43d0bcf1020072033eb72aa679ffed",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 852dd89a1ff0; this record has 715d1b4ef164",
+      "propositionId": "lk-75dc0740-d5c4-41b7-accb-00db6cd27b2d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "715d1b4ef16452fb8bd2e641ab8a42639c12cbeef35b91ee42495616ab4bd29c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-badb9f7c819a6271f9a94245",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-badb9f7c819a6271f9a94245",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f77bb0579d13b221203b05dc",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "sourceId": "gdpr-2016-679",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-75dc0740-d5c4-41b7-accb-00db6cd27b2d",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
