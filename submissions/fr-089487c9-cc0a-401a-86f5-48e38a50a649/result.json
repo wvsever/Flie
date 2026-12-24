@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5ad7d3aabd2442c83216477c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "7c7a8abfd5e544383a810a129eddbada3b422a9d",
+  "startedAt": "2026-12-24T08:26:13Z",
+  "completedAt": "2026-12-24T08:30:07Z",
+  "assigned": [
+    "lk-04d5daca-752d-4658-b269-b0ad20372bf1",
+    "lk-073f965b-5781-45e3-93d2-c8779cd1e480",
+    "lk-183630c5-a94a-4d04-82ee-8005ba758735",
+    "lk-a1fc1102-0bd8-4331-b9d9-ad401c5bdcdc",
+    "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+    "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+    "lk-f94e7944-3321-47e6-a512-33a32ec248c6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04d5daca-752d-4658-b269-b0ad20372bf1",
+      "inputSha256": "35eb4d342bab75820e1a561dd9081c9c1d38c0608ca6c4d7f0045a8a37a75f93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 61 (footnotes * and ***) of the same regulation says that for utility companies covered by art. 4.1.27, § 1, second paragraph, of the Energy Decree of 8 May 2009 'vraag' is read as 'aankondiging van werken' and 'antwoord' as 'overleg'. For works of those operators the execution modalities therefore come from the consultation on the announcement of works, not from an 'answer to the works request'; the record quotes the asterisks but does not explain them.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add a limitation: for utility companies covered by art. 4.1.27, § 1, second paragraph, Energy Decree, art. 61 reads 'vraag' as 'announcement of works' and 'antwoord' as 'consultation' (footnotes * and ***).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The Ghent supplementary sentence that the City may always impose conditions not provided in the Code or deviating from it is a power of the City (another actor), not a duty of the contractor; it is closely tied to the permit conditions and does not change the contractor's duty, so it does not block, but it reads better as context than as a condition of the contractor's action.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "State the City's power in a limitation or note as the source of extra or deviating permit conditions, keeping the condition limited to the contractor following the permit conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 61 footnotes * and *** (Energiedecreet reading of vraag/antwoord)"
+        },
+        {
+          "passageId": "p-42ddf2911ac1140e0c8f1c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 22 Ghent derogation"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 standard specification (Agentschap Wegen en Verkeer), latest version: not archived; its 'relevant provisions' were not read",
+        "College of mayor and aldermen decision setting the entry into force of NINF chapter III (art. 69): not archived",
+        "Any amendment or consolidated later version of the Ghent NINF regulation after the council decision of 25 January 2021: not archived, currency on the review date unverified",
+        "Energy Decree of 8 May 2009, art. 4.1.27, § 1, second paragraph, as amended on 16 March 2012 (referred to by art. 61 footnotes): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "35eb4d342bab75820e1a561dd9081c9c1d38c0608ca6c4d7f0045a8a37a75f93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ghent NINF rules bind utility companies, clients and their contractors carrying out utility or infrastructure works on Ghent public domain, which includes Belgian construction contractors working there.",
+        "blind": true
+      },
+      "notes": "Art. 28 (p. 29) read in full together with arts. 3, 22, 61, 66 § 4 and 69; quotations match the archived PDF; one rule (sources of the execution conditions the contractor must follow)."
+    },
+    {
+      "propositionId": "lk-073f965b-5781-45e3-93d2-c8779cd1e480",
+      "inputSha256": "84c4e1161e246461920c33664959358e72bb7b1080467758952c692c66bcee26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 standard specification (Agentschap Wegen en Verkeer), latest version: not archived; its 'relevant provisions' were not read",
+        "College of mayor and aldermen decision setting the entry into force of NINF chapter III (art. 69): not archived",
+        "Any amendment or consolidated later version of the Ghent NINF regulation after the council decision of 25 January 2021: not archived, currency on the review date unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "84c4e1161e246461920c33664959358e72bb7b1080467758952c692c66bcee26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ghent NINF rules bind utility companies, clients and their contractors carrying out utility or infrastructure works on Ghent public domain, which includes Belgian construction contractors working there.",
+        "blind": true
+      },
+      "notes": "Art. 28 (pp. 29-30) read in full; all quotations match; the record covers the protection of existing infrastructure and street fittings and the related contact duty as one cohesive rule; no other active record states it."
+    },
+    {
+      "propositionId": "lk-183630c5-a94a-4d04-82ee-8005ba758735",
+      "inputSha256": "d1c78d04e9b024463f160a8eb8ca496cedb834d538212b028582ee053a950b77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 standard specification (Agentschap Wegen en Verkeer), latest version: not archived; its 'relevant provisions' were not read",
+        "College of mayor and aldermen decision setting the entry into force of NINF chapter III (art. 69): not archived",
+        "Any amendment or consolidated later version of the Ghent NINF regulation after the council decision of 25 January 2021: not archived, currency on the review date unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "d1c78d04e9b024463f160a8eb8ca496cedb834d538212b028582ee053a950b77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ghent NINF rules bind utility companies, clients and their contractors carrying out utility or infrastructure works on Ghent public domain, which includes Belgian construction contractors working there.",
+        "blind": true
+      },
+      "notes": "Art. 28 drainage sentence read in context; actor reading as the contractor is flagged as an inference in the limitations; no duplicate found."
+    },
+    {
+      "propositionId": "lk-a1fc1102-0bd8-4331-b9d9-ad401c5bdcdc",
+      "inputSha256": "b5d66f6ef63f2374234765abf8c5dd29cb1b6a451cf3ee5e94f834d1935a1082",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-387b9ebd7903c0e80a923e3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e1f711b40e59eed1b028c39",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3 scope and exclusions"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, evaluation outcome (art. 9) or repeal of the Ghent parking annual authorisation regulation after 21 November 2018: not archived, currency on the review date unverified",
+        "Ghent police regulation on private occupation of the public road (regular permit procedure): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "b5d66f6ef63f2374234765abf8c5dd29cb1b6a451cf3ee5e94f834d1935a1082",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent annual parking-place authorisation is meant for companies regularly delivering goods or services for construction works in Ghent, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Parking regulation read in full (arts. 1-9); art. 4, § 4 is stated correctly, including the renewal-timeliness link to art. 4, § 1, b; art. 3, § 2 exclusions do not change it."
+    },
+    {
+      "propositionId": "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+      "inputSha256": "a25a8b43c720b03de84776e86dec31d00872c53c39d873d2245728a206e9f93f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says it was not verified whether chapter III is the scheme art. 23 means by 'jaarvergunning voor signalisatie'. The Ghent derogating provision under art. 22 of the same regulation states that art. 22 does not apply in Ghent and that the annual signalling licence is regulated in chapter III (annual authorisation for certain utility and infrastructure works and signalling), so the point can be stated from the binding text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the 'not verified' clause with: under the Ghent derogating provision of art. 22, the annual signalling licence is regulated in chapter III, whose entry into force the college sets (art. 69; date not archived).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42ddf2911ac1140e0c8f1c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ae1eb4b1aa82a148163679",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21bb3846f13cf40bf6396722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 standard specification (Agentschap Wegen en Verkeer), latest version: not archived; its 'relevant provisions' were not read",
+        "College of mayor and aldermen decision setting the entry into force of NINF chapter III (art. 69): not archived",
+        "Any amendment or consolidated later version of the Ghent NINF regulation after the council decision of 25 January 2021: not archived, currency on the review date unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "a25a8b43c720b03de84776e86dec31d00872c53c39d873d2245728a206e9f93f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ghent NINF rules bind utility companies, clients and their contractors carrying out utility or infrastructure works on Ghent public domain, which includes Belgian construction contractors working there.",
+        "blind": true
+      },
+      "notes": "Art. 23 read in full with arts. 22, 40, 50.5 (urgent works) and 69; ban, exceptions and breach consequence are one provision; quotations match."
+    },
+    {
+      "propositionId": "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+      "inputSha256": "5bf987187189ea28f2a6779209a6add2710e83dccec0982f5377625711ff0538",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins separately amendable rules of art. 5, §§ 1-2 with different triggers: (1) the authorisation may be used only for the holder's own business activities, with the holder directly liable to the City for subcontractors (§ 1, first paragraph); (2) the duty to be able to show the authorisation and the art. 5, § 3 notification proof on site at all times (§ 1, second paragraph), a separate document-carrying duty triggered by an on-site check; and (3) the occupation criteria of § 2 (E1 signs, construction or removal deliveries, minimal traffic obstruction, 5 consecutive calendar days, 20 m, no signalling change, no vehicle parking, per job, with the regular-permit fallback). The parallel art. 66, § 1 of the Ghent NINF regulation is kept in the corpus as separate records for these same parts.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Split into three successors: art. 5, § 1, first paragraph (own business only; holder directly liable for subcontractors); art. 5, § 1, second paragraph (authorisation and notification proof can be shown on site at all times); art. 5, § 2 (occupation criteria per job and the regular-permit procedure for any other occupation). Keep the original as SPLIT history.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed354665db872aa68bd3505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e1f711b40e59eed1b028c39",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3 scope and exclusions"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, evaluation outcome (art. 9) or repeal of the Ghent parking annual authorisation regulation after 21 November 2018: not archived, currency on the review date unverified",
+        "Ghent police regulation on private occupation of the public road (regular permit procedure): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "5bf987187189ea28f2a6779209a6add2710e83dccec0982f5377625711ff0538",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent annual parking-place authorisation is meant for companies regularly delivering goods or services for construction works in Ghent, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 5 read in full with arts. 2, 3 and 7; quotations are accurate and the per-job wording follows § 2; only atomicity blocks."
+    },
+    {
+      "propositionId": "lk-f94e7944-3321-47e6-a512-33a32ec248c6",
+      "inputSha256": "42f20249e29584414308e857346869e6e6ecabe4bc17baf66123267d1c59dfd8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title cites only art. 4, § 1, but the timing also states the per-application-period handling after the final filing date, which is art. 4, § 2, first sentence (e10).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e10"
+          ],
+          "proposedCorrection": "Cite 'art. 4, § 1 and § 2, first sentence' in the title, or move the per-period handling to a limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27b1d8010dfd1a6c0b09a68f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6097faa1dd6e359e517adcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b078f69a9b0a86064b2ad01e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37bdc293b80726901d7c6b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e1f711b40e59eed1b028c39",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3 scope and exclusions"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, evaluation outcome (art. 9) or repeal of the Ghent parking annual authorisation regulation after 21 November 2018: not archived, currency on the review date unverified",
+        "Ghent police regulation on private occupation of the public road (regular permit procedure): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "42f20249e29584414308e857346869e6e6ecabe4bc17baf66123267d1c59dfd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent annual parking-place authorisation is meant for companies regularly delivering goods or services for construction works in Ghent, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 4 read in full with arts. 3, 8 and 9; deadlines (1 November / 1 May, renewal before 1 November), the 50-job proof and the 31 December expiry with its qualifier match the text; the 2019 transitional dates are correctly treated as spent."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Blind final review of changed revisions against the archived Ghent NINF regulation (2021) and Ghent parking annual authorisation regulation (2018) PDFs, read in the relevant articles with scope, definitions, footnotes and entry-into-force provisions; propositions/ searched for active duplicates (none found)."
+}
