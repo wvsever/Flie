@@ -1,0 +1,723 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-220ceca024173e3061eec681",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50",
+  "startedAt": "2026-12-24T04:55:25Z",
+  "completedAt": "2026-12-24T05:08:16Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "sourceSha256": "2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03",
+      "sourceSha256": "973eeb4146f1e2a3b2e7ecb4b0f16ef0ab0d9a2b2ca384d20eedba871f8fd59e"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "sourceSha256": "8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-explosives-amendment-decree-2026-09-11",
+      "sourceSha256": "a5a092932a6f5538a2147aa221efbfffc2a0bd0fd4f2bf8c177feb8a68a12de8"
+    }
+  ],
+  "assigned": [
+    "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+    "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da",
+    "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+    "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+    "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+    "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+    "lk-e8766b27-bd12-4e53-a648-304a842fd507"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+      "inputSha256": "f1ea3580b73fb3756dfd194c10fb2ed846dbb93fa3c95edefdef48607f240612",
+      "outputSha256": "5d0cf8ee500fd60d627cdf62db2197fb7755a64e4e5876e8fa8af4c7d71807b4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins several independently amendable rules of rubric 31.1 with different triggers and consequences: (a) the exclusion of engines set up on a construction site for actual building, demolition or road works (the stated action), (b) the exclusion of fixed emergency engines below 1 MW running under 100 hours a year together with the operator's distinct duty to register their operating hours, (c) the class thresholds by total nominal thermal input and zone, and (d) the 50 % counting rule for emergency engines under 500 hours. The hours-registration duty is a separate obligation with its own actor and trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11"
+          ],
+          "proposedCorrection": "Split into atomic successors: (1) construction-site exclusion from rubric 31.1 (e3); (2) emergency-engine exclusion below 1 MW and under 100 h (e4); (3) operator's duty to register the operating hours of those engines (e5); (4) rubric 31.1 classes by thermal input and zone with the 50 % counting rule (e6-e11). Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in passage p-ebce4aa5304a1412d91801fa (rubric 31.1, version 1553169): the exclusion of site engines (e3), the exclusion of fixed emergency engines below 1 MW under 100 h (e4), the sentence 'De exploitant van die installaties registreert de uren waarin ze in bedrijf zijn' (e5, its own actor and duty) and the classes with the 50% rule (e6-e11) are separate rules. Split into lk-708923ba-1ef1-4d1c-b755-bf8942b36da4 (construction-site exclusion, exception), lk-d7e19079-af36-424f-b151-8444c17d17e4 (emergency-engine exclusion, exception), lk-925309ab-a523-4454-b163-6762066379ca (hours register, obligation, DEPENDS_ON lk-d7e19079-af36-424f-b151-8444c17d17e4) and lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf (classes with the 50% rule, threshold); lk-708923ba-1ef1-4d1c-b755-bf8942b36da4 and lk-d7e19079-af36-424f-b151-8444c17d17e4 carry EXCEPTION_TO lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf. The original is SPLIT with successorIds; each successor has SPLIT_FROM. The four-way split of rev-a is followed because the hours duty has a different actor and consequence than the exclusion.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e11",
+            "p-ebce4aa5304a1412d91801fa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says a site generator may still fall under rubric 12.1 and that rubric 12.1 was not read because it is only in the plain-text copy. Rubric 12.1 is archived in the separate Codex version flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03 and expressly excludes mobile generating sets temporarily used to power tools and installations for actual building, demolition or road works (active record lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7).",
+          "resolution": "RESOLVED",
+          "missingSource": "flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03 rubric 12.1",
+          "proposedCorrection": "Replace the 12.1 remark with a reference to the rubric 12.1 exclusion of mobile site generating sets (lk-831591eb) and limit the 'may still fall under 12.1' caveat to fixed generators.",
+          "resolutionNote": "Verified: rubric 12.1 is archived in flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03 (version 1553165, passage p-a4b8537bc20f041fa3930453) and excludes 'verplaatsbare elektriciteitsproductiegroepen tijdelijk ingezet voor de elektrische voeding van werktuigen, toestellen en installaties gebruikt bij de uitvoering van de eigenlijke bouw-, sloop- of wegeniswerken'. The successors replace the 'not read' remark with that exclusion and a reference to lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7, and limit the 12.1 caveat to fixed generators.",
+          "resolutionEvidence": [
+            "p-a4b8537bc20f041fa3930453",
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f3] The decree of 11 September 2026 named as the last earlier amendment of annex 1 is now archived (flemish-vlarem-ii-explosives-amendment-decree-2026-09-11); it only replaces rubric 38.1 from 3 November 2026 and does not touch rubric 31.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the decree of 11 September 2026 was read and amends only rubric 38.1.",
+          "resolutionNote": "Verified: flemish-vlarem-ii-explosives-amendment-decree-2026-09-11 art. 1 replaces only rubric 38.1 of annex 1 ('wordt rubriek 38.1 vervangen door wat volgt') and art. 2 sets 3 November 2026. The successors' source limitation now says the decree was read and does not touch rubric 31.",
+          "resolutionEvidence": [
+            "p-1ae450f7aacb3d9786fd9473"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f4] The rubric 31.1 remark 'Er kan overlapping zijn met rubriek 43.3' is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "Add that the rubric notes a possible overlap with rubric 43.3.",
+          "resolutionNote": "The remark 'Er kan overlapping zijn met rubriek 43.3.' (passage p-ebce4aa5304a1412d91801fa) is quoted as e12 in lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf and stated as a condition; rubric 43.3 itself was not read.",
+          "resolutionEvidence": [
+            "p-ebce4aa5304a1412d91801fa"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record (kind exception) bundles several rules of rubric 31.1 with their own triggers and actors: the construction-site exclusion, the exclusion of fixed emergency engines below 1 MW under 100 h/year, a separate operator obligation to record the operating hours of those engines, the class thresholds by total nominal thermal input and the 50 % counting rule for emergency engines under 500 h/year. The hours-recording duty is an obligation hidden in an exception record, and the class thresholds are a threshold rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11"
+          ],
+          "proposedCorrection": "Split into (1) the construction-site exclusion from rubric 31.1 (e1-e3); (2) the emergency-engine exclusion with the operator duty to record operating hours as an obligation record (e4-e5); (3) the class thresholds of rubric 31.1 with the 50 % counting rule (e6-e11).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in passage p-ebce4aa5304a1412d91801fa (rubric 31.1, version 1553169): the exclusion of site engines (e3), the exclusion of fixed emergency engines below 1 MW under 100 h (e4), the sentence 'De exploitant van die installaties registreert de uren waarin ze in bedrijf zijn' (e5, its own actor and duty) and the classes with the 50% rule (e6-e11) are separate rules. Split into lk-708923ba-1ef1-4d1c-b755-bf8942b36da4 (construction-site exclusion, exception), lk-d7e19079-af36-424f-b151-8444c17d17e4 (emergency-engine exclusion, exception), lk-925309ab-a523-4454-b163-6762066379ca (hours register, obligation, DEPENDS_ON lk-d7e19079-af36-424f-b151-8444c17d17e4) and lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf (classes with the 50% rule, threshold); lk-708923ba-1ef1-4d1c-b755-bf8942b36da4 and lk-d7e19079-af36-424f-b151-8444c17d17e4 carry EXCEPTION_TO lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf. The original is SPLIT with successorIds; each successor has SPLIT_FROM. The four-way split of rev-a is followed because the hours duty has a different actor and consequence than the exclusion.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e11",
+            "p-ebce4aa5304a1412d91801fa"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] The rubric 31.1 remarks also state \"Er kan overlapping zijn met rubriek 43.3.\" (possible overlap with rubric 43.3); the record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the remark on possible overlap with rubric 43.3 to the limitations of the classification successor.",
+          "resolutionNote": "Same remark as rev-a f4: quoted as e12 in lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf ('Er kan overlapping zijn met rubriek 43.3.').",
+          "resolutionEvidence": [
+            "p-ebce4aa5304a1412d91801fa"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebce4aa5304a1412d91801fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b8537bc20f041fa3930453",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 12.1 exclusions, cross-reference only"
+        },
+        {
+          "passageId": "p-1ae450f7aacb3d9786fd9473",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree of 11 September 2026, replaces rubric 38.1 only"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II annex 1 rubric 43.3 (named in the overlap remark; not read)"
+      ],
+      "notes": "Split into four atomic successors; the original keeps its text and history.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-708923ba-1ef1-4d1c-b755-bf8942b36da4",
+        "lk-d7e19079-af36-424f-b151-8444c17d17e4",
+        "lk-925309ab-a523-4454-b163-6762066379ca",
+        "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf"
+      ]
+    },
+    {
+      "propositionId": "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da",
+      "inputSha256": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad",
+      "outputSha256": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Two definitions (beschermingszone, 2°, and speciale beschermingszone, 18°) are combined in one record; they are used together in art. 4.4.1.2, so this is only a small point.",
+          "resolution": "DISMISSED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Optionally state each definition in its own record.",
+          "resolutionNote": "Justified non-split: the reviewer marked the split optional, and both definitions (2° and 18° of the general air-pollution definitions, e1 and e2) are re-enacted by the same point 3° of art. 2 of the decree of 12 September 2025 (e3) and applied together by art. 4.4.1.2 ('In de beschermingszones en in de speciale beschermingszones, zoals gedefinieerd in art. 1.1.2.', e4), with the same timing; each definition is stated separately in the action and title. No change.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38063aaba5350e2b993fd58b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7d80904f337a9ba9dcbcfe0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Unchanged; optional split declined."
+    },
+    {
+      "propositionId": "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+      "inputSha256": "78a2aeef1d953cc5f7cc6981d5a103c31619a794e16b835e4d0c13f0667acca8",
+      "outputSha256": "37f85fca350ae4d08e2db0719d4107f4d011f98a0134e3f6bf81f42bcd763306",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] New art. 2.5.2.4.2 § 1, second subparagraph, lets the authority decide not to adopt a short-term action plan for an ozone alert risk where there is no significant potential to reduce it; the record lists only the PM10/PM2.5 limited plan.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add the ozone opt-out of § 1, second subparagraph, as a further exception.",
+          "resolutionNote": "Verified in passage p-be648d51382738f745eb011e (new art. 2.5.2.4.2 § 1, second subparagraph): 'Als er een risico bestaat dat de alarmdrempel voor ozon wordt overschreden, mag er worden beslist om geen kortetermijnactieplannen vast te stellen als er ... geen significant potentieel is om het risico, de duur of de ernst van een dergelijke overschrijding te verminderen.' Quoted as e12 and added as an exception.",
+          "resolutionEvidence": [
+            "e12",
+            "p-be648d51382738f745eb011e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 2.5.2.4.2 § 1, second subparagraph, also allows deciding not to adopt short-term action plans for an ozone alert-threshold risk where there is no significant potential to reduce it; the record states only the PM10/PM2.5 alternative.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the ozone derogation to the exceptions.",
+          "resolutionNote": "Verified in passage p-be648d51382738f745eb011e (new art. 2.5.2.4.2 § 1, second subparagraph): 'Als er een risico bestaat dat de alarmdrempel voor ozon wordt overschreden, mag er worden beslist om geen kortetermijnactieplannen vast te stellen als er ... geen significant potentieel is om het risico, de duur of de ernst van een dergelijke overschrijding te verminderen.' Quoted as e12 and added as an exception.",
+          "resolutionEvidence": [
+            "e12",
+            "p-be648d51382738f745eb011e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be648d51382738f745eb011e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Ozone opt-out added as an exception.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+      "inputSha256": "76a7022f5887cc9f2a13c112a39c13f7dd62778f90d4805229fba7628d266edd",
+      "outputSha256": "b5e42a151bdae5b2e154add6ccfe9e5c9ff7c93ab08c0198b9dab4114bed6a2a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Rubric 17.1.2.2 keeps refrigerant reserves classified: 'reserve aan koelmiddel in een opslagtank waarvan de afnameleiding afgesloten is van het koelcircuit, is wel ingedeeld', and the classes use the combined (gezamenlijk) water capacity; the rubric 17 heading limits 'gevaarlijke producten' to CLP substances and mixtures with at least one GHS pictogram, and 17.1.2 excludes aerosols of 17.1.1. None of this is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add that the buffer-vessel exclusion does not cover a refrigerant reserve in a storage tank whose take-off line is shut off from the cooling circuit, that the classes use the combined water capacity, and that rubric 17 covers only CLP products marked with at least one GHS pictogram.",
+          "resolutionNote": "Verified in passage p-eebc543041c06a7aaa448dce (rubric 17.1.2.2, version 1553166): the row continues 'uitgezonderd buffervaten (reserve aan koelmiddel in een opslagtank waarvan de afnameleiding afgesloten is van het koelcircuit, is wel ingedeeld), met een gezamenlijk waterinhoudsvermogen:'. Quote e1 was extended to that text, the exception now states that such a refrigerant reserve is classified, and the action and quantities say the classes use the combined water capacity. The rubric 17 heading (passage p-628a88590184136c92f453f6) limits 'gevaarlijke producten' to CLP substances and mixtures and, except for 17.2, to products marked with at least one hazard pictogram (e3, e4), and 17.1.2 excludes the aerosol stores of 17.1.1 (e5); these were added as conditions.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "p-eebc543041c06a7aaa448dce",
+            "p-628a88590184136c92f453f6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The rubric text adds in brackets that a reserve of refrigerant in a storage tank whose supply line is closed off from the cooling circuit is classified (a counter-exception to the buffer-vessel exclusion); the record omits it. The rubric 17 title also limits \"dangerous\" gases to CLP products with at least one hazard pictogram, which the record does not state.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the refrigerant-reserve counter-exception and a condition that only gases carrying at least one CLP hazard pictogram (rubric 17 title) count.",
+          "resolutionNote": "Verified in passage p-eebc543041c06a7aaa448dce (rubric 17.1.2.2, version 1553166): the row continues 'uitgezonderd buffervaten (reserve aan koelmiddel in een opslagtank waarvan de afnameleiding afgesloten is van het koelcircuit, is wel ingedeeld), met een gezamenlijk waterinhoudsvermogen:'. Quote e1 was extended to that text, the exception now states that such a refrigerant reserve is classified, and the action and quantities say the classes use the combined water capacity. The rubric 17 heading (passage p-628a88590184136c92f453f6) limits 'gevaarlijke producten' to CLP substances and mixtures and, except for 17.2, to products marked with at least one hazard pictogram (e3, e4), and 17.1.2 excludes the aerosol stores of 17.1.1 (e5); these were added as conditions.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "p-eebc543041c06a7aaa448dce",
+            "p-628a88590184136c92f453f6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-20261223-rv1330 f1] The record says without qualification that buffer vessels are excluded. The cited passage continues between brackets: \"reserve aan koelmiddel in een opslagtank waarvan de afnameleiding afgesloten is van het koelcircuit, is wel ingedeeld\". A reserve of refrigerant in a storage tank whose outlet pipe is shut off from the cooling circuit is therefore classified. An operator of such a tank gets the wrong answer. The three classes match the text.",
+          "proposedCorrection": "Add that a reserve of refrigerant in a storage tank whose outlet pipe is shut off from the cooling circuit is classified, and extend quote e1 with that sentence.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-eebc543041c06a7aaa448dce (rubric 17.1.2.2, version 1553166): the row continues 'uitgezonderd buffervaten (reserve aan koelmiddel in een opslagtank waarvan de afnameleiding afgesloten is van het koelcircuit, is wel ingedeeld), met een gezamenlijk waterinhoudsvermogen:'. Quote e1 was extended to that text, the exception now states that such a refrigerant reserve is classified, and the action and quantities say the classes use the combined water capacity.",
+          "resolutionEvidence": [
+            "e1",
+            "p-eebc543041c06a7aaa448dce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Counter-exception for refrigerant reserves, combined capacity and rubric 17 scope added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+      "inputSha256": "bb71927dd33d2580ff9e2f7b720f5e591f90cc54bde1c103f748fd0e8fb298fa",
+      "outputSha256": "dfca773a67a702ee496364dee724031b6b3707b37f28ebf5d40cfd224fa5b7ca",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines four articles with distinct actors and consequences: the scope of subsection 5.17.4.5 (art. 5.17.4.5.1), the IR-camera inspection frequencies with their volume, section 4.4.6 and EN 15446 alternatives (art. 5.17.4.5.2), the recognised-laboratory requirement (art. 5.17.4.5.3), and the laboratory's inspection report plus video and the operator's five-year retention duty (art. 5.17.4.5.4). The laboratory report and the operator's retention are independent obligations with different actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e13",
+            "e15",
+            "e17",
+            "e22",
+            "e23"
+          ],
+          "proposedCorrection": "Split into: (1) scope (e13, e14); (2) inspection of CMR tanks yearly / max 16 months with the 100 m3 exemption; (3) inspection of other tanks two-yearly / max 32 months with the 500 m3 exemption; (4) the § 4 and § 6 alternatives; (5) recognised laboratory (art. 5.17.4.5.3, with the open point on § 6); (6) inspection report and video per check and the operator's five-year retention (art. 5.17.4.5.4). Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the Codex consolidation of 10 December 2026 (versions from 12 December 2026): art. 5.17.4.5.1 (scope, e13-e14), art. 5.17.4.5.2 §§ 1-4 (frequencies, volume and § 4 exemptions, e15-e20), § 6 (EN 15446:2008 alternative with its own notification duty, e21), art. 5.17.4.5.3 (recognised laboratory, e22) and art. 5.17.4.5.4 (report by the laboratory, video, operator's five-year retention, e23) have different actors and timing. Split into lk-db1690aa-5eae-4613-86c4-d91c4aecfcad (periodic IR-camera check, obligation), lk-05a27fda-3e87-4bd6-884f-04daff5274f9 (§ 6 alternative, exception, EXCEPTION_TO lk-db1690aa-5eae-4613-86c4-d91c4aecfcad), lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a (recognised laboratory, obligation, DEPENDS_ON lk-db1690aa-5eae-4613-86c4-d91c4aecfcad) and lk-d7c9c564-1287-433b-8fe8-24cd83de62e1 (report, video and retention, obligation, DEPENDS_ON lk-db1690aa-5eae-4613-86c4-d91c4aecfcad). The yearly CMR and two-yearly checks stay in one record: same actor, method and consequence, differing only in frequency and volume threshold. The original is SPLIT with successorIds; each successor has SPLIT_FROM. Amending articles 16, 17, 18 and 19 of the decree of 12 September 2025 were read for each successor's wording.",
+          "resolutionEvidence": [
+            "e13",
+            "e15",
+            "e17",
+            "e21",
+            "e22",
+            "e23",
+            "p-d48999a4d8c028aed66f96f3",
+            "p-ff85aa410463a7a9e992127b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines four articles with separate rules: the scope of subsection 5.17.4.5 (art. 5.17.4.5.1), the periodic IR-camera check with its frequencies and volume exemptions and the EN 15446 alternative (art. 5.17.4.5.2), the requirement that a recognised air laboratory performs the measurements (art. 5.17.4.5.3) and the inspection report, video recording and five-year retention duty of the operator (art. 5.17.4.5.4). These have different actors (operator, laboratory) and different timing (check frequency versus five-year retention).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e13",
+            "e15",
+            "e17",
+            "e21",
+            "e22",
+            "e23"
+          ],
+          "proposedCorrection": "Split into (1) the periodic leak check of art. 5.17.4.5.2 §§ 1-4 and 6 with the scope of art. 5.17.4.5.1 as conditions; (2) the recognised-laboratory measurement requirement of art. 5.17.4.5.3 with the open point on § 6; (3) the inspection report, video recording and five-year retention of art. 5.17.4.5.4.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the Codex consolidation of 10 December 2026 (versions from 12 December 2026): art. 5.17.4.5.1 (scope, e13-e14), art. 5.17.4.5.2 §§ 1-4 (frequencies, volume and § 4 exemptions, e15-e20), § 6 (EN 15446:2008 alternative with its own notification duty, e21), art. 5.17.4.5.3 (recognised laboratory, e22) and art. 5.17.4.5.4 (report by the laboratory, video, operator's five-year retention, e23) have different actors and timing. Split into lk-db1690aa-5eae-4613-86c4-d91c4aecfcad (periodic IR-camera check, obligation), lk-05a27fda-3e87-4bd6-884f-04daff5274f9 (§ 6 alternative, exception, EXCEPTION_TO lk-db1690aa-5eae-4613-86c4-d91c4aecfcad), lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a (recognised laboratory, obligation, DEPENDS_ON lk-db1690aa-5eae-4613-86c4-d91c4aecfcad) and lk-d7c9c564-1287-433b-8fe8-24cd83de62e1 (report, video and retention, obligation, DEPENDS_ON lk-db1690aa-5eae-4613-86c4-d91c4aecfcad). The yearly CMR and two-yearly checks stay in one record: same actor, method and consequence, differing only in frequency and volume threshold. The original is SPLIT with successorIds; each successor has SPLIT_FROM. Amending articles 16, 17, 18 and 19 of the decree of 12 September 2025 were read for each successor's wording.",
+          "resolutionEvidence": [
+            "e13",
+            "e15",
+            "e17",
+            "e21",
+            "e22",
+            "e23",
+            "p-d48999a4d8c028aed66f96f3",
+            "p-ff85aa410463a7a9e992127b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e21",
+            "e22",
+            "e24"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261221-ctx-7a2c91 f1] The stated laboratory-only measurement rule in article 5.17.4.5.3 must be reconciled with the explicit operator alternative under article 5.17.4.5.2 paragraph 6 and article 4.4.6.2.3 paragraph 3. The limitation already acknowledges the ambiguity. Independent reading confirms that an unconditional laboratory-only interpretation is not justified; do not resolve this by silently ignoring either provision.",
+          "proposedCorrection": "Retain both operative clauses and their exact conditions, notification and approval requirements; resolve their relationship through authoritative interpretation or mark the affected scenario unresolved.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Verified that the text does not settle it: art. 5.17.4.5.3 reads 'De metingen, vermeld in artikel 5.17.4.5.2, worden uitgevoerd door een erkend laboratorium', while art. 5.17.4.5.2 § 6 (not amended by art. 17 of the decree of 12 September 2025, which changes only § 1, § 2 second subparagraph and § 5) still reads 'of door de exploitant conform artikel 4.4.6.2.3, § 3', and art. 4.4.6.2.3 § 3 lets the operator measure with approved equipment and code of good practice. Both clauses are kept verbatim with their exact conditions: § 6 with its no-floating-roof and reachability conditions, notification to the supervisor and the three-year approval limit (new e27) in lk-05a27fda-3e87-4bd6-884f-04daff5274f9; the laboratory rule in lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a, with the § 6 operator route recorded only as a possible, unsettled exception. Both readings and the instruction that Flie must not present either as settled are repeated in lk-05a27fda-3e87-4bd6-884f-04daff5274f9, lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a and lk-d7c9c564-1287-433b-8fe8-24cd83de62e1. No authoritative interpretation is archived, so the point stays open for the competent authority or an advisor.",
+          "resolutionEvidence": [
+            "e21",
+            "e22",
+            "e24",
+            "p-5da3f713d884227c0742285c",
+            "p-d48999a4d8c028aed66f96f3",
+            "p-5f69bcd8954496c12018462e",
+            "p-0e83babd7ae53fbe751c715d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31c50edccae2c55576312163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fe538d379aef43dee59aebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78b2d92763b274a0ed8410f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a69e4f2e07d5c8600ad83b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f2dcf605c4560975adf007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da3f713d884227c0742285c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48999a4d8c028aed66f96f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff85aa410463a7a9e992127b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f69bcd8954496c12018462e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4657917077dc475d5f9452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49a5b45774b735949ff6e5a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e83babd7ae53fbe751c715d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-195f773dabbd0354dd393246",
+          "outcome": "CONTEXT_ONLY",
+          "note": "amending article read for the wording"
+        },
+        {
+          "passageId": "p-dabcdee793d41982e3128541",
+          "outcome": "CONTEXT_ONLY",
+          "note": "amending article read for the wording"
+        },
+        {
+          "passageId": "p-0849afede0deb0705ee9933d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "amending article read for the wording"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "No authoritative interpretation of the relation between art. 5.17.4.5.3 and art. 5.17.4.5.2 § 6 is archived"
+      ],
+      "notes": "Split into four atomic successors; the original keeps its text and history; the laboratory/operator point stays open.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-db1690aa-5eae-4613-86c4-d91c4aecfcad",
+        "lk-05a27fda-3e87-4bd6-884f-04daff5274f9",
+        "lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a",
+        "lk-d7c9c564-1287-433b-8fe8-24cd83de62e1"
+      ]
+    },
+    {
+      "propositionId": "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+      "inputSha256": "1a8487a400ff50d4e2fa634686c368ae7d2a1f303a70254ebb7e89451370c097",
+      "outputSha256": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Besides the rubric 2 title exceptions (the subject of the record and the target of several DEPENDS_ON edges), the title and quantities also state the classes of rubric 2.2.1 c) (class 2 up to 100 t, class 1 above), a separate classification rule. That rule is already stated by the active record lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6 (rubric 2.2.1 a), c) and e)), so this part is both compound and duplicated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e8",
+            "e9"
+          ],
+          "proposedCorrection": "Remove the rubric 2.2.1 c) classes from the title and quantities (and evidence e8-e9 unless kept as context) and refer to lk-ca835b0c for them; keep only the title exceptions 1 to 3 and the exclusion for processors, collectors, dealers and brokers.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: the rubric 2.2.1 c) row (passage p-d7e58c62cdddecebd16b2acf) adds '(het betreft inrichtingen waar twee of meer afvalstromen van elkaar worden gescheiden)', so it is not the general classification outside the title exceptions, and its classes are a separate rule already held by the ACTIVE record lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6 (rubric 2.2.1 a), c) and e)); storage not linked to processing is rubric 2.1.1 (lk-16e677a0-7214-4132-b257-1fd1745abfbd, passage p-450bcef7eaa7ec2123293f4e blocks 10-14). The 2.2.1 c) classes were removed from the title and quantities with their quotes (former e8, e9), and a dated limitation refers to both records for the classification outside the exceptions. No typed edge was added: the title exceptions apply to rubric 2 as a whole and the records are cross-referenced in text.",
+          "resolutionEvidence": [
+            "e2",
+            "p-d7e58c62cdddecebd16b2acf",
+            "p-450bcef7eaa7ec2123293f4e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The decree of 11 September 2026 said not to be archived is now archived (flemish-vlarem-ii-explosives-amendment-decree-2026-09-11); it only replaces rubric 38.1 and does not touch rubric 2.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the decree of 11 September 2026 was read and does not amend the rows quoted.",
+          "resolutionNote": "Verified: flemish-vlarem-ii-explosives-amendment-decree-2026-09-11 art. 1 replaces only rubric 38.1; the limitation now says it was read and does not amend the rubric 2 rows quoted.",
+          "resolutionEvidence": [
+            "p-1ae450f7aacb3d9786fd9473"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title says that outside the exceptions \"storage and sorting of mixed non-hazardous streams including construction and demolition waste is rubric 2.2.1 c\". Rubric 2.2.1 c) covers only installations where two or more waste streams are separated; storage without such separation falls under rubric 2.1.1 (stated in active record lk-16e677a0), and other subrubrics may apply. The 2.2.1 c) classes are also already stated in active record lk-ca835b0c, so they add a second rule to this exception record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e8"
+          ],
+          "proposedCorrection": "Remove the 2.2.1 c) classification from the title and quantities and refer to lk-ca835b0c (rubric 2.2.1) and lk-16e677a0 (rubric 2.1.1) for the classification that applies outside the title exceptions.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: the rubric 2.2.1 c) row (passage p-d7e58c62cdddecebd16b2acf) adds '(het betreft inrichtingen waar twee of meer afvalstromen van elkaar worden gescheiden)', so it is not the general classification outside the title exceptions, and its classes are a separate rule already held by the ACTIVE record lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6 (rubric 2.2.1 a), c) and e)); storage not linked to processing is rubric 2.1.1 (lk-16e677a0-7214-4132-b257-1fd1745abfbd, passage p-450bcef7eaa7ec2123293f4e blocks 10-14). The 2.2.1 c) classes were removed from the title and quantities with their quotes (former e8, e9), and a dated limitation refers to both records for the classification outside the exceptions. No typed edge was added: the title exceptions apply to rubric 2 as a whole and the records are cross-referenced in text.",
+          "resolutionEvidence": [
+            "e2",
+            "p-d7e58c62cdddecebd16b2acf",
+            "p-450bcef7eaa7ec2123293f4e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] The rubric 2 title lists nine exceptions; exceptions 4 to 9 (take-back obligations, closed containers for multimodal transport, batteries and others) are not mentioned, and the record does not say it covers only 1 to 3. Exception 3 also excludes animal by-products managed by processors of animal by-products.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in the limitations that only title exceptions 1 to 3 are covered.",
+          "resolutionNote": "Verified in passage p-450bcef7eaa7ec2123293f4e (block 8): the rubric 2 title lists nine exceptions. The title and a dated limitation now say only exceptions 1 to 3 are covered and name exceptions 4 to 9; the animal by-products sentence of exception 3 ('Deze uitzondering geldt ook niet voor dierlijke bijproducten die beheerd of geproduceerd worden door verwerkers van dierlijke bijproducten, ...') was quoted as e10 and added as an exception.",
+          "resolutionEvidence": [
+            "e10",
+            "p-450bcef7eaa7ec2123293f4e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 2.2.1 c) row, removed from this record"
+        },
+        {
+          "passageId": "p-1ae450f7aacb3d9786fd9473",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Narrowed to the rubric 2 title exceptions 1 to 3; classes of 2.2.1 c) left to lk-ca835b0c.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e8766b27-bd12-4e53-a648-304a842fd507",
+      "inputSha256": "d889bcaa501054f2b86f829a427f48e3be4bf6eecb3ad9802271fec43bcf030e",
+      "outputSha256": "a1946184bf68d9823672dcef79cf096c5ebdd72dbf7812ca3226a381a1e5f69e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] The term is also used in annex 1, rubric 2.3.4, exceptions 1 and 6 (burning in heaters is not classified), which the record does not mention.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention the use of the term in the rubric 2.3.4 exceptions.",
+          "resolutionNote": "Verified in flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03 (version 1553161): rubric 2.3.4 exception 1 ('in sfeerverwarmers en gelijksoortige toestellen met een nominaal thermisch vermogen van maximaal 300 kW: onbehandeld houtafval met een watergehalte van maximaal 20%') and exception 6 ('het verbranden van droog onbehandeld hout of een vaste fossiele brandstof in een sfeerverwarmer'). A dated limitation now names both uses; they are not stated as claims.",
+          "resolutionEvidence": [
+            "p-2a44b7d484f6d8240892251d",
+            "p-345a43da2228d6fe427e06ef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a44b7d484f6d8240892251d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-345a43da2228d6fe427e06ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Limitation on the rubric 2.3.4 uses of the term added.",
+      "changeKind": "NON_MATERIAL"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 83,
+      "detail": "exit 0; 9243 propositions (worktree at main 2fcc36f99cd0 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9243 records, 3327 edges, 0 errors, 0 dependency cycles, 32 warnings, none naming a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-3a5dafd6-d834-4666-aaaa-e3c712c5a032 and validate.history fr-0b18b651-3318-40d3-90b8-29c37d000d99",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 14 records at main 3426bc1d8c67 (expectedDigests matched, 0 errors, 0 warnings in validate.proposition); history requires an IMPROVEMENT chain from the six changed starting digests; 8 new successor records"
+    }
+  ],
+  "notes": "Two compound records split into four successors each; no record of main has a typed edge to either original. The laboratory/operator point of art. 5.17.4.5.3 and § 6 stays open (BOUNDED)."
+}
