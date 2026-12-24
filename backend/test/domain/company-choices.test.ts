@@ -86,6 +86,7 @@ describe('company choices', () => {
       renovationLoans: false,
       workerItems: false,
       officeMail: false,
+      letterMails: false,
       sickPaySize: null,
       sickPaySizeOn: null,
       sickPayOffice: null,
@@ -114,8 +115,10 @@ describe('company choices', () => {
       signRoundYears: 5,
       pumpingLog: false,
       signalChecklist: false,
+      signedPaperPhotos: false,
       publicSiteEvents: false,
       workerCatchUp: false,
+      weatherReturn: false,
       recoveryYearJuly: false,
     });
   });
@@ -139,7 +142,13 @@ describe('company choices', () => {
   });
 
   it('keeps the checklist, events on site and the April recovery year until chosen (ADRs 0167 and 0168)', () => {
-    const added = ['signalChecklist', 'publicSiteEvents', 'workerCatchUp', 'recoveryYearJuly'];
+    const added = [
+      'signalChecklist',
+      'publicSiteEvents',
+      'workerCatchUp',
+      'weatherReturn',
+      'recoveryYearJuly',
+    ];
     const older = Object.fromEntries(
       Object.entries(DEFAULT_CHOICES).filter(([field]) => !added.includes(field)),
     );
@@ -148,6 +157,7 @@ describe('company choices', () => {
       signalChecklist: true,
       publicSiteEvents: true,
       workerCatchUp: true,
+      weatherReturn: true,
       recoveryYearJuly: true,
     };
     expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
@@ -160,6 +170,7 @@ describe('company choices', () => {
       'signalChecklist',
       'publicSiteEvents',
       'workerCatchUp',
+      'weatherReturn',
       'recoveryYear',
     ]);
   });

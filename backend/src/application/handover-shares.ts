@@ -6,6 +6,7 @@
  * confirm having received a version, which accepts nothing.
  */
 import { reading, refuse, UUID, type Body } from '../domain/record-fields';
+import type { AttachedFileStore } from './attached-files';
 import type { CustomerAccessPort, CustomerActor } from './customer-ports';
 import type { Actor } from './identity-ports';
 import { administrator, asBody } from './records';
@@ -19,6 +20,7 @@ export const HANDOVER_SECTIONS = [
   'photos',
   'materials',
   'energy',
+  'documents',
   'snags',
 ] as const;
 export type HandoverSection = (typeof HANDOVER_SECTIONS)[number];
@@ -80,7 +82,14 @@ export interface HandoverShareDeps extends SiteDeps {
 }
 export interface CustomerHandoverDeps extends HandoverShareDeps {
   readonly customerAccess: CustomerAccessPort;
+  readonly attached: Pick<AttachedFileStore, 'of'>;
 }
+
+/** The documents a shared file names (ADR 0188): the line about one holds its id as the key. */
+export const sharedDocumentIds = (lines: readonly HandoverLine[]): string[] =>
+  lines
+    .filter(({ section, key }) => section === 'documents' && UUID.test(key))
+    .map(({ key }) => key);
 
 const now = (deps: SiteDeps): string => new Date(deps.clock.now()).toISOString();
 
@@ -200,7 +209,13 @@ export async function withdrawHandover(
 // --- The customer -----------------------------------------------------------------------------
 
 export interface CustomerHandover {
-  readonly handover: (SharedHandover & { readonly receivedAt: string | null }) | null;
+  readonly handover:
+    | (SharedHandover & {
+        readonly receivedAt: string | null;
+        /** The documents in it that can still be opened. */
+        readonly documents: readonly string[];
+      })
+    | null;
   /** The version shared before it, to say what changed. */
   readonly previous: Pick<SharedHandover, 'number' | 'lines'> | null;
 }
@@ -217,10 +232,16 @@ export async function getCustomerHandover(
     return fail({ kind: 'not-found' });
   const [current, before] = await deps.handovers.latest(projectId);
   if (current === undefined) return ok({ handover: null, previous: null });
+  const named = sharedDocumentIds(current.lines);
+  const files =
+    named.length === 0 ? [] : await deps.attached.of({ kind: 'project', id: projectId });
   return ok({
     handover: {
       ...current,
       receivedAt: await deps.handovers.receivedAt(current.id, customer.customerId),
+      documents: files
+        .filter((file) => file.state === 'stored' && named.includes(file.id))
+        .map(({ id }) => id),
     },
     previous: before === undefined ? null : { number: before.number, lines: before.lines },
   });

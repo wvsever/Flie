@@ -95,6 +95,26 @@ export class D1WeatherStopStore implements WeatherStopStore {
     return rows.results.map(toStop);
   }
 
+  async lastWholeDay(
+    workerId: string,
+    from: LocalDate,
+    before: LocalDate,
+  ): Promise<LocalDate | null> {
+    const row = await this.db
+      .prepare(
+        `SELECT MAX(t.stop_date) AS day FROM weather_stop_workers m
+         JOIN weather_stops t ON t.id = m.stop_id
+         WHERE m.worker_id = ?1 AND t.stop_date >= ?2 AND t.stop_date < ?3
+           AND t.kind <> 'stopped' AND t.withdrawn = 0
+           AND NOT EXISTS (SELECT 1 FROM engagements e WHERE e.worker_id = m.worker_id
+             AND e.starts_on <= t.stop_date AND (e.ends_on IS NULL OR e.ends_on >= t.stop_date)
+             AND e.worker_category = 'other')`,
+      )
+      .bind(workerId, from, before)
+      .first<{ day: LocalDate | null }>();
+    return row?.day ?? null;
+  }
+
   async create(stop: NewWeatherStop): Promise<'created' | 'duplicate-id'> {
     try {
       await this.db.batch([

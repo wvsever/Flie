@@ -211,6 +211,69 @@ describe('N1 weight classes in a criterion', () => {
   });
 });
 
+// ADR 0035 amendment of 5 December 2026, built 24 December 2026.
+describe('masses, mobile cranes and hybrids in a criterion', () => {
+  const crane = { fuel: 'diesel', categories: ['n3'], kind: 'mobile-crane' };
+  const minimum = { access: 'minimum', minimumEuro: 'euro-vi-d' };
+
+  it('keeps each apart from the criterion for the other vehicles', () => {
+    const criteria = [
+      {
+        fuel: 'diesel',
+        categories: ['n2'],
+        access: 'banned',
+        minimumEuro: null,
+        n2Masses: ['light'],
+      },
+      { fuel: 'diesel', categories: ['n2'], ...minimum, n2Masses: ['heavy'] },
+      { fuel: 'diesel', categories: ['n3'], ...minimum },
+      { ...crane, access: 'derogation', minimumEuro: null },
+      {
+        fuel: 'diesel',
+        categories: ['m1', 'n1'],
+        access: 'allowed',
+        minimumEuro: null,
+        hybridMaxCo2: 50,
+      },
+      { fuel: 'diesel', categories: ['m1', 'n1'], access: 'banned', minimumEuro: null },
+    ];
+    expect(readCriteria(criteria)).toEqual(criteria);
+    expect(
+      readCriteria([
+        { fuel: 'gas', categories: ['n2'], access: 'allowed', n2Masses: ['heavy', 'light'] },
+      ]),
+    ).toEqual([{ fuel: 'gas', categories: ['n2'], access: 'allowed', minimumEuro: null }]);
+  });
+
+  it.each([
+    [{ fuel: 'diesel', categories: ['n3'], access: 'banned', n2Masses: ['light'] }, 'only-for-n2'],
+    [{ fuel: 'diesel', categories: ['n2'], access: 'banned', n2Masses: [] }, 'unknown-value'],
+    [{ ...crane, categories: ['n2', 'n3'], access: 'banned' }, 'only-for-n3'],
+    [{ ...crane, kind: 'tractor', access: 'banned' }, 'unknown-value'],
+    [{ ...crane, ...minimum }, 'access-for-kind'],
+    [{ fuel: 'diesel', categories: ['n3'], access: 'derogation' }, 'access-for-kind'],
+    [{ fuel: 'diesel', categories: ['m1'], access: 'allowed', hybridMaxCo2: 49.5 }, 'range'],
+    [{ ...crane, access: 'allowed', hybridMaxCo2: 50 }, 'not-for-kind'],
+  ])('refuses %j', (criterion, reason) => {
+    expect(readCriteria([criterion])).toMatchObject({ reason });
+  });
+
+  it('refuses two criteria for the same cranes or hybrids', () => {
+    const hybrid = { fuel: 'diesel', categories: ['m1'], access: 'allowed' };
+    for (const pair of [
+      [
+        { ...crane, access: 'allowed' },
+        { ...crane, access: 'banned' },
+      ],
+      [
+        { ...hybrid, hybridMaxCo2: 50 },
+        { ...hybrid, hybridMaxCo2: 60 },
+      ],
+    ])
+      expect(readCriteria(pair)).toEqual({ field: 'criteria', reason: 'overlapping-criteria' });
+  });
+});
+
 describe('day passes and the first registration', () => {
   it('takes a number of passes per year from 0 to 366, or none', () => {
     expect(readDayPassesPerYear(undefined)).toEqual({ value: null });

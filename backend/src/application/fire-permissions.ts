@@ -11,7 +11,17 @@ import {
   type FirePermissionFields,
 } from '../domain/fire-permissions';
 import type { LocalDate } from '../domain/dates';
+import { PHOTOS_PER_PERMISSION, readPhoto } from '../domain/attached-files';
+import {
+  readAttached,
+  removeAttached,
+  storeAttached,
+  type AttachedFileDeps,
+  type FileOwner,
+  type OpenedFile,
+} from './attached-files';
 import type { ChainStore } from './chain';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import { today } from './sites';
@@ -62,6 +72,10 @@ export interface FirePermissionDeps extends WorkOrderDeps {
   readonly firePermissions: FirePermissionStore;
   readonly chain: ChainStore;
 }
+/** With what the photo of the signed copy needs (ADR 0189). */
+export type SignedCopyDeps = FirePermissionDeps &
+  AttachedFileDeps &
+  Pick<CompanyChoicesDeps, 'choices'>;
 
 export interface FirePermissionPage {
   readonly workOrder: Pick<
@@ -71,6 +85,11 @@ export interface FirePermissionPage {
   readonly record: FirePermission | null;
   /** Another contractor is recorded on the site's project: the site rules may apply instead. */
   readonly otherContractors: boolean;
+  /**
+   * Photos of the signed paper, a company choice that is off by default; null while it is off.
+   * `ready` says whether the installation has the key they are sealed with.
+   */
+  readonly signedCopy: { readonly photos: readonly string[]; readonly ready: boolean } | null;
 }
 
 async function managedOrder(
@@ -85,18 +104,20 @@ async function managedOrder(
 }
 
 export async function readFirePermissionPage(
-  deps: FirePermissionDeps,
+  deps: SignedCopyDeps,
   actor: Actor | null,
   workOrderId: string,
 ): Promise<Result<FirePermissionPage>> {
   const found = await managedOrder(deps, actor, workOrderId);
   if (!found.ok) return found;
   const { order } = found.value;
-  const [record, site] = await Promise.all([
+  const [record, site, choices] = await Promise.all([
     deps.firePermissions.get(order.id),
     deps.store.getWorksite(order.worksiteId),
+    currentChoices(deps.choices),
   ]);
   if (site === null) return fail({ kind: 'not-found' });
+  const copies = choices.signedPaperPhotos ? await deps.attached.of(ownerOf(order.id)) : null;
   const parties = site.projectId === null ? [] : await deps.chain.list(site.projectId);
   return ok({
     workOrder: {
@@ -111,6 +132,13 @@ export async function readFirePermissionPage(
     },
     record,
     otherContractors: parties.some((party) => !party.ownCompany && party.role !== 'client'),
+    signedCopy:
+      copies === null
+        ? null
+        : {
+            photos: copies.filter(({ state }) => state === 'stored').map(({ id }) => id),
+            ready: deps.sealer !== null,
+          },
   });
 }
 
@@ -157,4 +185,68 @@ export async function saveFirePermission(
   if (saved === 'stale') return fail({ kind: 'conflict', reason: 'stale-version' });
   const stored = await deps.firePermissions.get(order.id);
   return stored === null ? fail({ kind: 'not-found' }) : ok(stored);
+}
+
+// ---- The photo of the signed copy (ADR 0189) ----------------------------------------
+
+const ownerOf = (workOrderId: string): FileOwner => ({ kind: 'fire-permission', id: workOrderId });
+
+/**
+ * Adds a photo of the signed paper, while the company keeps them and once the permission itself is
+ * recorded. The same photo sent again answers alike.
+ */
+export async function addSignedCopy(
+  deps: SignedCopyDeps,
+  actor: Actor | null,
+  workOrderId: string,
+  upload: {
+    readonly photoId: string;
+    readonly declaredType: string | null;
+    readonly bytes: Uint8Array;
+  },
+): Promise<Result<{ readonly id: string; readonly replayed: boolean }>> {
+  const found = await managedOrder(deps, actor, workOrderId);
+  if (!found.ok) return found;
+  const { order, actor: editor } = found.value;
+  if (!(await currentChoices(deps.choices)).signedPaperPhotos)
+    return fail({ kind: 'conflict', reason: 'switched-off' });
+  if ((await deps.firePermissions.get(order.id)) === null)
+    return fail({ kind: 'conflict', reason: 'no-fire-permission' });
+  const read = readPhoto(upload.bytes, upload.declaredType);
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const file = { id: upload.photoId, bytes: upload.bytes, contentType: read.fields };
+  const stored = await storeAttached(
+    deps,
+    ownerOf(order.id),
+    editor.userId,
+    file,
+    PHOTOS_PER_PERMISSION,
+  );
+  return stored.ok ? ok({ id: upload.photoId, replayed: stored.value.replayed }) : stored;
+}
+
+/** For the same people as the permission; for nobody while the choice is off. */
+export async function openSignedCopy(
+  deps: SignedCopyDeps,
+  actor: Actor | null,
+  workOrderId: string,
+  photoId: string,
+): Promise<Result<OpenedFile>> {
+  const found = await managedOrder(deps, actor, workOrderId);
+  if (!found.ok) return found;
+  if (!(await currentChoices(deps.choices)).signedPaperPhotos) return fail({ kind: 'not-found' });
+  return readAttached(deps, ownerOf(found.value.order.id), photoId);
+}
+
+/** Also while the choice is off and without the key, so what was stored can always go. */
+export async function removeSignedCopy(
+  deps: SignedCopyDeps,
+  actor: Actor | null,
+  workOrderId: string,
+  photoId: string,
+): Promise<Result<{ readonly removed: true }>> {
+  const found = await managedOrder(deps, actor, workOrderId);
+  if (!found.ok) return found;
+  const { order, actor: editor } = found.value;
+  return removeAttached(deps, ownerOf(order.id), photoId, editor.userId);
 }

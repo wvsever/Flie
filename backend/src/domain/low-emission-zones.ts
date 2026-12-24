@@ -13,7 +13,10 @@ export type Fuel = (typeof FUELS)[number];
 export const VEHICLE_CATEGORIES = ['m1', 'n1', 'n2', 'n3'] as const;
 export type VehicleCategory = (typeof VEHICLE_CATEGORIES)[number];
 
-/** In order: a later standard is cleaner than an earlier one. */
+/**
+ * As a list: 'euro-vi-d' and 'euro-vi-e' are a heavy vehicle's Euro VI with that letter
+ * (Regulation (EU) 582/2011); the browser decides which standard is at least another.
+ */
 export const EURO_STANDARDS = [
   'euro-0',
   'euro-1',
@@ -24,11 +27,13 @@ export const EURO_STANDARDS = [
   'euro-6',
   'euro-6d-temp',
   'euro-6d',
+  'euro-vi-d',
+  'euro-vi-e',
   'euro-7',
 ] as const;
 export type EuroStandard = (typeof EURO_STANDARDS)[number];
 
-export const ZONE_ACCESS = ['allowed', 'banned', 'minimum'] as const;
+export const ZONE_ACCESS = ['allowed', 'banned', 'minimum', 'derogation'] as const;
 
 /**
  * The N1 weight classes by reference mass (Regulation (EC) No 715/2007, annex I): I up to
@@ -36,6 +41,12 @@ export const ZONE_ACCESS = ['allowed', 'banned', 'minimum'] as const;
  */
 export const N1_CLASSES = ['i', 'ii', 'iii'] as const;
 export type N1Class = (typeof N1_CLASSES)[number];
+
+/** A lorry of category N2 up to ('light') or above ('heavy') a reference mass of 2,610 kg. */
+export const N2_MASSES = ['light', 'heavy'] as const;
+export type N2Mass = (typeof N2_MASSES)[number];
+/** A hybrid's CO2 in g/km, from the papers or in a criterion. */
+export const CO2_MAX = 999;
 
 /** The region whose instrument a zone follows; it names the table an estimate is read from. */
 export const REGIONS = ['flanders', 'brussels', 'wallonia'] as const;
@@ -67,6 +78,15 @@ export interface ZoneCriterion {
    * every class, so versions recorded before classes existed read as they did.
    */
   readonly n1Classes?: readonly N1Class[];
+  /** Only for a criterion on N2 lorries alone; absent, it covers both masses. */
+  readonly n2Masses?: readonly N2Mass[];
+  /**
+   * Only for N3 alone: the criterion is about mobile cranes, which may enter, may not, or only
+   * with a derogation. Without one, a crane is checked like any other lorry.
+   */
+  readonly kind?: 'mobile-crane';
+  /** The criterion is about hybrids with at most this CO2 in g/km. */
+  readonly hybridMaxCo2?: number;
 }
 
 export interface ZoneRule {
@@ -98,6 +118,11 @@ export interface EmissionFacts {
   readonly category: VehicleCategory | null;
   readonly euroStandard: EuroStandard | null;
   readonly n1Class: N1Class | null;
+  readonly n2Mass: N2Mass | null;
+  /** Ticked from the papers (royal decree of 15 March 1968, art. 1, § 2, 74). */
+  readonly mobileCrane: boolean;
+  /** Null for a vehicle that is no hybrid, or whose CO2 is not recorded. */
+  readonly hybridCo2: number | null;
   readonly firstRegisteredOn: LocalDate | null;
 }
 
@@ -110,6 +135,10 @@ export const isFuel = isOneOf(FUELS);
 export const isVehicleCategory = isOneOf(VEHICLE_CATEGORIES);
 export const isEuroStandard = isOneOf(EURO_STANDARDS);
 export const isN1Class = isOneOf(N1_CLASSES);
+export const isN2Mass = isOneOf(N2_MASSES);
+export const isFlag = (value: unknown): value is boolean => typeof value === 'boolean';
+export const isCo2 = (value: unknown): value is number =>
+  Number.isSafeInteger(value) && (value as number) >= 0 && (value as number) <= CO2_MAX;
 export const isRegion = isOneOf(REGIONS);
 const isZoneAccess = isOneOf(ZONE_ACCESS);
 
@@ -142,7 +171,8 @@ export function readSourceUrl(value: unknown): string | null {
 /**
  * The criteria of a rule version: one to forty, each a fuel with one or more categories and an
  * access, a minimum Euro standard exactly when the access is 'minimum', weight classes only on a
- * criterion for vans (N1) alone, and no fuel, category and class covered twice.
+ * criterion for vans (N1) alone, masses only for N2 alone, mobile cranes only for N3 alone, and no
+ * fuel, category and part covered twice. Cranes and hybrids each count apart from the rest.
  */
 export function readCriteria(value: unknown): readonly ZoneCriterion[] | FieldProblem {
   if (!Array.isArray(value) || value.length === 0 || value.length > MAX_CRITERIA)
@@ -179,10 +209,42 @@ export function readCriteria(value: unknown): readonly ZoneCriterion[] | FieldPr
       const chosen = new Set(rawClasses as N1Class[]);
       classes = N1_CLASSES.filter((value) => chosen.has(value));
     }
+    const rawMasses = item['n2Masses'] ?? null;
+    let masses: readonly N2Mass[] | null = null;
+    if (rawMasses !== null) {
+      if (
+        !Array.isArray(rawMasses) ||
+        rawMasses.length === 0 ||
+        !(rawMasses as unknown[]).every(isN2Mass)
+      )
+        return { field: 'criteria.n2Masses', reason: 'unknown-value' };
+      if (unique.length !== 1 || unique[0] !== 'n2')
+        return { field: 'criteria.n2Masses', reason: 'only-for-n2' };
+      masses = N2_MASSES.filter((value) => rawMasses.includes(value));
+    }
+    const kind = item['kind'] ?? null;
+    if (kind !== null && kind !== 'mobile-crane')
+      return { field: 'criteria.kind', reason: 'unknown-value' };
+    if (kind !== null && (unique.length !== 1 || unique[0] !== 'n3'))
+      return { field: 'criteria.kind', reason: 'only-for-n3' };
+    // A crane may enter, may not, or only with a derogation; nothing else needs a derogation here.
+    if (kind === null ? item['access'] === 'derogation' : item['access'] === 'minimum')
+      return { field: 'criteria.access', reason: 'access-for-kind' };
+    const hybrid = item['hybridMaxCo2'] ?? null;
+    if (hybrid !== null && !isCo2(hybrid))
+      return { field: 'criteria.hybridMaxCo2', reason: 'range' };
+    if (hybrid !== null && kind !== null)
+      return { field: 'criteria.hybridMaxCo2', reason: 'not-for-kind' };
+    const about = kind ?? (hybrid === null ? '' : 'hybrid');
     for (const category of unique) {
-      const parts = category === 'n1' ? (classes ?? N1_CLASSES) : [''];
+      const parts: readonly string[] =
+        category === 'n1'
+          ? (classes ?? N1_CLASSES)
+          : category === 'n2'
+            ? (masses ?? N2_MASSES)
+            : [''];
       for (const part of parts) {
-        const key = `${item['fuel']}/${category}/${part}`;
+        const key = `${item['fuel']}/${category}/${part}/${about}`;
         if (covered.has(key)) return { field: 'criteria', reason: 'overlapping-criteria' };
         covered.add(key);
       }
@@ -194,6 +256,9 @@ export function readCriteria(value: unknown): readonly ZoneCriterion[] | FieldPr
       minimumEuro: item['access'] === 'minimum' ? (minimum as EuroStandard) : null,
       // Every class is the same as none named: stored without, as before classes existed.
       ...(classes === null || classes.length === N1_CLASSES.length ? {} : { n1Classes: classes }),
+      ...(masses === null || masses.length === N2_MASSES.length ? {} : { n2Masses: masses }),
+      ...(kind === null ? {} : { kind }),
+      ...(hybrid === null ? {} : { hybridMaxCo2: hybrid }),
     });
   }
   return criteria;

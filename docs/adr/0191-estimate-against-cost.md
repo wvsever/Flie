@@ -1,0 +1,26 @@
+# ADR 0191 — The estimate of a job against its recorded cost
+
+Status: accepted by the agent on 24 December 2026 for ticket [BC10](../belgian-construction/bc10.md), which the owner accepted. The details here were not put to the owner one by one. Built locally with synthetic data. No migration.
+
+## Context
+
+BC10 asks for the difference between the estimate and the cost of a job. Flie holds the cost price on quotation lines ([ADR 0067](0067-itemised-quotations.md)), supplier invoices linked to a project, approved receipts, purchase orders and approved hours. Nobody could see them beside each other. Flie holds no wage, and may not guess one.
+
+## Decision
+
+- **A page per project, Estimate and cost**, for administrators only, linked from **Sites**. `GET /projects/{id}/costs` reads what is already stored and saves nothing.
+- **Bought work and goods:** the cost of material, machines and other lines on the accepted quotation, beside supplier invoices less credit notes, without VAT, and approved receipts, with VAT because a receipt holds only its total.
+- **Hours:** the hours on the quotation beside the approved hours of the project. They are never turned into money or added to the other sum.
+- **What is missing is said:** quotation lines without a cost price, orders that have no invoice yet, and hours that cover only a part of the project.
+
+## Limits
+
+- It is not a profit figure and not bookkeeping. An invoice linked to no project does not appear.
+- The cost of labour stays out until a company can record its own rate, which would need its own decision.
+
+Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
+
+## Alternatives considered
+
+- **A wage cost from an average rate.** Rejected: it would look like a fact, and a rate per person is personal data.
+- **Storing the sums.** Rejected: they would go stale and need repair.

@@ -3,6 +3,8 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { FormField } from '../shared/form-field';
 import {
+  EVENT_PHOTOS,
+  eventPhotoOwner,
   eventState,
   PUBLIC_EVENT_KINDS,
   type PublicEvent,
@@ -11,6 +13,7 @@ import {
 import { dueLines } from './public-event-text';
 import { SiteLogHead } from './site-log-head';
 import { SiteLogPage } from './site-log-page';
+import { SiteLogPhotos } from './site-log-photos';
 import type { LogPage, Shown } from './site-log-rules';
 
 const EVENTS = /^\/worksites\/([^/]+)\/public-events$/;
@@ -21,6 +24,8 @@ interface PublicEventsPage extends LogPage {
   /** Whether the royal decree applies by itself; null when the site has no public contract. */
   readonly decree: 'yes' | 'no' | 'unknown' | null;
   readonly events: readonly SiteEvent[];
+  /** Whether the installation can store photos; missing in a page kept before there were any. */
+  readonly photosReady?: boolean;
 }
 
 const EMPTY = {
@@ -40,7 +45,7 @@ type Draft = Readonly<typeof EMPTY>;
  */
 @Component({
   selector: 'flie-site-public-events',
-  imports: [FormField, SiteLogHead],
+  imports: [FormField, SiteLogHead, SiteLogPhotos],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -149,6 +154,15 @@ type Draft = Readonly<typeof EMPTY>;
                   <li>{{ line }}</li>
                 }
               </ul>
+              <flie-site-log-photos
+                [owner]="photoOwner(item.event.id)"
+                [name]="i18n.t(kindKey(item.event)) + ' ' + when(item.event.occurredOn, null)"
+                [photos]="item.event.photos ?? []"
+                [most]="mostPhotos"
+                [removable]="admin()"
+                [ready]="page.photosReady ?? false"
+                (changed)="again()"
+              />
             </section>
           } @empty {
             <p class="muted">{{ i18n.t('publicEvents.none') }}</p>
@@ -163,6 +177,10 @@ export default class SitePublicEvents extends SiteLogPage<PublicEventsPage> {
   protected readonly part = 'public-events';
   protected readonly paths = [EVENTS];
   protected readonly kinds = PUBLIC_EVENT_KINDS;
+  protected readonly mostPhotos = EVENT_PHOTOS;
+  protected readonly photoOwner = eventPhotoOwner;
+  protected override photoOwners = (page: PublicEventsPage): string[] =>
+    page.events.map(({ id }) => eventPhotoOwner(id));
   private readonly profile = inject(CompanyProfile);
 
   protected readonly draft = signal<Draft>(EMPTY);

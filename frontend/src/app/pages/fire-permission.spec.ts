@@ -176,4 +176,29 @@ describe('FirePermissionPage', () => {
     expect(root().querySelector('[role=alert]')?.textContent).toContain('Someone else saved');
     expect(root().querySelector<HTMLTextAreaElement>('#fire-risks')?.value).toBe('Theirs');
   });
+
+  it('keeps photos of the signed paper only as a company choice, once it is saved', async () => {
+    await open(PAGE({ record: RECORD, signedCopy: null }));
+    expect(root().querySelector('#fire-copy-heading')).toBeNull();
+    TestBed.resetTestingModule();
+    await open(PAGE({ signedCopy: { photos: [], ready: true } }));
+    expect(root().textContent).toContain('Save the fire permission first');
+    expect(root().querySelector('input[type=file]')).toBeNull();
+    TestBed.resetTestingModule();
+    await open(PAGE({ record: RECORD, signedCopy: { photos: ['f1'], ready: true } }));
+    expect(root().querySelector('img')?.getAttribute('src')).toBe(`${PATH}/photos/f1`);
+    expect(root().querySelector('input[type=file]')).not.toBeNull();
+    // Removing one reads the photos again and leaves what is typed.
+    const risks = must(root().querySelector<HTMLTextAreaElement>('#fire-risks'));
+    risks.value = 'Typed, not saved';
+    risks.dispatchEvent(new Event('input'));
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    must(root().querySelector<HTMLButtonElement>('flie-site-log-photos .link-button')).click();
+    http.expectOne({ method: 'DELETE', url: `${PATH}/photos/f1` }).flush({ removed: true });
+    await settle(fixture);
+    http.expectOne(PATH).flush(PAGE({ record: RECORD, signedCopy: { photos: [], ready: true } }));
+    await settle(fixture);
+    expect(root().querySelector('img')).toBeNull();
+    expect(risks.value).toBe('Typed, not saved');
+  });
 });
