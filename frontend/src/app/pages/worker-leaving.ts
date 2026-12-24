@@ -25,6 +25,7 @@ import { pc124FitOn, type WorkerCategories } from '../shared/joint-committee';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import type { RestOwed } from '../shared/working-time';
 import { readCatchUp } from './catch-up-ledger';
+import type { WorkerItem } from './office-rules';
 import { holidaysAfter, leavingDates, weeksBefore } from './worker-leaving-rules';
 
 interface PlanAnswer {
@@ -384,6 +385,21 @@ export class WorkerLeaving implements OnInit {
             link: '/vehicles',
             label: 'nav.vehicles',
           }));
+      }),
+      part('workerItems.title', async () => {
+        const { records } = await this.api.get<{ records: WorkerItem[] }>('/worker-items');
+        const out = records.filter((o) => o.workerId === worker.id && o.returnedOn === null);
+        return out.length === 0 || next !== undefined
+          ? []
+          : [
+              {
+                text: this.i18n.t('leaving.items', {
+                  items: out.map((item) => item.name).join(', '),
+                }),
+                link: '/worker-items',
+                label: 'workerItems.title',
+              },
+            ];
       }),
       part('nav.people', async () => {
         if (worker.userId === null || next !== undefined) return [];

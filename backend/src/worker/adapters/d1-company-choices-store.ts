@@ -117,7 +117,12 @@ const ROW_FLAGS = [
   'payOwnTools',
   'privacyLog',
   'maintenanceRegister',
+  'afterSales',
   'energyEvidence',
+  'customerPayments',
+  'bankruptcyFiles',
+  'workerItems',
+  'officeMail',
   'workerEnergyPhoto',
   'partTime',
   'teamWork',
@@ -127,6 +132,10 @@ const ROW_FLAGS = [
   'neighbourPhotos',
   'neighbourInteriors',
   'vehicleLetters',
+  'sickPayList',
+  'leaveBalance',
+  'trainingRecords',
+  'apprentices',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
   'privacyLogYears',
@@ -135,6 +144,8 @@ const ROW_NUMBERS = [
   'neighbourPhotoYears',
   'vehicleLetterDays',
   'vehicleLetterYears',
+  'afterSalesYears',
+  'sickPayListYears',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 /** Texts and answers from a list; the server checks each before it is stored. */
 const ROW_TEXTS = [
@@ -152,7 +163,12 @@ const ROW_CARDS = [
   'payRecords',
   'privacyLog',
   'maintenanceRegister',
+  'afterSales',
   'energyEvidence',
+  'customerPayments',
+  'bankruptcyFiles',
+  'workerItems',
+  'officeMail',
   'sickPay',
   'partTime',
   'teamWork',
@@ -160,6 +176,10 @@ const ROW_CARDS = [
   'installerNotices',
   'neighbourPhotos',
   'vehicleLetters',
+  'sickPayList',
+  'leaveBalance',
+  'trainingRecords',
+  'apprentices',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>

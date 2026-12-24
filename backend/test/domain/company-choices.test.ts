@@ -77,7 +77,13 @@ describe('company choices', () => {
       regionalEnergyPapers: false,
       chainCheck: false,
       maintenanceRegister: false,
+      afterSales: false,
+      afterSalesYears: 10,
       energyEvidence: false,
+      customerPayments: false,
+      bankruptcyFiles: false,
+      workerItems: false,
+      officeMail: false,
       sickPaySize: null,
       sickPaySizeOn: null,
       sickPayOffice: null,
@@ -88,6 +94,11 @@ describe('company choices', () => {
       partTimeAgreement: null,
       partTimeAppNotice: null,
       teamWork: false,
+      sickPayList: false,
+      sickPayListYears: 2,
+      leaveBalance: false,
+      trainingRecords: false,
+      apprentices: false,
     });
   });
 

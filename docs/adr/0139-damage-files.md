@@ -1,0 +1,28 @@
+# ADR 0139 — A file per damage or theft, for the insurer
+
+Status: accepted by the agent on 24 December 2026, for [BC73](../belgian-construction/bc73.md), which the project owner accepted that day ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)). Built locally with synthetic data; nothing is deployed. No legal validation.
+
+## Context
+
+After a theft or storm the insurer asks the same facts each time, within a term the policy names. Photos of work are deleted after a short period, often before a claim is settled.
+
+## Decision
+
+- **One file per event** (`damage_files`, migration 0192, a register of [ADR 0137](0137-office-registers.md)): what happened, when, where and how; the site, vehicle or tool; the policy from the company papers; the numbers of the police report and the claim; the estimate, the company's own share and what was paid. A file may have no policy.
+- **Suspects and health have no field**, and the page asks not to type them. An accident at work belongs in the accident log ([ADR 0112](0112-accident-log.md)).
+- **The days to tell and to answer the insurer** are typed. The page can count a number of days from a start day, the first day not counted, and marks a weekend day or public holiday. The policy decides how days count, and Flie does not move the day.
+- **Photos** (`damage_photos`, at most 20 a file) are private in the bucket and count towards the photo budget. **They stay as long as their file**: the period for photos of work ([ADR 0010](0010-work-order-photos.md)) does not touch them. The row is written before the photo and removed after it, so a photo never exists without its row.
+- **A summary** prints the facts, amounts and photos, without the office's own days. Flie sends nothing.
+- **Administrators only.** Audited without what was typed. The public demo stores no photos.
+
+## Retention
+
+A file closed longer ago than the period of ended records goes with its photos. An open file stays. Without a period nothing goes.
+
+## Alternatives considered
+
+Reusing a work order's photos, which would keep them past their period or lose them; a legal default term, since the term is the policy's.
+
+## Consequences
+
+A photo of a place can still show a person; the page asks for none. Not built: a supervisor's report from the site, letters to the insurer, and terms counted in hours. For a specialist: how long a settled claim should stay.

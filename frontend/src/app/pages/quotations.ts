@@ -42,6 +42,9 @@ interface ProjectGroup {
       <header class="page-header">
         <h1>{{ i18n.t('quotes.title') }}</h1>
         <p class="muted">{{ i18n.t('quotes.intro') }}</p>
+        <p>
+          <a routerLink="/quotations/follow-up">{{ i18n.t('followUps.title') }}</a>
+        </p>
       </header>
       @if (notice(); as notice) {
         <p

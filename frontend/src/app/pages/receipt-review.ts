@@ -20,6 +20,7 @@ import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { costByProject, formatEuro, receiptsCsv } from '../shared/expense-receipts';
 import { localToday, shiftDays } from '../shared/today';
+import { ReceiptRepayments } from './receipt-repayments';
 
 const REFUSALS = ['already-decided', 'version-mismatch'];
 
@@ -71,7 +72,7 @@ interface InvoiceDraft {
  */
 @Component({
   selector: 'flie-receipt-review',
-  imports: [RouterLink],
+  imports: [ReceiptRepayments, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .receipt-image {
@@ -80,6 +81,12 @@ interface InvoiceDraft {
       max-height: 32rem;
       margin: 0.5rem 0;
       border-radius: 8px;
+    }
+    /* Alone under the download button, so it needs a touch size and room of its own. */
+    [data-invoice-export] {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.25rem 0;
     }
     .totals {
       list-style: none;
@@ -287,6 +294,10 @@ interface InvoiceDraft {
         }
       </ul>
 
+      @if (admin() && list() !== null) {
+        <flie-receipt-repayments [receipts]="receipts()" (changed)="load()" />
+      }
+
       <h3>{{ i18n.t('expenseReceipts.decided') }}</h3>
       <ul class="rows">
         @for (receipt of decided(); track receipt.id) {
@@ -340,7 +351,7 @@ export class ReceiptReview implements OnInit {
   private readonly drafts = signal<ReadonlyMap<string, InvoiceDraft>>(new Map());
   protected readonly admin = computed(() => this.session.isAdmin());
 
-  private readonly receipts = computed(() => this.list()?.receipts ?? []);
+  protected readonly receipts = computed(() => this.list()?.receipts ?? []);
   protected readonly waiting = computed(() =>
     this.receipts().filter((receipt) => receipt.state === 'submitted'),
   );

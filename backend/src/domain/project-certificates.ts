@@ -35,6 +35,8 @@ export interface ProjectCertificate {
   /** The company or body that issued it; never a person's name, as the screen asks. */
   readonly issuer: string | null;
   readonly issuedOn: LocalDate | null;
+  /** The last day of a warranty; null for the other kinds and while not recorded (BC65). */
+  readonly endsOn: LocalDate | null;
 }
 
 export type CertificateFields = Omit<ProjectCertificate, 'id' | 'projectId'>;
@@ -65,6 +67,12 @@ export function readCertificate(
   if (issuer === undefined) return bad('issuer', 'length');
   const issuedOn = body['issuedOn'] ?? null;
   if (issuedOn !== null && !isLocalDate(issuedOn)) return bad('issuedOn', 'date');
+  const endsOn = body['endsOn'] ?? null;
+  if (endsOn !== null) {
+    if (kind !== 'warranty') return bad('endsOn', 'not-allowed');
+    if (!isLocalDate(endsOn)) return bad('endsOn', 'date');
+    if (issuedOn !== null && endsOn < issuedOn) return bad('endsOn', 'order');
+  }
   if (isNamedKind(kind) !== (label !== null))
     return bad('label', isNamedKind(kind) ? 'required' : 'not-allowed');
   // A document that does not apply has no details, and one with a name is simply left out.
@@ -73,10 +81,20 @@ export function readCertificate(
     (isNamedKind(kind) || reference !== null || issuer !== null || issuedOn !== null)
   )
     return bad('state', 'not-allowed');
-  return { ok: true, fields: { kind, label, state, reference, issuer, issuedOn } };
+  return { ok: true, fields: { kind, label, state, reference, issuer, issuedOn, endsOn } };
 }
 
 export const sameCertificate = (a: ProjectCertificate, b: ProjectCertificate): boolean =>
-  (['id', 'projectId', 'kind', 'label', 'state', 'reference', 'issuer', 'issuedOn'] as const).every(
-    (key) => a[key] === b[key],
-  );
+  (
+    [
+      'id',
+      'projectId',
+      'kind',
+      'label',
+      'state',
+      'reference',
+      'issuer',
+      'issuedOn',
+      'endsOn',
+    ] as const
+  ).every((key) => a[key] === b[key]);

@@ -8,6 +8,7 @@ import {
   receiptsCsv,
   resubmissionPath,
   sitesOn,
+  toRepay,
 } from './expense-receipts';
 
 const BASE: ExpenseReceipt = {
@@ -29,6 +30,7 @@ const BASE: ExpenseReceipt = {
   decisionReason: null,
   decidedByName: 'Sam Supervisor (demo)',
   decidedAt: '2026-12-01T09:00:00.000Z',
+  repaidOn: null,
   version: 2,
   submittedAt: '2026-11-30T16:00:00.000Z',
   submitterName: 'Robin Worker (demo)',
@@ -101,6 +103,20 @@ describe('expense receipts on the device', () => {
     ]);
   });
 
+  it('lists per person what is approved and not paid back, oldest first', () => {
+    const people = toRepay([
+      { ...BASE, id: 'r2', spentOn: '2026-12-02' },
+      { ...BASE, id: 'r1', spentOn: '2026-12-01' },
+      { ...BASE, id: 'r3', repaidOn: '2026-12-11' },
+      { ...BASE, id: 'r4', state: 'submitted' },
+      { ...BASE, id: 'r5', workerId: null, submitterName: 'Alex Admin (demo)' },
+    ]);
+    expect(people.map((one) => [one.name, one.receipts.map((receipt) => receipt.id)])).toEqual([
+      ['Alex Admin (demo)', ['r5']],
+      ['Robin Worker (demo)', ['r1', 'r2']],
+    ]);
+  });
+
   it('lists approved receipts only in the accountant’s file, with the worker reference', () => {
     const csv = receiptsCsv(
       [
@@ -112,7 +128,13 @@ describe('expense receipts on the device', () => {
           category: 'fuel',
           hasImage: false,
         },
-        { ...BASE, hasImage: true, supplierName: 'Quayside Parking (demo)', invoiceNumber: 'QP-7' },
+        {
+          ...BASE,
+          hasImage: true,
+          supplierName: 'Quayside Parking (demo)',
+          invoiceNumber: 'QP-7',
+          repaidOn: '2026-12-11',
+        },
         { ...BASE, id: 'r3', state: 'rejected', decisionReason: 'Private (demo)' },
       ],
       'https://flie.example.invalid',
@@ -128,10 +150,10 @@ describe('expense receipts on the device', () => {
     expect(lines[1]).toContain(
       `"https://flie.example.invalid/api/v1/expense-receipts/${BASE.id}/image"`,
     );
-    expect(lines[2]?.endsWith(',"","",""')).toBe(true);
-    // Supplier and invoice number come last, so the earlier columns keep their place.
-    expect(RECEIPT_CSV_COLUMNS.slice(-2)).toEqual(['supplierName', 'invoiceNumber']);
-    expect(lines[1]?.endsWith('/image","Quayside Parking (demo)","QP-7"')).toBe(true);
+    expect(lines[2]?.endsWith(',"","","",""')).toBe(true);
+    // Supplier, invoice number and repayment come last, so the earlier columns keep their place.
+    expect(RECEIPT_CSV_COLUMNS.slice(-3)).toEqual(['supplierName', 'invoiceNumber', 'repaidOn']);
+    expect(lines[1]?.endsWith('/image","Quayside Parking (demo)","QP-7","2026-12-11"')).toBe(true);
     expect(csv).not.toContain('r3');
   });
 });

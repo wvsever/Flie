@@ -1,0 +1,25 @@
+# ADR 0134 — Following up a quotation without an answer
+
+Status: the owner accepted ticket [BC69](../belgian-construction-plan.md#ticket-bc69) on 24 December 2026, with the other fourteen of BC64 to BC78, under [D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5). The details here were accepted by the agent on 2026-12-24 and have not been put to the owner one by one. Built locally with synthetic data; nothing is deployed. Migration `0187_quotation_follow_ups.sql`.
+
+## Context
+
+A quotation that was sent ([ADR 0067](0067-itemised-quotations.md)) waited without a day to ask again, and nobody could see why others were lost.
+
+## Decision
+
+- **Three facts per version:** the last day the price holds, the day to ask again, and, once refused, a reason from a list: price, timing, another contractor, postponed, cancelled, no answer, something else. There is no free text, so nothing about a person is typed.
+- **They belong to one version.** An amended quotation starts without them, as its price and day are new.
+- **The list** has each quotation's newest version while it waits or was refused: to ask about today, price no longer holds, waiting, refused with a count per reason. An accepted quotation leaves it by itself.
+- **The last day still counts.** A passed day changes nothing on the quotation: it can still be accepted.
+- **A question to copy** names the quotation and the day it was sent. Flie sends nothing.
+- **Administrators only**, on every route. It is not a company choice, because it stores no new personal data.
+
+## Not in this slice
+
+An automatic message, the validity on the printed quotation, and a day filled in from a company default.
+
+## Alternatives considered
+
+- **Refusing an answer after the last day.** Rejected: whether a late answer binds is for the company and its customer.
+- **Free text for the reason.** Rejected: it invites notes about a customer and cannot be counted.

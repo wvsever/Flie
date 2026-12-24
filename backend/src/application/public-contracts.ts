@@ -6,14 +6,18 @@
 import { localDateIn } from '../domain/dates';
 import {
   CLAIMS_PER_CONTRACT,
+  EVENTS_PER_CONTRACT,
   readClaimStatement,
   readPublicClaim,
   readPublicContract,
+  readPublicEvent,
   sameClaim,
+  sameEvent,
   sameLines,
   type ClaimLine,
   type PublicClaim,
   type PublicContract,
+  type PublicEvent,
 } from '../domain/public-contracts';
 import { subcontractorLevels } from '../domain/recognitions';
 import { hasPermission } from '../domain/roles';
@@ -27,7 +31,7 @@ export interface PublicContractStore {
   contract(projectId: string): Promise<PublicContract | null>;
   /** Writes `value` over the version before it (none for version 1); false when that changed. */
   saveContract(value: PublicContract, actorId: string, at: string): Promise<boolean>;
-  /** Removes a contract without claims; false when there was none to remove. */
+  /** Removes a contract without claims or events; false when there was none to remove. */
   removeContract(projectId: string, actorId: string, at: string): Promise<boolean>;
   /** The project's claims, latest first. */
   claims(projectId: string): Promise<PublicClaim[]>;
@@ -35,6 +39,12 @@ export interface PublicContractStore {
   /** As `saveContract`, for one claim. */
   saveClaim(value: PublicClaim, actorId: string, at: string): Promise<boolean>;
   removeClaim(id: string, actorId: string, at: string): Promise<boolean>;
+  /** What happened on the contract, latest first (BC43). */
+  events(projectId: string): Promise<PublicEvent[]>;
+  event(id: string): Promise<PublicEvent | null>;
+  /** As `saveContract`, for one event. */
+  saveEvent(value: PublicEvent, actorId: string, at: string): Promise<boolean>;
+  removeEvent(id: string, actorId: string, at: string): Promise<boolean>;
   /** The statement lines of every claim of the project, by claim and in their order. */
   statements(projectId: string): Promise<ReadonlyMap<string, readonly ClaimLine[]>>;
   /** Replaces a claim's lines and sets its amount, over the version before `claim.version`. */
@@ -216,7 +226,7 @@ export async function savePublicContract(
     : fail({ kind: 'conflict', reason: 'stale-version' });
 }
 
-/** Undoes the marking; refused while claims are recorded, so none is lost with it. */
+/** Undoes the marking; refused while claims or events are recorded, so none is lost with it. */
 export async function removePublicContract(
   deps: PublicContractDeps,
   actor: Actor | null,
@@ -316,4 +326,61 @@ export async function saveClaimStatement(
   return (await deps.contracts.saveStatement(claim, lines, allowed.value.userId, nowOf(deps)))
     ? ok({ claim, lines })
     : fail({ kind: 'conflict', reason: 'stale-version' });
+}
+
+/** What happened on a public contract, for administrators (BC43, ADR 0097). */
+export async function getPublicEvents(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  projectId: string,
+): Promise<Result<{ events: PublicEvent[] }>> {
+  const allowed = await allowedFor(deps, actor, projectId);
+  if (!allowed.ok) return allowed;
+  return ok({ events: await deps.contracts.events(projectId) });
+}
+
+/** Records an event (version 0) or changes it. The browser chooses the id; a repeat answers alike. */
+export async function savePublicEvent(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ event: PublicEvent }>> {
+  const body = asBody(raw);
+  const allowed = await allowedFor(deps, actor, body['projectId']);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(id)) return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
+  const { projectId, actorId } = allowed.value;
+  if (!isVersion(body['version']))
+    return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  const today = localDateIn(new Date(deps.clock.now()), await deps.companyTimeZone());
+  const read = readPublicEvent(body, today);
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const event: PublicEvent = { id, projectId, ...read.fields, version: body['version'] + 1 };
+  const stored = await deps.contracts.event(id);
+  if (stored !== null && stored.projectId !== projectId) return fail({ kind: 'not-found' });
+  if (stored?.version === event.version && sameEvent(stored, event)) return ok({ event: stored });
+  if ((stored?.version ?? 0) !== body['version'])
+    return fail({ kind: 'conflict', reason: 'stale-version' });
+  if (stored === null) {
+    if ((await deps.contracts.contract(projectId)) === null)
+      return fail({ kind: 'conflict', reason: 'no-public-contract' });
+    if ((await deps.contracts.events(projectId)).length >= EVENTS_PER_CONTRACT)
+      return fail({ kind: 'conflict', reason: 'too-many-events' });
+  }
+  return (await deps.contracts.saveEvent(event, actorId, nowOf(deps)))
+    ? ok({ event })
+    : fail({ kind: 'conflict', reason: 'stale-version' });
+}
+
+export async function removePublicEvent(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<{ removed: true }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  return UUID.test(id) && (await deps.contracts.removeEvent(id, allowed.value.userId, nowOf(deps)))
+    ? ok({ removed: true })
+    : fail({ kind: 'not-found' });
 }

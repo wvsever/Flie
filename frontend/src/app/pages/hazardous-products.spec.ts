@@ -18,6 +18,7 @@ const foam: HazardousProduct = {
   sheetLanguage: null,
   hasFile: false,
   diisocyanates: 'yes',
+  transportLine: null,
   version: 2,
 };
 const providers = () =>

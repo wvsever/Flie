@@ -101,7 +101,7 @@ BC42 to BC47 were added on 6 December 2026 from a round-2 AI reading of the text
 
 BC48 to BC63 were added on 23 December 2026 at the project owner's request, from a [reading of the saved texts and propositions](legal-analysis-2026-12-23.md). The owner accepted all sixteen on 24 December 2026 ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)). A first slice of each was built the same day; its page says what is built and what is not. Nothing in them is validated by a specialist. Like every BC ticket, they advise and never block.
 
-BC64 to BC78 were added on 24 December 2026 from the [analysis of the open items](open-items-analysis-2026-12-24.md), after the project owner asked that Flie cover as much of the administrative work as possible, after-sales included. Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), item 199). Nothing in them is built or validated by a specialist.
+BC64 to BC78 were added on 24 December 2026 from the [analysis of the open items](open-items-analysis-2026-12-24.md), after the project owner asked that Flie cover as much of the administrative work as possible, after-sales included. The owner accepted all fifteen the same day ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)). Each page says what is built. Nothing in them is validated by a specialist.
 
 ## Implementation gates
 

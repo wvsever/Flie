@@ -1,0 +1,29 @@
+# ADR 0138 — Tools, hired machines and things handed to workers
+
+Status: accepted by the agent on 24 December 2026, for [BC72](../belgian-construction/bc72.md), which the project owner accepted that day ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)). Off by default for things handed to workers follows the owner's rule for new records about people. Built locally with synthetic data; nothing is deployed. No legal validation.
+
+## Context
+
+A hired machine that stays a weekend too long costs money, and an office often does not know at which site a tool is, or what a worker who leaves still has.
+
+## Decision
+
+- **Tools** (`tools`, migration 0191, a register of [ADR 0137](0137-office-registers.md)) are company data: own, hired or leased, at a site or in a vehicle, never both, and **never with a person**. A move changes the line; Flie keeps no history of places.
+- **Hire:** first and last day and a cost per day. The page lists what is still on hire, first end first, with the calendar days and cost so far, to print. It says that the hire company may count weekends, idle days and transport differently, and marks an end on a weekend day or public holiday. Hire facts on an own tool are refused.
+- **The next inspection and the declaration of conformity** are what the office typed. Flie knows no interval. The register of inspections of [ADR 0111](0111-equipment-inspections.md) stays separate.
+- **Things handed to a worker** (`worker_items`) are personal data, so they are a company choice, off by default (`workerItems`, [ADR 0045](0045-company-choices.md)). A line holds the worker, the kind, a name and number, how many, and the days given and returned. No size, value, signature or health. While the choice is off the server lists, adds and changes nothing; a line can still be removed.
+- **The page for a worker who leaves** ([ADR 0095](0095-worker-leaving.md)) names what is not returned. A return can be recorded after the last day.
+- **A receipt** prints what one worker still has, to sign on paper. Flie works out no deduction from a wage.
+- **Administrators only**, for both.
+
+## Retention, export and erasure
+
+Under ended-record retention: a tool gone before the cutoff, unless a damage file names it; an item returned before it, or never returned by somebody whose last engagement ended before it. Items are in the worker's export and are deleted on erasure, also while the choice is off.
+
+## Alternatives considered
+
+Linking a tool to a worker, which would make the whole register personal data; showing workers their own list, which waits for a request.
+
+## Consequences
+
+Not built: a history of where a tool was, a scan code, a worker's or supervisor's view, and a link between a tool and its inspections. For a specialist: whether a company needs this list of protective equipment, for which no text was found.
