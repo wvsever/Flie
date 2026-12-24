@@ -1,0 +1,1450 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-caf03bc9-4db5-4e99-b3c1-a2476493d7a2",
+  "sessionId": "claude-20261224-lr7-dates-61",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1606,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b07dd6e215978623a2d83c97",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-61"
+      },
+      "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+      "startedAt": "2026-12-24T07:33:18Z",
+      "completedAt": "2026-12-24T07:41:08Z",
+      "assigned": [
+        "lk-0ad29630-c1fb-4105-8ea9-d756e5b71460",
+        "lk-0ae81321-b37c-442a-847c-1e8a8ac54858",
+        "lk-0bf62619-6a50-4cd2-a657-d6a434436a42",
+        "lk-0c3db813-8838-4c00-9feb-1e0416007b15",
+        "lk-2a5adb2f-2b4c-423d-8229-064de6323271",
+        "lk-33d8352b-6b75-4573-964f-ebd21a2ad8ff",
+        "lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f",
+        "lk-5709d3b2-f122-486e-86e3-c8b740189aab",
+        "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de",
+        "lk-63258010-eeaf-4ad4-961d-89f952893fcc",
+        "lk-93ea4eb6-8729-4e87-8697-adf1901daa87",
+        "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+        "lk-bf0c2469-e3ed-47f8-8b0f-f49212ba6687",
+        "lk-c674af13-3d8e-4ab2-916f-c5a4d703b812",
+        "lk-c875d9ce-e42d-4eaf-8675-a7fc297d5937",
+        "lk-c91001ba-50d3-4b25-a13f-b06b9f739323",
+        "lk-cb76970b-21dc-4f76-a1a4-48bec3d4e5f6",
+        "lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18",
+        "lk-d3b6a51c-72e1-4ad0-9d83-a126c5f8e974",
+        "lk-d431ee80-9e41-4c32-ad9e-abb6d4e5f6a7"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0ad29630-c1fb-4105-8ea9-d756e5b71460",
+          "inputSha256": "6ffad2038fe0540cdcf719e394ac8600a9b94d44da2eefa701e2b4aaff21c9b2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/value",
+              "explanation": "The 2026-09-08 start comes only from the new Codex version of Kaderdecreet art. 71. The archived amending decree of 5 June 2026 (art. 79) changed only the Government delegation sentence in art. 71, § 1, second paragraph; the sentence quoted here is unchanged. The rule of Omgevingshandhavingsbesluit art. 17 applies from 1 April 2026, as the record's own timing field says. The date is later than necessary but does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2026-04-01 (Omgevingshandhavingsbesluit arts. 17 and 25, 3°) and say in the note that the art. 71 version of 8 September 2026 left the quoted sentence unchanged.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-50262597b9939577d1552427",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a1cda132b27b724c7d918d11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76aea3365bdd8ad7183fccf9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e25b2617549f239ff6b21ecf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d14bfaff509c05d9c6c3201d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d39aa1121d3c082696012cc8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f835b318c6f78e5c1cc394f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2026-09-08 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "6ffad2038fe0540cdcf719e394ac8600a9b94d44da2eefa701e2b4aaff21c9b2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-0ae81321-b37c-442a-847c-1e8a8ac54858",
+          "inputSha256": "3aa7911a29e44434da0c6c9d1afacc823353a087dd06dda76faf5888a08a451e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-dcd7dad47800ba41b337a4bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7cbe20897bfbece1a8e09a80",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4e7edad199579e18abe6860c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-36cb6dd20526b411b2997663",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-548a34ad5d3120a2ee3a649a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cbfc212d3baa59eb8e754aae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9d88af42862a811e1bb69c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-029c56e8731586f500746db5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4aa3e015af35e1dcbe51ce26",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "The definition covers all supervisors of Kaderdecreet art. 8, § 2, including point 9° added from 8 September 2026, so that date fits this wording. Start date 2026-09-08 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "3aa7911a29e44434da0c6c9d1afacc823353a087dd06dda76faf5888a08a451e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-0bf62619-6a50-4cd2-a657-d6a434436a42",
+          "inputSha256": "5d426be754a80447ccf4b7c9f824a076bc4b47a9662fb2881a715eafb27b3245",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/value",
+              "explanation": "The 2026-09-08 start comes only from the new Codex version of Kaderdecreet art. 8. The archived amending decree of 5 June 2026 (art. 70) only added a point 9° to art. 8, § 2; points 3°, 4°, 5°, 7° and 8°, quoted here, are unchanged. Omgevingshandhavingsbesluit art. 6, § 4 applies from 1 April 2026, as the record's timing field says. The date is later than necessary but does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2026-04-01 (Omgevingshandhavingsbesluit arts. 6 and 25, 3°) and say in the note that the later versions of Kaderdecreet art. 8 (8 September 2026) and of art. 2 of the decree (23 July 2026) are used only for the listed categories and a definition; check the earlier wording of art. 2, 6° first.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cbfc212d3baa59eb8e754aae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1698f167eae7aac6f3de50cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5697dd90daa248ab6ef390c9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9d88af42862a811e1bb69c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-029c56e8731586f500746db5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4aa3e015af35e1dcbe51ce26",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dcd7dad47800ba41b337a4bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7cbe20897bfbece1a8e09a80",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4e7edad199579e18abe6860c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2026-09-08 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "5d426be754a80447ccf4b7c9f824a076bc4b47a9662fb2881a715eafb27b3245",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-0ae81321-b37c-442a-847c-1e8a8ac54858": "3aa7911a29e44434da0c6c9d1afacc823353a087dd06dda76faf5888a08a451e"
+          }
+        },
+        {
+          "propositionId": "lk-0c3db813-8838-4c00-9feb-1e0416007b15",
+          "inputSha256": "4e2fe50efc289e3106bb8151c571d25513b5b3dfb01834e058abf88f999dd6a8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-794d3c376e17530093937b9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-401794256d83afaad3adaaca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f84fe9513c688118879b18b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0742d1f64debd12f65494ea0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be79421e793b3cc04e4d659a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ac8a6ee7eda9417c0f118f4d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5231b2bf803b03b7369d53c6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34131872484d69ad637f4257",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f2f2fadb1de3aecef10809ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d3d0b442baafc410ee58c78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec957f8218bf12426b6c4866",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Annex 2 starts with the decree on 1 April 2026 (art. 25, 3°). The note's label 'Art. 29' for the annex heading is an index artefact; the date is right. Start date 2026-04-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "4e2fe50efc289e3106bb8151c571d25513b5b3dfb01834e058abf88f999dd6a8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-2a5adb2f-2b4c-423d-8229-064de6323271",
+          "inputSha256": "4d50db524ed3c9caf9f478269b105024019fdd92aca887d12567a93b7b530ce1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-794d3c376e17530093937b9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-401794256d83afaad3adaaca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-900dda3a57ed527dcefafaae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9392d4a23e7e58817496b5f8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5f50be2d78b8b14419833967",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8ab6d8e36f3a552734cc7f83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Annex 2 starts with the decree on 1 April 2026 (art. 25, 3°). The note's label 'Art. 29' for the annex heading is an index artefact; the date is right. Start date 2026-04-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "4d50db524ed3c9caf9f478269b105024019fdd92aca887d12567a93b7b530ce1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-33d8352b-6b75-4573-964f-ebd21a2ad8ff",
+          "inputSha256": "b6aed2f90ed251d7f00977f0dd12a128e2f9858d2f882f782a9b479c9f0c0f8c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-794d3c376e17530093937b9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-401794256d83afaad3adaaca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f2f2fadb1de3aecef10809ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d3d0b442baafc410ee58c78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec957f8218bf12426b6c4866",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe0e29b23293dcc16f12a2a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f84fe9513c688118879b18b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0742d1f64debd12f65494ea0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be79421e793b3cc04e4d659a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cffda78b85437176cf7d1e99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f50be2d78b8b14419833967",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8ab6d8e36f3a552734cc7f83",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a0bc733404cb3bcdb975903",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Annex 2 starts with the decree on 1 April 2026 (art. 25, 3°). The note's label 'Art. 29' for the annex heading is an index artefact; the date is right. Start date 2026-04-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "b6aed2f90ed251d7f00977f0dd12a128e2f9858d2f882f782a9b479c9f0c0f8c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f": "893916938d450667645fa55e50a89657938f2593552f67fabeeb8f5b1eed4e6f"
+          }
+        },
+        {
+          "propositionId": "lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f",
+          "inputSha256": "893916938d450667645fa55e50a89657938f2593552f67fabeeb8f5b1eed4e6f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-794d3c376e17530093937b9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-401794256d83afaad3adaaca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f2f2fadb1de3aecef10809ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d3d0b442baafc410ee58c78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec957f8218bf12426b6c4866",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe0e29b23293dcc16f12a2a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f84fe9513c688118879b18b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0742d1f64debd12f65494ea0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be79421e793b3cc04e4d659a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cffda78b85437176cf7d1e99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Annex 2 starts with the decree on 1 April 2026 (art. 25, 3°). The note's label 'Art. 29' for the annex heading is an index artefact; the date is right. Start date 2026-04-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "893916938d450667645fa55e50a89657938f2593552f67fabeeb8f5b1eed4e6f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "45e279f8f0d4628ca028d0b4d6b7fb5bf48e6b888c36c09e35db92875794dd5d"
+          }
+        },
+        {
+          "propositionId": "lk-5709d3b2-f122-486e-86e3-c8b740189aab",
+          "inputSha256": "48c082186fa7300bb073933244ebf5d4f43d7108927d52ec7c8ec75b9205449e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-794d3c376e17530093937b9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-401794256d83afaad3adaaca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b8025923a30e177d7540711",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8ae4c7b84f4b66858b660471",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5968d4a4598a11de9cac890",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f2f2fadb1de3aecef10809ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d3d0b442baafc410ee58c78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec957f8218bf12426b6c4866",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Annex 2 starts with the decree on 1 April 2026 (art. 25, 3°). The note's label 'Art. 29' for the annex heading is an index artefact; the date is right. Start date 2026-04-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "48c082186fa7300bb073933244ebf5d4f43d7108927d52ec7c8ec75b9205449e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de",
+          "inputSha256": "23f2daa3fb98150641f030cf201a04e2c09df91c68fab054af7349b99e955c67",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/value",
+              "explanation": "The 2026-09-08 start comes only from the new Codex version of Kaderdecreet art. 71. The archived amending decree of 5 June 2026 (art. 79) changed only the Government delegation sentence in art. 71, § 1, second paragraph; the sentence quoted here is unchanged. The rule of Omgevingshandhavingsbesluit art. 17 applies from 1 April 2026, as the record's own timing field says. The date is later than necessary but does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2026-04-01 (Omgevingshandhavingsbesluit arts. 17 and 25, 3°) and say in the note that the art. 71 version of 8 September 2026 left the quoted sentence unchanged.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f835b318c6f78e5c1cc394f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50262597b9939577d1552427",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a1cda132b27b724c7d918d11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-35dead060dd53ed2a6223cde",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e25b2617549f239ff6b21ecf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d14bfaff509c05d9c6c3201d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2026-09-08 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "23f2daa3fb98150641f030cf201a04e2c09df91c68fab054af7349b99e955c67",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-63258010-eeaf-4ad4-961d-89f952893fcc",
+          "inputSha256": "c259eda32763e04723e1c9ffbe11759d50be92b7469d636b8be6244f834db8fc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2d27a25587bbb863199c3194",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-59263dca5ee0826c736c3dd8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-06041d2aba9ef0dad218e3df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e5f7857b0b1c5a93b8674a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ecc46eabb83423188ee081a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1b4639623f3c5c5728cfb6ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce6793b8698d91cad06208b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-391f553c98ca2eb8f841d157",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted",
+            "Constitutional Court judgment 23/2025"
+          ],
+          "notes": "Start date 2026-04-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "c259eda32763e04723e1c9ffbe11759d50be92b7469d636b8be6244f834db8fc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-93ea4eb6-8729-4e87-8697-adf1901daa87",
+          "inputSha256": "547bd5d736be45ea9279ab0ceb60d9789d2527bba62b668d8a05868e143e6ece",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-794d3c376e17530093937b9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-401794256d83afaad3adaaca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f2f2fadb1de3aecef10809ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d3d0b442baafc410ee58c78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec957f8218bf12426b6c4866",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe0e29b23293dcc16f12a2a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f84fe9513c688118879b18b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0742d1f64debd12f65494ea0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91d6d360cfef761b39496894",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-435b3901223b83abc1e1f40b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-900dda3a57ed527dcefafaae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-719608b09d9c15d0d8e33506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Annex 2 starts with the decree on 1 April 2026 (art. 25, 3°). The note's label 'Art. 29' for the annex heading is an index artefact; the date is right. Start date 2026-04-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "547bd5d736be45ea9279ab0ceb60d9789d2527bba62b668d8a05868e143e6ece",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "45e279f8f0d4628ca028d0b4d6b7fb5bf48e6b888c36c09e35db92875794dd5d"
+          }
+        },
+        {
+          "propositionId": "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+          "inputSha256": "d22c3fc9f2c232b29bcdc9633260db653b636057ab0a7ee64c76ebba283af100",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-21aeef9c97b6f61d83299a37",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b86ba39bec7667f1b17f483d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2023-02-06 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "d22c3fc9f2c232b29bcdc9633260db653b636057ab0a7ee64c76ebba283af100",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-bf0c2469-e3ed-47f8-8b0f-f49212ba6687",
+          "inputSha256": "d6b74457e551dbd9410929597a3353ded187a56e841e91e9db4fcda1178c3547",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/value",
+              "explanation": "The 2025-01-01 start comes only from art. 3/1.4.1, quoted as context for the actor. The allocation rule itself (art. 3/1.5.1, §§ 1 and 4) is archived in one version from 2020-11-07 without amendment since. The date is later than necessary for the rule but does not hide it today. The wording of art. 3/1.4.1 before 2025 is not archived.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2020-11-07 on the art. 3/1.5.1 evidence, and state in the note that the art. 3/1.4.1 context quotation is the version from 1 January 2025.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-577e1d4283865f6b31f4876b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a102b19557759d714702e491",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4108ae0f699d92ff5f38e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2e303788f2ecbb89c7511e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6644f6b45226971b393eb41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-609e4169c01eeba81c9fb795",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0dc85c96ccc8a6c72a19d08c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-020248adadf2388664566010",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-624b68c3e54b32e74c07441f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2025-01-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "d6b74457e551dbd9410929597a3353ded187a56e841e91e9db4fcda1178c3547",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c674af13-3d8e-4ab2-916f-c5a4d703b812",
+          "inputSha256": "6b1888e1c95c48300ec9c3aea29750907419d02b139da799f40fb912b8c96eb9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7c76c767d4ec196f4e06f9fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f30b06479a78530ab75f4ca2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5e9230ee04e8bd89dc10eb54",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-561432fb3c2a9b3913b27cb5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7fcf5247530c8ed772ee38b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-83b57ac710f7daef9de44e59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-590d1b05448977f15e49d946",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-779ec0b8e3d6de956d654909",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2021-01-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "6b1888e1c95c48300ec9c3aea29750907419d02b139da799f40fb912b8c96eb9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c875d9ce-e42d-4eaf-8675-a7fc297d5937",
+          "inputSha256": "0dae4e08069ca58aca8ce1ab98cedf651261921f8368e1b35e06bc415ab39d7c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/value",
+              "explanation": "The 2025-01-01 start comes only from art. 3/1.4.1, quoted as context for the actor. The allocation rule itself (art. 3/1.5.1, §§ 1 and 4) is archived in one version from 2020-11-07 without amendment since. The date is later than necessary for the rule but does not hide it today. The wording of art. 3/1.4.1 before 2025 is not archived.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2020-11-07 on the art. 3/1.5.1 evidence, and state in the note that the art. 3/1.4.1 context quotation is the version from 1 January 2025.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-577e1d4283865f6b31f4876b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a102b19557759d714702e491",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4108ae0f699d92ff5f38e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2e303788f2ecbb89c7511e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6644f6b45226971b393eb41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-609e4169c01eeba81c9fb795",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0dc85c96ccc8a6c72a19d08c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-020248adadf2388664566010",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-624b68c3e54b32e74c07441f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2025-01-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "0dae4e08069ca58aca8ce1ab98cedf651261921f8368e1b35e06bc415ab39d7c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c91001ba-50d3-4b25-a13f-b06b9f739323",
+          "inputSha256": "dfc5c5ad0cffb2b25071fb0089426aec8a6f96676329ca15137a721775efc86b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9125c5f996f99e1a7d9b42e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-215ae05d9965497802c88c0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-17e0c2d9acb10bbe01e5f33c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e498a78de06da55cc2898827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-822ee0052485dd0dd0de5ec4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e87c6e77df430501ab97b023",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-392321e7d6a1387349e0ccac",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2026-01-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "dfc5c5ad0cffb2b25071fb0089426aec8a6f96676329ca15137a721775efc86b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-cb76970b-21dc-4f76-a1a4-48bec3d4e5f6",
+          "inputSha256": "b47304a607869c512f02a18da27e029fe7424a870bf9e899e384c39a03eeaeb1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2e6d23f4e92e95f6eab8467f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb76970b21dc5f7671a448be",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-038f2d555721668d4f415991",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2021-01-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "b47304a607869c512f02a18da27e029fe7424a870bf9e899e384c39a03eeaeb1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18",
+          "inputSha256": "5d9636fe35fbe5962b17b20bf0ecdc76785244211f35e1fe57d9ac8480c0c4cc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a7103dcdce6a9dead3f1ac75",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78467324d6058a71f30cc091",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5fbe9d7b1a32c3a4e823810d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dff95e214e92422782bc4f16",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2fe9eb14015243bfad0b59f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a48d10a537099036346479e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4604fcb2b9680c3277e80445",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "The date follows the latest version start among the quotations, which this wording needs. Start date 2025-01-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "5d9636fe35fbe5962b17b20bf0ecdc76785244211f35e1fe57d9ac8480c0c4cc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324": "26a03826e835f10091d4fa3b198df3c504b767b61945bfe6f97309fbd50f3261"
+          }
+        },
+        {
+          "propositionId": "lk-d3b6a51c-72e1-4ad0-9d83-a126c5f8e974",
+          "inputSha256": "7d0e4316d16d93f6bb3eb567cf97c1a12fc36ccc87231a510e215addbb26d84a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-000628d5763d81a744aba026",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b6510ac1d79bfd4a053b6b23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-306f98a9b89c289a9f38de43",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2020-11-07 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "7d0e4316d16d93f6bb3eb567cf97c1a12fc36ccc87231a510e215addbb26d84a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d431ee80-9e41-4c32-ad9e-abb6d4e5f6a7",
+          "inputSha256": "1d8914000ac763fca43686bfae13bf0afb74b31d5c1d6ed9ca5d5c6a54c3ead3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-ee1190cb1914db6fa151f219",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d431ee809e41dc32ad9eabb6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ad55610c83ac7cf6e231ea1b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette texts and full amendment chain",
+            "Earlier Codex versions of the cited articles (not archived)",
+            "Amendments published after the archive date",
+            "Web sources: none consulted"
+          ],
+          "notes": "Start date 2022-01-01 compared with the archived version starts and end dates of every quoted article and with the archived amending acts; quotations checked against the archived text.",
+          "attestation": {
+            "propositionSha256": "1d8914000ac763fca43686bfae13bf0afb74b31d5c1d6ed9ca5d5c6a54c3ead3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The archived Codex Vlaanderen versions of the quoted articles are in force on 24 December 2026 without a recorded end date; whether the rule concerns a given company depends on the conditions in the record.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 12.7,
+          "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 6.3,
+          "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+          "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-enforcement-framework-decree-2023",
+          "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+        },
+        {
+          "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+          "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        {
+          "sourceId": "flemish-enforcement-second-implementation-decree-2026",
+          "sourceSha256": "0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f"
+        },
+        {
+          "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+          "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        }
+      ]
+    }
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "createdAt": "2026-12-24T07:41:10Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
