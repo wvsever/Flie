@@ -1,0 +1,396 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b74c0900dfb766e8ea1f675a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "startedAt": "2026-12-24T11:44:28Z",
+  "completedAt": "2026-12-24T11:56:01Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766"
+    }
+  ],
+  "assigned": [
+    "lk-04d5daca-752d-4658-b269-b0ad20372bf1",
+    "lk-a1fc1102-0bd8-4331-b9d9-ad401c5bdcdc",
+    "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+    "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+    "lk-f94e7944-3321-47e6-a512-33a32ec248c6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04d5daca-752d-4658-b269-b0ad20372bf1",
+      "inputSha256": "35eb4d342bab75820e1a561dd9081c9c1d38c0608ca6c4d7f0045a8a37a75f93",
+      "outputSha256": "3f74cd10f87b9eb493f38206a4dc9b0e4590dca80b3194c4afb64d161932f13c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 3 of the Code (same regulation) also makes the most recent SB 250 the basis for execution plans, working method and repair and lets the City impose specific technical provisions building on it in its answer (art. 17.3); and footnote *** of art. 61 reads 'antwoord' as 'overleg' (consultation) for utility companies covered by art. 4.1.27, § 1, second paragraph of the Energy Decree. Neither is mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation citing art. 3 (SB 250 as basis, City's specific technical provisions in its answer) and the art. 61 footnote *** reading of 'antwoord' for Energy Decree utility companies.",
+          "resolutionNote": "Verified in the archived NINF PDF: art. 3 (Ghent interpretative note, passage p-774cc6ef5f58b4b303578892) reads 'De basis voor het opmaken van de uitvoeringsplannen, het bijzonder bestek, de werkwijze tijdens de uitvoering en de wijze van herstelling is steeds de meest recente versie van het Standaardbestek 250 (SB 250) ...' and 'uitvoeringsplannen (art. 17.3) specifieke technische bepalingen in proportie met de situatie opleggen voortbouwend op het SB 250.' (e5, e6); art. 61 footnote *** (passage p-26deffcd2207b7c4970d34f8) reads 'wordt het begrip “antwoord***/antwoordt***” in deze code gelezen als “overleg/treedt in overleg”' (e8). Both added as conditions with quotations.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-774cc6ef5f58b4b303578892",
+            "p-26deffcd2207b7c4970d34f8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 61 (footnotes * and ***) of the same regulation says that for utility companies covered by art. 4.1.27, § 1, second paragraph, of the Energy Decree of 8 May 2009 'vraag' is read as 'aankondiging van werken' and 'antwoord' as 'overleg'. For works of those operators the execution modalities therefore come from the consultation on the announcement of works, not from an 'answer to the works request'; the record quotes the asterisks but does not explain them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: for utility companies covered by art. 4.1.27, § 1, second paragraph, Energy Decree, art. 61 reads 'vraag' as 'announcement of works' and 'antwoord' as 'consultation' (footnotes * and ***).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 61 (passage p-26deffcd2207b7c4970d34f8): footnote * reads 'worden de begrippen “vraag*, vragen*” in deze code gelezen als “aankondiging van werken”' (e7) and footnote *** reads 'antwoord' as 'overleg' (e8), both for the utility companies covered by art. 4.1.27 §1 tweede lid of the Energy Decree of 8 May 2009 as amended on 16 March 2012. Added as a condition; which companies are covered is left unknown in a limitation.",
+          "resolutionEvidence": ["e7", "e8", "p-26deffcd2207b7c4970d34f8"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The Ghent supplementary sentence that the City may always impose conditions not provided in the Code or deviating from it is a power of the City (another actor), not a duty of the contractor; it is closely tied to the permit conditions and does not change the contractor's duty, so it does not block, but it reads better as context than as a condition of the contractor's action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the City's power in a limitation or note as the source of extra or deviating permit conditions, keeping the condition limited to the contractor following the permit conditions.",
+          "resolutionNote": "Agreed with the text of the Ghent supplementary provision (e3, passage p-7ef260ef3c287ae5df51e714): 'kan de Stad Gent steeds voorwaarden opleggen' is a power of the City. The condition now states only that the permit(s) set the execution conditions; the City's power moved to a limitation and out of the title. Quotation e3 unchanged.",
+          "resolutionEvidence": ["e3", "p-7ef260ef3c287ae5df51e714"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-774cc6ef5f58b4b303578892",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3 SB 250 basis"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 61 footnotes * and ***"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "SB 250 standard specification (Vlaams Agentschap Wegen en Verkeer): not archived.",
+        "College decision setting the commencement of NINF chapter III (art. 69) and any later amendment of the NINF regulation: not archived.",
+        "Energy Decree of 8 May 2009, art. 4.1.27, § 1, second paragraph: not read for this item."
+      ],
+      "notes": "Added art. 3 (SB 250 basis; City's specific technical provisions in its answer on execution plans) and the art. 61 footnote reading for Energy Decree utility companies as conditions; moved the City's power to impose further or deviating conditions to a limitation.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a1fc1102-0bd8-4331-b9d9-ad401c5bdcdc",
+      "inputSha256": "b5d66f6ef63f2374234765abf8c5dd29cb1b6a451cf3ee5e94f834d1935a1082",
+      "outputSha256": "c2c5b7de850455ae0088044e31d19005c466b36282e1c98c9bcc59d46afb4f30",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4, § 6 of the same regulation says the City is in no case responsible for delays due to the applicant or third parties; this bears on the 2-week term and is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 4, § 6 (no City responsibility for delays due to the applicant or third parties) to the limitations.",
+          "resolutionNote": "Verified in the archived parking regulation PDF (passage p-2b155fdcd5af9d1fa3bc3859, art. 4, § 6; the mechanical locator labels it art. 5 because the art. 5 heading follows): '§ 6. De Stad Gent is in geen geval verantwoordelijk voor vertragingen die te wijten zijn aan de aanvrager zelf of aan derden.' Added as quotation e3 and a condition, and named in the title.",
+          "resolutionEvidence": ["e3", "p-2b155fdcd5af9d1fa3bc3859"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b155fdcd5af9d1fa3bc3859",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4, § 6"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4, § 5"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment or repeal of the 2018 Ghent parking annual authorisation regulation after the archived copy: not archived."
+      ],
+      "notes": "Added art. 4, § 6 (no City responsibility for delays due to the applicant or third parties).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+      "inputSha256": "a25a8b43c720b03de84776e86dec31d00872c53c39d873d2245728a206e9f93f",
+      "outputSha256": "8173ee584be078404f6410a81106968e7710802d089f6722ff1b0d1b55081301",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not verified whether chapter III is the scheme art. 23 means by 'jaarvergunning voor signalisatie'; art. 22 (Ghent derogating provision, passage p-42ddf2911ac1140e0c8f1c06 in the bundle) states that the annual signalling licence is governed by chapter III, so the link is in the text; only chapter III's commencement remains unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Replace the 'not verified' clause with: art. 22 (Ghent derogating provision) refers the annual signalling licence to chapter III, whose commencement date set by the college (art. 69) is not archived.",
+          "resolutionNote": "Verified in art. 22 (Ghent derogating provision, passage p-42ddf2911ac1140e0c8f1c06): 'Dit artikel is niet van toepassing in de Stad Gent. De jaarvergunning voor signalisatie wordt geregeld in Hoofdstuk III van dit reglement(Jaartoelating voor bepaalde nuts- en infrastructuurswerken en signalisatie).' Quoted as e12 for the exception; the limitation now states the link and keeps only chapter III's commencement (art. 69, college decision not archived) unknown.",
+          "resolutionEvidence": ["e12", "p-42ddf2911ac1140e0c8f1c06", "p-71377f919189b37521664418"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says it was not verified whether chapter III is the scheme art. 23 means by 'jaarvergunning voor signalisatie'. The Ghent derogating provision under art. 22 of the same regulation states that art. 22 does not apply in Ghent and that the annual signalling licence is regulated in chapter III (annual authorisation for certain utility and infrastructure works and signalling), so the point can be stated from the binding text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the 'not verified' clause with: under the Ghent derogating provision of art. 22, the annual signalling licence is regulated in chapter III, whose entry into force the college sets (art. 69; date not archived).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as f1, from the same art. 22 text (e12).",
+          "resolutionEvidence": ["e12", "p-42ddf2911ac1140e0c8f1c06"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0ae1eb4b1aa82a148163679",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42ddf2911ac1140e0c8f1c06",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 22 Ghent derogating provision"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College decision setting the commencement of NINF chapter III (art. 69) and any later amendment of the NINF regulation: not archived."
+      ],
+      "notes": "The annual signalling licence is linked to chapter III from art. 22 (e12) instead of being stated as unverified.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+      "inputSha256": "5bf987187189ea28f2a6779209a6add2710e83dccec0982f5377625711ff0538",
+      "outputSha256": "79cf33f493773fbc26a5664fae3a37dceb28848719afb31c950beaac80906723",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three independently amendable rules of art. 5 with different triggers and consequences: the use restriction to the holder's own business with direct liability for subcontractors (§ 1, first paragraph), the duty to be able to show the authorisation and the notification proof on site (§ 1, second paragraph), and the per-job use criteria with the regular-permit fallback (§ 2). The parallel NINF art. 66, § 1 was already split into separate records for the own-activity/subcontractor rule (lk-7ff0d588-464f-4cf9-bed6-64443aee17bb) and the on-site showing duty (lk-148fdf4b-7510-4720-b31f-e4df6862da01).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: (a) art. 5, § 1, first paragraph (own business only; holder directly liable to the City for subcontractors), (b) art. 5, § 1, second paragraph (authorisation and art. 5, § 3 notification proof can always be shown on site), (c) art. 5, § 2 (cumulative criteria a-e per different job, no more than 5 consecutive calendar days and 20 m per job; any other occupation applied for in time through the regular permit procedure).",
+          "resolutionNote": "Verified in passages p-a301c20102e6ea7068ee8858 and p-c63309678f8ba7539302fb9f: § 1, first paragraph ('De jaartoelating mag enkel gebruikt worden voor de eigen bedrijfsactiviteiten ... rechtstreeks aansprakelijk voor de naleving van dit reglement.'), § 1, second paragraph ('De jaartoelating moet steeds ter plaatse voorgelegd kunnen worden, evenals het bewijs van melding overeenkomstig artikel 5,§3.') and § 2 (use criteria a-e per different job and 'Elke inname ... moet tijdig via de reguliere vergunningsprocedure aangevraagd worden.') are separate rules. Split into lk-3f298825-eebb-4fe7-b053-6be47e5aa210 (§ 1, first paragraph), lk-6383a89f-0630-4002-9ced-c750285df321 (§ 1, second paragraph) and lk-bd04a580-f48a-452e-81ce-e18092d3c828 (§ 2), each with SPLIT_FROM; the original is SPLIT with successorIds and keeps its text and history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-a301c20102e6ea7068ee8858",
+            "p-c63309678f8ba7539302fb9f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] 'Any occupation not meeting these criteria must be applied for in time through the regular permit procedure' is a consequence or fallback route, not an exception to the use criteria.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the regular-permit sentence to conditions or a consequence statement in the art. 5, § 2 successor.",
+          "resolutionNote": "In successor lk-bd04a580-f48a-452e-81ce-e18092d3c828 the regular-permit sentence (e5 of the original, e3 of the successor) is a condition stating the route for occupations outside the criteria, with the art. 2 definition of 'reguliere vergunningsprocedure' quoted (passage p-e8a02fb793e424093205045d); exceptions is empty.",
+          "resolutionEvidence": ["e5", "p-c63309678f8ba7539302fb9f", "p-e8a02fb793e424093205045d"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins separately amendable rules of art. 5, §§ 1-2 with different triggers: (1) the authorisation may be used only for the holder's own business activities, with the holder directly liable to the City for subcontractors (§ 1, first paragraph); (2) the duty to be able to show the authorisation and the art. 5, § 3 notification proof on site at all times (§ 1, second paragraph), a separate document-carrying duty triggered by an on-site check; and (3) the occupation criteria of § 2 (E1 signs, construction or removal deliveries, minimal traffic obstruction, 5 consecutive calendar days, 20 m, no signalling change, no vehicle parking, per job, with the regular-permit fallback). The parallel art. 66, § 1 of the Ghent NINF regulation is kept in the corpus as separate records for these same parts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into three successors: art. 5, § 1, first paragraph (own business only; holder directly liable for subcontractors); art. 5, § 1, second paragraph (authorisation and notification proof can be shown on site at all times); art. 5, § 2 (occupation criteria per job and the regular-permit procedure for any other occupation). Keep the original as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as f1 (three successors lk-3f298825-eebb-4fe7-b053-6be47e5aa210, lk-6383a89f-0630-4002-9ced-c750285df321, lk-bd04a580-f48a-452e-81ce-e18092d3c828).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-a301c20102e6ea7068ee8858",
+            "p-c63309678f8ba7539302fb9f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8a02fb793e424093205045d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 2 definition of the regular permit procedure, successor lk-bd04a580-f48a-452e-81ce-e18092d3c828"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5, § 3 notification"
+        },
+        {
+          "passageId": "p-d2be7ab781e3bf58f7df885b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5, § 6 sticker use by subcontractors"
+        },
+        {
+          "passageId": "p-88201575c1ae0024afe49f5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3, § 1 different jobs"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment or repeal of the 2018 Ghent parking annual authorisation regulation after the archived copy: not archived.",
+        "Ghent police regulation on private use of the public road (regular permit procedure): not archived."
+      ],
+      "notes": "Split into three atomic successors; no record has a typed edge to the original (lk-dd912544-4523-442d-9b18-113d7a7dc9ae names it only in a limitation; unassigned, not edited).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3f298825-eebb-4fe7-b053-6be47e5aa210",
+        "lk-6383a89f-0630-4002-9ced-c750285df321",
+        "lk-bd04a580-f48a-452e-81ce-e18092d3c828"
+      ]
+    },
+    {
+      "propositionId": "lk-f94e7944-3321-47e6-a512-33a32ec248c6",
+      "inputSha256": "42f20249e29584414308e857346869e6e6ecabe4bc17baf66123267d1c59dfd8",
+      "outputSha256": "1a162794e10dc054f92cc910e456fe79eb58dc88b3092c0dc79f017558cbbe5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The last timing sentence (applications taken up per application period after the final submission date, art. 4, § 2) is an act of the competent service, not of the applicant named as actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "State in the timing text that the competent service takes up applications per application period, or move it to the limitations.",
+          "resolutionNote": "Art. 4, § 2, first sentence (passage p-ded2717da3a1b1fafbbc20d8, e10) reads 'De aanvragen worden per aanvraagperiode in behandeling genomen, na het verstrijken van de uiterste indieningsdatum.'; with the next sentence naming 'De bevoegde dienst' as the body that examines the application. The timing sentence now names the competent service.",
+          "resolutionEvidence": ["e10", "p-ded2717da3a1b1fafbbc20d8"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title cites only art. 4, § 1, but the timing also states the per-application-period handling after the final filing date, which is art. 4, § 2, first sentence (e10).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Cite 'art. 4, § 1 and § 2, first sentence' in the title, or move the per-period handling to a limitation.",
+          "resolutionNote": "Title now cites 'art. 4, § 1 and § 2, first sentence' and states the per-period handling by the competent service (e10).",
+          "resolutionEvidence": ["e10", "p-ded2717da3a1b1fafbbc20d8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6097faa1dd6e359e517adcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b078f69a9b0a86064b2ad01e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment or repeal of the 2018 Ghent parking annual authorisation regulation after the archived copy: not archived."
+      ],
+      "notes": "Per-period handling attributed to the competent service; title cites art. 4, § 2, first sentence.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 28,
+      "detail": "exit 0; 9485 propositions (worktree at main 625fe0f89e60 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9485 records, 3626 edges: 0 error(s), 35 warning(s), 0 dependency cycle(s); no warning names a changed or new record; register 0 errors"
+    },
+    {
+      "command": "validate.proposition fr-1e838a42-620d-4e04-bffe-4f171e3a6372 and validate.history fr-02740435-3826-4a1b-9a31-ef3d5877eac1",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 8 records at main d34aa043ed4a (expectedDigests matched, only INFO DIFFERS_FROM_MAIN/NEW_RECORD); history requires an IMPROVEMENT chain from the five starting digests; 3 new successor records"
+    }
+  ],
+  "notes": "Final-review findings of claude-w25-rev-a and claude-w25-rev-b (package lp-5ad7d3aabd2442c83216477c) handled against the archived Ghent PDFs: lk-f36d7316 split into three successors; four records corrected for MINOR points. No record has a typed edge to the split original."
+}

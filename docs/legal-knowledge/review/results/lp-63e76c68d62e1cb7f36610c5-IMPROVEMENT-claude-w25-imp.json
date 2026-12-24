@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-63e76c68d62e1cb7f36610c5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "startedAt": "2026-12-24T11:44:27Z",
+  "completedAt": "2026-12-24T11:53:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53"
+    },
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    }
+  ],
+  "assigned": [
+    "lk-08ca0413-c76e-4895-a19a-2ace8dc20689",
+    "lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25",
+    "lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d",
+    "lk-fc5dd063-d789-4b5c-b158-268183d4bd48"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9482 propositions, worktree at main 625fe0f89e60 with the four corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-130bb118-1774-470f-ab3c-3f17664fc694 and validate.history fr-582418df-2a08-45ab-8ecf-0b4e8f306ab7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main d34aa043ed4a, no errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08ca0413-c76e-4895-a19a-2ace8dc20689",
+      "inputSha256": "b1e84ea590c8be20c6279add64078657caca6c89ddf1ab61a171cd54fdf87348",
+      "outputSha256": "aab4cbc0a080584551998e8c7bd86dbdca66fdeb8e560d735aff649b6dce5e40",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says legislative exceptions were not researched. The corpus holds an active record (lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa, Flemish natural-gas distribution safety decree of 29 May 2026, art. 14) stating a statutory minimum burial depth of 60 cm and 80 cm for medium-pressure category C gas pipes; I read only that record's title, not the decree text. A cross-reference would help a user see that sector legislation can set a different depth.",
+          "proposedCorrection": "Add a limitation pointing to lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa as a possibly relevant sector rule on burial depth, without stating it as an exception unless its text is checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 39.1 (p-b8cc7d3dc0d64284db57099c) excepts 'expliciete uitzondering voorzien ... in de wetgeving' without naming it. I read arts. 3, 14 and 15 of the archived Flemish Government decree of 29 May 2026 on natural-gas distribution installations (flemish-natural-gas-distribution-safety-decree-2026-05-29): art. 14 sets a burial depth of at least 60 cm and at least 80 cm for medium-pressure category C pipes, art. 15 allows deviations for fittings, technical or economic objections on site and wall entries. Limitation 3 now points to lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa as a possibly relevant sector rule and says expressly that whether these are an explicit legislative exception under art. 39.1 was not determined; no typed edge added.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a490f95b10d816b2de4e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Natural-gas distribution safety decree of 29 May 2026: only arts. 3, 14 and 15 read (archived Justel text, extraction replaced some characters); pressure-category definitions and the special technical provisions not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: limitation on legislative exceptions points to the natural-gas distribution safety decree of 29 May 2026, arts. 14-15 (lk-d7d7bf6f), without stating them as exceptions."
+    },
+    {
+      "propositionId": "lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25",
+      "inputSha256": "abe9f871f55f460a8b75f9676a83dc78ad861924f28b6f8378e01121f6b0e085",
+      "outputSha256": "43b29fcd7b9244dbea19e24545afe8110ac2a8c7f510e803877559fccf9d7f66",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] 'The City may require the utility company to file a new request' is a City power that follows the report, not a condition of the reporting duty; it is listed under conditions.",
+          "proposedCorrection": "Describe the City's power to require a new request as a consequence in the action or a limitation rather than as a condition.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 17.3 (p-b8372c142e7e0d48167e6889): 'Het nutsbedrijf meldt iedere wijziging t.o.v. de oorspronkelijke vraag* aan de Stad Gent. De Stad Gent kan verplichten dat het nutsbedrijf een nieuwe vraag* moet indienen.' The City's power is not a condition of the reporting duty; it moved from conditions into the action text, conditions now empty. Title unchanged.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8372c142e7e0d48167e6889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95bfec469df38ba967146870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3641c70424770fe35bb2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Energy Decree art. 4.1.27, § 1 as amended by art. 9 of the decree of 16 March 2012 (pre-2022 consolidated version): not read; the record limits itself accordingly."
+      ],
+      "notes": "LR5 improvement 2026-12-24: City's power to require a new request moved from conditions to the action."
+    },
+    {
+      "propositionId": "lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d",
+      "inputSha256": "633841ad8981804c52ce9a0bc0faaa6d9a64a5d7b24db4b53f19f26c6c3b8bcc",
+      "outputSha256": "57f5b06dec588f39a442a0a3cfeaf71f1d74833f7cd3d1e42f08d6565486b2a6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-a f1] The Ghent supplementary provision reserving the City's right to attach specific conditions to the domain permit, refuse it or set the execution period (e7, e8) is a separate rule about the content of the decision, not a condition of the 6-week answer term.",
+          "proposedCorrection": "Move the reservation clause to a limitation or its own record and keep this record on the answer term.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviewers agree). The Ghent supplementary provision to art. 17 (p-a82c3bf9e1480eeaedcb3d04, page 16-17) reserves the City's right to attach conditions to the domain permit, refuse it or fix the execution period; it concerns the content of the decision, not the 6-week answer term. The condition was removed and the clause is now a context limitation with a Dutch quotation; evidence e7 and e8, which only that condition used, were removed with it (the checker refuses unused evidence). No active record holds that clause as its own rule; not split here.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 17.3 provides that for an incomplete request the assessment term starts only when the request is complete; the record counts the 6 weeks from filing without mentioning this rule, which is in lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd.",
+          "proposedCorrection": "Add a limitation or relationship noting that under art. 17.3 the term starts only once the request is complete (lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 17.3 (p-b8372c142e7e0d48167e6889) reads 'Bij onvolledige vragen* (niet alles is ingediend zoals beschreven in art. 19) meldt de Stad Gent dit zo snel mogelijk (streeftermijn is 2 weken). De beoordelingstermijn start pas als de vraag* vervolledigd is.' A limitation now states this and points to lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd, which holds that rule; no typed edge added.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f1] The City's reserved right to attach specific conditions to the domain permit, refuse it or fix the execution period (Ghent supplementary provision to art. 17, e7/e8) is a separately amendable rule, not a condition of the 6-week answer term; it is not in the title.",
+          "proposedCorrection": "Move this sentence to limitations as context, or state it in its own record.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same fix as claude-w25-rev-a f1: the reservation clause of the Ghent supplementary provision to art. 17 (p-a82c3bf9e1480eeaedcb3d04) moved from conditions to a context limitation, evidence e7 and e8 removed with it.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-658c9df2648bbe28862d33cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c80f4f87d67fad0f638b61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64a74abaa1357db01a8d1188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3641c70424770fe35bb2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8372c142e7e0d48167e6889",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 17.3: assessment term starts only when an incomplete request is completed (held in lk-e4ef145b)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Energy Decree art. 4.1.27, § 1 as amended by art. 9 of the decree of 16 March 2012 (pre-2022 consolidated version): not read; the record limits itself accordingly.",
+        "TRDG art. III.3.3.23 and TRDE art. III.3.3.29 (technical regulations cited for legal terms): not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: reservation clause moved from conditions to a context limitation (e7, e8 removed); limitation added on the art. 17.3 incomplete-request start rule (lk-e4ef145b)."
+    },
+    {
+      "propositionId": "lk-fc5dd063-d789-4b5c-b158-268183d4bd48",
+      "inputSha256": "a7669e5c8493e0eda656ddfd902d7c4cb736ef940caec5a23cf8f689975a2d7d",
+      "outputSha256": "473213f05f33ebff6c2337ae79747b6f0b4e48cc7ce2322dd36d0b9db359f062",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The source says 'rond het deksel' (around the lid, i.e. of a chamber or pit cover), while art. 39.1 uses 'dekking' for the 60 cm soil cover in the preceding sentence; rendering both as 'cover' invites confusion with the 60 cm cover rule of lk-08ca0413.",
+          "proposedCorrection": "In the title and action write 'around the lid (deksel)' instead of 'around the cover'.",
+          "rootCause": "TRANSLATION",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 39.1 (p-b8cc7d3dc0d64284db57099c) says 'rond het deksel' (lid), while the preceding sentence uses 'dekking' (cover) for the 60 cm soil cover. Title and action now read 'around the lid (deksel)'; a limitation notes that the text does not say which lid is meant.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a490f95b10d816b2de4e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: 'rond het deksel' rendered as 'around the lid (deksel)'."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-63e76c68d62e1cb7f36610c5, fence 1894 (scope improvement:lp-3dd2f25ae44d6dac3e4425f6), routed by improvement.plan fr-f8293172-b193-40f6-bd9f-51b7948bf074. Findings handled: the two published blind Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (all PASS, six MINOR findings, no MAJOR); all six resolved, none dismissed. No split, merge or supersession. Twin not edited: the SPLIT original lk-678f460d-4a87-4236-9834-1980e42b62f7 keeps the 'around the cover' rendering of 'rond het deksel' as historical text. The Ghent reservation clause of the art. 17 supplementary provision is not held as its own rule by any active record (coverage gap, reported)."
+}

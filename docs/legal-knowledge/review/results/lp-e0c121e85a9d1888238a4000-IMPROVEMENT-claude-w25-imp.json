@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e0c121e85a9d1888238a4000",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "startedAt": "2026-12-24T11:44:27Z",
+  "completedAt": "2026-12-24T11:52:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766"
+    }
+  ],
+  "assigned": [
+    "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+    "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+    "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+    "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+      "inputSha256": "6a6c33cc3608ec0e36134708a1c05c90c68134c152603d2cbc37c88969aeea7a",
+      "outputSha256": "73f846fc38abff3b5bdf07d1568694ab699d3484fd4f751aacb162be279f30b1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title says 'after such a refusal' the company cannot apply for the next calendar year, while the limitation rightly says the text ('Bij weigering in een van de hierboven beschreven gevallen') follows the renewal list and does not expressly cover refusal of a first application; the title reads slightly wider than the limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say in the title 'after refusal of a renewal on these grounds (and possibly of a first application, see limitation)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; the next-year bar reads 'Bij weigering in een van de hierboven beschreven gevallen, kan de onderneming of haar rechtsopvolger geen nieuwe aanvraag indienen voor het eerstvolgende kalenderjaar.' (p-387b9ebd7903c0e80a923e3c) and follows the renewal list. The title now says the sentence follows the renewal grounds and that its reach to a refused first application is not explicit, matching the limitation.",
+          "resolutionEvidence": ["e3", "p-387b9ebd7903c0e80a923e3c", "p-b37bdc293b80726901d7c6b1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b37bdc293b80726901d7c6b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387b9ebd7903c0e80a923e3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eace0a80a4f7287264615d4e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7, § 3 next-year bar after revocation, already in a limitation"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any later amendment or repeal of the 2018 Ghent parking annual authorisation regulation: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: title aligned with the limitation on the scope of the next-year bar."
+    },
+    {
+      "propositionId": "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+      "inputSha256": "54b77efaf8d990f917d051538c303966bf874c9525c084d9ca654d10cefb3906",
+      "outputSha256": "d4b396e249320926dc78db0624cd9361f4fd13983858b485c33bc504b1673cee",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5, § 4 (the competent service may always refuse a use at a place or date for mobility, safety or liveability reasons and ask immediate removal of signs) is a separate power of another actor; it is bundled as an exception to the § 3 notification duty. It qualifies the use closely enough not to block, and no other ACTIVE record states it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Optionally move art. 5, § 4 to its own record if the package is revised again.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted as documentation, not split: art. 5, § 4 ('De bevoegde dienst kan het gebruik van de jaartoelating op een bepaalde plaats en/of datum steeds weigeren om redenen van mobiliteit, veiligheid of leefbaarheid, en de houder ... verzoeken om reeds geplaatste parkeerverbodsborden en/of andere signalisatie onmiddellijk te verwijderen', p-9bc0fa972af22bb19bf47fe9) limits the same notified use; both reviewers rate it MINOR and non-blocking, and no other record of this regulation cites that passage. A limitation now explains why it is kept with the § 3 notification duty and that it could be moved to its own record if amended separately.",
+          "resolutionEvidence": ["e4", "p-9bc0fa972af22bb19bf47fe9"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The action paraphrases the measures of art. 7, § 1, a and b (ex officio invalidation of signalling by covering it or a similar measure; ex officio moving or removing signalling or any other unpermitted occupation). The paraphrase is correct, but no evidence quote carries art. 7, § 1; e5 (art. 7, § 2) only refers to 'de maatregel van artikel 7,§1,a en b'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an evidence quote from p-9664e1f4e6159f7102f0a644 (art. 7, § 1, a and b) and cite it in /action/evidenceIds.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted; art. 7, § 1 reads 'a. Ambtshalve ongeldig maken van signalisatie door overplakking of gelijkaardige maatregel; b. Ambtshalve verplaatsen of verwijderen van signalisatie of enige andere onvergunde inname;' (p-9664e1f4e6159f7102f0a644). Added as quoted evidence e6 and cited in /action/evidenceIds.",
+          "resolutionEvidence": ["e6", "p-9664e1f4e6159f7102f0a644"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The exception joins the art. 5, § 3 statement that the authorisation gives no priority with the art. 5, § 4 power of the competent service (another actor) to refuse a use at a given place or date and order removal of signs. It is a closely related qualifier on the holder's use, not a separate holder duty, so it does not block, but the non-split is not explained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Either state art. 5, § 4 as a limitation or separate record, or add a limitation explaining why it is kept with the notification duty.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted as documentation, not split: art. 5, § 4 ('De bevoegde dienst kan het gebruik van de jaartoelating op een bepaalde plaats en/of datum steeds weigeren om redenen van mobiliteit, veiligheid of leefbaarheid, en de houder ... verzoeken om reeds geplaatste parkeerverbodsborden en/of andere signalisatie onmiddellijk te verwijderen', p-9bc0fa972af22bb19bf47fe9) limits the same notified use; both reviewers rate it MINOR and non-blocking, and no other record of this regulation cites that passage. A limitation now explains why it is kept with the § 3 notification duty and that it could be moved to its own record if amended separately.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-bed2f363944e846b4ecfbc8a",
+            "p-9bc0fa972af22bb19bf47fe9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc0fa972af22bb19bf47fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5e71f17c2bd4711e17ca7df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9664e1f4e6159f7102f0a644",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any later amendment or repeal of the 2018 Ghent parking annual authorisation regulation: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 7, § 1, a and b quoted as e6; non-split of art. 5, § 4 explained."
+    },
+    {
+      "propositionId": "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+      "inputSha256": "dac614b384ce7f58e83e02e43c78faedc3b125c540e0ab106adf2ed8dfb0a97b",
+      "outputSha256": "11d7d730d55054750ab90b5b3b39a8c94d44022d2bb55c52de096c28db5bfe64",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The art. 5, § 6 sign-marking duties (sticker with reference number, dates and hours, holder's name and phone number) and the art. 4, § 5 sticker file are separate duties of the holder, not conditions of the art. 5, § 5 placement deadline; they share actor and trigger (each placed no-parking sign), so the documented non-split does not misstate the law, but the conditions field labels duties as conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "State the § 6 marking requirements as part of the action (or in a separate record) rather than as conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; art. 5, § 6 states duties of the holder ('Het blauwe onderbord van elk geplaatst parkeerverbodsbord moet voorzien zijn van een transparante sticker ...'; 'Op de rugzijde van elk geplaatst parkeerverbodsbord staan de naam en het telefoonnummer ...', p-d2be7ab781e3bf58f7df885b), with the sticker file of art. 4, § 5 (p-11224b53ca19b8f5a4ab517b). The marking duties moved unchanged from /conditions/0 into the action, which now cites e3-e6; conditions is empty.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-d2be7ab781e3bf58f7df885b",
+            "p-11224b53ca19b8f5a4ab517b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-448c1c6dad2be2996dd6d4f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2be7ab781e3bf58f7df885b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any later amendment or repeal of the 2018 Ghent parking annual authorisation regulation: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 5, § 6 marking duties stated in the action instead of as conditions."
+    },
+    {
+      "propositionId": "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d",
+      "inputSha256": "41823f203054c97e152251d284869ef26226aba2e0870e5998ea6545901da9e6",
+      "outputSha256": "df83bd5bd2fe9331b03c705f0106ec78c8d9beaffbd67eb2b3d8f6c09434359e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The ex officio placement or removal after the 1-hour or 24-hour term, the photographs and the cost recovery are a consequence of non-compliance, not an exception to the duty; they are filed under exceptions although the text correctly labels them 'Consequence'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Move the consequence into the action text or a consequence note, as done in the parking records.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted (both reviewers agree); art. 21 states it as what follows non-compliance: 'Als dit na 1 uur, respectievelijk 24 uur niet in orde werd gebracht, dan kan de Stad Gent of de politie de ontbrekende signalisatie ambtshalve plaatsen/verwijderen' and 'Als de Stad Gent ambtshalve optreedt, dan zorgt ze voor duidelijk beeldmateriaal (foto’s) als bewijs en kan ze de kosten ... verhalen' (p-28039aa2de438ee5a6885df8). The consequence moved from /exceptions/1 into the action (citing e7, e8); only the immediate intervention in acute safety problems (e6) stays an exception.",
+          "resolutionEvidence": ["e7", "e8", "p-28039aa2de438ee5a6885df8"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The ex officio placement or removal after the 1-hour or 24-hour term, the photographs and the cost recovery are labelled 'Consequence' but stored in the exceptions array; they are not an exception to the duty to correct the signalling and could be read as one by a rule consumer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Move the consequence text to the action (as a stated consequence) or to a limitation, keeping only the acute-safety immediate intervention as an exception.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted (both reviewers agree); art. 21 states it as what follows non-compliance: 'Als dit na 1 uur, respectievelijk 24 uur niet in orde werd gebracht, dan kan de Stad Gent of de politie de ontbrekende signalisatie ambtshalve plaatsen/verwijderen' and 'Als de Stad Gent ambtshalve optreedt, dan zorgt ze voor duidelijk beeldmateriaal (foto’s) als bewijs en kan ze de kosten ... verhalen' (p-28039aa2de438ee5a6885df8). The consequence moved from /exceptions/1 into the action (citing e7, e8); only the immediate intervention in acute safety problems (e6) stays an exception.",
+          "resolutionEvidence": ["e7", "e8", "p-28039aa2de438ee5a6885df8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0ec7cd47883800fdc3d6590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28039aa2de438ee5a6885df8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "SB 250 provision behind the 1-hour term: not archived.",
+        "Date set by the college for chapter III and later amendments of the 2021 Ghent regulation on infrastructure and utility works: not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: consequence of non-compliance moved from the exceptions to the action."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9482 propositions, worktree at main 625fe0f89e60 with the four corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-895da1ca-2b3b-4e9d-bae6-19b4c394758e and validate.history fr-5f7c6dc3-5871-42e9-a1b3-db3c21822708",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main 625fe0f89e60, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-e0c121e85a9d1888238a4000, fence 1895 (scope improvement:lp-6f805e5c88f7fdee87593926), routed by improvement.plan fr-830b38c9-34da-4e61-a550-2a26442425df. Findings handled: the two Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (all MINOR, all dispositions PASS); all findings resolved, none dismissed; no split, merge or supersession. Verified against the archived PDFs ghent-parking-annual-permit-regulation-2018 and ghent-infrastructure-works-regulation-2021. Twin outside this package with a consequence filed under exceptions: lk-476c699b-7452-4617-8384-795522f950bb (Antwerp LEZ), not edited."
+}

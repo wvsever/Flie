@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d544d23eb85bf6841866bb04",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "startedAt": "2026-12-24T11:44:28Z",
+  "completedAt": "2026-12-24T11:53:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "pipelines-act-1965",
+      "sourceSha256": "b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8"
+    },
+    {
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d"
+    }
+  ],
+  "assigned": [
+    "lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb",
+    "lk-51de679f-8645-4cf4-8f31-4feee2474d03",
+    "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0",
+    "lk-fb37e62b-41c6-4357-9562-c5294e17f131"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb",
+      "inputSha256": "a45e14ad5991cfc1b65c69b0e447031348779c9acf52a9b589726d2430cdfd33",
+      "outputSha256": "4125e63844441f1749cb3106f0df28dcfe47bf6ca3ab7d73e8e1efe1c6eeffd5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 19, third paragraph (Criminal Code arts. 523 and 525 apply to intentional damage to or destruction of any gas transport installation) is a distinct offence with its own penalty source, not a modality of the first-paragraph penalty; it sits in the title, actor and conditions of a record about the art. 19, first-paragraph penalty. Not blocking because it is stated accurately and the open question on how those references read after 1 September 2026 is disclosed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Optionally move the art. 19, third paragraph reference to a separate record (or to lk-ec0bef12 as context) and keep this record on the art. 19, first and second paragraph penalty.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. The archived Justel text of art. 19 shows the third paragraph ('De artikelen 523 en 525 van het Strafwetboek zijn toepasselijk op de opzettelijke beschadiging of vernieling van eender welke gasvervoerinstallatie.') as a separate rule from the penalty of the first paragraph and the Book I reference of the second paragraph. The record is narrowed to art. 19, first and second paragraphs: the third-paragraph clause was removed from the title, actor and conditions, its quotation (former e4) was removed because it no longer supports a claim, and a dated LR5 limitation keeps it as context with a cross-reference to lk-ec0bef12 (art. 11), which already notes it as context. No other record holds art. 19, third paragraph; no new record was created.",
+          "resolutionEvidence": ["p-60d3ca0162820a8fb22442f2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60d3ca0162820a8fb22442f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Act of 12 April 1965 and its amending acts: only the Justel consolidation (updated to 20 July 2026) is archived and was read.",
+        "Criminal Code passages cited in e6 to e11 were not re-read in this improvement; their evidence is unchanged and validate.proposition confirmed the quotations."
+      ],
+      "notes": "Narrowed to art. 19, first and second paragraphs; art. 19, third paragraph kept as context."
+    },
+    {
+      "propositionId": "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0",
+      "inputSha256": "e3295c47f325a28396ab8707e7f31fc2c75b66da13cef6929a00787d33949a7b",
+      "outputSha256": "22db6df4015a16a13c65c2dd35d5d8f3afa0122b42bf9424f70f3cf5f29a9e77",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title also states the first sentence of art. 11 (the intended use of the public domain or partly occupied private land must be respected), a distinct duty addressed to the occupant (the installation operator), while actor, action and evidence cover only the easement's prohibition of acts that may damage the installation; the first sentence is not quoted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop the first-sentence clause from the title or mark it as context, so the record states only the easement prohibition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. The archived Justel text of art. 11 reads as its first sentence (text from the act of 8 May 2014, art. 25, in force 1 March 2017 per the Justel note) a duty that the use of the public domain or partly occupied private land be respected, separate from the second sentence, quoted in e1, which forms the easement prohibiting any act that may damage the installation. The title now states only the easement prohibition; a dated LR5 limitation keeps the first sentence as context (not quoted because the extraction shows replacement characters in it; its addressee not established).",
+          "resolutionEvidence": ["e1", "p-d8a999ae06461bc0ec502cde"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] The closing boilerplate says the record does not establish 'that a premium will be granted', which has no bearing on art. 11 of the Gas Act.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove the premium wording from the closing limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. The words 'or that a premium will be granted' were removed from the closing limitation; art. 11 concerns no premium.",
+          "resolutionEvidence": ["p-d8a999ae06461bc0ec502cde"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8a999ae06461bc0ec502cde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d3ca0162820a8fb22442f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Act of 12 April 1965 and its amending acts: only the Justel consolidation (updated to 20 July 2026) is archived and was read."
+      ],
+      "notes": "Title narrowed to the easement prohibition; premium boilerplate removed."
+    },
+    {
+      "propositionId": "lk-51de679f-8645-4cf4-8f31-4feee2474d03",
+      "inputSha256": "8be1c1925900ba0e6906de9f8b4ecb96a824ac2b495ef433d2e69ee22e14e0fb",
+      "outputSha256": "c3855cec237e1d2c5ffe8faaee7f296f45831e0adb40ef7377312349a1551ace",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not checked whether ORES still applies the 2014 text and whether the 2007 R.T. Gaz has been replaced. The archived CWaPE register of regulations and contracts lists the Government decree of 12 July 2007 as the Walloon gas technical regulation and the regulation for connections below 250 m³(n)/h of 24 April 2014 as the latest approved version, which supports currency (it does not prove that no unlisted amendment of R.T. Gaz exists).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'was not checked' with a reference to the archived CWaPE register (cwape-regulations-and-contracts-register), which shows both texts as current; keep the note that R.T. Gaz amendments were not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in the archived CWaPE register (cwape-regulations-and-contracts-register, a regulator page, not law): under 'Règlement technique gaz' it names the Walloon Government decree of 12 July 2007, in force on its publication in the Belgian Official Gazette on 21 August 2007, and under gas connection to the distribution network it lists 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' for all operators with approved version 24 April 2014, the approval date printed on the archived ORES text. Limitation 1 now cites the register and says this supports but does not prove currency; R.T. Gaz amendments remain unverified, and a dated LR5 limitation records the change.",
+          "resolutionEvidence": ["p-a0edf921fa738b43fc5fde28", "p-b17dd867d56c7ae49f12b0c6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments of the R.T. Gaz (Government decree of 12 July 2007): not verified; the Wallex text and the CWaPE register were used.",
+        "ORES 2014 regulation: only its title page approval note was re-read in this improvement; the quotations are unchanged and validate.proposition confirmed them."
+      ],
+      "notes": "In-force limitation updated from the archived CWaPE register."
+    },
+    {
+      "propositionId": "lk-fb37e62b-41c6-4357-9562-c5294e17f131",
+      "inputSha256": "99dae3e651efc4b649efa4036115c5aa6d68ef82dfde97e00dfb0a055f8b95da",
+      "outputSha256": "dd81d07435a1faaaa7a291f400be59cccca02f32be1bc2e8c67486fad55bd4d2",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not checked whether ORES still applies the 2014 text and whether the 2007 R.T. Gaz has been replaced. The archived CWaPE register of regulations and contracts lists the Government decree of 12 July 2007 as the Walloon gas technical regulation and the regulation for connections below 250 m³(n)/h of 24 April 2014 as the latest approved version, which supports currency (it does not prove that no unlisted amendment of R.T. Gaz exists).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'was not checked' with a reference to the archived CWaPE register (cwape-regulations-and-contracts-register), which shows both texts as current; keep the note that R.T. Gaz amendments were not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in the archived CWaPE register (cwape-regulations-and-contracts-register, a regulator page, not law): under 'Règlement technique gaz' it names the Walloon Government decree of 12 July 2007, in force on its publication in the Belgian Official Gazette on 21 August 2007, and under gas connection to the distribution network it lists 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' for all operators with approved version 24 April 2014, the approval date printed on the archived ORES text. Limitation 1 now cites the register and says this supports but does not prove currency; R.T. Gaz amendments remain unverified, and a dated LR5 limitation records the change.",
+          "resolutionEvidence": ["p-a0edf921fa738b43fc5fde28", "p-b17dd867d56c7ae49f12b0c6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments of the R.T. Gaz (Government decree of 12 July 2007): not verified; the Wallex text and the CWaPE register were used.",
+        "ORES 2014 regulation: only its title page approval note was re-read in this improvement; the quotations are unchanged and validate.proposition confirmed them."
+      ],
+      "notes": "In-force limitation updated from the archived CWaPE register."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9482 propositions, worktree at main 625fe0f89e60 with the four corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-4a2b3a7b-f554-43db-a6bd-4f11acfa868b and validate.history fr-ccbf0aa7-e6e0-429e-9092-97a14b6677a6",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main d34aa043ed4a; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-d544d23eb85bf6841866bb04, fence 1891 (scope improvement:lp-f99362415cb961121fedfaa4), routed by improvement.plan fr-bc3715f8-cfb9-4840-8fd4-8917d1aed967. Findings handled: the published FINAL_REVIEW results claude-w25-rev-a (f1 on lk-206e938b, lk-51de679f, lk-fb37e62b) and claude-w25-rev-b (f1, f2 on lk-ec0bef12); all MINOR, all resolved. No split, merge or new record."
+}

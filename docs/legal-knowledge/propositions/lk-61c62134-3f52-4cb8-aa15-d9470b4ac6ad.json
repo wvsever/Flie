@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
   "kind": "financial",
-  "title": "KLIP decree art. 5, § 1 and KLIP fee decree of 8 September 2017: the plan-request fee is EUR 10 per request (KLIP decree, from 1 January 2016), diversified by the fee decree from 1 January 2018 to EUR 5 for a zone of at most 200 m² (the minister may set it between EUR 5 and 8) and EUR 5 extra for vector data; art. 3/1 (version from 1 February 2026) indexes these amounts every year from 1 February 2026 with the consumer price index (base November 2017; new index of the second month before the month the indexed fee takes effect), rounded up to the next ten cents; no indexed amounts are collected for the period before 1 February 2026",
+  "title": "KLIP decree art. 5, § 1 and KLIP fee decree of 8 September 2017: the plan-request fee is EUR 10 per request (KLIP decree, from 1 January 2016), diversified by the fee decree from 1 January 2018 to EUR 5 for a zone of at most 200 m² (the minister may adjust it between EUR 5 and 8 to keep KLIP income and expenditure in balance) and EUR 5 extra for vector data; art. 3/1 (version from 1 February 2026) indexes these amounts, and the minimum and maximum bounds of art. 3, every year from 1 February 2026 with the consumer price index (base November 2017; new index of the second month before the month the indexed fee takes effect), rounded up to the next ten cents; no indexed amounts are collected for the period before 1 February 2026",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -165,6 +165,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Publicatie: 5 februari 2026"
+    },
+    {
+      "id": "e17",
+      "sourceId": "klip-fee-decree-2017",
+      "sourceSha256": "b24141dcf5df2264dad7c3b3df1bac88e2546c225ffd5b8297a6f9957a5a1e92",
+      "passageId": "p-bc299b641db6edae23fe7011",
+      "versionId": "1323830",
+      "versionStart": "2018-01-01",
+      "versionEnd": "",
+      "quote": "kan de bedragen, vermeld in artikel 1 en 2, aanpassen met als doel de inkomsten en uitgaven van het KLIP in evenwicht te houden"
     }
   ],
   "actor": {
@@ -203,8 +213,8 @@
       "evidenceIds": ["e9", "e10"]
     },
     {
-      "text": "Diversified amounts in the fee decree: EUR 5 for a plan-request zone of at most 200 m² (art. 1) and EUR 5 extra for vector plan data (art. 2); the minister may adjust them within EUR 5 to 8 (art. 1) and EUR 5 to 30 (art. 2); indexed amounts are rounded up to the next ten cents.",
-      "evidenceIds": ["e5", "e7", "e8", "e11"]
+      "text": "Diversified amounts in the fee decree: EUR 5 for a plan-request zone of at most 200 m² (art. 1) and EUR 5 extra for vector plan data (art. 2); the minister may adjust them, with the aim of keeping KLIP income and expenditure in balance, within EUR 5 to 8 (art. 1) and EUR 5 to 30 (art. 2) (art. 3); art. 3/1 indexes the amounts of arts. 1, 2 and 3, so these bounds are indexed too; indexed amounts are rounded up to the next ten cents.",
+      "evidenceIds": ["e1", "e5", "e7", "e8", "e11", "e17"]
     }
   ],
   "limitations": [
@@ -215,6 +225,7 @@
     "Flie does not pay KLIP fees; the claim matters only for showing a company the cost basis of plan requests.",
     "Atomicity: the base fee, its diversification, the ministerial bounds and the indexation come from three instruments with different dates and could each change on its own; they are kept together because the amount owed needs all of them, and the base fee's commencement is in lk-200e6aa6-6207-4c0b-81c9-f712880c39dc and the indexation act in lk-5dc39719-ed92-4826-8c79-07ef5a2af5be.",
     "LR5 improvement 2026-12-24: the commencement of art. 3/1 on 1 February 2026 now rests on art. 3 of the amending decree of 30 January 2026 (e14 to e16), which was read; the non-split is explained (blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0).",
+    "LR5 improvement 2026-12-24: the title and quantities now state that the minister's adjustment under art. 3 of the fee decree serves to keep KLIP income and expenditure in balance (e17) and that art. 3/1 indexes the amounts of art. 3, i.e. the minimum and maximum bounds, as well as those of arts. 1 and 2 and KLIP decree art. 5, § 1 (e1) (Opus final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-39511897e63abb55b7cf2cc9).",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [

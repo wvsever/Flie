@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-80d776cedb39cd61a7197b46",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "startedAt": "2026-12-24T11:44:27Z",
+  "completedAt": "2026-12-24T11:58:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-gigabit-infrastructure-act-2024-1309",
+      "sourceSha256": "5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d"
+    },
+    {
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf"
+    },
+    {
+      "sourceId": "flemish-gipod-klip-amendment-decree-2026-01-30",
+      "sourceSha256": "5552fed53410a808e89089c57c401910619f228e3342ab6fab2513f56f9388f3"
+    },
+    {
+      "sourceId": "flemish-klip-decree-2008",
+      "sourceSha256": "c66b5af426278b53fcf1d0edc4baabcc76dec062c3f283a8ff065c26a9f4cb22"
+    },
+    {
+      "sourceId": "klip-amendment-decree-2014-01-17",
+      "sourceSha256": "38b5851ed93f8e682a193bc7cdff541c418febd1143985928135653542f9605f"
+    },
+    {
+      "sourceId": "klip-delegation-decree-2014",
+      "sourceSha256": "5cb980562b07b2413b865b681b75499572abacfe87ccaef60b8568208244c493"
+    },
+    {
+      "sourceId": "klip-fee-decree-2017",
+      "sourceSha256": "b24141dcf5df2264dad7c3b3df1bac88e2546c225ffd5b8297a6f9957a5a1e92"
+    },
+    {
+      "sourceId": "klip-gigabit-decree-2026",
+      "sourceSha256": "2421ed0364c620a0cdbcc31dd1ff2568629aa899f220a8032c7817b00bf18cbc"
+    },
+    {
+      "sourceId": "klip-gigabit-decree-2026-justel",
+      "sourceSha256": "ea52b9e9c3bb0b75974a2edc7d997ae723eb6fd47ad5eaf9bdccc4bd62bd0d36"
+    }
+  ],
+  "assigned": [
+    "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc",
+    "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
+    "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9482 propositions valid, worktree at main 625fe0f89e60 with the 3 corrected records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-a4545e47-80cf-44c3-b376-d1a773f14a99 and validate.history fr-7c05eb18-c5b7-4aab-8a0e-e64fb8f4a686",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main d34aa043ed4a, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-80d776cedb39cd61a7197b46, fence 1897 (scope improvement:lp-39511897e63abb55b7cf2cc9). All five MINOR findings of the Opus final reviews claude-w25-rev-a and claude-w25-rev-b were verified against the archived Codex copies of the KLIP fee decree of 8 September 2017 (arts. 3 and 3/1) and the consolidated GIPOD decree (arts. 11 and 11/1) and resolved; no MAJOR finding and no non-PASS disposition was open. No split, merge or supersession. Twin lk-a2fe1b38-4801-4385-b1ab-464bfb2e58a8 (art. 11, § 5) already renders the same formula as 'no obligation to take up'; no twin with the same defect was found.",
+  "items": [
+    {
+      "propositionId": "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc",
+      "inputSha256": "aa5bda27faeb219b6053efcac0b31024b5fe5d041bec6b813b5723172d9d0933",
+      "outputSha256": "bc131821ace24a8f4a39a31954412fd367a293629cbdd71005977917211a8550",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "[Opus claude-w25-rev-b f1] The only quantities entry is the EUR 10 plan-request fee of art. 4 of the amending decree, marked 'context only, not a rule of this record'. A structured quantities field holding a non-rule amount can be picked up mechanically as an amount of this commencement record; the same context is already stated in the limitations.",
+          "proposedCorrection": "Drop the quantities entry (keep the limitation pointing to lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The only quantities entry was marked 'Context only, not a rule of this record' and repeated the EUR 10 fee of art. 4 of the amending decree; it is removed (quantities now empty). The two fee quotations e6 and e7 (art. 4, passage p-1b96f3a95dd53294d54c5f8f) were used only by that entry and are removed with it; the context limitation now points to lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad, which quotes the same art. 4 sentence as e13. The commencement rule (e1, e2) is unchanged.",
+          "resolutionEvidence": ["p-1b96f3a95dd53294d54c5f8f", "p-6bbb3682fb737d549841ac50"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bbb3682fb737d549841ac50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8879b82f31bdca30659dc886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e11d027dbcbdd76896ee526",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9a8a2c2f9c0a34f8dbf1f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish instruments: not archived or not read; Codex and Justel copies were used"
+      ],
+      "notes": "Corrected in place; review stays null."
+    },
+    {
+      "propositionId": "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
+      "inputSha256": "3dfe04aa6ea294c1499f1a909f42054baf4df22b94077ca8f4f4df12d7a159cb",
+      "outputSha256": "d81a54a29cb5b3f834fdc362e5e7ce686247283f8e06a112af30d1864e0f76ce",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-a f1] Fee decree art. 3 lets the minister adjust the amounts of arts. 1 and 2 with the aim of keeping KLIP income and expenditure in balance, and art. 3/1 also indexes the amounts of art. 3 (the bounds). The record states the bounds but not the purpose condition or that the bounds are indexed too.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e11"],
+          "proposedCorrection": "State that the ministerial adjustment serves to keep KLIP income and expenditure in balance and that art. 3/1 indexes the art. 3 bounds as well.",
+          "resolutionNote": "Accepted. Fee decree art. 3 (version 1323830) reads 'De Vlaamse minister ... kan de bedragen, vermeld in artikel 1 en 2, aanpassen met als doel de inkomsten en uitgaven van het KLIP in evenwicht te houden', quoted as new e17; art. 3/1 (version 1538510) indexes 'De bedragen, vermeld in artikel 5, §1, eerste lid, van het KLIP-decreet ... en artikel 1, 2 en 3 van dit besluit' (e1). Title and quantities/1 now state the balance purpose and that the art. 3 bounds are indexed too.",
+          "resolutionEvidence": [
+            "e1",
+            "e11",
+            "e17",
+            "p-bc299b641db6edae23fe7011",
+            "p-7ba42d4895f00703105b50d7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "evidenceIds": ["e1", "e11"],
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 3/1 links to the index 'de bedragen, vermeld in artikel 5, §1, eerste lid, van het KLIP-decreet ... en artikel 1, 2 en 3 van dit besluit', so the ministerial minimum and maximum bounds of art. 3 (EUR 5-8 and EUR 5-30) are indexed too. The title ('indexes these amounts') and the quantities do not say that the bounds are indexed.",
+          "proposedCorrection": "State in the title and in the quantities that art. 3/1 indexes the base EUR 10, the amounts of arts. 1 and 2 and the bounds of art. 3.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 3/1 names 'artikel 1, 2 en 3 van dit besluit' among the indexed amounts (e1), so the EUR 5-8 and EUR 5-30 bounds of art. 3 (e11) are indexed. The title now says art. 3/1 indexes these amounts 'and the minimum and maximum bounds of art. 3', and quantities/1 says the bounds are indexed too.",
+          "resolutionEvidence": [
+            "e1",
+            "e11",
+            "p-7ba42d4895f00703105b50d7",
+            "p-bc299b641db6edae23fe7011"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ba42d4895f00703105b50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd31c70529b645641435535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6bff9ea39f2525e70793d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc299b641db6edae23fe7011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73baaf9b2eb23a05f9a4aa21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b96f3a95dd53294d54c5f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b81d32dcfc1e1ced4e7cf3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14677bf6c033592689fcdd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc37b7b2fbb6a624608a8adb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish instruments: not archived or not read; Codex and Justel copies were used"
+      ],
+      "notes": "Corrected in place; review stays null."
+    },
+    {
+      "propositionId": "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40",
+      "inputSha256": "097520c868215fd9193001c3078807de59b485c9ff2b2ac3e68ac8cb11aa2390",
+      "outputSha256": "449e2a749e12a07860ee01899abba712e41f3a5472680960da4c76e99163b1df",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 11, sec. 4 of the GIPOD decree (version from 23 July 2026) ends with 'De Vlaamse Regering bepaalt vanaf wanneer projectvragen verplicht zijn'; art. 11/1 has no such clause. The record could note that this commencement power is written in art. 11 and that whether any government decision bears on project requests under art. 11/1 was not checked.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: art. 11, sec. 4, last subparagraph lets the Flemish Government set from when project requests are mandatory; art. 11/1 has no such clause, and no implementing decision was checked.",
+          "resolutionNote": "Accepted. The consolidated GIPOD decree art. 11, § 4 (version 1546594 from 23 July 2026) ends 'De Vlaamse Regering bepaalt vanaf wanneer projectvragen verplicht zijn.' (new e18, passage p-7d579b744db4614b87bbfe93); art. 11/1 (version 1546595) has no such clause. Timing/2 now records this and that no Flemish Government decision on the point was checked, so its bearing on art. 11/1 stays unknown.",
+          "resolutionEvidence": ["e18", "p-7d579b744db4614b87bbfe93"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e7"],
+          "explanation": "[Opus claude-w25-rev-b f1] 'Er is geen verplichting om in te gaan op de projectaanvraag' means there is no obligation to take up (accept, cooperate on) the project request, not that there is no duty to respond to it. The title and the exception say 'no duty to respond'. In practice a recipient that does not answer is treated as answering negatively, so the consequence is close, but the translation should follow the text.",
+          "proposedCorrection": "Replace 'no duty to respond' / 'no obligation to respond to' with 'no obligation to take up (accept)' the project request in the title and /exceptions/0.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11/1, § 2 reads 'Er is geen verplichting om in te gaan op de projectaanvraag' (e7): 'ingaan op' means taking up the request, not responding to it; art. 11, § 5 uses the same formula for the trench-synergy request. Title and exceptions/0 now say 'no obligation to take up ('in te gaan op') the project request'.",
+          "resolutionEvidence": ["e7", "p-94286962816dcaecb6dc3571"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94286962816dcaecb6dc3571",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cf56478a2a57a4e7910082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a014a8e397da066df025d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b09cc7daff7fd3d0fc3eb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336": "9b52dbe78808294949efcd6077cc3e1cdf90bf58b4c362daf922b1171b13cb3e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish instruments: not archived or not read; Codex and Justel copies were used",
+        "Any Flemish Government decision setting from when project requests are mandatory (GIPOD decree art. 11, § 4, last subparagraph): not found in the saved texts."
+      ],
+      "notes": "Corrected in place; review stays null."
+    }
+  ]
+}
