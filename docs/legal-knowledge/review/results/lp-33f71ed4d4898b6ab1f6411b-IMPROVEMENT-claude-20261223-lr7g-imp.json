@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-33f71ed4d4898b6ab1f6411b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "2f684b24de0951046b3a2df305a735d1e9e28ff9",
+  "startedAt": "2026-12-23T20:37:14Z",
+  "completedAt": "2026-12-23T20:37:14Z",
+  "assigned": ["lk-0bbbee60-3d35-464b-b883-64106c39d2f8"],
+  "items": [
+    {
+      "propositionId": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+      "inputSha256": "73027347b33bd99eeab8b44530703ca5e5156d96f650d1b554b06a74133e2caa",
+      "outputSha256": "29b916457bb32b6b5c8e49331d67abc9144b7d7f25c55aa7ab14802a9648e8a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-i and -j, 23 December 2026] The record gave only the Dutch moment for a new permit and wrongly said that the French text is not archived.",
+          "resolutionNote": "Both language versions are quoted, the difference is stated without choosing a reading and the false statement is removed.",
+          "resolutionEvidence": ["p-b9624af50e97b094757a5d41", "p-c4e081732cb1019a5445fade"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4/text",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-i and -j, 23 December 2026] The record required an impact assessment only above ten additional spaces; the inserted arts. 48, § 1, and 62, § 3, 4°, state no such threshold.",
+          "resolutionNote": "The general duty and the rule above ten spaces are separate conditions with quotations; the open question on the smaller cases is a limitation.",
+          "resolutionEvidence": [
+            "p-5369be22c8aada4a914f7689",
+            "p-440a7abdd1dc5ac721240cee",
+            "p-e429e9799c94a226938d932b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/16/quote",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-i and -j, 23 December 2026] Quote e17 had two replacement characters in place of the paragraph sign.",
+          "resolutionNote": "Quoted again from the readable block of the same passage.",
+          "resolutionEvidence": ["p-5369be22c8aada4a914f7689"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9624af50e97b094757a5d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a7abdd1dc5ac721240cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5369be22c8aada4a914f7689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated Brussels ordinance of 5 June 1997 on environmental permits, current text of arts. 13ter, 48 and 62 (not archived)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-27d06949-3092-474e-9ab8-8280c2401083 and validate.history fr-55128f1a-3208-40b9-9b64-0e75771bbe86",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects one record after two independent final reviews. New independent reviews are needed."
+}
