@@ -17,6 +17,8 @@ export interface ComingStart {
   /** The first day anyone is or was ever planned there. */
   readonly firstOn: string;
   readonly permits: readonly SitePermit[];
+  /** Only while the company records the state of the street and neighbours (BC54, ADR 0127). */
+  readonly condition?: { readonly beforeOn: string | null; readonly accessToSend: number };
 }
 
 /** The permit's own date a notice is recorded in. */
@@ -139,4 +141,24 @@ export function startNotices(starts: readonly ComingStart[], today: string): Sta
         a.worksiteLabel.localeCompare(b.worksiteLabel) ||
         a.rule.localeCompare(b.rule),
     );
+}
+
+/** A question about a coming start (BC54, ADR 0127): advice, never a reason to hold a shift. */
+export interface ConditionQuestion {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly firstOn: string;
+  readonly ask: 'photos' | 'access';
+}
+
+/** Coming sites without photos from before the work, or with an access notice not sent yet. */
+export function conditionQuestions(starts: readonly ComingStart[]): ConditionQuestion[] {
+  return starts.flatMap(({ worksiteId, worksiteLabel, firstOn, condition }) => {
+    if (condition === undefined) return [];
+    const site = { worksiteId, worksiteLabel, firstOn };
+    return [
+      ...(condition.beforeOn === null ? [{ ...site, ask: 'photos' as const }] : []),
+      ...(condition.accessToSend > 0 ? [{ ...site, ask: 'access' as const }] : []),
+    ];
+  });
 }

@@ -21,4 +21,9 @@ export const PLAN_ROUTES: Routes = [
     path: 'economic-unemployment',
     loadComponent: () => import('./economic-unemployment').then((m) => m.EconomicUnemploymentPage),
   },
+  // The last day to send a sick worker's certificate (BC50, ADR 0123): nothing stored.
+  {
+    path: 'sick-pay-refund',
+    loadComponent: () => import('./sick-pay-refund').then((m) => m.SickPayRefund),
+  },
 ];

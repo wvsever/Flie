@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 13, date: '2026-12-24' } as const;
+export const INVENTORY_VERSION = { number: 15, date: '2026-12-24' } as const;
 
 export interface Text {
   readonly en: string;
@@ -1149,6 +1149,41 @@ export const INVENTORY: readonly Obligation[] = [
     adrs: [],
   },
   {
+    id: 'OBL-109bac57-f566-43a3-a4f8-1d52bf571fe8',
+    title: text(
+      'Identify suspect materials before works, and act on a find',
+      'Verdachte materialen vóór de werken identificeren, en handelen bij een vondst',
+      'Identifier les matériaux suspects avant les travaux, et réagir à une découverte',
+    ),
+    instruments: ['Code of well-being at work, art. VI.3-10, §§ 1 and 2'],
+    from: null,
+    until: null,
+    region: 'federal',
+    actors: ['employer'],
+    trigger: text(
+      'Maintenance, repair, removal or demolition by an outside firm.',
+      'Onderhoud, herstelling, verwijdering of sloop door een onderneming van buitenaf.',
+      'Entretien, réparation, enlèvement ou démolition par une entreprise extérieure.',
+    ),
+    deadline: text(
+      'Before the works; on a find, tell the customer at once.',
+      'Vóór de werken; bij een vondst de klant meteen verwittigen.',
+      'Avant les travaux ; en cas de découverte, prévenir aussitôt le client.',
+    ),
+    evidence: null,
+    service: null,
+    coverage: 'by-hand',
+    note: text(
+      'Once the company switches it on, a work order holds what the office knows, suspect material found on site, when the customer was told, the analysis and who decided to resume. Flie judges no material, sends nothing and stops no work.',
+      'Zodra het bedrijf het aanzet, bevat een werkbon wat het kantoor weet, verdacht materiaal dat op de werf gevonden is, wanneer de klant verwittigd is, de analyse en wie de herstart besliste. Flie beoordeelt geen materiaal, verstuurt niets en legt geen werk stil.',
+      'Une fois activé par l’entreprise, un bon de travail contient ce que le bureau sait, le matériau suspect trouvé sur chantier, quand le client a été prévenu, l’analyse et qui a décidé de la reprise. Flie ne juge aucun matériau, n’envoie rien et n’arrête aucun travail.',
+    ),
+    rules: [],
+    registers: ['REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740'],
+    tickets: ['BC48'],
+    adrs: ['0096'],
+  },
+  {
     id: 'OBL-edf16996-624d-4515-a14c-78c255d8f2f4',
     title: text(
       'Give notice of asbestos works',
@@ -1202,11 +1237,16 @@ export const INVENTORY: readonly Obligation[] = [
     deadline: null,
     evidence: null,
     service: null,
-    coverage: 'not-covered',
+    coverage: 'by-hand',
+    note: text(
+      'The office lists its products with a link or file, and says on which site each is used. The crew sees the sheets on the phone once the company switches that on. Flie does not read a sheet.',
+      'Het kantoor maakt een lijst van zijn producten met een link of bestand, en zegt op welke werf elk gebruikt wordt. De ploeg ziet de bladen op de telefoon zodra het bedrijf dat aanzet. Flie leest geen blad.',
+      'Le bureau dresse la liste de ses produits avec un lien ou un fichier, et indique sur quel chantier chacun est utilisé. L’équipe voit les fiches sur son téléphone une fois que l’entreprise l’active. Flie ne lit aucune fiche.',
+    ),
     rules: [],
     registers: ['REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8'],
-    tickets: [],
-    adrs: [],
+    tickets: ['BC49'],
+    adrs: ['0114'],
   },
   {
     id: 'OBL-ec6dc6f5-3607-48a7-a8ca-3f4b1efcf7cf',
@@ -1215,7 +1255,7 @@ export const INVENTORY: readonly Obligation[] = [
       'Brandvoorzorgen nemen tijdens werken',
       'Prendre des précautions contre l’incendie pendant les travaux',
     ),
-    instruments: [],
+    instruments: ['Code of well-being at work, arts. III.3-27 and III.3-28'],
     from: null,
     until: null,
     region: 'federal',
@@ -1224,16 +1264,16 @@ export const INVENTORY: readonly Obligation[] = [
     deadline: null,
     evidence: null,
     service: null,
-    coverage: 'not-covered',
+    coverage: 'by-hand',
     note: text(
-      'Only the royal decree of 7 July 1994 on the fire safety of new buildings has been read; it says nothing about hot work permits.',
-      'Alleen het koninklijk besluit van 7 juli 1994 over de brandveiligheid van nieuwe gebouwen is gelezen; over vuurvergunningen is niets gelezen.',
-      'Seul l’arrêté royal du 7 juillet 1994 sur la sécurité incendie des nouveaux bâtiments a été lu ; rien n’a été lu sur les permis de feu.',
+      'For work in a customer’s business that stays in use, the office marks the order, prints a sheet for the written permission and records when the signed copy came back. Flie does not decide whether a permission is needed.',
+      'Voor werk in een bedrijf van een klant dat open blijft, markeert het kantoor de werkbon, drukt het een blad voor de schriftelijke toestemming af en noteert het wanneer het getekend terugkwam. Flie beslist niet of een toestemming nodig is.',
+      'Pour des travaux dans l’entreprise d’un client qui reste en activité, le bureau marque le bon, imprime une feuille pour l’autorisation écrite et note quand elle est revenue signée. Flie ne décide pas si une autorisation est nécessaire.',
     ),
     rules: [],
     registers: ['REG-632154b9-1590-46b5-90ea-d48b126b1246'],
-    tickets: [],
-    adrs: [],
+    tickets: ['BC61'],
+    adrs: ['0121'],
   },
   {
     id: 'OBL-4b424279-4852-4cc4-b3a5-75f214d4866e',
@@ -2615,16 +2655,16 @@ export const INVENTORY: readonly Obligation[] = [
     deadline: null,
     evidence: null,
     service: null,
-    coverage: 'not-covered',
+    coverage: 'by-hand',
     note: text(
-      'The regulation and the regional certification rules have not been read.',
-      'De verordening en de gewestelijke certificeringsregels zijn niet gelezen.',
-      'Le règlement et les règles régionales de certification n’ont pas été lus.',
+      'Once the company switches the maintenance list on, the office can note the technician’s certificate number with a visit. Flie does not check the certificate or whether one is needed.',
+      'Zodra het bedrijf de onderhoudslijst aanzet, kan het kantoor bij een bezoek het certificaatnummer van de technicus noteren. Flie controleert het certificaat niet, en ook niet of er een nodig is.',
+      'Une fois que l’entreprise active la liste d’entretien, le bureau peut noter le numéro de certificat du technicien avec une visite. Flie ne vérifie ni le certificat ni s’il en faut un.',
     ),
     rules: [],
     registers: ['REG-156e4988-c82a-4661-955d-4c6d0841d0a4'],
-    tickets: [],
-    adrs: [],
+    tickets: ['BC57'],
+    adrs: ['0116'],
   },
   {
     id: 'OBL-1deebf09-a639-4fb0-88d2-70e6e1ac655c',
@@ -2724,15 +2764,15 @@ export const INVENTORY: readonly Obligation[] = [
       name: 'GBA / APD',
       url: 'https://www.dataprotectionauthority.be/',
     },
-    coverage: 'not-covered',
+    coverage: 'advice',
     note: text(
-      'Flie’s documentation lists the data, purposes and periods to start from; the company writes its own record.',
-      'De documentatie van Flie somt gegevens, doelen en termijnen op als vertrekpunt; het bedrijf stelt zijn eigen register op.',
-      'La documentation de Flie énumère les données, finalités et durées comme point de départ ; l’entreprise rédige son propre registre.',
+      'Flie drafts a record from the settings of this installation. The company completes it, adds what it processes outside Flie and keeps it.',
+      'Flie maakt een ontwerp van register op basis van de instellingen van deze installatie. Het bedrijf vult het aan, voegt toe wat het buiten Flie verwerkt en bewaart het.',
+      'Flie prépare un projet de registre à partir des réglages de cette installation. L’entreprise le complète, y ajoute ce qu’elle traite hors de Flie et le conserve.',
     ),
     rules: [],
     registers: ['REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd'],
-    tickets: [],
-    adrs: [],
+    tickets: ['BC63'],
+    adrs: ['0119'],
   },
 ];

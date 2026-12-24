@@ -97,3 +97,17 @@
 | [EV-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e](evidence/ev-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e.md#ev-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e) | Facts for the RVA's monthly bad-weather notice, and catch-up rest owed first (BC6) |
 | [EV-4b1f965f-95e6-4eef-8a29-83b806f5f626](evidence/ev-4b1f965f-95e6-4eef-8a29-83b806f5f626.md#ev-4b1f965f-95e6-4eef-8a29-83b806f5f626) | Joint liability down a project's chain, and the two-driver rule (BC2, BC5) |
 | [EV-460daf7a-89f3-457a-831c-5d265df4135c](evidence/ev-460daf7a-89f3-457a-831c-5d265df4135c.md#ev-460daf7a-89f3-457a-831c-5d265df4135c) | Bad-weather days since 1 October, and a check suggested in the chain (BC6, BC3) |
+| [EV-52968a2a-a254-474a-afaf-addbc8507390](evidence/ev-52968a2a-a254-474a-afaf-addbc8507390.md#ev-52968a2a-a254-474a-afaf-addbc8507390) | Dates and loose ends when a worker leaves (BC53) |
+| [EV-13218045-afc8-42d4-9221-da121c64a174](evidence/ev-13218045-afc8-42d4-9221-da121c64a174.md#ev-13218045-afc8-42d4-9221-da121c64a174) | The contractor's asbestos check on a work order (BC48) |
+| [EV-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9](evidence/ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9.md#ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9) | Hours with a supplement and own tools per worker (BC35) |
+| [EV-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03](evidence/ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03.md#ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03) | Draft privacy papers and the log of requests and incidents (BC63) |
+| [EV-395f39ff-34ea-4812-920c-99b64e63cbcd](evidence/ev-395f39ff-34ea-4812-920c-99b64e63cbcd.md#ev-395f39ff-34ea-4812-920c-99b64e63cbcd) | Boilers and cooling in service (BC57) |
+| [EV-d2574dc6-e996-4ca6-837d-00fc3718e179](evidence/ev-d2574dc6-e996-4ca6-837d-00fc3718e179.md#ev-d2574dc6-e996-4ca6-837d-00fc3718e179) | Energy performance evidence per project (BC62) |
+| [EV-b238b7a4-babb-49cc-bd80-f8ab38ca7495](evidence/ev-b238b7a4-babb-49cc-bd80-f8ab38ca7495.md#ev-b238b7a4-babb-49cc-bd80-f8ab38ca7495) | Sick-pay refund dates, part-time schedules and team-work lists (BC50, BC55, BC51) |
+| [EV-abf7da88-5db4-4095-a927-5a010fccd3ad](evidence/ev-abf7da88-5db4-4095-a927-5a010fccd3ad.md#ev-abf7da88-5db4-4095-a927-5a010fccd3ad) | Hazardous products and waste removals per site (BC49, BC52) |
+| [EV-251c55e9-cf7c-4ed9-85a7-2158d691bb55](evidence/ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55.md#ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55) | The two safety-plan papers with a quotation (BC59) |
+| [EV-4b9310f0-69f1-470c-ad70-da33b461c6a6](evidence/ev-4b9310f0-69f1-470c-ad70-da33b461c6a6.md#ev-4b9310f0-69f1-470c-ad70-da33b461c6a6) | Fire permission in a customer's business (BC61) |
+| [EV-7d8e443e-c9a9-4398-b8c4-7b393e769a05](evidence/ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05.md#ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05) | Installed equipment and the installer's notices (BC56) |
+| [EV-da502441-a1f2-4d35-a3fc-49b8545aeb34](evidence/ev-da502441-a1f2-4d35-a3fc-49b8545aeb34.md#ev-da502441-a1f2-4d35-a3fc-49b8545aeb34) | Letters about traffic fines on company vehicles (BC60) |
+| [EV-85494e08-c2fe-423b-bbd7-9f910f6c8f58](evidence/ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58.md#ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58) | Photos of the street and the neighbours, and access notices (BC54) |
+| [EV-60ef5106-e5b7-459d-b1ad-7aec2fec9c39](evidence/ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39.md#ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39) | Dates of a public tender on its quotation (BC58) |

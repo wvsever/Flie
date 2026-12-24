@@ -375,6 +375,20 @@ export class WorkOrderNote {
                   }}</a>
                 </p>
               }
+              @if (order.asbestos) {
+                <!-- Only while the company's choice is on (BC48, ADR 0096). -->
+                <p class="small">
+                  <a [routerLink]="['/work-orders', order.id, 'asbestos']">{{
+                    i18n.t('asbestos.workerLink')
+                  }}</a>
+                </p>
+              }
+              @if (
+                insulationSites().includes(order.worksiteId) &&
+                (order.state === 'assigned' || order.state === 'in-progress')
+              ) {
+                <p class="small">{{ i18n.t('energy.workerPhoto') }}</p>
+              }
               @if (order.state !== 'draft') {
                 <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
               }
@@ -431,6 +445,8 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
   readonly materials = input(true);
   /** The customer's signature on the worker's phone: a company choice for workers. */
   readonly signature = input(true);
+  /** Sites where insulation is photographed before it is covered (BC62): off by default. */
+  readonly insulationSites = input<readonly string[]>([]);
 
   /** This member's work-order actions in the outbox, in the order they were made. */
   private readonly queued = computed(() =>
@@ -666,6 +682,39 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                 }}</span>
               }
             </p>
+            @if (order.asbestos; as asbestos) {
+              <p class="small">
+                <a [routerLink]="['/work-orders', order.id, 'asbestos']">{{
+                  i18n.t(
+                    asbestos.answer === null
+                      ? 'asbestos.siteLinkOpen'
+                      : asbestos.answer === 'doubt'
+                        ? 'asbestos.siteLinkDoubt'
+                        : 'asbestos.siteLink'
+                  )
+                }}</a>
+                @if (asbestos.findsOpen > 0) {
+                  ·
+                  <span class="badge" data-status="pending">{{
+                    i18n.t('asbestos.openFinds', { count: asbestos.findsOpen })
+                  }}</span>
+                }
+              </p>
+            }
+            <!-- Work in a customer's business (BC61, ADR 0121): the order's own page. -->
+            <p class="small">
+              <a [routerLink]="['/work-orders', order.id, 'fire-permission']">{{
+                i18n.t('fire.siteLink')
+              }}</a>
+            </p>
+            @if (installerNotices()) {
+              <!-- Installed devices and their notices (BC56, ADR 0122): administrators only. -->
+              <p class="small">
+                <a [routerLink]="['/work-orders', order.id, 'installed-devices']">{{
+                  i18n.t('installed.siteLink')
+                }}</a>
+              </p>
+            }
             @if (isPending(order, 'return')) {
               <flie-work-order-note
                 [orderId]="order.id"
@@ -792,6 +841,8 @@ export class SiteWorkOrders extends WorkOrderList implements OnInit {
   /** Administrators on a site of a project may show its photos to the project's customers. */
   readonly photosShareable = input(false);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
+  /** Whether the company keeps installed devices (BC56); a failure leaves the links out. */
+  protected readonly installerNotices = signal(false);
   protected readonly title = signal('');
   protected readonly description = signal('');
   protected readonly plannedOn = signal('');
@@ -800,6 +851,13 @@ export class SiteWorkOrders extends WorkOrderList implements OnInit {
   ngOnInit(): void {
     this.plannedOn.set(this.today());
     void this.reload();
+    if (this.canManage())
+      void this.api
+        .get<{ installerNotices?: boolean }>('/company-choices')
+        .then((choices) => {
+          this.installerNotices.set(choices.installerNotices === true);
+        })
+        .catch(() => undefined);
   }
 
   protected async reload(): Promise<void> {

@@ -73,6 +73,21 @@ Each ticket has its own page with its scope, status, readings and acceptance evi
 | <a id="ticket-bc61"></a>[BC61](belgian-construction/bc61.md) | P2 | Work inside a customer's business: fire permission and safety information both ways | F1, BC11, BC37 |
 | <a id="ticket-bc62"></a>[BC62](belgian-construction/bc62.md) | P2 | Energy performance evidence collected while the work is still visible | F2, BC9, BC13, BC40 |
 | <a id="ticket-bc63"></a>[BC63](belgian-construction/bc63.md) | P2 | Privacy papers from the installation's own settings | I2, BC32 |
+| <a id="ticket-bc64"></a>[BC64](belgian-construction/bc64.md) | P1 | After-sales: complaints and repairs after handover | F1, F2, BC19, BC40 |
+| <a id="ticket-bc65"></a>[BC65](belgian-construction/bc65.md) | P1 | Acceptance and guarantee dates on every project | BC9, BC19, BC40 |
+| <a id="ticket-bc66"></a>[BC66](belgian-construction/bc66.md) | P1 | Customer invoices: paid, late and reminded | BC10, B3 |
+| <a id="ticket-bc67"></a>[BC67](belgian-construction/bc67.md) | P1 | Company papers with an end or notice day, and the office year | BC16, BC45, BC63 |
+| <a id="ticket-bc68"></a>[BC68](belgian-construction/bc68.md) | P2 | Money held back and guarantees | BC65, BC25 |
+| <a id="ticket-bc69"></a>[BC69](belgian-construction/bc69.md) | P2 | Quotations without an answer | B1, BC24 |
+| <a id="ticket-bc70"></a>[BC70](belgian-construction/bc70.md) | P2 | Supplier invoices to pay this week | B4, BC13, BC34 |
+| <a id="ticket-bc71"></a>[BC71](belgian-construction/bc71.md) | P2 | Leave taken and left | F1, BC12 |
+| <a id="ticket-bc72"></a>[BC72](belgian-construction/bc72.md) | P2 | Tools, hired machines and things handed to workers | E3, BC37, BC53 |
+| <a id="ticket-bc73"></a>[BC73](belgian-construction/bc73.md) | P3 | Damage and theft file for the insurer | F2, BC67 |
+| <a id="ticket-bc74"></a>[BC74](belgian-construction/bc74.md) | P2 | Training: refunds from Constructiv, the plan and the days | BC8, BC30 |
+| <a id="ticket-bc75"></a>[BC75](belgian-construction/bc75.md) | P2 | Apprentices and young workers | F1, BC8, BC44 |
+| <a id="ticket-bc76"></a>[BC76](belgian-construction/bc76.md) | P2 | Maintenance contracts and their renewal | BC57, BC64 |
+| <a id="ticket-bc77"></a>[BC77](belgian-construction/bc77.md) | P3 | A customer or subcontractor goes bankrupt: the file for the claim | BC64, BC66 |
+| <a id="ticket-bc78"></a>[BC78](belgian-construction/bc78.md) | P3 | Load list for dangerous products in the van | BC49, E3 |
 
 BC11 to BC21 were added on 30 November 2026 at the project owner's request. Their descriptions come from knowledge of how contractors work, not from a reading of the law. Before building one, record the legal instrument or published source behind any rule it applies.
 
@@ -84,7 +99,9 @@ BC41, and the paragraphs marked *From the 5 December 2026 third reading (propose
 
 BC42 to BC47 were added on 6 December 2026 from a round-2 AI reading of the texts saved in `legal-sources/` that day; the reading looked for duties with a saved legal basis that no ticket, ADR, research candidate or refusal already covers. Each was *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), items 151 to 156); on 6 December 2026 the owner accepted BC42 to BC46 and folded BC47 into [BC37](#ticket-bc37) ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)). Nothing in them is built, nothing is validated by a specialist, and each needs its own ADR before it is built. Like every BC ticket, they advise and never block: a legal rule shows a note, a date or a draft and never refuses a plan, a shift or a record. Anything that would appear on a worker's screen is off by default and switched on by the administrator under **Settings → Company choices**. The texts they still need are owner checklist items 105 and 157; items 158 and 159 are closed for now.
 
-BC48 to BC63 were added on 23 December 2026 at the project owner's request, from a [reading of the saved texts and propositions](legal-analysis-2026-12-23.md). Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), items 195 to 198). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
+BC48 to BC63 were added on 23 December 2026 at the project owner's request, from a [reading of the saved texts and propositions](legal-analysis-2026-12-23.md). The owner accepted all sixteen on 24 December 2026 ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)). A first slice of each was built the same day; its page says what is built and what is not. Nothing in them is validated by a specialist. Like every BC ticket, they advise and never block.
+
+BC64 to BC78 were added on 24 December 2026 from the [analysis of the open items](open-items-analysis-2026-12-24.md), after the project owner asked that Flie cover as much of the administrative work as possible, after-sales included. Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), item 199). Nothing in them is built or validated by a specialist.
 
 ## Implementation gates
 
@@ -96,6 +113,28 @@ BC48 to BC63 were added on 23 December 2026 at the project owner's request, from
 - Security: role and site scoped evidence, encrypted transport, private attachments, minimal national identifiers, masked logs, purpose-specific retention/holds, revocation, export and erasure. No credentials or real data in fixtures.
 - Qualification: use synthetic boundary cases, mock outages, lost response, retries, duplicates, amendments, rejected/unknown official status and current simulation contract. Require separate human approval for production credentials, charges, deployment and real submissions.
 - Pilot: measure office time, duplicate typing, payroll discrepancy rate, acknowledgement reconciliation, days from completion to invoice, project margin forecast error and setup/recovery time. Validate with real operators outside the public repository; no invented results.
+
+## Second reading of 24 December 2026: BC79 to BC93
+
+BC79 to BC93 were added on 24 December 2026 at the project owner's request, from a [second reading of the saved texts and propositions](legal-analysis-2026-12-24.md). Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), item 201). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
+
+| Ticket | Priority | Scope | Depends on |
+|---|---|---|---|
+| <a id="ticket-bc79"></a>[BC79](belgian-construction/bc79.md) | P1 | Work ordered at a customer's home: the signed request to start within the 14 days | BC24, B1, F1, BC11 |
+| <a id="ticket-bc80"></a>[BC80](belgian-construction/bc80.md) | P1 | Toilets, washing place, canteen and a first-aider on each site | F1, BC2, BC8, BC11, BC23 |
+| <a id="ticket-bc81"></a>[BC81](belgian-construction/bc81.md) | P2 | The advance on a public contract: is it due, how much, and when it is taken back | BC25, BC58, BC66 |
+| <a id="ticket-bc82"></a>[BC82](belgian-construction/bc82.md) | P2 | A bailiff or the tax office claims money you owe to a subcontractor or worker | BC3, BC34, BC53, BC70 |
+| <a id="ticket-bc83"></a>[BC83](belgian-construction/bc83.md) | P2 | A customer who pays with a renovation loan: do not sign, invoice or start too early | B1, B3, BC17, BC24, BC69 |
+| <a id="ticket-bc84"></a>[BC84](belgian-construction/bc84.md) | P2 | Pollution on site: a fuel or oil spill, or bad soil found while digging | BC13, BC27, BC39, BC52, BC73 |
+| <a id="ticket-bc85"></a>[BC85](belgian-construction/bc85.md) | P2 | A self-employed person in your crew: the nine points on one sheet | BC4, BC26, BC36, BC72 |
+| <a id="ticket-bc86"></a>[BC86](belgian-construction/bc86.md) | P2 | A subcontractor or supplier who does not deliver: formal notice, term and replacement | BC4, BC13, BC19, BC64, BC70 |
+| <a id="ticket-bc87"></a>[BC87](belgian-construction/bc87.md) | P2 | Road signs around our work: who answers, the round and the training proof | BC7, BC8, BC16 |
+| <a id="ticket-bc88"></a>[BC88](belgian-construction/bc88.md) | P2 | Pumping groundwater during works in Flanders: meter readings, consent and the yearly return | BC6, BC16, BC39 |
+| <a id="ticket-bc89"></a>[BC89](belgian-construction/bc89.md) | P2 | Flexi-job workers: who may do what, the papers, and a start and stop for every shift | I2, T3, BC8, BC11, BC29, BC55 |
+| <a id="ticket-bc90"></a>[BC90](belgian-construction/bc90.md) | P2 | Student workers: contract before the first hour, hours used, and Saturdays | I2, BC8, BC11, BC42, BC75 |
+| <a id="ticket-bc91"></a>[BC91](belgian-construction/bc91.md) | P2 | A worker's written request that needs an answer by a certain day | E2, I2, BC53, BC55 |
+| <a id="ticket-bc92"></a>[BC92](belgian-construction/bc92.md) | P3 | After an inspection or a stop order: what was asked, by when, and what was sent | BC6, BC7, BC37, BC46 |
+| <a id="ticket-bc93"></a>[BC93](belgian-construction/bc93.md) | P3 | The customer stops the job: what was done, bought and lost, on one sheet | B1, B3, F1, BC13 |
 
 ## Cross-cutting user experience
 

@@ -4,6 +4,7 @@ import {
   currentEngagement,
   dossierEngagement,
   reminderCounts,
+  renewPermitBy,
   validity,
 } from './dossier-rules';
 
@@ -97,6 +98,16 @@ describe('the dossier on the page', () => {
 
 describe('dossierEngagement', () => {
   const engagement = (startsOn: string, endsOn: string | null = null) => ({ startsOn, endsOn });
+  it('warns 120 days ahead for a work permit, and counts back two months for its renewal', () => {
+    const permit = document({ kind: 'work-permit', validUntil: '2027-04-02' });
+    expect(validity(permit, TODAY)).toBe('ending');
+    expect(validity({ ...permit, validUntil: '2027-04-03' }, TODAY)).toBe('valid');
+    expect(renewPermitBy(permit)).toBe('2027-02-02');
+    expect(renewPermitBy({ ...permit, validUntil: '2027-04-30' })).toBe('2027-02-28');
+    expect(renewPermitBy({ ...permit, validUntil: null })).toBeNull();
+    expect(renewPermitBy(document({ validUntil: '2027-04-02' }))).toBeNull();
+  });
+
   it('lists the current engagement, or else the first starting within 30 days', () => {
     expect(dossierEngagement([engagement('2026-01-01')], TODAY)).toEqual({
       engagement: engagement('2026-01-01'),

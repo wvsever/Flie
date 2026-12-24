@@ -30,6 +30,7 @@ const ALL_OFF = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerEnergyPhoto: false,
 };
 const ALL_ON = Object.fromEntries(Object.keys(ALL_OFF).map((key) => [key, true]));
 

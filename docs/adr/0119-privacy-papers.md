@@ -1,0 +1,32 @@
+# ADR 0119 — Draft privacy papers from the settings, and a log of requests and incidents
+
+Status: accepted by the project owner on 24 December 2026 with [BC63](../belgian-construction/bc63.md) ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)), the log included (item 198). Built locally with synthetic data; nothing is deployed. No legal validation.
+
+## Context
+
+A company that records working time needs a record of its processing (GDPR, art. 30) and must inform its workers (art. 13) and people whose data came from others (art. 14). It had to turn the [personal data inventory](../privacy-inventory.md) into its own papers, and again after each change of settings.
+
+## Decision
+
+- **Three drafts, in Dutch, French or English**, under **Settings → Privacy papers**, for administrators: the processing record, a notice for the company's own workers, and one for people of others. The language is that of the paper, not of the screen.
+- **The browser writes them** from what the server reports: company choices that change what is kept, the retention periods, which kinds of records exist, and which services are connected. Never a name, a count or a secret. A kind is listed when its choice is on or when such records are held, so switching a feature off does not hide what is still kept.
+- **What Flie does not know is a marked blank**, such as "legal basis: to complete": the contact, a data protection officer, transfers, what happens when someone gives no data, the company's own measures, and the legal basis per kind of record. Flie suggests no legal basis. The company's answers are saved once and used in every draft.
+- **Not a stored document.** The office prints a draft or downloads it as a file a word processor opens. **Keep as our draft** stores the settings it was made from (`privacy_papers`, migration 0168); the page then lists each later change with its old and new value. A draft made from settings that changed meanwhile is refused (409 `settings-changed`).
+- **A new company choice must be classified.** `PRIVACY_CHOICES` on the server names every choice, and the code does not compile until a new one is added. A test checks that the browser has words for each one the papers follow.
+- **The log is a company choice, off by default** (`privacy_log`, migration 0169). A request: day received, what is asked, the worker or a typed name, whether two more months were announced, what was decided and when it was finished. An incident: when the company noticed, whether the authority was informed and when, when the people were told, and what happened.
+- **Dates, not judgments.** A request shows one month after receipt, or three when extended (art. 12(3)); a day that the month does not have becomes its last day. An incident shows 72 hours on the clock after noticing (art. 33(1)). "Not informed" needs a written reason, because every incident is documented (art. 33(5)). Flie informs nobody.
+- **Privacy of the log.** Administrators only. A finished line is deleted after the company's own number of years, 1 to 30; five is the agent's choice, because no text read gives a number. An open line stays. A request is in that worker's export; erasure clears its text and keeps the dates. The audit never holds a name or a text.
+
+## Consequences
+
+The papers cover Flie only, not the company's other files or tools, and say so. They give no opinion on whether the company complies or needs an impact assessment. When a feature starts to keep something new, `privacy-papers-data.ts` changes together with the inventory.
+
+The company's answers appear as typed in every language. A person's request can be typed with a name that is not in Flie; an erasure request for that person means removing or editing the line by hand.
+
+Not built: a warning on the Overview for an open request or incident, the notification form of the authority, a register for processors, and the papers for the company's customers. The Dutch and French texts need a native speaker's review.
+
+## Alternatives considered
+
+- **Storing the finished papers.** The company completes and signs them outside Flie; a second copy would go out of date.
+- **Suggesting a legal basis per kind.** It depends on the company, and a wrong suggestion would be copied unread.
+- **Counting the month and the 72 hours in working time.** Regulation 1182/71 can move a last day that falls in a weekend. The earlier day is the safe one to show.

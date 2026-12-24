@@ -40,6 +40,9 @@ export const DESCRIPTION_MAX = 200;
 export const LINES_PER_REVISION = 200;
 export const REVISIONS_PER_QUOTATION = 50;
 export const QUOTATIONS_PER_PROJECT = 50;
+export const PLAN_REFERENCE_MAX = 60;
+export const PLAN_PARTS_MAX = 300;
+export const PLAN_APPROACH_MAX = 4000;
 /** 1,000,000 units, in thousandths (as the materials ledger). */
 export const QUANTITY_MAX_THOUSANDTHS = 1_000_000_000;
 /** €10,000,000 per unit. */
@@ -68,7 +71,29 @@ export interface QuotationLine {
   readonly taxRateBasisPoints: number;
   /** Rounded line amount before tax; {@link lineNetCents}. */
   readonly netCents: number;
+  /** A prevention measure of the customer's safety and health plan (BC59, ADR 0120). */
+  readonly prevention: boolean;
 }
+
+/**
+ * The customer's safety and health plan, as the office types it (BC59, ADR 0120). Switching
+ * `requested` off hides the rest and keeps it.
+ */
+export interface SafetyPlan {
+  readonly requested: boolean;
+  readonly reference: string | null;
+  /** Which papers or parts the request asks for, in the office's words. */
+  readonly parts: string | null;
+  /** How the company takes the plan into account: the text of the second paper. */
+  readonly approach: string | null;
+}
+
+export const NO_SAFETY_PLAN: SafetyPlan = {
+  requested: false,
+  reference: null,
+  parts: null,
+  approach: null,
+};
 
 /** The tax of one rate (ADR 0067, amendment of 15 December 2026). */
 export interface TaxSubtotal {
@@ -103,6 +128,7 @@ export interface QuotationRevision {
   readonly sentAt: string | null;
   readonly decidedAt: string | null;
   readonly decidedBy: string | null;
+  readonly safetyPlan: SafetyPlan;
 }
 
 export interface Quotation {
@@ -216,6 +242,37 @@ export function readTitle(raw: unknown): string | Problem {
   return clean(raw, TITLE_MAX) ?? { field: 'title', reason: 'required' };
 }
 
+/** Trimmed text, the approach over several lines; null when empty, undefined when refused. */
+const planText = (raw: unknown, max: number): string | null | undefined => {
+  if (raw === null) return null;
+  if (typeof raw !== 'string') return undefined;
+  const lines = max === PLAN_APPROACH_MAX;
+  const value = (lines ? raw.replace(/\r\n?/g, '\n') : raw.replace(/\s+/g, ' ')).trim();
+  return value === '' ? null : value.length <= max ? value : undefined;
+};
+
+/** Reads the safety plan of a draft. Left out as a whole or per field, it keeps what is stored. */
+export function readSafetyPlan(raw: unknown, current: SafetyPlan): SafetyPlan | Problem {
+  if (raw === undefined) return current;
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw))
+    return { field: 'safetyPlan', reason: 'object' };
+  const body = raw as Readonly<Record<string, unknown>>;
+  const requested = body['requested'] ?? current.requested;
+  if (typeof requested !== 'boolean') return { field: 'safetyPlan.requested', reason: 'boolean' };
+  const texts = { reference: current.reference, parts: current.parts, approach: current.approach };
+  for (const [name, max] of [
+    ['reference', PLAN_REFERENCE_MAX],
+    ['parts', PLAN_PARTS_MAX],
+    ['approach', PLAN_APPROACH_MAX],
+  ] as const) {
+    if (body[name] === undefined) continue;
+    const value = planText(body[name], max);
+    if (value === undefined) return { field: `safetyPlan.${name}`, reason: 'too-long' };
+    texts[name] = value;
+  }
+  return { requested, ...texts };
+}
+
 /** What a request asks for one line; the server fills in the tax snapshot and the amount. */
 export interface LineInput {
   readonly id: string;
@@ -226,6 +283,8 @@ export interface LineInput {
   readonly unitPriceCents: number;
   readonly unitCostCents: number | null;
   readonly taxCodeId: string;
+  /** Null when the request leaves it out, which keeps what the line has. */
+  readonly prevention: boolean | null;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -267,6 +326,8 @@ export function readLines(raw: unknown): readonly LineInput[] | Problem {
       return at('unitPriceCents', 'line-too-large');
     const taxCodeId = body['taxCodeId'];
     if (typeof taxCodeId !== 'string' || !UUID.test(taxCodeId)) return at('taxCodeId', 'required');
+    const prevention = body['prevention'] ?? null;
+    if (prevention !== null && typeof prevention !== 'boolean') return at('prevention', 'boolean');
     lines.push({
       id,
       kind,
@@ -276,6 +337,7 @@ export function readLines(raw: unknown): readonly LineInput[] | Problem {
       unitPriceCents: price,
       unitCostCents: rawCost,
       taxCodeId,
+      prevention,
     });
   }
   return lines;
@@ -286,14 +348,15 @@ export function toLine(
   input: LineInput,
   revisionId: string,
   position: number,
-  sourceLineId: string | null,
+  kept: Pick<QuotationLine, 'sourceLineId' | 'prevention'> | undefined,
   code: Pick<TaxCode, 'label' | 'rateBasisPoints'>,
 ): QuotationLine {
   return {
     ...input,
     revisionId,
     position,
-    sourceLineId,
+    sourceLineId: kept?.sourceLineId ?? null,
+    prevention: input.prevention ?? kept?.prevention ?? false,
     taxLabel: code.label,
     taxRateBasisPoints: code.rateBasisPoints,
     netCents: lineNetCents(input.quantityThousandths, input.unitPriceCents),

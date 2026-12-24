@@ -1,0 +1,704 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fb5ab7ed083f5e449c9efed3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+  "startedAt": "2026-12-24T09:06:40Z",
+  "completedAt": "2026-12-24T09:11:32Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lk-7016b71a-2f4a-42a2-af92-000000000116",
+    "lk-7016b71a-2f4a-42a2-af92-000000000117",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000119",
+    "lk-7016b71a-2f4a-42a2-af92-000000000120",
+    "lk-7016b71a-2f4a-42a2-af92-000000000121",
+    "lk-7016b71a-2f4a-42a2-af92-000000000122"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+      "inputSha256": "eafa28762bb3c2c8ff046cd9789617e5e70e1be65478cd95bd261eb3852df91c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom 2026-12-06 is the start of the art. 62 version (1553778), not of the annex I row, which is in the 2019-04-01 annex I versions (1540451 and the consolidated 1356683); the note discloses that earlier versions applied, so the date does not misstate the classification, but it could be read as the rubric's start.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Either state applicationFrom as the latest version start of the cited art. 62 with an explicit note that the annex I row itself is in force since at least 2019-04-01, or split the dating per provision.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "annex I chunk 1540448, rubric 61.2 only"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 26, municipal inventory information"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 158, definitions for soil use chapter"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 135, subsidy programme"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "eafa28762bb3c2c8ff046cd9789617e5e70e1be65478cd95bd261eb3852df91c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company only for a permanent yard or workshop whose exploitation began before 1 June 2015 and that is not excluded by VLAREBO art. 21 second paragraph (temporary or mobile site activities are excluded).",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON (sha a96a1f95...): annex I chunk 1540451 (2019-04-01) and the consolidated annex I version 1356683 (2019-04-01) give identical rubric text and categories; art. 21 version 1494946 (2024-02-12, no later version archived); art. 62 versions 1310286 (to 2026-12-05) and 1553778 (from 2026-12-06), art. 61 version 1310285. Row 29.5.2: 5-200 kW (industrial area) / 5-100 kW (other) O; all higher bands A (2 and 3) - record correct. Art. 21 scope and exclusions, legend O/A, footnotes (1) and (4) and art. 62 schedule correctly stated. No duplicate active record for 29.5.2 found in propositions/. No DEPENDS_ON/EXCEPTION_TO relationships."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+      "inputSha256": "00d03dd7f98eb46df5ee4516a11fc63a08739854dc2b96dfd2a4b6166f9b2d41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom 2026-12-06 is the start of the art. 62 version (1553778), not of the annex I row, which is in the 2019-04-01 annex I versions (1540451 and the consolidated 1356683); the note discloses that earlier versions applied, so the date does not misstate the classification, but it could be read as the rubric's start.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Either state applicationFrom as the latest version start of the cited art. 62 with an explicit note that the annex I row itself is in force since at least 2019-04-01, or split the dating per provision.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "annex I chunk 1540448, rubric 61.2 only"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 26, municipal inventory information"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 158, definitions for soil use chapter"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 23, municipal inventory content"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 62 version 1310286 (to 2026-12-05); same schedule as 1553778, VLAREM I VLAREBO column reference"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 135, subsidy programme"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "00d03dd7f98eb46df5ee4516a11fc63a08739854dc2b96dfd2a4b6166f9b2d41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company only for a permanent yard or workshop whose exploitation began before 1 June 2015 and that is not excluded by VLAREBO art. 21 second paragraph (temporary or mobile site activities are excluded).",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON (sha a96a1f95...): annex I chunk 1540451 (2019-04-01) and the consolidated annex I version 1356683 (2019-04-01) give identical rubric text and categories; art. 21 version 1494946 (2024-02-12, no later version archived); art. 62 versions 1310286 (to 2026-12-05) and 1553778 (from 2026-12-06), art. 61 version 1310285. Row 29.5.3: bands O/A/B as stated, B above 1,000 kW (industrial) and 500 kW (other) - correct. Art. 61 schedule (six/ten years, then every ten years) verified. No duplicate active record found (VLAREM II 29.5.3/29.5.4 records concern the permit list, not VLAREBO annex I)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+      "inputSha256": "f33bcdb9d361f956e91106ef6504940ad7bba1429748a14f869e8b8a2a66324c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom 2026-12-06 is the start of the art. 62 version (1553778), not of the annex I row, which is in the 2019-04-01 annex I versions (1540451 and the consolidated 1356683); the note discloses that earlier versions applied, so the date does not misstate the classification, but it could be read as the rubric's start.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Either state applicationFrom as the latest version start of the cited art. 62 with an explicit note that the annex I row itself is in force since at least 2019-04-01, or split the dating per provision.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "annex I chunk 1540448, rubric 61.2 only"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 26, municipal inventory information"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 158, definitions for soil use chapter"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 23, municipal inventory content"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 62 version 1310286 (to 2026-12-05); same schedule as 1553778, VLAREM I VLAREBO column reference"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 135, subsidy programme"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "f33bcdb9d361f956e91106ef6504940ad7bba1429748a14f869e8b8a2a66324c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company only for a permanent yard or workshop whose exploitation began before 1 June 2015 and that is not excluded by VLAREBO art. 21 second paragraph (temporary or mobile site activities are excluded).",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON (sha a96a1f95...): annex I chunk 1540451 (2019-04-01) and the consolidated annex I version 1356683 (2019-04-01) give identical rubric text and categories; art. 21 version 1494946 (2024-02-12, no later version archived); art. 62 versions 1310286 (to 2026-12-05) and 1553778 (from 2026-12-06), art. 61 version 1310285. Row 29.5.4: bands O/A/B correct; the exclusion of blasting of a building or other fixed structure is correctly stated as an exception. Other 29.5.4 records cite VLAREM II (permit classification, operating conditions), not VLAREBO annex I; not duplicates."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000116",
+      "inputSha256": "6f375484d9b7501665edc0bad178ca7b8e8cb25c1939f357551d99cf359d8b47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom 2026-12-06 is the start of the art. 62 version (1553778), not of the annex I row, which is in the 2019-04-01 annex I versions (1540451 and the consolidated 1356683); the note discloses that earlier versions applied, so the date does not misstate the classification, but it could be read as the rubric's start.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Either state applicationFrom as the latest version start of the cited art. 62 with an explicit note that the annex I row itself is in force since at least 2019-04-01, or split the dating per provision.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "annex I chunk 1540448, rubric 61.2 only"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 26, municipal inventory information"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 158, definitions for soil use chapter"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 23, municipal inventory content"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 62 version 1310286 (to 2026-12-05); same schedule as 1553778, VLAREM I VLAREBO column reference"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 135, subsidy programme"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "6f375484d9b7501665edc0bad178ca7b8e8cb25c1939f357551d99cf359d8b47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company only for a permanent yard or workshop whose exploitation began before 1 June 2015 and that is not excluded by VLAREBO art. 21 second paragraph (temporary or mobile site activities are excluded).",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON (sha a96a1f95...): annex I chunk 1540451 (2019-04-01) and the consolidated annex I version 1356683 (2019-04-01) give identical rubric text and categories; art. 21 version 1494946 (2024-02-12, no later version archived); art. 62 versions 1310286 (to 2026-12-05) and 1553778 (from 2026-12-06), art. 61 version 1310285. Row 29.5.5: in-force row has no 1; 2 a) >1,000-5,000 l (industrial) A, 2 b) >300-5,000 l (other) A, 3 >5,000 l other than point 4 B, 4 >30,000 l treatment baths only B - record correct. lk-408360ec (29.5.7 solvent degreasing) is a different rubric."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000117",
+      "inputSha256": "43b7d83e110ea7d2b2b134bdff3756d73b84bd531ef7f5e70d847b6c1923485e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "43b7d83e110ea7d2b2b134bdff3756d73b84bd531ef7f5e70d847b6c1923485e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I row for establishments begun before 1 June 2015; construction relevance is limited to a permanent company site with such an installation, temporary and mobile activities being excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON: the cited annex I chunk (2014-10-04, no end date) and the consolidated annex I version 1356683 (2019-04-01) give identical text and categories for this row; art. 21 version 1494946 read. Row 3.6.3: in-force row lists only 2 (>5-50 m3/h A) and 3 (>50 m3/h B), excluding 3.6.5; 'al of niet' correctly read. Footnote (2) (referenced VLAREM legislation as in force on 31 May 2015) applies to the VLAREM references; not material. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "a51e2014a67659c334fb765b156c094b34892e2f736fe2e527249eaef41fbfd5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "a51e2014a67659c334fb765b156c094b34892e2f736fe2e527249eaef41fbfd5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I row for establishments begun before 1 June 2015; construction relevance is limited to a permanent company site with such an installation, temporary and mobile activities being excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON: the cited annex I chunk (2014-10-04, no end date) and the consolidated annex I version 1356683 (2019-04-01) give identical text and categories for this row; art. 21 version 1494946 read. Row 3.6.4: only 3 (500 to 100,000 IE: O) and 4 (100,000 IE or more: A) listed; the record keeps the 100,000 boundary unresolved, which is a defensible preservation of uncertainty. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000119",
+      "inputSha256": "8860a281d7f8952eb0de032e62d86b13642c1d5d3145a44a84bff4da7376050f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "8860a281d7f8952eb0de032e62d86b13642c1d5d3145a44a84bff4da7376050f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I row for establishments begun before 1 June 2015; construction relevance is limited to a permanent company site with such an installation, temporary and mobile activities being excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON: the cited annex I chunk (2014-10-04, no end date) and the consolidated annex I version 1356683 (2019-04-01) give identical text and categories for this row; art. 21 version 1494946 read. Row 3.6.6: >=10,000 m3/day A; the 'R in the seventh column' refers to the VLAREM I list (footnote 3) and is correctly flagged as unresolved. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000120",
+      "inputSha256": "cb319795417df8c2b3baf3eb08e8898a25566d478fafb502810af7195fb127a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "cb319795417df8c2b3baf3eb08e8898a25566d478fafb502810af7195fb127a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I row for establishments begun before 1 June 2015; construction relevance is limited to a permanent company site with such an installation, temporary and mobile activities being excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON: the cited annex I chunk (2014-10-04, no end date) and the consolidated annex I version 1356683 (2019-04-01) give identical text and categories for this row; art. 21 version 1494946 read. Row 6.1: O for 5-200 kW (industrial) / 5-100 kW (other), A for all higher bands - correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000121",
+      "inputSha256": "4d1f2944ddbf958cc19eb4d65068887036db6884bab03a70452d23cee55d726d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "4d1f2944ddbf958cc19eb4d65068887036db6884bab03a70452d23cee55d726d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I row for establishments begun before 1 June 2015; construction relevance is limited to a permanent company site with such an installation, temporary and mobile activities being excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON: the cited annex I chunk (2014-10-04, no end date) and the consolidated annex I version 1356683 (2019-04-01) give identical text and categories for this row; art. 21 version 1494946 read. Row 6.2: residential/expansion areas >5 t, <=2.5 ha O, >2.5 ha A; other areas >20 t, <=10 ha O, >10 ha A; rubric 48 excluded - correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000122",
+      "inputSha256": "8767db9141474ddb06fcb98198bdd59130dd124fc28b0781433c21c5f386aa74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015) and the art. 21 second-paragraph exclusions are stated only in an unevidenced limitation, and the record does not quote the category legend (O/A/B meaning) although the cited passage contains it. The statements are correct against art. 21 version 1494946 and the legend, and the title signals 'pre-June 2015', so this is not a material misstatement; the corrected siblings 113-116 show the fuller form.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 21 first paragraph 1 and second paragraph (p-b564b7b32e629bfb1133cd69) as evidenced conditions/exceptions and quote the legend line(s) for the categories used, as in lk-7016b71a-2f4a-42a2-af92-000000000113.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4fa9c30b014b80824627c95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3056f4dce6665a79e492b4df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f182b2113a9786acf6eca83",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes (3) and (4) incorporate its remarks and exceptions): not archived locally, not read.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10 and 11 (meaning of mobile and temporary establishments) and column 8 of the classification list of art. 5.2.1, par. 1: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "8767db9141474ddb06fcb98198bdd59130dd124fc28b0781433c21c5f386aa74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I row for establishments begun before 1 June 2015; construction relevance is limited to a permanent company site with such an installation, temporary and mobile activities being excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Verified against the archived VLAREBO Codex JSON: the cited annex I chunk (2014-10-04, no end date) and the consolidated annex I version 1356683 (2019-04-01) give identical text and categories for this row; art. 21 version 1494946 read. Row 12.1: >300-10,000 kW A, >10,000 kW B, excluding rubrics 20.1.5, 20.1.6, 43.2 and nuclear fuel cycle aspects - correct. lk-831591eb concerns VLAREM II permit rubric 12.1 (mobile generating sets), not VLAREBO annex I; not a duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.1
+    }
+  ],
+  "notes": "Blind initial review of ten VLAREBO annex I threshold records from the prepared bundle fr-924655c2-b974-4c78-be4d-fc1ba06fc6a1 and the local archived source; no other review results read; the digest-bearing limitations of 113-116 mention that earlier findings on a previous revision led to the art. 21 scope addition, which is not a conclusion on these digests. No MAJOR or CRITICAL findings."
+}

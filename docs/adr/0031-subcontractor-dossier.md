@@ -188,3 +188,7 @@ Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d
 - **How it shows.** One open question per company, never a gap, with its source, "not validated by a specialist" and a link to the Sites page. It blocks nothing. The site leaves the list of ready sites, as with every open question.
 - **Who sees it.** Administrators only, as with the chain itself. Nothing new is recorded.
 - **Effective dates and saved texts:** [REG-780d9ef1-f339-41fe-8732-1c158757b304](../regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304) and [legal sources](../legal-sources.md#flemish-due-diligence-in-the-chain-flemish-government-decree-of-7-december-2018).
+
+## Amendment, 24 December 2026: work permits warn earlier
+
+A work permit counts as ending from 120 days before its last day, instead of 30. The dossier then names the day two months before the end: Flanders asks for the renewal at the latest two months before (one month for seasonal work, Flemish Government decree of 7 December 2018), and so does Wallonia (decree of 16 May 2019, art. 45, one month for one group in art. 74; read online on 24 December 2026, not saved). No time limit for Brussels was found, and the page says so. The office's choice of region is not recorded, so Flie shows one day for all and refuses nothing. Accepted by the agent; not validated by a specialist.

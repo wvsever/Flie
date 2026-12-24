@@ -1,0 +1,1247 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bc234138d938505769e49b39",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr19"
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "startedAt": "2026-12-24T07:41:24Z",
+  "completedAt": "2026-12-24T07:48:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "civil-code-book-3-act-2020-02-04",
+      "sourceSha256": "0d762161c97dc94d9e257c14bd710961ff1103f07c0f1053a0832d15e78a5eb7"
+    },
+    {
+      "sourceId": "civil-code-book-3-property-2020",
+      "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    }
+  ],
+  "assigned": [
+    "lk-058f6c83-9ce0-47a0-bb4a-b0eef5d99974",
+    "lk-39435cd0-51a3-4f99-8366-fc87b32b466a",
+    "lk-4084abca-a8a8-4b7d-a185-d121e5313972",
+    "lk-4e0d1629-b9aa-44da-968e-5122652139d1",
+    "lk-4f64fcb9-614f-4765-abc3-cad3037673c0",
+    "lk-8ce58733-b4b2-4cdd-9401-884daa259e46",
+    "lk-93f845f3-42ff-46e8-b50c-8a9df5edc8fe",
+    "lk-af6826f7-16a4-474f-9631-0c23d0c4fd55",
+    "lk-bf4b429b-bb83-4ffc-9356-8603ed1cb562",
+    "lk-e4b5e814-a666-47cb-b1b4-16cd0cd5eb04",
+    "lk-ea47034f-ad3d-4f73-a6e7-cc77c9b01b6f",
+    "lk-f970e550-2c07-4677-98cf-aec49f1adb0b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-058f6c83-9ce0-47a0-bb4a-b0eef5d99974",
+      "inputSha256": "a0ee2e84e7e1321c52299f417c709bdfd2c2a2239794c09e4f16d65757ae300e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'property leased to municipalities'. Art. 11.1.1, second paragraph, 5° covers only property given in long lease ('in erfpacht gegeven aan gemeenten'), not an ordinary lease. The exceptions field states this correctly.",
+          "proposedCorrection": "Write 'property given in long lease (erfpacht) to municipalities' in the title.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23f7b6b1cba91cf89d82053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04548d13706d620ae6e4fb28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71": "b2d1418cb2c73a23a23ee1f743bd7db48fa71557782392bf3f8033ace74b4302"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Bestuursdecreet of 7 December 2018, art. I.3, 1°: not archived; it delimits the Flemish authority in exclusion 2°. The record states this limit."
+      ],
+      "notes": "Read art. 11.1.1 in full, the definitions in art. 2, arts. 11.7.1 and 11.10.1, and arts. 68 and 86 to 94 of the decree of 2 September 2022. The transition articles contain nothing on art. 11.1.1. Excluded scenario checked: a privately owned protected house is outside the exclusion.",
+      "attestation": {
+        "propositionSha256": "a0ee2e84e7e1321c52299f417c709bdfd2c2a2239794c09e4f16d65757ae300e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "In force in the archived Codex version on the review date and able to bind a construction company, but only in the capacities named in the actor field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-39435cd0-51a3-4f99-8366-fc87b32b466a",
+      "inputSha256": "310f77bef74bb9488775c1961a4e09e08f443964ce53fc7c8306a2b7fc6829d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The first condition says the unit is connected 'or, for phased build-out, will be connected'. The first paragraph of art. 9.1.29/1 covers only a unit that is connected ('aangesloten is'); 'aangesloten zijn of worden' appears only in the second paragraph. The second condition of the record states it correctly, so the two conditions do not match.",
+          "proposedCorrection": "Delete the words 'or, for phased build-out, will be connected to' in this record and keep them in lk-bf4b429b-bb83-4ffc-9356-8603ed1cb562.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca8ed2c9cfb442a4f0c5532d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803a54c58f8c63d648da180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b866fc3a6b094b996894c04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f786ff70ff181a8a1f66bf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b26496e371cf1909153def06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64f493dc292f9b51364b4ba3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Annex V, points 10.2.3.2 and 10.3.3.4.2, and Annex 18 of the ministerial decision: calculation text not read; no value beyond the factor 2.0 is claimed."
+      ],
+      "notes": "Read arts. 9.1.29/1, 9.1.30, 9.1.10 and 9.1.17, § 5 of the order and art. 68 of the ministerial decision in full. Excluded scenario checked: a heat network serving only buildings on the own site is not external heat supply.",
+      "attestation": {
+        "propositionSha256": "310f77bef74bb9488775c1961a4e09e08f443964ce53fc7c8306a2b7fc6829d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "In force in the archived Codex version on the review date and able to bind a construction company, but only in the capacities named in the actor field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4084abca-a8a8-4b7d-a185-d121e5313972",
+      "inputSha256": "82f0e0c6f4eea803b1c4953355cc0ba96e16c7e28200bd66c439f8b3096b5c2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The small unit depends on its 'niet-residentiële hoofdbestemming'. Main use (hoofdbestemming) is defined in art. 1.1.1, § 2, 47°/2/1 (p-13a618f326bae84e2b8c23e0): for a unit with several uses it follows the useful floor area, and it is industry when industrial parts take more than 70% of that area; otherwise the largest non-industrial use counts. The record leaves this out, although it decides mixed units such as a workshop with an office.",
+          "proposedCorrection": "Add the definition of main use as a condition, with its quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a810d94968fa91705c0b9f7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "791b5a95c22437558759e3874f6a64a34d251effccaccfae19cd43d97a70bcd7"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Annexes to the ministerial decision with the calculation methods and inspection protocol: not read; the record makes no claim on them."
+      ],
+      "notes": "Read arts. 9.2.6, 9.2.6/1, 9.2.7/1, 9.2.7/3, 9.2.7/4, 9.2.8 and 9.2.9 of the order and art. 74/1 of the ministerial decision. Excluded scenario checked: a 400 m2 shop in a contiguous non-residential whole of 1,200 m2 is not a small unit.",
+      "attestation": {
+        "propositionSha256": "82f0e0c6f4eea803b1c4953355cc0ba96e16c7e28200bd66c439f8b3096b5c2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "In force in the archived Codex version on the review date and able to bind a construction company, but only in the capacities named in the actor field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4e0d1629-b9aa-44da-968e-5122652139d1",
+      "inputSha256": "ce95a0b092a56dfbe387b3f8322edec0e1a394ea7d37e1e3751477b913da08a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b53d2f7144bbcfe25bae337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bea0a8f66a814a1746ab89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-373d3223dad2b315c4c3be8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f15f2546ac59df51dfad05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-773117be-ca88-4b57-ad4a-62d99e3176d3": "78d8e3f9b502aa19054fb1c11102357138314e340543dbe19df292b06234b40c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Penalties and civil effects of a missing statement: not checked; the record says so."
+      ],
+      "notes": "Read arts. 9.2.1, 9.2.3, 9.2.3/1, 9.2.4, 9.2.5, 9.2.5/0 and 12.3.22 in full. The UNKNOWNs on art. 9.2.5/0 and on single units are justified: art. 9.2.5/0 names only § 1, first paragraph, and § 2 names only the building. Excluded scenario checked: a private deed for a long lease falls under art. 9.2.3/1, § 2.",
+      "attestation": {
+        "propositionSha256": "ce95a0b092a56dfbe387b3f8322edec0e1a394ea7d37e1e3751477b913da08a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "In force in the archived Codex version on the review date and able to bind a construction company, but only in the capacities named in the actor field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4f64fcb9-614f-4765-abc3-cad3037673c0",
+      "inputSha256": "e58792c5610c14013bad2210d8378ac7812eb8167af669cd0ca3699e165d58c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The annex gives the unit prices without saying whether VAT is included. The record gives the euro amounts and does not mention that the VAT basis is not stated.",
+          "proposedCorrection": "Add a limitation: the annex does not say whether the unit prices include VAT.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Framework decree art. 47 makes offenders jointly and severally liable, and the annex adds that an offender who contributed must repair or compensate the full damage even if not all of it resulted from that contribution. Both sentences are quoted (e2, e10) but the actor text says only that the offender 'pays the amount'.",
+          "proposedCorrection": "Add that offenders are jointly and severally liable for the full amount.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b5f1c28ee6c54ada61db43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7476566b494b75eea4d0a9f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf6e9af1e8ed514dacfd30c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1de62c97b0c9aced89b8ee8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a8f90adc26fa2debe90e37f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e86d27f4c034023abdd221e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96a71af4bde4dc3752af7341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515b009fe6a0072625e56211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f89e4fda02652815bf360b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d077540184f88d01393560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c936193bfd5283d4f28352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-defb367dd6ac10281341ef30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e398527f8a4755211a255e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8faf9a244f5f9b047d9995b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da898db09cdc81e9979bea8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-651b21429096b56b45b8d572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0d39d4464715becb150c1e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ee20a91ce247ca338137f2f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f": "0c020cc0c193b6d5245c3cf91709e93be6d2b99c07d66016ab46de28a31fa5cd"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated decrees: not compared; version dates rest on Codex metadata, as the record states.",
+        "ABEX index values for November 2023 to 2025: not archived; the 2026 unit prices cannot be stated.",
+        "Ministerial decree of 17 July 2015 on the inventory methodology: not archived; it defines the five criteria."
+      ],
+      "notes": "Compared every price, coefficient, percentage and all 21 conversion values with the annex; they agree. Read framework decree arts. 47 to 50, 62, 98 and 105, heritage decree arts. 11.1.1 and 11.1.2 and order arts. 12.6.1 to 12.6.3. The UNKNOWN on the 75%/95% share is justified: neither formula contains it. Kept as one record because the factors form a single calculation. Excluded scenario checked: damage that can be restored in fact without disproportion is not valued under this rule.",
+      "attestation": {
+        "propositionSha256": "e58792c5610c14013bad2210d8378ac7812eb8167af669cd0ca3699e165d58c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "In force in the archived Codex version on the review date and able to bind a construction company, but only in the capacities named in the actor field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8ce58733-b4b2-4cdd-9401-884daa259e46",
+      "inputSha256": "652e8f604124fea7a5cf73e1417110d56805a94cd38f0e5cc9288000dc39339c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The record says that the provision replacing art. 577-3 of the Civil Code is unknown. The archive points to it: art. 24 of the act of 4 February 2020 replaces 'artikel 577-3' by 'artikel 3.84' in another act, and art. 3.84 of the Civil Code (p-94bb36cc2908e9dc4e41fb53) states the scope of forced co-ownership of buildings: ownership divided into lots, each with a private part and a share in common immovable parts.",
+          "proposedCorrection": "Name art. 3.84 of the Civil Code as the current provision on this subject, quote its scope, and keep as a limitation that the Energy Order itself still cites art. 577-3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The early lapse is stated without the bounds in art. 74/3 of the ministerial decision (p-79abd2351bbf64c014721e92): replacing or insulating windows, doors and panels of the private lots does not count towards the 15%, and the technical installations are collective heating, hot water, cooling and ventilation and all photovoltaic panels and solar collectors, not lighting. The linked record lk-637f6531-3db2-4662-a090-058cef92fee8 has these bounds.",
+          "proposedCorrection": "Add 'subject to art. 74/3 of the ministerial decision' or shorten the sentence to a reference to the linked record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2461dca1437a821735bc9bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09a36757fcf871e86fd70a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bf76a57e81b9c240a924a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f55844b250e5c422f43fe8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f9ecbc0403e1a34e309b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79abd2351bbf64c014721e92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94bb36cc2908e9dc4e41fb53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33a20e1039019a46c1d062d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-637f6531-3db2-4662-a090-058cef92fee8": "5bf28477219081edfcec39620fbc038001755e2d6748ae56c39c99c637a7a1dd"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Text of the former art. 577-3 of the Civil Code: not archived; art. 3.84 was read instead."
+      ],
+      "notes": "Read arts. 9.2.5/1, 9.2.5/2 and 9.2.5/3 in full. The three start dates, both unit counts and the ten-year postponement agree with the text, and the UNKNOWN on the earlier dates for new build is justified by the wording. Excluded scenario checked: a building with one dwelling above a shop has no two residential units and is outside the duty.",
+      "attestation": {
+        "propositionSha256": "652e8f604124fea7a5cf73e1417110d56805a94cd38f0e5cc9288000dc39339c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "In force in the archived Codex version on the review date and able to bind a construction company, but only in the capacities named in the actor field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-93f845f3-42ff-46e8-b50c-8a9df5edc8fe",
+      "inputSha256": "49520945db5cae21b8abac444e38a7144f452fb3aa3c6c689fd8e9c46bbfe5da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The duty to attach VEKA's final decision to the EPB declaration (ministerial decision art. 68/0, § 5, last paragraph) is a binding document requirement for the same declaration, but it appears only among the limitations and has no evidence entry.",
+          "proposedCorrection": "Move it to a condition or a linked record, with p-4eb975e057e55d4e9b95e53c as evidence.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca8ed2c9cfb442a4f0c5532d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb975e057e55d4e9b95e53c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bf4b429b-bb83-4ffc-9356-8603ed1cb562": "fd1a467d88d78454128505cb141b0be8042281b8f1599dfae6d8b5c7e326b192",
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Penalties for a declaration without these documents: not checked; the record says so."
+      ],
+      "notes": "Read art. 9.1.29/1 and art. 68/0 of the ministerial decision in full. Both documents and the three starting points of the three-year term agree with the text. Excluded scenario checked: a unit that uses only the first paragraph of art. 9.1.29/1 needs no derogation number.",
+      "attestation": {
+        "propositionSha256": "49520945db5cae21b8abac444e38a7144f452fb3aa3c6c689fd8e9c46bbfe5da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "In force in the archived Codex version on the review date and able to bind a construction company, but only in the capacities named in the actor field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-af6826f7-16a4-474f-9631-0c23d0c4fd55",
+      "inputSha256": "0f80455d23552057b9cb84a0b06ada8eca84d8342ee30d21a3fa1a226d8b3ea6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record defines a major energy renovation as 'a change of use with a protected volume over 800 m3, or ...' without saying that 'functiewijziging' is itself a defined term. Art. 1.1.1, § 2, 113° (passage p-395066559418d9b096c27d53) limits it to a change of function of an existing building or part after which, unlike before, energy is used to reach a specific indoor temperature, or a change from industry to a residential or non-residential building, provided it is not dismantling. As written, the condition also catches the conversion of an already heated non-industrial building (for example heated offices turned into dwellings), which 113° does not cover. The excluded terms are also defined: 'gedeeltelijke herbouw' (46/2°, p-fefdee3c1a89aaa44de7fa6c) includes a renovation in which at least 75% of the outside separating structures are new, and 'ontmantelen' (111°) applies only above 3,000 m3. The record neither states these meanings nor lists them as a limitation.",
+          "proposedCorrection": "Add the definition of functiewijziging (113°) to the condition with its quotation, and state the defined meaning of partial rebuilding (46/2°) and dismantling (111°), or at least mark all three as defined terms that must be checked. The same definition is used in sibling records (for example lk-0518e1b2-6775-45ab-9074-a2addf7558c1 and lk-70462f28-ab91-41af-a1cb-c044a60bae0c), which should be checked for the same gap.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "explanation": "Art. 9.1.22 has a second paragraph that the record leaves out: the EPB requirements do not apply to EPN units with a total useful floor area under 50 m2 in an industrial building in which no energy is used to reach a specific indoor temperature, or in a farm building not meant for housing (p-0a1ee4ad800e1e551cfa4c48). The record applies to office and school premises and expressly to EPN units, so a small office in an unheated warehouse is wrongly left under the limit. The sibling record lk-0518e1b2-6775-45ab-9074-a2addf7558c1 does state this exclusion.",
+          "proposedCorrection": "Add the second paragraph of art. 9.1.22 as an exception, with its quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "The record refers to art. 9.1.9 for the calculation but leaves out its exceptions. For files before 1 January 2017, art. 9.1.9, § 1, third paragraph (p-b76fa99e78471b917dca2bc6) says that an office building with a protected volume of at most 800 m3 that is part of a residential building needs no separate E-level: it is treated as part of the residential building and a joint E-level may be determined under art. 9.1.8. The fourth paragraph allows a joint E-level where a building with another specific use of at most 800 m3 is part of an office or school. For EPN units in files from 2017, § 2, second paragraph has the same rule for units in a residential building. These are the files for which the record says that E90 applies.",
+          "proposedCorrection": "Add these joint-E-level rules as an exception, split by file date before and from 1 January 2017.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The figures 90/90/90/70 and 90/90/90/65 apply to EPN units with a single functional part. A unit with several functional parts has a limit weighted by useful floor area (art. 9.1.17, § 2/1, 1°). The record does not say this.",
+          "proposedCorrection": "Add 'for a unit with one functional part; otherwise the weighted limit of lk-0518e1b2-6775-45ab-9074-a2addf7558c1'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad17608588f98200dec12b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057c0ef4ec012298d977a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80ccc87e7e40d5bfe47131c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b76fa99e78471b917dca2bc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548d7329321eae42005479e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Art. 9.1.20, second paragraph, as in force for files before 1 January 2027: wording not archived; it may bound the architect exclusion. The record states this as unknown.",
+        "Art. 9.1.17 in versions before 20 July 2026: not archived."
+      ],
+      "notes": "The E90 limit, the 2015 trigger date, the § 2/1 values quoted and the transition in art. 68 of the decree of 29 May 2026 agree with the texts. The UNKNOWN on the relation of § 2 and § 2/1 is justified."
+    },
+    {
+      "propositionId": "lk-bf4b429b-bb83-4ffc-9356-8603ed1cb562",
+      "inputSha256": "fd1a467d88d78454128505cb141b0be8042281b8f1599dfae6d8b5c7e326b192",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 9.1.30, § 2 says that the application can only be made 'zolang een van de volgende voorwaarden niet is vervuld' (as long as one of the following conditions is not met): 1° the unit has been taken into use; 2° the six-year term has expired without an EPB declaration. The record, and its title, state as law that neither may have occurred, so the first event closes the application. Read literally, the application stays open until both are met. The stricter reading is plausible, but it is an interpretation, and it decides whether an application after first use is out of time. The record does not flag it.",
+          "proposedCorrection": "Quote or translate the wording literally, state that it can mean 'neither has occurred' or 'not both have occurred', mark the result UNKNOWN with the cautious advice to apply before either event, and adapt the title.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The six-year term of Energy Decree art. 11.1.8, § 1, second paragraph is derogated from in the third paragraph: for new build of several EPB units under a permit that expressly names project phases, the term runs per phase in which the unit falls and works were first started. The term for other than new buildings is in § 1/1, which art. 9.1.30, § 2 does not name. The record mentions neither, although phased developments are typical for this derogation.",
+          "proposedCorrection": "Add the per-phase term as an exception (p-b2ed84fcd3c122ab99417df9) and note that art. 9.1.30, § 2 refers only to § 1, second paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb975e057e55d4e9b95e53c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d0bd82b23c41645fd94fa47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3975a9732bee86c42df9a388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5699023ce8376fc5ee6b12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ed2c9cfb442a4f0c5532d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-517545910b581dd06fd5590a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5f0b213ee525b3812d6b8ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0631c10f7a789954198f723a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59aff8efa43b05808092aee3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-39435cd0-51a3-4f99-8366-fc87b32b466a": "310f77bef74bb9488775c1961a4e09e08f443964ce53fc7c8306a2b7fc6829d3",
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Annex V, points 10.2.3.2 and 10.3.3.4.2, and Annex 18 of the ministerial decision: calculation text not read; no value is claimed from them."
+      ],
+      "notes": "The three-year term and its three starting points, the change from five to six years (arts. 40 and 41), arts. 68 and 69 of the decree of 29 May 2026 and all VEKA terms (120 and three times 60 calendar days) agree with the texts."
+    },
+    {
+      "propositionId": "lk-e4b5e814-a666-47cb-b1b4-16cd0cd5eb04",
+      "inputSha256": "fa9474e86187c64b8e7ead866dde8a86b55e7893749ad339622180ef14b7706d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record defines a major energy renovation as 'a change of use with a protected volume over 800 m3, or ...' without saying that 'functiewijziging' is itself a defined term. Art. 1.1.1, § 2, 113° (passage p-395066559418d9b096c27d53) limits it to a change of function of an existing building or part after which, unlike before, energy is used to reach a specific indoor temperature, or a change from industry to a residential or non-residential building, provided it is not dismantling. As written, the condition also catches the conversion of an already heated non-industrial building (for example heated offices turned into dwellings), which 113° does not cover. The excluded terms are also defined: 'gedeeltelijke herbouw' (46/2°, p-fefdee3c1a89aaa44de7fa6c) includes a renovation in which at least 75% of the outside separating structures are new, and 'ontmantelen' (111°) applies only above 3,000 m3. The record neither states these meanings nor lists them as a limitation.",
+          "proposedCorrection": "Add the definition of functiewijziging (113°) to the condition with its quotation, and state the defined meaning of partial rebuilding (46/2°) and dismantling (111°), or at least mark all three as defined terms that must be checked. The same definition is used in sibling records (for example lk-0518e1b2-6775-45ab-9074-a2addf7558c1 and lk-70462f28-ab91-41af-a1cb-c044a60bae0c), which should be checked for the same gap.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83c75f079f03716c34475963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad17608588f98200dec12b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55c8933a5bc2911c750ed602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057c0ef4ec012298d977a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80ccc87e7e40d5bfe47131c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-70462f28-ab91-41af-a1cb-c044a60bae0c": "4ec09920edb56d786d4685d7e18916a92c4d3bec3130897535140e1a0ddf059c",
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Art. 9.1.20, second paragraph, as in force for files before 1 January 2027: wording not archived; stated as unknown in the record.",
+        "Art. 9.1.17 in versions before 20 July 2026: not archived."
+      ],
+      "notes": "The limits E90, E70 and E60, their trigger dates, the joint E-level rule of § 3 and the 10% tightening with rounding up agree with art. 9.1.17. The second paragraph of art. 9.1.22 concerns only EPN units and is rightly left out here."
+    },
+    {
+      "propositionId": "lk-ea47034f-ad3d-4f73-a6e7-cc77c9b01b6f",
+      "inputSha256": "0c5d44988eeeef5f81ccd5a92545298991ba41c39eea7a8557d3aafc20f64ab7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record defines a major energy renovation as 'a change of use with a protected volume over 800 m3, or ...' without saying that 'functiewijziging' is itself a defined term. Art. 1.1.1, § 2, 113° (passage p-395066559418d9b096c27d53) limits it to a change of function of an existing building or part after which, unlike before, energy is used to reach a specific indoor temperature, or a change from industry to a residential or non-residential building, provided it is not dismantling. As written, the condition also catches the conversion of an already heated non-industrial building (for example heated offices turned into dwellings), which 113° does not cover. The excluded terms are also defined: 'gedeeltelijke herbouw' (46/2°, p-fefdee3c1a89aaa44de7fa6c) includes a renovation in which at least 75% of the outside separating structures are new, and 'ontmantelen' (111°) applies only above 3,000 m3. The record neither states these meanings nor lists them as a limitation.",
+          "proposedCorrection": "Add the definition of functiewijziging (113°) to the condition with its quotation, and state the defined meaning of partial rebuilding (46/2°) and dismantling (111°), or at least mark all three as defined terms that must be checked. The same definition is used in sibling records (for example lk-0518e1b2-6775-45ab-9074-a2addf7558c1 and lk-70462f28-ab91-41af-a1cb-c044a60bae0c), which should be checked for the same gap.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d225c2334703aa7ac7b386b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Annex IX: not archived; no ventilation value is claimed.",
+        "Art. 9.1.20, second paragraph, as in force for files before 1 January 2027: wording not archived; stated as unknown in the record."
+      ],
+      "notes": "The ventilation item b) is identical in 1°, 2° and 3° of § 1. Arts. 52 to 58 of the ministerial decision (general derogations) contain no exemption from Annex IX for dwellings."
+    },
+    {
+      "propositionId": "lk-f970e550-2c07-4677-98cf-aec49f1adb0b",
+      "inputSha256": "d336ecb29be269e5269775c6c9da2745af7653102cd2e104d9b5b1360eecdf9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record defines a major energy renovation as 'a change of use with a protected volume over 800 m3, or ...' without saying that 'functiewijziging' is itself a defined term. Art. 1.1.1, § 2, 113° (passage p-395066559418d9b096c27d53) limits it to a change of function of an existing building or part after which, unlike before, energy is used to reach a specific indoor temperature, or a change from industry to a residential or non-residential building, provided it is not dismantling. As written, the condition also catches the conversion of an already heated non-industrial building (for example heated offices turned into dwellings), which 113° does not cover. The excluded terms are also defined: 'gedeeltelijke herbouw' (46/2°, p-fefdee3c1a89aaa44de7fa6c) includes a renovation in which at least 75% of the outside separating structures are new, and 'ontmantelen' (111°) applies only above 3,000 m3. The record neither states these meanings nor lists them as a limitation.",
+          "proposedCorrection": "Add the definition of functiewijziging (113°) to the condition with its quotation, and state the defined meaning of partial rebuilding (46/2°) and dismantling (111°), or at least mark all three as defined terms that must be checked. The same definition is used in sibling records (for example lk-0518e1b2-6775-45ab-9074-a2addf7558c1 and lk-70462f28-ab91-41af-a1cb-c044a60bae0c), which should be checked for the same gap.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the consolidated provisions: not archived; version dates rest on Codex metadata, as the record states.",
+        "Annex VII tables of maximum U-values: archived only as a link and amendment text; the record states no value. The amendment of 30 November 2018 sets a new table for files from 1 January 2019.",
+        "Art. 9.1.20, second paragraph, as in force for files before 1 January 2027: wording not archived; stated as unknown in the record."
+      ],
+      "notes": "Item c) is identical in 1°, 2° and 3° of § 1. The limitation that heritage exemptions derogate only from art. 9.1.15 agrees with arts. 9.1.23 and 9.1.24."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.1,
+      "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+    }
+  ]
+}

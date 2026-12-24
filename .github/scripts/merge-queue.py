@@ -1080,7 +1080,12 @@ def record_sync_refusal(pr, base):
 
 
 def recover_blocked_candidate(pr, owner, base):
-    """Clear obsolete queue state only after fresh, exact current-base gates.
+    """Clear obsolete queue state only after fresh, exact-head gates.
+
+    A head on current main passes every current-base gate. A head behind main whose
+    failed CI has since passed (a re-run) only gets its place in the queue back: it is
+    synchronized and needs fresh CI like any other. While it kept the label, groups
+    passed it without counting a deferral, so it could wait for as long as groups formed.
 
     No publication sync or review refusal is overridden. Batch admission still
     independently verifies eligibility, source CI, trees and combined CI.
@@ -1092,12 +1097,18 @@ def recover_blocked_candidate(pr, owner, base):
     fresh = api("GET", f"/pulls/{number}")
     if (not candidates([fresh]) or "queue:blocked" not in labels(fresh) or not same_repo(fresh)
             or not owner_authored(fresh, owner) or fresh["mergeable"] is not True
-            or (fresh["head"]["sha"], fresh["head"]["ref"]) != (head, branch)
-            or api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0):
+            or (fresh["head"]["sha"], fresh["head"]["ref"]) != (head, branch)):
         return False
-    state, runs, _ = ci_approval_state(fresh, base, ci_runs(head))
+    behind = api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0
+    runs = ci_runs(head)
+    if behind:
+        state, ready = ci_state(runs, head, branch), required_check_on(head) is True
+    else:
+        state, runs, _ = ci_approval_state(fresh, base, runs)
+        ready = required_check_ready(fresh, base)
     run = latest_run(runs, head, branch)
-    if (state != "success" or not run or not required_check_ready(fresh, base)
+    if (state != "success" or not run or not ready
+            or (behind and durable_sync_refusal_exists(fresh, base))
             or MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT
             or durable_refusal_exists(fresh, base, run) or unresolved_threads(number)
             or not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews")))):
@@ -1111,7 +1122,8 @@ def recover_blocked_candidate(pr, owner, base):
             or main_sha() != base):
         return False
     clear_state(confirmed, True, {"queue:blocked"})
-    notice(f"#{number}: obsolete blocker cleared after verified current-base CI and review gates")
+    notice(f"#{number}: obsolete blocker cleared; its CI is green"
+           + (" and it waits to be synchronized with main" if behind else " on current main"))
     return True
 
 
