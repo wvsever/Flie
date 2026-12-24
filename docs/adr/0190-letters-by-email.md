@@ -38,3 +38,13 @@ An AI reading; no lawyer checked it. The Dutch and French texts need a native sp
 - **Making the letters on the server.** Rejected: their texts and rules live in the browser, and the office may change them.
 - **Not keeping the text.** Rejected: a retry must send the same letter, and a first reminder may have to be shown later.
 - **No company choice, only the provider.** Rejected: a company that set up mail for signed copies would find letters switched on without having chosen it.
+
+## Amendment: the reminder that a contract renews (25 December 2026)
+
+Accepted by the agent for [BC76](../belgian-construction/bc76.md) under the decision above. Migration `0266_contract_renewal_letters.sql`. A fifth letter: the reminder of [ADR 0132](0132-maintenance-contracts.md) that a maintenance contract renews by itself.
+
+- It needs the choice `maintenanceRegister` too. It is refused once the contract stopped, does not renew by itself, or the last day to object has passed.
+- When the provider took it, that day becomes the contract's day of reminder, in the same step, unless one was recorded: the first day counts.
+- The way to object stays a dotted place, so the office must fill it in before sending.
+- An address is proposed only from an earlier letter about the same contract, because the customer there is typed text. The letter goes with its contract.
+- The Economic Law Code, art. VI.91, § 1/1, asks for a durable medium. Flie takes an e-mail the customer can keep as one; an AI reading, no lawyer checked it.

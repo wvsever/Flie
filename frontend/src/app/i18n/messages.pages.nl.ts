@@ -12781,6 +12781,8 @@ export const pagesNl: PageMessages = {
   'letterMail.error.mail-not-configured': 'Deze installatie heeft geen e-maildienst.',
   'letterMail.error.site-archived': 'Deze werf is gearchiveerd.',
   'letterMail.error.not-waiting': 'Deze versie van de offerte wacht niet meer op een antwoord.',
+  'letterMail.error.not-renewing':
+    'Dit contract verlengt niet meer vanzelf, of de laatste dag om zich te verzetten is voorbij.',
   'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen herinnering.',
   'letterMail.error.nothing-open': 'Op deze factuur staat niets meer open.',
   'letterMail.error.too-many-records': 'Op deze factuur is geen plaats meer voor een notitie.',
@@ -12818,7 +12820,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur en de vraag over een offerte. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, herinneringen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, herinneringen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',

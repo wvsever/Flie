@@ -14018,7 +14018,8 @@ paths:
       description: >-
         While the company choice letterMails is off, enabled is false and the list is empty. from is null while the
         installation has no mail provider. suggested is the last address used for the same project, or that of its only
-        customer; null when neither is certain, and always for a street-invitation or an after-sales letter.
+        customer; null when neither is certain, and always for a street-invitation or an after-sales letter. For a
+        contract-renewal it is the last address used for that contract.
       parameters:
         - name: kind
           in: query
@@ -14027,7 +14028,7 @@ paths:
         - name: subjectId
           in: query
           required: true
-          description: The site, after-sales file, invoice or quotation version, by kind.
+          description: The site, after-sales file, invoice, quotation version or maintenance contract, by kind.
           schema: { type: string, format: uuid }
       responses:
         '200':
@@ -14052,7 +14053,8 @@ paths:
       summary: E-mail one letter to one address (administrators).
       description: >-
         The browser chooses the id; a repeat returns the recorded outcome and sends nothing. A payment-reminder that was
-        sent is recorded on its invoice. 409 switched-off, mail-not-configured, demo-disabled, site-archived,
+        sent is recorded on its invoice; a sent contract-renewal is the contract's day of reminder when it had none. 409
+        not-renewing when the contract does not renew by itself or the last day to object has passed. 409 switched-off, mail-not-configured, demo-disabled, site-archived,
         not-waiting, disputed, nothing-open, too-many-records, too-many-mails above 50 in 24 hours, other-day when
         writtenOn is not the company's day today, mutation-reused. 422 open-places for a text with dotted places.
       requestBody:
@@ -21272,7 +21274,7 @@ components:
             recordedAt: { type: string, format: date-time }
     LetterKind:
       type: string
-      enum: [street-invitation, after-sales, payment-reminder, quotation-question]
+      enum: [street-invitation, after-sales, payment-reminder, quotation-question, contract-renewal]
     LetterMail:
       type: object
       required:

@@ -12566,6 +12566,8 @@ export const pagesEn = {
   'letterMail.error.mail-not-configured': 'This installation has no e-mail service.',
   'letterMail.error.site-archived': 'This site is archived.',
   'letterMail.error.not-waiting': 'This version of the quotation no longer waits for an answer.',
+  'letterMail.error.not-renewing':
+    'This contract no longer renews by itself, or the last day to object has passed.',
   'letterMail.error.disputed': 'The customer disputes this invoice, so no reminder goes out.',
   'letterMail.error.nothing-open': 'Nothing is open on this invoice.',
   'letterMail.error.too-many-records': 'This invoice has no room for another entry.',
@@ -12603,7 +12605,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice and the question about a quotation. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',
