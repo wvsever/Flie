@@ -10975,6 +10975,409 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /flexi-jobs:
+    get:
+      operationId: listFlexiJobs
+      summary: Flexi-jobs with the company itself (administrators, BC89, ADR 0154).
+      description: >-
+        While the company choice flexiJobs is off, enabled is false and the lists are empty. The records are stored
+        encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records, engagements]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/FlexiJob' }
+                  engagements:
+                    type: array
+                    items: { $ref: '#/components/schemas/ContractEngagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addFlexiJob
+      summary: Record one (administrators).
+      description: >-
+        One per engagement with the company itself, otherwise 409 already-there or 422 other-employer. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice flexiJobs is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/FlexiJobFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiJob' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiJob' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /flexi-jobs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateFlexiJob
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/FlexiJobFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiJob' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeFlexiJob
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /flexi-jobs/day:
+    get:
+      operationId: readFlexiDay
+      summary: Who is planned as a flexi-job worker today or tomorrow (administrators).
+      description: >-
+        The draft plan of that day with what is recorded and the starts recorded, for the notes of the ready-to-start
+        check. The browser works out the notes.
+      parameters:
+        - name: date
+          in: query
+          required: false
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: What was found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiDay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /flexi-jobs/{id}/records:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readFlexiRecords
+      summary: Start and stop of each approved session of one flexi-job (administrators).
+      description: >-
+        At most 92 days. Sessions of a week that is not approved are only counted.
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: What was found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiRecords' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /student-contracts:
+    get:
+      operationId: listStudentContracts
+      summary: Student contracts with the company itself (administrators, BC90, ADR 0155).
+      description: >-
+        While the company choice studentContracts is off, enabled is false and the lists are empty. The records are
+        stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records, engagements]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/StudentContract' }
+                  engagements:
+                    type: array
+                    items: { $ref: '#/components/schemas/ContractEngagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addStudentContract
+      summary: Record one (administrators).
+      description: >-
+        One per engagement with the company itself, otherwise 409 already-there or 422 other-employer. A birth date,
+        school and certificate have no field. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice studentContracts is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/StudentContractFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentContract' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentContract' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /student-contracts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateStudentContract
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/StudentContractFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentContract' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeStudentContract
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /student-contracts/plan:
+    get:
+      operationId: readStudentPlan
+      summary: What the notes beside the plan need about students (administrators).
+      description: >-
+        At most 62 days. The days of economic unemployment run up to the week after the range, for the whole company.
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: What was found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentPlan' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /student-contracts/{id}/hours:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readStudentHours
+      summary: One student contract, with declared, approved and planned hours per quarter of a year (administrators).
+      description: >-
+        Work across the end of a quarter counts in each quarter for its own part. The year is this year when left out.
+      parameters:
+        - name: year
+          in: query
+          required: false
+          schema: { type: integer }
+      responses:
+        '200':
+          description: What was found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentHours' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /worker-requests:
+    get:
+      operationId: listWorkerRequests
+      summary: Written requests of workers that need an answer (administrators, BC91, ADR 0156).
+      description: >-
+        Each reading is audited. While the company choice workerRequests is off, enabled is false and the list is
+        empty. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkerRequest' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkerRequest
+      summary: Record one (administrators).
+      description: >-
+        The motive, the reason of a dismissal and the letter have no field. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice workerRequests is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkerRequestFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkerRequest' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkerRequest' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /worker-requests/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkerRequest
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkerRequestFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkerRequest' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkerRequest
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worker-requests/due:
+    get:
+      operationId: listDueWorkerRequests
+      summary: Requests still to answer, without the worker (administrators), for the Overview.
+      responses:
+        '200':
+          description: Empty while the company choice workerRequests is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [requests]
+                properties:
+                  requests:
+                    type: array
+                    items:
+                      type: object
+                      required: [kind, madeOn, size, adviserConfirmed]
+                      properties:
+                        kind:
+                          { type: string, enum: [time-credit, predictable-work, dismissal-reasons] }
+                        madeOn: { type: string, format: date }
+                        size: { type: [string, 'null'], enum: [up-to-10, 11-to-19, 20-plus, null] }
+                        adviserConfirmed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /customer-payments:
     get:
       operationId: listCustomerPayments
@@ -12593,6 +12996,9 @@ paths:
                 leaveBalance: { type: boolean }
                 trainingRecords: { type: boolean }
                 apprentices: { type: boolean }
+                flexiJobs: { type: boolean }
+                studentContracts: { type: boolean }
+                workerRequests: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -14057,6 +14463,11 @@ paths:
                         worksiteId: { type: string, format: uuid }
                         worksiteLabel: { type: string }
                         doubt: { type: boolean }
+                  flexiJobs:
+                    type: boolean
+                    description: >-
+                      Administrators only, and only while the company's choice flexiJobs is on: GET
+                      /flexi-jobs/day has the notes for the day (ADR 0154).
                   chainChecks:
                     type: array
                     description: >-
@@ -16618,6 +17029,204 @@ components:
           properties:
             id: { type: string, format: uuid }
             version: { type: integer, minimum: 1 }
+    ContractEngagement:
+      type: object
+      required: [id, workerId, startsOn, endsOn, firstDay]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        startsOn: { type: string, format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        firstDay:
+          type: [string, 'null']
+          format: date
+          description: The first day planned or worked in it.
+    FlexiJobFields:
+      type: object
+      required: [workerId, engagementId]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        agreementSignedOn: { type: [string, 'null'], format: date, description: Not after today. }
+        checkedQuarters:
+          type: array
+          maxItems: 40
+          description: Quarters the conditions were checked for with the payroll office.
+          items: { type: string, pattern: '^20[0-9]{2}-Q[1-4]$' }
+        pensioner: { type: string, enum: ['yes', 'no', unknown] }
+    FlexiJob:
+      allOf:
+        - $ref: '#/components/schemas/FlexiJobFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    FlexiDay:
+      type: object
+      required: [enabled, date, timeZone, workers]
+      properties:
+        enabled: { type: boolean }
+        date: { type: string, format: date }
+        timeZone: { type: string }
+        workers:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                workerId,
+                workerName,
+                firstDay,
+                agreementSignedOn,
+                checkedQuarters,
+                pensioner,
+                basicSafety,
+                shifts,
+                starts,
+              ]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              firstDay: { type: [string, 'null'], format: date }
+              agreementSignedOn: { type: [string, 'null'], format: date }
+              checkedQuarters:
+                { type: array, items: { type: string, pattern: '^20[0-9]{2}-Q[1-4]$' } }
+              pensioner: { type: string, enum: ['yes', 'no', unknown] }
+              basicSafety:
+                { type: boolean, description: A basic safety training valid that day is recorded. }
+              shifts:
+                type: array
+                items:
+                  type: object
+                  required: [worksiteId, worksiteLabel, startsAt, endsAt, construction]
+                  properties:
+                    worksiteId: { type: string, format: uuid }
+                    worksiteLabel: { type: string }
+                    startsAt: { type: string }
+                    endsAt: { type: string }
+                    construction: { type: string, enum: ['yes', 'no', unknown] }
+              starts: { type: array, items: { type: string, format: date-time } }
+    FlexiRecords:
+      type: object
+      required: [workerId, sessions, notApproved]
+      properties:
+        workerId: { type: string, format: uuid }
+        sessions:
+          type: array
+          items:
+            type: object
+            required: [date, startedAt, endedAt, breakMs, corrected]
+            properties:
+              date: { type: string, format: date }
+              startedAt: { type: string, format: date-time }
+              endedAt: { type: [string, 'null'], format: date-time }
+              breakMs: { type: integer, minimum: 0 }
+              corrected: { type: boolean, description: The start or end was added by a reviewer. }
+        notApproved: { type: integer, minimum: 0 }
+    StudentContractFields:
+      type: object
+      required: [workerId, engagementId]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        contractSignedOn: { type: [string, 'null'], format: date, description: Not after today. }
+        declared:
+          type: array
+          maxItems: 40
+          items:
+            type: object
+            required: [quarter, hours]
+            properties:
+              quarter: { type: string, pattern: '^20[0-9]{2}-Q[1-4]$' }
+              hours: { type: integer, minimum: 1, maximum: 650 }
+        chairLetterOn: { type: [string, 'null'], format: date, description: Not after today. }
+        riskTalkOn: { type: [string, 'null'], format: date, description: Not after today. }
+    StudentContract:
+      allOf:
+        - $ref: '#/components/schemas/StudentContractFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    StudentHours:
+      type: object
+      required: [year, quarters]
+      properties:
+        year: { type: integer }
+        quarters:
+          type: array
+          maxItems: 4
+          items:
+            type: object
+            required: [quarter, hours, approvedMinutes, plannedMinutes]
+            properties:
+              quarter: { type: string, pattern: '^20[0-9]{2}-Q[1-4]$' }
+              hours: { type: integer }
+              approvedMinutes: { type: integer, minimum: 0 }
+              plannedMinutes: { type: integer, minimum: 0 }
+    StudentPlan:
+      type: object
+      required: [enabled, students, basicSafety, unemploymentDays]
+      properties:
+        enabled: { type: boolean }
+        students:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                workerId,
+                engagementId,
+                contractSignedOn,
+                chairLetterOn,
+                riskTalkOn,
+                startsOn,
+                endsOn,
+                firstDay,
+              ]
+            properties:
+              workerId: { type: string, format: uuid }
+              engagementId: { type: string, format: uuid }
+              contractSignedOn: { type: [string, 'null'], format: date }
+              chairLetterOn: { type: [string, 'null'], format: date }
+              riskTalkOn: { type: [string, 'null'], format: date }
+              startsOn: { type: string, format: date }
+              endsOn: { type: [string, 'null'], format: date }
+              firstDay: { type: [string, 'null'], format: date }
+        basicSafety:
+          type: array
+          items:
+            type: object
+            required: [workerId, obtainedOn, validUntil]
+            properties:
+              workerId: { type: string, format: uuid }
+              obtainedOn: { type: string, format: date }
+              validUntil: { type: [string, 'null'], format: date }
+        unemploymentDays: { type: array, items: { type: string, format: date } }
+    WorkerRequestFields:
+      type: object
+      required: [workerId, kind, madeOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        kind: { type: string, enum: [time-credit, predictable-work, dismissal-reasons] }
+        madeOn:
+          type: string
+          format: date
+          description: The day the letter arrived or, for the reasons of a dismissal, was posted.
+        size: { type: [string, 'null'], enum: [up-to-10, 11-to-19, 20-plus, null] }
+        answeredOn: { type: [string, 'null'], format: date }
+        alreadyGiven: { type: boolean, description: Only for the reasons of a dismissal. }
+        adviserConfirmed: { type: boolean, description: Only for the reasons of a dismissal. }
+    WorkerRequest:
+      allOf:
+        - $ref: '#/components/schemas/WorkerRequestFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     VehicleLetterFields:
       type: object
       description: The offence, speed, place, amount and payment have no field.
@@ -18244,6 +18853,9 @@ components:
           leaveBalance,
           trainingRecords,
           apprentices,
+          flexiJobs,
+          studentContracts,
+          workerRequests,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -18439,6 +19051,15 @@ components:
         apprentices:
           type: boolean
           description: Whether apprentices and young workers are recorded (BC75); off by default.
+        flexiJobs:
+          type: boolean
+          description: Whether flexi-jobs are recorded, encrypted (BC89, ADR 0154); off by default.
+        studentContracts:
+          type: boolean
+          description: Whether students' contracts and declared hours are recorded, encrypted (BC90, ADR 0155); off by default.
+        workerRequests:
+          type: boolean
+          description: Whether workers' written requests are recorded, encrypted (BC91, ADR 0156); off by default.
         weatherListActivity:
           type: [string, 'null']
           enum: ['yes', 'no', null]
@@ -18645,6 +19266,9 @@ components:
               leaveBalance,
               trainingRecords,
               apprentices,
+              flexiJobs,
+              studentContracts,
+              workerRequests,
               weatherList,
               limosaSeen,
               chainCheck,
@@ -18721,6 +19345,9 @@ components:
             leaveBalance: { $ref: '#/components/schemas/CompanyChoiceChange' }
             trainingRecords: { $ref: '#/components/schemas/CompanyChoiceChange' }
             apprentices: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            flexiJobs: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            studentContracts: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workerRequests: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:

@@ -346,6 +346,8 @@ export interface ReadyCheckAnswer {
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   readonly asbestos?: readonly ReadyAsbestos[];
+  /** Administrators only, while the company keeps flexi-jobs (BC89, ADR 0154). */
+  readonly flexiJobs?: true;
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Administrators only: the coming starts, for the countdown of notices (BC11, ADR 0032). */

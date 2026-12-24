@@ -53,7 +53,15 @@ import * as officialIds from '../application/official-identifiers';
 import type { OfficialContextSource } from '../application/official-attendance-ports';
 import { D1OfficialContexts, D1OfficialIdStore } from './adapters/d1-official-id-store';
 import { OfficialIdCipher } from './adapters/official-id-cipher';
-import { RECORD_UNREADABLE, UnreadableRecord } from '../application/sealed-records';
+import { MissingRecordKey, UnreadableRecord } from '../application/sealed-records';
+import * as workerContracts from '../application/worker-contracts';
+import { contractEngagementStore } from './adapters/d1-contract-engagement-store';
+import {
+  flexiJobStore,
+  studentContractStore,
+  workerRequestStore,
+} from './adapters/d1-sealed-record-store';
+import { recordSealer } from './adapters/record-cipher';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
@@ -241,6 +249,7 @@ import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
 import type { Apprentice } from '../domain/apprentices';
 import type { SickPayClaim } from '../domain/sick-pay-claims';
+import type { WorkerRequest } from '../domain/worker-requests';
 import type { Training } from '../domain/trainings';
 import * as energyEvidence from '../application/energy-evidence';
 import { D1EnergyEvidenceStore } from './adapters/d1-energy-evidence-store';
@@ -1074,7 +1083,7 @@ const SITE_HANDLERS = {
   'privacy.export': async (c) => {
     const result = await exportPersonalData(
       {
-        privacy: new D1PrivacyStore(c.env.DB),
+        privacy: new D1PrivacyStore(c.env.DB, undefined, () => recordSealer(c.env)),
         clock: c.deps.clock,
         includeComplianceEvidence: async () =>
           (await new D1CompliancePolicyStore(c.env.DB).getPolicy())?.exportIncludesEvidence ??
@@ -2399,6 +2408,98 @@ const OFFICE_RECORD_HANDLERS = {
   'apprentice.update': registerUpdate(officeRecords.APPRENTICE_REGISTER, apprenticeDeps),
   'apprentice.remove': siteRead(
     (c) => officeRecords.removeOfficeRecord(apprenticeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+const flexiJobDeps = (
+  c: Context,
+): workerContracts.FlexiDayDeps & workerContracts.FlexiRecordDeps => ({
+  ...c.sites,
+  records: flexiJobStore(c.env.DB, () => recordSealer(c.env)),
+  contracts: contractEngagementStore(c.env.DB),
+});
+const studentContractDeps = (
+  c: Context,
+): workerContracts.StudentHoursDeps & workerContracts.StudentPlanDeps => ({
+  ...c.sites,
+  records: studentContractStore(c.env.DB, () => recordSealer(c.env)),
+  contracts: contractEngagementStore(c.env.DB),
+  notices: new D1EconomicNoticeStore(c.env.DB),
+});
+const workerRequestDeps = (c: Context): officeRecords.OfficeRecordDeps<WorkerRequest> => ({
+  ...c.sites,
+  records: workerRequestStore(c.env.DB, () => recordSealer(c.env)),
+});
+const period = (c: Context): { readonly from: string | null; readonly to: string | null } => ({
+  from: c.url.searchParams.get('from'),
+  to: c.url.searchParams.get('to'),
+});
+
+/** The encrypted registers about workers (ADRs 0153 to 0156). Without a key they answer 503. */
+const SEALED_RECORD_HANDLERS = {
+  'flexiJobs.list': siteRead(
+    (c) => workerContracts.listContracts('flexiJobs', flexiJobDeps(c), c.actor),
+    (value) => value,
+  ),
+  'flexiJobs.day': siteRead(
+    (c) => workerContracts.readFlexiDay(flexiJobDeps(c), c.actor, c.url.searchParams.get('date')),
+    (value) => value,
+  ),
+  'flexiJobs.add': registerAdd(officeRecords.FLEXI_JOB_REGISTER, flexiJobDeps),
+  'flexiJob.update': registerUpdate(officeRecords.FLEXI_JOB_REGISTER, flexiJobDeps),
+  'flexiJob.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(flexiJobDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'flexiJob.records': siteRead(
+    (c) => workerContracts.readFlexiRecords(flexiJobDeps(c), c.actor, id(c), period(c)),
+    (value) => value,
+  ),
+  'studentContracts.list': siteRead(
+    (c) => workerContracts.listContracts('studentContracts', studentContractDeps(c), c.actor),
+    (value) => value,
+  ),
+  'studentContracts.plan': siteRead(
+    (c) => workerContracts.readStudentPlan(studentContractDeps(c), c.actor, period(c)),
+    (value) => value,
+  ),
+  'studentContracts.add': registerAdd(officeRecords.STUDENT_CONTRACT_REGISTER, studentContractDeps),
+  'studentContract.update': registerUpdate(
+    officeRecords.STUDENT_CONTRACT_REGISTER,
+    studentContractDeps,
+  ),
+  'studentContract.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(studentContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'studentContract.hours': siteRead(
+    (c) =>
+      workerContracts.readStudentHours(
+        studentContractDeps(c),
+        c.actor,
+        id(c),
+        c.url.searchParams.get('year'),
+      ),
+    (value) => value,
+  ),
+  'workerRequests.list': siteRead(
+    (c) =>
+      officeRecords.listOfficeRecords(
+        officeRecords.WORKER_REQUEST_REGISTER,
+        workerRequestDeps(c),
+        c.actor,
+      ),
+    (value) => value,
+  ),
+  'workerRequests.due': siteRead(
+    (c) => workerContracts.dueRequests(workerRequestDeps(c), c.actor),
+    (requests) => ({ requests }),
+  ),
+  'workerRequests.add': registerAdd(officeRecords.WORKER_REQUEST_REGISTER, workerRequestDeps),
+  'workerRequest.update': registerUpdate(officeRecords.WORKER_REQUEST_REGISTER, workerRequestDeps),
+  'workerRequest.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(workerRequestDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -4940,6 +5041,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...OFFICE_MONEY_HANDLERS,
   ...OFFICE_HANDLERS,
   ...OFFICE_RECORD_HANDLERS,
+  ...SEALED_RECORD_HANDLERS,
   ...CONDITION_HANDLERS,
   ...HANDED_OVER_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
@@ -5248,13 +5350,13 @@ export default {
       }
     } catch (error: unknown) {
       logError(requestId, 'unhandled API error', error);
-      // Sealed with another key, or altered (ADR 0153): a person must look at the key.
-      if (error instanceof UnreadableRecord)
+      // Sealed records without a key, with another one, or altered (ADR 0153).
+      if (error instanceof UnreadableRecord || error instanceof MissingRecordKey)
         return problemResponse(
           {
             status: 503,
             title: 'Service Unavailable',
-            extensions: { reason: RECORD_UNREADABLE },
+            extensions: { reason: error.message },
           },
           requestId,
         );

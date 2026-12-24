@@ -9731,4 +9731,216 @@ export const pagesEn = {
   'choices.apprentices.law':
     'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Flie only warns and blocks nothing.',
   'choices.apprentices.link': 'Open the apprentices and young workers',
+  'officeRecords.error.other-employer':
+    'This engagement is with another company. Only your own company’s engagements can be used.',
+  'officeRecords.error.unknown': 'This worker or engagement no longer exists. Choose again.',
+  'officeRecords.error.hours': 'Type whole hours per quarter, from 1 to 650.',
+  'officeRecords.error.before-request': 'The answer is before the day of the request.',
+  'officeRecords.error.personal-data-key-missing':
+    'This installation has no key to encrypt this yet. Ask whoever installed Flie to set it up. Nothing was saved.',
+  'officeRecords.error.personal-data-unreadable':
+    'Flie cannot decrypt this list: the installation’s key is not the one it was saved with. Ask whoever installed Flie.',
+  'workerContracts.engagement': 'Worker and period',
+  'workerContracts.ownOnly':
+    'Only people who work for your own company. Record the engagement with the worker first.',
+  'workerContracts.choose': 'Choose a worker and period',
+  'workerContracts.since': '{name}, from {from}',
+  'workerContracts.period': '{name}, {from} to {to}',
+  'workerContracts.quarter': 'Quarter {number} of {year}',
+  'flexiJobs.title': 'Flexi-job workers',
+  'flexiJobs.intro':
+    'Record which papers are ready. The ready-to-start check then says what is missing and who has no start yet.',
+  'flexiJobs.add': 'Add a flexi-job',
+  'flexiJobs.change': 'Change the details',
+  'flexiJobs.signedOn': 'Framework agreement signed on',
+  'flexiJobs.quarters': 'Conditions checked with the payroll office for',
+  'flexiJobs.pensioner': 'Is this person a pensioner?',
+  'flexiJobs.pensioner.yes': 'Yes',
+  'flexiJobs.pensioner.no': 'No',
+  'flexiJobs.pensioner.unknown': 'Not known',
+  'flexiJobs.pensionerIs': 'Pensioner: {answer}',
+  'flexiJobs.list': 'Who is on the list',
+  'flexiJobs.empty': 'Nobody is on the list yet.',
+  'flexiJobs.signed': 'Framework agreement of {date}',
+  'flexiJobs.notSigned': 'No framework agreement recorded',
+  'flexiJobs.checked': 'Conditions checked: {quarters}',
+  'flexiJobs.note.agreement-missing':
+    'No framework agreement recorded. It has to exist before the first work.',
+  'flexiJobs.note.agreement-late':
+    'The framework agreement is dated after the first shift. Ask your payroll office what this means.',
+  'flexiJobs.note.quarter-unchecked':
+    'The conditions are not ticked as checked for this quarter. Ask your payroll office.',
+  'flexiJobs.note.sector-site':
+    'Planned on a site. The sector agreement keeps site work for pensioners with basic safety training. Ask your adviser.',
+  'flexiJobs.note.sector-ended':
+    'Planned on a site. The sector agreement on flexi-jobs that Flie knows ended on 30 June 2027. Ask your adviser what applies now.',
+  'flexiJobs.note.no-start': 'Planned flexi-job worker, no start recorded.',
+  'flexiJobs.dayFailed': 'The notes about flexi-job workers could not be read.',
+  'flexiJobs.open': 'Open the flexi-job workers',
+  'flexiJobs.times': 'Start and stop times for the payroll office',
+  'flexiJobs.timesIntro':
+    'Only weeks whose hours are approved. Print the sheet and hand it over yourself.',
+  'flexiJobs.from': 'From',
+  'flexiJobs.to': 'To',
+  'flexiJobs.toHint': 'At most 92 days.',
+  'flexiJobs.tooLong': 'Choose a period of 1 to 92 days.',
+  'flexiJobs.show': 'Show the times',
+  'flexiJobs.notApproved': 'Left out because the week is not approved: {count}.',
+  'flexiJobs.sheet': 'Start and stop times, flexi-job',
+  'flexiJobs.period': '{from} to {to}',
+  'flexiJobs.day': 'Day',
+  'flexiJobs.start': 'Start',
+  'flexiJobs.stop': 'Stop',
+  'flexiJobs.break': 'Break',
+  'flexiJobs.minutes': '{count} min',
+  'flexiJobs.noTimes': 'No approved times in this period.',
+  'flexiJobs.corrected': '* Added or corrected afterwards by the office.',
+  'flexiJobs.sheetNote':
+    'Taken from the hours recorded in Flie. This is no proof that the time system meets the flexi-job Act.',
+  'flexiJobs.know': 'Good to know',
+  'flexiJobs.sector':
+    'The construction sector agreed that building work on a site is not for flexi-jobs, except for pensioners with basic safety training. It runs until 30 June 2027. Flie found no decree that makes it binding on every company.',
+  'flexiJobs.ended':
+    'The sector agreement on flexi-jobs that Flie knows ended on 30 June 2027. Ask your adviser what applies now.',
+  'flexiJobs.know.record':
+    'The Act asks for a system that records the exact start and end of each flexi-job worker. Without it, full-time work is presumed. Ask your payroll office whether Flie’s time record is enough.',
+  'flexiJobs.know.person':
+    'You still make the contract, file Dimona, set the wage and check the other job yourself.',
+  'flexiJobs.source':
+    'Act of 16 November 2015, arts. 6, 12, 24 and 25; Act of 28 June 2026, art. 5; PC 124 agreement of 15 October 2026 (202768/CO/124). Not checked by a specialist.',
+  'studentWork.title': 'Student contracts',
+  'studentWork.intro':
+    'See whether the contract was on time, how many declared hours are used, and what a Saturday asks for.',
+  'studentWork.year': 'Year',
+  'studentWork.add': 'Add a student',
+  'studentWork.change': 'Change the details',
+  'studentWork.signedOn': 'Contract signed on',
+  'studentWork.declared': 'Hours declared in Dimona for {year}',
+  'studentWork.quarterHours': 'Quarter {number}',
+  'studentWork.letterOn': 'Letter sent to the chair of the joint committee on',
+  'studentWork.riskOn': 'Risk talk signed by the student on',
+  'studentWork.saturdayOnly': 'Only needed when the student works on a Saturday.',
+  'studentWork.list': 'Students',
+  'studentWork.empty': 'There are no students on the list yet.',
+  'studentWork.signed': 'Contract signed on {date}',
+  'studentWork.notSigned': 'No contract recorded',
+  'studentWork.note.contract-missing':
+    'No contract recorded. It has to be signed before the student starts.',
+  'studentWork.note.contract-late':
+    'The contract was signed after the first day. Ask your payroll office what this means.',
+  'studentWork.noHours': 'No declared hours for {year}.',
+  'studentWork.lineDeclared': 'Quarter {number}: declared {declared}',
+  'studentWork.line':
+    'Quarter {number}: declared {declared}, approved {approved}, planned {planned}',
+  'studentWork.lineOver':
+    'Quarter {number}: declared {declared}, approved {approved}, planned {planned}: {over} over',
+  'studentWork.counted':
+    'In hours. Approved is without breaks. Planned is every shift whose week is not approved yet, breaks included, so the real figure is often a little lower.',
+  'studentWork.know': 'Good to know',
+  'studentWork.know.year':
+    'This counts your company’s hours only. The student’s own certificate shows how many of the 650 hours a year are left.',
+  'studentWork.know.saturday':
+    'On Saturdays the sector asks for a letter to the chair of the joint committee and a signed risk talk before the first work. No Saturday work when there is economic unemployment in that week or the next.',
+  'studentWork.know.person':
+    'You still make the contract, file Dimona, send the letter and check the certificate yourself. Do not type a birth date or a school anywhere.',
+  'studentWork.source':
+    'Act of 3 July 1978, art. 123; royal decree of 28 November 1969, art. 17bis; PC 124 agreement of 11 September 2014, arts. 4, 6 and 7. Not checked by a specialist.',
+  'studentWork.planNote': 'This is a help. You can still publish the plan.',
+  'studentWork.plan.contract-missing': '{name}: no student contract recorded, planned on {dates}.',
+  'studentWork.plan.contract-late':
+    '{name}: the student contract was signed after the first day; planned on {dates}.',
+  'studentWork.plan.saturday-letter':
+    '{name}, Saturday {dates}: no letter to the chair of the joint committee recorded.',
+  'studentWork.plan.saturday-risk-talk': '{name}, Saturday {dates}: no signed risk talk recorded.',
+  'studentWork.plan.saturday-safety':
+    '{name}, Saturday {dates}: no valid basic safety training seen.',
+  'studentWork.plan.saturday-unemployment':
+    '{name}, Saturday {dates}: economic unemployment is recorded in that week or the next. The sector allows no student on that Saturday.',
+  'workerRequests.title': 'Written requests of workers',
+  'workerRequests.intro':
+    'A letter about time credit, more predictable work or the reasons of a dismissal needs an answer by a certain day. This list shows which day.',
+  'workerRequests.add': 'Add a request',
+  'workerRequests.change': 'Change the request',
+  'workerRequests.kind': 'What is asked',
+  'workerRequests.kind.time-credit': 'Time credit',
+  'workerRequests.kind.predictable-work': 'More predictable work',
+  'workerRequests.kind.dismissal-reasons': 'Reasons of a dismissal',
+  'workerRequests.receivedOn': 'Received on',
+  'workerRequests.postedOn': 'Registered letter posted on',
+  'workerRequests.size': 'How many workers does your company have?',
+  'workerRequests.sizeHint': 'The day depends on it. If you do not know, both days show.',
+  'workerRequests.size.unknown': 'Not known',
+  'workerRequests.size.up-to-10': '10 or fewer',
+  'workerRequests.size.11-to-19': '11 to 19',
+  'workerRequests.size.20-plus': '20 or more',
+  'workerRequests.adviser': 'Our adviser confirmed that this rule applies to this worker',
+  'workerRequests.given': 'We already gave the reasons in writing',
+  'workerRequests.answeredOn': 'Answered on',
+  'workerRequests.list': 'Requests',
+  'workerRequests.empty': 'There are no requests on the list.',
+  'workerRequests.whatReceived': '{kind}, received on {date}',
+  'workerRequests.whatPosted': '{kind}, posted on {date}',
+  'workerRequests.answered': 'Answered on {date}',
+  'workerRequests.givenLine': 'Closed: reasons already given in writing',
+  'workerRequests.answerBy': 'Answer by {date}.',
+  'workerRequests.postponeBy': 'Postpone in writing by {date}.',
+  'workerRequests.past': 'This day has passed. Ask your adviser what to do.',
+  'workerRequests.rule.credit-answer':
+    'With 10 workers or fewer you have to agree or refuse: the last day of the month after the request.',
+  'workerRequests.rule.credit-answer-small':
+    'If you have 10 workers or fewer: the last day of the month after the request.',
+  'workerRequests.rule.credit-postpone':
+    'Only if you want to postpone the time credit: within a month after the request.',
+  'workerRequests.rule.predictable':
+    'With reasons, counted from the day you received it: one month, or two with fewer than 20 workers.',
+  'workerRequests.rule.predictable-large':
+    'If you have 20 workers or more: one month after you received it.',
+  'workerRequests.rule.predictable-small':
+    'If you have fewer than 20 workers: two months after you received it.',
+  'workerRequests.rule.dismissal':
+    'By registered letter: two months from the third working day after posting. Flie counts Monday to Saturday without public holidays.',
+  'workerRequests.askAdviser':
+    'Ask your adviser now whether the answer day of agreement no. 109 applies. Tick it here once confirmed; then Flie shows the day.',
+  'workerRequests.know': 'Good to know',
+  'workerRequests.know.motive':
+    'Do not type why somebody asks or why somebody was dismissed. Flie has no place for it, nor for a scan.',
+  'workerRequests.know.credit':
+    'Flie shows no number of months of time credit: the sector agreement on it ends on 31 December 2026 and no later one was found.',
+  'workerRequests.know.dismissal': 'No answer in time about a dismissal can cost two weeks’ wages.',
+  'workerRequests.know.other':
+    'Parental, palliative and other care leave have rules of their own that Flie does not know. Ask your payroll office.',
+  'workerRequests.source':
+    'National agreement no. 103, arts. 11 and 14 (an older coordinated text); Act of 7 October 2022, art. 23; national agreement no. 109, arts. 5 to 7. Not checked by a specialist.',
+  'workerRequests.reminder':
+    'Written requests of workers still to answer: {count}. The first day is {date}.',
+  'workerRequests.reminderNoDate':
+    'Written requests of workers still to answer: {count}. Ask your adviser by which day.',
+  'workerRequests.open': 'Open the requests',
+  'choices.flexiJobs.title': 'Flexi-job workers',
+  'choices.flexiJobs.question':
+    'Do you want to keep the papers of flexi-job workers in Flie and see who has no start yet?',
+  'choices.flexiJobs.on': 'Yes, per flexi-job',
+  'choices.flexiJobs.what':
+    'The day of the framework agreement, the quarters checked and whether somebody is a pensioner. Stored encrypted. Only administrators see it.',
+  'choices.flexiJobs.law':
+    'A framework agreement comes before the first work, and each start and end is recorded (Act of 16 November 2015, arts. 6 and 24). Flie only warns and blocks nothing.',
+  'choices.flexiJobs.link': 'Open the flexi-job workers',
+  'choices.studentContracts.title': 'Student contracts',
+  'choices.studentContracts.question':
+    'Do you want to compare the declared hours of students with the hours worked and planned?',
+  'choices.studentContracts.on': 'Yes, per student',
+  'choices.studentContracts.what':
+    'The day of the contract, the declared hours per quarter, and the days of the letter and the risk talk. Stored encrypted. No birth date, school or certificate.',
+  'choices.studentContracts.law':
+    'The contract is signed before the student starts (Act of 3 July 1978, art. 123). The sector has its own rules for Saturdays. Flie only warns and blocks nothing.',
+  'choices.studentContracts.link': 'Open the student contracts',
+  'choices.workerRequests.title': 'Written requests of workers',
+  'choices.workerRequests.question':
+    'Do you want Flie to show by which day a worker’s letter needs an answer?',
+  'choices.workerRequests.on': 'Yes, one line per letter',
+  'choices.workerRequests.what':
+    'Who asked, which of three kinds, the day, and when you answered. Stored encrypted. No motive, reason or scan. Only administrators see it and each reading is recorded.',
+  'choices.workerRequests.law':
+    'Time credit, more predictable work and the reasons of a dismissal each have their own answer day (national agreements nos. 103 and 109; Act of 7 October 2022).',
+  'choices.workerRequests.link': 'Open the written requests',
 } as const;

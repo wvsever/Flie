@@ -257,6 +257,8 @@ export interface ReadyCheckAnswer {
   readonly asbestos?: readonly ReadyAsbestos[];
   /** Administrators only, and only while the company switched the check on (ADR 0045). */
   readonly chainChecks?: readonly ReadyChainCheck[];
+  /** Administrators only, while the company keeps flexi-jobs: read `/flexi-jobs/day` too (BC89). */
+  readonly flexiJobs?: true;
   /**
    * Marked orders near a transport pipeline from that day on, up to PIPELINE_LOOKAHEAD_DAYS ahead
    * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
@@ -643,6 +645,7 @@ export async function readyCheckInputs(
         }
       : {}),
     ...(chainChecks === null ? {} : { chainChecks }),
+    ...(admin && choices.flexiJobs ? { flexiJobs: true as const } : {}),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
     fireWorks: fireWorks.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({

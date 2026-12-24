@@ -293,6 +293,15 @@ export interface CompanyChoiceValues {
   readonly trainingRecords: boolean;
   /** Whether apprentices and young workers are recorded for notes beside the plan (BC75). */
   readonly apprentices: boolean;
+  /**
+   * Whether administrators record, encrypted (ADR 0153), flexi-jobs with the framework agreement
+   * and pensioner status (BC89). Off by default, like the two after it.
+   */
+  readonly flexiJobs: boolean;
+  /** Whether students' contracts and declared hours are recorded, encrypted (BC90). */
+  readonly studentContracts: boolean;
+  /** Whether workers' written requests with an answer day are recorded, encrypted (BC91). */
+  readonly workerRequests: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -392,7 +401,10 @@ export type ChoiceCard =
   | 'sickPayList'
   | 'leaveBalance'
   | 'trainingRecords'
-  | 'apprentices';
+  | 'apprentices'
+  | 'flexiJobs'
+  | 'studentContracts'
+  | 'workerRequests';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -433,6 +445,9 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'leaveBalance',
   'trainingRecords',
   'apprentices',
+  'flexiJobs',
+  'studentContracts',
+  'workerRequests',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -532,6 +547,9 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   leaveBalance: false,
   trainingRecords: false,
   apprentices: false,
+  flexiJobs: false,
+  studentContracts: false,
+  workerRequests: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -576,6 +594,9 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     leaveBalance: null,
     trainingRecords: null,
     apprentices: null,
+    flexiJobs: null,
+    studentContracts: null,
+    workerRequests: null,
   },
   version: 0,
 };
@@ -619,9 +640,12 @@ type Added = Pick<
   | 'leaveBalance'
   | 'trainingRecords'
   | 'apprentices'
+  | 'flexiJobs'
+  | 'studentContracts'
+  | 'workerRequests'
 >;
 
-/** The values of BC50, BC55, BC51 and the office's registers (ADRs 0141 to 0144); one a body leaves out keeps its current value. */
+/** The values of BC50, BC55, BC51 and the office's registers (ADRs 0141 to 0144, 0154 to 0156); one a body leaves out keeps its current value. */
 function readAddedChoices(
   body: Readonly<Record<string, unknown>>,
   current: CompanyChoiceValues,
@@ -672,6 +696,12 @@ function readAddedChoices(
   if (typeof trainingRecords !== 'boolean') return { field: 'trainingRecords' };
   const apprentices = sent('apprentices');
   if (typeof apprentices !== 'boolean') return { field: 'apprentices' };
+  const flexiJobs = sent('flexiJobs');
+  if (typeof flexiJobs !== 'boolean') return { field: 'flexiJobs' };
+  const studentContracts = sent('studentContracts');
+  if (typeof studentContracts !== 'boolean') return { field: 'studentContracts' };
+  const workerRequests = sent('workerRequests');
+  if (typeof workerRequests !== 'boolean') return { field: 'workerRequests' };
   return {
     values: {
       sickPaySize: size as SickPaySize | null,
@@ -690,6 +720,9 @@ function readAddedChoices(
       leaveBalance,
       trainingRecords,
       apprentices,
+      flexiJobs,
+      studentContracts,
+      workerRequests,
     },
   };
 }
@@ -1048,6 +1081,9 @@ export function changedCards(
   if (differs('leaveBalance')) changed.push('leaveBalance');
   if (differs('trainingRecords')) changed.push('trainingRecords');
   if (differs('apprentices')) changed.push('apprentices');
+  if (differs('flexiJobs')) changed.push('flexiJobs');
+  if (differs('studentContracts')) changed.push('studentContracts');
+  if (differs('workerRequests')) changed.push('workerRequests');
   return changed;
 }
 

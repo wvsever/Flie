@@ -120,6 +120,7 @@ export async function resetDatabase(): Promise<void> {
       'training_attendance',
       'trainings',
       'apprentices',
+      'sealed_worker_records',
       'vehicle_paper_reminders',
       'vehicle_papers',
       'quotation_tenders',

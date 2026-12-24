@@ -230,6 +230,23 @@ export type RouteId =
   | 'apprentices.add'
   | 'apprentice.update'
   | 'apprentice.remove'
+  | 'flexiJobs.list'
+  | 'flexiJobs.add'
+  | 'flexiJobs.day'
+  | 'flexiJob.update'
+  | 'flexiJob.remove'
+  | 'flexiJob.records'
+  | 'studentContracts.list'
+  | 'studentContracts.add'
+  | 'studentContracts.plan'
+  | 'studentContract.update'
+  | 'studentContract.remove'
+  | 'studentContract.hours'
+  | 'workerRequests.list'
+  | 'workerRequests.add'
+  | 'workerRequests.due'
+  | 'workerRequest.update'
+  | 'workerRequest.remove'
   | 'vehicleLetters.list'
   | 'vehicleLetters.due'
   | 'vehicleLetters.add'
@@ -987,6 +1004,33 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/apprentices/:id',
     methods: { PUT: 'apprentice.update', DELETE: 'apprentice.remove' },
+  },
+  // Encrypted records about workers, each a company choice (ADRs 0153 to 0156).
+  { path: '/flexi-jobs', methods: { GET: 'flexiJobs.list', POST: 'flexiJobs.add' } },
+  { path: '/flexi-jobs/day', methods: { GET: 'flexiJobs.day' } },
+  {
+    path: '/flexi-jobs/:id',
+    methods: { PUT: 'flexiJob.update', DELETE: 'flexiJob.remove' },
+  },
+  { path: '/flexi-jobs/:id/records', methods: { GET: 'flexiJob.records' } },
+  {
+    path: '/student-contracts',
+    methods: { GET: 'studentContracts.list', POST: 'studentContracts.add' },
+  },
+  { path: '/student-contracts/plan', methods: { GET: 'studentContracts.plan' } },
+  {
+    path: '/student-contracts/:id',
+    methods: { PUT: 'studentContract.update', DELETE: 'studentContract.remove' },
+  },
+  { path: '/student-contracts/:id/hours', methods: { GET: 'studentContract.hours' } },
+  {
+    path: '/worker-requests',
+    methods: { GET: 'workerRequests.list', POST: 'workerRequests.add' },
+  },
+  { path: '/worker-requests/due', methods: { GET: 'workerRequests.due' } },
+  {
+    path: '/worker-requests/:id',
+    methods: { PUT: 'workerRequest.update', DELETE: 'workerRequest.remove' },
   },
   { path: '/vehicle-letters', methods: { GET: 'vehicleLetters.list', POST: 'vehicleLetters.add' } },
   { path: '/vehicle-letters/due', methods: { GET: 'vehicleLetters.due' } },

@@ -28,6 +28,7 @@ import {
   type ReadyWelcome,
 } from './ready-check-rules';
 import { ReadyWelcomeEntry } from './ready-welcome';
+import { FlexiDay } from './flexi-day';
 import { StartNotices } from './start-notices';
 import type { ComingStart } from './start-notices-rules';
 
@@ -56,7 +57,7 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
  */
 @Component({
   selector: 'flie-ready-check',
-  imports: [RouterLink, ReadyWelcomeEntry, StartNotices],
+  imports: [FlexiDay, RouterLink, ReadyWelcomeEntry, StartNotices],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     summary h2 {
@@ -163,6 +164,9 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
               </li>
             }
           </ul>
+          @if (flexiJobs()) {
+            <flie-flexi-day [date]="check.date" />
+          }
           <flie-start-notices [starts]="starts()" (changed)="load()" />
           @if (newcomers().length > 0) {
             <section class="welcome" aria-labelledby="welcome-heading">
@@ -255,6 +259,8 @@ export class ReadyCheckSection {
   protected readonly starts = signal<readonly ComingStart[]>([]);
   /** A supervisor's check reads the published plan; workers' gaps are then the office's to fill. */
   protected readonly published = signal(false);
+  /** Whether the company keeps flexi-jobs, for an administrator (BC89, ADR 0154). */
+  protected readonly flexiJobs = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly gaps = computed(() => {
     const check = this.check();
@@ -325,6 +331,7 @@ export class ReadyCheckSection {
       this.planned.set(loaded.planned);
       this.unpublished.set(loaded.unpublished);
       this.starts.set(loaded.starts);
+      this.flexiJobs.set(loaded.flexiJobs);
       this.published.set(loaded.plan === 'published');
       this.error.set(null);
     } catch (error: unknown) {

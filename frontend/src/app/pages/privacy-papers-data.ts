@@ -154,6 +154,30 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           en: 'apprentices, students and young workers: mentor, school days, length of the agreement and the eighteenth birthday while it is ahead',
         },
       },
+      {
+        when: 'choice.flexiJobs',
+        data: {
+          nl: 'flexi-job: dag van de raamovereenkomst, nagekeken kwartalen en of iemand gepensioneerd is (versleuteld)',
+          fr: 'flexi-job : jour du contrat-cadre, trimestres vérifiés et si la personne est pensionnée (chiffré)',
+          en: 'flexi-job: day of the framework agreement, quarters checked and whether somebody is a pensioner (encrypted)',
+        },
+      },
+      {
+        when: 'choice.studentContracts',
+        data: {
+          nl: 'studenten: dag van het contract, aangegeven uren per kwartaal, dag van de brief en van het risicogesprek (versleuteld)',
+          fr: 'étudiants : jour du contrat, heures déclarées par trimestre, jour de la lettre et de l’analyse des risques (chiffré)',
+          en: 'students: day of the contract, declared hours per quarter, day of the letter and of the risk talk (encrypted)',
+        },
+      },
+      {
+        when: 'choice.workerRequests',
+        data: {
+          nl: 'schriftelijke vraag over tijdskrediet, voorspelbaarder werk of de redenen van een ontslag: dag, groepsgrootte en dag van het antwoord, zonder motief of reden (versleuteld)',
+          fr: 'demande écrite sur le crédit-temps, un travail plus prévisible ou les motifs d’un licenciement : jour, taille de l’entreprise et jour de la réponse, sans motif ni raison (chiffré)',
+          en: 'written request about time credit, more predictable work or the reasons of a dismissal: day, size group and day of the answer, without motive or reason (encrypted)',
+        },
+      },
     ],
   },
   identifiers: {
@@ -1034,6 +1058,21 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Leerlingen en jonge werknemers',
     fr: 'Apprentis et jeunes travailleurs',
     en: 'Apprentices and young workers',
+  },
+  'choice.flexiJobs': {
+    nl: 'Flexi-jobbers',
+    fr: 'Travailleurs en flexi-job',
+    en: 'Flexi-job workers',
+  },
+  'choice.studentContracts': {
+    nl: 'Studentencontracten',
+    fr: 'Contrats d’étudiant',
+    en: 'Student contracts',
+  },
+  'choice.workerRequests': {
+    nl: 'Schriftelijke vragen van werknemers',
+    fr: 'Demandes écrites des travailleurs',
+    en: 'Written requests of workers',
   },
   'choice.limosaSeen': {
     nl: 'Dag waarop het Limosa-bewijs is gezien',

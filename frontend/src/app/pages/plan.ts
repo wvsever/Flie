@@ -29,6 +29,7 @@ import { ReadyCheckSection } from './ready-check';
 import { SitePermitGaps } from './site-permit-gaps';
 import { PlanVehiclePapers } from './plan-vehicle-papers';
 import { PlanApprentices } from './plan-apprentices';
+import { PlanStudents } from './plan-students';
 import { PlanPartTime } from './plan-part-time';
 import { PlanWorkRules } from './plan-work-rules';
 import { PlanWorkingTime } from './plan-working-time';
@@ -83,6 +84,7 @@ interface Plan {
     PlanSafety,
     PlanVehiclePapers,
     PlanApprentices,
+    PlanStudents,
     PlanPartTime,
     PlanWorkRules,
     PlanWorkingTime,
@@ -447,6 +449,15 @@ interface Plan {
             <p class="small calendar-link">
               <a routerLink="/plan/apprentices">{{ i18n.t('apprentices.title') }}</a>
             </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/flexi-jobs">{{ i18n.t('flexiJobs.title') }}</a>
+            </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/student-contracts">{{ i18n.t('studentWork.title') }}</a>
+            </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/worker-requests">{{ i18n.t('workerRequests.title') }}</a>
+            </p>
           </section>
 
           <flie-ready-check />
@@ -457,6 +468,7 @@ interface Plan {
             [revision]="plan()?.latestRevision?.number ?? null"
           />
           <flie-plan-apprentices [shifts]="plan()?.shifts ?? []" />
+          <flie-plan-students [shifts]="plan()?.shifts ?? []" [week]="week()" />
           <flie-plan-working-time [plan]="plan()" [sites]="sites()" [week]="week()" />
           <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
           <flie-absence-review [workers]="workers()" (changed)="reload()" />

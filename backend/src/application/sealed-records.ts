@@ -25,6 +25,14 @@ export class UnreadableRecord extends Error {
   }
 }
 
+/** Thrown when something must be sealed or opened without a key; answered 503 `NO_RECORD_KEY`. */
+export class MissingRecordKey extends Error {
+  constructor() {
+    super(NO_RECORD_KEY);
+    this.name = 'MissingRecordKey';
+  }
+}
+
 /** Opens a sealed object, or throws `UnreadableRecord`; never a half-read record. */
 export async function openRecord<T extends object>(
   sealer: RecordSealer,
