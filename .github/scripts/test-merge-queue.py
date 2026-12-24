@@ -1989,6 +1989,48 @@ class QueueSimulation(unittest.TestCase):
                 os.environ.pop("GITHUB_OUTPUT")
         self.assertEqual([m[0] for m in self.gh.merges()], ["/pulls/2/merge"])
 
+    def test_conflicting_publication_is_not_synchronized_again_until_the_conflict_can_change(self):
+        record, index = "docs/legal-knowledge/propositions/lk-x.json", "docs/legal-knowledge/propositions/README.md"
+        text = lambda value: q.base64.b64encode(value.encode()).decode()  # noqa: E731
+        pull, publication = self.publication(1)
+        self.gh.contents.update({record: text("main's correction"), index: text("index 1")})
+        def filed():
+            return [c[1] for c in self.gh.calls if c[0] == "PUT" and c[1].startswith("/contents/factory-requests/")]
+        def refuse(main, conflicts):
+            rid = q.sync_request_id(publication, pull["head"]["sha"], main)
+            self.gh.contents[f"responses/{rid}.json"] = text(json.dumps(
+                {"status": "CONFLICT", "errors": [{"code": "MERGE_CONFLICT"}], "result": {"conflicts": conflicts}}))
+        self.gh.main = "m1"
+        self.sweep()
+        refuse("m1", [index, record])
+        self.sweep()
+        self.sweep()
+        self.assertEqual(len([c for c in self.gh.comments[1] if q.SYNC_CONFLICT_MARKER in c["body"]]), 1)
+        # Main advanced and regenerated the index, but the record still conflicts: no new Factory request.
+        self.gh.main = "m2"
+        self.gh.contents[index] = text("index 2")
+        self.sweep()
+        self.assertEqual(len(filed()), 1)
+        self.assertEqual(self.decisions(1)[-1][0], "queue:blocked")
+        self.assertIn(record, self.decisions(1)[-1][1])
+        # Main changed the record, or the publication has a new head: the Factory is asked again.
+        self.gh.contents[record] = text("main's second correction")
+        self.sweep()
+        self.assertEqual(len(filed()), 2)
+        self.gh.contents[record] = text("main's correction")
+        self.gh.main = "m3"
+        pull["head"]["sha"] = "h1b"
+        self.gh.runs["h1b"] = [dict(run, head_sha="h1b") for run in self.gh.runs["h1"]]
+        self.sweep()
+        self.assertEqual(len(filed()), 3)
+
+    def test_conflict_only_in_generated_navigation_is_not_remembered(self):
+        pull, _ = self.publication(1)
+        q.record_sync_conflict(pull, "m1", {"status": "CONFLICT", "result": {"conflicts": [
+            "docs/legal-knowledge/propositions/README.md", "docs/legal-knowledge/review/navigation/P2.md"]}})
+        q.record_sync_conflict(pull, "m1", {"status": "CONFLICT", "errors": [{"code": "STALE"}]})
+        self.assertIsNone(q.recorded_sync_conflict(pull))
+
     def test_factory_outcomes(self):
         self.assertEqual(q.factory_outcome({"status": "OK", "result": {"merged": True}})[0], "queue:waiting")
         self.assertEqual(q.factory_outcome({"status": "OK", "result": {"merged": False}})[0], "queue:blocked")
