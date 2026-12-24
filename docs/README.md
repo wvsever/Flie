@@ -47,6 +47,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Legal texts saved on 5 December 2026: what they say and what Flie should do | [docs/legal-analysis-2026-12-05.md](legal-analysis-2026-12-05.md) |
 | Legal texts read on 6 December 2026: second reading, what they say and what Flie should do | [docs/legal-analysis-2026-12-06.md](legal-analysis-2026-12-06.md) |
 | Legal reading of 23 December 2026: new business cases BC48 to BC63 and what was left out | [docs/legal-analysis-2026-12-23.md](legal-analysis-2026-12-23.md) |
+| Analysis of the open items of 24 December 2026: how far Flie can go, and BC64 to BC78 | [docs/open-items-analysis-2026-12-24.md](open-items-analysis-2026-12-24.md) |
 | Decisions awaiting the owner: what is open now, with the full items in `docs/owner-decisions/` | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
