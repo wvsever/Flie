@@ -100,6 +100,27 @@ class RecoveryTest(unittest.TestCase):
         self.assertEqual(wake.hint_plan(batches, 100, 100)["candidatePropositions"], 100)
         self.assertFalse(wake.hint_plan(batches[:9], 100, 100)["ready"])
 
+    def test_bulk_wake_mirrors_age_limit_and_ignores_outdated_reviews(self):
+        import datetime
+        spec = importlib.util.spec_from_file_location(
+            "bulk_wake", pathlib.Path(__file__).resolve().parents[2] / "scripts/legal-factory-bulk-wake.py")
+        wake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wake)
+        # Whole packages stop at 99 of 100; the target alone would never start a run.
+        full = [("2026-12-20T17:00:00Z", str(i), {f"{i}-{n}" for n in range(9)}, 2) for i in range(12)]
+        accepted = datetime.datetime(2026, 12, 20, 17, 0, tzinfo=datetime.timezone.utc)
+
+        def plan(candidates, seconds):
+            return wake.hint_plan(candidates, 100, 100, now=accepted + datetime.timedelta(seconds=seconds),
+                                  max_age_seconds=3600)
+        self.assertEqual(plan(full, 3599)["candidatePropositions"], 99)
+        self.assertEqual((plan(full, 3599)["ready"], plan(full, 3599)["trigger"]), (False, "WAIT"))
+        self.assertEqual((plan(full, 3600)["ready"], plan(full, 3600)["trigger"]), (True, "AGE_HINT"))
+        self.assertFalse(plan([], 9999)["ready"])
+        results = {str(i): json.dumps({"n": i}).encode() for i in range(12)}
+        kept = wake.current_candidates(full, results, lambda r: "MATCH" if r["n"] == 3 else "CHANGED")
+        self.assertEqual([c[1] for c in kept], ["3"])
+
     def test_bulk_wake_coalesces_only_targeted_runs(self):
         import datetime
         spec = importlib.util.spec_from_file_location(
