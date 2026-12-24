@@ -1,0 +1,578 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T01:53:41Z",
+  "executorCommit": "451198054bfc6a2d44c4738fe9e9a695e64d15a3",
+  "requestCommit": "707920f3831068275a6581c9f56eff9159582ec8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1232078055,
+   "processPeakRssBytes": 729649152,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1232077941,
+   "waitedChildCpuNanoseconds": 1281701000,
+   "waitedChildPeakRssBytes": 729649152
+  },
+  "runAttempt": "1",
+  "runId": "51486329777",
+  "startedAt": "2026-12-24T01:53:38Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-d3f01ee8-9d88-45ad-851f-6bf431f09350",
+ "requestSha256": "27366ea6c245e7501436cff2d140b1a9029da5511ebc38c1f10102f24bca9093",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "fd9e13e385a3dca8e5c754672a850293157dac23fbb10147c1fe153257a0a6ee",
+   "digestVersion": "2",
+   "executorCommit": "451198054bfc6a2d44c4738fe9e9a695e64d15a3",
+   "mainCommit": "451198054bfc6a2d44c4738fe9e9a695e64d15a3",
+   "propositionDigests": {
+    "lk-36a64107-8337-4258-b03c-b88e9eb77551": "db7f1e9c42155fa8678e10c14dc43474ca2760cb57847fa1555a2f907dbe965c",
+    "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405": "c4ad3d3734ffe6968410a181c5e62ba623dbf1cc354ca7d5d1c8842d3f4b5e55",
+    "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9": "c3629beb0bdfcbe337549c4c7b8c9b45a8b8655c6c139b64812f236c3e289401",
+    "lk-799ac97a-e52c-47e4-86c5-0a0d0250ff96": "82f22080e254f543b5202b9f4ac070f1cf455a3ac99ea0ea99c9d4113a7e7982"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "cb875f823d3c0b362de55ce601fbd5044d89fb3037a5d9f4eb4c6060df531eed",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "0a005a5d43a063db06999c26422fd59e033a70cad602266f2f2a60e0ef50832e"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "bbeb300e40fba8d43cc0ab47f830a2678ea94c5a1956bc30b3e64331e30d3b24",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bbeb300e40fb; this record has db7f1e9c4215",
+      "propositionId": "lk-36a64107-8337-4258-b03c-b88e9eb77551",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "db7f1e9c42155fa8678e10c14dc43474ca2760cb57847fa1555a2f907dbe965c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8277d5f64c7644bb84f890c4",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8277d5f64c7644bb84f890c4",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6393a50b6bff817441c78085",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6393a50b6bff817441c78085",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6393a50b6bff817441c78085",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6393a50b6bff817441c78085",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-47597634d45b168bbc6e784a",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-fee3bfac3d569f2235fc79c7",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-fee3bfac3d569f2235fc79c7",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-fee3bfac3d569f2235fc79c7",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-fee3bfac3d569f2235fc79c7",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-fee3bfac3d569f2235fc79c7",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-adb995d376d6050a86c68b41",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-adb995d376d6050a86c68b41",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-adb995d376d6050a86c68b41",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-b2dd237a13f00425e4e4ca50",
+      "sourceId": "workinginbelgium-check-in-and-out-at-work",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-ff8c879ceb6c69353102cf94",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-d037e9c12335499c2a8986ae",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-e443d6b05121348681387164",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-e443d6b05121348681387164",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-e443d6b05121348681387164",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-e443d6b05121348681387164",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-8f50e2c9980143797eee9e2d",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-8f50e2c9980143797eee9e2d",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-27f47c25ea1f28fe65969d35",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-27f47c25ea1f28fe65969d35",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-e43bae0c241df0173962e51e",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-8570e9f1a7a71062027cf3ef",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-e58022b4c58a122767dd15ac",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-36a64107-8337-4258-b03c-b88e9eb77551",
+    "valid": true
+   },
+   {
+    "currentDigest": "41fa78c844fd2aeed59e067cf116b5b7c7da8d8bcaa83f5e08d80f550c21485f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 41fa78c844fd; this record has c4ad3d3734ff",
+      "propositionId": "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c4ad3d3734ffe6968410a181c5e62ba623dbf1cc354ca7d5d1c8842d3f4b5e55",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d09c68cacab759c5260617ca",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d09c68cacab759c5260617ca",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d09c68cacab759c5260617ca",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d09c68cacab759c5260617ca",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d09c68cacab759c5260617ca",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d09c68cacab759c5260617ca",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d09c68cacab759c5260617ca",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-68ff7c556e98df0f784ab6a0",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-68ff7c556e98df0f784ab6a0",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-68ff7c556e98df0f784ab6a0",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-08256e122ca28d6ea4e0212b",
+      "sourceId": "rsz-checkinatwork-employer-management-guide",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-e58022b4c58a122767dd15ac",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+    "valid": true
+   },
+   {
+    "currentDigest": "3331010bcd075ffdb44b4523195f6db52e8a99ed8056be9df574b4ffe4780b95",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3331010bcd07; this record has c3629beb0bdf",
+      "propositionId": "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c3629beb0bdfcbe337549c4c7b8c9b45a8b8655c6c139b64812f236c3e289401",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-22cbb9da7165a6ebeec5af82",
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-22cbb9da7165a6ebeec5af82",
+      "sourceId": "joint-committees-royal-decree-1971-02-09",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+    "valid": true
+   },
+   {
+    "currentDigest": "c21e54830346fb0e0e1531346dbee0f27586db78e063c0f9f454d0e839cc65fe",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c21e54830346; this record has 82f22080e254",
+      "propositionId": "lk-799ac97a-e52c-47e4-86c5-0a0d0250ff96",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "82f22080e254f543b5202b9f4ac070f1cf455a3ac99ea0ea99c9d4113a7e7982",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-462b5b246adc111b2f362f4f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-462b5b246adc111b2f362f4f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-462b5b246adc111b2f362f4f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-462b5b246adc111b2f362f4f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3f238f838f8bc4529a23abea",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-799ac97a-e52c-47e4-86c5-0a0d0250ff96",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
