@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T07:42:24Z",
+  "executorCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "requestCommit": "edbe2bdcb1563fd4109d18214c82df485f38e50d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 52815749,
+   "processPeakRssBytes": 67104768,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 52815648,
+   "waitedChildCpuNanoseconds": 175926000,
+   "waitedChildPeakRssBytes": 67104768
+  },
+  "runAttempt": "1",
+  "runId": "51538205899",
+  "startedAt": "2026-12-24T07:42:23Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-62b10f98-3ad1-4cfd-b7ee-329d5c758ad9",
+ "requestSha256": "e355b18dab2ae08385dd14d11eca1962351d4793202ba58733e5820b758aa397",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 1508,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 1,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 23,
+     "COMPLETE": 1132,
+     "IMPROVING": 0,
+     "QUEUED": 350,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 2
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 1625
+   },
+   "membersBlocked": 67,
+   "membersCompleted": 13384,
+   "revision": 2886,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 23,
+    "COMPLETE": 1133,
+    "IMPROVING": 0,
+    "QUEUED": 466,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 2
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-fr20",
+ "status": "OK"
+}
