@@ -1,0 +1,1742 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e7bcc8a82dcce4a36dee08cc",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-52"
+  },
+  "baseCommit": "0cd1332ed36347be46448766adaa1faada617301",
+  "startedAt": "2026-12-24T06:29:41Z",
+  "completedAt": "2026-12-24T06:47:41Z",
+  "assigned": [
+    "lk-0398cacc-5802-4960-892e-c7904b2fd767",
+    "lk-0441d431-ac3f-4106-88b9-5710788cd5b3",
+    "lk-06030742-00ca-4333-a794-e2dbbf46d177",
+    "lk-086af440-e408-4a13-8f52-ca988674ed96",
+    "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc",
+    "lk-0b77502a-857e-4527-bca9-97f3298afdb3",
+    "lk-20dd1b6f-7230-4dca-aead-a0d68a89e651",
+    "lk-57c2dea0-9b94-479c-b9d7-76c8df163f2f",
+    "lk-6c649284-6a41-4e07-959d-be62d7735f36",
+    "lk-7497da47-b87d-4150-995d-8a3154d90e76",
+    "lk-7b74b769-6d8f-4b83-95ba-0341dd17c20b",
+    "lk-81846585-0f27-4467-9563-a4155a9b50c3",
+    "lk-9681c676-b22c-49f5-af7f-06c5a89f0b18",
+    "lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93",
+    "lk-ad103d66-5e0a-4c98-8d81-5466b31836f5",
+    "lk-b612e91d-7b40-4bba-9656-5408b25c81a5",
+    "lk-c399b58e-eb94-47cb-bf9f-6120fcf2d3d8",
+    "lk-ece72bb3-3c81-4257-ace6-45be766fdeb5",
+    "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0398cacc-5802-4960-892e-c7904b2fd767",
+      "inputSha256": "4797fac70bbc2b5a49d56aea66896309932bb39cd06949302d95a3a3c44a365e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. The Flemish government decree of 6 September 2024 (in force 1 January 2025) changed only the last sentence of the fourth paragraph of art. 5.17.4.3.18, which this record leaves out; the other wording is older (decrees of 16 May 2014 and 18 March 2016). The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69c9171ee3be925de3a9e07f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46f5e9aff12824bf6d02c9a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Blind: no earlier review conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "4797fac70bbc2b5a49d56aea66896309932bb39cd06949302d95a3a3c44a365e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with above-ground fixed tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0441d431-ac3f-4106-88b9-5710788cd5b3",
+      "inputSha256": "eac62f975a39b540338287de642cb90bbd349225115d9eaeac32eb8d246465a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27d9c78135abda8c71f50e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2015-06-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Single quoted article, version from 1 June 2015. Not blind: the bundle lists this record under knownReviewExposure.",
+      "attestation": {
+        "propositionSha256": "eac62f975a39b540338287de642cb90bbd349225115d9eaeac32eb8d246465a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with group 1 dangerous liquids in portable containers (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-06030742-00ca-4333-a794-e2dbbf46d177",
+      "inputSha256": "b8a1c0e97a58bedb83bdb7e2cb8cda3e5f2dcbf58511fa9842d6c07cee6fd1cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. The decree of 3 May 2019 (in force 1 October 2019) changed only § 1 of art. 5.2.1.6; the quoted § 4 was not touched. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-008f000f25cbc56ee8c868a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b0ab742ce9aa93943027418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba88d1efc36073f6b147c473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a92fa3d8172b7163529041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01d658f061977259ea56b412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab917113cdee8fe002372648",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0d1f93bc57422230b0fa66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act behind the version from 2014-10-04 (not read; the date rests on the Codex Vlaanderen version marker)."
+      ],
+      "notes": "Start date 2019-10-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Observation: art. 5.2.6.0.1 § 2 disapplies art. 5.2.1.6 for some extractive-waste facilities (rubric 2.3.11); marginal for construction companies and not raised as a finding. Not blind: the bundle lists this record under knownReviewExposure.",
+      "attestation": {
+        "propositionSha256": "b8a1c0e97a58bedb83bdb7e2cb8cda3e5f2dcbf58511fa9842d6c07cee6fd1cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only where a construction company itself operates a classified waste installation (rubric 2) in Flanders; the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-086af440-e408-4a13-8f52-ca988674ed96",
+      "inputSha256": "40c31bbc73c88cf7094d7ddaf3855a1c3bcdafd9bfe0876a58dc2bcbb235b8bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03ac897c5555cebbd8f9c2c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-789c88ce279f20c1e9b263e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-12-06 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The decree of 16 October 2026 (Gazette 26 November 2026) corrected only references in art. 5.17.4.3.19 § 7; the record states § 7 in that wording, so 6 December 2026 (tenth day after publication) is right. Not blind: the bundle lists this record under knownReviewExposure.",
+      "attestation": {
+        "propositionSha256": "40c31bbc73c88cf7094d7ddaf3855a1c3bcdafd9bfe0876a58dc2bcbb235b8bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with above-ground fixed tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc",
+      "inputSha256": "89b5e1dc3658f99d7f4bafb714a3a37d974a7c17d2452203c571bdd1a9fca656",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. The Flemish government decree of 6 September 2024 (in force 1 January 2025) changed only §§ 1-2 of art. 5.17.4.2.4; the quoted §§ 3-4 have the same wording in the decree of 16 May 2014, in force from 1 June 2015. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Not blind: the limitations text of the record mentions earlier review conclusions.",
+      "attestation": {
+        "propositionSha256": "89b5e1dc3658f99d7f4bafb714a3a37d974a7c17d2452203c571bdd1a9fca656",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with underground tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-0b77502a-857e-4527-bca9-97f3298afdb3",
+      "inputSha256": "e2b41adc94b01f4c1e55e56edfad0a73709a4fd6cd13f1452ddfdbdb5169881c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note and e25 cite the version marker of Art. 5.60.4, an unrelated article. The quoted text of e19 stands in BIJLAGE 5.17.6, which has its own marker \"(vanaf 2017-02-23)\". Both markers show the same date, so the recorded start date does not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the marker \"BIJLAGE 5.17.6. (vanaf 2017-02-23)\" as evidence and name annex 5.17.6 in the note instead of Art. 5.60.4.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": [
+            "e19",
+            "e25"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. The Flemish government decree of 6 September 2024 (in force 1 January 2025) changed only §§ 1-2 of art. 5.17.4.2.5 and, in the exemption articles, §§ 5-6 (5.17.4.2.11) and §§ 2-3 (5.17.4.2.12), not the quoted pit rules. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd7dc2ffd53049c7630b34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed75e5ee943caa77491675e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b68ed1ec3ef91166413cf7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1b1b35c1aab2303c9696856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3784556879cdd56a2093b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c832ac7891231cca154d487",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89317f59c41315858f20f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cb2363e2a5488d89690daa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ceb0f7949bf00cb15f622ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da0278e595518f6e219a7467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27f82285e1fd336095734bd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75bcb3b5ae0c1632cc1f487f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9683c9433e5365c3527ece35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4de1ed23b0f3031e05cee4a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act behind the version from 2017-02-23 (not read; the date rests on the Codex Vlaanderen version marker)."
+      ],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Blind: no earlier review conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "e2b41adc94b01f4c1e55e56edfad0a73709a4fd6cd13f1452ddfdbdb5169881c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with underground tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-20dd1b6f-7230-4dca-aead-a0d68a89e651",
+      "inputSha256": "bb6f0f9b595aa9a356f8707113e87ab599eaba24f658658cb573577287118c1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-23cc1964ce7ca265c4f43d87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be96e555d611d86abacb6723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdf2f458aafa87dcaea3e79f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d55efc8f71bb158899e025b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-837a57ce0e23f7f1ee4e63f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-449944df12f8b99fdcd314f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69c9171ee3be925de3a9e07f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The 75% rule is new in the 2025 version, so 1 January 2025 is needed. Blind: no earlier review conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "bb6f0f9b595aa9a356f8707113e87ab599eaba24f658658cb573577287118c1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with above-ground fixed tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-57c2dea0-9b94-479c-b9d7-76c8df163f2f",
+      "inputSha256": "c61758c9107b850c2c6ef812e3255b1abb8187b4caab36ab1992822de4a29fc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. The Flemish government decree of 6 September 2024 (in force 1 January 2025) did not change § 5, first subparagraph, of art. 5.17.4.2.4, which has the same wording in the decree of 16 May 2014, in force from 1 June 2015. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Not blind: the limitations text of the record mentions earlier review conclusions.",
+      "attestation": {
+        "propositionSha256": "c61758c9107b850c2c6ef812e3255b1abb8187b4caab36ab1992822de4a29fc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with underground tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6c649284-6a41-4e07-959d-be62d7735f36",
+      "inputSha256": "1bc2def0534897376c0c42e4751e7490ed409626db8c55bfcbaeea52e94da152",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. The decree of 3 May 2019 (in force 1 October 2019) changed only § 1 of art. 5.2.1.6; the quoted §§ 5, 8 and 9 were not touched. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b0ab742ce9aa93943027418",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba88d1efc36073f6b147c473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ca0f9d2dedc1862d9fd1a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ce5229137c394355c292f50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-836b9bd5ba85c05602de1ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b196ea6621681caaf187ca23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-370c3425fda3b2439ee83657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a92fa3d8172b7163529041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01d658f061977259ea56b412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab917113cdee8fe002372648",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0d1f93bc57422230b0fa66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act behind the version from 2014-10-04 (not read; the date rests on the Codex Vlaanderen version marker)."
+      ],
+      "notes": "Start date 2019-10-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Observation: art. 5.2.6.0.1 § 2 disapplies art. 5.2.1.6 for some extractive-waste facilities (rubric 2.3.11); marginal for construction companies and not raised as a finding. Not blind: the bundle lists this record under knownReviewExposure.",
+      "attestation": {
+        "propositionSha256": "1bc2def0534897376c0c42e4751e7490ed409626db8c55bfcbaeea52e94da152",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only where a construction company itself operates a classified waste installation (rubric 2) in Flanders; the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7497da47-b87d-4150-995d-8a3154d90e76",
+      "inputSha256": "7424409b127af1e6d3716adbcd49bb264d6d071b9ccc7e48697ff409abaf40b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f5e9aff12824bf6d02c9a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6efa5e2e392e4905e18222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4ead5ad16b8014282764032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The decree of 6 September 2024 changed § 3, so 1 January 2025 is needed. Not blind: the limitations text of the record mentions earlier review conclusions.",
+      "attestation": {
+        "propositionSha256": "7424409b127af1e6d3716adbcd49bb264d6d071b9ccc7e48697ff409abaf40b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with above-ground fixed tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7b74b769-6d8f-4b83-95ba-0341dd17c20b",
+      "inputSha256": "3aebab4839f05ef878800568156c86b886aa0b1bfda1db59d23ee089cfd245e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. The Flemish government decree of 6 September 2024 (in force 1 January 2025) replaced only § 1 of arts. 5.17.4.2.2 and 5.17.4.3.5; the quoted § 2 has the same wording in the decree of 16 May 2014, in force from 1 June 2015. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ff500f71fd29374388142db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34c43b57ae46c4c0caa471a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d0cdb7ae3a028883335b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86de77c570fa47688dc2326d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58ad85b3ac3610b519ef8cfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-730eea7dc5bed550167596f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23cc1964ce7ca265c4f43d87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be96e555d611d86abacb6723",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Blind: no earlier review conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "3aebab4839f05ef878800568156c86b886aa0b1bfda1db59d23ee089cfd245e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with underground tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-81846585-0f27-4467-9563-a4155a9b50c3",
+      "inputSha256": "025ecfda9ec75a229ee13851fdfd26c30fe85f0912e6aaaa5f2bf1a15f48b0e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37c76a4ba06c11715c73187b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ed13fd1736cbf05b38eccea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16a52bde0981a8a195860b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8154102f2e0792b192dba9f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0d1f93bc57422230b0fa66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act behind the version from 2014-10-04 (not read; the date rests on the Codex Vlaanderen version marker).",
+        "The act behind the version from 2022-11-26 (not read; the date rests on the Codex Vlaanderen version marker)."
+      ],
+      "notes": "Start date 2022-11-26 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The rule may be older than 26 November 2022; the amending act is not archived, so this could not be shown. Not blind: the bundle lists this record under knownReviewExposure.",
+      "attestation": {
+        "propositionSha256": "025ecfda9ec75a229ee13851fdfd26c30fe85f0912e6aaaa5f2bf1a15f48b0e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only where a construction company itself operates a classified waste installation (rubric 2) in Flanders; the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9681c676-b22c-49f5-af7f-06c5a89f0b18",
+      "inputSha256": "594d9dcc7045a76cc51197909e49634afb3c3f4205c2d57fe653c5eae57d40cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-69c9171ee3be925de3a9e07f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46f5e9aff12824bf6d02c9a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The report to the drinking-water company is new in the 2025 version, so 1 January 2025 is needed. Blind: no earlier review conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "594d9dcc7045a76cc51197909e49634afb3c3f4205c2d57fe653c5eae57d40cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with above-ground fixed tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93",
+      "inputSha256": "d81ba4d4d2a19942563616b1f81210e9e4abac0f14a44f829fa5cff28048164e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. The Flemish government decree of 6 September 2024 (in force 1 January 2025) did not change the quoted paragraphs; the wording 'motorvoertuigen' comes from the decree of 3 May 2019, in force 1 October 2019. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3784556879cdd56a2093b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c832ac7891231cca154d487",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89317f59c41315858f20f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Not blind: the limitations text of the record mentions earlier review conclusions.",
+      "attestation": {
+        "propositionSha256": "d81ba4d4d2a19942563616b1f81210e9e4abac0f14a44f829fa5cff28048164e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with underground tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ad103d66-5e0a-4c98-8d81-5466b31836f5",
+      "inputSha256": "1663f6b3baa984a61735aa3b1d4ba963e45fa6181243c6419f096fdd3e47afb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary for the stated rule. Art. 5.17.4.2.3 itself is unchanged since 1 June 2015. The 2025 date comes from the exemption articles, where the decree of 6 September 2024 changed only §§ 5-6 of art. 5.17.4.2.11 and §§ 2-3 of art. 5.17.4.2.12, not the quoted exemptions. The rule is not hidden today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acc2d03097c79794222a8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cbae62d7d4799dc5c4d23f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2feab78aec65e01d76dafc70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4f13bac2b517e2a2012906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092cbc74343af72c257c494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ed657e14799e3bee4d4026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44353b65dbb1b6a364c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f1d3b51e3592d302c7c675f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188b0e9bbc75f28e172a96a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. Not blind: the limitations text of the record mentions earlier review conclusions.",
+      "attestation": {
+        "propositionSha256": "1663f6b3baa984a61735aa3b1d4ba963e45fa6181243c6419f096fdd3e47afb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with underground tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b612e91d-7b40-4bba-9656-5408b25c81a5",
+      "inputSha256": "24d4247f6043d3821c926b6a2d65b88760fd62c647bd2004cc1c9dfa3063f6bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-449944df12f8b99fdcd314f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69c9171ee3be925de3a9e07f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The signature sentence is new in the 2025 version, so 1 January 2025 is needed. Blind: no earlier review conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "24d4247f6043d3821c926b6a2d65b88760fd62c647bd2004cc1c9dfa3063f6bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with above-ground fixed tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c399b58e-eb94-47cb-bf9f-6120fcf2d3d8",
+      "inputSha256": "e5ed3d4265eac80d07c2be9ad2cead8185cadd2d35772e3186baf9c1054b0bf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d015b3353cb10402ca09004f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2b1588c5d46554f59dd24b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2025-01-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The signature sentence is new in the 2025 version, so 1 January 2025 is needed for this wording. Not blind: the limitations text of the record mentions earlier review conclusions.",
+      "attestation": {
+        "propositionSha256": "e5ed3d4265eac80d07c2be9ad2cead8185cadd2d35772e3186baf9c1054b0bf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with underground tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ece72bb3-3c81-4257-ace6-45be766fdeb5",
+      "inputSha256": "a4e264d7e776e8f4eb43ab34e3bfc38bb6f97f1f5df02af66738ac9b50fabf31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d83463bfcd1bb8bad820c6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb88769fff4a1e5d194881d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d4e18456919c84f890816a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cda99383119161eb8159d99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36fccfbded8b75a318dcee6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f3a8665f4e0fdefa9d18311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be1234e9a5ebb748a76f1e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c429cb0dc53b5e68d82258",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac7f84ab608666f916e98bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2e96759510dad01f98391ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d063c725ad43ce4e40f3d17a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8b6dc7f0493ad91ad1f613",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af6b04fed955c0c8fdac7dae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2888080a0056a5fe06800d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f6f7a5c20fb22dd18b2511f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f9c8d9ec4180f0830a49b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d90390b57de130074ad98bdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1197ef25655f8e47f7c9317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0d1f93bc57422230b0fa66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act behind the version from 2012-03-31 (not read; the date rests on the Codex Vlaanderen version marker).",
+        "The act behind the version from 2014-10-04 (not read; the date rests on the Codex Vlaanderen version marker).",
+        "The act behind the version from 2017-02-23 (not read; the date rests on the Codex Vlaanderen version marker)."
+      ],
+      "notes": "Start date 2019-10-01 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The exception for mini recycling parks is new in the 2019 version, so 1 October 2019 is right. Blind: no earlier review conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "a4e264d7e776e8f4eb43ab34e3bfc38bb6f97f1f5df02af66738ac9b50fabf31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only where a construction company itself operates a classified waste installation (rubric 2) in Flanders; the scope in the record matches the text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+      "inputSha256": "dd21545593d3d65911e76dfbea23ac26dc17db36506b1110d1dd32e8956f55ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e858d5b219a3617c4b51628",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee8dada5cebd4daac655f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36ab3397f2e3e03026f3bc4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03ac897c5555cebbd8f9c2c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642a4a98d289d9215498b0fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4d8e12a56114b773aeb567",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62cb2d4d53722322bac7b4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-789c88ce279f20c1e9b263e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act behind the version from 2017-02-23 (not read; the date rests on the Codex Vlaanderen version marker)."
+      ],
+      "notes": "Start date 2026-12-06 is the latest version start among the quoted articles; no quoted article has a later or future version in the archived text or in the Codex copy of 13 December 2026, so the date is not too early and OPEN_ENDED is fair. The decree of 16 October 2026 (Gazette 26 November 2026) corrected only references in art. 5.17.4.3.19 § 7; the record relies on § 7 in that wording, so 6 December 2026 is right. The spacing rule itself is older, and the note says an earlier version may have applied. Not blind: the bundle lists this record under knownReviewExposure.",
+      "attestation": {
+        "propositionSha256": "dd21545593d3d65911e76dfbea23ac26dc17db36506b1110d1dd32e8956f55ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot in Flanders with above-ground fixed tanks for dangerous liquids (rubric 17); the scope in the record matches the text.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0cd1332ed36347be46448766adaa1faada617301",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0cd1332ed36347be46448766adaa1faada617301",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    },
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+    },
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+    },
+    {
+      "sourceId": "flemish-environment-amendment-decree-2016-03-18",
+      "sourceSha256": "e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896"
+    }
+  ]
+}
