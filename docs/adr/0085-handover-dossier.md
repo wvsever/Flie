@@ -32,3 +32,7 @@ The office can share the dossier with the project's customers ([ADR 0164](0164-h
 ## Amendment: energy evidence (24 December 2026)
 
 The dossier has a section for the energy evidence while the company keeps it ([ADR 0172](0172-links-between-papers.md)).
+
+## Amendment: documents (24 December 2026)
+
+The dossier has a section with the project's product, as-built and maintenance documents, and says "not recorded" while there is no product or as-built document ([ADR 0188](0188-documents-of-a-project.md)). The coordinator's post-intervention file stays outside Flie.

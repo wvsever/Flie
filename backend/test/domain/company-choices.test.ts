@@ -114,6 +114,7 @@ describe('company choices', () => {
       signRoundYears: 5,
       pumpingLog: false,
       signalChecklist: false,
+      signedPaperPhotos: false,
       publicSiteEvents: false,
       workerCatchUp: false,
       recoveryYearJuly: false,

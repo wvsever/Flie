@@ -211,3 +211,7 @@ Accepted by the agent on 24 December 2026 with [ADR 0176](0176-technicians-job-p
 ## Amendment: a worker's own catch-up rest (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with the amendment of [ADR 0044](0044-working-time-advice.md). One more card, off by default: whether workers see their own catch-up rest for Sunday and public-holiday work on Today (`workerCatchUp`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: photos of a signed fire permission (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0189](0189-photos-of-events-and-signed-papers.md). One more card, off by default: whether the company keeps photos of a signed fire permission (`signedPaperPhotos`, a row of `company_choice_values`). A body without the field keeps its stored value.

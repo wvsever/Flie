@@ -89,6 +89,9 @@ import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
 import * as weekendWork from '../application/weekend-work';
 import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
 import * as asbestosCheck from '../application/asbestos-check';
+import type * as attachedFiles from '../application/attached-files';
+import * as projectDocuments from '../application/project-documents';
+import { DOCUMENT_MAX_BYTES, downloadName } from '../domain/attached-files';
 import * as firePermissions from '../application/fire-permissions';
 import * as groundWorks from '../application/ground-works';
 import { D1AsbestosCheckStore } from './adapters/d1-asbestos-check-store';
@@ -138,6 +141,7 @@ import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
+import { D1AttachedFileStore } from './adapters/d1-attached-file-store';
 import { D1HandoverShareStore } from './adapters/d1-handover-share-store';
 import { D1QuotationExtraStore } from './adapters/d1-quotation-extra-store';
 import { D1RenovationLoanStore } from './adapters/d1-renovation-loan-store';
@@ -1339,7 +1343,7 @@ const SITE_HANDLERS = {
   },
   // Fire permission in a customer's business (BC61, ADR 0121): a record, nothing waits for it.
   'workOrder.firePermission.get': siteRead(
-    (c) => firePermissions.readFirePermissionPage(c.sites, c.actor, id(c)),
+    async (c) => firePermissions.readFirePermissionPage(await attachedDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'workOrder.firePermission.put': siteMutation((c, b) =>
@@ -2057,6 +2061,7 @@ const extraDeps = (c: Context): quotationExtras.CustomerExtraDeps => ({
 const handoverDeps = (c: Context): handoverShares.CustomerHandoverDeps => ({
   ...c.sites,
   handovers: new D1HandoverShareStore(c.env.DB),
+  attached: new D1AttachedFileStore(c.env.DB),
   customerAccess: customerAccess(c.env.DB),
 });
 
@@ -4036,6 +4041,128 @@ function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
   };
 }
 
+/** With what attached files need: the store, and the key they are sealed with (ADR 0189). */
+const attachedDeps = async (
+  c: Context,
+): Promise<Context['sites'] & attachedFiles.AttachedFileDeps> => ({
+  ...c.sites,
+  attached: new D1AttachedFileStore(c.env.DB),
+  sealer: await recordSealer(c.env),
+});
+const publicEventDeps = async (c: Context): Promise<publicContracts.PublicEventDeps> => ({
+  ...(await attachedDeps(c)),
+  ...publicContractDeps(c),
+});
+
+/** Opening, storing and removing a photo of one record, sealed as every attached file is. */
+const attachedPhotoHandlers = <D>(of: {
+  readonly deps: (c: Context) => Promise<D>;
+  readonly open: AttachedPhotoCall<D, attachedFiles.OpenedFile>;
+  readonly add: (
+    deps: D,
+    actor: Actor | null,
+    ownerId: string,
+    upload: {
+      readonly photoId: string;
+      readonly bytes: Uint8Array;
+      readonly declaredType: string | null;
+    },
+  ) => Promise<Result<{ readonly id: string; readonly replayed: boolean }>>;
+  readonly remove: AttachedPhotoCall<D, { readonly removed: true }>;
+}): Record<'get' | 'put' | 'remove', Handler> => ({
+  get: async (c) => {
+    const photoId = c.params['photoId'] ?? '';
+    const result = await of.open(await of.deps(c), c.actor, id(c), photoId);
+    if (!result.ok) return respond(c, result, () => null);
+    const { file, bytes } = result.value;
+    return photoResponse(c, file.content.contentType, bytes.byteLength, bytes);
+  },
+  put: async (c) => {
+    const upload = await photoUpload(c);
+    if (upload instanceof Response) return upload;
+    const photoId = c.params['photoId'] ?? '';
+    const result = await of.add(await of.deps(c), c.actor, id(c), { photoId, ...upload });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  remove: siteRead(
+    async (c) => of.remove(await of.deps(c), c.actor, id(c), c.params['photoId'] ?? ''),
+    (value) => value,
+  ),
+});
+type AttachedPhotoCall<D, T> = (
+  deps: D,
+  actor: Actor | null,
+  ownerId: string,
+  photoId: string,
+) => Promise<Result<T>>;
+
+/** Downloaded, never shown in Flie's own origin: a file from outside may hold anything. */
+function documentResponse(c: Context, { file, bytes }: attachedFiles.OpenedFile): Response {
+  const { contentType } = file.content;
+  const name = downloadName(file.document?.title ?? '', contentType);
+  const response = photoResponse(c, contentType, bytes.byteLength, bytes);
+  response.headers.set('content-disposition', `attachment; filename="${name}"`);
+  response.headers.set('content-security-policy', "default-src 'none'; sandbox");
+  return response;
+}
+
+const eventPhotos = attachedPhotoHandlers({
+  deps: publicEventDeps,
+  open: publicContracts.openEventPhoto,
+  add: publicContracts.addEventPhoto,
+  remove: publicContracts.removeEventPhoto,
+});
+const signedCopies = attachedPhotoHandlers({
+  deps: attachedDeps,
+  open: firePermissions.openSignedCopy,
+  add: firePermissions.addSignedCopy,
+  remove: firePermissions.removeSignedCopy,
+});
+
+/** Files attached to a record (BC40, BC43, BC61 and BC62; ADRs 0188 and 0189). */
+const ATTACHED_FILE_HANDLERS = {
+  'publicEventPhoto.get': eventPhotos.get,
+  'publicEventPhoto.put': eventPhotos.put,
+  'publicEventPhoto.remove': eventPhotos.remove,
+  'signedCopyPhoto.get': signedCopies.get,
+  'signedCopyPhoto.put': signedCopies.put,
+  'signedCopyPhoto.remove': signedCopies.remove,
+  'project.documents.list': siteRead(
+    async (c) => projectDocuments.listProjectDocuments(await attachedDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.documents.announce': added(async (c, b) =>
+    projectDocuments.announceDocument(await attachedDeps(c), c.actor, id(c), b),
+  ),
+  'projectDocument.remove': siteRead(
+    async (c) => projectDocuments.removeDocument(await attachedDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'projectDocument.file.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, DOCUMENT_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const deps = await attachedDeps(c);
+    const result = await projectDocuments.storeDocument(deps, c.actor, id(c), bytes);
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'projectDocument.file.get': async (c) => {
+    const result = await projectDocuments.openDocument(await attachedDeps(c), c.actor, id(c));
+    return result.ok ? documentResponse(c, result.value) : respond(c, result, () => null);
+  },
+  'customer.project.document': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const result = await projectDocuments.openSharedDocument(
+      { ...handoverDeps(c), ...(await attachedDeps(c)) },
+      c.customer,
+      id(c),
+      c.params['documentId'] ?? '',
+    );
+    return result.ok ? documentResponse(c, result.value) : respond(c, result, () => null);
+  },
+} satisfies Partial<Record<RouteId, Handler>>;
+
 const publicAdvanceDeps = (c: Context): publicAdvances.PublicAdvanceDeps => ({
   ...c.sites,
   advances: new D1PublicAdvanceStore(c.env.DB),
@@ -4074,7 +4201,7 @@ const PUBLIC_CONTRACT_HANDLERS = {
     (value) => value,
   ),
   'worksite.publicEvents.get': siteRead(
-    (c) => publicContracts.getSitePublicEvents(publicContractDeps(c), c.actor, id(c)),
+    async (c) => publicContracts.getSitePublicEvents(await publicEventDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'worksite.publicEvents.add': added((c, b) =>
@@ -4093,14 +4220,14 @@ const PUBLIC_CONTRACT_HANDLERS = {
     MAX_LINES_JSON_BYTES,
   ),
   'project.publicEvents.list': siteRead(
-    (c) => publicContracts.getPublicEvents(publicContractDeps(c), c.actor, id(c)),
+    async (c) => publicContracts.getPublicEvents(await publicEventDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'publicEvent.save': siteMutation((c, b) =>
     publicContracts.savePublicEvent(publicContractDeps(c), c.actor, id(c), b),
   ),
   'publicEvent.remove': siteRead(
-    (c) => publicContracts.removePublicEvent(publicContractDeps(c), c.actor, id(c)),
+    async (c) => publicContracts.removePublicEvent(await publicEventDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'publicClaim.remove': siteRead(
@@ -5738,6 +5865,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...MAINTENANCE_HANDLERS,
   ...SERVICE_JOB_HANDLERS,
   ...ENERGY_EVIDENCE_HANDLERS,
+  ...ATTACHED_FILE_HANDLERS,
   ...INSTALLED_DEVICE_HANDLERS,
   ...VEHICLE_LETTER_HANDLERS,
   ...OFFICE_MONEY_HANDLERS,

@@ -1884,7 +1884,14 @@ export interface CustomerExtra {
 /** One line of a project's handover dossier (BC40, ADR 0085). */
 export interface DossierLine {
   readonly section:
-    'certificates' | 'work' | 'signatures' | 'photos' | 'materials' | 'energy' | 'snags';
+    | 'certificates'
+    | 'work'
+    | 'signatures'
+    | 'photos'
+    | 'materials'
+    | 'energy'
+    | 'documents'
+    | 'snags';
   /** Stable over time within a section. */
   readonly key: string;
   /** What a person named it, or the code of a listed certificate. */
@@ -1917,6 +1924,8 @@ export interface CustomerHandoverPage {
     readonly sections: readonly DossierLine['section'][];
     readonly lines: readonly DossierLine[];
     readonly receivedAt: string | null;
+    /** The documents in it that can still be opened (ADR 0188). */
+    readonly documents?: readonly string[];
   } | null;
   /** The version shared before it, to say what changed. */
   readonly previous: { readonly number: number; readonly lines: readonly DossierLine[] } | null;

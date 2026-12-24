@@ -324,7 +324,7 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Evidence of what was done or found',
     },
     groups: WORKERS,
-    when: ['service.photos', 'holds.photos', 'choice.neighbourPhotos'],
+    when: ['service.photos', 'holds.photos', 'choice.neighbourPhotos', 'choice.signedPaperPhotos'],
     periods: [
       {
         setting: 'period.photoDays',
@@ -353,6 +353,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'foto’s van de straat en de buren vóór de werken',
           fr: 'photos de la rue et des voisins avant les travaux',
           en: 'photos of the street and the neighbours before the works',
+        },
+      },
+      {
+        when: 'choice.signedPaperPhotos',
+        data: {
+          nl: 'foto’s van een getekende vuurvergunning, met naam en handtekening, versleuteld bewaard; ze blijven zolang als afgesloten dossiers, of vijf jaar',
+          fr: 'photos d’un permis de feu signé, avec nom et signature, conservées chiffrées ; elles restent aussi longtemps que les dossiers clos, ou cinq ans',
+          en: 'photos of a signed fire permission, with name and signature, stored encrypted; they stay as long as ended records, or five years',
         },
       },
     ],
@@ -1318,6 +1326,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Lijst van ploegwerk op de werf',
     fr: 'Liste du travail en équipe sur chantier',
     en: 'List of team work on site',
+  },
+  'choice.signedPaperPhotos': {
+    nl: 'Foto’s van een getekende vuurvergunning',
+    fr: 'Photos d’un permis de feu signé',
+    en: 'Photos of a signed fire permission',
   },
   'choice.neighbourPhotos': {
     nl: 'Foto’s van de straat en de buren',

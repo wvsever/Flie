@@ -155,6 +155,7 @@
 | [D-1bfbf80b-1dd2-4dd8-970f-b28f698dc017](decisions/d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017.md#d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017) | Boilers and cooling in service, as a company choice (BC57) |
 | [D-893a0911-4651-4eba-821c-17be861549dc](decisions/d-893a0911-4651-4eba-821c-17be861549dc.md#d-893a0911-4651-4eba-821c-17be861549dc) | Energy performance evidence per project, as a company choice (BC62) |
 | [D-5773c983-aa2f-476d-ad49-356f6653f692](decisions/d-5773c983-aa2f-476d-ad49-356f6653f692.md#d-5773c983-aa2f-476d-ad49-356f6653f692) | BC50, BC55 and BC51: refund dates without storing anything, part-time notice and team-work lists as company choices, off by default |
+| [D-51ee7866-df6d-47c2-9c36-f392ca096645](decisions/d-51ee7866-df6d-47c2-9c36-f392ca096645.md#d-51ee7866-df6d-47c2-9c36-f392ca096645) | BC40 and BC62: documents of a project |
 | [D-66e75aa4-ed2d-43e3-acaf-fcb84388ca39](decisions/d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39.md#d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39) | BC49: hazardous products per site, their safety data sheets and the diisocyanate training (ADR 0114) |
 | [D-89e333c7-c8f0-421a-8c9f-1c471a5cf456](decisions/d-89e333c7-c8f0-421a-8c9f-1c471a5cf456.md#d-89e333c7-c8f0-421a-8c9f-1c471a5cf456) | BC52: waste removals per site as a company choice, off by default (ADR 0115) |
 | [D-f140303d-50e2-48de-9706-6d4f4d025302](decisions/d-f140303d-50e2-48de-9706-6d4f4d025302.md#d-f140303d-50e2-48de-9706-6d4f4d025302) | BC59: a quotation answers the customer's safety and health plan with two printed papers, advice only (ADR 0120) |
@@ -169,3 +170,4 @@
 | [D-4b0c257d-98db-4a76-8f65-e8c63405b6b6](decisions/d-4b0c257d-98db-4a76-8f65-e8c63405b6b6.md#d-4b0c257d-98db-4a76-8f65-e8c63405b6b6) | BC10: a VAT treatment suggested per invoice line and confirmed by the office |
 | [D-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35](decisions/d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35.md#d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35) | BC10: reduced VAT rates for special buildings and a suggestion on quotations |
 | [D-a8086d01-26c6-4a5c-886e-acf18828a798](decisions/d-a8086d01-26c6-4a5c-886e-acf18828a798.md#d-a8086d01-26c6-4a5c-886e-acf18828a798) | BC38: handing invoices to a Peppol provider |
+| [D-ac5a95c9-ad77-4781-9708-02b38fdc7ba8](decisions/d-ac5a95c9-ad77-4781-9708-02b38fdc7ba8.md#d-ac5a95c9-ad77-4781-9708-02b38fdc7ba8) | BC43 and BC61: photos of events and signed papers |
