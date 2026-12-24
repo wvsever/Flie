@@ -54,6 +54,14 @@ Every gap in the table above was researched on 24 December 2026. The table keeps
 | `p-540e0d6393a737e5f0f406c3` | Art. 6.2/3.1 | [lk-430d450d](../propositions/lk-430d450d-63c6-4e58-9715-1b398f8f9153.json), [lk-ffb708ce](../propositions/lk-ffb708ce-fe48-483e-b9d1-c824323f996f.json) |
 | `p-748597dc7674d9b6163404bf` | Art. 7.6.2 | [lk-fb285b2c](../propositions/lk-fb285b2c-3574-4bed-a872-14eec54696c1.json) |
 
+## Closing state, 24 December 2026
+
+At main `533b3c5160`, 113 of the 200 assigned passages are cited by at least one record and the other 87 have an outcome in this report without a record of their own. All 8 gap passages now have a record.
+
+144 active records cite an assigned passage. For 126 of them the latest published review of the current text passes. The other 18 have no published review of their current text yet, or one that asks for a change. They are older records from other work, or records that other work changed after their review; they stay in the Factory's review queue. A passing review is not a RESEARCH_REVIEWED status, and policy can ask for a second review.
+
+Not established: whether every claim in a passage that a record cites is recorded.
+
 ## Notes and unknowns
 
 - Art. 9.1.11 also had limits for offices and schools before 2017 (§ 2) and a separate table for public organisations; both are recorded because the assigned passages start or end inside them.
