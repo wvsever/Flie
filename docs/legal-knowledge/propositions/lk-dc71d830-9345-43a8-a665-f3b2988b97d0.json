@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-dc71d830-9345-43a8-a665-f3b2988b97d0",
   "kind": "obligation",
   "title": "VAT Code art. 53, § 1 (FisconetPlus text from 20 February 2026): a taxable person with any right to deduct files a declaration when its activity starts, changes or stops, files a monthly VAT return (operations of the previous month, VAT due, deductions and revisions) and pays the VAT due within the filing period; small-enterprise-scheme taxable persons only file the start, change and stop declaration",
@@ -95,6 +95,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "3° de verschuldigd geworden belasting te voldoen binnen de termijn van indiening van de bij 2° voorgeschreven aangifte."
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-6e56090e44a1729b2f6b7b43",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 53, met ingang van 01.01.2025"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-6e56090e44a1729b2f6b7b43",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De tekst van art. 53, § 1, tweede lid, werd gewijzigd (Art. 7, W 21.03.2024, B.S. 09.04.2024, pg. 40955, Numac: 2024002757) eveneens met ingang van 01.01.2025"
     }
   ],
   "actor": {
@@ -138,14 +158,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "212b02ed2f491c16f9248555ebb329f8208cc70bf2fc1e46f450e76c7104a5d1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read VAT Code art. 53, §§ 1 and 1bis, in the text from 20 February 2026; the declarations, the monthly return, the payment and the two exceptions are as stated. It applies to a company that is a VAT taxable person."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e10", "e11"],
+      "note": "Start of the present wording of Art. 53 § 1, second paragraph, of the VAT Code, with the reference to Arts. 56bis to 56undecies (Act of 21 March 2024). An earlier wording referred only to Art. 56bis."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

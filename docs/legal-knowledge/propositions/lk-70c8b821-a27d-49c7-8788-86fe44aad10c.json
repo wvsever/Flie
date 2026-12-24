@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-70c8b821-a27d-49c7-8788-86fe44aad10c",
   "kind": "threshold",
-  "title": "Labour Act art. 31: young workers may work at most 8 hours a day and 40 hours a week, counting time with all employers; overtime above these limits only in art. 26 cases (art. 32)",
+  "title": "Labour Act art. 31: young workers may work at most 8 hours a day and 40 hours a week, counting time with all employers and, during part-time compulsory schooling, school or recognised training time (art. 19bis); overtime above these limits only in art. 26 cases (art. 32)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -175,6 +175,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "<W 1992-08-05/42, art. 6, 008; Inwerkingtreding : 01-02-1993>"
+    },
+    {
+      "id": "e18",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-9489352f5707f2246a382bf7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De tijd, door een jeugdige werknemer die nog onderworpen is aan de deeltijdse leerplicht zoals bedoeld bij artikel 1, § 1, van de wet van 29 juni 1983 betreffende de leerplicht besteed aan het volgen van onderwijs met beperkt leerplan of aan een voor de vervulling van de leerplicht erkende vorming, wordt als arbeidsduur beschouwd."
+    },
+    {
+      "id": "e19",
+      "sourceId": "fod-waso-working-time-and-reduction",
+      "sourceSha256": "eddfa79b54faea4a9516c07963ca3d22e8783297520f9d36f43a78baf940e624",
+      "passageId": "p-ae4bd717561d6e17cb171026",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor de jonge werknemers die onderworpen zijn aan de deeltijdse leerplicht, de tijd die wordt besteed aan het volgen van onderwijs met beperkt leerplan of aan een voor de vervulling van de leerplicht erkende vorming (Arbeidswet van 16 maart 1971, art. 19bis) ;"
+    },
+    {
+      "id": "e20",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-d4ab5a3e7943bd6840216d67",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Behoudens afwijking toegestaan door de in artikel 32, § 1, tweede lid, bedoelde ambtenaar wordt de inhaalrust ineens genomen vóór het einde van de week welke volgt op die waarin het overwerk is verricht."
     }
   ],
   "actor": {
@@ -182,8 +212,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Young workers may not work more than eight hours a day and forty hours a week.",
-    "evidenceIds": ["e1"]
+    "text": "Young workers may not work more than eight hours a day and forty hours a week, counting the time described in the conditions.",
+    "evidenceIds": ["e1", "e6", "e7", "e18"]
   },
   "conditions": [
     {
@@ -191,8 +221,8 @@
       "evidenceIds": ["e9"]
     },
     {
-      "text": "For this section, working time (arbeidsduur) is the time during which the young worker is at the disposal of one or more employers (art. 30, 3°), so hours worked for other employers count toward the 8-hour and 40-hour limits.",
-      "evidenceIds": ["e6", "e7"]
+      "text": "For this section, working time (arbeidsduur) is the time during which the young worker is at the disposal of one or more employers (art. 30, 3°), so hours worked for other employers count toward the 8-hour and 40-hour limits. For a young worker still subject to part-time compulsory schooling, the time spent in education with a reduced curriculum, or in training recognised for meeting compulsory schooling, also counts as working time (art. 19bis; the FPS Employment, guidance and not law, says the same), so school or training hours and hours on the job together may not exceed the limits.",
+      "evidenceIds": ["e6", "e7", "e18", "e19"]
     },
     {
       "text": "Section 3 of chapter III (arts. 30 to 34ter, young workers) is not among the sections that art. 3, § 1 (sections 1, 2 and 4 to 7) and § 3 (sections 2 and 4 to 7) exclude, so those exclusions, for example for managerial staff under § 3, do not remove young workers from these limits.",
@@ -205,8 +235,8 @@
       "evidenceIds": ["e3", "e4", "e5", "e11"]
     },
     {
-      "text": "Young workers who do overtime are entitled to catch-up rest equal to the overtime worked, counted as working time (art. 33, § 1); recorded in lk-9159858f-fae9-474e-9543-e38d9e618a83.",
-      "evidenceIds": ["e8"]
+      "text": "Young workers who do overtime are entitled to catch-up rest equal to the overtime worked, counted as working time and taken at once before the end of the week that follows the week of the overtime, unless the official designated by the King allows a deviation (art. 33, § 1); recorded in lk-9159858f-fae9-474e-9543-e38d9e618a83.",
+      "evidenceIds": ["e8", "e20"]
     },
     {
       "text": "On the joint body's concurring advice the King may set higher limits up to ten hours a day and fifty hours a week when art. 26 applies.",
@@ -225,7 +255,8 @@
     "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
     "The exclusion for home workers (art. 3bis) and other special regimes were not assessed for section 3 here; the definition of young worker is now taken from art. 2 (see conditions).",
     "For PC 124 construction workers, sector collective agreements and royal decree no. 213 (construction) may set specific working-time, overtime and catch-up-rest rules; those texts are not cited here and must be checked separately. No executable rule; empty collections do not imply absence.",
-    "LR5 improvement 2026-12-11: added the art. 2 definition of young worker and the art. 30, 3° rule that hours with all employers count together as conditions, and the art. 32 overtime exception in art. 26 cases (with three-day written notice) and the art. 33 catch-up rest; title widened accordingly. Whether a royal decree under art. 31, second sentence, has set higher limits is not known: none is archived. No separate record of art. 26 exists to link."
+    "LR5 improvement 2026-12-11: added the art. 2 definition of young worker and the art. 30, 3° rule that hours with all employers count together as conditions, and the art. 32 overtime exception in art. 26 cases (with three-day written notice) and the art. 33 catch-up rest; title widened accordingly. Whether a royal decree under art. 31, second sentence, has set higher limits is not known: none is archived. No separate record of art. 26 exists to link.",
+    "Art. 19bis stands in section 2 of chapter III, while art. 30, 3°, defines working time for section 3. That art. 19bis also counts for the limits of art. 31 is read from its wording, which concerns only young workers; the Act does not refer from one to the other."
   ],
   "review": null,
   "secondOpinions": [
