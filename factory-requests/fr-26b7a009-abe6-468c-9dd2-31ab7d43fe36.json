@@ -1,0 +1,1945 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-26b7a009-abe6-468c-9dd2-31ab7d43fe36",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1268,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b929624160926057086a102d",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "6bfa035cf070e822027c5e97fc2ff94e6ff63cf6",
+      "startedAt": "2026-12-24T01:25:10Z",
+      "completedAt": "2026-12-24T01:32:15Z",
+      "assigned": [
+        "lk-09652428-f5c6-47e2-b57a-d4736ac6834a",
+        "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+        "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+        "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af",
+        "lk-9feb0418-2635-4896-965a-944630c62943",
+        "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+        "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+        "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+        "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-09652428-f5c6-47e2-b57a-d4736ac6834a",
+          "inputSha256": "d040f2ab6fe9e9fd1a3af42084ef08f5f8f5425917eba203fa24753dac1d503c",
+          "outputSha256": "42431b0e4f8eb1a3e0ce0b94862f3b79f2d83907686994bd3a5f4cbf7dec113e",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Art. 5.2.4.0.1 (version from 20 September 2013, open end in the archived table of contents), 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.', is quoted as e4 and e5 and added as a scope condition; the content of those rubrics is not stated. The stated rule is unchanged.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "p-e8b83401d97fa00c81dfe5af"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8b83401d97fa00c81dfe5af",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Scope article 5.2.4.0.1 of section 5.2.4 added as a condition with quotation."
+        },
+        {
+          "propositionId": "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+          "inputSha256": "b2fb7c04a9ba35583da4eb1237292b701839810fac5c09654cd0cc37bb133a0a",
+          "outputSha256": "cfa650891651ca0635edd9ccd8cc78c969587b81a0363f3f9b3619050164998d",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e6",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, \u00a7 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e6",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1021c5afddf735c2b3b08030",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+        },
+        {
+          "propositionId": "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+          "inputSha256": "c7c6ddce8ab65b2995c3722d3a0b774c34a6180c54726819c85567431537a73a",
+          "outputSha256": "9ab4e568c5fa39a6ef8bf1acae048aa38f9a2d62afbf70e3df1c352d8c50a753",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-a f1] The scope article cited (art. 5.6.1.1.1 \u00a7 1) has a \u00a7 2 excluding short-term storage linked to transport (with a bring-back for regular short-term storage in ports, along quays or rail yards), read in context passage p-deeabd71f8da32adc8be24fc; the record does not mention it, unlike its rubric 17 sibling records. Of little practical weight for tanks buried in the ground.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the transport exclusion of art. 5.6.1.1.1 \u00a7 2 and its second subparagraph as an exception, or note it as not material for buried tanks.",
+              "evidenceIds": [
+                "e8"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Art. 5.6.1.1.1, \u00a7 2 (version from 1 June 2015) is quoted in full as e9 and e10: short-term storage linked to transport, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to the decree, but stores in ports, along quays or in rail yards intended for regular short-term storage are. Both are added as an exception. The stated rule is unchanged.",
+              "resolutionEvidence": [
+                "e9",
+                "e10",
+                "p-deeabd71f8da32adc8be24fc"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 5.6.1.1.1, \u00a7 2 excludes short-term storage linked to transport (with the counter-exception for regular short-term stores in ports, quays and rail yards) from section 5.6.1; the record cites \u00a7 1 of that article for scope but omits the exclusion, which its rubric 17 siblings state. Practically marginal for buried tanks.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the transport exclusion of art. 5.6.1.1.1, \u00a7 2 to the exceptions with its quotation.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Art. 5.6.1.1.1, \u00a7 2 (version from 1 June 2015) is quoted in full as e9 and e10: short-term storage linked to transport, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to the decree, but stores in ports, along quays or in rail yards intended for regular short-term storage are. Both are added as an exception. The stated rule is unchanged.",
+              "resolutionEvidence": [
+                "e9",
+                "e10",
+                "p-deeabd71f8da32adc8be24fc"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-deeabd71f8da32adc8be24fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3635f90ffdd36990cb507b64",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Transport exclusion of art. 5.6.1.1.1, \u00a7 2 and its counter-exception added with quotations."
+        },
+        {
+          "propositionId": "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af",
+          "inputSha256": "120f4d885df8a288f4d4467cbde82f5b4f9328f74387c7948f6b540663534000",
+          "outputSha256": "f6302e3ed2ffd5a9ce855f4f7eca93c81992ec3e2002a8ea36426fca83e05a06",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e7; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e7",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, \u00a7 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e7; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e7",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1021c5afddf735c2b3b08030",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+        },
+        {
+          "propositionId": "lk-9feb0418-2635-4896-965a-944630c62943",
+          "inputSha256": "e9dc274bdfc632a3a58778b8d960b1d9508a102e08ffe2c5a889ede9e80acebf",
+          "outputSha256": "8795ef029a87f12e8c690291af95dc2423699c3c0f6f7a88277ee731c84910d1",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e6",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, \u00a7 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e6",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1021c5afddf735c2b3b08030",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+        },
+        {
+          "propositionId": "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+          "inputSha256": "d25a50f643e39205d718bd743e0ec3036d883606b4d162706b8df670313b0071",
+          "outputSha256": "962612c2ded9171820e4c6a1933f07c3ad3dbf1be95d34ceef9868b8c98b5116",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e6",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, \u00a7 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e6",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1021c5afddf735c2b3b08030",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+        },
+        {
+          "propositionId": "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+          "inputSha256": "79ade9e3b917279df4de174ff3182803f2b3015ce95738a76f2b162bea5191ab",
+          "outputSha256": "1e81c575f14f75d7752bf126ac49edc4fa962cc6db9c15c257ab566859353efa",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-a f1] Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Art. 5.2.4.0.1 (version from 20 September 2013, open end in the archived table of contents), 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.', is quoted as e4 and e5 and added as a scope condition; the content of those rubrics is not stated. The stated rule is unchanged.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "p-e8b83401d97fa00c81dfe5af"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8b83401d97fa00c81dfe5af",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Scope article 5.2.4.0.1 of section 5.2.4 added as a condition with quotation."
+        },
+        {
+          "propositionId": "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+          "inputSha256": "66c233232e5a4df634579a752aa3b841f536bfc8f9b1b6aed2b473f1cea3d4e2",
+          "outputSha256": "b459daa2272ca59d9a7837e373b3f7048689c1fe75518be254caad17abea04a4",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e8; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e8",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, \u00a7 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e8; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+              "resolutionEvidence": [
+                "e8",
+                "p-1021c5afddf735c2b3b08030"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1021c5afddf735c2b3b08030",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+        },
+        {
+          "propositionId": "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4",
+          "inputSha256": "99d134b1270d48c33122d6794d06be75ef32123f5e094a721d3e2ab9bc0fe89e",
+          "outputSha256": "24e953fffed69d8cc0f159ef1d1d20e0f5381d620bf2e3d0469aa915401aa1f9",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-a f1] Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Art. 5.2.4.0.1 (version from 20 September 2013, open end in the archived table of contents), 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.', is quoted as e12 and e13 and added as a scope condition; the content of those rubrics is not stated. The stated rule is unchanged.",
+              "resolutionEvidence": [
+                "e12",
+                "e13",
+                "p-e8b83401d97fa00c81dfe5af"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8b83401d97fa00c81dfe5af",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+          ],
+          "notes": "Scope article 5.2.4.0.1 of section 5.2.4 added as a condition with quotation."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9140 propositions (worktree at main 6bfa035cf070 with the 9 corrections); no warning on these records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9140 records, 3180 edges, 0 errors, 0 dependency cycles, 31 warnings (none on these records)"
+        },
+        {
+          "command": "validate.proposition fr-dd0f70b5-face-4da3-9996-1abb21fbbb8d; validate.history fr-9b6f7922-f228-4b17-b8c9-0c19bd7325ce",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 9 records at main 6bfa035cf070 (schema, evidence, graph; expectedDigests matched); history requires an IMPROVEMENT chain from the starting digests"
+        }
+      ]
+    },
+    "propositions": {
+      "lk-09652428-f5c6-47e2-b57a-d4736ac6834a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-09652428-f5c6-47e2-b57a-d4736ac6834a",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.2.4.1.3, 1\u00b0, fifth subparagraph (acceptance of waste at landfills, basic characterisation; version from 4 October 2014): the operator keeps the required characterisation information for 10 years",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "ART. 5.2.4.1.3. (vanaf 2014-10-04)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "De exploitant bewaart de vereiste informatie gedurende een periode van 10 jaar."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f6f1d0c5c643b217b9c92173",
+            "versionId": "",
+            "versionStart": "2006-08-01",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Punt A van deze subafdeling schrijft de procedure voor het bepalen van de aanvaardbaarheid van afvalstoffen op stortplaatsen voor. Deze procedure bestaat uit de basiskarakterisering, een controletest en de verificatie ter plaatse."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e8b83401d97fa00c81dfe5af",
+            "versionId": "",
+            "versionStart": "2013-09-20",
+            "versionEnd": "",
+            "quote": "ART. 5.2.4.0.1. (vanaf 2013-09-20)"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e8b83401d97fa00c81dfe5af",
+            "versionId": "",
+            "versionStart": "2013-09-20",
+            "versionEnd": "",
+            "quote": "De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst."
+          }
+        ],
+        "actor": {
+          "text": "The operator ('de exploitant'); in this subsection on the acceptance of waste at landfills, read as the landfill operator, which the sentence does not state expressly.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Keeps the required characterisation information.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Section 5.2.4 (landfills) applies to the installations listed in rubrics 2.3.6 and 2.4.4 of the classification list (art. 5.2.4.0.1, version from 20 September 2013).",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "For a period of 10 years; the text does not say from when the period runs. Article version from 4 October 2014.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Retention: 10 years.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows art. 5.2.4.1.3 in the version from 4 October 2014 and art. 5.2.4.1.1 in the version from 1 August 2006 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "Point 3\u00b0, a), 2) distinguishes the operator of the producing installation ('exploitant van de installatie') from the landfill operator ('exploitant van de stortplaats'); the retention sentence uses the bare term. The control-test results of art. 5.2.4.1.4, \u00a7 4 are also kept 10 years (not claimed).",
+          "For Flie: a contractor delivering waste is not the landfill operator; this duty is shown for context only.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-8f85051e-b249-49f1-9076-95981c65d304, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined duties of different actors in art. 5.2.4.1.3; this record states the operator's 10-year retention of the characterisation information (1\u00b0, fifth subparagraph). Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW finding of claude-w25-rev-a (package lp-a537b261eb8ca02ef7184274), the scope article of section 5.2.4, art. 5.2.4.0.1 (installations of rubrics 2.3.6 and 2.4.4 of the classification list), is added as a condition with its quotation; the content of those rubrics was not read here. The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8f85051e-b249-49f1-9076-95981c65d304",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on basic characterisation of waste at landfills (art. 5.2.4.1.3)."
+          }
+        ]
+      },
+      "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.17.4.3.10, \u00a7 2, first and second sentences (stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4, rubric 17; version from 1 June 2015): the contents of a leaking container are pumped or transferred without delay into another suitable container, and spilled liquids are immobilised without delay and put into a drum intended for that purpose",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-38e747cdd88a032a0754061f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "ART. 5.17.4.3.10. (vanaf 2015-06-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-ec755265b95d8210434dc9a2",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a72. De inhoud van een lekkende houder wordt onverwijld in een andere geschikte houder overgepompt of overgeladen. Gemorste vloeistoffen worden onverwijld ge\u00efmmobiliseerd en in een speciaal daartoe bestemd vat gebracht."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bed215324516fc36b4f4ceb3",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 van de indelingslijst voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a72. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit reglement."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-256c0827eccaf30608e03f3f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Voor de vloeibare brandstoffen dient enkel rekening gehouden met het gevarenpictogram GHS02."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1021c5afddf735c2b3b08030",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders"
+          }
+        ],
+        "actor": {
+          "text": "The operator of a store of dangerous liquids under section 5.17.4 of VLAREM II (installations of rubric 17 in so far as they concern dangerous solids or liquids), subsection 5.17.4.3 (storage of dangerous liquids in above-ground containers, 'bovengrondse houders', per the heading of that subsection).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Pumps or transfers the contents of a leaking container into another suitable container, and immobilises spilled liquids and puts them into a drum intended for that purpose.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The duty arises when a container leaks or liquid is spilled.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Section 5.17.4 applies to installations of rubric 17 in so far as they concern dangerous solids or liquids; for liquid fuels only hazard pictogram GHS02 counts (art. 5.17.4.1.2, \u00a7 1).",
+            "evidenceIds": [
+              "e3",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to these rules (art. 5.17.4.1.2, \u00a7 2; the second subparagraph brings back stores in ports, along quays or in rail yards intended for regular short-term storage, see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Without delay ('onverwijld'); article version recorded as in force from 1 June 2015.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows arts. 5.17.4.1.1, 5.17.4.1.2, 5.17.4.3.10 and 5.17.4.3.11 in the versions from 1 June 2015 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "The third sentence of \u00a7 2 (intervention materials kept present) is a separate record split from the same original.",
+          "For Flie: spill-response materials and the rainwater check fit an office-defined checklist for a depot store, and a spill could be logged as an incident with photos; Flie does not report to authorities and does not claim compliance.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined separately amendable duties of arts. 5.17.4.3.10 and 5.17.4.3.11 with different triggers; this record states art. 5.17.4.3.10, \u00a7 2, first and second sentences (leaking containers and spills dealt with without delay). Quotations re-checked against the archived Codex text; the scope article 5.17.4.1.1 and the transport exclusion of art. 5.17.4.1.2, \u00a7 2 are added. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW findings of claude-w25-rev-a and claude-w25-rev-b (package lp-a537b261eb8ca02ef7184274), the title and actor now state that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers, quoting the subsection heading from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015); underground containers fall under subsection 5.17.4.2, which this record does not state. The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on spills, leaking containers and rainwater in bunds; the heading quoted is the article this record states."
+          }
+        ]
+      },
+      "lk-17f651a4-b99a-4f3e-96dd-804b4736964d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.6.1.2.4, \u00a7\u00a7 3 and 4 (stores of flammable liquids, rubric 6.4, underground tanks buried directly in the ground; version from 1 January 2025): before a metal tank with an individual water capacity of 10,000 l or more and its pipes is placed inside a water-catchment area or protection zone type I or II, or near electrical conductors where significant stray currents may be present, an environmental expert in soil corrosion determines and categorises the corrosivity of the soil and backfill under annex 5.17.5 (not in extreme drought or frost), unless this was done in the last five years or cathodic protection is fitted without a study under the expert's supervision; 'corrosive' or 'highly corrosive' requires cathodic protection, 'moderately corrosive' allows corrosion monitoring with cathodic protection once a reading is more positive than -500 mV, and 'low corrosive' with adequate coating needs none; cathodic protection brings the tank, with metal pipes if needed, to -850 mV or more negative against Cu/CuSO4, at least -950 mV in anaerobic soil",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-d6eb4f121fc17f4de327100e",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "ART. 5.6.1.2.4. (vanaf 2025-01-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c8eb7cb63a5b359c049016fc",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "\u00a73. V\u00f3\u00f3r de plaatsing van een metalen houder met een individueel waterinhoudsvermogen vanaf 10.000 l, en de leidingen die erbij horen:\n1\u00b0 binnen een waterwingebied of een beschermingszone type I of II, of\n2\u00b0 in de omgeving van elektrische geleiders waar belangrijke zwerfstromen kunnen aanwezig zijn, wordt de corrosiviteit van de bodem en van de opvulgrond bepaald en gecategoriseerd door een milieudeskundige in de discipline bodemcorrosie, volgens de werkwijzen, vermeld in bijlage 5.17.5."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c8eb7cb63a5b359c049016fc",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Hierbij wordt de corrosiviteit van de grond op het diepste punt van de plaats waar de metalen houder komt te liggen, of de opvulgrond, gecategoriseerd als \"weinig corrosief\", \"matig corrosief\", \"corrosief\" of \"sterk corrosief\".\nDe bepaling van de corrosiviteit mag niet geschieden onder extreme omstandigheden van droogte of bij vorst."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c8eb7cb63a5b359c049016fc",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Van deze paragraaf mag afgezien worden als de corrosiviteit van de bodem en opvulgrond reeds werd bepaald tijdens de laatste vijf jaar of wanneer zonder voorafgaand bodemcorrosiviteitsonderzoek kathodische bescherming wordt aangebracht. Het aanbrengen van deze kathodische bescherming gebeurt onder toezicht van een milieudeskundige in de discipline bodemcorrosie."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-8502942c46fd4781339d9502",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "\u00a74. Kathodische bescherming:\n1\u00b0 als het resultaat van het onderzoek, vermeld in paragraaf 3, \"corrosief\" of \"sterk corrosief\" is, wordt kathodische bescherming aangebracht;\n2\u00b0 als het resultaat van het onderzoek, vermeld in paragraaf 3, \"matig corrosief\" is, mag er in eerste instantie voor geopteerd worden geen kathodische bescherming te plaatsen. In dit geval dient een corrosiemonitoring aan de hand van een permanente of periodieke potentiaalmeting uitgevoerd te worden; bij een potentiaalmeting meer positief dan -500 mV ten opzichte van een Cu/CuSO4 referentie-elektrode, wijzend op mogelijke corrosie of zwerfstromen, wordt kathodische bescherming aangebracht;\n3\u00b0 als het resultaat van het onderzoek, vermeld in paragraaf 3, \"weinig corrosief\" is en de houder is adequaat bekleed, is kathodische bescherming niet noodzakelijk."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-8502942c46fd4781339d9502",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "De kathodische bescherming brengt het gehele oppervlak van de houder, met inbegrip van de metalen leidingen (indien nodig), op een potentiaal van -850 mV of een grotere negatieve waarde gemeten ten opzichte van een Cu/CuSO4 referentie-elektrode. In ana\u00ebrobe gronden bedraagt deze potentiaal ten minste -950 mV."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-49485fc9ef475d381f7fc595",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "\u00a71. Houders die rechtstreeks in de grond worden ingegraven, worden vervaardigd conform een code van goede praktijk als vermeld in bijlage 5.17.2, die bij dit besluit is gevoegd."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3635f90ffdd36990cb507b64",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a71. Deze afdeling is van toepassing op de opslagplaatsen voor brandbare vloeistoffen zoals ingedeeld in rubriek 6.4 van de indelingslijst."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-deeabd71f8da32adc8be24fc",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a72. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit besluit."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-deeabd71f8da32adc8be24fc",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Wanneer de vloeistoffen, vermeld in dit besluit, echter worden opgeslagen in opslagplaatsen die gelegen zijn in havens, langs kaden of spoorwegemplacementen en die bestemd zijn om regelmatig dergelijke vloeistoffen kortstondig op te slaan, dan zijn deze opslagplaatsen wel onderworpen aan de voorschriften van dit besluit."
+          }
+        ],
+        "actor": {
+          "text": "Operator of a store of flammable liquids classified under rubric 6.4 placing a metal tank directly in the ground, with an environmental expert in the discipline of soil corrosion.",
+          "evidenceIds": [
+            "e2",
+            "e7",
+            "e8"
+          ]
+        },
+        "action": {
+          "text": "Has the corrosivity of the soil at the deepest point of the tank location, or of the backfill, determined and categorised as low corrosive, moderately corrosive, corrosive or highly corrosive before placement, and fits cathodic protection according to the result.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Metal tank with an individual water capacity of 10,000 l or more, with its pipes, buried directly in the ground (art. 5.6.1.2.4 governs tanks buried directly in the ground).",
+            "evidenceIds": [
+              "e2",
+              "e7"
+            ]
+          },
+          {
+            "text": "The tank is placed inside a water-catchment area or protection zone type I or II, or near electrical conductors where significant stray currents may be present.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Result 'corrosive' or 'highly corrosive': cathodic protection is fitted; 'moderately corrosive': cathodic protection may at first be omitted, but corrosion is then monitored by permanent or periodic potential measurement and cathodic protection is fitted when a reading is more positive than -500 mV against a Cu/CuSO4 electrode; 'low corrosive' with an adequately coated tank: cathodic protection is not necessary.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "The determination is not made in extreme drought or frost; the methods are those of annex 5.17.5.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Section 5.6.1 applies to stores of flammable liquids classified under rubric 6.4.",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The study may be skipped if the corrosivity of the soil and backfill was determined in the last five years, or if cathodic protection is fitted without prior study; fitting it is then supervised by a soil-corrosion expert.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer to or from another mode of transport in ports, on quays or in rail yards, is not subject to the decree (art. 5.6.1.1.1, \u00a7 2, first subparagraph); stores in ports, along quays or in rail yards intended for regular short-term storage of such liquids remain subject to it (second subparagraph).",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before placement of the tank; article version from 1 January 2025.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Cathodic protection brings the whole tank surface, including metal pipes if needed, to -850 mV or more negative against a Cu/CuSO4 reference electrode, at least -950 mV in anaerobic soil; monitoring threshold -500 mV.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows arts. 5.6.1.1.1 (version from 1 June 2015) and 5.6.1.2.4 (version from 1 January 2025) with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "Which regime applies to a given depot tank (rubric 6.4 here, or rubric 17 and section 5.17.4 for dangerous liquids, see the parallel record split from the same original) depends on its classification and CLP labelling (see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4) and was not verified; the environmental permit may set other or additional conditions. The transitional rules for existing tanks and tanks classified from 1 June 2015 (arts. 5.6.1.2.11 and 5.6.1.2.12) are not claimed.",
+          "Whether a site lies in a water-catchment area (waterwingebied) or protection zone is decided under the decree of 27 March 1985 and its delimitations, which were not consulted; Flie must not infer it. The methods of annex 5.17.5 were not read.",
+          "For an excavation contractor the study is ordered by the operator; Flie could at most record that a study or cathodic-protection report exists, never assess corrosivity.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-93946c7d-d159-46d1-a9a9-631850f6efca, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined two articles of different sections with different scopes and thresholds and applied the \u00a7 4 cathodic-protection rules of one article to both; this record states art. 5.6.1.2.4, \u00a7\u00a7 3 and 4 (rubric 6.4), quoting its own \u00a7 4. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW findings of claude-w25-rev-a and claude-w25-rev-b (package lp-a537b261eb8ca02ef7184274), the transport exclusion of art. 5.6.1.1.1, \u00a7 2 and its second-subparagraph counter-exception are added with quotations (version from 1 June 2015). The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-93946c7d-d159-46d1-a9a9-631850f6efca",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on the soil-corrosivity study and cathodic protection for directly buried metal tanks."
+          }
+        ]
+      },
+      "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.17.4.3.11 (stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4, rubric 17; version from 1 June 2015): all necessary measures are taken to remove regularly any rainwater in the bund; before removing it the operator makes sure that the water contains no stored product, and if it does, the operator takes all measures to prevent pollution of soil, groundwater or surface water",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a334472ec31e9aea66d0eefe",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "ART. 5.17.4.3.11. (vanaf 2015-06-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a334472ec31e9aea66d0eefe",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Alle nodige maatregelen worden getroffen om het hemelwater dat zich eventueel in de inkuiping bevindt regelmatig te verwijderen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a334472ec31e9aea66d0eefe",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Alvorens het hemelwater te verwijderen, verzekert de exploitant zich van de afwezigheid van het opgeslagen product in het water. Ingeval het water opgeslagen producten bevat, treft hij alle maatregelen om verontreiniging van bodem, grond- of oppervlaktewater te voorkomen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bed215324516fc36b4f4ceb3",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 van de indelingslijst voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a72. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit reglement."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-256c0827eccaf30608e03f3f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Voor de vloeibare brandstoffen dient enkel rekening gehouden met het gevarenpictogram GHS02."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1021c5afddf735c2b3b08030",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders"
+          }
+        ],
+        "actor": {
+          "text": "The operator of a store of dangerous liquids under section 5.17.4 of VLAREM II (installations of rubric 17 in so far as they concern dangerous solids or liquids), subsection 5.17.4.3 (storage of dangerous liquids in above-ground containers, 'bovengrondse houders', per the heading of that subsection).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4",
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "Takes the necessary measures to remove rainwater from the bund regularly, after checking that it contains no stored product.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Before removal the operator makes sure that the water contains no stored product; if it does, the operator takes all measures to prevent pollution of soil, groundwater or surface water.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Section 5.17.4 applies to installations of rubric 17 in so far as they concern dangerous solids or liquids; for liquid fuels only hazard pictogram GHS02 counts (art. 5.17.4.1.2, \u00a7 1).",
+            "evidenceIds": [
+              "e4",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to these rules (art. 5.17.4.1.2, \u00a7 2; the second subparagraph brings back stores in ports, along quays or in rail yards intended for regular short-term storage, see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Regularly; the text sets no fixed interval. Article version recorded as in force from 1 June 2015.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows arts. 5.17.4.1.1, 5.17.4.1.2, 5.17.4.3.10 and 5.17.4.3.11 in the versions from 1 June 2015 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "The text does not say how the absence of product is to be checked or where the rainwater may be discharged.",
+          "For Flie: spill-response materials and the rainwater check fit an office-defined checklist for a depot store, and a spill could be logged as an incident with photos; Flie does not report to authorities and does not claim compliance.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined separately amendable duties of arts. 5.17.4.3.10 and 5.17.4.3.11 with different triggers; this record states art. 5.17.4.3.11 (rainwater in the bund removed after checking for product). Quotations re-checked against the archived Codex text; the scope article 5.17.4.1.1 and the transport exclusion of art. 5.17.4.1.2, \u00a7 2 are added. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW findings of claude-w25-rev-a and claude-w25-rev-b (package lp-a537b261eb8ca02ef7184274), the title and actor now state that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers, quoting the subsection heading from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015); underground containers fall under subsection 5.17.4.2, which this record does not state. The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on spills, leaking containers and rainwater in bunds; the heading quoted is the article this record states."
+          }
+        ]
+      },
+      "lk-9feb0418-2635-4896-965a-944630c62943": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-9feb0418-2635-4896-965a-944630c62943",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.17.4.3.10, \u00a7 3 (stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4, rubric 17; version from 1 June 2015): the collection systems and collection pits are emptied regularly and at least after each incident, and the resulting waste stream is removed in an appropriate way",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-38e747cdd88a032a0754061f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "ART. 5.17.4.3.10. (vanaf 2015-06-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-ffe9be45f2f62c8b7147f165",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a73. De opvanginrichtingen en de opvangputten worden regelmatig, en ten minste na elke calamiteit, geledigd. De verkregen afvalstroom wordt op een aangepaste manier verwijderd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bed215324516fc36b4f4ceb3",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 van de indelingslijst voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a72. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit reglement."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-256c0827eccaf30608e03f3f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Voor de vloeibare brandstoffen dient enkel rekening gehouden met het gevarenpictogram GHS02."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1021c5afddf735c2b3b08030",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders"
+          }
+        ],
+        "actor": {
+          "text": "The operator of a store of dangerous liquids under section 5.17.4 of VLAREM II (installations of rubric 17 in so far as they concern dangerous solids or liquids), subsection 5.17.4.3 (storage of dangerous liquids in above-ground containers, 'bovengrondse houders', per the heading of that subsection).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Empties the collection systems and collection pits and removes the resulting waste stream in an appropriate way.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Section 5.17.4 applies to installations of rubric 17 in so far as they concern dangerous solids or liquids; for liquid fuels only hazard pictogram GHS02 counts (art. 5.17.4.1.2, \u00a7 1).",
+            "evidenceIds": [
+              "e3",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to these rules (art. 5.17.4.1.2, \u00a7 2; the second subparagraph brings back stores in ports, along quays or in rail yards intended for regular short-term storage, see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Regularly and at least after each incident ('calamiteit'); the text sets no fixed interval. Article version recorded as in force from 1 June 2015.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows arts. 5.17.4.1.1, 5.17.4.1.2, 5.17.4.3.10 and 5.17.4.3.11 in the versions from 1 June 2015 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "How the waste stream is 'removed appropriately' is governed by waste law (VLAREMA), not read here.",
+          "For Flie: spill-response materials and the rainwater check fit an office-defined checklist for a depot store, and a spill could be logged as an incident with photos; Flie does not report to authorities and does not claim compliance.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined separately amendable duties of arts. 5.17.4.3.10 and 5.17.4.3.11 with different triggers; this record states art. 5.17.4.3.10, \u00a7 3 (emptying collection systems and pits, removal of the waste stream). Quotations re-checked against the archived Codex text; the scope article 5.17.4.1.1 and the transport exclusion of art. 5.17.4.1.2, \u00a7 2 are added. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW findings of claude-w25-rev-a and claude-w25-rev-b (package lp-a537b261eb8ca02ef7184274), the title and actor now state that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers, quoting the subsection heading from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015); underground containers fall under subsection 5.17.4.2, which this record does not state. The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on spills, leaking containers and rainwater in bunds; the heading quoted is the article this record states."
+          }
+        ]
+      },
+      "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.17.4.3.10, \u00a7 2, third sentence (stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4, rubric 17; version from 1 June 2015): the necessary intervention means, such as absorbent and neutralising material, oversized drums and protective equipment, are present in the installation so that leaks, defective packaging, spills and other incidents can be dealt with at once and their possible harmful effects limited as far as possible",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-38e747cdd88a032a0754061f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "ART. 5.17.4.3.10. (vanaf 2015-06-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-ec755265b95d8210434dc9a2",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "In de inrichting zijn de nodige interventiemiddelen, zoals absorptie- en neutralisatiemateriaal, overmaatse vaten, beschermingsmiddelen, en dergelijke, aanwezig om in geval van lekkages, ondeugdelijke verpakking, morsen, en andere incidenten dadelijk te kunnen ingrijpen om de mogelijke schadelijke gevolgen maximaal te beperken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bed215324516fc36b4f4ceb3",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 van de indelingslijst voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a72. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit reglement."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-256c0827eccaf30608e03f3f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Voor de vloeibare brandstoffen dient enkel rekening gehouden met het gevarenpictogram GHS02."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1021c5afddf735c2b3b08030",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders"
+          }
+        ],
+        "actor": {
+          "text": "The operator of a store of dangerous liquids under section 5.17.4 of VLAREM II (installations of rubric 17 in so far as they concern dangerous solids or liquids), subsection 5.17.4.3 (storage of dangerous liquids in above-ground containers, 'bovengrondse houders', per the heading of that subsection).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Keeps the necessary intervention means present in the installation, such as absorbent and neutralising material, oversized drums and protective equipment.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The means serve to act at once in case of leaks, defective packaging, spills and other incidents, so as to limit their possible harmful effects as far as possible; the text lists examples ('zoals', 'en dergelijke') and sets no quantity.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Section 5.17.4 applies to installations of rubric 17 in so far as they concern dangerous solids or liquids; for liquid fuels only hazard pictogram GHS02 counts (art. 5.17.4.1.2, \u00a7 1).",
+            "evidenceIds": [
+              "e3",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to these rules (art. 5.17.4.1.2, \u00a7 2; the second subparagraph brings back stores in ports, along quays or in rail yards intended for regular short-term storage, see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "A standing duty; article version recorded as in force from 1 June 2015.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows arts. 5.17.4.1.1, 5.17.4.1.2, 5.17.4.3.10 and 5.17.4.3.11 in the versions from 1 June 2015 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "For Flie: spill-response materials and the rainwater check fit an office-defined checklist for a depot store, and a spill could be logged as an incident with photos; Flie does not report to authorities and does not claim compliance.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined separately amendable duties of arts. 5.17.4.3.10 and 5.17.4.3.11 with different triggers; this record states art. 5.17.4.3.10, \u00a7 2, third sentence (intervention means kept present). Quotations re-checked against the archived Codex text; the scope article 5.17.4.1.1 and the transport exclusion of art. 5.17.4.1.2, \u00a7 2 are added. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW findings of claude-w25-rev-a and claude-w25-rev-b (package lp-a537b261eb8ca02ef7184274), the title and actor now state that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers, quoting the subsection heading from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015); underground containers fall under subsection 5.17.4.2, which this record does not state. The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on spills, leaking containers and rainwater in bunds; the heading quoted is the article this record states."
+          }
+        ]
+      },
+      "lk-cfd6b099-4e96-4303-bf79-23744fa820df": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.2.4.1.3, 1\u00b0, fourth subparagraph (acceptance of waste at landfills, basic characterisation; version from 4 October 2014): the producer of the waste, or the person responsible for its management, is also responsible for the correctness of the information on the characterisation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "ART. 5.2.4.1.3. (vanaf 2014-10-04)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "De producent van de afvalstoffen, of de persoon die verantwoordelijk is voor het beheer ervan, is er tevens verantwoordelijk voor dat de informatie aangaande de karakterisering correct is."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "Basiskarakterisering is de eerste stap in de aanvaardingsprocedure en houdt een volledige karakterisering van de afvalstoffen in door het verzamelen van alle benodigde informatie voor het veilig verwijderen van de afvalstoffen op lange termijn. Voor elk type afvalstof is basiskarakterisering vereist."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e8b83401d97fa00c81dfe5af",
+            "versionId": "",
+            "versionStart": "2013-09-20",
+            "versionEnd": "",
+            "quote": "ART. 5.2.4.0.1. (vanaf 2013-09-20)"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e8b83401d97fa00c81dfe5af",
+            "versionId": "",
+            "versionStart": "2013-09-20",
+            "versionEnd": "",
+            "quote": "De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst."
+          }
+        ],
+        "actor": {
+          "text": "The producer of the waste, or the person responsible for its management (often the contractor for construction and demolition waste sent to a landfill).",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Is responsible for the correctness of the information on the characterisation of the waste.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The responsibility concerns the information of the basic characterisation required for each type of waste offered to a landfill.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Section 5.2.4 (landfills) applies to the installations listed in rubrics 2.3.6 and 2.4.4 of the classification list (art. 5.2.4.0.1, version from 20 September 2013).",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Article version from 4 October 2014; the text sets no time limit.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows art. 5.2.4.1.3 in the version from 4 October 2014 and art. 5.2.4.1.1 in the version from 1 August 2006 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "The text makes the producer or manager responsible for correct information; it does not say that this person carries out the characterisation. For waste produced regularly in the same process, point 3\u00b0, a), 2) requires the operator of the producing installation to provide all necessary information and to inform the landfill operator of process changes; that rule is not claimed here.",
+          "For Flie: construction and demolition waste that goes to a landfill (for example asbestos-containing waste) needs characterisation information; Flie could keep the characterisation document and waste code per site with the disposal receipts; it must not classify waste or claim acceptance.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-8f85051e-b249-49f1-9076-95981c65d304, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined duties of different actors in art. 5.2.4.1.3; this record states the responsibility of the producer or waste manager for the correctness of the characterisation information (1\u00b0, fourth subparagraph). Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW finding of claude-w25-rev-a (package lp-a537b261eb8ca02ef7184274), the scope article of section 5.2.4, art. 5.2.4.0.1 (installations of rubrics 2.3.6 and 2.4.4 of the classification list), is added as a condition with its quotation; the content of those rubrics was not read here. The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8f85051e-b249-49f1-9076-95981c65d304",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on basic characterisation of waste at landfills (art. 5.2.4.1.3)."
+          }
+        ]
+      },
+      "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.17.4.3.10, \u00a7 1 (stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4, rubric 17; version from 1 June 2015): all rooms where dangerous products are handled are built so that accidental spills and leaks can be collected; to prevent the spread of fire, rooms where flammable liquids of hazard category 1 or 2 are handled are built so that spills and leaks run into a collection system and then through collection gutters to one or more collection pits; that collection system may not be connected in any way, directly or indirectly, to a public sewer, surface water, a surface-water collection basin, a ditch or an aquifer",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-38e747cdd88a032a0754061f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "ART. 5.17.4.3.10. (vanaf 2015-06-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3b4ff4bb309230fb60244dbf",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a71. De constructie van alle ruimten voor de behandeling van gevaarlijke producten is zodanig uitgevoerd dat accidenteel gemorste stoffen of lekvloeistoffen kunnen opgevangen worden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3b4ff4bb309230fb60244dbf",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Om brandverspreiding te voorkomen wordt de constructie van alle ruimten voor de behandeling van ontvlambare vloeistoffen van gevarencategorie 1 of 2 zodanig uitgevoerd dat accidenteel gemorste stoffen en lekvloeistoffen in een opvanginrichting terechtkomen en vervolgens via opvanggoten naar \u00e9\u00e9n of meerdere opvangputten geleid worden."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3b4ff4bb309230fb60244dbf",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "De vermelde opvanginrichting mag op geen enkele manier, noch onrechtstreeks noch rechtstreeks, in verbinding staan met een openbare riolering, een oppervlaktewater, een verzamelbekken voor oppervlaktewater, een gracht of een grondwaterlaag."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-bed215324516fc36b4f4ceb3",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 van de indelingslijst voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "\u00a72. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit reglement."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-256c0827eccaf30608e03f3f",
+            "versionId": "",
+            "versionStart": "2015-06-01",
+            "versionEnd": "",
+            "quote": "Voor de vloeibare brandstoffen dient enkel rekening gehouden met het gevarenpictogram GHS02."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1021c5afddf735c2b3b08030",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders"
+          }
+        ],
+        "actor": {
+          "text": "The operator of a store of dangerous liquids under section 5.17.4 of VLAREM II (installations of rubric 17 in so far as they concern dangerous solids or liquids), subsection 5.17.4.3 (storage of dangerous liquids in above-ground containers, 'bovengrondse houders', per the heading of that subsection).",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8"
+          ]
+        },
+        "action": {
+          "text": "Builds every room where dangerous products are handled so that accidental spills and leaks can be collected.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "For rooms where flammable liquids of hazard category 1 or 2 are handled, spills and leaks run into a collection system (opvanginrichting) and then through collection gutters to one or more collection pits, to prevent the spread of fire.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The collection system mentioned ('de vermelde opvanginrichting') may not be connected in any way, directly or indirectly, to a public sewer, surface water, a surface-water collection basin, a ditch or an aquifer. The words refer back to the collection system of the category 1 or 2 sentence, the first sentence naming none; whether the bar also covers collection arrangements for other dangerous products is not settled by the text.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Section 5.17.4 applies to installations of rubric 17 in so far as they concern dangerous solids or liquids; for liquid fuels only hazard pictogram GHS02 counts (art. 5.17.4.1.2, \u00a7 1).",
+            "evidenceIds": [
+              "e5",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to these rules (art. 5.17.4.1.2, \u00a7 2; the second subparagraph brings back stores in ports, along quays or in rail yards intended for regular short-term storage, see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Article version recorded as in force from 1 June 2015; the duty concerns the construction of the rooms and has no deadline of its own.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows arts. 5.17.4.1.1, 5.17.4.1.2, 5.17.4.3.10 and 5.17.4.3.11 in the versions from 1 June 2015 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "Parallel rule for rubric 6.4 liquid fuels: lk-c9ef36fc-3585-44d6-a13e-e9eba84d4cbd (arts. 5.6.1.3.9-5.6.1.3.10); not a duplicate, as the scope differs.",
+          "Which rooms count as rooms 'voor de behandeling van gevaarlijke producten' is not defined in the passages read.",
+          "For Flie: spill-response materials and the rainwater check fit an office-defined checklist for a depot store, and a spill could be logged as an incident with photos; Flie does not report to authorities and does not claim compliance.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined separately amendable duties of arts. 5.17.4.3.10 and 5.17.4.3.11 with different triggers; this record states art. 5.17.4.3.10, \u00a7 1 (construction of handling rooms for collecting spills, the category 1-2 gutter and pit rule and the no-connection rule). Quotations re-checked against the archived Codex text; the scope article 5.17.4.1.1 and the transport exclusion of art. 5.17.4.1.2, \u00a7 2 are added. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW findings of claude-w25-rev-a and claude-w25-rev-b (package lp-a537b261eb8ca02ef7184274), the title and actor now state that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers, quoting the subsection heading from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015); underground containers fall under subsection 5.17.4.2, which this record does not state. The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on spills, leaking containers and rainwater in bunds; the heading quoted is the article this record states."
+          }
+        ]
+      },
+      "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.2.4.1.3 (acceptance of waste at landfills, basic characterisation; version from 4 October 2014): every type of waste needs a basic characterisation, the first step of the acceptance procedure, covering the essential requirements of point 2\u00b0 (among them source and origin, the producing process, treatment applied or why none is needed, composition and leaching behaviour, appearance, the European waste list code, hazardous properties for mirror entries, proof the waste is not excluded under art. 5.2.4.1.2, the landfill category, extra precautions and whether recycling or recovery is possible); as a rule the waste is tested; waste not produced regularly in the same process and not part of a characterised stream needs a characterisation of each batch; tests are not needed for waste on the list of point B, when all information is known and justified to OVAM's satisfaction, or when testing is impracticable or test procedures and acceptance criteria are lacking, which is justified and documented",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "ART. 5.2.4.1.3. (vanaf 2014-10-04)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "Basiskarakterisering is de eerste stap in de aanvaardingsprocedure en houdt een volledige karakterisering van de afvalstoffen in door het verzamelen van alle benodigde informatie voor het veilig verwijderen van de afvalstoffen op lange termijn. Voor elk type afvalstof is basiskarakterisering vereist."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "a) bron en oorsprong van de afvalstoffen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1cd6af8dc25f36d5b355607b",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "f) code volgens de Europese lijst van afvalstoffen"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-dac1acae218525d6006261cf",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "h) informatie waaruit blijkt dat de afvalstoffen niet onder de uitsluitingen van artikel 5.2.4.1.2 vallen;\ni) de stortplaatscategorie waarin de afvalstoffen kunnen worden aanvaard;\nj) zo nodig, aanvullende voorzorgsmaatregelen op de stortplaats;\nk) nagaan of recycling of nuttige toepassing van de afvalstoffen mogelijk is."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-dac1acae218525d6006261cf",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "3\u00b0 In de regel dient een afvalstof te worden getest om informatie, vermeld in 2\u00b0, te verkrijgen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-368492b1da41bc471281ff82",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "Het betreft hier afvalstoffen die niet regelmatig tijdens hetzelfde proces in dezelfde installatie ontstaan en die geen deel uitmaken van een gekarakteriseerde afvalstroom. Voor elke partij van dergelijk afval is karakterisering vereist."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-368492b1da41bc471281ff82",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "4\u00b0 In de volgende gevallen zijn tests voor de basiskarakterisering niet nodig :"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-368492b1da41bc471281ff82",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "a) de afvalstoffen staan op een lijst van stoffen waarvoor geen tests vereist zijn, zoals bepaald in punt B;\nb) alle benodigde informatie voor de basiskarakterisering is bekend en naar behoren gemotiveerd ten genoegen van de OVAM;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-368492b1da41bc471281ff82",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "c) bepaalde typen afval waarvoor het testen niet uitvoerbaar is of passende testprocedures en aanvaardingscriteria ontbreken. Dit dient te worden gemotiveerd en gedocumenteerd"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f6f1d0c5c643b217b9c92173",
+            "versionId": "",
+            "versionStart": "2006-08-01",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Punt A van deze subafdeling schrijft de procedure voor het bepalen van de aanvaardbaarheid van afvalstoffen op stortplaatsen voor. Deze procedure bestaat uit de basiskarakterisering, een controletest en de verificatie ter plaatse."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e8b83401d97fa00c81dfe5af",
+            "versionId": "",
+            "versionStart": "2013-09-20",
+            "versionEnd": "",
+            "quote": "ART. 5.2.4.0.1. (vanaf 2013-09-20)"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-e8b83401d97fa00c81dfe5af",
+            "versionId": "",
+            "versionStart": "2013-09-20",
+            "versionEnd": "",
+            "quote": "De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst."
+          }
+        ],
+        "actor": {
+          "text": "The text does not name who carries out the basic characterisation; it is the first step of the procedure for accepting waste at a landfill (subsection 5.2.4.1, point A). The responsibility of the producer or waste manager for the correctness of the information and the operator's retention duty are separate records.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e11"
+          ]
+        },
+        "action": {
+          "text": "Each type of waste offered to a landfill receives a basic characterisation covering the essential requirements of point 2\u00b0.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The essential requirements of point 2\u00b0 include, among others, the source and origin of the waste, its European waste list code, information showing that it is not excluded under art. 5.2.4.1.2, the landfill category in which it can be accepted, any extra precautions at the landfill and whether recycling or recovery is possible.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "As a rule the waste is tested to obtain the information of point 2\u00b0 (point 3\u00b0).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "Waste not produced regularly in the same process in the same installation and not part of a characterised waste stream needs a characterisation of each batch (point 3\u00b0, b)).",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "Section 5.2.4 (landfills) applies to the installations listed in rubrics 2.3.6 and 2.4.4 of the classification list (art. 5.2.4.0.1, version from 20 September 2013).",
+            "evidenceIds": [
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Tests for the basic characterisation are not needed for waste on the list of point B, when all information is known and duly justified to OVAM's satisfaction, or for types of waste for which testing is impracticable or appropriate test procedures and acceptance criteria are lacking; the last case is justified and documented.",
+            "evidenceIds": [
+              "e8",
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Basic characterisation is the first step of the acceptance procedure, which also comprises a control test and on-site verification (art. 5.2.4.1.1, \u00a7 2); article version from 4 October 2014.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open-data copy converted to plain text (flemish-vlarem-ii-1995). Force: the archived Codex copy of the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows art. 5.2.4.1.3 in the version from 4 October 2014 and art. 5.2.4.1.1 in the version from 1 August 2006 with an open end and the quoted wording; the Official Gazette texts of the amending decrees were not read, and force on 23 December 2026 was not verified.",
+          "Point B (acceptance criteria and the list of waste needing no tests), art. 5.2.4.1.2 (exclusions) and the control tests of art. 5.2.4.1.4 (at least yearly, results kept 10 years) were not claimed. The references to Directive 91/689/EEC and to VLAREMA annex 2.1 may be outdated.",
+          "Point 1\u00b0 states that waste whose basic characterisation shows that it meets the criteria of point B for a landfill category is deemed acceptable for that category, and otherwise is not; point 3\u00b0, a) sets what the characterisation of waste produced regularly in the same process contains. Neither is claimed here.",
+          "For Flie: construction and demolition waste that goes to a landfill (for example asbestos-containing waste) needs characterisation information; Flie could keep the characterisation document and waste code per site with the disposal receipts; it must not classify waste or claim acceptance.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-8f85051e-b249-49f1-9076-95981c65d304, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined duties of different actors in art. 5.2.4.1.3; this record states the requirement of a basic characterisation for each type of waste, with its content, the per-batch rule and the cases where no tests are needed. Quotations re-checked against the archived Codex text. The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: after the INITIAL_REVIEW finding of claude-w25-rev-a (package lp-a537b261eb8ca02ef7184274), the scope article of section 5.2.4, art. 5.2.4.0.1 (installations of rubrics 2.3.6 and 2.4.4 of the classification list), is added as a condition with its quotation; the content of those rubrics was not read here. The rule itself is unchanged.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8f85051e-b249-49f1-9076-95981c65d304",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound record on basic characterisation of waste at landfills (art. 5.2.4.1.3)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "6bfa035cf070e822027c5e97fc2ff94e6ff63cf6",
+  "createdAt": "2026-12-24T01:32:27Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
