@@ -22,6 +22,7 @@ import { RecognitionReminder } from './recognition-reminder';
 import { TenderReminder } from './tender-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
+import { VehicleLetterReminder } from './vehicle-letter-reminder';
 import { VehiclePaperReminder } from './vehicle-paper-reminder';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
@@ -37,6 +38,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     TenderReminder,
     RouterLink,
     SitePermitReminder,
+    VehicleLetterReminder,
     VehiclePaperReminder,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -175,6 +177,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <flie-dossier-reminder />
         <flie-site-permit-reminder />
         <flie-vehicle-paper-reminder />
+        <flie-vehicle-letter-reminder />
         <flie-recognition-reminder />
         <flie-tender-reminder />
       }

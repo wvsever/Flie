@@ -41,6 +41,7 @@ const DEFAULTS: CompanyChoices = {
     equipmentRegister: null,
     accidentLog: null,
     neighbourPhotos: null,
+    vehicleLetters: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
@@ -120,6 +121,7 @@ describe('CompanyChoicesPage', () => {
       'Equipment inspections',
       'Accidents and first aid',
       'Street and neighbours before the work',
+      'Traffic fines of company vehicles',
       'Weather stops: is your work on the 1981 list?',
       'Limosa receipt seen',
       'Flemish subcontractors: statement and documents',
@@ -218,6 +220,7 @@ describe('CompanyChoicesPage', () => {
     radio('equipmentRegister', 'true').click();
     radio('accidentLog', 'true').click();
     radio('neighbourPhotos', 'true').click();
+    radio('vehicleLetters', 'true').click();
     for (const name of [
       'workerTimeOff',
       'workerSignature',
@@ -278,6 +281,9 @@ describe('CompanyChoicesPage', () => {
       neighbourPhotos: true,
       neighbourPhotoYears: 5,
       neighbourInteriors: false,
+      vehicleLetters: true,
+      vehicleLetterDays: 90,
+      vehicleLetterYears: 3,
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,

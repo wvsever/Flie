@@ -219,6 +219,8 @@ import * as accidentLog from '../application/accident-log';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import * as siteCondition from '../application/site-condition';
 import { D1SiteConditionStore } from './adapters/d1-site-condition-store';
+import * as vehicleLetters from '../application/vehicle-letters';
+import { D1VehicleLetterStore } from './adapters/d1-vehicle-letter-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
 import * as withholdingChecks from '../application/withholding-checks';
@@ -2035,6 +2037,38 @@ const ACCIDENT_HANDLERS = {
   ),
   'accident.remove': siteRead(
     (c) => accidentLog.removeAccident(accidentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+function vehicleLetterDeps(c: Context): vehicleLetters.VehicleLetterDeps {
+  return {
+    ...c.sites,
+    vehicles: new D1VehicleStore(c.env.DB),
+    letters: new D1VehicleLetterStore(c.env.DB),
+  };
+}
+
+/** Letters about a vehicle's traffic fines, while the company records them (BC60, ADR 0128). */
+const VEHICLE_LETTER_HANDLERS = {
+  'vehicleLetters.list': siteRead(
+    (c) => vehicleLetters.listLetters(vehicleLetterDeps(c), c.actor),
+    (value) => value,
+  ),
+  'vehicleLetters.due': siteRead(
+    (c) => vehicleLetters.dueLetters(vehicleLetterDeps(c), c.actor),
+    (letters) => ({ letters }),
+  ),
+  'vehicleLetters.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehicleLetters.addLetter(vehicleLetterDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'vehicleLetter.update': siteMutation((c, b) =>
+    vehicleLetters.updateLetter(vehicleLetterDeps(c), c.actor, id(c), b),
+  ),
+  'vehicleLetter.remove': siteRead(
+    (c) => vehicleLetters.removeLetter(vehicleLetterDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3895,6 +3929,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_COORDINATION_HANDLERS,
   ...SITE_SAFETY_RECORD_HANDLERS,
   ...ACCIDENT_HANDLERS,
+  ...VEHICLE_LETTER_HANDLERS,
   ...CONDITION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
@@ -4251,6 +4286,14 @@ export default {
     );
     console.log(
       JSON.stringify({ level: 'info', message: 'site condition maintenance', ...condition }),
+    );
+    // Letters about a vehicle's fines (BC60, ADR 0128): the periods on Company choices. Counts only.
+    const letters = await vehicleLetters.vehicleLetterMaintenance(
+      { ...nightlySites, letters: new D1VehicleLetterStore(env.DB) },
+      now,
+    );
+    console.log(
+      JSON.stringify({ level: 'info', message: 'vehicle letter maintenance', ...letters }),
     );
     // Expense receipts (BC14, ADR 0037): their own period in whole years under Record retention.
     const period = await expenseReceipts.receiptPeriod(nightlySites, now);

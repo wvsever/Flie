@@ -69,6 +69,12 @@ async function fixture(): Promise<void> {
       "INSERT INTO accident_log (id, worker_id, place, happened_on, happened_at, told_on, commuting, activity, event, police, third_party, witnesses, handling, created_at, updated_at) VALUES (?, ?, 'Depot', '2026-06-02', '10:20', '2026-06-02', 0, 'Climbing (demo)', 'Slipped (demo)', 'no', 'no', 'no', 'first-aid', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
+      "INSERT INTO vehicles (id, label, odometer_unit, created_at, updated_at) VALUES ('60606060-1111-4222-8333-444455556666', 'Van 60 (demo)', 'km', ?, ?)",
+    ).bind(at, at),
+    env.DB.prepare(
+      "INSERT INTO vehicle_letters (id, vehicle_id, facts_on, sender, holder, worker_id, outcome, created_at, updated_at) VALUES ('60606060-2222-4222-8333-444455556666', '60606060-1111-4222-8333-444455556666', '2026-06-02', 'federal', 'company', ?, 'open', ?, ?)",
+    ).bind(ROBIN, at, at),
+    env.DB.prepare(
       "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2026-01-01', ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
     env.DB.prepare(
@@ -374,6 +380,7 @@ describe('personal data export', () => {
         'wageCategories',
         'travelDays',
         'vehicleAssignments',
+        'vehicleLetters',
         'trips',
         'tripCorrections',
         'expenseReceipts',

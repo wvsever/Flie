@@ -527,6 +527,17 @@ const SECTIONS: readonly {
           FROM accident_log WHERE worker_id = ?1 ORDER BY happened_on, happened_at`,
   },
   {
+    // Letters about a vehicle's fine that name them (BC60, ADR 0128), also while that is off.
+    name: 'vehicleLetters',
+    by: 'worker',
+    sql: `SELECT l.id, v.label AS vehicle, l.facts_on AS factsOn, l.facts_at AS factsAt, l.sender,
+            l.holder, l.sent_on AS sentOn, l.received_on AS receivedOn,
+            l.notified_on AS notifiedOn, l.reference, l.outcome, l.answered_on AS answeredOn,
+            l.closed_on AS closedOn, l.created_at AS recordedAt
+          FROM vehicle_letters l JOIN vehicles v ON v.id = l.vehicle_id
+          WHERE l.worker_id = ?1 ORDER BY l.facts_on, l.facts_at`,
+  },
+  {
     // Whether the company marked them a PC 124 blue-collar worker, and when they entered the
     // sector (ADR 0039, amendment of 5 December 2026).
     name: 'safetyProfile',
@@ -887,6 +898,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         )
         .bind(w),
       this.db.prepare('DELETE FROM accident_log WHERE worker_id = ?1').bind(w),
+      // Letters about a vehicle's fine (BC60, ADR 0128): the link to them ends for good, and the
+      // letter no longer shows whom the vehicle was assigned to.
+      this.db
+        .prepare(
+          `UPDATE vehicle_letters SET worker_id = NULL, link_ended_on = date(?2),
+             version = version + 1, updated_at = ?2 WHERE worker_id = ?1`,
+        )
+        .bind(w, at),
       this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
       // reference stay as the company's own record until their retention period ends.

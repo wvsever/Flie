@@ -154,6 +154,7 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-e7df486c-0a62-4385-8f93-bda674c0c838"></a>[BC17: a renovation premium sheet per invoice](decisions/d-e7df486c-0a62-4385-8f93-bda674c0c838.md)
 - <a id="d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915"></a>[BC36 with BC4: the owner accepts the Flemish chain check as a company setting](decisions/d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915.md)
 - <a id="d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18"></a>[Whole days not worked because of the weather become a company setting](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md)
+- <a id="d-1911626c-faf3-4a3a-998b-56b040001a63"></a>[BC60: letters about traffic fines on company vehicles](decisions/d-1911626c-faf3-4a3a-998b-56b040001a63.md)
 - <a id="d-8378d60c-46f1-455a-9146-4c18e0b8330a"></a>[BC54: photos of the street and the neighbours, and access over their land](decisions/d-8378d60c-46f1-455a-9146-4c18e0b8330a.md)
 - <a id="d-3014674e-b56e-448a-bdf1-d3d249093464"></a>[BC58: the dates of a public tender, on its quotation](decisions/d-3014674e-b56e-448a-bdf1-d3d249093464.md)
 

@@ -22,6 +22,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'accidents',
     loadComponent: () => import('./accidents').then((m) => m.Accidents),
   },
+  // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
+  {
+    path: 'vehicle-letters',
+    loadComponent: () => import('./vehicle-letters').then((m) => m.VehicleLetters),
+  },
   // An inspection dossier per site (BC37, ADR 0110), opened from the site page.
   {
     path: 'sites/:id/inspection',

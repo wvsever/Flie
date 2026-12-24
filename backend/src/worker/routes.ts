@@ -118,6 +118,11 @@ export type RouteId =
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
+  | 'vehicleLetters.list'
+  | 'vehicleLetters.due'
+  | 'vehicleLetters.add'
+  | 'vehicleLetter.update'
+  | 'vehicleLetter.remove'
   | 'worksite.condition.get'
   | 'worksite.condition.addRound'
   | 'conditionRound.update'
@@ -652,6 +657,13 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/access-notices/:id',
     methods: { PUT: 'accessNotice.update', DELETE: 'accessNotice.remove' },
+  },
+  // Letters about a vehicle's traffic fines, a company choice (BC60, ADR 0128): alleged offences.
+  { path: '/vehicle-letters', methods: { GET: 'vehicleLetters.list', POST: 'vehicleLetters.add' } },
+  { path: '/vehicle-letters/due', methods: { GET: 'vehicleLetters.due' } },
+  {
+    path: '/vehicle-letters/:id',
+    methods: { PUT: 'vehicleLetter.update', DELETE: 'vehicleLetter.remove' },
   },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
   { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },

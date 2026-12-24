@@ -38,6 +38,7 @@ export type ChoiceCard =
   | 'equipmentRegister'
   | 'accidentLog'
   | 'neighbourPhotos'
+  | 'vehicleLetters'
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
@@ -135,6 +136,10 @@ export interface CompanyChoices {
   readonly neighbourPhotos?: boolean;
   readonly neighbourPhotoYears?: number;
   readonly neighbourInteriors?: boolean;
+  /** Whether administrators record letters about traffic fines (BC60); off by default. */
+  readonly vehicleLetters?: boolean;
+  readonly vehicleLetterDays?: number;
+  readonly vehicleLetterYears?: number;
   /** Is the work on the 1981 weather decree's list (BC6, ADR 0091)? Null while not known. */
   readonly weatherListActivity?: WeatherListActivity | null;
   /** Whether the day a Limosa receipt was seen is recorded; off by default. */
@@ -199,6 +204,10 @@ const EQUIPMENT: readonly Option<boolean>[] = [
 const NEIGHBOURS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.neighbours.off', isDefault: true },
   { value: true, label: 'choices.neighbours.on', isDefault: false },
+];
+const LETTERS: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.letters.off', isDefault: true },
+  { value: true, label: 'choices.letters.on', isDefault: false },
 ];
 const ACCIDENTS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.accidents.off', isDefault: true },
@@ -955,6 +964,79 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('neighbourPhotos') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-letters">
+            <h2 id="choice-letters">{{ i18n.t('choices.letters.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.letters.question') }}</legend>
+              @for (option of letters; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="vehicleLetters"
+                    [value]="option.value"
+                    [checked]="draftVehicleLetters() === option.value"
+                    (change)="draftVehicleLetters.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="notice small" role="note">{{ i18n.t('choices.letters.note') }}</p>
+            <div class="field">
+              <label class="field-label" for="vehicle-letter-days">{{
+                i18n.t('choices.letters.vehicleLetterDays')
+              }}</label>
+              <input
+                id="vehicle-letter-days"
+                type="number"
+                min="30"
+                max="365"
+                required
+                aria-describedby="vehicle-letter-days-hint"
+                [value]="draftVehicleLetterDays()"
+                (input)="draftVehicleLetterDays.set(+$any($event.target).value)"
+              />
+              <span id="vehicle-letter-days-hint" class="muted small">{{
+                i18n.t('choices.letters.vehicleLetterDaysHint')
+              }}</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="vehicle-letter-years">{{
+                i18n.t('choices.letters.vehicleLetterYears')
+              }}</label>
+              <input
+                id="vehicle-letter-years"
+                type="number"
+                min="1"
+                max="3"
+                required
+                aria-describedby="vehicle-letter-years-hint"
+                [value]="draftVehicleLetterYears()"
+                (input)="draftVehicleLetterYears.set(+$any($event.target).value)"
+              />
+              <span id="vehicle-letter-years-hint" class="muted small">{{
+                i18n.t('choices.letters.vehicleLetterYearsHint')
+              }}</span>
+            </div>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.letters.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.letters.who') }}</dd>
+            </dl>
+            @if (stored.vehicleLetters) {
+              <p>
+                <a routerLink="/vehicle-letters">{{ i18n.t('choices.letters.link') }}</a>
+              </p>
+            }
+            <p class="muted small" data-changed>{{ changed('vehicleLetters') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-weather">
             <h2 id="choice-weather">{{ i18n.t('choices.weather.title') }}</h2>
             <fieldset>
@@ -1146,6 +1228,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly noticeCount = NOTICE_COUNT;
   protected readonly equipment = EQUIPMENT;
   protected readonly accidents = ACCIDENTS;
+  protected readonly letters = LETTERS;
   protected readonly neighbours = NEIGHBOURS;
   protected readonly advices = ADVICES;
   protected readonly plansNote = PLANS_NOTE;
@@ -1188,6 +1271,9 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftNeighbourPhotos = signal(false);
   protected readonly draftNeighbourPhotoYears = signal(5);
   protected readonly draftNeighbourInteriors = signal(false);
+  protected readonly draftVehicleLetters = signal(false);
+  protected readonly draftVehicleLetterDays = signal(90);
+  protected readonly draftVehicleLetterYears = signal(3);
   protected readonly draftWeatherList = signal<WeatherListActivity | null>(null);
   protected readonly draftLimosaSeen = signal(false);
   protected readonly draftChainCheck = signal(false);
@@ -1229,6 +1315,8 @@ export class CompanyChoicesPage implements OnInit {
       this.validYears(this.draftYears()) &&
       this.validYears(this.draftPaymentYears()) &&
       this.validYears(this.draftAccidentYears()) &&
+      this.within(this.draftVehicleLetterDays(), 30, 365) &&
+      this.within(this.draftVehicleLetterYears(), 1, 3) &&
       this.within(this.draftNeighbourPhotoYears(), 1, 30),
   );
 
@@ -1343,6 +1431,9 @@ export class CompanyChoicesPage implements OnInit {
     this.draftNeighbourPhotos.set(choices.neighbourPhotos ?? false);
     this.draftNeighbourPhotoYears.set(choices.neighbourPhotoYears ?? 5);
     this.draftNeighbourInteriors.set(choices.neighbourInteriors ?? false);
+    this.draftVehicleLetters.set(choices.vehicleLetters ?? false);
+    this.draftVehicleLetterDays.set(choices.vehicleLetterDays ?? 90);
+    this.draftVehicleLetterYears.set(choices.vehicleLetterYears ?? 3);
     this.draftWeatherList.set(choices.weatherListActivity ?? null);
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
     this.draftChainCheck.set(choices.chainCheck ?? false);
@@ -1390,6 +1481,9 @@ export class CompanyChoicesPage implements OnInit {
           neighbourPhotos: this.draftNeighbourPhotos(),
           neighbourPhotoYears: this.draftNeighbourPhotoYears(),
           neighbourInteriors: this.draftNeighbourInteriors(),
+          vehicleLetters: this.draftVehicleLetters(),
+          vehicleLetterDays: this.draftVehicleLetterDays(),
+          vehicleLetterYears: this.draftVehicleLetterYears(),
           weatherListActivity: this.draftWeatherList(),
           limosaSeen: this.draftLimosaSeen(),
           weatherAbsences: this.draftWeatherAbsences(),

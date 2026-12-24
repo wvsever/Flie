@@ -234,6 +234,8 @@ export const AUDIT_RECORD_TYPES = [
   // The state of the street and neighbours, and access notices (BC54, ADR 0127).
   'condition-round',
   'access-notice',
+  // Letters about a vehicle's fines (BC60, ADR 0128).
+  'vehicle-letter',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',

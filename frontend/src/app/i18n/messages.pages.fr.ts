@@ -1787,6 +1787,159 @@ export const pagesFr: PageMessages = {
     'commence le {start} ; pas encore de photos de la rue et des voisins d’avant les travaux.',
   'startNotices.accessToSend':
     'commence le {start} ; une notification d’accès par le terrain d’un voisin n’est pas notée comme envoyée.',
+  'choices.letters.title': 'Amendes de circulation des véhicules de l’entreprise',
+  'choices.letters.question':
+    'L’entreprise consigne-t-elle dans Flie les lettres sur les amendes de ses véhicules, pour répondre à temps ?',
+  'choices.letters.off': 'Non : nous suivons ces lettres ailleurs',
+  'choices.letters.on':
+    'Oui : les administrateurs consignent chaque lettre et voient le dernier jour pour répondre',
+  'choices.letters.note':
+    'Une lettre qui nomme un travailleur porte sur une infraction présumée, que la loi sur la vie privée protège plus strictement. Seuls les administrateurs la voient, chaque lecture est journalisée, et Flie ne demande jamais l’infraction, la vitesse, le lieu ni le montant. Tenez une liste des personnes qui ont accès et faites-leur promettre le secret : la page en imprime une. Désactiver ce choix masque les lettres et ne supprime rien.',
+  'choices.letters.vehicleLetterDays':
+    'Jours pendant lesquels le nom d’un travailleur reste après la réponse',
+  'choices.letters.vehicleLetterDaysHint':
+    'De 30 à 365. Ensuite Flie retire le nom définitivement, même si ce choix est désactivé. Une lettre contestée le garde jusqu’à ce que vous la clôturiez.',
+  'choices.letters.vehicleLetterYears': 'Années de conservation d’une lettre après les faits',
+  'choices.letters.vehicleLetterYearsHint':
+    'De 1 à 3. Ensuite la lettre est supprimée, quel que soit son état.',
+  'choices.letters.law':
+    'Une entreprise doit nommer le conducteur, ou la personne responsable du véhicule, dans les 15 jours (loi sur la circulation routière, art. 67ter). Des données sur des infractions peuvent être conservées pour gérer ses propres litiges, avec une liste des personnes qui ont accès (RGPD, art. 10 ; loi du 30 juillet 2018, art. 10). Que cela couvre ces lettres est notre lecture. Aucun texte lu ne donne un nombre de jours ou d’années.',
+  'choices.letters.who':
+    'Votre conseiller en protection des données, pour la base légale et les durées.',
+  'choices.letters.link': 'Ouvrir les lettres',
+  'vehicleLetters.title': 'Amendes de circulation et lettres de stationnement',
+  'vehicleLetters.hint':
+    'De quel véhicule parle une lettre, qui l’avait ce jour-là, et le dernier jour pour répondre. Vous vérifiez qui conduisait et vous répondez ; Flie n’envoie rien.',
+  'vehicleLetters.off': 'L’entreprise ne consigne pas ces lettres dans Flie.',
+  'vehicleLetters.never':
+    'N’indiquez pas l’infraction, la vitesse, le lieu ni le montant, même dans la référence. Payer ne remplace pas la désignation du conducteur.',
+  'vehicleLetters.add': 'Nouvelle lettre',
+  'vehicleLetters.change': 'Modifier la lettre',
+  'vehicleLetters.vehicle': 'Véhicule',
+  'vehicleLetters.choose': 'Choisissez…',
+  'vehicleLetters.factsOn': 'Jour des faits',
+  'vehicleLetters.factsAt': 'Heure des faits',
+  'vehicleLetters.sender': 'Type de lettre',
+  'vehicleLetters.sender.federal': 'Amende routière fédérale',
+  'vehicleLetters.sender.wallonia': 'Amende administrative wallonne',
+  'vehicleLetters.sender.flemish-zone': 'Zone de basses émissions flamande',
+  'vehicleLetters.sender.brussels-zone': 'Zone de basses émissions bruxelloise',
+  'vehicleLetters.sender.flemish-municipal': 'Amende de vitesse d’une commune flamande',
+  'vehicleLetters.sender.municipal-parking': 'Amende communale de stationnement',
+  'vehicleLetters.sender.parking-charge': 'Redevance de stationnement',
+  'vehicleLetters.sender.other': 'Autre chose',
+  'vehicleLetters.holder': 'Plaque au nom de',
+  'vehicleLetters.holder.company': 'L’entreprise',
+  'vehicleLetters.holder.lessor': 'Une société de leasing',
+  'vehicleLetters.holder.own-name': 'Le propriétaire en personne (indépendant)',
+  'vehicleLetters.sentOn': 'Lettre envoyée le',
+  'vehicleLetters.receivedOn': 'Lettre reçue le',
+  'vehicleLetters.notifiedOn': 'Notifiée le, selon la lettre',
+  'vehicleLetters.reference': 'Référence de la lettre',
+  'vehicleLetters.worker': 'Personne que vous avez confirmée (facultatif)',
+  'vehicleLetters.workerHint':
+    'Le conducteur, ou la personne responsable du véhicule. Demandez d’abord : avoir le véhicule n’est pas le conduire.',
+  'vehicleLetters.nobody': 'Encore personne',
+  'vehicleLetters.outcome': 'Ce que vous avez fait',
+  'vehicleLetters.outcome.open': 'Pas encore répondu',
+  'vehicleLetters.outcome.driver-named': 'Conducteur désigné',
+  'vehicleLetters.outcome.responsible-named': 'Responsable désigné',
+  'vehicleLetters.outcome.passed-on': 'Transmise ou réglée',
+  'vehicleLetters.outcome.contested': 'Contestée',
+  'vehicleLetters.answeredOn': 'Répondu le',
+  'vehicleLetters.closedOn': 'Contestation clôturée le',
+  'vehicleLetters.save': 'Enregistrer la lettre',
+  'vehicleLetters.saved': 'Enregistré.',
+  'vehicleLetters.removed': 'Supprimé.',
+  'vehicleLetters.list': 'Lettres',
+  'vehicleLetters.kept':
+    'Le nom d’un travailleur disparaît {days} jours après la réponse ; la lettre disparaît {years} an(s) après les faits.',
+  'vehicleLetters.none': 'Aucune lettre.',
+  'vehicleLetters.edit': 'Modifier',
+  'vehicleLetters.remove': 'Supprimer',
+  'vehicleLetters.confirmRemove': 'Supprimer la lettre sur {name} ?',
+  'vehicleLetters.assignedTo': 'Attribué ce jour-là à : {names}',
+  'vehicleLetters.tripBy': 'Trajet enregistré ce jour-là par : {names}',
+  'vehicleLetters.nobodyRecorded': 'Personne n’est enregistré pour ce véhicule ce jour-là.',
+  'vehicleLetters.confirmed': 'Vous avez confirmé : {name}',
+  'vehicleLetters.nameUntil': 'Le nom reste jusqu’au {date}.',
+  'vehicleLetters.linkEnded': 'Les noms ne sont plus conservés avec cette lettre.',
+  'vehicleLetters.answerBy': 'Répondez au plus tard le {date}',
+  'vehicleLetters.passed': 'Le dernier jour était le {date}. Répondez maintenant.',
+  'vehicleLetters.noDate': 'Pas de dernier jour connu',
+  'vehicleLetters.payBy':
+    'L’amende doit être payée au plus tard le {date}, même si vous introduisez une réclamation.',
+  'vehicleLetters.why.federal':
+    'Désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours à compter de l’envoi de la lettre (loi sur la circulation routière, art. 67ter). Le texte ne dit pas si ce jour compte : répondez un jour plus tôt par sécurité. Ne pas répondre peut coûter à une entreprise de 1 600 à 32 000 € (art. 29ter).',
+  'vehicleLetters.why.wallonia':
+    'Désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours de la réception de la lettre (décret wallon du 4 avril 2019, art. 38).',
+  'vehicleLetters.why.flemish-zone':
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification ; une entreprise désigne le conducteur (décret flamand du 27 novembre 2015, art. 8/1 et 10).',
+  'vehicleLetters.why.brussels-zone':
+    'Introduisez une réclamation écrite et motivée dans les 30 jours à compter du septième jour après l’envoi (Code bruxellois du 2 mai 2013, art. 3.2.23). Flie compte le septième jour lui-même : c’est la lecture prudente.',
+  'vehicleLetters.why.flemish-municipal':
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification (loi sur la circulation routière, art. 29quater). Cette amende vise une personne physique : une entreprise reçoit normalement d’abord la demande de désigner le conducteur.',
+  'vehicleLetters.why.municipal-parking':
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification. Nous l’avons lu dans un arrêt et dans le règlement d’une commune, pas dans la loi du 24 juin 2013 elle-même. Suivez la lettre si elle dit autre chose.',
+  'vehicleLetters.why.parking-charge':
+    'La commune ou sa société de stationnement fixe ce délai. Suivez le jour indiqué sur la lettre.',
+  'vehicleLetters.why.other': 'Suivez le jour indiqué sur la lettre.',
+  'vehicleLetters.why.own-name':
+    'La plaque est au nom d’une personne : une autre règle que pour une entreprise s’applique. Répondez tout de suite ; nous n’indiquons pas de dernier jour.',
+  'vehicleLetters.missing.sentOn':
+    'Indiquez le jour d’envoi de la lettre pour voir le dernier jour.',
+  'vehicleLetters.missing.receivedOn':
+    'Indiquez le jour de réception de la lettre pour voir le dernier jour.',
+  'vehicleLetters.missing.notifiedOn':
+    'Indiquez le jour de la notification pour voir le dernier jour.',
+  'vehicleLetters.lessor':
+    'La société de leasing reçoit la première lettre. Pour une lettre transmise, prenez le jour d’envoi de l’original. Si un conducteur habituel est enregistré pour le véhicule, c’est lui qui répond.',
+  'vehicleLetters.zoneLink':
+    'Données du véhicule et pass d’un jour pour les zones de basses émissions',
+  'vehicleLetters.justonweb':
+    'Désigner le conducteur en ligne : allez sur justonweb.be/fines, connectez-vous pour l’entreprise avec eID ou itsme, saisissez la référence de la lettre et désignez le conducteur. Faites-le pour chaque amende, même payée. Le conducteur reçoit alors une lettre séparée.',
+  'vehicleLetters.payingForWorker':
+    'Si l’entreprise paie l’amende d’un travailleur, une cotisation de sécurité sociale peut être due. Demandez à votre secrétariat social.',
+  'vehicleLetters.draft': 'Projet de réponse',
+  'vehicleLetters.draftAs': 'Vous désignez',
+  'vehicleLetters.draftDriver': 'le conducteur',
+  'vehicleLetters.draftResponsible': 'la personne responsable du véhicule',
+  'vehicleLetters.print': 'Imprimer',
+  'vehicleLetters.doc.to': 'À : …………………………………………',
+  'vehicleLetters.doc.reference': 'Votre lettre : {reference}',
+  'vehicleLetters.doc.vehicle': 'Véhicule : {vehicle}',
+  'vehicleLetters.doc.when': 'Jour et heure dans votre lettre : {when}',
+  'vehicleLetters.doc.driver':
+    'En réponse à votre demande, nous désignons la personne qui conduisait le véhicule à ce moment :',
+  'vehicleLetters.doc.responsible':
+    'Nous ne savons pas qui conduisait le véhicule à ce moment. Nous désignons la personne responsable du véhicule :',
+  'vehicleLetters.doc.name': 'Nom : {name}',
+  'vehicleLetters.doc.identity': 'Adresse et date de naissance : …………………………………………',
+  'vehicleLetters.doc.sign': 'Date, nom et signature pour l’entreprise :',
+  'vehicleLetters.access': 'Qui a accès à ces lettres',
+  'vehicleLetters.accessPaper': 'Document à imprimer et à signer',
+  'vehicleLetters.accessText':
+    'Administrateurs de {company} dans Flie au {date}. Ils n’utilisent ces lettres que pour répondre à l’autorité et gérer les propres litiges de l’entreprise, et les gardent secrètes (loi du 30 juillet 2018, art. 10, § 2).',
+  'vehicleLetters.accessSign': '{name}, administrateur, signature :',
+  'vehicleLetters.error.switched-off': 'L’entreprise a désactivé ceci.',
+  'vehicleLetters.error.stale-version':
+    'Quelqu’un ou le nettoyage nocturne a modifié cette lettre. Elle a été rechargée.',
+  'vehicleLetters.error.too-many-records': 'Le nombre maximal de lettres est atteint.',
+  'vehicleLetters.error.not-after-today': 'Un jour ne peut pas être dans le futur.',
+  'vehicleLetters.error.before-facts': 'Un jour ne peut pas précéder les faits.',
+  'vehicleLetters.error.before-sent':
+    'La lettre a été reçue avant son envoi. Vérifiez les deux jours.',
+  'vehicleLetters.error.before-answer':
+    'La contestation est clôturée avant la réponse. Vérifiez les deux jours.',
+  'vehicleLetters.error.past-period':
+    'Ces faits sont plus anciens que la durée de conservation choisie par l’entreprise.',
+  'vehicleLetters.error.link-ended':
+    'Les noms ne sont plus conservés avec cette lettre. Laissez la personne vide.',
+  'vehicleLetters.reminder': 'Lettres sur des amendes de véhicules à traiter :',
+  'vehicleLetters.reminderAnswer': '{vehicle} : répondre au plus tard le {date}',
+  'vehicleLetters.reminderPassed': '{vehicle} : le dernier jour était le {date}',
+  'vehicleLetters.reminderNoDate': '{vehicle} : pas de dernier jour connu, vérifiez la lettre',
+  'vehicleLetters.reminderPay': '{vehicle} : payer au plus tard le {date}',
   'publicContract.title': 'Marché public de travaux',
   'publicContract.intro':
     'Pour un marché avec une autorité publique : Flie calcule les délais de paiement et de réception à partir des jours que vous enregistrez. Il n’introduit aucune déclaration de créance, ne calcule aucun intérêt et ne dit rien des autres contrats.',

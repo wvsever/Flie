@@ -121,6 +121,15 @@ export interface CompanyChoiceValues {
   /** Whether photos inside a neighbour's home may be recorded too; off by default. */
   readonly neighbourInteriors: boolean;
   /**
+   * Whether administrators record letters about a vehicle's traffic fines, with the last day to
+   * answer (BC60, ADR 0128). Off by default; while off nothing is listed or added.
+   */
+  readonly vehicleLetters: boolean;
+  /** Days the worker's name stays on a letter after it was answered. */
+  readonly vehicleLetterDays: number;
+  /** Years after the facts a letter is kept, also while it is off; never more than three. */
+  readonly vehicleLetterYears: number;
+  /**
    * Whether the 1981 decree's list covers the company's work, as the company answers. Null only
    * changes wording; 'no' also keeps hours lost to a weather stop out of the payroll file.
    */
@@ -204,6 +213,11 @@ export function workerScreens(values: CompanyChoiceValues): WorkerScreens {
 /** The range an administrator can choose from. */
 export const SITE_PHOTO_YEARS = [1, 30] as const;
 
+/** The range an administrator can choose from. */
+export const VEHICLE_LETTER_DAYS = [30, 365] as const;
+/** The range an administrator can choose from. */
+export const VEHICLE_LETTER_YEARS = [1, 3] as const;
+
 /** The cards whose last change is recorded; the withholding card holds two values. */
 export type ChoiceCard =
   | 'subcontractorCounting'
@@ -221,6 +235,7 @@ export type ChoiceCard =
   | 'equipmentRegister'
   | 'accidentLog'
   | 'neighbourPhotos'
+  | 'vehicleLetters'
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
@@ -241,6 +256,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'equipmentRegister',
   'accidentLog',
   'neighbourPhotos',
+  'vehicleLetters',
   'weatherList',
   'limosaSeen',
   'chainCheck',
@@ -291,6 +307,9 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   neighbourPhotos: false,
   neighbourPhotoYears: 5,
   neighbourInteriors: false,
+  vehicleLetters: false,
+  vehicleLetterDays: 90,
+  vehicleLetterYears: 3,
   weatherListActivity: null,
   limosaSeen: false,
   weatherAbsences: false,
@@ -327,6 +346,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     equipmentRegister: null,
     accidentLog: null,
     neighbourPhotos: null,
+    vehicleLetters: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
@@ -427,6 +447,24 @@ export function readChoiceValues(
     return { ok: false, field: 'neighbourPhotoYears' };
   const neighbourInteriors = body['neighbourInteriors'] ?? current.neighbourInteriors;
   if (typeof neighbourInteriors !== 'boolean') return { ok: false, field: 'neighbourInteriors' };
+  const vehicleLetters = body['vehicleLetters'] ?? current.vehicleLetters;
+  if (typeof vehicleLetters !== 'boolean') return { ok: false, field: 'vehicleLetters' };
+  const vehicleLetterDays = body['vehicleLetterDays'] ?? current.vehicleLetterDays;
+  if (
+    typeof vehicleLetterDays !== 'number' ||
+    !Number.isInteger(vehicleLetterDays) ||
+    vehicleLetterDays < VEHICLE_LETTER_DAYS[0] ||
+    vehicleLetterDays > VEHICLE_LETTER_DAYS[1]
+  )
+    return { ok: false, field: 'vehicleLetterDays' };
+  const vehicleLetterYears = body['vehicleLetterYears'] ?? current.vehicleLetterYears;
+  if (
+    typeof vehicleLetterYears !== 'number' ||
+    !Number.isInteger(vehicleLetterYears) ||
+    vehicleLetterYears < VEHICLE_LETTER_YEARS[0] ||
+    vehicleLetterYears > VEHICLE_LETTER_YEARS[1]
+  )
+    return { ok: false, field: 'vehicleLetterYears' };
   const weatherList =
     'weatherListActivity' in body ? body['weatherListActivity'] : current.weatherListActivity;
   if (
@@ -489,6 +527,9 @@ export function readChoiceValues(
       neighbourPhotos,
       neighbourPhotoYears,
       neighbourInteriors,
+      vehicleLetters,
+      vehicleLetterDays,
+      vehicleLetterYears,
       weatherListActivity: weatherList as WeatherListActivity | null,
       limosaSeen,
       weatherAbsences,
@@ -552,6 +593,12 @@ export function changedCards(
     before.neighbourInteriors !== after.neighbourInteriors
   )
     changed.push('neighbourPhotos');
+  if (
+    before.vehicleLetters !== after.vehicleLetters ||
+    before.vehicleLetterDays !== after.vehicleLetterDays ||
+    before.vehicleLetterYears !== after.vehicleLetterYears
+  )
+    changed.push('vehicleLetters');
   if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
   if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   if (before.chainCheck !== after.chainCheck) changed.push('chainCheck');

@@ -16,7 +16,6 @@ Tick an item on its page when it is decided or done, and remove its row here.
 | 94 | BC8: safeguards for health data and a specialist's view on the accident declaration | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 195 | Accept, change or decline the proposed tickets BC48 to BC63 | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 196 | BC51: may Flie prepare the monthly team-work list as a draft? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 197 | BC60: may Flie keep a short record of a traffic or low-emission-zone letter? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 198 | BC63: build the draft privacy papers first, and the log only after its ADR? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 199 | Accept, change or decline the proposed tickets BC64 to BC78 | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 200 | BC50: may Flie keep a list per worker of sick-pay certificates sent and refunds received? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |

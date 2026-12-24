@@ -1737,6 +1737,151 @@ export const pagesEn = {
     'starts {start}; no photos of the street and the neighbours from before the work yet.',
   'startNotices.accessToSend':
     'starts {start}; a notice for access over a neighbour’s land is not recorded as sent.',
+  'choices.letters.title': 'Traffic fines of company vehicles',
+  'choices.letters.question':
+    'Does the company record letters about its vehicles’ traffic fines in Flie, to answer in time?',
+  'choices.letters.off': 'No: we follow these letters elsewhere',
+  'choices.letters.on': 'Yes: administrators record each letter and see the last day to answer',
+  'choices.letters.note':
+    'A letter that names a worker is about an alleged offence, which privacy law protects more strictly. Only administrators see it, each reading is logged, and Flie never asks what the offence was, the speed, the place or the amount. Keep a list of who has access and have them promise secrecy: the page prints one. Switching it off hides the letters and deletes nothing.',
+  'choices.letters.vehicleLetterDays': 'Days a worker’s name stays after the answer',
+  'choices.letters.vehicleLetterDaysHint':
+    'From 30 to 365. After that Flie removes the name for good, also while this is off. A contested letter keeps it until you close the letter.',
+  'choices.letters.vehicleLetterYears': 'Years to keep a letter after the facts',
+  'choices.letters.vehicleLetterYearsHint':
+    'From 1 to 3. After that the letter is deleted, whatever its state.',
+  'choices.letters.law':
+    'A company must name the driver, or the person responsible for the vehicle, within 15 days (Road Traffic Act, art. 67ter). Data on offences may be kept to manage the company’s own disputes, with a list of who has access (GDPR, art. 10; Act of 30 July 2018, art. 10). That this covers these letters is our reading. No text read gives a number of days or years.',
+  'choices.letters.who': 'Your data protection adviser, for the ground and the periods.',
+  'choices.letters.link': 'Open the letters',
+  'vehicleLetters.title': 'Traffic fines and parking letters',
+  'vehicleLetters.hint':
+    'Which vehicle a letter is about, who had it that day, and the last day to answer. You find out who drove, and you answer; Flie sends nothing.',
+  'vehicleLetters.off': 'The company does not record these letters in Flie.',
+  'vehicleLetters.never':
+    'Do not type the offence, the speed, the place or the amount, also not in the reference. Paying does not replace naming the driver.',
+  'vehicleLetters.add': 'New letter',
+  'vehicleLetters.change': 'Change the letter',
+  'vehicleLetters.vehicle': 'Vehicle',
+  'vehicleLetters.choose': 'Choose…',
+  'vehicleLetters.factsOn': 'Day of the facts',
+  'vehicleLetters.factsAt': 'Time of the facts',
+  'vehicleLetters.sender': 'Kind of letter',
+  'vehicleLetters.sender.federal': 'Federal traffic fine',
+  'vehicleLetters.sender.wallonia': 'Walloon administrative fine',
+  'vehicleLetters.sender.flemish-zone': 'Flemish low-emission zone',
+  'vehicleLetters.sender.brussels-zone': 'Brussels low-emission zone',
+  'vehicleLetters.sender.flemish-municipal': 'Speeding fine from a Flemish municipality',
+  'vehicleLetters.sender.municipal-parking': 'Municipal fine for parking',
+  'vehicleLetters.sender.parking-charge': 'Parking charge',
+  'vehicleLetters.sender.other': 'Something else',
+  'vehicleLetters.holder': 'Plate registered to',
+  'vehicleLetters.holder.company': 'The company',
+  'vehicleLetters.holder.lessor': 'A leasing company',
+  'vehicleLetters.holder.own-name': 'The owner in person (sole trader)',
+  'vehicleLetters.sentOn': 'Letter sent on',
+  'vehicleLetters.receivedOn': 'Letter received on',
+  'vehicleLetters.notifiedOn': 'Notified on, as the letter says',
+  'vehicleLetters.reference': 'Reference of the letter',
+  'vehicleLetters.worker': 'Person you confirmed (optional)',
+  'vehicleLetters.workerHint':
+    'The driver, or the person responsible for the vehicle. Ask first: having the vehicle is not the same as driving it.',
+  'vehicleLetters.nobody': 'Nobody yet',
+  'vehicleLetters.outcome': 'What you did',
+  'vehicleLetters.outcome.open': 'Not answered yet',
+  'vehicleLetters.outcome.driver-named': 'Driver named',
+  'vehicleLetters.outcome.responsible-named': 'Responsible person named',
+  'vehicleLetters.outcome.passed-on': 'Passed on or settled',
+  'vehicleLetters.outcome.contested': 'Contested',
+  'vehicleLetters.answeredOn': 'Answered on',
+  'vehicleLetters.closedOn': 'Dispute closed on',
+  'vehicleLetters.save': 'Save the letter',
+  'vehicleLetters.saved': 'Saved.',
+  'vehicleLetters.removed': 'Removed.',
+  'vehicleLetters.list': 'Letters',
+  'vehicleLetters.kept':
+    'A worker’s name goes {days} days after the answer; the letter goes {years} year(s) after the facts.',
+  'vehicleLetters.none': 'No letters.',
+  'vehicleLetters.edit': 'Change',
+  'vehicleLetters.remove': 'Remove',
+  'vehicleLetters.confirmRemove': 'Remove the letter about {name}?',
+  'vehicleLetters.assignedTo': 'Assigned that day to: {names}',
+  'vehicleLetters.tripBy': 'Trip recorded that day by: {names}',
+  'vehicleLetters.nobodyRecorded': 'Nobody recorded for this vehicle that day.',
+  'vehicleLetters.confirmed': 'You confirmed: {name}',
+  'vehicleLetters.nameUntil': 'The name stays until {date}.',
+  'vehicleLetters.linkEnded': 'Names are no longer kept with this letter.',
+  'vehicleLetters.answerBy': 'Answer by {date}',
+  'vehicleLetters.passed': 'The last day was {date}. Answer now.',
+  'vehicleLetters.noDate': 'No last day known',
+  'vehicleLetters.payBy': 'The fine must be paid by {date}, also when you object.',
+  'vehicleLetters.why.federal':
+    'Name the driver, or the person responsible for the vehicle, within 15 days counted from the day the letter was sent (Road Traffic Act, art. 67ter). The text does not say whether that day itself counts, so answer a day earlier to be safe. Not answering can cost a company €1,600 to €32,000 (art. 29ter).',
+  'vehicleLetters.why.wallonia':
+    'Name the driver, or the person responsible for the vehicle, within 15 days of receiving the letter (Walloon decree of 4 April 2019, art. 38).',
+  'vehicleLetters.why.flemish-zone':
+    'Pay or send a written defence within 30 days of the notification; a company names the driver (Flemish decree of 27 November 2015, arts. 8/1 and 10).',
+  'vehicleLetters.why.brussels-zone':
+    'Object in writing, with reasons, within 30 days from the seventh day after sending (Brussels Code of 2 May 2013, art. 3.2.23). Flie counts the seventh day itself, which is the safe reading.',
+  'vehicleLetters.why.flemish-municipal':
+    'Pay or send a written defence within 30 days of the notification (Road Traffic Act, art. 29quater). This fine is for a natural person, so a company normally gets a request to name the driver first.',
+  'vehicleLetters.why.municipal-parking':
+    'Pay or send a written defence within 30 days of the notification. We read this in a judgment and in one municipality’s rules, not in the Act of 24 June 2013 itself. Follow the letter if it says otherwise.',
+  'vehicleLetters.why.parking-charge':
+    'A municipality or its parking company sets this period. Follow the day on the letter.',
+  'vehicleLetters.why.other': 'Follow the day on the letter.',
+  'vehicleLetters.why.own-name':
+    'The plate is in a person’s own name, so another rule applies than for a company. Answer at once; we show no last day.',
+  'vehicleLetters.missing.sentOn': 'Fill in the day the letter was sent to see the last day.',
+  'vehicleLetters.missing.receivedOn':
+    'Fill in the day you received the letter to see the last day.',
+  'vehicleLetters.missing.notifiedOn': 'Fill in the day of the notification to see the last day.',
+  'vehicleLetters.lessor':
+    'The leasing company gets the first letter. For a letter it passed on, use the day the original was sent. If a usual driver is registered for the vehicle, that person answers instead.',
+  'vehicleLetters.zoneLink': 'Vehicle facts and day passes for low-emission zones',
+  'vehicleLetters.justonweb':
+    'Naming the driver online: go to justonweb.be/fines, sign in for the company with eID or itsme, enter the reference of the letter and name the driver. Do it for every fine, also a paid one. The driver then gets a separate letter.',
+  'vehicleLetters.payingForWorker':
+    'If the company pays a worker’s fine, a contribution to social security can be due. Ask your social secretariat.',
+  'vehicleLetters.draft': 'Draft answer',
+  'vehicleLetters.draftAs': 'You name',
+  'vehicleLetters.draftDriver': 'the driver',
+  'vehicleLetters.draftResponsible': 'the person responsible for the vehicle',
+  'vehicleLetters.print': 'Print',
+  'vehicleLetters.doc.to': 'To: …………………………………………',
+  'vehicleLetters.doc.reference': 'Your letter: {reference}',
+  'vehicleLetters.doc.vehicle': 'Vehicle: {vehicle}',
+  'vehicleLetters.doc.when': 'Day and time in your letter: {when}',
+  'vehicleLetters.doc.driver':
+    'In answer to your request we name the person who drove the vehicle at that moment:',
+  'vehicleLetters.doc.responsible':
+    'We do not know who drove the vehicle at that moment. We name the person responsible for the vehicle:',
+  'vehicleLetters.doc.name': 'Name: {name}',
+  'vehicleLetters.doc.identity': 'Address and date of birth: …………………………………………',
+  'vehicleLetters.doc.sign': 'Date, name and signature for the company:',
+  'vehicleLetters.access': 'Who has access to these letters',
+  'vehicleLetters.accessPaper': 'Paper to print and sign',
+  'vehicleLetters.accessText':
+    'Administrators of {company} in Flie on {date}. They use these letters only to answer the authority and to manage the company’s own disputes, and keep them secret (Act of 30 July 2018, art. 10, § 2).',
+  'vehicleLetters.accessSign': '{name}, administrator, signature:',
+  'vehicleLetters.error.switched-off': 'The company switched this off.',
+  'vehicleLetters.error.stale-version':
+    'Somebody or the nightly clean-up changed this letter. It is loaded again.',
+  'vehicleLetters.error.too-many-records': 'The maximum number of letters is reached.',
+  'vehicleLetters.error.not-after-today': 'A day cannot be in the future.',
+  'vehicleLetters.error.before-facts': 'A day cannot be before the facts.',
+  'vehicleLetters.error.before-sent':
+    'The letter was received before it was sent. Check both days.',
+  'vehicleLetters.error.before-answer': 'The dispute closed before the answer. Check both days.',
+  'vehicleLetters.error.past-period':
+    'These facts are older than the years the company keeps letters.',
+  'vehicleLetters.error.link-ended':
+    'Names are no longer kept with this letter. Leave the person empty.',
+  'vehicleLetters.reminder': 'Letters about vehicle fines to answer:',
+  'vehicleLetters.reminderAnswer': '{vehicle}: answer by {date}',
+  'vehicleLetters.reminderPassed': '{vehicle}: the last day was {date}',
+  'vehicleLetters.reminderNoDate': '{vehicle}: no last day known, check the letter',
+  'vehicleLetters.reminderPay': '{vehicle}: pay by {date}',
   'publicContract.title': 'Public works contract',
   'publicContract.intro':
     'For a contract with a public authority: Flie works out the payment and acceptance periods from the days you record. It files no claim, computes no interest and says nothing about other contracts.',

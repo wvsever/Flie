@@ -1769,6 +1769,157 @@ export const pagesNl: PageMessages = {
     'start op {start}; nog geen foto’s van de straat en de buren van vóór het werk.',
   'startNotices.accessToSend':
     'start op {start}; een kennisgeving voor toegang over het terrein van een buur staat niet als verstuurd.',
+  'choices.letters.title': 'Verkeersboetes van bedrijfsvoertuigen',
+  'choices.letters.question':
+    'Legt het bedrijf brieven over verkeersboetes van zijn voertuigen vast in Flie, om op tijd te antwoorden?',
+  'choices.letters.off': 'Nee: we volgen deze brieven elders op',
+  'choices.letters.on':
+    'Ja: beheerders leggen elke brief vast en zien de laatste dag om te antwoorden',
+  'choices.letters.note':
+    'Een brief met de naam van een werknemer gaat over een vermoedelijke overtreding, en die beschermt de privacywet strenger. Alleen beheerders zien hem, elke lezing wordt gelogd, en Flie vraagt nooit wat de overtreding was, de snelheid, de plaats of het bedrag. Houd een lijst bij van wie toegang heeft en laat hen geheimhouding beloven: de pagina drukt er een af. Uitzetten verbergt de brieven en verwijdert niets.',
+  'choices.letters.vehicleLetterDays':
+    'Aantal dagen dat de naam van een werknemer blijft na het antwoord',
+  'choices.letters.vehicleLetterDaysHint':
+    'Van 30 tot 365. Daarna verwijdert Flie de naam voorgoed, ook als dit uit staat. Een betwiste brief houdt hem tot u de brief afsluit.',
+  'choices.letters.vehicleLetterYears': 'Aantal jaren dat een brief bewaard blijft na de feiten',
+  'choices.letters.vehicleLetterYearsHint':
+    'Van 1 tot 3. Daarna wordt de brief verwijderd, wat ook de stand is.',
+  'choices.letters.law':
+    'Een bedrijf moet binnen 15 dagen de bestuurder noemen, of de persoon die verantwoordelijk is voor het voertuig (Wegverkeerswet, art. 67ter). Gegevens over overtredingen mogen bewaard worden om de eigen geschillen te beheren, met een lijst van wie toegang heeft (AVG, art. 10; wet van 30 juli 2018, art. 10). Dat dit ook voor deze brieven geldt, is onze lezing. Geen gelezen tekst geeft een aantal dagen of jaren.',
+  'choices.letters.who': 'Uw adviseur gegevensbescherming, voor de rechtsgrond en de termijnen.',
+  'choices.letters.link': 'Open de brieven',
+  'vehicleLetters.title': 'Verkeersboetes en parkeerbrieven',
+  'vehicleLetters.hint':
+    'Over welk voertuig een brief gaat, wie het die dag had, en de laatste dag om te antwoorden. U gaat na wie reed en u antwoordt; Flie verstuurt niets.',
+  'vehicleLetters.off': 'Het bedrijf legt deze brieven niet vast in Flie.',
+  'vehicleLetters.never':
+    'Typ niet de overtreding, de snelheid, de plaats of het bedrag, ook niet bij de referentie. Betalen vervangt het noemen van de bestuurder niet.',
+  'vehicleLetters.add': 'Nieuwe brief',
+  'vehicleLetters.change': 'Brief wijzigen',
+  'vehicleLetters.vehicle': 'Voertuig',
+  'vehicleLetters.choose': 'Kies…',
+  'vehicleLetters.factsOn': 'Dag van de feiten',
+  'vehicleLetters.factsAt': 'Uur van de feiten',
+  'vehicleLetters.sender': 'Soort brief',
+  'vehicleLetters.sender.federal': 'Federale verkeersboete',
+  'vehicleLetters.sender.wallonia': 'Waalse administratieve boete',
+  'vehicleLetters.sender.flemish-zone': 'Vlaamse lage-emissiezone',
+  'vehicleLetters.sender.brussels-zone': 'Brusselse lage-emissiezone',
+  'vehicleLetters.sender.flemish-municipal': 'Snelheidsboete van een Vlaamse gemeente',
+  'vehicleLetters.sender.municipal-parking': 'Gemeentelijke boete voor parkeren',
+  'vehicleLetters.sender.parking-charge': 'Parkeerretributie',
+  'vehicleLetters.sender.other': 'Iets anders',
+  'vehicleLetters.holder': 'Nummerplaat op naam van',
+  'vehicleLetters.holder.company': 'Het bedrijf',
+  'vehicleLetters.holder.lessor': 'Een leasingmaatschappij',
+  'vehicleLetters.holder.own-name': 'De eigenaar persoonlijk (eenmanszaak)',
+  'vehicleLetters.sentOn': 'Brief verstuurd op',
+  'vehicleLetters.receivedOn': 'Brief ontvangen op',
+  'vehicleLetters.notifiedOn': 'Kennisgeving op, volgens de brief',
+  'vehicleLetters.reference': 'Referentie van de brief',
+  'vehicleLetters.worker': 'Persoon die u bevestigde (optioneel)',
+  'vehicleLetters.workerHint':
+    'De bestuurder, of de persoon die verantwoordelijk is voor het voertuig. Vraag het eerst: het voertuig hebben is niet hetzelfde als rijden.',
+  'vehicleLetters.nobody': 'Nog niemand',
+  'vehicleLetters.outcome': 'Wat u deed',
+  'vehicleLetters.outcome.open': 'Nog niet beantwoord',
+  'vehicleLetters.outcome.driver-named': 'Bestuurder genoemd',
+  'vehicleLetters.outcome.responsible-named': 'Verantwoordelijke genoemd',
+  'vehicleLetters.outcome.passed-on': 'Doorgegeven of afgehandeld',
+  'vehicleLetters.outcome.contested': 'Betwist',
+  'vehicleLetters.answeredOn': 'Beantwoord op',
+  'vehicleLetters.closedOn': 'Betwisting afgesloten op',
+  'vehicleLetters.save': 'Brief bewaren',
+  'vehicleLetters.saved': 'Bewaard.',
+  'vehicleLetters.removed': 'Verwijderd.',
+  'vehicleLetters.list': 'Brieven',
+  'vehicleLetters.kept':
+    'De naam van een werknemer verdwijnt {days} dagen na het antwoord; de brief verdwijnt {years} jaar na de feiten.',
+  'vehicleLetters.none': 'Geen brieven.',
+  'vehicleLetters.edit': 'Wijzigen',
+  'vehicleLetters.remove': 'Verwijderen',
+  'vehicleLetters.confirmRemove': 'De brief over {name} verwijderen?',
+  'vehicleLetters.assignedTo': 'Die dag toegewezen aan: {names}',
+  'vehicleLetters.tripBy': 'Rit die dag geregistreerd door: {names}',
+  'vehicleLetters.nobodyRecorded': 'Voor dit voertuig is die dag niemand geregistreerd.',
+  'vehicleLetters.confirmed': 'U bevestigde: {name}',
+  'vehicleLetters.nameUntil': 'De naam blijft tot {date}.',
+  'vehicleLetters.linkEnded': 'Bij deze brief worden geen namen meer bewaard.',
+  'vehicleLetters.answerBy': 'Antwoord uiterlijk op {date}',
+  'vehicleLetters.passed': 'De laatste dag was {date}. Antwoord nu.',
+  'vehicleLetters.noDate': 'Geen laatste dag bekend',
+  'vehicleLetters.payBy':
+    'De boete moet betaald zijn uiterlijk op {date}, ook als u bezwaar indient.',
+  'vehicleLetters.why.federal':
+    'Noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen vanaf de dag van verzending (Wegverkeerswet, art. 67ter). De tekst zegt niet of die dag zelf meetelt: antwoord voor de zekerheid een dag vroeger. Niet antwoorden kan een bedrijf € 1.600 tot € 32.000 kosten (art. 29ter).',
+  'vehicleLetters.why.wallonia':
+    'Noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen na ontvangst van de brief (Waals decreet van 4 april 2019, art. 38).',
+  'vehicleLetters.why.flemish-zone':
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving; een bedrijf noemt de bestuurder (Vlaams decreet van 27 november 2015, art. 8/1 en 10).',
+  'vehicleLetters.why.brussels-zone':
+    'Dien een gemotiveerd schriftelijk bezwaar in binnen 30 dagen vanaf de zevende dag na de verzending (Brussels Wetboek van 2 mei 2013, art. 3.2.23). Flie telt de zevende dag zelf mee: dat is de veilige lezing.',
+  'vehicleLetters.why.flemish-municipal':
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving (Wegverkeerswet, art. 29quater). Deze boete is voor een natuurlijke persoon: een bedrijf krijgt normaal eerst de vraag wie reed.',
+  'vehicleLetters.why.municipal-parking':
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving. We lazen dit in een arrest en in de regels van één gemeente, niet in de wet van 24 juni 2013 zelf. Volg de brief als die iets anders zegt.',
+  'vehicleLetters.why.parking-charge':
+    'De gemeente of haar parkeerbedrijf bepaalt deze termijn. Volg de dag op de brief.',
+  'vehicleLetters.why.other': 'Volg de dag op de brief.',
+  'vehicleLetters.why.own-name':
+    'De nummerplaat staat op naam van een persoon, dus geldt een andere regel dan voor een bedrijf. Antwoord meteen; we tonen geen laatste dag.',
+  'vehicleLetters.missing.sentOn':
+    'Vul in wanneer de brief verstuurd is om de laatste dag te zien.',
+  'vehicleLetters.missing.receivedOn':
+    'Vul in wanneer u de brief ontving om de laatste dag te zien.',
+  'vehicleLetters.missing.notifiedOn':
+    'Vul de dag van de kennisgeving in om de laatste dag te zien.',
+  'vehicleLetters.lessor':
+    'De leasingmaatschappij krijgt de eerste brief. Neem voor een doorgestuurde brief de dag waarop het origineel verstuurd werd. Is er een gebruikelijke bestuurder geregistreerd voor het voertuig, dan antwoordt die persoon.',
+  'vehicleLetters.zoneLink': 'Voertuiggegevens en dagpassen voor lage-emissiezones',
+  'vehicleLetters.justonweb':
+    'De bestuurder online noemen: ga naar justonweb.be/fines, meld u aan voor het bedrijf met eID of itsme, vul de referentie van de brief in en noem de bestuurder. Doe dat voor elke boete, ook een betaalde. De bestuurder krijgt dan een aparte brief.',
+  'vehicleLetters.payingForWorker':
+    'Betaalt het bedrijf de boete van een werknemer, dan kan een bijdrage aan de sociale zekerheid verschuldigd zijn. Vraag het uw sociaal secretariaat.',
+  'vehicleLetters.draft': 'Ontwerp van antwoord',
+  'vehicleLetters.draftAs': 'U noemt',
+  'vehicleLetters.draftDriver': 'de bestuurder',
+  'vehicleLetters.draftResponsible': 'de persoon die verantwoordelijk is voor het voertuig',
+  'vehicleLetters.print': 'Afdrukken',
+  'vehicleLetters.doc.to': 'Aan: …………………………………………',
+  'vehicleLetters.doc.reference': 'Uw brief: {reference}',
+  'vehicleLetters.doc.vehicle': 'Voertuig: {vehicle}',
+  'vehicleLetters.doc.when': 'Dag en uur in uw brief: {when}',
+  'vehicleLetters.doc.driver':
+    'Als antwoord op uw vraag delen wij mee wie op dat moment met het voertuig reed:',
+  'vehicleLetters.doc.responsible':
+    'Wij weten niet wie op dat moment met het voertuig reed. Wij delen mee wie verantwoordelijk is voor het voertuig:',
+  'vehicleLetters.doc.name': 'Naam: {name}',
+  'vehicleLetters.doc.identity': 'Adres en geboortedatum: …………………………………………',
+  'vehicleLetters.doc.sign': 'Datum, naam en handtekening voor het bedrijf:',
+  'vehicleLetters.access': 'Wie toegang heeft tot deze brieven',
+  'vehicleLetters.accessPaper': 'Papier om af te drukken en te tekenen',
+  'vehicleLetters.accessText':
+    'Beheerders van {company} in Flie op {date}. Zij gebruiken deze brieven alleen om de overheid te antwoorden en de eigen geschillen van het bedrijf te beheren, en houden ze geheim (wet van 30 juli 2018, art. 10, § 2).',
+  'vehicleLetters.accessSign': '{name}, beheerder, handtekening:',
+  'vehicleLetters.error.switched-off': 'Het bedrijf zette dit uit.',
+  'vehicleLetters.error.stale-version':
+    'Iemand of de nachtelijke opruiming wijzigde deze brief. Hij is opnieuw geladen.',
+  'vehicleLetters.error.too-many-records': 'Het maximale aantal brieven is bereikt.',
+  'vehicleLetters.error.not-after-today': 'Een dag kan niet in de toekomst liggen.',
+  'vehicleLetters.error.before-facts': 'Een dag kan niet vóór de feiten liggen.',
+  'vehicleLetters.error.before-sent':
+    'De brief is ontvangen voor hij verstuurd werd. Kijk beide dagen na.',
+  'vehicleLetters.error.before-answer':
+    'De betwisting is afgesloten voor het antwoord. Kijk beide dagen na.',
+  'vehicleLetters.error.past-period':
+    'Deze feiten zijn ouder dan het aantal jaren dat het bedrijf brieven bewaart.',
+  'vehicleLetters.error.link-ended':
+    'Bij deze brief worden geen namen meer bewaard. Laat de persoon leeg.',
+  'vehicleLetters.reminder': 'Te beantwoorden brieven over boetes van voertuigen:',
+  'vehicleLetters.reminderAnswer': '{vehicle}: antwoord uiterlijk op {date}',
+  'vehicleLetters.reminderPassed': '{vehicle}: de laatste dag was {date}',
+  'vehicleLetters.reminderNoDate': '{vehicle}: geen laatste dag bekend, kijk de brief na',
+  'vehicleLetters.reminderPay': '{vehicle}: betaal uiterlijk op {date}',
   'publicContract.title': 'Overheidsopdracht voor werken',
   'publicContract.intro':
     'Voor een opdracht van een overheid: Flie berekent de betalings- en opleveringstermijnen uit de dagen die je vastlegt. Het dient geen schuldvordering in, berekent geen intrest en zegt niets over andere contracten.',

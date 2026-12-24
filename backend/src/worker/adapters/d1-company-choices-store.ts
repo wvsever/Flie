@@ -105,6 +105,11 @@ interface Row {
   neighbour_interiors: number;
   neighbour_photos_changed_at: string | null;
   neighbour_photos_by: string | null;
+  vehicle_letters: number;
+  vehicle_letter_days: number;
+  vehicle_letter_years: number;
+  vehicle_letters_changed_at: string | null;
+  vehicle_letters_by: string | null;
   version: number;
 }
 
@@ -129,6 +134,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   chainCheck: 'chain_check',
   weatherAbsences: 'weather_absences',
   neighbourPhotos: 'neighbour_photos',
+  vehicleLetters: 'vehicle_letters',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -183,6 +189,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            u18.display_name AS weather_absences_by,
            c.neighbour_photos, c.neighbour_photo_years, c.neighbour_interiors, c.neighbour_photos_changed_at,
            u19.display_name AS neighbour_photos_by,
+           c.vehicle_letters, c.vehicle_letter_days, c.vehicle_letter_years, c.vehicle_letters_changed_at,
+           u20.display_name AS vehicle_letters_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -204,6 +212,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u17 ON u17.id = c.chain_check_changed_by
          LEFT JOIN users u18 ON u18.id = c.weather_absences_changed_by
          LEFT JOIN users u19 ON u19.id = c.neighbour_photos_changed_by
+         LEFT JOIN users u20 ON u20.id = c.vehicle_letters_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -268,6 +277,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       neighbourPhotos: row.neighbour_photos === 1,
       neighbourPhotoYears: row.neighbour_photo_years,
       neighbourInteriors: row.neighbour_interiors === 1,
+      vehicleLetters: row.vehicle_letters === 1,
+      vehicleLetterDays: row.vehicle_letter_days,
+      vehicleLetterYears: row.vehicle_letter_years,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -294,6 +306,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         chainCheck: change(row.chain_check_changed_at, row.chain_check_by),
         weatherAbsences: change(row.weather_absences_changed_at, row.weather_absences_by),
         neighbourPhotos: change(row.neighbour_photos_changed_at, row.neighbour_photos_by),
+        vehicleLetters: change(row.vehicle_letters_changed_at, row.vehicle_letters_by),
       },
       version: row.version,
     };
@@ -352,6 +365,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.neighbourPhotos ? 1 : 0,
       values.neighbourPhotoYears,
       values.neighbourInteriors ? 1 : 0,
+      values.vehicleLetters ? 1 : 0,
+      values.vehicleLetterDays,
+      values.vehicleLetterYears,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -372,9 +388,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_deliveries, limosa_seen, worker_vehicle_papers, regional_walloon_soil,
                  regional_brussels_soil, regional_flemish_soil, regional_flemish_crusher,
                  regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_flemish_waste, regional_walloon_waste, regional_finds, regional_energy_papers, chain_check, weather_absences,
-                 neighbour_photos, neighbour_photo_years, neighbour_interiors, version,
+                 neighbour_photos, neighbour_photo_years, neighbour_interiors,
+                 vehicle_letters, vehicle_letter_days, vehicle_letter_years, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -397,6 +414,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  chain_check = ?,
                  weather_absences = ?,
                  neighbour_photos = ?, neighbour_photo_years = ?, neighbour_interiors = ?,
+                 vehicle_letters = ?, vehicle_letter_days = ?, vehicle_letter_years = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -425,7 +443,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'federalElectricalCheck', ?, 'regionalBrusselsWaste', ?, 'regionalFlemishWaste', ?, 'regionalWalloonWaste', ?, 'regionalFinds', ?,
                'regionalEnergyPapers', ?,
                'chainCheck', ?, 'weatherAbsences', ?,
-               'neighbourPhotos', ?, 'neighbourPhotoYears', ?, 'neighbourInteriors', ?)
+               'neighbourPhotos', ?, 'neighbourPhotoYears', ?, 'neighbourInteriors', ?,
+               'vehicleLetters', ?, 'vehicleLetterDays', ?, 'vehicleLetterYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

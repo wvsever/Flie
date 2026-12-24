@@ -2864,6 +2864,8 @@ async function companyChoices(): Promise<{
     accidentLog: true,
     // On in the demo only (ADR 0127).
     neighbourPhotos: true,
+    // On in the demo only (ADR 0128).
+    vehicleLetters: true,
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
@@ -3932,6 +3934,41 @@ async function accidentLog(): Promise<number> {
 }
 
 /**
+ * A request to name who drove the first van (BC60, ADR 0128), still to answer, and an answered
+ * parking letter. Invented; the kind of offence, the place and an amount are never recorded.
+ */
+async function vehicleLetters(vehicleId: string): Promise<number> {
+  const common = { vehicleId, holder: 'company', notifiedOn: null, workerId: null, closedOn: null };
+  const letters = [
+    {
+      ...common,
+      factsOn: addDays(today, -14),
+      factsAt: '07:45',
+      sender: 'federal',
+      sentOn: addDays(today, -6),
+      receivedOn: addDays(today, -3),
+      reference: 'SYNTH-2026-0060',
+      outcome: 'open',
+      answeredOn: null,
+    },
+    {
+      ...common,
+      factsOn: addDays(today, -40),
+      factsAt: '11:10',
+      sender: 'parking-charge',
+      sentOn: addDays(today, -30),
+      receivedOn: addDays(today, -27),
+      reference: 'SYNTH-2026-0061',
+      outcome: 'passed-on',
+      answeredOn: addDays(today, -25),
+    },
+  ];
+  for (const letter of letters)
+    await api('admin', 'POST', '/vehicle-letters', { id: randomUUID(), ...letter });
+  return (await api<{ letters: unknown[] }>('admin', 'GET', '/vehicle-letters')).letters.length;
+}
+
+/**
  * The street and the house next to Mechelen, looked at before the work (BC54, ADR 0127), and a
  * scaffold on the neighbour's land whose notice is not sent yet. No photos, as the public demo
  * has no storage. All invented.
@@ -4728,6 +4765,7 @@ const CLOCK_TIMES = new Set([
   'absence_request_days.starts_at',
   'absence_request_days.ends_at',
   'accident_log.happened_at',
+  'vehicle_letters.facts_at',
 ]);
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const STATEMENT_BYTES = 90_000; // D1 allows 100 KB per statement.
@@ -4959,6 +4997,7 @@ async function main(): Promise<void> {
     const inspected = await equipmentRegister();
     const accidents = await accidentLog();
     const condition = await siteCondition();
+    const letters = await vehicleLetters(papers.van1.vehicleId);
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -5317,6 +5356,7 @@ async function main(): Promise<void> {
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
       ['a quotation for a public tender that is still open', tendered === 1],
       ['two equipment inspections, one past the day its report names', inspected === 2],
+      ['a letter about a van to answer, and one answered', letters === 2],
       [
         'two places next to Mechelen looked at before the work, and one access notice to send',
         condition.places === 2 && condition.notices === 1,
