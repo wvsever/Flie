@@ -367,6 +367,11 @@ class FailureClassification(unittest.TestCase):
         self.assertEqual(q.classify_failure([npm], {9: EXIT_1})[0], "validation")
         # Only the aggregate check failed: not explained by the runner.
         self.assertEqual(q.classify_failure([job(6, q.CHECK, "failure", ["Require"])], {})[0], "validation")
+        # The aggregate check was cancelled after it had started, or without any other job to decide on.
+        passed = job(5, "Legal knowledge index")
+        started = dict(job(6, q.CHECK, "failure", ["Require"]), conclusion="cancelled")
+        self.assertEqual(q.classify_failure([passed, started], {})[0], "validation")
+        self.assertEqual(q.classify_failure([dict(started, steps=[])], {})[0], "validation")
         timed_out = job(10, "Backend tests and cost workload", "timed_out", ["Backend unit and local D1/R2 tests"])
         self.assertEqual(q.classify_failure([timed_out], {})[0], "validation")
 
@@ -380,6 +385,14 @@ class FailureClassification(unittest.TestCase):
         self.assertEqual(q.classify_failure([lost], {11: shutdown})[0], "infrastructure")
         cancelled = dict(job(12, "Angular unit tests"), conclusion="cancelled")
         self.assertEqual(q.classify_failure([cancelled], {})[0], "infrastructure")
+        # Run 51534625946: every job passed, then the aggregate job's runner hung before its first step.
+        passed = job(5, "Legal knowledge index")
+        for steps in ([], None, [{"name": "Set up job", "status": "queued", "conclusion": None}]):
+            hung = dict(job(6, q.CHECK), conclusion="cancelled", steps=steps)
+            self.assertEqual(q.classify_failure([passed, hung], {})[0], "infrastructure")
+            # A real failure elsewhere still decides.
+            broken = job(7, "Angular unit tests", "failure", ["Test"])
+            self.assertEqual(q.classify_failure([passed, broken, hung], {})[0], "validation")
         checkout = job(13, "Legal knowledge index", "failure", ["Run actions/checkout@3d3c42e5"])
         self.assertEqual(q.classify_failure([checkout], {})[0], "infrastructure")
 

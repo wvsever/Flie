@@ -544,6 +544,13 @@ def classify_failure(jobs, annotations):
         return "not-started", "no job ran (approval expired or the workflow did not start)"
     failed = [j for j in jobs if j.get("conclusion") in FAILED and j["name"] != CHECK]
     if not failed:
+        # Its runner may hang before the first step (#1436, 24 December 2026). Re-running it on the same head
+        # decides nothing by itself: the check must still turn green from the other jobs' results.
+        aggregate = [j for j in jobs if j["name"] == CHECK and j.get("conclusion") in FAILED]
+        if len(jobs) > 1 and aggregate and all(
+                j["conclusion"] == "cancelled" and not any(s.get("conclusion") for s in j.get("steps") or [])
+                for j in aggregate):
+            return "infrastructure", f"{CHECK}: cancelled before its first step"
         return "validation", "only the aggregate required check failed"
     causes = []
     for job in failed:
