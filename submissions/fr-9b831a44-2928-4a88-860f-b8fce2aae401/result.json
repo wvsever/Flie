@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4b5836ce0b75b1a661e7f655",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+  "startedAt": "2026-12-24T10:57:42Z",
+  "completedAt": "2026-12-24T11:04:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    }
+  ],
+  "assigned": [
+    "lk-414514ef-d478-4eef-a966-7e743739c36b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-414514ef-d478-4eef-a966-7e743739c36b",
+      "inputSha256": "faf2c327dae7551b0309204f1faddbb78e4f944f96f3b93d7d6a823417c1a39e",
+      "outputSha256": "faf2c327dae7551b0309204f1faddbb78e4f944f96f3b93d7d6a823417c1a39e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "Split into (1) art. 6/3, par. 1, second to fourth paragraphs: contractor's central-point consultation, electronic notification and telephone confirmation at least three working days before the start (with the transporters' fifteen-working-day answer as timing), and (2) art. 6/3, par. 1, fifth to ninth paragraphs: protected-zone start conditions, trial trenches and waiver, protective measures, findings/assessment document and route marking, mirroring lk-098a2972 and lk-7957585d; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently applicable rules of art. 6/3, par. 1 with different triggers and actors: (a) the contractor's pre-start duties for every small planned non-manual work (consult the central point, notify the transporters electronically, confirm the start by telephone at least three working days ahead; second to fourth paragraphs) and (b) the conditions that apply only to works in the protected zone (no start before all transporters' information, trial trenches in the transporter's presence unless waived, all protective measures, the transporter's findings document or assessment document, and the contractor's route-marking duty; fifth to ninth paragraphs), which also contain duties of the transporter. The corpus treats the identical structure as separate records elsewhere (art. 4 lk-09c76cb5 vs art. 5 lk-608832f4; art. 6/2 par. 2 lk-098a2972 vs par. 3 lk-7957585d), and the record gives no justification for not splitting.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both final reviews agree and the text supports them: § 1, second to fourth paragraphs, bind the contractor before every start ('Vooraleer met de uitvoering van de werken te beginnen, raadpleegt de aannemer het centraal meldpunt'), while the fifth to ninth paragraphs govern 'de uitvoering van de werken in een beschermde zone' and include the transporter's own duties (waiver, findings or assessment document). Split into lk-aa402069-a002-4752-9f66-42cb782baf91 (second to fourth paragraphs: central point consultation, electronic notification, telephone confirmation three working days ahead, fifteen-working-day answer, art. 6/1 rule) and lk-aed4a520-0dd8-496c-9466-2ae8999a4fdf (fifth to ninth paragraphs: no work in the protected zone before all answers, trial trenches and protective measures, waiver, findings or assessment document, route marking), mirroring the art. 6/2 successors lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 and lk-7957585d-cc46-443f-9d41-b69adf656824; each successor keeps the chapter III scope, the small planned works definition and the non-manual scope sentence (with the unresolved 'deze paragraaf en paragraaf 2' limitation). The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-37fd8d60cfa27614b9b7c4be",
+            "p-d005a8d707b3a97f83022a68",
+            "p-e306bcb22b1291ec6570a257"
+          ],
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "e7",
+            "e9",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add the chapter III protected-zone definition of art. 1, 6° to the successor that carries the protected-zone conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] For chapter III the protected zone is 15 m on either side of the installation or a smaller width agreed between the transporter and the utility operator (art. 1, 6°, passage p-e306bcb22b1291ec6570a257); the record relies on the protected zone without stating this chapter III definition, unlike its art. 6/2 sibling.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the chapter III protected-zone definition of art. 1, 6° ('uitgezonderd voor de toepassing van hoofdstuk III waar de beschermde zone 15 meter aan weerszijden van de vervoerinstallaties bedraagt, of kleinere breedte zoals overeengekomen ...') is a condition and quantity of the protected-zone successor lk-aed4a520-0dd8-496c-9466-2ae8999a4fdf.",
+          "resolutionEvidence": [
+            "p-e306bcb22b1291ec6570a257"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "proposedCorrection": "Keep lk-414514ef as SPLIT history and create two successors: (1) art. 6/3, § 1, second to fourth paragraphs: before starting non-manual small planned works for a transporter or recognised utility operator, the contractor consults the central point, notifies the transporters electronically through it and confirms the actual start by telephone at least three working days ahead, the transporters answering within fifteen working days (with the art. 6/1 rule that passed-on yearly data does not replace notification); (2) art. 6/3, § 1, fifth to ninth paragraphs: works in the protected zone wait for all transporters' information and need trial trenches in the transporter's presence and all protective measures unless the transporter waives the trenches or its presence; the transporter draws up a signed findings document kept on site or sends an assessment document; the contractor maintains the route marking. Keep the existing evidence, limitations (including the unresolved \"deze paragraaf en paragraaf 2\" wording) and source notes.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two rules with different triggers in art. 6/3, § 1: (a) the contractor's pre-start duties for every non-manual small planned work under chapter III (consult the central point, notify the transporters electronically, confirm the start by telephone at least three working days ahead; transporters answer within fifteen working days; second to fourth paragraphs), and (b) the conditions for carrying out works in the protected zone (no start before all transporters' information is received, trial trenches in the transporter's presence and all protective measures, the transporter's waiver, the transporter's findings document or assessment document, the contractor's route-marking duty; fifth to ninth paragraphs), which also include duties of a different actor (the transporter). The corpus splits the same two rules into separate records for chapter II (lk-09c76cb5 art. 4 and lk-608832f4 art. 5) and for art. 6/2 (lk-098a2972 § 2 and lk-7957585d § 3), and the record gives no reason for keeping them together.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same split as f1 (identical finding of the other reviewer): lk-aa402069-a002-4752-9f66-42cb782baf91 holds the second to fourth paragraphs with the art. 6/1 rule, lk-aed4a520-0dd8-496c-9466-2ae8999a4fdf the fifth to ninth paragraphs; existing evidence, the source and scope limitations and the unresolved 'deze paragraaf en paragraaf 2' wording are kept.",
+          "resolutionEvidence": [
+            "p-37fd8d60cfa27614b9b7c4be",
+            "p-d005a8d707b3a97f83022a68",
+            "p-e306bcb22b1291ec6570a257"
+          ],
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the French and German texts of the royal decree of 21 September 1988, consolidated versions after the archived Justel text update of 9 May 2019, and the technical code approved by ministerial decree of 7 June 2017: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-aa402069-a002-4752-9f66-42cb782baf91 (art. 6/3, § 1, second to fourth paragraphs; digest a8b9e01b…) and lk-aed4a520-0dd8-496c-9466-2ae8999a4fdf (fifth to ninth paragraphs; digest 38801f43…); original marked SPLIT, digest unchanged.",
+      "successorIds": [
+        "lk-aa402069-a002-4752-9f66-42cb782baf91",
+        "lk-aed4a520-0dd8-496c-9466-2ae8999a4fdf"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9484 propositions, worktree at main 24b6e76e8961 with the SPLIT marking and 2 new successor records; no diagnostic on the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9484 records, 3625 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-61ad4087-6ab0-43ad-b3ff-fbd1874c20da and validate.history fr-a6185e50-eecb-404a-9176-9529499dbb7e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main 24b6e76e8961, 0 errors; expectedDigests matched; history: original digest unchanged, 2 new records need no history chain"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-4b5836ce0b75b1a661e7f655, fence 1850 (scope improvement:lp-417631330c137f224da3a7f2), routed by improvement.plan fr-f66fd1df-2544-469d-8cf2-2af498a41971. Findings handled: the published FINAL_REVIEW results claude-w25-rev-a (f1 MAJOR, f2 MINOR) and claude-w25-rev-b (f1 MAJOR, here f3) of package lp-417631330c137f224da3a7f2; all resolved. Split of lk-414514ef-d478-4eef-a966-7e743739c36b into lk-aa402069-a002-4752-9f66-42cb782baf91 and lk-aed4a520-0dd8-496c-9466-2ae8999a4fdf (review null, no secondOpinions). No typed edge in the corpus points to the split original; lk-52fd9287, lk-5a80efe5 and lk-ec0bef12 name lk-414514ef in a limitation text only (not assigned, not edited)."
+}
