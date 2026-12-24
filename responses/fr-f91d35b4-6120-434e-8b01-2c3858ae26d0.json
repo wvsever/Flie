@@ -1,0 +1,51 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T16:10:39Z",
+  "executorCommit": "beacd6b594dfe302d502810ac99fc183288ae357",
+  "requestCommit": "f2726e96d149045b80457a4498adea32d4ef33e8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 10734030472,
+   "processPeakRssBytes": 852221952,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 10734030035,
+   "waitedChildCpuNanoseconds": 1227010000,
+   "waitedChildPeakRssBytes": 852221952
+  },
+  "runAttempt": "1",
+  "runId": "51621621809",
+  "startedAt": "2026-12-24T16:10:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 3337,
+   "path": "responses/fr-f91d35b4-6120-434e-8b01-2c3858ae26d0/queue.json",
+   "sha256": "19cd66d69c00e0369da3164212d50a1b1ffe7b357977cc439bc9f127ac91882e"
+  }
+ ],
+ "operation": "packages.find",
+ "requestId": "fr-f91d35b4-6120-434e-8b01-2c3858ae26d0",
+ "requestSha256": "65e9b97d2ec5e881e83cd938a476589dd675cde69d450e66c4a9da8c7846074b",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define; claim a listed package with this response as queueRequestId",
+  "matchedPropositions": 1,
+  "notQueued": [],
+  "notQueuedTotal": 0,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-e34e953812176efb285b3d58",
+    "priority": "P3",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-rf1500b",
+ "status": "OK"
+}
