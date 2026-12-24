@@ -332,6 +332,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
               <span id="accident-handling-hint" class="muted small">{{
                 i18n.t('accidents.handlingHint')
               }}</span>
+              @if (draft().handling === 'first-aid') {
+                <p class="small" data-register>{{ i18n.t('accidents.firstAidRegister') }}</p>
+              }
             </div>
             @if (draft().handling === 'declare') {
               <div class="form-row">
@@ -342,11 +345,15 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                   <input
                     id="accident-worsened"
                     type="date"
+                    aria-describedby="accident-worsened-hint"
                     [min]="draft().happenedOn"
                     [max]="today()"
                     [value]="draft().worsenedOn"
                     (input)="set('worsenedOn', $any($event.target).value)"
                   />
+                  <span id="accident-worsened-hint" class="muted small">{{
+                    i18n.t('accidents.worsenedHint')
+                  }}</span>
                 </div>
                 <div class="field grow">
                   <label class="field-label" for="accident-declared">{{

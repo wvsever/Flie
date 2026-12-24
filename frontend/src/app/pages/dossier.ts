@@ -32,9 +32,11 @@ import {
   adviserQuestions,
   dossierEngagement,
   EMPLOYER_KINDS,
+  longPosting,
   POSTING_STATUSES,
   reminderCounts,
   WORKER_KINDS,
+  type LongPosting,
 } from './dossier-rules';
 import {
   counterpartyLines,
@@ -57,6 +59,8 @@ interface WorkerLine {
   readonly questions: readonly DossierKind[];
   /** The day the Limosa receipt was seen; null when none, or the company's choice is off. */
   readonly limosaSeenOn: string | null;
+  /** The days a long posting brings more Belgian terms (BC36); null while not near. */
+  readonly long: LongPosting | null;
   /** Safety qualifications (BC8, ADR 0039). */
   readonly safety: readonly SafetyQualification[];
   /** Whether the company marked the worker as a PC 124 blue-collar worker, if it did. */
@@ -267,6 +271,21 @@ interface WithholdingLine {
                   {{ i18n.t('dossier.askAdviser', { kinds: kindList(line.questions) }) }}
                 </p>
               }
+              @if (line.long; as long) {
+                <p class="notice small" role="note" data-long-posting>
+                  {{
+                    i18n.t(
+                      today() < long.after12 ? 'dossier.longPosting' : 'dossier.longPostingPassed',
+                      {
+                        notice: date(long.noticeUntil),
+                        from: date(long.after12),
+                        later: date(long.after18),
+                      }
+                    )
+                  }}
+                  {{ i18n.t('dossier.longPostingLimit') }}
+                </p>
+              }
               <flie-dossier-documents
                 [documents]="line.documents"
                 [kinds]="workerKinds"
@@ -382,6 +401,7 @@ export class Dossier implements OnInit {
               startsLater ? engagement.startsOn : today,
               limosaSeenOn,
             ),
+            long: longPosting(engagement, today),
             safety: this.safety().qualifications.filter((record) => record.workerId === worker.id),
             profile:
               this.safety().profiles.find((profile) => profile.workerId === worker.id) ?? null,
@@ -499,6 +519,10 @@ export class Dossier implements OnInit {
     } catch (error: unknown) {
       this.fail(error);
     }
+  }
+
+  protected date(value: string): string {
+    return this.i18n.formatLocalDate(value);
   }
 
   protected postingKey(status: PostingStatus): MessageKey {

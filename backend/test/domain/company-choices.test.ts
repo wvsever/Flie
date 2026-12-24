@@ -82,6 +82,7 @@ describe('company choices', () => {
       energyEvidence: false,
       customerPayments: false,
       bankruptcyFiles: false,
+      renovationLoans: false,
       workerItems: false,
       officeMail: false,
       sickPaySize: null,
@@ -99,7 +100,37 @@ describe('company choices', () => {
       leaveBalance: false,
       trainingRecords: false,
       apprentices: false,
+      flexiJobs: false,
+      studentContracts: false,
+      workerRequests: false,
+      companySize: null,
+      paymentHolds: false,
+      paymentHoldYears: 5,
+      inspectionVisits: false,
+      inspectionVisitYears: 5,
+      pollutionLog: false,
+      signRounds: false,
+      signRoundYears: 5,
+      pumpingLog: false,
     });
+  });
+
+  it('keeps the logs of a site off, and the years of the sign rounds with their switch', () => {
+    const added = ['pollutionLog', 'signRounds', 'signRoundYears', 'pumpingLog'];
+    const older = Object.fromEntries(
+      Object.entries(DEFAULT_CHOICES).filter(([field]) => !added.includes(field)),
+    );
+    const on = { ...DEFAULT_CHOICES, signRounds: true, signRoundYears: 3, pumpingLog: true };
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    for (const signRoundYears of [0, 11, 2.5, null, '5'])
+      expect(readChoiceValues({ ...DEFAULT_CHOICES, signRoundYears })).toEqual({
+        ok: false,
+        field: 'signRoundYears',
+      });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['signRounds', 'pumpingLog']);
+    expect(changedCards(DEFAULT_CHOICES, { ...DEFAULT_CHOICES, pollutionLog: true })).toEqual([
+      'pollutionLog',
+    ]);
   });
 
   it('keeps the current diary tick list when a body leaves the choice out', () => {

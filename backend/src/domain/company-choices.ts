@@ -5,6 +5,7 @@
  * user's action. Pure functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { SIGN_ROUND_YEARS } from './site-logs';
 
 /** Who counts for the "one single subcontractor" exemption of the declaration of works. */
 export type SubcontractorCounting = 'every-level' | 'direct-only';
@@ -248,6 +249,12 @@ export interface CompanyChoiceValues {
    */
   readonly bankruptcyFiles: boolean;
   /**
+   * Whether administrators may mark that a private customer applies for a renovation loan (BC83,
+   * ADR 0148). Off by default; the mark is stored encrypted and goes three years after its last
+   * change.
+   */
+  readonly renovationLoans: boolean;
+  /**
    * The sick-pay refund page's own facts about the company (BC50, ADR 0123): the size class and
    * the day it is known from, the compensation office and who sends the certificates. Null is not
    * known. Nothing about a worker or an absence is stored.
@@ -293,7 +300,55 @@ export interface CompanyChoiceValues {
   readonly trainingRecords: boolean;
   /** Whether apprentices and young workers are recorded for notes beside the plan (BC75). */
   readonly apprentices: boolean;
+  /**
+   * Whether administrators record, encrypted (ADR 0153), flexi-jobs with the framework agreement
+   * and pensioner status (BC89). Off by default, like the two after it.
+   */
+  readonly flexiJobs: boolean;
+  /** Whether students' contracts and declared hours are recorded, encrypted (BC90). */
+  readonly studentContracts: boolean;
+  /** Whether workers' written requests with an answer day are recorded, encrypted (BC91). */
+  readonly workerRequests: boolean;
+  /**
+   * The company's size class under the Public Procurement Act, art. 12/3 (BC81, ADR 0157): it sets
+   * the percentage of an advance on a public contract. Null is not known.
+   */
+  readonly companySize: CompanySize | null;
+  /**
+   * Whether administrators record letters that hold back a payment to a company (BC82, ADR 0158):
+   * somebody's debt. Off by default; while off nothing is listed, added or changed.
+   */
+  readonly paymentHolds: boolean;
+  /** Years a closed letter is kept, also while it is off; the company's own choice. */
+  readonly paymentHoldYears: number;
+  /**
+   * Whether the company follows up visits by an inspectorate and stop orders (BC92, ADR 0159). Off
+   * by default, on the same terms.
+   */
+  readonly inspectionVisits: boolean;
+  /** Years a closed visit is kept, also while it is off; the company's own choice. */
+  readonly inspectionVisitYears: number;
+  /**
+   * Whether supervisors and the office record pollution on a site and who was told (BC84, ADR
+   * 0150). Off by default, like the two after it: while one is off nothing is listed or added.
+   */
+  readonly pollutionLog: boolean;
+  /**
+   * Whether they record who answers for the signs around the work, the rounds and the calls (BC87,
+   * ADR 0151): names and numbers, kept encrypted.
+   */
+  readonly signRounds: boolean;
+  /** Years a round, call or contact is kept, also while it is off; the company's own choice. */
+  readonly signRoundYears: number;
+  /** Whether they record pumping groundwater and its meter readings (BC88, ADR 0152). */
+  readonly pumpingLog: boolean;
 }
+
+/** Under ten, fifty and two hundred and fifty people, each with its ceilings; else none of them. */
+export const COMPANY_SIZES = ['micro', 'small', 'medium', 'large'] as const;
+export type CompanySize = (typeof COMPANY_SIZES)[number];
+/** The range an administrator can choose from, for held payments and for visits. */
+export const LETTER_YEARS = [1, 10] as const;
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
 export const WORKER_SCREEN_FIELDS = [
@@ -382,6 +437,7 @@ export type ChoiceCard =
   | 'energyEvidence'
   | 'customerPayments'
   | 'bankruptcyFiles'
+  | 'renovationLoans'
   | 'workerItems'
   | 'officeMail'
   | 'sickPay'
@@ -392,7 +448,16 @@ export type ChoiceCard =
   | 'sickPayList'
   | 'leaveBalance'
   | 'trainingRecords'
-  | 'apprentices';
+  | 'apprentices'
+  | 'flexiJobs'
+  | 'studentContracts'
+  | 'workerRequests'
+  | 'companySize'
+  | 'paymentHolds'
+  | 'inspectionVisits'
+  | 'pollutionLog'
+  | 'signRounds'
+  | 'pumpingLog';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -422,6 +487,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'energyEvidence',
   'customerPayments',
   'bankruptcyFiles',
+  'renovationLoans',
   'workerItems',
   'officeMail',
   'sickPay',
@@ -433,6 +499,15 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'leaveBalance',
   'trainingRecords',
   'apprentices',
+  'flexiJobs',
+  'studentContracts',
+  'workerRequests',
+  'companySize',
+  'paymentHolds',
+  'inspectionVisits',
+  'pollutionLog',
+  'signRounds',
+  'pumpingLog',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -513,6 +588,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   energyEvidence: false,
   customerPayments: false,
   bankruptcyFiles: false,
+  renovationLoans: false,
   workerItems: false,
   officeMail: false,
   sickPaySize: null,
@@ -532,6 +608,18 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   leaveBalance: false,
   trainingRecords: false,
   apprentices: false,
+  flexiJobs: false,
+  studentContracts: false,
+  workerRequests: false,
+  companySize: null,
+  paymentHolds: false,
+  paymentHoldYears: 5,
+  inspectionVisits: false,
+  inspectionVisitYears: 5,
+  pollutionLog: false,
+  signRounds: false,
+  signRoundYears: 5,
+  pumpingLog: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -565,6 +653,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     energyEvidence: null,
     customerPayments: null,
     bankruptcyFiles: null,
+    renovationLoans: null,
     workerItems: null,
     officeMail: null,
     sickPay: null,
@@ -576,6 +665,15 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     leaveBalance: null,
     trainingRecords: null,
     apprentices: null,
+    flexiJobs: null,
+    studentContracts: null,
+    workerRequests: null,
+    companySize: null,
+    paymentHolds: null,
+    inspectionVisits: null,
+    pollutionLog: null,
+    signRounds: null,
+    pumpingLog: null,
   },
   version: 0,
 };
@@ -602,6 +700,13 @@ function isHttpsUrl(value: string): boolean {
   }
 }
 
+const isLetterYears = (value: unknown): value is number =>
+  typeof value === 'number' &&
+  Number.isInteger(value) &&
+  value >= LETTER_YEARS[0] &&
+  value <= LETTER_YEARS[1];
+type SiteLogField = 'pollutionLog' | 'signRounds' | 'signRoundYears' | 'pumpingLog';
+
 type Added = Pick<
   CompanyChoiceValues,
   | 'sickPaySize'
@@ -619,9 +724,18 @@ type Added = Pick<
   | 'leaveBalance'
   | 'trainingRecords'
   | 'apprentices'
+  | 'flexiJobs'
+  | 'studentContracts'
+  | 'workerRequests'
+  | 'companySize'
+  | 'paymentHolds'
+  | 'paymentHoldYears'
+  | 'inspectionVisits'
+  | 'inspectionVisitYears'
+  | SiteLogField
 >;
 
-/** The values of BC50, BC55, BC51 and the office's registers (ADRs 0141 to 0144); one a body leaves out keeps its current value. */
+/** The values of BC50, BC55, BC51, the office's registers (ADRs 0141 to 0144, 0154 to 0156) and BC81, BC82 and BC92 (ADRs 0157 to 0159), with the site's logs (ADRs 0150 to 0152); one a body leaves out keeps its current value. */
 function readAddedChoices(
   body: Readonly<Record<string, unknown>>,
   current: CompanyChoiceValues,
@@ -672,6 +786,37 @@ function readAddedChoices(
   if (typeof trainingRecords !== 'boolean') return { field: 'trainingRecords' };
   const apprentices = sent('apprentices');
   if (typeof apprentices !== 'boolean') return { field: 'apprentices' };
+  const flexiJobs = sent('flexiJobs');
+  if (typeof flexiJobs !== 'boolean') return { field: 'flexiJobs' };
+  const studentContracts = sent('studentContracts');
+  if (typeof studentContracts !== 'boolean') return { field: 'studentContracts' };
+  const workerRequests = sent('workerRequests');
+  if (typeof workerRequests !== 'boolean') return { field: 'workerRequests' };
+  const companySize = sent('companySize');
+  if (companySize !== null && !(COMPANY_SIZES as readonly unknown[]).includes(companySize))
+    return { field: 'companySize' };
+  const paymentHolds = sent('paymentHolds');
+  if (typeof paymentHolds !== 'boolean') return { field: 'paymentHolds' };
+  const paymentHoldYears = sent('paymentHoldYears');
+  if (!isLetterYears(paymentHoldYears)) return { field: 'paymentHoldYears' };
+  const inspectionVisits = sent('inspectionVisits');
+  if (typeof inspectionVisits !== 'boolean') return { field: 'inspectionVisits' };
+  const inspectionVisitYears = sent('inspectionVisitYears');
+  if (!isLetterYears(inspectionVisitYears)) return { field: 'inspectionVisitYears' };
+  const pollutionLog = sent('pollutionLog');
+  if (typeof pollutionLog !== 'boolean') return { field: 'pollutionLog' };
+  const signRounds = sent('signRounds');
+  if (typeof signRounds !== 'boolean') return { field: 'signRounds' };
+  const signRoundYears = sent('signRoundYears');
+  if (
+    typeof signRoundYears !== 'number' ||
+    !Number.isInteger(signRoundYears) ||
+    signRoundYears < SIGN_ROUND_YEARS[0] ||
+    signRoundYears > SIGN_ROUND_YEARS[1]
+  )
+    return { field: 'signRoundYears' };
+  const pumpingLog = sent('pumpingLog');
+  if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
   return {
     values: {
       sickPaySize: size as SickPaySize | null,
@@ -690,6 +835,18 @@ function readAddedChoices(
       leaveBalance,
       trainingRecords,
       apprentices,
+      flexiJobs,
+      studentContracts,
+      workerRequests,
+      companySize: companySize as CompanySize | null,
+      paymentHolds,
+      paymentHoldYears,
+      inspectionVisits,
+      inspectionVisitYears,
+      pollutionLog,
+      signRounds,
+      signRoundYears,
+      pumpingLog,
     },
   };
 }
@@ -700,7 +857,7 @@ function readAddedChoices(
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
  * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, the equipment register, the
- * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55 or ADRs 0141 to 0144, from a page saved before that choice existed,
+ * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144 and 0150 to 0152, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -879,6 +1036,8 @@ export function readChoiceValues(
   if (typeof customerPayments !== 'boolean') return { ok: false, field: 'customerPayments' };
   const bankruptcyFiles = body['bankruptcyFiles'] ?? current.bankruptcyFiles;
   if (typeof bankruptcyFiles !== 'boolean') return { ok: false, field: 'bankruptcyFiles' };
+  const renovationLoans = body['renovationLoans'] ?? current.renovationLoans;
+  if (typeof renovationLoans !== 'boolean') return { ok: false, field: 'renovationLoans' };
   const workerItems = body['workerItems'] ?? current.workerItems;
   if (typeof workerItems !== 'boolean') return { ok: false, field: 'workerItems' };
   const officeMail = body['officeMail'] ?? current.officeMail;
@@ -952,6 +1111,7 @@ export function readChoiceValues(
       energyEvidence,
       customerPayments,
       bankruptcyFiles,
+      renovationLoans,
       workerItems,
       officeMail,
       ...added.values,
@@ -1029,6 +1189,7 @@ export function changedCards(
   if (before.energyEvidence !== after.energyEvidence) changed.push('energyEvidence');
   if (before.customerPayments !== after.customerPayments) changed.push('customerPayments');
   if (before.bankruptcyFiles !== after.bankruptcyFiles) changed.push('bankruptcyFiles');
+  if (before.renovationLoans !== after.renovationLoans) changed.push('renovationLoans');
   if (before.workerItems !== after.workerItems) changed.push('workerItems');
   if (before.officeMail !== after.officeMail) changed.push('officeMail');
   const differs = (...fields: readonly Field[]): boolean =>
@@ -1048,6 +1209,15 @@ export function changedCards(
   if (differs('leaveBalance')) changed.push('leaveBalance');
   if (differs('trainingRecords')) changed.push('trainingRecords');
   if (differs('apprentices')) changed.push('apprentices');
+  if (differs('flexiJobs')) changed.push('flexiJobs');
+  if (differs('studentContracts')) changed.push('studentContracts');
+  if (differs('workerRequests')) changed.push('workerRequests');
+  if (differs('companySize')) changed.push('companySize');
+  if (differs('paymentHolds', 'paymentHoldYears')) changed.push('paymentHolds');
+  if (differs('inspectionVisits', 'inspectionVisitYears')) changed.push('inspectionVisits');
+  if (differs('pollutionLog')) changed.push('pollutionLog');
+  if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
+  if (differs('pumpingLog')) changed.push('pumpingLog');
   return changed;
 }
 

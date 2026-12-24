@@ -19,7 +19,9 @@ import {
   letterDays,
   OUTCOMES,
   ownPlate,
+  asksCompany,
   runsFromNotification,
+  usualDriverAnswers,
   SENDERS,
   type Holder,
   type Outcome,
@@ -200,6 +202,9 @@ const REFUSALS: ReadonlySet<string> = new Set([
               </div>
               @if (draft().holder === 'lessor') {
                 <p class="notice small" role="note">{{ i18n.t('vehicleLetters.lessor') }}</p>
+              }
+              @if (usualDriver()) {
+                <p class="small" data-usual-driver>{{ i18n.t('vehicleLetters.usualDriver') }}</p>
               }
               <div class="form-row">
                 @for (field of dayFields(); track field) {
@@ -447,10 +452,11 @@ export class VehicleLetters implements OnInit {
   /** The notification is asked only where a period runs from it, or when it was filled in. */
   protected readonly dayFields = computed(
     (): readonly ('sentOn' | 'receivedOn' | 'notifiedOn')[] =>
-      runsFromNotification(this.draft().sender) || this.draft().notifiedOn !== ''
+      runsFromNotification(this.draft()) || this.draft().notifiedOn !== ''
         ? ['sentOn', 'receivedOn', 'notifiedOn']
         : ['sentOn', 'receivedOn'],
   );
+  protected readonly usualDriver = computed(() => usualDriverAnswers(this.draft()));
   protected readonly complete = computed(() => {
     const { vehicleId, factsOn, outcome, answeredOn } = this.draft();
     return vehicleId !== '' && factsOn !== '' && (outcome === 'open' || answeredOn !== '');
@@ -586,9 +592,10 @@ export class VehicleLetters implements OnInit {
   protected whyKey(letter: VehicleLetter): MessageKey {
     if (ownPlate(letter)) return 'vehicleLetters.why.own-name';
     const { missing } = letterDays(letter);
-    return missing === null
-      ? `vehicleLetters.why.${letter.sender}`
-      : `vehicleLetters.missing.${missing}`;
+    if (missing !== null) return `vehicleLetters.missing.${missing}`;
+    return asksCompany(letter)
+      ? 'vehicleLetters.why.flemish-municipal-company'
+      : `vehicleLetters.why.${letter.sender}`;
   }
 
   protected payLine(letter: VehicleLetter): string | null {

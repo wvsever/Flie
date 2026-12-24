@@ -150,9 +150,11 @@ Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6e
 - **Missing** is only what the invoice can hold and does not: the seller's name, address or VAT number (2°), the customer's name or address (3°), a line with its description, quantity and amounts (6°, 8°, 9°), and the printed statement on a 0% line (9°bis, 10°, 10°quater).
 - **To check** is what Flie cannot know: whether a customer without a VAT number has one, another date of supply or advance payment (5°), the words of a 0% statement, earlier invoices for the same work other than progress claims (11°), and statements other rules ask for (12°).
 - **Left out:** the particulars for a seller or customer outside Belgium, vehicles, travel agencies, second-hand goods and invoices the customer issues (2°bis, 3°bis, 4°, 7°, 9°ter, 10°bis, 10°ter). The card says that special cases are left out.
-- **No verdict.** The card never says that an invoice is valid. Issuing is not refused, and the server knows nothing of the list. The French words for the 0% statements are not given, because only the Dutch text is saved.
+- **No verdict.** The card never says that an invoice is valid. Issuing is not refused, and the server knows nothing of the list. The French page gives the French words of art. 5, § 1, 9°bis and 10°quater (`vat-royal-decrees-fisconet-collection-2026-02`).
+- **Reverse charge on paper.** When a 0% tax code's label or statement says that the customer owes the VAT, or names the small-business scheme, the printed document shows the decree's words in the place of the rate and the VAT (art. 5, § 1, 9°bis and 10°quater; art. 20, § 3). Another 0% line prints as before. The structured file keeps its 0 rate, which its format asks for.
+- **The long statements** of art. 20, § 3 (reverse charge on construction work) and of royal decree no. 20, table A, heading XXXI, § 1, 5° (renovation at 6%) are shown in their exact words to copy to the invoice's note. A tax code's own statement holds 300 characters, which is too short for either.
 
-Not built here: the renovation rate's statement and the reverse-charge proposal (BC10), the check against Peppol BIS, sending and receiving.
+Not built here: adding those statements to an invoice by itself and the reverse-charge proposal (BC10), the check against Peppol BIS, sending and receiving.
 
 ## Amendment: a price revision calculator (24 December 2026)
 
@@ -170,8 +172,8 @@ A credit note that gives VAT back did not carry the statement the law asks for. 
 
 - **Text.** Royal decree no. 4, art. 4, § 1, 3° (`vat-royal-decrees-fisconet-collection-2026-02`; record `lk-fcfaffc0-65ac-4044-bf27-5381cf811a6f`): to get the VAT back, a business sends its customer a copy of the correcting document "revêtu de la mention : \"T.V.A. à reverser à l'Etat dans la mesure où elle a été initialement déduite\"". Art. 13 refuses a refund when the decree's formalities are not met, unless the tax administration waives this.
 - **When.** On every credit note with a line above 0% VAT, whoever the customer is: Flie does not know whether the customer deducted the VAT, and the statement says "in so far as". Not on an invoice, nor on a credit note at 0% only.
-- **Language.** Dutch or French, as the office uses Flie; both when it uses English, for which the decree has no words. The Dutch text of the decree is not saved: the Dutch words are those [UNIZO](https://www.unizo.be/ondernemersgids/financieel/factuur/correct-factureren) and several accountants give, read on 24 December 2026.
+- **Language.** Dutch or French, as the office uses Flie; both when it uses English, for which the decree has no words. The Dutch words are the decree's too; a review read them on FisconetPlus on 24 December 2026 (document `78a784be-1c34-497c-90e0-330c2ae62768`). That text is not saved here yet.
 - **Credit notes issued before this change** show the statement too when they are printed or exported again. A copy sent earlier does not have it, so the company may want to send those again; its accountant can say.
-- **Not built:** the register of correcting documents (art. 4, § 1, 2° and § 2) as such.
+- **Not built:** the register of correcting documents (art. 4, § 1, 2° and § 2) as such. The page of a credit note says that it is needed: who cannot produce it pays the refunded VAT back.
 
 An AI reading, not validated by a specialist; no migration.

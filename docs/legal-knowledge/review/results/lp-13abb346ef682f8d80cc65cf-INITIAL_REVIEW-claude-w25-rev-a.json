@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-13abb346ef682f8d80cc65cf",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "ba81ddb462418f36425f6d9206d509839e15198b",
+  "startedAt": "2026-12-24T13:58:20Z",
+  "completedAt": "2026-12-24T14:05:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    }
+  ],
+  "assigned": [
+    "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
+    "lk-0a0a13c1-234d-4200-9e45-745e0e5e2a72",
+    "lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90",
+    "lk-0b778db4-1210-4284-a55e-097b08d1a739",
+    "lk-0cf09d12-dd58-4d4d-a426-fa0d67248010",
+    "lk-11d1d0ba-5602-446b-80f3-815fce998bd2",
+    "lk-19e9f71c-3a77-4ee7-99d1-abef856987ed",
+    "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+    "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+    "lk-29c434de-c2bf-48f6-8d8a-f2ccfa813ea2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
+      "inputSha256": "9fbf84131cf567d8a8163c709f2e8f1c522c8646cb6bcf1f3fe9b2cd3e5cc8d2",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "True duplicate: ACTIVE record lk-dada9d71-3d6f-44c4-b0d1-019f076c135e states the same Energiedecreet art. 11.1/1.2 (version 1540859, from 21 March 2026) building automation and control duty from the same passage p-919799b66148ab8069308a60: >290 kW by 31 December 2025, >70 kW from 31 December 2029, the four minimum capabilities and the feasibility-exception power, and it already adds the Energiebesluit art. 9.4.1 duty-bearer, exclusion and capacity aggregation.",
+          "proposedCorrection": "MERGE into lk-dada9d71-3d6f-44c4-b0d1-019f076c135e (keep that record); carry over only the inspection-exemption power (fourth paragraph) and the power to impose the duty on owners, holders of a real right or users (sixth paragraph) as limitations or separate records if wanted, then retire this record.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e12"],
+          "explanation": "The actor is given as 'non-residential buildings', which are not a duty-bearer. Energiebesluit art. 9.4.1, third paragraph (version 1546008, from 10 July 2026, inserted by art. 48 of the Government decree of 29 May 2026, in force on publication, Belgian Official Gazette 10 July 2026), imposes the art. 11.1/1.2 obligations on the owner or holder of the real right of the heating, air-conditioning or combined ventilation systems, with a rebuttable presumption that the building owner or real-right holder owns the systems.",
+          "proposedCorrection": "State the duty-bearer from Energiebesluit art. 9.4.1, third paragraph (owner or real-right holder of the systems; rebuttable presumption on the building owner/real-right holder) and its start date 10 July 2026; keep the earlier period unknown unless the earlier text is read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e11"],
+          "explanation": "Energiebesluit art. 9.4.1, first paragraph, makes the art. 11.1/1.2 requirements inapplicable to buildings that have only one of space heating, space cooling or ventilation, and its second paragraph defines nominal capacity as the sum of the nominal thermal capacities of hydraulically or refrigerant-connected generators (calculation method by the minister). The record has no exceptions array and its limitation says to 'verify system capacity aggregation' although the archived implementing rule settles it.",
+          "proposedCorrection": "Add the art. 9.4.1 first-paragraph exclusion and the second-paragraph aggregation rule (or rely on the kept record lk-dada9d71-3d6f-44c4-b0d1-019f076c135e, which has them).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation refers to the commencement of art. 11.2/2.1 on 1 September 2026, which is unrelated to art. 11.1/1.2 (a stale package note).",
+          "proposedCorrection": "Remove the art. 11.2/2.1 commencement note from this record.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af36b96e82dadebd35605eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ad35c8629c887f47aa568c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial calculation method for nominal capacity and any ministerial BACS requirements under Energiebesluit art. 9.4.1 (not located in the archive)",
+        "Energiebesluit art. 9.4.1 text before 10 July 2026 (only the current Codex version is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9fbf84131cf567d8a8163c709f2e8f1c522c8646cb6bcf1f3fe9b2cd3e5cc8d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to owners or real-right holders of large heating or air-conditioning systems in non-residential buildings, which can include a construction company's own offices or depots; not to the installer as such.",
+        "blind": true
+      },
+      "notes": "Quotes verified against Codex version 1540859; the core rule is already held by lk-dada9d71-3d6f-44c4-b0d1-019f076c135e."
+    },
+    {
+      "propositionId": "lk-0a0a13c1-234d-4200-9e45-745e0e5e2a72",
+      "inputSha256": "d78547aa0d84c7dbfd777db2ba2431e88a87844c69778ef3fe3401aa5eaf7253",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-da443c5837b97a3caffcd889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8bcc74ff7873c4df4fdd11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d78547aa0d84c7dbfd777db2ba2431e88a87844c69778ef3fe3401aa5eaf7253",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as EPB declarant (or owner) for a building where an oil boiler is placed or replaced contrary to art. 11.1/1.3 is the fined party.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.9/2 (version 1437182, from 1 January 2022) is the only archived version; mandatory fine (legt op), EUR 3,000 + EUR 2,000 per building unit, owner/real-right holder when outside EPB works; art. 13.4.8 procedure. No duplicate found."
+    },
+    {
+      "propositionId": "lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90",
+      "inputSha256": "591a475ed60306a359490b3e2844de7da13843cd183a919556a8ff28238d5b7f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "Art. 11.2/2.1, § 2 (version 1540861, from 1 September 2026) contains three separate duties with different actors, triggers and content: (1) whoever sells, exchanges, gives, contributes or creates/transfers a building or long lease must state in the related advertising that § 1 obligations apply; (2) whoever draws up a private agreement must state that § 1 obligations apply; (3) the instrumenting official must state in the authentic deed which § 1 obligations apply; plus (4) a Government power to impose further duties. One record with a single combined actor cannot express who must do what.",
+          "proposedCorrection": "Split into one record per duty (advertising by the transferor; private agreement by its drafter; authentic deed by the instrumenting official), each with its own actor and evidence, and keep the fourth-paragraph power as a limitation or separate reference record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The version from 1 September 2026 is now in force; the 'verify commencement' note is stale. The implementing Energiebesluit arts. 9.2.8 and 9.3.x (amended from 1 September 2026 by arts. 43-47 of the Government decree of 29 May 2026) are not cited.",
+          "proposedCorrection": "Update the limitation and point to the implementing Energiebesluit provisions.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit arts. 9.2.8 and 9.3.1-9.3.7 current versions not read in full for this item"
+      ],
+      "attestation": {
+        "propositionSha256": "591a475ed60306a359490b3e2844de7da13843cd183a919556a8ff28238d5b7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds transferors, private-agreement drafters and notaries in building transactions; a construction company is bound only when it sells or transfers such a building.",
+        "blind": true
+      },
+      "notes": "Quotes verified. Not a duplicate of lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8 (§ 1) or of the guidance-only lk-489c04b5-e517-4cd7-a846-e29697b65566."
+    },
+    {
+      "propositionId": "lk-0b778db4-1210-4284-a55e-097b08d1a739",
+      "inputSha256": "8f97fec5ba5b7d6a037b4649ac4a40ea93925ee59f6661f1edf6b31ac6db7f83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b74e9acc42f2bdc05d22de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8f97fec5ba5b7d6a037b4649ac4a40ea93925ee59f6661f1edf6b31ac6db7f83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds only market parties whose applications communicate with digital meters (art. 4.1.22/3, first paragraph, 3°); a construction company is bound only if it acts as such a party.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.22/3, third paragraph (version 1504686, from 13 June 2024) read in full; no later version archived. Not a duplicate of lk-f5a8b785-c3bf-46f5-b080-283ea53f1019 (second paragraph)."
+    },
+    {
+      "propositionId": "lk-0cf09d12-dd58-4d4d-a426-fa0d67248010",
+      "inputSha256": "6969bb10bcc7a85bb80d3d212c71b9cf3593be3b12daa5e611a6e8c803d5050f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e2"],
+          "explanation": "The limitation says neither source defines 'landbouwgebouwen met lage energiebehoefte' and that it is unsettled whether art. 54 covers EPW or EPN units. The same ministerial decree, art. 1, 15° (version from 1 January 2024), defines 'landbouwgebouw met lage energiebehoefte' as every building or building part of an agricultural business that is not an EPW unit, EPN unit, greenhouse for warm cultivation, building for energy-intensive production, storage or primary treatment of plant products, pig house or poultry house. The exemption scope is therefore defined and excludes EPW and EPN units.",
+          "proposedCorrection": "Add the art. 1, 15° definition (version from 1 January 2024) as evidence and a condition, and delete the statements that the term is undefined and that EPW/EPN coverage is unsettled.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'Contractors building such sheds' are not addressed by art. 54; the exemption attaches to the building and the EPB declarant.",
+          "proposedCorrection": "Name the declarant (bouwheer) and drop contractors as actor.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-861e5094a466b0dcb66f7439",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Annex files linked from the ministerial decree (not acquired)"],
+      "attestation": {
+        "propositionSha256": "6969bb10bcc7a85bb80d3d212c71b9cf3593be3b12daa5e611a6e8c803d5050f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company building agricultural sheds as declarant or for a declarant; the exemption follows the building category.",
+        "blind": true
+      },
+      "notes": "Art. 54 (from 1 January 2019, open-ended) verified in the archived consolidation."
+    },
+    {
+      "propositionId": "lk-11d1d0ba-5602-446b-80f3-815fce998bd2",
+      "inputSha256": "8c8619a1eecbd8f68e20861be4724bec5a39cd71ca2982cf7227d50ba44efce4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'Energy loan default' suggests non-repayment; art. 13.4.13, § 1 sanctions non-compliance with the loan or interest-subsidy conditions set by or under art. 8.2.2, § 1, third paragraph, or art. 8.2.3, § 2.",
+          "proposedCorrection": "Retitle as a fine for not meeting energy-loan or interest-subsidy conditions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f95961eaf57a25587615715b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0646adc542ed9ee05ad71865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e8b18df85f5b378bf72b36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8c8619a1eecbd8f68e20861be4724bec5a39cd71ca2982cf7227d50ba44efce4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds borrowers of Flemish energy loans or interest subsidies, which a construction company is only exceptionally.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.13 (version 1540883, from 21 March 2026) read in full; brackets and mandatory fine verified."
+    },
+    {
+      "propositionId": "lk-19e9f71c-3a77-4ee7-99d1-abef856987ed",
+      "inputSha256": "6a98df0b7b3f2cdc3032f352570231ce6b51383e41485f5c7d82e327f2b9ca36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ba5c39a629182858d0f98163",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6a98df0b7b3f2cdc3032f352570231ce6b51383e41485f5c7d82e327f2b9ca36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the data-processing parties of arts. 4.1.22/6-4.1.22/12; a construction company is not such a party by default.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.22/13, second and third paragraphs (version 1375238, from 21 June 2019) verified; first paragraph is a separate record (lk-6979b033-64b7-42c6-a9cd-4106ee6ac156), not a duplicate."
+    },
+    {
+      "propositionId": "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+      "inputSha256": "b1de56f5270a23cca1aa3aba74076d81a9c4e5d1faf1ee4f5bb01d8d0be4cfb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins the late-declaration fine, the follow-up daily penalty and the separate double fine for unmet EPB requirements; acceptable as one escalation scheme of § 5 but the double fine could stand alone.",
+          "proposedCorrection": "Optionally split the double fine (fourth paragraph of § 5) into its own record.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10d34c303408476458c499da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b1de56f5270a23cca1aa3aba74076d81a9c4e5d1faf1ee4f5bb01d8d0be4cfb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is EPB declarant (bouwheer) for its own projects is the fined party.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.5, § 5 (version 1540875, from 21 March 2026) verified: EUR 1,000 + EUR 1/m3, max EUR 10,000 per declaration, EUR 10/day, double art. 13.4.6 fine. Not a duplicate of lk-63d471b7-bd01-45e8-9159-969158ca08da (§ 4)."
+    },
+    {
+      "propositionId": "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+      "inputSha256": "609a0bd556fea5b3f6556851d62e98ae9b3b34d8b2f7860ecff3ad46d1203065",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "The record presents art. 11.1.4, 6° and 7° as 'statutory discretion, not automatic exemption' and leaves implementing rules unverified, but the archived Energiebesluit exercises the power: art. 9.1.22, first paragraph (version 1545997, from 20 July 2026) makes the EPB requirements inapplicable to detached buildings with a total usable floor area below 50 m2, and art. 9.1.21 (version 1285886, from 23 February 2017) does so for buildings with a time-limited urban-development permit of at most two years. A reader would wrongly conclude no exemption currently applies.",
+          "proposedCorrection": "Add Energiebesluit arts. 9.1.21 and 9.1.22, first paragraph, as the implementing exemptions (or link records stating them) and replace 'not automatic exemption' with the statement that the decree power is exercised by those articles; note the transitional rule of art. 68 of the Government decree of 29 May 2026 for the change to art. 9.1.22.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit art. 9.1.22 version before 20 July 2026 (only the current Codex version is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "609a0bd556fea5b3f6556851d62e98ae9b3b34d8b2f7860ecff3ad46d1203065",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly relevant to construction companies building site huts, temporary structures or small detached buildings.",
+        "blind": true
+      },
+      "notes": "Quotes verified against art. 11.1.4 (version 1445195, from 9 April 2022). Not a duplicate of lk-7d8b7182-9227-4b85-99bb-2b128d4d74f6 (points 1-5)."
+    },
+    {
+      "propositionId": "lk-29c434de-c2bf-48f6-8d8a-f2ccfa813ea2",
+      "inputSha256": "49a67c748b0df26d2808f3c53c3b83971d26f73974769e89a2a362e2df892f56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The record does not mention the § 3 right of affected users to a cost-reflective compensation (Energiebesluit art. 3.1.34/3, amended by art. 5 of the Government decree of 29 May 2026); the limitation also has a typo ('4.1.17/5..') and irrelevant boilerplate on rates and support periods.",
+          "proposedCorrection": "Add a pointer to the § 3 compensation and clean the limitation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0270784cce543d79d90ca1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a26e23a31fc29a3ed86b2b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "49a67c748b0df26d2808f3c53c3b83971d26f73974769e89a2a362e2df892f56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds network operators; a construction company is affected only as a designated network user.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.17/5, § 1 (version 1540836, from 21 March 2026) verified. Not a duplicate of lk-99643c6c-84ef-41f0-81d1-e73e2e1571fc (§ 2)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ba81ddb462418f36425f6d9206d509839e15198b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ba81ddb462418f36425f6d9206d509839e15198b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

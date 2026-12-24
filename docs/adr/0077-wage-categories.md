@@ -51,7 +51,7 @@ Alternatives considered: columns in the payroll file (kilometres counted twice);
 
 Answers item 37: the owner made the count a company setting ([D-4a2d0403-edbe-44a6-8e69-02d820db58e1](../decisions-details.md#d-4a2d0403-edbe-44a6-8e69-02d820db58e1)). Built locally with synthetic data.
 
-The travel agreement of 5 February 2026 (201204/CO/124, `pc124-cao-2026-02-05-travel`), art. 5, in force since 1 January 2026, gives a mobility day to a worker who receives a mobility allowance for 28,500 km or more in a calendar year, taken in agreement with the employer. Under art. 10 of the 2019 agreement the day is taken by 31 March of the next year.
+The travel agreement of 5 February 2026 (198496/CO/124, `pc124-cao-2026-02-05-travel`), art. 5, in force since 1 January 2026, gives a mobility day to a worker who receives a mobility allowance for 28,500 km or more in a calendar year, taken in agreement with the employer. Under art. 10 of the 2019 agreement the day is taken by 31 March of the next year.
 
 - **Off until an administrator switches it on** under **Settings → Company choices** (`mobility_count`, migration 0127, [ADR 0045](0045-company-choices.md)). Off, nothing is added up and the travel page looks as before.
 - **On, the travel page shows each worker's total for the year of the month shown**, against 28,500 km. From that total on, a line says that by these kilometres the worker has a right to a mobility day, and until when.
@@ -59,7 +59,7 @@ The travel agreement of 5 February 2026 (201204/CO/124, `pc124-cao-2026-02-05-tr
 - **From 2026 only.** The earlier thresholds, 43,000 km and 30,000 km from 1 September 2023, are not applied.
 - **Nothing new is stored about a worker.** The total is worked out on request, for administrators only.
 
-**Limits, shown on the page:** only days recorded in Flie and still kept are counted, so a total can be too low. No royal decree making the 2026 agreement generally binding was found among the saved sources; whether there is one is unknown. No specialist has validated the count.
+**Limits, shown on the page:** only days recorded in Flie and still kept are counted, so a total can be too low. The register of the federal labour service of 24 December 2026 shows no royal decree making the 2026 agreement generally binding; since its notice of 1 April 2026 it binds the other PC 124 employers from 16 April 2026, unless a written individual contract departs from it (Act of 5 December 1968, art. 26). No specialist has validated the count.
 
 Not built: planning or recording the mobility day itself, its pay, and the count for a worker who sees their own total.
 

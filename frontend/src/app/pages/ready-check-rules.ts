@@ -18,15 +18,18 @@ import type {
   Worksite,
 } from '../api/models';
 import { installationWide } from './compliance-summary';
+import { earlyStarts, type OpenWithdrawal } from './early-start-rules';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { confirmStartBy } from './ground-works-notes';
 import {
   covers,
+  addYears,
   firstSiteDayOf,
   isAdvice,
   lacking,
   requiredKinds,
   type SafetyLack,
+  temporaryMobileAt,
 } from './safety-rules';
 import type { ComingStart } from './start-notices-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
@@ -98,7 +101,13 @@ export type ReadyCode =
   // BC49, ADR 0114: a product with diisocyanates in use on the site and no training recorded for a
   // planned worker; or a product nobody recorded an answer for. Notes, never gaps.
   | 'diisocyanate-training'
-  | 'diisocyanates-unknown';
+  | 'diisocyanates-unknown'
+  // BC79, ADR 0145: planned while a private customer can still withdraw, with no recorded request
+  // to start; administrators only.
+  | 'early-start'
+  | 'early-start-uninformed'
+  // BC80, ADR 0149: nobody planned holds a first-aid record and the card names nobody else.
+  | 'first-aid-open';
 
 /** A step near a transport pipeline with no day recorded (BC27, ADR 0090). */
 export type PipelineStep = 'answers' | 'confirmation' | 'findings';
@@ -133,6 +142,8 @@ export interface ReadyItem {
   readonly lacks?: readonly SafetyLack[];
   /** The kind of permit that ended; its name, for another kind, is in `label`. */
   readonly permitKind?: SitePermitKind;
+  /** For early-start: the contract's quotation; `endedOn` is the last day to withdraw. */
+  readonly quotationId?: string;
   /** For limosa-missing: the company itself is the employer, so it declares. */
   readonly ownCompany?: boolean;
   /** For a1-abroad: the ISO code of the country of the site (BC28, ADR 0048). */
@@ -303,6 +314,13 @@ export interface PipelineWorks {
   readonly findingsSigned: boolean;
 }
 
+/** Who gives first aid on a planned site and from which day (BC80, ADR 0149). */
+export interface ReadyFirstAid {
+  readonly worksiteId: string;
+  readonly by: string | null;
+  readonly from: string | null;
+}
+
 /** A hazardous product in use on a planned site that contains diisocyanates, or may (BC49). */
 export interface ReadyProduct {
   readonly worksiteId: string;
@@ -340,14 +358,20 @@ export interface ReadyCheckAnswer {
   /** The company's choice to see the note on plans; absent (on) in an older answer. */
   readonly groundPlansNote?: boolean;
   readonly products?: readonly ReadyProduct[];
+  /** Who gives first aid at the planned sites (BC80); absent in an older answer. */
+  readonly firstAid?: readonly ReadyFirstAid[];
   readonly pipelineWorks?: readonly PipelineWorks[];
   /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
   readonly fireWorks?: readonly PlannedFireWork[];
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   readonly asbestos?: readonly ReadyAsbestos[];
+  /** Administrators only, while the company keeps flexi-jobs (BC89, ADR 0154). */
+  readonly flexiJobs?: true;
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
+  /** Contracts a customer may still withdraw from (BC79); administrators only. */
+  readonly withdrawals?: readonly OpenWithdrawal[];
   /** Administrators only: the coming starts, for the countdown of notices (BC11, ADR 0032). */
   readonly starts?: readonly ComingStart[];
   /** Administrators only (BC28, ADR 0048 amendment): days planned or worked abroad. */
@@ -424,6 +448,8 @@ export interface ReadyInputs {
   /** The company's choice to see the note on plans; absent (on) in an older answer. */
   readonly groundPlansNote?: boolean;
   readonly products?: readonly ReadyProduct[];
+  /** Who gives first aid at the planned sites (BC80); absent in an older answer. */
+  readonly firstAid?: readonly ReadyFirstAid[];
   readonly pipelineWorks?: readonly PipelineWorks[];
   /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
   readonly fireWorks?: readonly PlannedFireWork[];
@@ -432,6 +458,8 @@ export interface ReadyInputs {
   readonly asbestos?: readonly ReadyAsbestos[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
   readonly coordination?: readonly ReadyCoordination[];
+  /** Contracts a customer may still withdraw from (BC79); absent for a supervisor. */
+  readonly withdrawals?: readonly OpenWithdrawal[];
   /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
   readonly abroad?: AbroadAnswer;
 }
@@ -559,18 +587,25 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
   return items;
 }
 
+/** How many days before a site's start a missing prior notice is listed already. */
+const NOTICE_AHEAD_DAYS = 30;
+
 /**
  * BC23, ADR 0046 amendment of 7 December 2026: a site planned that day, whose recorded first
  * working day is that day or earlier (or not recorded), and whose recorded facts make the site
  * page's advice say that a prior notice or an execution coordinator appears to be needed, with
  * none recorded, is a gap. The same advice as on the site page, from the typed facts; an unknown
  * there gives nothing here, since the site page already lists what is missing. A site whose
- * recorded start is later gives nothing yet: its page shows the days still ahead.
+ * recorded start is later gives no question about the coordinator yet: its page shows the days
+ * still ahead. The prior notice is due fifteen calendar days before the start (art. 46), so it is
+ * already a gap for a planned site that starts within `NOTICE_AHEAD_DAYS`.
  */
 function coordinationItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
   const recorded = inputs.coordination?.find((entry) => entry.worksiteId === worksiteId);
   if (recorded === undefined) return [];
-  if (recorded.startsOn !== null && recorded.startsOn > inputs.date) return [];
+  const startsWithin = (days: number): boolean =>
+    recorded.startsOn === null || recorded.startsOn <= shiftDays(inputs.date, days);
+  if (!startsWithin(NOTICE_AHEAD_DAYS)) return [];
   const facts: SiteCoordination = {
     ...recorded,
     noticeReference: null,
@@ -583,6 +618,7 @@ function coordinationItems(worksiteId: string, name: string, inputs: ReadyInputs
   const base = { subject: 'site', id: worksiteId, name, kind: 'gap' } as const;
   const items: ReadyItem[] = [];
   if (noticeAdvice(facts).state === 'likely') items.push({ ...base, code: 'prior-notice-missing' });
+  if (!startsWithin(0)) return items;
   const coordinator = coordinatorAdvice(facts);
   if (coordinator.state === 'needed')
     items.push({ ...base, code: 'coordinator-missing', appointer: coordinator.appointer });
@@ -779,6 +815,42 @@ const productNames = (
     .map((product) => product.name)
     .join(', ');
 
+/**
+ * Who gives first aid on a temporary or mobile site in Belgium where nobody planned that day holds a
+ * first-aid record (royal decree of 25 January 2001, annex III, part A, item 13; BC80, ADR 0149).
+ * Somebody else's first-aider, named on the site's card, is an answer. A question, never a gap.
+ * A record without an end date answers for a year: the refresher is yearly unless the employer's
+ * risk assessment allows two years (Codex, art. I.5-9), and then the office records the end date.
+ */
+function firstAidItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  const { date, safety } = inputs;
+  if (safety === undefined || inputs.firstAid === undefined) return [];
+  if (countryOf(inputs, worksiteId) !== BELGIUM) return [];
+  if (temporaryMobileAt(safety.temporaryMobile, worksiteId) !== 'yes') return [];
+  const planned = new Set(
+    inputs.shifts
+      .filter((shift) => shift.worksiteId === worksiteId)
+      .map(({ workerId }) => workerId),
+  );
+  const held = safety.qualifications.some(
+    (record) =>
+      planned.has(record.workerId) &&
+      record.kind === 'first-aid' &&
+      covers(record, date) &&
+      (record.validUntil !== null || date <= addYears(record.obtainedOn, 1)),
+  );
+  const elsewhere = inputs.firstAid.some(
+    (entry) =>
+      entry.worksiteId === worksiteId &&
+      entry.by !== null &&
+      entry.by !== 'own' &&
+      (entry.from === null || entry.from <= date),
+  );
+  return held || elsewhere
+    ? []
+    : [{ subject: 'site', id: worksiteId, name, kind: 'unknown', code: 'first-aid-open' }];
+}
+
 /** A product nobody recorded an answer for: the label or sheet says it (BC49, ADR 0114). */
 function productItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
   const label = productNames(inputs, worksiteId, 'unknown');
@@ -953,6 +1025,15 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     kind: 'unknown',
     code: order.doubt ? 'asbestos-doubt' : 'asbestos-open',
   }));
+  const early = earlyStarts(inputs.withdrawals ?? [], shifts).map((start): ReadyItem => ({
+    subject: 'site',
+    id: start.worksiteId,
+    name: start.worksiteLabel,
+    kind: 'gap',
+    code: start.missing === 'request' ? 'early-start' : 'early-start-uninformed',
+    endedOn: start.until,
+    quotationId: start.quotationId,
+  }));
   // A site is not ready when an order planned there that day is not; a later one leaves it be.
   const orderSites = new Set([
     ...(inputs.asbestos ?? []).map((order) => order.worksiteId),
@@ -973,8 +1054,10 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   for (const [id, name] of sites) {
     const found = [
       ...siteItems(id, name, inputs),
+      ...firstAidItems(id, name, inputs),
       ...productItems(id, name, inputs),
       ...chain.filter((item) => item.id === id),
+      ...early.filter((item) => item.id === id),
     ];
     if (found.length === 0 && !orderSites.has(id)) readySites.push(name);
     items.push(...found);

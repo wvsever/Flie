@@ -74,12 +74,18 @@ export const KIND_IDS = [
   'safety',
   'accidents',
   'sick-pay',
+  'signs',
   'dossier',
   'attendance',
   'customers',
   'customer-payments',
+  'invoices',
+  'installed-devices',
   'counterparties',
   'bankruptcies',
+  'renovation-loans',
+  'payment-holds',
+  'inspection-visits',
   'messages',
   'agents',
   'privacy-log',
@@ -152,6 +158,30 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'leerlingen, studenten en jonge werknemers: begeleider, schooldagen, duur van de overeenkomst en de achttiende verjaardag zolang die nog moet komen',
           fr: 'apprentis, étudiants et jeunes travailleurs : tuteur, jours d’école, durée du contrat et dix-huitième anniversaire tant qu’il est à venir',
           en: 'apprentices, students and young workers: mentor, school days, length of the agreement and the eighteenth birthday while it is ahead',
+        },
+      },
+      {
+        when: 'choice.flexiJobs',
+        data: {
+          nl: 'flexi-job: dag van de raamovereenkomst, nagekeken kwartalen en of iemand gepensioneerd is (versleuteld)',
+          fr: 'flexi-job : jour du contrat-cadre, trimestres vérifiés et si la personne est pensionnée (chiffré)',
+          en: 'flexi-job: day of the framework agreement, quarters checked and whether somebody is a pensioner (encrypted)',
+        },
+      },
+      {
+        when: 'choice.studentContracts',
+        data: {
+          nl: 'studenten: dag van het contract, aangegeven uren per kwartaal, dag van de brief en van het risicogesprek (versleuteld)',
+          fr: 'étudiants : jour du contrat, heures déclarées par trimestre, jour de la lettre et de l’analyse des risques (chiffré)',
+          en: 'students: day of the contract, declared hours per quarter, day of the letter and of the risk talk (encrypted)',
+        },
+      },
+      {
+        when: 'choice.workerRequests',
+        data: {
+          nl: 'schriftelijke vraag over tijdskrediet, voorspelbaarder werk of de redenen van een ontslag: dag, groepsgrootte en dag van het antwoord, zonder motief of reden (versleuteld)',
+          fr: 'demande écrite sur le crédit-temps, un travail plus prévisible ou les motifs d’un licenciement : jour, taille de l’entreprise et jour de la réponse, sans motif ni raison (chiffré)',
+          en: 'written request about time credit, more predictable work or the reasons of a dismissal: day, size group and day of the answer, without motive or reason (encrypted)',
         },
       },
     ],
@@ -305,6 +335,16 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           en: 'and until the work order or snag is accepted',
         },
       },
+      {
+        setting: 'choice.neighbourPhotoYears',
+        unit: 'years',
+        from: {
+          nl: 'na het einde van het jaar van de laatste ronde, voor foto’s van de straat en de buren',
+          fr: 'après la fin de l’année de la dernière ronde, pour les photos de la rue et des voisins',
+          en: 'after the end of the year of the last round, for photos of the street and the neighbours',
+        },
+        when: 'choice.neighbourPhotos',
+      },
     ],
     extra: [
       {
@@ -427,7 +467,29 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     },
     groups: WORKERS,
     when: ['holds.vehicles', 'choice.vehicleLetters'],
-    periods: [ENDED],
+    periods: [
+      ENDED,
+      {
+        setting: 'choice.vehicleLetterDays',
+        unit: 'days',
+        from: {
+          nl: 'na het antwoord op een brief over een boete, voor de naam erbij',
+          fr: 'après la réponse à une lettre sur une amende, pour le nom qui y figure',
+          en: 'after a letter about a fine was answered, for the name with it',
+        },
+        when: 'choice.vehicleLetters',
+      },
+      {
+        setting: 'choice.vehicleLetterYears',
+        unit: 'years',
+        from: {
+          nl: 'na de feiten, voor de brief zelf',
+          fr: 'après les faits, pour la lettre elle-même',
+          en: 'after the facts, for the letter itself',
+        },
+        when: 'choice.vehicleLetters',
+      },
+    ],
     extra: [
       {
         when: 'choice.vehicleLetters',
@@ -579,8 +641,8 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'That a worker was ill from a day, when the certificate was sent and how the refund request ended; no illness, length, doctor or amount is asked',
     },
     purpose: {
-      nl: 'Het gewaarborgd loon op tijd terugvragen bij de compensatiekas',
-      fr: 'Demander à temps le remboursement du salaire garanti à la caisse de compensation',
+      nl: 'Het gewaarborgd loon op tijd terugvragen bij de patronale vereveningsdienst',
+      fr: 'Demander à temps le remboursement du salaire garanti à l’office patronal de compensation',
       en: 'Asking the compensation office in time to refund the guaranteed wage',
     },
     groups: ['own'],
@@ -593,6 +655,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'na het jaar van de eerste ziektedag',
           fr: 'après l’année du premier jour de maladie',
           en: 'after the year of the first sick day',
+        },
+      },
+    ],
+  },
+  signs: {
+    name: {
+      nl: 'Controlerondes van de signalisatie',
+      fr: 'Tournées de la signalisation',
+      en: 'Rounds along the road signs',
+    },
+    data: {
+      nl: 'Naam en telefoonnummer van wie verantwoordelijk is voor de signalisatie, wie een ronde deed en wanneer, oproepen met een opmerking; versleuteld bewaard, geen locatie',
+      fr: 'Nom et numéro de téléphone de la personne responsable de la signalisation, qui a fait une tournée et quand, appels avec une remarque ; conservés chiffrés, aucune localisation',
+      en: 'Name and telephone number of who answers for the signs, who made a round and when, calls with a remark; stored encrypted, no location',
+    },
+    purpose: {
+      nl: 'De signalisatie rond het werk veilig houden en kunnen tonen dat ze is nagekeken',
+      fr: 'Garder la signalisation des travaux sûre et pouvoir montrer qu’elle a été contrôlée',
+      en: 'Keeping the signs around the work safe and being able to show that they were checked',
+    },
+    groups: ['own', 'others'],
+    when: ['choice.signRounds', 'holds.signs'],
+    periods: [
+      {
+        setting: 'choice.signRoundYears',
+        unit: 'years',
+        from: {
+          nl: 'na de ronde, de oproep of de laatste wijziging van de verantwoordelijke',
+          fr: 'après la tournée, l’appel ou la dernière modification de la personne responsable',
+          en: 'after the round, the call or the last change of the contact',
         },
       },
     ],
@@ -785,6 +877,142 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'na het afsluiten van het dossier',
           fr: 'après la clôture du dossier',
           en: 'after the file was closed',
+        },
+      },
+    ],
+  },
+  'renovation-loans': {
+    name: {
+      nl: 'Verbouwleningen van klanten',
+      fr: 'Prêts à la rénovation des clients',
+      en: 'Customers’ renovation loans',
+    },
+    data: {
+      nl: 'Per offerte bij welke kredietgever de klant een verbouwlening aanvraagt, en de dagen van aanvraag, goedkeuring en ondertekening; nooit een inkomen of bedrag. Versleuteld bewaard',
+      fr: 'Par devis, le prêteur auprès duquel le client demande un prêt à la rénovation et les dates de demande, d’accord et de signature ; jamais un revenu ni un montant. Conservé chiffré',
+      en: 'Per quotation, the lender the customer applies to for a renovation loan, and the days of application, approval and signing; never an income or an amount. Stored encrypted',
+    },
+    purpose: {
+      nl: 'De klant niet te vroeg laten tekenen of betalen',
+      fr: 'Ne pas faire signer ou payer le client trop tôt',
+      en: 'Not letting the customer sign or pay too early',
+    },
+    groups: ['customers'],
+    when: ['choice.renovationLoans'],
+    periods: [],
+    fixed: {
+      nl: 'Drie volledige kalenderjaren na de laatste wijziging',
+      fr: 'Trois années civiles complètes après la dernière modification',
+      en: 'Three whole calendar years after the last change',
+    },
+  },
+  'payment-holds': {
+    name: {
+      nl: 'Brieven dat een schuldeiser beslag legt',
+      fr: 'Lettres d’un créancier qui saisit',
+      en: 'Letters that a creditor claims what we owe',
+    },
+    data: {
+      nl: 'Naam en ondernemingsnummer van de onderaannemer of leverancier, wie beslag legt, referentie, bedrag en dagen; versleuteld bewaard',
+      fr: 'Nom et numéro d’entreprise du sous-traitant ou fournisseur, qui saisit, référence, montant et jours ; conservés chiffrés',
+      en: 'Name and company number of the subcontractor or supplier, who claims, reference, amount and days; stored encrypted',
+    },
+    purpose: {
+      nl: 'Niet betalen wat beslagen is, en op tijd aangifte doen',
+      fr: 'Ne pas payer ce qui est saisi et faire la déclaration à temps',
+      en: 'Not paying what is claimed, and declaring it in time',
+    },
+    groups: ['traders'],
+    when: ['choice.paymentHolds'],
+    periods: [
+      {
+        setting: 'choice.paymentHoldYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten van de brief',
+          fr: 'après la clôture de la lettre',
+          en: 'after the letter was closed',
+        },
+      },
+    ],
+  },
+  invoices: {
+    name: { nl: 'Facturen', fr: 'Factures', en: 'Invoices' },
+    data: {
+      nl: 'Naam, adres, btw-nummer en referentie van de klant, wat gefactureerd is en de bedragen',
+      fr: 'Nom, adresse, numéro de TVA et référence du client, ce qui est facturé et les montants',
+      en: 'The customer’s name, address, VAT number and reference, what was invoiced and the amounts',
+    },
+    purpose: {
+      nl: 'Het werk aanrekenen en de boekhouding staven',
+      fr: 'Facturer le travail et justifier la comptabilité',
+      en: 'Charging for the work and supporting the accounts',
+    },
+    groups: ['customers'],
+    when: ['holds.invoices'],
+    periods: [],
+    fixed: {
+      nl: 'Flie verwijdert ze niet zelf; facturen moeten zeven jaar bewaard worden (Btw-Wetboek, art. 60)',
+      fr: 'Flie ne les supprime pas de lui-même ; les factures se conservent sept ans (Code de la TVA, art. 60)',
+      en: 'Flie does not delete them itself; invoices must be kept for seven years (VAT Code, art. 60)',
+    },
+  },
+  'installed-devices': {
+    name: {
+      nl: 'Geplaatste toestellen bij klanten',
+      fr: 'Appareils installés chez des clients',
+      en: 'Devices installed at customers',
+    },
+    data: {
+      nl: 'Naam, e-mailadres, telefoon- en btw-nummer van de klant, EAN-code van de aansluiting, het toestel en de keuring',
+      fr: 'Nom, adresse e-mail, numéros de téléphone et de TVA du client, code EAN du raccordement, l’appareil et son contrôle',
+      en: 'The customer’s name, e-mail address, phone and VAT number, the EAN code of the connection, the device and its inspection',
+    },
+    purpose: {
+      nl: 'De meldingen als installateur en de aangifte van de klant voorbereiden',
+      fr: 'Préparer les déclarations de l’installateur et celle du client',
+      en: 'Preparing the installer’s notices and the customer’s own declaration',
+    },
+    groups: ['customers'],
+    when: ['choice.installerNotices', 'holds.installedDevices'],
+    periods: [
+      {
+        setting: 'choice.installerNoticeYears',
+        unit: 'years',
+        from: {
+          nl: 'na het einde van het jaar van plaatsing',
+          fr: 'après la fin de l’année d’installation',
+          en: 'after the end of the year of installation',
+        },
+      },
+    ],
+  },
+  'inspection-visits': {
+    name: {
+      nl: 'Bezoeken van een inspecteur',
+      fr: 'Visites d’un inspecteur',
+      en: 'Visits by an inspector',
+    },
+    data: {
+      nl: 'Het bezoek, wat gevraagd is, brieven aan het bedrijf en hun dagen, een bevel om het werk stil te leggen, foto’s van herstellingen; geen namen van werknemers gevraagd; tekst en foto’s versleuteld bewaard',
+      fr: 'La visite, ce qui est demandé, lettres à l’entreprise et leurs jours, un ordre d’arrêter le travail, photos de réparations ; aucun nom de travailleur demandé ; texte et photos conservés chiffrés',
+      en: 'The visit, what was asked, letters to the company and their days, a stop order, photos of repairs; no workers’ names are asked; text and photos are stored encrypted',
+    },
+    purpose: {
+      nl: 'Een inspectie op tijd beantwoorden en gebreken herstellen',
+      fr: 'Répondre à temps à une inspection et réparer les défauts',
+      en: 'Answering an inspection in time and repairing what is wrong',
+    },
+    groups: ['own', 'office'],
+    when: ['choice.inspectionVisits'],
+    periods: [
+      {
+        setting: 'choice.inspectionVisitYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten van het bezoek',
+          fr: 'après la clôture de la visite',
+          en: 'after the visit was closed',
         },
       },
     ],
@@ -1035,6 +1263,31 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Apprentis et jeunes travailleurs',
     en: 'Apprentices and young workers',
   },
+  'choice.flexiJobs': {
+    nl: 'Flexi-jobbers',
+    fr: 'Travailleurs en flexi-job',
+    en: 'Flexi-job workers',
+  },
+  'choice.studentContracts': {
+    nl: 'Studentencontracten',
+    fr: 'Contrats d’étudiant',
+    en: 'Student contracts',
+  },
+  'choice.workerRequests': {
+    nl: 'Schriftelijke vragen van werknemers',
+    fr: 'Demandes écrites des travailleurs',
+    en: 'Written requests of workers',
+  },
+  'choice.signRounds': {
+    nl: 'Verantwoordelijke, controlerondes en oproepen over signalisatie',
+    fr: 'Responsable, tournées et appels sur la signalisation',
+    en: 'Contact, rounds and calls about road signs',
+  },
+  'choice.signRoundYears': {
+    nl: 'Bewaartermijn van controlerondes van signalisatie',
+    fr: 'Conservation des tournées de signalisation',
+    en: 'How long rounds of road signs are kept',
+  },
   'choice.limosaSeen': {
     nl: 'Dag waarop het Limosa-bewijs is gezien',
     fr: 'Jour où l’accusé Limosa a été vu',
@@ -1096,6 +1349,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Conservation des lettres sur les amendes',
     en: 'How long letters about fines are kept',
   },
+  'choice.installerNotices': {
+    nl: 'Meldingen als installateur',
+    fr: 'Déclarations de l’installateur',
+    en: 'Installer’s notices',
+  },
+  'choice.installerNoticeYears': {
+    nl: 'Bewaartermijn van geplaatste toestellen',
+    fr: 'Conservation des appareils installés',
+    en: 'How long installed devices are kept',
+  },
   'choice.workerItems': {
     nl: 'Materiaal aan werknemers',
     fr: 'Matériel remis aux travailleurs',
@@ -1115,6 +1378,31 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Dossiers bij een faillissement',
     fr: 'Dossiers en cas de faillite',
     en: 'Files for a bankruptcy',
+  },
+  'choice.renovationLoans': {
+    nl: 'Verbouwleningen van klanten op offertes',
+    fr: 'Prêts à la rénovation des clients sur les devis',
+    en: 'Customers’ renovation loans on quotations',
+  },
+  'choice.paymentHolds': {
+    nl: 'Brieven dat een schuldeiser beslag legt',
+    fr: 'Lettres d’un créancier qui saisit',
+    en: 'Letters that a creditor claims what we owe',
+  },
+  'choice.paymentHoldYears': {
+    nl: 'Bewaartermijn van brieven over beslag',
+    fr: 'Conservation des lettres de saisie',
+    en: 'How long letters of a claim are kept',
+  },
+  'choice.inspectionVisits': {
+    nl: 'Bezoeken van een inspecteur',
+    fr: 'Visites d’un inspecteur',
+    en: 'Visits by an inspector',
+  },
+  'choice.inspectionVisitYears': {
+    nl: 'Bewaartermijn van bezoeken van een inspecteur',
+    fr: 'Conservation des visites d’un inspecteur',
+    en: 'How long visits by an inspector are kept',
   },
   'choice.afterSales': {
     nl: 'Klachten en herstellingen na oplevering',

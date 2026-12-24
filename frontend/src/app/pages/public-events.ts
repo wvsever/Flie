@@ -13,13 +13,15 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { afterPaint, holdFocus } from '../shared/focus';
-import { localToday } from '../shared/today';
+import { localToday, shiftDays } from '../shared/today';
 import { REQUEST_LANGUAGES, type RequestLanguage } from './chain-request-text';
-import type { PublicContract } from './public-contract-rules';
+import { decreeApplies, type PublicContract } from './public-contract-rules';
 import { letterOf } from './public-event-letter';
 import {
+  endsOn,
   eventState,
   figuresBy,
+  PRICE_DAYS,
   PUBLIC_EVENT_KINDS,
   sendBy,
   type PublicEvent,
@@ -84,6 +86,9 @@ const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
         </p>
       }
       @if (loaded()) {
+        @if (belowDecree()) {
+          <p class="notice" role="note">{{ i18n.t('publicEvents.belowDecree') }}</p>
+        }
         @for (item of items(); track item.event.id) {
           <article [attr.aria-label]="item.name" data-event>
             <strong>{{ item.name }}</strong>
@@ -264,6 +269,10 @@ export class PublicEvents {
     ];
   });
 
+  protected readonly belowDecree = computed(
+    () => decreeApplies(this.contract().estimatedValueCents) === 'no',
+  );
+
   protected readonly items = computed(() => {
     const zone = this.company.timeZone();
     return this.events().map((event) => ({
@@ -308,6 +317,14 @@ export class PublicEvents {
         : t('publicEvents.byTime', { day: day(due.day), time: due.time }),
     ];
     if (event.kind === 'oral-order' && due.time === null) lines.push(t('publicEvents.noTime'));
+    const last = endsOn(event, zone);
+    if (last !== due.day && event.sentOn === null)
+      lines.push(t('publicEvents.runsOn', { day: day(last) }));
+    if (event.kind === 'oral-order')
+      lines.push(
+        t('publicEvents.newPrices', { day: day(shiftDays(event.occurredOn, PRICE_DAYS)) }),
+        t('publicEvents.orderEffect'),
+      );
     if (event.sentOn !== null) {
       const late = eventState(event, zone, this.now()) === 'sent-late';
       lines.push(

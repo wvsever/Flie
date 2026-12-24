@@ -369,6 +369,8 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
       'Not decided Ben (synthetic): planned on a site outside Belgium (Netherlands), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country. Open the dossier',
     ]);
     expect(text()).toContain('Outside Belgium: Breda works.');
+    expect(text()).toContain('declare the posting before the work starts');
+    expect(text()).toContain('more than four weeks in a row');
     expect(text()).not.toContain('declaration of works recorded');
     // ADR 0048 amendment of 7 December 2026: the months abroad, against art. 12's 24 months.
     expect(text()).toContain('Months on sites abroad');
@@ -608,6 +610,39 @@ describe('ReadyCheckSection for a new worker', () => {
     const link = root.querySelector('.items a');
     expect(link?.getAttribute('href')).toBe('/sites');
     expect(link?.textContent).toContain('Open the chain on Sites');
+    http.verify();
+  });
+
+  it('reads the notes about flexi-job workers only when the answer says the company keeps them', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    http
+      .expectOne(`/api/v1/ready-check?date=${TOMORROW}`)
+      .flush({ ...readyAnswer({ date: TOMORROW }), flexiJobs: true });
+    http.expectOne(`/api/v1/compliance?date=${TOMORROW}`).flush(compliance([]));
+    await settle(fixture);
+    http.expectOne(`/api/v1/flexi-jobs/day?date=${TOMORROW}`).flush({
+      date: TOMORROW,
+      workers: [
+        {
+          workerId: 'w1',
+          workerName: 'Ana (synthetic)',
+          firstDay: TOMORROW,
+          agreementSignedOn: null,
+          checkedQuarters: [
+            `${TOMORROW.slice(0, 4)}-Q${Math.ceil(Number(TOMORROW.slice(5, 7)) / 3)}`,
+          ],
+          pensioner: 'yes',
+          basicSafety: true,
+          shifts: [],
+          starts: [],
+        },
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelector('[data-flexi-day]')?.textContent).toContain(
+      'No framework agreement recorded',
+    );
     http.verify();
   });
 });

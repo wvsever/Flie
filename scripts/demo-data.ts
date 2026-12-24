@@ -1531,6 +1531,20 @@ async function publicContract(): Promise<void> {
     provisionalOn: null,
     finalOn: null,
   });
+  // The advance of a small company on eighteen months of work (BC81, ADR 0157): asked and received.
+  await api('admin', 'PUT', `/projects/${project}/public-advance`, {
+    version: 0,
+    authorityKind: 'public',
+    procedure: 'published',
+    excludedKind: false,
+    durationTenths: 180,
+    documentsBasisPoints: null,
+    vat: '21',
+    ownSetOff: false,
+    askedOn: addDays(today, -110),
+    receivedOn: addDays(today, -80),
+    receivedCents: 3_226_667,
+  });
   const received = { projectId: project, version: 0, suspendedDays: 0 };
   const [paid, open] = [randomUUID(), randomUUID()];
   await api('admin', 'PUT', `/public-claims/${paid}`, {
@@ -2837,6 +2851,9 @@ async function quotation(): Promise<{
       breyne: 'adviser',
       offPremises: 'yes',
       newOrConverted: 'no',
+      // Signed days ago without a request to start, so the plan says so (BC79, ADR 0145).
+      signedOn: addDays(today, -4),
+      withdrawalInfoOn: addDays(today, -4),
     },
   );
   return {
@@ -3031,6 +3048,10 @@ async function companyChoices(): Promise<{
     installerNotices: true,
     // On in the demo only (ADR 0127).
     neighbourPhotos: true,
+    // Pollution and pumping per site; on in the demo only (ADRs 0150, 0152). The rounds along the
+    // signs stay off: they are kept encrypted, and the public demo has no key (ADR 0151).
+    pollutionLog: true,
+    pumpingLog: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
     // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).
@@ -3063,6 +3084,8 @@ async function companyChoices(): Promise<{
     regionalWalloonWaste: true,
     regionalFinds: true,
     regionalEnergyPapers: true,
+    // The size the advance on a public contract follows (BC81, ADR 0157); unknown at first.
+    companySize: 'small',
     // The refund page (BC50), part-time work (BC55) and team work on site (BC51); all empty or off
     // in a new installation (ADRs 0123 to 0125).
     sickPaySize: 'below-20',
@@ -3138,6 +3161,93 @@ async function teamWork(): Promise<number> {
       members: [...members].map(([workerId, minutes]) => ({ workerId, minutes })),
     });
   return both.length;
+}
+
+/**
+ * What stands on a site and what happened there (ADRs 0149, 0150, 0152): who provides the toilets
+ * and first aid in Mechelen, a spill there with the client told and the authority not yet, and
+ * pumping in Ghent above 10 m³ an hour with this week's reading open. All invented.
+ */
+async function siteLogs(): Promise<string> {
+  const { siteLogs: words } = text;
+  const nobody = { by: null, from: null, paper: null };
+  const main = { by: 'main-contractor', from: addDays(today, -40), paper: words.binder };
+  await api('admin', 'PUT', `/worksites/${siteIds.mechelen}/facilities`, {
+    otherWorkers: 6,
+    showerWork: 'no',
+    items: {
+      toilets: main,
+      urinals: main,
+      taps: main,
+      showers: nobody,
+      canteen: main,
+      firstAid: { ...main, paper: null },
+    },
+    version: 0,
+  });
+  const spill = randomUUID();
+  await api('admin', 'POST', `/worksites/${siteIds.mechelen}/pollution-events`, {
+    id: spill,
+    cause: 'caused',
+    happenedOn: addDays(today, -2),
+    happenedTime: '10:20',
+    place: words.place,
+    product: words.product,
+    litres: 60,
+    measures: words.measures,
+    decisionOn: null,
+  });
+  await api('admin', 'POST', `/pollution-events/${spill}/notices`, {
+    id: randomUUID(),
+    party: 'client',
+    whom: null,
+    toldOn: addDays(today, -2),
+    toldTime: '11:00',
+    how: 'phone',
+  });
+  const job = randomUUID();
+  const started = addDays(thisMonday, -21);
+  await api('admin', 'POST', `/worksites/${siteIds.ghent}/pumping-jobs`, {
+    id: job,
+    label: words.pumping,
+    reference: 'DEMO-0001',
+    acknowledgedOn: addDays(started, -14),
+    holder: words.holder,
+    driller: null,
+    startedOn: started,
+    stoppedOn: null,
+    litresPerHour: 14_000,
+    route: 'sewer-plant',
+    consentOn: null,
+    consentReference: null,
+    returnCheckedYear: null,
+  });
+  // The five working days after a Monday, then once a week until last week.
+  for (const [offset, litres] of [
+    [1, 180_000],
+    [2, 410_000],
+    [3, 655_000],
+    [4, 890_000],
+    [7, 1_520_000],
+    [14, 2_890_000],
+  ] as const)
+    await api('admin', 'POST', `/pumping-jobs/${job}/readings`, {
+      id: randomUUID(),
+      meter: 'M1',
+      readOn: addDays(started, offset),
+      litres,
+    });
+  const { events, notices } = await api<{ events: unknown[]; notices: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.mechelen}/pollution`,
+  );
+  const { jobs, readings } = await api<{ jobs: unknown[]; readings: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.ghent}/pumping`,
+  );
+  return [events, notices, jobs, readings].map((list) => list.length).join();
 }
 
 /**
@@ -4530,6 +4640,35 @@ async function appliances(): Promise<number> {
 }
 
 /**
+ * A subcontractor in Mechelen who did not finish the roof (BC86, ADR 0146), with the notice sent and
+ * a term that still runs. All invented. True once the list holds it.
+ */
+async function undelivered(): Promise<boolean> {
+  const { parties } = await api<{
+    parties: { kind: string; id: string; days: { date: string }[]; snags: { id: string }[] }[];
+  }>('admin', 'GET', `/worksites/${siteIds.mechelen}/shortcoming-parties`);
+  const party = parties.find((one) => one.kind === 'employer') ?? parties[0];
+  if (party === undefined) return false;
+  const id = randomUUID();
+  await api('admin', 'POST', '/shortcomings', {
+    id,
+    worksiteId: siteIds.mechelen,
+    employerId: party.kind === 'employer' ? party.id : null,
+    orderId: party.kind === 'order' ? party.id : null,
+    agreed: text.shortcoming.agreed,
+    missing: text.shortcoming.missing,
+    since: addDays(today, -6),
+    days: party.days.slice(0, 2).map((day) => day.date),
+    snagIds: party.snags.map((snag) => snag.id),
+    sentOn: addDays(today, -2),
+    sentHow: 'registered',
+    termOn: addDays(today, 8),
+  });
+  const { files } = await api<{ files: { id: string }[] }>('admin', 'GET', '/shortcomings');
+  return files.some((file) => file.id === id);
+}
+
+/**
  * Work that was handed over (BC64, BC65, BC68, BC76): the house accepted with a reservation under a
  * Breyne deposit whose first half was asked eighteen days ago, a leak on the archived site of a
  * finished project with a step that is late, and a consumer's maintenance contract that renews.
@@ -5572,6 +5711,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'demo_sessions',
   // Operational records of refused requests: the build's own throttling is not demo data.
   'rate_limit_refusals',
+  // Sealed with this installation's key, which the public demo does not have (ADR 0151).
+  'sign_records',
 ]);
 const DATE_COLUMNS = new Set([
   // After-sales, acceptances, guarantees and held money (BC64 to BC68), and payments (BC66).
@@ -5767,6 +5908,25 @@ const DATE_COLUMNS = new Set([
   'disputed_since',
   'entered_on',
   'judgment_on',
+  // What stands on a site, pollution and pumping (BC80, BC84, BC88).
+  'toilets_from',
+  'urinals_from',
+  'taps_from',
+  'showers_from',
+  'canteen_from',
+  'first_aid_from',
+  'decision_on',
+  'acknowledged_on',
+  'started_on',
+  'stopped_on',
+  'consent_on',
+  'read_on',
+  // Private customers, shortcomings, stopped jobs, facilities and the site's logs (BC79 to BC93).
+  'withdrawal_info_on',
+  'early_start_asked_on',
+  'since',
+  'term_on',
+  'counts_from',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -5838,6 +5998,7 @@ async function writeSnapshot(file: string): Promise<string> {
         table === 'snag_photos' ||
         table === 'ground_finding_photos' ||
         table === 'condition_photos' ||
+        table === 'site_log_photos' ||
         table === 'after_sales_photos' ||
         table === 'damage_photos') &&
       records.length > 0
@@ -6020,6 +6181,7 @@ async function main(): Promise<void> {
     const partTimeLate = await partTimeWork();
     const teamDays = await teamWork();
     const registers = await peopleRegisters();
+    const logs = await siteLogs();
     const firstAiders = await firstAidCard();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
@@ -6048,6 +6210,7 @@ async function main(): Promise<void> {
     const accidents = await accidentLog();
     const maintained = await appliances();
     const handedOver = await afterHandover();
+    const noticed = await undelivered();
     const energyKept = await energyEvidence();
     const condition = await siteCondition();
     const letters = await vehicleLetters(papers.van1.vehicleId);
@@ -6421,6 +6584,7 @@ async function main(): Promise<void> {
         'a guarantee ending, an open complaint, a deposit and a contract that renews',
         handedOver === 4,
       ],
+      ['a file about a subcontractor who did not finish, with its term', noticed],
       ['energy evidence of the flats, linked to a delivery', energyKept],
       ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
       ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],
@@ -6444,6 +6608,7 @@ async function main(): Promise<void> {
         "the office's lists: a certificate to send, holiday days, two trainings, an apprentice",
         registers === '1,6,2,1',
       ],
+      ['a spill with the client told, and pumping with six readings', logs === '1,1,1,6'],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.

@@ -81,10 +81,19 @@ describe('apprenticeNotes', () => {
     expect(notes(one, week)).toEqual({});
     expect(notes(one, [...week, shift('2027-01-09', '08:00', '12:00')])).toEqual({
       'week-hours': ['2027-01-09'],
+      saturday: ['2027-01-09'],
     });
     expect(
       notes(one, [shift('2027-01-09', '13:00', '20:30'), shift('2027-01-10', '07:00', '11:00')]),
-    ).toEqual({ sunday: ['2027-01-10'], night: ['2027-01-09'], rest: ['2027-01-10'] });
+    ).toEqual({
+      sunday: ['2027-01-10'],
+      saturday: ['2027-01-09'],
+      night: ['2027-01-09'],
+      rest: ['2027-01-10'],
+    });
+    // Easter Monday; the day itself is no Saturday or Sunday.
+    expect(notes(one, [shift('2027-03-29')])).toEqual({ holiday: ['2027-03-29'] });
+    expect(notes({ ...one, adultOn: null }, [shift('2027-03-29')])).toEqual({});
   });
 });
 
