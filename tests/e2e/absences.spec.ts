@@ -163,7 +163,9 @@ test('a holiday over a company day off names the day for the worker and the admi
   if (year !== String(new Date().getFullYear()))
     await admin.getByRole('button', { name: `${year} →` }).click();
   await admin
-    .getByRole('button', { name: new RegExp(`^Remove ${name.replace(/[()]/g, '\\$&')}`) })
+    .getByRole('button', {
+      name: new RegExp(`^Remove ${name.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')}`),
+    })
     .click();
   await expect(admin.getByRole('status')).toContainText(`${name} removed.`);
   await adminContext.close();
