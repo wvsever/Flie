@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-70462f28-ab91-41af-a1cb-c044a60bae0c",
   "kind": "threshold",
-  "title": "Energiebesluit art. 9.1.17, § 5 (version from 20 July 2026): in a major energy renovation of an EPW or EPN unit in a file from 1 January 2023, either the full gross heat demand for space heating and hot water is covered by the listed systems, or at least 20 kWh/m² per year comes from renewable sources (30 kWh/m² for a participant); earlier files 10 kWh (from 1 March 2017) or 15 kWh (2018); otherwise the E-level limit is tightened by 10%",
+  "title": "Energiebesluit art. 9.1.17, § 5 (version from 20 July 2026): in a major energy renovation of an EPW or EPN unit in a file from 1 January 2023, either the full gross heat demand for space heating and hot water is covered by the listed systems, or at least 20 kWh/m² per year comes from renewable sources (30 kWh/m² for a participant); earlier files 10 kWh (from 1 March 2017), or from 1 January 2018 15 kWh or full coverage of the space-heating demand by the listed systems; otherwise the E-level limit is tightened by 10%",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
@@ -428,6 +428,26 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "Als bij de melding of bij de aanvraag van de omgevingsvergunning voor stedenbouwkundige handelingen, nog niet bekend is of het gebouw na ingebruikname zal worden geklimatiseerd, wordt het gebouw beschouwd als een geklimatiseerd gebouw."
+    },
+    {
+      "id": "e43",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-38eca9b867f1017137a04d5a",
+      "versionId": "1508358",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "c) het thermisch zonne-energiesysteem moet minstens aangesloten zijn op een tappunt voor warm tapwater;"
+    },
+    {
+      "id": "e44",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-38eca9b867f1017137a04d5a",
+      "versionId": "1508358",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "b) de biomassaketel of biomassakachel voldoet aan de bepalingen uit de Europese Verordening (EU) n°2015/1185 en 2015/1189. Bovendien voldoet de biomassakachel minstens aan de energie-efficiëntieklasse A+ zoals vermeld op het Europese energielabel van het toestel, vastgesteld conform de bepalingen van verordening (EU) 2015/1186. De biomassaketel voldoet minstens aan de energie-efficiëntieklasse A+, zoals vermeld op het Europese energielabel van het toestel, vastgesteld conform de bepalingen van verordening (EU) 2015/1187;"
     }
   ],
   "actor": {
@@ -466,6 +486,10 @@
     {
       "text": "The systems need not meet the conditions of art. 9.1.12/2, first paragraph, 1°, b, 2°, b, 3°, a and 4°, a. The energy is calculated under Annex V; the renewable or residual-heat share of external heat supply is 0% unless determined under ministerial rules; participation is calculated by dividing the participation amount by the gross floor area.",
       "evidenceIds": ["e15"]
+    },
+    {
+      "text": "The other conditions of art. 9.1.12/2, first paragraph remain. A solar thermal system must be connected at least to a tap point for domestic hot water (1°, c), so a system used only for space heating does not qualify. A biomass boiler or stove must meet Regulations (EU) 2015/1185 and 2015/1189 and have at least energy efficiency class A+ on its European energy label (stove: Regulation (EU) 2015/1186; boiler: Regulation (EU) 2015/1187) (3°, b). Item 3°, b names only the boiler and the stove, not the building-bound biomass CHP. Participation must be at least 75 eurocent per kWh per year (6°), and its further conditions stand in the second paragraph.",
+      "evidenceIds": ["e43", "e44", "e14"]
     }
   ],
   "exceptions": [
@@ -486,7 +510,7 @@
       "evidenceIds": ["e21", "e22", "e23", "e19"]
     },
     {
-      "text": "On application, not automatically: exemption from one or more EPB requirements that cannot be met for technical, functional or economic reasons (art. 9.1.27, § 1; not from E-level requirements in new buildings or major energy renovations), a derogation for certain building parts (art. 9.1.28, § 1) and an exemption for buildings for worship (art. 9.1.26). The EPB declarant applies to VEKA before the works start and no later than nine months after the permit is granted or the notification is filed (art. 9.1.30, § 2).",
+      "text": "On application, not automatically: exemption from one or more EPB requirements that cannot be met for technical, functional or economic reasons (art. 9.1.27, § 1; not from E-level requirements in new buildings or major energy renovations), a derogation for certain building parts (art. 9.1.28, § 1) and an exemption for buildings used for worship and religious activities that do not fall under art. 9.1.23, which covers protected monuments and existing buildings in a protected landscape, townscape or village view (art. 9.1.26). The EPB declarant applies to VEKA before the works start and no later than nine months after the permit is granted or the notification is filed (art. 9.1.30, § 2).",
       "evidenceIds": ["e24", "e25", "e26", "e27", "e28"]
     }
   ],
@@ -525,13 +549,14 @@
   "limitations": [
     "Art. 9.1.17 is archived only in its version from 20 July 2026. The decree of 29 May 2026 changes only § 6 of this article (its art. 35), so the wording quoted here does not come from that decree; earlier wordings were not read. The VEKA administrator-general may, on a reasoned request, also make art. 9.1.17 applicable to certain renovations that do not meet the definition (art. 9.1.15, stated in lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461).",
     "How the limb \"wanneer/als het volledige energieverbruik hoger is\" works for a unit whose full consumption is lower is not explained in the text and is unknown. The text puts items 1° to 3° side by side without saying that the later ones replace the earlier; this is read from their start dates.",
-    "The archived Codex item for Annex V holds only a link to the Gazette and the text of later amendments; the calculation method for EPW units itself is not archived, was not read and is unknown here. The unit \"wooneenheid\" conditions and the participation rules of art. 9.1.12/2 are not restated.",
+    "The archived Codex item for Annex V holds only a link to the Gazette and the text of later amendments; the calculation method for EPW units itself is not archived, was not read and is unknown here. The size and share conditions of art. 9.1.12/2, first paragraph that § 5 switches off (1°, b, 2°, b, 3°, a and 4°, a) are not restated, nor are the participation rules of its second paragraph (project in the Flemish Region, start of operation, agreement, ban on transfer for ten years, minimum production). Regulations (EU) 2015/1185, 2015/1186, 2015/1187 and 2015/1189 were not read.",
     "Unlike new construction, no separate rule for files from 1 January 2025 stands in § 5. The rule for new EPN units is lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6.",
     "Version dates are publisher metadata, not verified legal applicability. The authentic Belgian Official Gazette text and any amendment after the archive date were not read. The chapter exclusions are read as reaching this requirement because it is an EPB requirement of the same chapter; the articles do not list it expressly.",
     "Sanctions, the EPB declaration procedure, general ministerial exemptions or derogations under art. 9.1.30, § 4 and the derogation for innovative concepts (art. 9.1.29) were not checked against this requirement and are not restated.",
     "The definitions of art. 1.1.1, § 2 are cited from the archived version of 20 July 2026, which ends on 31 December 2026; the archived version from 1 January 2027 repeats the definitions quoted here. Files with a trigger date before 20 July 2026 may fall under earlier definitions, which were not read.",
     "Not settled by the text: how \"unlike before\" (in tegenstelling tot voordien) in the definition of change of use applies to a building that had heating but was not heated for some time, or that art. 9.1.1 only deems to be climate-conditioned. How the 75% shares are measured is not stated either.",
     "LR5 improvement 2026-12-24: added the defined meaning of change of use (art. 1.1.1, § 2, 113°) and of the excluded works dismantling (111°), partial rebuilding (46/2°) and rebuilding (47/2°), with links to their records; added the fifth and sixth paragraphs of art. 9.1.1 to the chapter scope.",
+    "LR5 improvement 2026-12-24 (second): added the system conditions of art. 9.1.12/2, first paragraph that remain (1°, c, 3°, b and 6°), completed the title for files from 1 January 2018 and stated the limit on the exemption for worship buildings.",
     "Research record only. No executable rule, compliance conclusion or government submission."
   ],
   "review": null,

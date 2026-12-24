@@ -1,0 +1,917 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-39f0179cc7de2b231c326dc2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b26-rv10"
+  },
+  "baseCommit": "c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+  "startedAt": "2026-12-24T09:00:40Z",
+  "completedAt": "2026-12-24T09:07:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ],
+  "assigned": [
+    "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+    "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+    "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+    "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+    "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+    "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+      "inputSha256": "d2095608d51b299e6154ba945edc484b595f851f7861ee5dab949acc7067052f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3/text",
+          "explanation": "The grounds of Article 46(2) are reduced to 'a duly justified situation of urgency'. The quoted text (e24) limits it to exceptional reasons of public security or a specific, substantial and imminent threat to the life or physical safety of natural persons. It also requires that all results and outputs are deleted immediately if the authorisation is refused.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name both grounds and the deletion of results and outputs.",
+          "evidenceIds": ["e24"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/2/text",
+          "explanation": "Two rules on who carries out the third-party assessment are not mentioned: the market surveillance authority acts as notified body for systems intended for law enforcement, immigration or asylum authorities or Union bodies (Article 43(1), last subparagraph), and the AI Office is competent for the systems of Article 75(1) that need a third-party assessment (Article 75(1 sexies)). The stated procedures are correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally name both rules in the limitations.",
+          "evidenceIds": ["e10"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e2d2a9c1eaae77395a4073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85d199b9e2edcdf5c3417dc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82ba88da3531e9da3a7030a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1aaf89203c2be396e0ded12f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30000e57c194c33b3b7ca068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b900341a13885d6cf72fabab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8d8f6790acb369c67243e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83059fe26d5bf1956c357bfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e01651b0dcb38d30a1e185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7119ee159d6899108fd36773",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e7ec8f1ec44edcda85acc97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8bfce60a789c0026b06db99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b18c6179fe6bcc6cecd89fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4503db820b44041184bcc409",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f6e358da9727b6542d06099",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a5dcfa7eb654f8c33ed998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f60ca74e8f210cb43997ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a77063f84ab0239ca16e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d50b9d56f17683a292cd50cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-056d269f64de871a7b6592fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94cf7eeff0294485631d0a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07313550e030a766dcf15d21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-400d6326bb23b0f89df345c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-832a64cb73d3a07d36f3c601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74437c90f0ce84590a81d82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744: only the informational consolidation of 27 July 2026 was read.",
+        "Commission guidelines on substantial modification (Article 96(1)(c)): not in the archive."
+      ],
+      "notes": "Articles 43, 16, 25, 3(23), 46, 2, 111 and 113, Annex I, Annex IV point 2(f) and Annex VII point 4.7 were read. The provider as actor, the definition, the choice of procedure, the cumulative learning exception and the dates are entailed; Section 5 is indeed not among the parts that Article 113 dates separately, and the combined reading is marked as such. Negative scenario: a change foreseen by the provider at the first assessment and documented under Annex IV point 2(f) in a continuously learning system is not a substantial modification. The earlier MAJOR findings (actor, learning exception) are resolved.",
+      "attestation": {
+        "propositionSha256": "d2095608d51b299e6154ba945edc484b595f851f7861ee5dab949acc7067052f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+      "inputSha256": "14f66a4a579199022ea003e9ae604382450b3b0e1618406290defc604358e1db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 111(2) is not mentioned: for high-risk systems placed on the market or put into service before the application date of Chapter III, the Regulation applies to operators only if the design is significantly changed from that date (with a separate rule for systems for public authorities). Not rated higher because this record only sets the time limit for the report due under lk-3cda3b61-f1c4-474f-8cea-5184bca443e5, to which it is linked and which now states this exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Repeat the Article 111(2) exception here, as in the general record, or point to it in the limitations.",
+          "evidenceIds": ["e14"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation describes Article 26(5) only as the deployer's duty to inform the provider. The same paragraph says that Article 73 applies mutatis mutandis when the deployer cannot reach the provider, so a deployer can itself come under the reporting rules. That is the relevant case for a company that only uses such a system.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add this sentence of Article 26(5) to the limitation or as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0bf8f68d9a2de96645ee720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-656e652d721d92eb40fd8512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c4f8219beb25e4e766c489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7703580785ce574fb8a401e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdeef1367d5a51839c3aade9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b97e893121fd2b1f539379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719d45e30cefe37736a8ab6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47bee2b7107ca9cea49bfb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b082dc361adc270efaf212cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6e21b258d8a0e163a3f02d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744: only the informational consolidation of 27 July 2026 was read.",
+        "Commission guidance under Article 73(7): not found in the archive."
+      ],
+      "notes": "Article 73(1) to (11), Article 3(49) and (61), Articles 75(1) and (1 bis), 2, 26(5), 111 and 113 were read. Both triggers, the immediate report, the two-day outer limit from awareness by provider or deployer, and the exceptions match the text. The effect of Article 73(9) and (10) on widespread infringements is honestly left UNKNOWN. The EXCEPTION_TO target was read at the bound digest and agrees. Negative scenario: serious property damage without a widespread infringement stays under the general limit. The two MINOR points of the earlier final review of this same revision are still open.",
+      "attestation": {
+        "propositionSha256": "14f66a4a579199022ea003e9ae604382450b3b0e1618406290defc604358e1db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5": "e6d8e51f29e22439b74b47a54987973a0722a461ebd531054f9156f132f5d38a"
+      }
+    },
+    {
+      "propositionId": "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+      "inputSha256": "1236d8b00c39f4f977fdf5d818f1f8f9b5f70a1b2f1880c51d003ea1a9667ef4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/1/text",
+          "explanation": "Article 3(1) defines a product with digital elements as a software or hardware product including its remote data processing solutions. The record does not say so, although it matters for where data are protected. Nothing stated is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally add the definitions of Article 3(1) and (2).",
+          "evidenceIds": ["e7"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429321872cd9df13cd0e37d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa4f3e5c048ef61db54fb1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d445853fecedb4d36358a8b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-024cd3fb60c54c8281103724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, corrigenda, delegated and implementing acts and later amendments: only the informational consolidation of 20 November 2024 was read."
+      ],
+      "notes": "Annex I Part I, Articles 2, 3, 4, 13(1) to (15), 21, 22, 24(1), 69 and 71 were read. The authorisation by the user, personal and other data, the reporting of corruption as a product property, the risk-assessment condition, the exclusions, the date of 11 December 2027 and the transition are entailed. Negative scenario: an unmodified product placed on the market before 11 December 2027 is not covered by this requirement. The earlier MAJOR finding (whose authorisation counts) is resolved in title and action.",
+      "attestation": {
+        "propositionSha256": "1236d8b00c39f4f977fdf5d818f1f8f9b5f70a1b2f1880c51d003ea1a9667ef4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+      "inputSha256": "b7e13a6256718ce8ea13d042ced458663fef023dbbc31f564646fa5388e830d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/9/text",
+          "explanation": "The EU-UK exception omits Article 465(2) of the Agreement: for international transport partly outside the territory of the Parties, the AETR applies to the whole journey instead of Article 465(1)(b). It also does not say that Section 2 has its own mass thresholds and exemptions (Section 2, Article 1(3) and (4)). The linked record lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003 states both points.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 465(2) and a pointer to lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003 for the EU-UK rules.",
+          "evidenceIds": ["e41", "e42"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/exceptions/6/text",
+          "explanation": "Article 13(1)(q) and (r) allow Member States to except construction machinery carried for a construction company within 100 km and the delivery of ready-mixed concrete. The archived Belgian Article 40, points (a) to (o), lists neither. That is useful for construction companies and could be stated; the record's own statement is correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally state that the archived Belgian list does not contain these two options.",
+          "evidenceIds": ["e31", "e32"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c562f964167e98419e6f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a694eb58040964469d49c634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6316fc95ea0abb21d980d630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4f37bb7faea5ce62cab6e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8523fa06c755b5e67b95210d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcce1177c6d43776cb12719f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba841f428c0b5094a4612144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts and later amendments of Regulation (EC) No 561/2006: only the informational consolidation of 31 December 2024 was read.",
+        "Later decisions under the EU-UK Trade and Cooperation Agreement: only the informational consolidation of 4 January 2025 was read.",
+        "Text of the AETR and Regulation (EC) No 1073/2009, Article 2, point 4: not read.",
+        "Belgian rules that could set longer minimum rests under Article 11 or exceptions under Article 14: not checked."
+      ],
+      "notes": "Articles 1 to 4, 6 to 9, 10(1) to (4), 11 to 15 and 29 of the Regulation, Article 40 of the Royal Decree and Article 465 with Annex 31 Part B Section 2, Articles 1 and 6, of the Agreement were read. The 24, 25 and 30 hour limits, the rest lengths, the Article 12 margins with compensation, the mass limits and the end date of point (o) match. The mismatch for exactly 11 hours is real and disclosed. Negative scenario: own-account transport of the driver's work materials with a vehicle up to 7.5 tonnes within 100 km, driving not being the main activity, is outside the Regulation. The earlier MAJOR finding (multi-manning and occasional services) is resolved.",
+      "attestation": {
+        "propositionSha256": "b7e13a6256718ce8ea13d042ced458663fef023dbbc31f564646fa5388e830d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+      "inputSha256": "e4756170923d69b3b99cc240bac790ba4fffb67f5d281adbbc44b0852425b5ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says without qualification that coach and bus transport between the EU and the United Kingdom is governed by the other title of the Agreement. Article 475 of that title covers regular and special regular services and only some occasional services (paragraphs 6 and 7), and under Article 485 most of the title stops applying once the Protocol to the Interbus Agreement is in force for the United Kingdom, or six months after it is in force for the Union if earlier. Whether that has happened is not known from the archive. The conclusion (rules UNKNOWN here) stays right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the sentence to the services of Article 475 and mention Article 485 as an open point.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "The UK Regulations of 2025 and their date are kept as unverified external context. They are not archived, so this could not be checked. No claim depends on them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Archive the instrument or remove the sentence.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee1d6d2d7898596b18cc5e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d19caa3ae5911eeec2c972f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483fc1b4e70cb7186dd01e09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66b639eaab12fb48807e7b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0db17f2263a90993e3322299",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts and later amendments of Regulation (EC) No 561/2006: only the informational consolidation of 31 December 2024 was read.",
+        "Later decisions under the EU-UK Trade and Cooperation Agreement: only the informational consolidation of 4 January 2025 was read.",
+        "Text of the AETR and its list of contracting parties: not in the archive.",
+        "Interbus Agreement and its Protocol, and the UK Regulations of 2025: not in the archive."
+      ],
+      "notes": "Articles 2, 3 and 29 of the Regulation, Articles 459 to 462, 465, 475, 476 and 485 and Annex 31 Part B Section 2, Article 1, of the Agreement and Articles 1 and 2 of the Royal Decree were read. Title, action and conditions state the territorial limit and the consequence as in Article 2(3)(a); Article 2(3)(b) and the EU-UK rules are separate exceptions, and the relation between the two instruments is marked as a reading. Negative scenario: a journey from Belgium to France or Switzerland stays under the Regulation. The earlier MAJOR finding (title without territorial limit) is resolved.",
+      "attestation": {
+        "propositionSha256": "e4756170923d69b3b99cc240bac790ba4fffb67f5d281adbbc44b0852425b5ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
+      "inputSha256": "d3a091ea2e42baa029054203b7a1a310c08cfaece4da21726d75380d45e2ea01",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 111(2) is not mentioned: for high-risk systems placed on the market or put into service before the application date of Chapter III, the Regulation applies to operators only if the design is significantly changed from that date (with a separate rule for systems for public authorities). Not rated higher because this record only sets the time limit for the report due under lk-3cda3b61-f1c4-474f-8cea-5184bca443e5, to which it is linked and which now states this exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Repeat the Article 111(2) exception here, as in the general record, or point to it in the limitations.",
+          "evidenceIds": ["e11"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation describes Article 26(5) only as the deployer's duty to inform the provider. The same paragraph says that Article 73 applies mutatis mutandis when the deployer cannot reach the provider, so a deployer can itself come under the reporting rules. That is the relevant case for a company that only uses such a system.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add this sentence of Article 26(5) to the limitation or as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0bf8f68d9a2de96645ee720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-656e652d721d92eb40fd8512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c4f8219beb25e4e766c489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7703580785ce574fb8a401e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdeef1367d5a51839c3aade9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b97e893121fd2b1f539379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719d45e30cefe37736a8ab6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47bee2b7107ca9cea49bfb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b082dc361adc270efaf212cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6e21b258d8a0e163a3f02d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744: only the informational consolidation of 27 July 2026 was read.",
+        "Commission guidance under Article 73(7): not found in the archive."
+      ],
+      "notes": "Article 73(1) to (11), Article 3(49), Articles 75(1) and (1 bis), 2, 26(5), 111 and 113 were read. The immediate trigger (causal link established or suspected, by provider or deployer) and the ten-day outer limit from awareness of the serious incident are kept apart as in the text, and the exceptions match. The EXCEPTION_TO target was read at the bound digest and agrees. Negative scenario: serious harm to health without death stays under the general limit. The two MINOR points of the earlier final review of this same revision are still open.",
+      "attestation": {
+        "propositionSha256": "d3a091ea2e42baa029054203b7a1a310c08cfaece4da21726d75380d45e2ea01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5": "e6d8e51f29e22439b74b47a54987973a0722a461ebd531054f9156f132f5d38a"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "notes": "Final review. blind is false: improvement notes are in the records, and the improvement and earlier findings were read after my own reading and before submission. Severities were set after that; for the two Article 73 records I first considered the missing Article 111(2) rule MAJOR and rated it MINOR because the linked general record now states it."
+}
