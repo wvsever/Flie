@@ -4148,6 +4148,7 @@ export const pagesEn = {
   'installed.gap.inverter': 'inverter power',
   'installed.gap.panels': 'panel power',
   'installed.gap.capacity': 'usable capacity',
+  'installed.gap.power': 'power',
   'installed.gap.customer': 'customer’s name or VAT number',
   'installed.gap.contact': 'customer’s e-mail or phone',
   'installed.error.stale': 'Someone else saved this device first. What they saved is shown now.',
@@ -4161,11 +4162,13 @@ export const pagesEn = {
   'installed.error.customerEmail': 'The customer’s e-mail address is not right.',
   'notices.title': 'Installer notices to send',
   'notices.hint':
-    'What you installed in Flanders, per month for Fluvius and per quarter for the energy agency VEKA. You send each list yourself; Flie sends nothing.',
+    'What you installed: in Flanders per month for Fluvius and per quarter for the energy agency VEKA, in Brussels per job for Sibelga. For Wallonia you see who still has to declare. You send everything yourself; Flie sends nothing.',
   'notices.elsewhere':
-    'Heat pumps, charging points, and devices in Brussels and Wallonia are on no list here. The customer’s paper on the work order says what is known. Devices are kept for {years} years.',
+    'Flemish heat pumps and charging points are not here, nor are oil boilers outside Flanders. The customer’s paper on the work order says what is known. Devices are kept for {years} years.',
   'notices.list.fluvius': 'Solar panels and batteries for Fluvius: {period}',
   'notices.list.veka': 'Oil boilers for VEKA: {period}',
+  'notices.list.sibelga': 'Brussels, to tell Sibelga: {period}',
+  'notices.list.wallonia': 'Wallonia, the customer declares: {period}',
   'notices.period.none': 'no day yet',
   'notices.period.quarter': 'quarter {quarter} of {year}',
   'notices.noDay': 'Record the day of installation to put them on a list.',
@@ -4179,6 +4182,10 @@ export const pagesEn = {
     'Compare the file with the example list in the portal first: Fluvius does not publish the exact column names, date form or separator. The national register number stays empty, because Flie never keeps it. Do not save the file in Excel: it can change the EAN codes.',
   'notices.veka':
     'VEKA asks the date, the place and the installer. Second-hand boilers and boiler bodies count too.',
+  'notices.sibelga':
+    'Sibelga asks a notice per job, not a list. The Brussels regulation names the installer together with the customer: solar panels, charging points and, to be safe, batteries before they are placed (arts. 3.25, § 7, and 3.71, § 3), and everything before it goes into service (art. 2.5). That same article also names thirty days after; which one prevails is not clear. If nothing was notified yet, do it now. Solar panels above 10.8 kW, a larger battery, and charging points above 25 kVA in total or that feed back need a work request first.',
+  'notices.wallonia':
+    'In Wallonia the technical regulation asks the customer for the notice (art. I.15, § 1), before going into service: solar panels, batteries, charging points, and heat pumps from 4 kW of heat. Above 10 kVA the network operator must first authorise the connection. We found no duty for the installer. Give the customer the work order’s paper, and record here the day the customer declared it. According to the CWaPE this text applies since 30 November 2026.',
   'notices.installer': 'Installer: {name}',
   'notices.copy': 'Copy the list',
   'notices.copied': 'Copied.',
@@ -4186,16 +4193,19 @@ export const pagesEn = {
   'notices.download': 'Download the file for Fluvius (solar panels: {count})',
   'notices.linkFluvius': 'Open Fluvius’s page (opens a new tab)',
   'notices.linkVeka': 'Open VEKA’s page (opens a new tab)',
+  'notices.linkSibelga': 'Open Sibelga’s page (opens a new tab)',
   'notices.sentOn': 'Sent on',
+  'notices.declaredOn': 'Declared by the customer on',
   'notices.reference': 'Reference (optional)',
   'notices.markSent': 'Mark as sent ({count})',
   'notices.marked': 'Marked as sent: {count}.',
   'notices.stale':
     'Someone changed a device in between, so nothing is marked. Check the list and try again.',
   'notices.none':
-    'No solar panels, batteries or oil boilers in Flanders yet. Add them on a work order, from the site’s page.',
+    'No device that belongs on a list yet. Add them on a work order, from the site’s page.',
   'notices.due.fluvius': '{period}, for Fluvius: list not marked as sent ({count})',
   'notices.due.veka': '{period}, for VEKA: list not marked as sent ({count})',
+  'notices.due.sibelga': '{period}, for Sibelga: not recorded as notified ({count})',
   'notices.openPage': 'Open the lists',
   'fire.back': 'Back to the site',
   'fire.title': 'Work in a customer’s business',
@@ -4896,6 +4906,78 @@ export const pagesEn = {
     'For that classified storage: a readable sign at the entrance, a named person in charge, a work plan, and a register or the collected receipts, kept until at least three years after the site ends.',
   'siteWaste.wallonia.source':
     'Walloon decree of 9 March 2023 on waste and Walloon government decree of 27 May 2004 on storage on site (unofficial consolidated text), read in the text saved for Flie. A selection: from which amount storage is classified, and the detailed sorting rules, were not read. Not validated by a specialist.',
+  'siteRules.office': 'What the office arranges',
+  'siteAsbestosFlanders.title': 'Removing asbestos (Flanders)',
+  'siteAsbestosFlanders.release':
+    'No asbestos fibres or dust may escape while you carry, load or unload the waste. Pack or cover it.',
+  'siteAsbestosFlanders.method':
+    'Wet or fix the material first. Take the pieces away one by one, preferably by hand with hand tools, and only as a last resort with slow-turning tools. Do not throw or break them, and store them in closed packaging. Wear a P3 dust mask or an equivalent one. No minors may be present.',
+  'siteAsbestosFlanders.tools':
+    'Never use fast tools such as sanding discs, grinders or drills on asbestos, nor a high-pressure cleaner or an air compressor.',
+  'siteAsbestosFlanders.apart':
+    'Store asbestos apart, and never mix it with other demolition waste.',
+  'siteAsbestosFlanders.who':
+    'Without a specialised company you may remove only what comes away with simple actions, such as unscrewing: bonded asbestos that is undamaged or shows no loose fibres; damaged bonded asbestos in an outdoor application, with no third parties present; and cords, seals, gaskets and brake linings. Bonded asbestos may not change in state while it is removed. A specialised company does everything else.',
+  'siteAsbestosFlanders.federal':
+    'The federal rules on worker safety, such as the inventory, the notification and the training, apply as well. They can be stricter.',
+  'siteAsbestosFlanders.source':
+    'VLAREM II, art. 6.4.0.1, as read on 24 December 2026. The rules for asbestos waste and the asbestos inventory are not here. Not validated by a specialist. Flie reports nothing and stops no work.',
+  'siteDischarge.title': 'Discharging pumped groundwater (Flanders)',
+  'siteDischarge.order':
+    'Discharge only what cannot be pumped less, returned to the ground or used. Do not use water from on or near a possibly polluted plot. No sewer if surface water or a rainwater drain can be reached over public land with a pipe of at most 200 m, unless the permit says otherwise.',
+  'siteDischarge.surface':
+    'Every unclassified discharge, also to a sewer, and every classified discharge except to a sewer with a treatment plant: a pH from 6.5 to 9, or the natural pH of the groundwater, at most 60 mg/l of suspended solids and a BOD of at most 25 mg/l. Such a classified discharge also has at most 0.5 ml/l of settleable solids, 5 mg/l of oils and similar substances and 3 mg/l of detergents. The permit can set other values.',
+  'siteDischarge.sewer':
+    'Classified, to a public sewer with a treatment plant: a pH from 6 to 9.5, at most 1 g/l of suspended solids and 0.5 g/l of grease and oil, and nothing that endangers sewer staff, blocks or damages pipes, or disturbs pumps and treatment.',
+  'siteDischarge.flow':
+    'To discharge more than 10 m³ an hour into a public sewer with a treatment plant, you first need the express agreement of the plant’s operator.',
+  'siteDischarge.measure':
+    'For a classified discharge the volume and the quality of the water are measured.',
+  'siteDischarge.class':
+    'Discharging has its own class beside the pumping itself (rubric 3.8). Whether it needs a notification or a permit depends among others on hazardous substances, the volume a day and the duration.',
+  'siteDischarge.hazardous':
+    'Hazardous substances (annex 2C) may be discharged only within the limits of the permit, or below the test value in annex 2.3.1, article 3. Have the water analysed near a polluted plot.',
+  'siteDischarge.source':
+    'VLAREM II, art. 4.2.9.1 (since 8 April 2025), arts. 5.53.6.1.3 and 6.2.2.1.2, § 5, and annex 1, rubric 3.8 (version of 3 November 2026), as read on 24 December 2026. A selection. Not validated by a specialist. Flie measures and notifies nothing.',
+  'siteHours.title': 'Working hours of a site (Brussels)',
+  'siteHours.hours':
+    'Work only from Monday to Friday between 7:00 and 19:00, and not on public holidays. This also holds for deliveries and for starting up the site.',
+  'siteHours.loud':
+    'Driving piles or sheet piles, crushing rubble and using jackhammers: only between 7:00 and 16:00.',
+  'siteHours.posted': 'If other hours apply, the decision or the request hangs on the site.',
+  'siteHours.trees':
+    'Trees and hedges to be kept inside the block: store no material, do not manoeuvre and place no huts above the roots, and protect roots, trunk and crown.',
+  'siteHours.scope':
+    'These hours do not hold for private persons working on their own home with normal nuisance, for railway, metro and tram tracks, nor for works that fall under the rules for sites on the public road.',
+  'siteHours.other':
+    'Other hours are possible for a site outside inhabited areas, for work without noise, and for work that cannot be interrupted for technical, safety or traffic reasons. For a site under an environmental permit, look in that permit.',
+  'siteHours.request':
+    'The client asks the mayor for other hours by registered letter, at least ten working days before. Without a decision within seven working days, the hours asked apply only if the work really is one of those cases.',
+  'siteHours.permit':
+    'Some sites also need an environmental declaration to the municipality before the start (class 3): among others with more than 50 kW of installed power, or when more than 500 m² is converted or demolished in a building, structure or pipe permitted before 1 October 1998. See rubric 28-1 of the Brussels list.',
+  'siteHours.source':
+    'Regional Urban Planning Regulation of 21 November 2006, title III, as read on 24 December 2026. The Region is preparing a new regulation: check whether it applies already. The municipality or the permit can ask more. Not validated by a specialist. Flie sends nothing.',
+  'siteWaterBrussels.title': 'Lowering groundwater (Brussels)',
+  'siteWaterBrussels.before':
+    'Do not start a motor pump to lower the groundwater for works before the declaration or permit is in order. There is no minimum volume.',
+  'siteWaterBrussels.follow':
+    'Follow the permit: the highest volume a day, the meter readings, where the water goes, the duration and what to do at the end. Watch nearby wells, pipes and buildings.',
+  'siteWaterBrussels.meter':
+    'Pump through a meter that meets the rules, and keep its readings. A mobile meter is checked every year by a recognised body.',
+  'siteWaterBrussels.which':
+    'The file always goes to Brussels Environment, not to the municipality: a declaration (class 1C), or a permit (class 1D) in a Natura 2000 site or a nature or forest reserve. The volume makes no difference (rubric 62-1).',
+  'siteWaterBrussels.outside':
+    'Outside these rules: pumping without a motor, treating polluted groundwater, and pumps that keep the cellar dry of a building that already stood on 1 April 2019. Polluted groundwater has its own rules: a soil pollution expert must first prepare the file.',
+  'siteWaterBrussels.file':
+    'The file holds among others a plan with the exact points, the number and depth of the wells, the groundwater level measured on site, the expected lowering, the highest volume a day with its calculation, a geologist’s analysis of the subsoil, known pollution nearby, where the water goes, the measures for the surroundings and the planning.',
+  'siteWaterBrussels.consent':
+    'If the pump stands on someone else’s plot, add the owner’s written consent.',
+  'siteWaterBrussels.polluted':
+    'If the plot is in category 3 or 4 of the soil inventory, ask a soil pollution expert first.',
+  'siteWaterBrussels.driller':
+    'A recognised drilling company becomes compulsory only from a date the minister still has to set, according to the guidance that was read.',
+  'siteWaterBrussels.source':
+    'Brussels decree of 8 November 2018 on groundwater abstraction (in force since 1 April 2019, its list of classes and guidance of Brussels Environment, as read on 24 December 2026. Later changes were not checked. Not validated by a specialist. Flie records and files nothing.',
   'siteFinds.jump': 'Archaeological finds',
   'siteFinds.stop':
     'Found something in the ground that may be archaeological, such as an old wall, a grave, pottery or coins? Stop at that spot and tell your supervisor at once. This advice and these examples are Flie’s; the lines below come from the text.',
@@ -6492,6 +6574,10 @@ export const pagesEn = {
   'choices.regional.flemishWaste': 'Flanders: construction waste',
   'choices.regional.walloonWaste': 'Wallonia: construction waste',
   'choices.regional.finds': 'Each region: an archaeological find during the works',
+  'choices.regional.flemishAsbestos': 'Flanders: removing asbestos yourself',
+  'choices.regional.flemishDischarge': 'Flanders: discharging pumped groundwater',
+  'choices.regional.brusselsHours': 'Brussels: working hours of a site',
+  'choices.regional.brusselsDewatering': 'Brussels: lowering groundwater',
   'choices.regional.gasProof': 'New gas installation: what the network operator asks',
   'choices.regional.energyPapers': 'Energy performance: what the contractor hands over',
   'choices.regional.asbestos': 'Belgium: asbestos before and during works',
@@ -8760,7 +8846,7 @@ export const pagesEn = {
   'maintenance.todo': 'To do',
   'maintenance.todo.none': 'Nothing to do on the appliances recorded.',
   'maintenance.task.service': 'Full service',
-  'maintenance.task.report': 'Report the visit to the Flemish energy agency',
+  'maintenance.task.report': 'Report the visit to the region',
   'maintenance.task.leak-check': 'Leak check',
   'maintenance.task.recheck': 'Check again after a leak repair',
   'maintenance.task.unknown': 'Next day not known',
@@ -8812,17 +8898,19 @@ export const pagesEn = {
   'maintenance.facts': 'The appliance',
   'maintenance.next': 'What follows from the rules',
   'maintenance.service.no-rule':
-    'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders. If the region is missing, record it with the site.',
+    'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders or Brussels. If the region is missing, record it with the site.',
   'maintenance.service.brussels':
-    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. Read in the version of November 2024; Flie counts no dates for Brussels, and later changes were not checked.',
+    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. The owner has the check done, or the tenant unless the written lease says otherwise. Flie counts a full service as the periodic check and a first inspection as the EPB acceptance: record them that way only when there is a certificate. Read in the version of November 2024; later changes were not checked.',
   'maintenance.service.unknown':
-    'The interval depends on the fuel and the power, and one of them is not recorded.',
+    'The interval depends on the fuel, and in Flanders also on the power. What decides here is not recorded.',
   'maintenance.service.no-interval':
     'The Flemish decree names no interval for gas or liquid fuel below 20 kW. The manufacturer’s instructions may.',
   'maintenance.service.no-visit':
     'A full service every {months} months. No full service or first inspection is recorded, so the next day is not known.',
   'maintenance.service.due':
     'A full service every {months} months: next on {due}, at the latest on {latest}. A later day within those three months does not move the following one.',
+  'maintenance.service.dueBrussels':
+    'A periodic check every {months} months: next by {due}. Brussels gives no extra months.',
   'maintenance.service.fromInspection':
     'Counted from the first inspection, as no full service is recorded.',
   'maintenance.service.source':
@@ -8844,6 +8932,26 @@ export const pagesEn = {
     'Wallonia may ask more than this EU regulation. Flie does not hold the Walloon rules for cooling: ask the Walloon administration.',
   'maintenance.leak.source':
     'Regulation (EU) 2024/573, art. 4 and 5. Records are kept five years at least (art. 7).',
+  'maintenance.loss.year':
+    'Relative leak loss in {year}: {percent} ({added} topped up on a charge of {charge}).',
+  'maintenance.loss.atLeast':
+    'Relative leak loss in {year}: at least {percent} ({added} topped up on a charge of {charge}). One top-up has no quantity.',
+  'maintenance.loss.noCharge':
+    'Refrigerant was topped up in {year}, but the leak loss cannot be worked out: the appliance’s charge is not recorded.',
+  'maintenance.loss.perhaps':
+    'Above 5% in {years}. Whether that limit applies here depends on the kind of refrigerant, its CO₂ equivalent or the seal, and that is not recorded or not certain.',
+  'maintenance.loss.over5':
+    'Above 5% in {years}, the highest loss allowed per calendar year. The cooling company tells the owner or manager so in writing and proposes measures.',
+  'maintenance.loss.over5Brussels':
+    'Above 5% in {years}, the highest loss allowed per calendar year.',
+  'maintenance.loss.twice':
+    'Above 10% in {years}, two calendar years in a row: the owner takes the installation out of service within 12 months of finding it, and tells the environmental enforcement division in writing within 14 days. That division can grant an exception on a reasoned request.',
+  'maintenance.loss.twiceBrussels':
+    'Above 10% in {years}, two calendar years in a row: the installation goes out of service and is dismantled within 12 months, unless Brussels Environment grants an exception. The 12 months run from the top-up that passed 10% in the second year.',
+  'maintenance.loss.over100':
+    'Above 100% loss in {years} with a charge over 30 kg: the owner reports that too, in writing within 14 days, to the environmental enforcement division.',
+  'maintenance.loss.source':
+    'All top-ups of the calendar year divided by the nominal charge (VLAREM II, art. 1.1.2; guide of Brussels Environment of 6 March 2025). Counts only what is recorded in Flie. Refrigerant taken out for a repair and put back is not a leak: leave it out. If the appliance has several circuits, work it out per circuit.',
   'maintenance.plan': 'Plan a work order',
   'maintenance.plan.title': '{task}: {name}',
   'maintenance.planned': 'Work order made for {date}.',
@@ -8879,6 +8987,8 @@ export const pagesEn = {
   'maintenance.visit.findings': 'What was checked, found or done',
   'maintenance.visit.reportBy':
     'Whoever did this visit reports it to the Flemish energy agency by {date}, in its own web application. Flie does not send it.',
+  'maintenance.visit.reportByBrussels':
+    'Send the certificate of this visit to Brussels Environment by {date}: through EPB-Desk, or by e-mail for solid fuel. Flie does not send it.',
   'maintenance.visit.markReported': 'Reported today',
   'maintenance.visit.reported': 'Noted as reported on {date}',
   'maintenance.visit.undoReported': 'Not reported after all',
@@ -8895,8 +9005,9 @@ export const pagesEn = {
   'maintenance.copy.title': 'Copy for the owner or manager of the installation',
   'maintenance.copy.company': 'Company',
   'maintenance.copy.missing': 'Not recorded: fill in by hand',
+  'maintenance.copy.loss': 'Relative leak loss this calendar year, up to this visit',
   'maintenance.copy.note':
-    'Made from what the company recorded. In Flanders the cooling company also works out the relative leak loss after each top-up (VLAREL, art. 53/7); Flie does not, so it is not stated here.',
+    'Made from what the company recorded. The relative leak loss counts only the top-ups that are in Flie, and uses the recorded charge.',
   'maintenance.error.future': 'Choose today or an earlier day.',
   'maintenance.error.kind':
     'An appliance with visits stays a boiler, or stays cooling. Remove the visits first.',

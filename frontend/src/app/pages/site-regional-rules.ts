@@ -15,6 +15,7 @@ import { SiteCrusherCard } from './site-crusher';
 import { SiteDewateringCard } from './site-dewatering';
 import { hasDustRules, SiteDustCard } from './site-dust';
 import { SiteFindsCard } from './site-finds';
+import { RULE_CARD_NAMES, SiteRuleCard } from './site-rule-card';
 import { SiteSoilCard } from './site-soil';
 import { SiteWasteCard } from './site-waste';
 
@@ -33,6 +34,7 @@ import { SiteWasteCard } from './site-waste';
     SiteCrusherCard,
     SiteWasteCard,
     SiteFindsCard,
+    SiteRuleCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -69,6 +71,9 @@ import { SiteWasteCard } from './site-waste';
     @if (shown().includes('finds') && site().region; as region) {
       <flie-site-finds [region]="region" />
     }
+    @for (rule of cards(); track rule) {
+      <flie-site-rule-card [rule]="rule" />
+    }
   `,
 })
 export class SiteRegionalRules {
@@ -83,6 +88,9 @@ export class SiteRegionalRules {
   );
   private readonly rules = signal<readonly string[]>([]);
   protected readonly shown = computed(() => (this.asks() ? this.rules() : []));
+  protected readonly cards = computed(() =>
+    RULE_CARD_NAMES.filter((rule) => this.shown().includes(rule)),
+  );
 
   constructor() {
     effect(() => {

@@ -209,6 +209,10 @@ export interface CompanyChoiceValues {
   readonly regionalFlemishWaste: boolean;
   readonly regionalWalloonWaste: boolean;
   readonly regionalFinds: boolean;
+  readonly regionalFlemishAsbestos: boolean;
+  readonly regionalFlemishDischarge: boolean;
+  readonly regionalBrusselsHours: boolean;
+  readonly regionalBrusselsDewatering: boolean;
   /** Per region, the papers for the energy performance declaration, beside the certificates (BC40). */
   readonly regionalEnergyPapers: boolean;
   /**
@@ -623,6 +627,10 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalFlemishWaste: false,
   regionalWalloonWaste: false,
   regionalFinds: false,
+  regionalFlemishAsbestos: false,
+  regionalFlemishDischarge: false,
+  regionalBrusselsHours: false,
+  regionalBrusselsDewatering: false,
   regionalEnergyPapers: false,
   chainCheck: false,
   asbestosCheck: false,
@@ -1096,6 +1104,17 @@ export function readChoiceValues(
   if (typeof walloonWaste !== 'boolean') return { ok: false, field: 'regionalWalloonWaste' };
   const finds = body['regionalFinds'] ?? current.regionalFinds;
   if (typeof finds !== 'boolean') return { ok: false, field: 'regionalFinds' };
+  const flemishAsbestos = body['regionalFlemishAsbestos'] ?? current.regionalFlemishAsbestos;
+  if (typeof flemishAsbestos !== 'boolean') return { ok: false, field: 'regionalFlemishAsbestos' };
+  const flemishDischarge = body['regionalFlemishDischarge'] ?? current.regionalFlemishDischarge;
+  if (typeof flemishDischarge !== 'boolean')
+    return { ok: false, field: 'regionalFlemishDischarge' };
+  const brusselsHours = body['regionalBrusselsHours'] ?? current.regionalBrusselsHours;
+  if (typeof brusselsHours !== 'boolean') return { ok: false, field: 'regionalBrusselsHours' };
+  const brusselsDewatering =
+    body['regionalBrusselsDewatering'] ?? current.regionalBrusselsDewatering;
+  if (typeof brusselsDewatering !== 'boolean')
+    return { ok: false, field: 'regionalBrusselsDewatering' };
   const energyPapers = body['regionalEnergyPapers'] ?? current.regionalEnergyPapers;
   if (typeof energyPapers !== 'boolean') return { ok: false, field: 'regionalEnergyPapers' };
   const chainCheck = body['chainCheck'] ?? current.chainCheck;
@@ -1190,6 +1209,10 @@ export function readChoiceValues(
       regionalFlemishWaste: flemishWaste,
       regionalWalloonWaste: walloonWaste,
       regionalFinds: finds,
+      regionalFlemishAsbestos: flemishAsbestos,
+      regionalFlemishDischarge: flemishDischarge,
+      regionalBrusselsHours: brusselsHours,
+      regionalBrusselsDewatering: brusselsDewatering,
       regionalEnergyPapers: energyPapers,
       chainCheck,
       asbestosCheck,
@@ -1388,6 +1411,10 @@ export type RegionalRule =
   | 'flemish-waste'
   | 'walloon-waste'
   | 'finds'
+  | 'flemish-asbestos'
+  | 'flemish-discharge'
+  | 'brussels-hours'
+  | 'brussels-dewatering'
   | 'flemish-soil'
   | 'flemish-crusher'
   | 'asbestos';
@@ -1403,6 +1430,10 @@ export const REGIONAL_RULE_FIELDS = [
   'regionalFlemishWaste',
   'regionalWalloonWaste',
   'regionalFinds',
+  'regionalFlemishAsbestos',
+  'regionalFlemishDischarge',
+  'regionalBrusselsHours',
+  'regionalBrusselsDewatering',
   'federalAsbestos',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 
@@ -1423,6 +1454,10 @@ const REGIONAL_RULES: Readonly<
   regionalWalloonWaste: { rule: 'walloon-waste', region: 'wallonia' },
   // Each region has its own text, so a site without a recorded region shows none.
   regionalFinds: { rule: 'finds', region: EVERY_REGION },
+  regionalFlemishAsbestos: { rule: 'flemish-asbestos', region: 'flanders' },
+  regionalFlemishDischarge: { rule: 'flemish-discharge', region: 'flanders' },
+  regionalBrusselsHours: { rule: 'brussels-hours', region: 'brussels' },
+  regionalBrusselsDewatering: { rule: 'brussels-dewatering', region: 'brussels' },
   // Federal: in every region, and on a site whose region is not recorded.
   federalAsbestos: { rule: 'asbestos', region: null },
 };

@@ -4267,6 +4267,7 @@ export const pagesFr: PageMessages = {
   'installed.gap.inverter': 'puissance de l’onduleur',
   'installed.gap.panels': 'puissance des panneaux',
   'installed.gap.capacity': 'capacité utilisable',
+  'installed.gap.power': 'puissance',
   'installed.gap.customer': 'nom ou numéro de TVA du client',
   'installed.gap.contact': 'e-mail ou téléphone du client',
   'installed.error.stale':
@@ -4281,11 +4282,13 @@ export const pagesFr: PageMessages = {
   'installed.error.customerEmail': 'L’adresse e-mail du client n’est pas correcte.',
   'notices.title': 'Déclarations de l’installateur',
   'notices.hint':
-    'Ce que vous avez placé en Flandre, par mois pour Fluvius et par trimestre pour l’agence de l’énergie VEKA. Vous envoyez chaque liste vous-même ; Flie n’envoie rien.',
+    'Ce que vous avez placé : en Flandre par mois pour Fluvius et par trimestre pour l’agence de l’énergie VEKA, à Bruxelles par chantier pour Sibelga. Pour la Wallonie, vous voyez qui doit encore déclarer. Vous envoyez tout vous-même ; Flie n’envoie rien.',
   'notices.elsewhere':
-    'Les pompes à chaleur, les points de recharge et les appareils à Bruxelles et en Wallonie ne figurent sur aucune liste ici. La feuille du client, sur le bon de travail, dit ce qui est connu. Les appareils sont conservés {years} ans.',
+    'Les pompes à chaleur et points de recharge flamands n’y figurent pas, ni les chaudières au mazout hors de Flandre. La feuille du client, sur l’ordre de travail, dit ce qui est connu. Les appareils sont conservés {years} ans.',
   'notices.list.fluvius': 'Panneaux solaires et batteries pour Fluvius : {period}',
   'notices.list.veka': 'Chaudières au mazout pour VEKA : {period}',
+  'notices.list.sibelga': 'Bruxelles, à annoncer à Sibelga : {period}',
+  'notices.list.wallonia': 'Wallonie, le client déclare lui-même : {period}',
   'notices.period.none': 'pas encore de jour',
   'notices.period.quarter': 'trimestre {quarter} de {year}',
   'notices.noDay': 'Notez le jour du placement pour les mettre sur une liste.',
@@ -4299,6 +4302,10 @@ export const pagesFr: PageMessages = {
     'Comparez d’abord le fichier avec la liste d’exemple du portail : Fluvius ne publie pas les noms exacts des colonnes, la forme des dates ni le séparateur. Le numéro de registre national reste vide, car Flie ne le conserve jamais. N’enregistrez pas le fichier dans Excel : cela peut modifier les codes EAN.',
   'notices.veka':
     'VEKA demande la date, le lieu et l’installateur. Les chaudières d’occasion et les corps de chaudière comptent aussi.',
+  'notices.sibelga':
+    'Sibelga demande une annonce par chantier, pas une liste. Le règlement bruxellois cite l’installateur avec le client : panneaux solaires, points de recharge et, par prudence, batteries avant le placement (art. 3.25, § 7, et 3.71, § 3), et tout avant la mise en service (art. 2.5). Ce même article cite aussi trente jours après ; lequel prévaut n’est pas clair. Si rien n’est encore annoncé, faites-le tout de suite. Des panneaux de plus de 10,8 kW, une batterie plus grande, et des points de recharge de plus de 25 kVA au total ou qui réinjectent demandent d’abord une demande de travaux.',
+  'notices.wallonia':
+    'En Wallonie, le règlement technique demande l’annonce au client (art. I.15, § 1), avant la mise en service : panneaux solaires, batteries, points de recharge, et pompes à chaleur à partir de 4 kW de chaleur. Au-delà de 10 kVA, le gestionnaire de réseau doit d’abord autoriser le raccordement. Nous n’avons trouvé aucune obligation pour l’installateur. Donnez au client la feuille de l’ordre de travail, et notez ici le jour où il l’a déclaré. Selon la CWaPE, ce texte s’applique depuis le 30 novembre 2026.',
   'notices.installer': 'Installateur : {name}',
   'notices.copy': 'Copier la liste',
   'notices.copied': 'Copié.',
@@ -4307,16 +4314,19 @@ export const pagesFr: PageMessages = {
   'notices.download': 'Télécharger le fichier pour Fluvius (panneaux solaires : {count})',
   'notices.linkFluvius': 'Ouvrir la page de Fluvius (nouvel onglet)',
   'notices.linkVeka': 'Ouvrir la page de VEKA (nouvel onglet)',
+  'notices.linkSibelga': 'Ouvrir la page de Sibelga (nouvel onglet)',
   'notices.sentOn': 'Envoyé le',
+  'notices.declaredOn': 'Déclaré par le client le',
   'notices.reference': 'Référence (facultatif)',
   'notices.markSent': 'Marquer comme envoyé ({count})',
   'notices.marked': 'Marqué comme envoyé : {count}.',
   'notices.stale':
     'Quelqu’un a modifié un appareil entre-temps. Rien n’est donc marqué. Vérifiez la liste et réessayez.',
   'notices.none':
-    'Pas encore de panneaux solaires, de batteries ni de chaudières au mazout en Flandre. Ajoutez-les à un bon de travail, depuis la page du chantier.',
+    'Aucun appareil à placer sur une liste pour l’instant. Ajoutez-les sur un ordre de travail, depuis la page du chantier.',
   'notices.due.fluvius': '{period}, pour Fluvius : liste pas marquée comme envoyée ({count})',
   'notices.due.veka': '{period}, pour VEKA : liste pas marquée comme envoyée ({count})',
+  'notices.due.sibelga': '{period}, pour Sibelga : pas noté comme annoncé ({count})',
   'notices.openPage': 'Ouvrir les listes',
   'fire.back': 'Retour au chantier',
   'fire.title': 'Travaux dans l’entreprise d’un client',
@@ -5031,6 +5041,78 @@ export const pagesFr: PageMessages = {
     'Pour ce stockage classé : un panneau lisible à l’entrée, une personne responsable désignée, un plan de travail, et un registre ou la collection des bons, conservés jusqu’à trois ans au moins après la fin du chantier.',
   'siteWaste.wallonia.source':
     'Décret wallon du 9 mars 2023 relatif aux déchets et arrêté du Gouvernement wallon du 27 mai 2004 sur le stockage sur chantier (coordination officieuse), lus dans le texte conservé pour Flie. Une sélection : la quantité à partir de laquelle le stockage est classé et les règles de tri détaillées n’ont pas été lues. Non validé par un spécialiste.',
+  'siteRules.office': 'Ce que le bureau organise',
+  'siteAsbestosFlanders.title': 'Enlever de l’amiante (Flandre)',
+  'siteAsbestosFlanders.release':
+    'Aucune fibre ni poussière d’amiante ne peut se libérer pendant le transport, le chargement ou le déchargement des déchets. Emballez-les ou couvrez-les.',
+  'siteAsbestosFlanders.method':
+    'Mouillez ou fixez d’abord le matériau. Enlevez les éléments un par un, de préférence à la main avec des outils manuels, et seulement en dernier recours avec des outils à rotation lente. Ne les jetez pas, ne les cassez pas et stockez-les dans un emballage fermé. Portez un masque antipoussière P3 ou équivalent. Aucun mineur ne peut être présent.',
+  'siteAsbestosFlanders.tools':
+    'N’utilisez jamais sur l’amiante des outils rapides comme des disques à poncer, meuleuses ou foreuses, ni un nettoyeur à haute pression ou un compresseur d’air.',
+  'siteAsbestosFlanders.apart':
+    'Stockez l’amiante à part et ne le mélangez jamais avec d’autres déchets de démolition.',
+  'siteAsbestosFlanders.who':
+    'Sans entreprise spécialisée, vous ne pouvez enlever que ce qui se détache par des gestes simples, comme dévisser : l’amiante lié qui n’est pas abîmé ou qui ne montre pas de fibres libres ; l’amiante lié abîmé dans une application extérieure, sans tiers présents ; et les cordons, joints, garnitures et garnitures de frein. L’état de l’amiante lié ne peut pas changer pendant l’enlèvement. Une entreprise spécialisée fait tout le reste.',
+  'siteAsbestosFlanders.federal':
+    'Les règles fédérales sur la sécurité des travailleurs, comme l’inventaire, la notification et la formation, s’appliquent aussi. Elles peuvent être plus strictes.',
+  'siteAsbestosFlanders.source':
+    'VLAREM II, art. 6.4.0.1, lu le 24 décembre 2026. Les règles sur les déchets d’amiante et l’inventaire amiante ne figurent pas ici. Non validé par un spécialiste. Flie ne notifie rien et n’arrête aucun travail.',
+  'siteDischarge.title': 'Rejeter l’eau pompée (Flandre)',
+  'siteDischarge.order':
+    'Ne rejetez que ce que vous ne pouvez ni pomper en moins, ni rendre au sol, ni utiliser. N’utilisez pas l’eau pompée sur ou près d’une parcelle peut-être polluée. Pas d’égout si une eau de surface ou un égout pluvial est accessible par le domaine public avec une conduite d’au plus 200 m, sauf si le permis en dispose autrement.',
+  'siteDischarge.surface':
+    'Tout rejet non classé, même vers un égout, et tout rejet classé sauf vers un égout relié à une station d’épuration : un pH de 6,5 à 9, ou le pH naturel de l’eau souterraine, au plus 60 mg/l de matières en suspension et une DBO d’au plus 25 mg/l. Un tel rejet classé contient aussi au plus 0,5 ml/l de matières décantables, 5 mg/l d’huiles et substances semblables et 3 mg/l de détergents. Le permis peut fixer d’autres valeurs.',
+  'siteDischarge.sewer':
+    'Classé, vers un égout public relié à une station d’épuration : un pH de 6 à 9,5, au plus 1 g/l de matières en suspension et 0,5 g/l de graisses et d’huiles, et rien qui mette en danger le personnel des égouts, bouche ou abîme les conduites, ou gêne les pompes et l’épuration.',
+  'siteDischarge.flow':
+    'Pour rejeter plus de 10 m³ par heure dans un égout public relié à une station d’épuration, il faut d’abord l’accord exprès de l’exploitant de la station.',
+  'siteDischarge.measure': 'Pour un rejet classé, le volume et la qualité de l’eau sont mesurés.',
+  'siteDischarge.class':
+    'Le rejet a sa propre classe, en plus du pompage lui-même (rubrique 3.8). S’il faut une notification ou un permis dépend entre autres des substances dangereuses, du volume par jour et de la durée.',
+  'siteDischarge.hazardous':
+    'Les substances dangereuses (annexe 2C) ne peuvent être rejetées que dans les limites du permis, ou sous la valeur de contrôle de l’annexe 2.3.1, article 3. Faites analyser l’eau près d’une parcelle polluée.',
+  'siteDischarge.source':
+    'VLAREM II, art. 4.2.9.1 (depuis le 8 avril 2025), art. 5.53.6.1.3 et 6.2.2.1.2, § 5, et annexe 1, rubrique 3.8 (version du 3 novembre 2026), lus le 24 décembre 2026. Une sélection. Non validé par un spécialiste. Flie ne mesure et ne notifie rien.',
+  'siteHours.title': 'Horaires d’un chantier (Bruxelles)',
+  'siteHours.hours':
+    'Travaillez seulement du lundi au vendredi entre 7 h et 19 h, et pas les jours fériés. Cela vaut aussi pour les livraisons et la mise en marche du chantier.',
+  'siteHours.loud':
+    'Battre des pieux ou des palplanches, concasser des débris et utiliser des marteaux-piqueurs : seulement entre 7 h et 16 h.',
+  'siteHours.posted':
+    'Si d’autres horaires s’appliquent, la décision ou la demande est affichée sur le chantier.',
+  'siteHours.trees':
+    'Arbres et haies à conserver à l’intérieur de l’îlot : ne stockez pas de matériaux, ne manœuvrez pas et n’installez pas de baraques au-dessus des racines, et protégez les racines, le tronc et la couronne.',
+  'siteHours.scope':
+    'Ces horaires ne valent pas pour les particuliers qui travaillent à leur propre habitation avec des nuisances normales, pour les voies de chemin de fer, de métro et de tram, ni pour les travaux soumis aux règles des chantiers en voirie.',
+  'siteHours.other':
+    'D’autres horaires sont possibles pour un chantier hors des zones habitées, pour un travail sans nuisance sonore, et pour un travail qui ne peut pas être interrompu pour des raisons techniques, de sécurité ou de trafic. Si le chantier a un permis d’environnement, consultez ce permis.',
+  'siteHours.request':
+    'Le maître de l’ouvrage demande d’autres horaires au bourgmestre par lettre recommandée, au moins dix jours ouvrables avant. Sans décision dans les sept jours ouvrables, les horaires demandés ne s’appliquent que si le travail est réellement un de ces cas.',
+  'siteHours.permit':
+    'Certains chantiers demandent aussi une déclaration environnementale à la commune avant le début (classe 3) : entre autres avec plus de 50 kW de puissance installée, ou si plus de 500 m² sont transformés ou démolis dans un bâtiment, un ouvrage d’art ou une conduite autorisés avant le 1er octobre 1998. Voir la rubrique 28-1 de la liste bruxelloise.',
+  'siteHours.source':
+    'Règlement régional d’urbanisme du 21 novembre 2006, titre III, lu le 24 décembre 2026. La Région prépare un nouveau règlement : vérifiez s’il s’applique déjà. La commune ou le permis peut demander plus. Non validé par un spécialiste. Flie n’envoie rien.',
+  'siteWaterBrussels.title': 'Rabattre la nappe (Bruxelles)',
+  'siteWaterBrussels.before':
+    'Ne démarrez pas de pompe à moteur pour rabattre la nappe pour des travaux avant que la déclaration ou le permis soit en ordre. Il n’y a pas de volume minimal.',
+  'siteWaterBrussels.follow':
+    'Suivez le permis : le volume maximal par jour, les relevés du compteur, la destination de l’eau, la durée et ce qu’il faut faire à la fin. Surveillez les puits, conduites et bâtiments proches.',
+  'siteWaterBrussels.meter':
+    'Pompez à travers un compteur conforme et conservez ses relevés. Un compteur mobile est vérifié chaque année par un organisme agréé.',
+  'siteWaterBrussels.which':
+    'Le dossier va toujours à Bruxelles Environnement, pas à la commune : une déclaration (classe 1C), ou un permis (classe 1D) dans un site Natura 2000 ou une réserve naturelle ou forestière. Le volume ne change rien (rubrique 62-1).',
+  'siteWaterBrussels.outside':
+    'Hors de ces règles : pomper sans moteur, traiter une eau souterraine polluée, et les pompes qui gardent au sec la cave d’un bâtiment qui existait déjà le 1er avril 2019. L’eau souterraine polluée a ses propres règles : un expert en pollution du sol doit d’abord préparer le dossier.',
+  'siteWaterBrussels.file':
+    'Le dossier contient entre autres un plan avec les points exacts, le nombre et la profondeur des puits, le niveau de la nappe mesuré sur le chantier, l’abaissement attendu, le volume maximal par jour avec son calcul, l’analyse du sous-sol par un géologue, la pollution connue à proximité, la destination de l’eau, les mesures pour les environs et le planning.',
+  'siteWaterBrussels.consent':
+    'Si la pompe se trouve sur la parcelle d’autrui, joignez l’accord écrit du propriétaire.',
+  'siteWaterBrussels.polluted':
+    'Si la parcelle est en catégorie 3 ou 4 de l’inventaire de l’état du sol, consultez d’abord un expert en pollution du sol.',
+  'siteWaterBrussels.driller':
+    'Une entreprise de forage agréée ne devient obligatoire qu’à partir d’une date que le ministre doit encore fixer, selon les explications lues.',
+  'siteWaterBrussels.source':
+    'Arrêté bruxellois du 8 novembre 2018 sur les captages d’eau souterraine (en vigueur depuis le 1er avril 2019, la liste des classes et explications de Bruxelles Environnement, lus le 24 décembre 2026. Les modifications ultérieures n’ont pas été vérifiées. Non validé par un spécialiste. Flie n’enregistre et n’introduit rien.',
   'siteFinds.jump': 'Découvertes archéologiques',
   'siteFinds.stop':
     'Vous avez trouvé dans le sol quelque chose qui peut être archéologique, comme un vieux mur, une tombe, de la poterie ou des monnaies ? Arrêtez à cet endroit et prévenez tout de suite votre chef de chantier. Ce conseil et ces exemples viennent de Flie ; les lignes ci-dessous viennent du texte.',
@@ -6673,6 +6755,10 @@ export const pagesFr: PageMessages = {
   'choices.regional.flemishWaste': 'Flandre : déchets de construction',
   'choices.regional.walloonWaste': 'Wallonie : déchets de construction',
   'choices.regional.finds': 'Chaque région : une découverte archéologique pendant les travaux',
+  'choices.regional.flemishAsbestos': 'Flandre : enlever soi-même de l’amiante',
+  'choices.regional.flemishDischarge': 'Flandre : rejeter l’eau pompée',
+  'choices.regional.brusselsHours': 'Bruxelles : horaires d’un chantier',
+  'choices.regional.brusselsDewatering': 'Bruxelles : rabattre la nappe',
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
   'choices.regional.energyPapers': 'Performance énergétique : ce que l’entrepreneur transmet',
@@ -8999,7 +9085,7 @@ export const pagesFr: PageMessages = {
   'maintenance.todo': 'À faire',
   'maintenance.todo.none': 'Rien à faire pour les appareils notés.',
   'maintenance.task.service': 'Entretien complet',
-  'maintenance.task.report': 'Déclarer la visite à l’agence flamande de l’énergie',
+  'maintenance.task.report': 'Déclarer la visite à la région',
   'maintenance.task.leak-check': 'Contrôle d’étanchéité',
   'maintenance.task.recheck': 'Recontrôler après réparation d’une fuite',
   'maintenance.task.unknown': 'Prochain jour inconnu',
@@ -9051,17 +9137,19 @@ export const pagesFr: PageMessages = {
   'maintenance.facts': 'L’appareil',
   'maintenance.next': 'Ce qui découle des règles',
   'maintenance.service.no-rule':
-    'Flie ne contient pas de règle pour les chaudières de ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre. Si la région manque, notez-la sur le chantier.',
+    'Flie n’a pas de règle pour les chaudières sur ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre ou Bruxelles. Si la région manque, notez-la avec le chantier.',
   'maintenance.service.brussels':
-    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. Une chaudière au gaz ou au mazout placée ou remplacée demande aussi une réception PEB dans le mois de la mise en service (art. 2.1.1). L’attestation va à Bruxelles Environnement dans les 30 jours. Lu dans la version de novembre 2024 ; Flie ne compte pas de dates pour Bruxelles, et les modifications ultérieures n’ont pas été vérifiées.',
+    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. Une chaudière au gaz ou au mazout placée ou remplacée demande aussi une réception PEB dans le mois de la mise en service (art. 2.1.1). L’attestation va à Bruxelles Environnement dans les 30 jours. Le propriétaire fait faire le contrôle, ou le locataire si le bail écrit ne dit pas autre chose. Flie compte un entretien complet comme contrôle périodique et un contrôle avant la première mise en service comme réception PEB : ne les notez ainsi que s’il y a une attestation. Lu dans la version de novembre 2024 ; les modifications ultérieures n’ont pas été vérifiées.',
   'maintenance.service.unknown':
-    'Le délai dépend du combustible et de la puissance, et l’un des deux n’est pas noté.',
+    'Le délai dépend du combustible, et en Flandre aussi de la puissance. Ce qui décide ici n’est pas noté.',
   'maintenance.service.no-interval':
     'L’arrêté flamand ne prévoit pas de délai pour le gaz ou le combustible liquide sous 20 kW. La notice du fabricant peut en prévoir un.',
   'maintenance.service.no-visit':
     'Un entretien complet tous les {months} mois. Aucun entretien ni premier contrôle n’est noté ; le prochain jour n’est donc pas connu.',
   'maintenance.service.due':
     'Un entretien complet tous les {months} mois : le prochain le {due}, au plus tard le {latest}. Un jour plus tardif dans ces trois mois ne déplace pas le suivant.',
+  'maintenance.service.dueBrussels':
+    'Un contrôle périodique tous les {months} mois : le prochain au plus tard le {due}. Bruxelles n’accorde pas de mois supplémentaires.',
   'maintenance.service.fromInspection':
     'Compté à partir du premier contrôle, car aucun entretien complet n’est noté.',
   'maintenance.service.source':
@@ -9084,6 +9172,25 @@ export const pagesFr: PageMessages = {
     'La Wallonie peut demander plus que ce règlement européen. Flie ne contient pas les règles wallonnes sur le froid : demandez à l’administration wallonne.',
   'maintenance.leak.source':
     'Règlement (UE) 2024/573, art. 4 et 5. Les registres sont conservés cinq ans au moins (art. 7).',
+  'maintenance.loss.year':
+    'Perte relative en {year} : {percent} ({added} d’appoint pour une charge de {charge}).',
+  'maintenance.loss.atLeast':
+    'Perte relative en {year} : au moins {percent} ({added} d’appoint pour une charge de {charge}). Il manque la quantité d’un appoint.',
+  'maintenance.loss.noCharge':
+    'Il y a eu un appoint en {year}, mais la perte ne peut pas être calculée : la charge de l’appareil n’est pas notée.',
+  'maintenance.loss.perhaps':
+    'Plus de 5 % en {years}. Si cette limite s’applique ici dépend du type de fluide, de son équivalent CO₂ ou du scellement, et ce n’est pas noté ou pas certain.',
+  'maintenance.loss.over5':
+    'Plus de 5 % en {years}, la perte maximale par année civile. L’entreprise frigorifique en avertit le propriétaire ou l’exploitant par écrit et propose des mesures.',
+  'maintenance.loss.over5Brussels': 'Plus de 5 % en {years}, la perte maximale par année civile.',
+  'maintenance.loss.twice':
+    'Plus de 10 % en {years}, deux années civiles de suite : le propriétaire met l’installation hors service dans les 12 mois du constat, et l’annonce par écrit dans les 14 jours à la division flamande du maintien environnemental (afdeling milieuhandhaving). Cette division peut accorder une dérogation sur demande motivée.',
+  'maintenance.loss.twiceBrussels':
+    'Plus de 10 % en {years}, deux années civiles de suite : l’installation est mise hors service et démantelée dans les 12 mois, sauf dérogation de Bruxelles Environnement. Les 12 mois courent à partir de l’appoint qui a dépassé 10 % la deuxième année.',
+  'maintenance.loss.over100':
+    'Plus de 100 % de perte en {years} avec une charge de plus de 30 kg : le propriétaire l’annonce aussi par écrit dans les 14 jours à la division flamande du maintien environnemental.',
+  'maintenance.loss.source':
+    'Tous les appoints de l’année civile divisés par la charge nominale (VLAREM II, art. 1.1.2 ; guide de Bruxelles Environnement du 6 mars 2025). Ne compte que ce qui est noté dans Flie. Le fluide retiré pour une réparation puis remis n’est pas une fuite : ne le comptez pas. Si l’appareil a plusieurs circuits, calculez par circuit.',
   'maintenance.plan': 'Planifier un bon de travail',
   'maintenance.plan.title': '{task} : {name}',
   'maintenance.planned': 'Bon de travail créé pour le {date}.',
@@ -9119,6 +9226,8 @@ export const pagesFr: PageMessages = {
   'maintenance.visit.findings': 'Ce qui a été contrôlé, constaté ou fait',
   'maintenance.visit.reportBy':
     'Qui a fait cette visite la déclare au plus tard le {date} à l’agence flamande de l’énergie, dans son application web. Flie ne l’envoie pas.',
+  'maintenance.visit.reportByBrussels':
+    'Envoyez l’attestation de cette visite à Bruxelles Environnement au plus tard le {date} : via EPB-Desk, ou par e-mail pour un combustible solide. Flie ne l’envoie pas.',
   'maintenance.visit.markReported': 'Déclarée aujourd’hui',
   'maintenance.visit.reported': 'Notée comme déclarée le {date}',
   'maintenance.visit.undoReported': 'Finalement pas déclarée',
@@ -9135,8 +9244,9 @@ export const pagesFr: PageMessages = {
   'maintenance.copy.title': 'Copie pour le propriétaire ou l’exploitant de l’installation',
   'maintenance.copy.company': 'Entreprise',
   'maintenance.copy.missing': 'Non noté : à remplir à la main',
+  'maintenance.copy.loss': 'Perte relative cette année civile, jusqu’à cette visite',
   'maintenance.copy.note':
-    'Établi à partir de ce que l’entreprise a noté. En Flandre, l’entreprise de froid calcule aussi le taux de fuite relatif après chaque appoint (VLAREL, art. 53/7) ; Flie ne le fait pas, il n’est donc pas indiqué ici.',
+    'Établi avec ce que l’entreprise a noté. La perte relative ne compte que les appoints notés dans Flie et se calcule sur la charge notée.',
   'maintenance.error.future': 'Choisissez aujourd’hui ou un jour antérieur.',
   'maintenance.error.kind':
     'Un appareil avec des visites reste une chaudière, ou reste du froid. Supprimez d’abord les visites.',

@@ -10,8 +10,14 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
 import { localToday } from '../shared/today';
-import { noticeGroups, type InstallerNotices } from './installer-notices-rules';
+import {
+  isDue,
+  noticeGroups,
+  type InstallerNotices,
+  type NoticeList,
+} from './installer-notices-rules';
 
 /** "November 2026" or "Quarter 4 of 2026", in the reader's language. */
 export function periodLabel(i18n: I18n, period: string): string {
@@ -25,9 +31,17 @@ export function periodLabel(i18n: I18n, period: string): string {
   }).format(new Date(`${period}-01T00:00:00Z`));
 }
 
+const DUE_KEYS: Readonly<Record<NoticeList, MessageKey | null>> = {
+  fluvius: 'notices.due.fluvius',
+  veka: 'notices.due.veka',
+  sibelga: 'notices.due.sibelga',
+  // The customer declares there, so the office is not reminded.
+  wallonia: null,
+};
+
 /**
  * The Overview's lines about installer notices (BC56, ADR 0122), for administrators: each month or
- * quarter that is over with a device not marked as sent. Never "late". Nothing shows while the
+ * quarter that is over with a device not marked as sent, and each Brussels job not yet told. Never "late". Nothing shows while the
  * company has not switched it on; a failure leaves the lines out.
  */
 @Component({
@@ -55,13 +69,16 @@ export class InstallerNoticesReminder implements OnInit {
   private readonly notices = signal<InstallerNotices | null>(null);
   protected readonly lines = computed(() =>
     noticeGroups(this.notices()?.devices ?? [], localToday(this.company.timeZone()))
-      .filter((group) => group.ended && group.open > 0)
-      .map((group) =>
-        this.i18n.t(group.list === 'fluvius' ? 'notices.due.fluvius' : 'notices.due.veka', {
-          period: periodLabel(this.i18n, group.period ?? ''),
-          count: group.open,
-        }),
-      ),
+      .filter(isDue)
+      .flatMap((group) => {
+        const key = DUE_KEYS[group.list];
+        if (key === null) return [];
+        const period =
+          group.period === null
+            ? this.i18n.t('notices.period.none')
+            : periodLabel(this.i18n, group.period);
+        return [this.i18n.t(key, { period, count: group.open })];
+      }),
   );
 
   ngOnInit(): void {
