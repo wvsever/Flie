@@ -1,0 +1,1244 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4e5c974f308bdd2bf4280812",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50",
+  "startedAt": "2026-12-24T04:55:26Z",
+  "completedAt": "2026-12-24T05:16:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    },
+    {
+      "sourceId": "flemish-integral-water-policy-decree-2018-codified",
+      "sourceSha256": "76e52dc62ff41050b554d537b6277b8e9291a1d29ef796b6159426599924a70b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    }
+  ],
+  "assigned": [
+    "lk-c298397c-af4b-403b-893c-45e3b019ec27",
+    "lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24",
+    "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+    "lk-c6d9215f-896b-4fa2-8f0d-9fe5d9aabe99",
+    "lk-c9ef36fc-3585-44d6-a13e-e9eba84d4cbd",
+    "lk-cb794f2b-36d9-48bb-9311-8f6968149d5e",
+    "lk-cba02c0f-c6b1-4717-b899-b922b9785039",
+    "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8",
+    "lk-cf30352b-e25c-4d92-8649-5199f0769c4a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c298397c-af4b-403b-893c-45e3b019ec27",
+      "inputSha256": "65afd8125c0d598bcae11db49089a8105ccf2511b4f61e41dbe512c4755b996d",
+      "outputSha256": "294c967166f9227ea63c5f2b09a90f030ce7a929b5053c94fa31bee3627f93d5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently amendable articles in different parts of VLAREM II with different scopes: art. 5.6.1.3.18 (flammable liquids newly classified in rubric 6.4, section 5.6.1) and art. 5.17.4.3.20 (dangerous substances newly classified in rubric 17.2 or 17.3, section 5.17.4), each with its own exemption, first-examination deadline and 1 June 2020 deadline; § 1 of art. 5.6.1.3.18 also has a separate 2016/2018 conformity deadline that art. 5.17.4.3.20 lacks. Distinct trigger and independently amendable consequences need their own records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into one record for art. 5.6.1.3.18 §§ 1, 4 and 7 and one for art. 5.17.4.3.20 §§ 1 and 4 (optionally keep the § 4 tank-park deadline of each article separate), with successor edges; the wording of each quote is correct and can be reused.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-83637f00-8b4d-4643-96f6-e080808f3ffc (art. 5.6.1.3.18 §§ 1, 4 and 7), lk-a5850cbb-ad45-44a6-af90-f556432e671d (art. 5.17.4.3.20 §§ 1, 4 and 7), each with a SPLIT_FROM edge, and the original keeps its text, evidence and history.",
+          "resolutionEvidence": ["p-0ff62a3fd331e5eebcc43b26", "p-9f4f9d1c26069a75f657aa5c"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 5.17.4.3.20 also has a § 7 (stores permitted under the pre-2015 rubrics 17.2/17.3 that fall in the amended rubrics and face stricter conditions get the same transitional rules; tanks outside a tank park keep meeting arts. 5.17.3.1, 5.17.3.6-5.17.3.8 as before 1 June 2015). The record quotes only § 7 of art. 5.6.1.3.18 and does not say § 7 of art. 5.17.4.3.20 was read or left out.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name art. 5.17.4.3.20 § 7 in the split record for that article, or record it as read and not claimed.",
+          "resolutionNote": "Verified: art. 5.17.4.3.20 § 7 extends the § 1 transitional rules to tanks permitted under the former rubrics 17.2 or 17.3 that fall in the amended rubrics ('ingedeeld is in de gewijzigde rubrieken 17.2 of 17.3 ... dezelfde overgangsbepalingen als voor de houders zoals vermeld in paragraaf 1') and keeps non-tank-park tanks on arts. 5.17.3.1, 5.17.3.6-5.17.3.8 as before 1 June 2015; both sentences are now quoted and stated in lk-a5850cbb-ad45-44a6-af90-f556432e671d.",
+          "resolutionEvidence": ["p-5a4d8e12a56114b773aeb567"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independently amendable transitional articles for different rubrics and chapters: art. 5.6.1.3.18 (rubric 6.4 flammable liquids, section 5.6.1) and art. 5.17.4.3.20 (rubrics 17.2/17.3 dangerous substances, chapter 5.17). They differ in content: only art. 5.6.1.3.18 § 1 has the 1 June 2016/2018 deadline for the other provisions of the section, the § 4 article lists differ, and the record carries § 7 for art. 5.6.1.3.18 only. One record per article is needed under the ATOMICITY probe.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. 5.6.1.3.18 §§ 1, 4 and 7 (rubric 6.4) and (b) art. 5.17.4.3.20 §§ 1, 4 and 7 (rubrics 17.2/17.3), each with its own deadlines and § 4 article list; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-83637f00-8b4d-4643-96f6-e080808f3ffc, lk-a5850cbb-ad45-44a6-af90-f556432e671d, each with a SPLIT_FROM edge, and the original keeps its text, evidence and history. Each successor carries its own deadlines and § 4 article list; the 2016/2018 deadline for the other provisions of the section is stated only for art. 5.6.1.3.18, and lk-a5850cbb-ad45-44a6-af90-f556432e671d says that art. 5.17.4.3.20 § 1 has no such sentence.",
+          "resolutionEvidence": [
+            "p-0ff62a3fd331e5eebcc43b26",
+            "p-9f4f9d1c26069a75f657aa5c",
+            "p-506eade7d1273ebd5b0ea34a",
+            "p-93f969338ba0a6e5517597ce"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 5.17.4.3.20 § 7 (tanks permitted before 1 June 2015 under the old rubrics 17.2/17.3 that fall in the amended rubrics 17.2/17.3 and are subject to stricter conditions get the same transitional rules; non-tank-park tanks keep meeting arts. 5.17.3.1, 5.17.3.6-5.17.3.8 as before 1 June 2015) is not stated, although the parallel § 7 of art. 5.6.1.3.18 is.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State art. 5.17.4.3.20 § 7 in the 5.17 successor record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As rev-a f2: art. 5.17.4.3.20 § 7 is quoted in full and stated as a condition and an exception of lk-a5850cbb-ad45-44a6-af90-f556432e671d.",
+          "resolutionEvidence": ["p-5a4d8e12a56114b773aeb567"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f1] The newly classified rubric 6.4 and rubric 17.2/17.3 regimes and the separately triggered §7 previously permitted reclassification cohort are grouped. First examination, continuing exemption and non-tank-park construction deadlines are distinct legal consequences. Retrieved 2025 examination provisions also distinguish tank size and liquid group.",
+          "proposedCorrection": "Split by statutory cohort and consequence. Retain the already correctly recorded technical-feasibility and permit qualifications and past dates.",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e8", "e10"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "The split follows the article boundary, as both blind Opus reviews proposed. Within each article §§ 1, 4 and 7 stay in one record because they form one transitional regime for the same tanks: § 4 is a derogation for the § 1 tanks ('In afwijking van paragraaf 1, voldoen de houders die in die paragraaf vermeld worden en die geen deel uitmaken van een tankenpark') and § 7 applies 'dezelfde overgangsbepalingen als voor de houders zoals vermeld in paragraaf 1'; each successor states § 4 as an exception and § 7 as a condition and an exception. The periodic examination rules of arts. 5.6.1.3.14-5.6.1.3.15 and 5.17.4.3.16-5.17.4.3.17, which distinguish tanks and liquids, are not stated and are named in the limitations; the technical-feasibility and permit qualifications are kept.",
+          "resolutionEvidence": [
+            "p-506eade7d1273ebd5b0ea34a",
+            "p-1e168ef950382a312c910573",
+            "p-93f969338ba0a6e5517597ce",
+            "p-5a4d8e12a56114b773aeb567"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e168ef950382a312c910573",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4d8e12a56114b773aeb567",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f16439f7fb449d4b3385dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36ab3397f2e3e03026f3bc4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642a4a98d289d9215498b0fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split by article; GPT-6.2 cohort split bounded.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-83637f00-8b4d-4643-96f6-e080808f3ffc",
+        "lk-a5850cbb-ad45-44a6-af90-f556432e671d"
+      ]
+    },
+    {
+      "propositionId": "lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24",
+      "inputSha256": "d4f5e668b2ca59d6f9f58e8980e38cddd290e9f05dc46d217d6fe503c1db0a80",
+      "outputSha256": "2e4fdcc3758a111f477e32cba2bbe13e6bd74c64884e9c7c5af84eb1f52a65a8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two numbered rules of annex 5.17.2 with different triggers: point 2.3.1 (a late construction control, after a change of destination, missing documents or filling with another liquid, ending in an approval or rejection report and a new plate) and point 2.3.2 (every repair or modification is submitted to the expert, who decides in writing whether a new construction control is needed, and an additional plate follows). The action states only 2.3.2 while the title and conditions state both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Split into a record for point 2.3.1 and a record for point 2.3.2, each citing its subpoint and carrying the annex point 6 scope (tanks built from 1 January 2025) as a condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479 (point 2.3.1), lk-82218606-e5ee-41c9-b3c4-20c4777db0cd (point 2.3.2), each with a SPLIT_FROM edge, and the original keeps its text, evidence and history. Both carry the annex point 6 scope (tanks built from 1 January 2025).",
+          "resolutionEvidence": ["p-b963a2e0f165614e34f7f6c2", "p-f23226341a3f3e74ef99d384"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] Point 2.3.1, third paragraph, only says how a construction control that follows filling with another liquid is carried out (under points 2.1 and 2.2); it does not itself create the option or duty to have one. The duty to have the tank examined before filling it with another liquid comes from the operative article (for section 5.6.1, art. 5.6.1.1.10, first subparagraph, 8°). The title's 'may undergo ... or that is filled with another liquid' blurs this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say that a control following filling with another liquid is carried out under points 2.1 and 2.2, and point to the operative article for when it is required.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: the third paragraph of point 2.3.1 says only how a control after filling with another liquid is carried out ('zal die controle uitgevoerd worden zoals aangegeven onder punt 2.1 en 2.2'). lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479 states it so and names, for section 5.6.1 tanks, the operative rule of art. 5.6.1.1.10, first subparagraph, 8° ('een houder kan niet gevuld worden met een andere vloeistof ... tenzij na een onderzoek conform bijlage 5.17.2'), quoted with its passage.",
+          "resolutionEvidence": ["p-b963a2e0f165614e34f7f6c2", "p-a4f55eb337eb0996be2c044a"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f3] The rules sit in point 2.3.1 and 2.3.2, not in a point 2.3 that states them; citing 'point 2.3' as the locator is imprecise.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite points 2.3.1 and 2.3.2.",
+          "resolutionNote": "The successors cite points 2.3.1 and 2.3.2 by number in their titles; point 2.3 is only the heading 'Bijkomende bepalingen'.",
+          "resolutionEvidence": ["p-b963a2e0f165614e34f7f6c2"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex 5.17.2 point 2.3.1 (construction control after a change of destination: a tank not classified or without control or documents that the operator wants to use as a classified tank, or one filled with another liquid; the expert may carry out a control, report and new plate) and point 2.3.2 (every repair or modification is submitted to the expert, who decides in writing whether a new construction control is needed; additional plate) have different triggers and consequences and are separately numbered points. The action states only 2.3.2 while 2.3.1 sits in the conditions, which misrepresents it as a prerequisite of the repair rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into a 2.3.1 record (permissive: kan de deskundige alsnog overgaan tot een controle op de bouw) and a 2.3.2 record (obligation to submit each repair or modification to the expert); keep annex point 6 (tanks built from 1 January 2025; older tanks follow the annex as it applied before 1 January 2025) in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479, lk-82218606-e5ee-41c9-b3c4-20c4777db0cd, each with a SPLIT_FROM edge, and the original keeps its text, evidence and history. lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479 states the expert's control as permissive ('kan de deskundige alsnog overgaan tot een controle op de bouw'); lk-82218606-e5ee-41c9-b3c4-20c4777db0cd states the submission of every repair or modification as mandatory; both keep annex point 6.",
+          "resolutionEvidence": ["p-b963a2e0f165614e34f7f6c2", "p-f23226341a3f3e74ef99d384"]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f1] The disjunctive paraphrase merges conditions for retrospective construction control with a separate clause prescribing how control is performed if a different liquid is used. Different-liquid filling alone is not independently established as permission for retrospective approval.",
+          "proposedCorrection": "Retain the original conditional structure and distinguish the different-liquid control procedure.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the first paragraph of point 2.3.1 sets the conditions of a late control; the different-liquid paragraph only sets how such a control is carried out. lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479 keeps the original conditional structure as one condition and states the different-liquid paragraph separately as a procedure rule, so different-liquid filling is no longer presented as a ground for a late approval.",
+          "resolutionEvidence": ["p-b963a2e0f165614e34f7f6c2"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f2] Retrospective control on changed destination and prior expert assessment of repairs have distinct triggers and outcomes. Mandatory submission for expert assessment is not mandatory new construction control.",
+          "proposedCorrection": "Separate point 2.3.1 from point 2.3.2 and preserve the already recorded 2025 scope.",
+          "evidenceIds": ["e2", "e5", "e7", "e8", "e9"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split as proposed; lk-82218606-e5ee-41c9-b3c4-20c4777db0cd says that every repair or modification is submitted to the expert and that a new construction control follows only where the expert decides it is needed ('die bepaalt of die herstelling of wijziging aanleiding geeft tot een nieuwe controle op de bouw'); the 2025 scope is kept in both successors.",
+          "resolutionEvidence": ["p-b963a2e0f165614e34f7f6c2", "p-f23226341a3f3e74ef99d384"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b963a2e0f165614e34f7f6c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split by annex point.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+        "lk-82218606-e5ee-41c9-b3c4-20c4777db0cd"
+      ]
+    },
+    {
+      "propositionId": "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+      "inputSha256": "14f37c1970c976c3a48da3127ebd34d1936fc924e14bd16ef9e0c54e83865c1f",
+      "outputSha256": "58a42d9a4684640535b10482f60e2d7f1136d7b2ec03b6db4677d4afaff7eecf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the active record lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 already states the same rule, the operator's duties towards the committee for prevention and protection at work under art. 4.1.9.5.1 § 1 in its version from 3 November 2026 (copy of the annual environmental report before 1 April, annexes and relevant documents, information on risk-changing modifications, explanations on request, the yearly policy explanation), for the same actor (class 1 or 2 operator). This record restates that wording from the consolidated text and adds only § 1, 1°, b), § 1, 3°, a) and the committee's task in § 2; its own limitation acknowledges the overlap. Two active records for one rule will be retrieved and maintained twice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "MERGE into lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 (keep): add there the validated environmental statement (§ 1, 1°, b)), the information on the coordinator's resources (§ 1, 3°, a)) and, if wanted, the consolidated-text passages p-c50ed17d8818122bccfaa0d7 and p-92e4f4bb2c0fe93befa13ff2 as further evidence; keep § 2 (the committee's advisory task, an addressee other than the operator) as its own record if needed; then retire this record with a successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The duplicate is resolved by the narrowing of lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 in its published LR5 improvement of 24 December 2026: that record is now an amendment record (art. 15 of the decree of 1 October 2026 and its entry into force) with a DEPENDS_ON edge to this record for the content of art. 4.1.9.5.1, so only this record states the § 1 duties. The reviewers disagreed on which record to keep (rev-a: lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6; rev-b: this record); the narrowing followed rev-b, since this record is read from the consolidated text and also holds § 1, 1°, b) and 3°, a). No MERGED lifecycle was used; the overlap limitation is updated.",
+          "resolutionEvidence": ["p-c50ed17d8818122bccfaa0d7"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the active record lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 states the same operator duties of VLAREM II art. 4.1.9.5.1 § 1 towards the committee for prevention and protection at work (copy of the annual environmental report before 1 April, annexes and documents made available, information on risk-increasing changes, explanations on request, yearly policy explanation), from art. 15 of the amending decree of 1 October 2026. Both active records state one rule for the same actor and trigger; the limitation only notes the overlap.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep this record lk-c4fa447f-4bf6-4289-adaa-a61a01c827da (consolidated text, adds § 1, 1° b), 3° a) and § 2); merge lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 into it, carrying over its amending-decree evidence (art. 15 of the decree of 1 October 2026, in force 3 November 2026), and mark lk-21e9ab0d as merged with a successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "As rev-a f1: this record is kept as the content record; lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 was narrowed to the amendment and depends on it. The amending-decree evidence stays in lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6, which is outside this package.",
+          "resolutionEvidence": ["p-c50ed17d8818122bccfaa0d7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f1] Annual delivery, document availability, information on request and upon changes, annual explanation and the committee's own advisory responsibilities have different actors and triggers.",
+          "proposedCorrection": "Split by actor and trigger, retaining the existing 1 April deadline for both report and annex availability.",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "The committee's own advisory task (§ 2, a different actor) is now marked as context in the conditions and removed from the rule in the title. The § 1 duties are not split: they are one enumerated list of duties of one actor towards one addressee ('De exploitant heeft ten aanzien van het comité voor preventie en bescherming op het werk de volgende verplichtingen: 1° ... 6°'), and both blind Opus reviews treated them as one rule. A split by trigger (annual delivery, on change, on request) is left for a later decision.",
+          "resolutionEvidence": ["p-c50ed17d8818122bccfaa0d7", "p-eeec1c90943cadc8ea8659ae"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f2] The action omits the new-product information trigger although the title includes it; §1, 4° lists changes worsening or creating risks and additionally use or manufacture of new products.",
+          "proposedCorrection": "Align the structured action with the title and source.",
+          "evidenceIds": ["e6"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: § 1, 4° also covers 'het aanwending of fabricage van nieuwe producten'. The action now names the use or manufacture of new products, aligned with the title.",
+          "resolutionEvidence": ["p-c50ed17d8818122bccfaa0d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e4f4bb2c0fe93befa13ff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50ed17d8818122bccfaa0d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeec1c90943cadc8ea8659ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Duplicate resolved by the earlier narrowing of lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6; new-product trigger added; § 2 marked context.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "7acefa83c76ea332d90b6f5324b54d7710bfb90fbe5fe857590b29ddf7f3fd0b",
+      "outputSha256": "e22d8e924b7575360fa905fdabff2408bb501726e9b0b103d281db2a03eae81a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the active record lk-7b940a3b-d70e-4225-92d9-29eb66c0892e states the same rule from the same passage (art. 6.2.2.1.2 § 5, version from 8 April 2025, p-070110455d009df6ac93da7e): discharge only as the dewatering cascade allows, pH 6.5-9 or natural groundwater pH, BOD5 at most 25 mg/l, suspended solids at most 60 mg/l, and more than 10 m3 an hour only into a public sewer with a treatment plant after the plant operator's express consent, for the same actor. This record adds context (section scope, rubric 3 and 53 exceptions, the water-policy decree) but no different rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "MERGE into lk-7b940a3b-d70e-4225-92d9-29eb66c0892e (keep): move this record's context conditions and limitations (art. 6.2.2.1.1 scope and zoning-plan condition, rubric 3 note 2 h) and rubric 53 exception d, the unresolved classified-dewatering scope, the water-policy decree reading) into the kept record or into separate linked records, then retire this record with a successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: lk-7b940a3b-d70e-4225-92d9-29eb66c0892e (ACTIVE, outside this package) states the same art. 6.2.2.1.2 § 5 cascade condition and limits from the same passage. A MERGED lifecycle is not used because it needs a MERGED_FROM back-edge in lk-7b940a3b-d70e-4225-92d9-29eb66c0892e, which this package may not edit, and the reviewers disagreed on which record to keep. This record was narrowed to what lk-7b940a3b-d70e-4225-92d9-29eb66c0892e does not hold (section 6.2.2 scope, rubric 3 and 53 classification context, the water-policy-decree context), changed to kind reference, and linked to it by DEPENDS_ON; the limits are kept only as the subject the scope statements refer to.",
+          "resolutionEvidence": ["p-070110455d009df6ac93da7e", "p-6faa975d393413120da213da"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the active record lk-7b940a3b-d70e-4225-92d9-29eb66c0892e states the same rule from the same passage p-070110455d009df6ac93da7e: VLAREM II art. 6.2.2.1.2 § 5 (version from 8 April 2025), cascade condition, pH 6.5-9 or natural groundwater pH, BOD5 at most 25 mg/l, suspended solids at most 60 mg/l, and more than 10 m3 an hour only into a public sewer connected to a treatment plant with that operator's express consent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep this record lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac (it adds the section scope, rubric 3/53 context and force verification); merge lk-7b940a3b-d70e-4225-92d9-29eb66c0892e into it and mark lk-7b940a3b as merged with a successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "As rev-a f1. Rev-b proposed keeping this record and merging lk-7b940a3b-d70e-4225-92d9-29eb66c0892e into it; that needs an edit of lk-7b940a3b-d70e-4225-92d9-29eb66c0892e, which is outside this package, so the narrowing with a DEPENDS_ON edge was used instead and the merge decision is reported to the orchestrator.",
+          "resolutionEvidence": ["p-070110455d009df6ac93da7e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa"
+      },
+      "unreadSources": [],
+      "notes": "Narrowed to scope and context with DEPENDS_ON lk-7b940a3b-d70e-4225-92d9-29eb66c0892e (merge not possible within this package). The GPT-6.2 review (chatgpt-20261221-lr7c-9f4d2a) recorded BLOCKED with no findings; nothing in it to resolve.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c6d9215f-896b-4fa2-8f0d-9fe5d9aabe99",
+      "inputSha256": "0aed73d04ab1582c0bc904bdfc619dfe5012bdd392904d0bd789a26049e0bf19",
+      "outputSha256": "29e22d6bf94758918b3d1aa2d7151f95354389e520d163b747b310de595f3391",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.28.4.3 § 2, last subparagraph: for installations permitted before 1 October 2019 the § 2 obligations (including 1°, the protection-zone rule for other liquid fertilisers) apply from 1 October 2022. The record does not mention this transitional date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the 1 October 2022 start date for stores of other liquid fertilisers permitted before 1 October 2019.",
+          "resolutionNote": "Verified: the last paragraph of art. 5.28.4.3 § 2 reads 'Voor inrichtingen die voor 1 oktober 2019 vergund zijn, gelden deze verplichtingen vanaf 1 oktober 2022.' It is quoted and stated as timing in lk-8c9f5827-9a0f-4278-add2-c74dfd976e08, the successor that holds the rubric 28.4 rule.",
+          "resolutionEvidence": ["p-b1a32f77de84946d0b901a41"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The exception says art. 5.28.4.3, § 2, 1° allows stores of other liquid fertilisers (rubric 28.4) inside a water-catchment area or protection zone type I, II or III if built of reinforced concrete or as manure silos. It omits art. 5.28.4.2 (version from 1 October 2019, passage p-e4be754619e4d6dc77cb3d6c): operating a rubric 28.4 installation wholly or partly in a water-catchment area, protection zone I, II or III or residential area, or within 100 m of a residential area, is prohibited, except for installations already permitted for storing animal manure (rubric 28.2). Without it the record suggests that a rubric 28.4 store in a protection zone is generally allowed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add art. 5.28.4.2 to the exception: the § 2, 1° protection-zone construction rule only operates for rubric 28.4 stores that escape the art. 5.28.4.2 prohibition (installations already permitted under rubric 28.2 or parts of them); cite p-e4be754619e4d6dc77cb3d6c.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.28.4.2 (version from 1 October 2019) prohibits operating a rubric 28.4 installation wholly or partly in a water-catchment area, protection zone I, II or III or residential area, or within 100 m of one, except installations already permitted for storing animal manure (rubric 28.2) or parts of them. Both sentences are quoted in lk-8c9f5827-9a0f-4278-add2-c74dfd976e08, whose condition says the protection-zone sentence operates only for stores under that saving; the rubric 28.4 rule was split out of the rubric 28.2 record.",
+          "resolutionEvidence": ["p-e4be754619e4d6dc77cb3d6c"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] For rubric 28.4 installations permitted before 1 October 2019 the art. 5.28.4.3, § 2 obligations apply from 1 October 2022 (last paragraph of § 2); not stated.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the transitional date for completeness.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As rev-a f1: the 1 October 2022 date is quoted and stated in lk-8c9f5827-9a0f-4278-add2-c74dfd976e08.",
+          "resolutionEvidence": ["p-b1a32f77de84946d0b901a41"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f1] The categorical 'only build reinforced-concrete cellars' action is not reconcilable as an unconditional retrieval statement with the express competing readings in the second exception. Chapter I §4 ends with the expert-study alternative while §2 expressly restricts protection-zone cellars.",
+          "proposedCorrection": "Preserve both readings pending authoritative resolution and separate the other-fertiliser rule.",
+          "evidenceIds": ["e1", "e7", "e8"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action of lk-6cc5b67b-96ed-443c-874b-6c01e3328b38 no longer states reinforced concrete as settled for every design: it states the rule on the reading that the chapter's closing expert-study clause ('In geval van andere materialen en uitvoeringen dient de degelijkheid van de voorgestelde uitvoering door een deskundige studie aangetoond') does not reach the protection-zone sentence, and the exception keeps both readings until an authoritative answer. The other-fertiliser rule of art. 5.28.4.3, § 2, 1° is a separate successor (lk-8c9f5827-9a0f-4278-add2-c74dfd976e08). The interpretive question itself stays open for a human.",
+          "resolutionEvidence": [
+            "p-2503894e3898e48b4f663c7d",
+            "p-d2886907eabd4cafa052d4e6",
+            "p-b1a32f77de84946d0b901a41"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f2] Article 5.28.2.3 §9 imposes §2(b)–(f) on existing slurry stores, not §2(a) through that transitional route. This qualification is present only in limitations.",
+          "proposedCorrection": "Expose this existing-store qualification in structured scope.",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 5.28.2.3, § 9, 2° requires existing slurry stores to meet only § 2 b) to f) from 1 January 1998. The qualification is now a condition of lk-6cc5b67b-96ed-443c-874b-6c01e3328b38 with its quotation.",
+          "resolutionEvidence": ["p-9046add945185ef6c345ae03"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2503894e3898e48b4f663c7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2886907eabd4cafa052d4e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9046add945185ef6c345ae03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23f61801eb71a4811de05018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4be754619e4d6dc77cb3d6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into the rubric 28.2 annex rule and the rubric 28.4 article rule; the GPT-6.2 NEEDS_HUMAN point (reach of the expert-study clause) stays open as two readings in lk-6cc5b67b-96ed-443c-874b-6c01e3328b38.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-6cc5b67b-96ed-443c-874b-6c01e3328b38",
+        "lk-8c9f5827-9a0f-4278-add2-c74dfd976e08"
+      ]
+    },
+    {
+      "propositionId": "lk-c9ef36fc-3585-44d6-a13e-e9eba84d4cbd",
+      "inputSha256": "dd35312bc8df3b2b96bad3d0390e150d2f5597339cd0a16f0b0352446cda0d1d",
+      "outputSha256": "b79b6479feefa8d785dce0a0bc6d745578f9d699369d5e53bcd467947d54a9a2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two articles and four independently triggered duties: art. 5.6.1.3.9 § 1 (a construction rule for rooms where flammable liquids are handled), § 2 (immediate response to a leaking tank or spill and keeping intervention means), § 3 (emptying collection devices and pits regularly and after each incident) and art. 5.6.1.3.10 (removing rainwater from the bund after checking it for product). These have different triggers (design, incident, routine, rainwater) and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split at least into a record for art. 5.6.1.3.9 § 1 (room construction), one for § 2 (leak and spill response and intervention means), one for § 3 (emptying collection pits) and one for art. 5.6.1.3.10 (bund rainwater), each keeping the rubric 6.4 scope condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-e417e5d1-3fb5-4148-aefe-d66473548a05 (§ 1), lk-46766b00-5acc-4a4e-9266-5d73e55e3a5e (§ 2), lk-f8382acb-d041-4379-983c-7b702441b88a (§ 3), lk-22f79df1-c622-46ce-ae0a-7de0f799f7be (art. 5.6.1.3.10), each with a SPLIT_FROM edge, and the original keeps its text, evidence and history. Each keeps the rubric 6.4 scope condition of art. 5.6.1.1.1, § 1.",
+          "resolutionEvidence": [
+            "p-7c1088b4d3b8eaa7979a1f8f",
+            "p-2f55ef72404561fe9459554f",
+            "p-57053eb67f9c0f2d108f3151",
+            "p-e393b4caebe76ba31d281581",
+            "p-3635f90ffdd36990cb507b64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Section 5.6.1 has transitional rules for existing above-ground tanks (art. 5.6.1.3.17 §§ 2 and 4, version from 1 October 2019) and for tanks first classified on 1 June 2015 (art. 5.6.1.3.18 § 1) that disapply construction and installation rules for tanks, pipes, bunds and filling points. They probably do not reach these operational duties, and the room-construction rule of § 1 is not named in them, but the record does not say so.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "State that the operational duties are not among the construction rules those transitional articles disapply, and leave open whether § 1 binds rooms of existing installations.",
+          "resolutionNote": "Verified: art. 5.6.1.3.17, § 2 disapplies for existing tanks 'de afstands- en verbodsregels alsmede de bepalingen van deze afdeling betreffende de constructie- en de installatiewijze van de houders, de bijhorende leidingen en het vulpunt', and art. 5.6.1.3.18, § 1 a similar list adding the bund and filling place. Rooms and operational duties are not named; each successor says so, and lk-e417e5d1-3fb5-4148-aefe-d66473548a05 leaves open whether § 1 binds rooms of existing installations.",
+          "resolutionEvidence": ["p-e1961126c2102ffaadb4764c", "p-0ff62a3fd331e5eebcc43b26"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two articles with different triggers: art. 5.6.1.3.9 (spill and leak response: construction of handling rooms to capture spills, § 1; pumping over a leaking tank, immobilising spills and keeping intervention means, § 2; emptying collection devices and pits regularly and after each incident, § 3) and art. 5.6.1.3.10 (removing rainwater from the bund after checking it holds no stored product). The rainwater rule applies without any incident and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into an art. 5.6.1.3.9 record (leak and spill handling, with § 1 construction possibly separate) and an art. 5.6.1.3.10 record (bund rainwater); keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-e417e5d1-3fb5-4148-aefe-d66473548a05, lk-46766b00-5acc-4a4e-9266-5d73e55e3a5e, lk-f8382acb-d041-4379-983c-7b702441b88a, lk-22f79df1-c622-46ce-ae0a-7de0f799f7be, each with a SPLIT_FROM edge, and the original keeps its text, evidence and history. The construction rule of § 1 is its own record, as rev-b allowed.",
+          "resolutionEvidence": [
+            "p-7c1088b4d3b8eaa7979a1f8f",
+            "p-2f55ef72404561fe9459554f",
+            "p-57053eb67f9c0f2d108f3151",
+            "p-e393b4caebe76ba31d281581"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f1] Article 5.6.1.1.1 §2 excludes short-term transport-related storage including transshipment, except regular short-term storage facilities at ports, quays or rail yards. The empty exception array omits the distinction.",
+          "proposedCorrection": "Represent both exclusion and counter-exception, not a blanket transport exemption.",
+          "evidenceIds": ["e9", "e10"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 5.6.1.1.1, § 2 excludes short-term storage linked to transport, including loading, unloading and transfer in ports, on quays or in railway yards, but brings stores there intended for regular short-term storage back under the decree ('dan zijn deze opslagplaatsen wel onderworpen aan de voorschriften van dit besluit'). Each successor states both sentences as an exception with their quotations.",
+          "resolutionEvidence": ["p-deeabd71f8da32adc8be24fc"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-9f4d2a f2] Article 5.6.1.3.9 §3 separately requires appropriate removal of the resulting waste stream after emptying collection equipment. The structured action stops at emptying pits.",
+          "proposedCorrection": "Record appropriate removal without inventing a disposal method.",
+          "evidenceIds": ["e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: § 3 adds 'De verkregen afvalstroom wordt op een aangepaste manier verwijderd.' lk-f8382acb-d041-4379-983c-7b702441b88a states the removal in an appropriate manner without naming a method, and its limitation says the waste rules were not read.",
+          "resolutionEvidence": ["p-57053eb67f9c0f2d108f3151"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c1088b4d3b8eaa7979a1f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f55ef72404561fe9459554f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57053eb67f9c0f2d108f3151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e393b4caebe76ba31d281581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fac2781995b20d44ec1be77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into four successors.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-e417e5d1-3fb5-4148-aefe-d66473548a05",
+        "lk-46766b00-5acc-4a4e-9266-5d73e55e3a5e",
+        "lk-f8382acb-d041-4379-983c-7b702441b88a",
+        "lk-22f79df1-c622-46ce-ae0a-7de0f799f7be"
+      ]
+    },
+    {
+      "propositionId": "lk-cb794f2b-36d9-48bb-9311-8f6968149d5e",
+      "inputSha256": "e3c25ad8a84e939775ea56eab594ac962622f0f36bbd7f20410afb11f9e10e1d",
+      "outputSha256": "faad627d8feb95e7e7e53ab964e25e3854305d4c3f714f32460532d35c33289f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] Separate classification of the depot and capacity thresholds are combined with a vent-outlet requirement. Different facts and regulatory provisions determine these outcomes.",
+          "proposedCorrection": "Separate the vent installation obligation from classification and link the appropriate scoped classification proposition.",
+          "evidenceIds": ["e1", "e3", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The rubric 6.4 and 17.3.2.1.1 class thresholds moved from the quantities to a condition marked as classification context, not a threshold of the vent rule; the definition condition is marked as classification context too. No separate classification record was created.",
+          "resolutionEvidence": ["p-c91c23bcbc4e1b8c95d727cb", "p-f6349bf9bb4aa7fb25ab0519"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] The archived text supports the rule and the classification examples but does not establish a complete authentic amendment chain or applicability of the definition heading to section 5.6.1.",
+          "proposedCorrection": "Verify the cited source version chain and definition scope; retain the explicit non-dispensing exception.",
+          "evidenceIds": ["e3", "e5", "e8", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "missingSource": "Authentic Gazette amendment chain and exact current scope of section 5.6.1; authoritative interpretation of the definition heading and product label/SDS; classification and permit facts.",
+          "resolutionNote": "Kept as limitations: the record already says that the consolidation is not the Official Gazette and that the Gazette amendment chain was not read, and that reading the art. 1.1.2 definition for section 5.6.1 rests on the rubric 17 note; the non-dispensing exception for vent pipes is kept.",
+          "resolutionEvidence": ["p-7b65af48da4eb66b8d6bf2f2", "p-628a88590184136c92f453f6"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.6.1.2 has transitional rules that the record omits: art. 5.6.1.2.11 § 2 (version from 1 January 2025) disapplies 'de afstands- en verbodsregels alsmede de bepalingen van deze afdeling betreffende de constructie- en de installatiewijze van de houders, de bijhorende leidingen en het vulpunt' for existing underground tanks (permitted on 1 January 1993, in use on 1 September 1991 or notified before 1 July 1993), and art. 5.6.1.2.12 § 1 does the same for underground tanks first classified in rubric 6.4 on 1 June 2015 (with § 6 for stores moved from rubrics 17.2/17.3). The vent-pipe rule of art. 5.6.1.2.3 § 1 is a distance rule (3 m) and a prohibition (no outlet under building parts) on an associated pipe, so on the text it does not bind those tanks; replacement tanks (art. 5.6.1.2.11 § 6, art. 5.6.1.2.12 § 4) must comply except for separation distances. Presenting the rule as binding every classified underground store overstates its scope for older depot tanks.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add exceptions citing art. 5.6.1.2.11 §§ 1-2 and 6 and art. 5.6.1.2.12 §§ 1, 4 and 6 (passages p-27cbe38b26c94a6b48b436d4, p-f246dbecdaaa85efcb04bbb9, p-42198dc15b86f54f16453870, p-4104a89df2d3248d5a143b8f), and state as unresolved whether the § 2 nuisance rule is also a disapplied rule for those tanks.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.6.1.2.11, § 2 (version from 1 January 2025) disapplies for existing underground tanks (§ 1, quoted) 'de afstands- en verbodsregels alsmede de bepalingen van deze afdeling betreffende de constructie- en de installatiewijze van de houders, de bijhorende leidingen en het vulpunt', and art. 5.6.1.2.12, § 1 does the same (with separation distances and the filling place) for tanks first classified on 1 June 2015, extended by § 6 to stores moved from rubrics 17.2/17.3. Both are added as exceptions with the replacement rules (art. 5.6.1.2.11, § 6; art. 5.6.1.2.12, § 4); a third exception says that on the wording § 1 does not bind those tanks, and marks as unresolved the position of a replacement tank and of the § 2 nuisance rule.",
+          "resolutionEvidence": [
+            "p-2caa81e28b60f75ad2e528ad",
+            "p-27cbe38b26c94a6b48b436d4",
+            "p-42198dc15b86f54f16453870",
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-05f5d7c050d8ee6026d81f8c",
+            "p-4104a89df2d3248d5a143b8f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The rubric 6.4 and 17.3.2.1.1 class thresholds are classification context, not part of the vent rule; keeping them as a quantity of this record invites reading them as the rule's thresholds.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e10", "e11"],
+          "proposedCorrection": "Move the classification thresholds to a condition or limitation marked as context.",
+          "rootCause": "OTHER",
+          "resolutionNote": "As GPT f1: the classification thresholds are now a condition marked as context.",
+          "resolutionEvidence": ["p-c91c23bcbc4e1b8c95d727cb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4597995bd96d75b208ca5a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-494c4c0c513b9ebdd58bcef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aa6d5319b61d86b85815926",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f5d7c050d8ee6026d81f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4104a89df2d3248d5a143b8f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Transitional exceptions added; thresholds marked as context. The GPT-6.2 INCOMPLETE disposition is handled by its two findings.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cba02c0f-c6b1-4717-b899-b922b9785039",
+      "inputSha256": "949241bc9c652f9edfcf8531851189a9515b3c005600a1397573dcc95fc5c5dd",
+      "outputSha256": "09f27d541b8636730671da6bc635be3602ae049b6e9634940a9d8f16ad65fd97",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] The unconditional five-year timing misses art. 6.5.7.2: installations put into service before 1 January 2025 retain their next-control date before the new periodicity applies.",
+          "proposedCorrection": "Include the transitional next-control date and bind art. 6.5.7.2, not merely a calculated date from placement.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 6.5.7.2 (version from 1 January 2025) reads 'Opslaginstallaties met ondergrondse houders die in gebruik zijn genomen vóór 1 januari 2025, blijven, in afwijking van artikel 6.5.5.1, de datum van de eerstvolgende controle behouden.' It is quoted as the exception and in the timing of lk-9416b8b4-ea67-4093-b390-e3681d0cf08c, the successor stating the five-yearly control.",
+          "resolutionEvidence": ["p-fd31c82a7a5c35d1e4e534e7"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] For an exceptional extension the technician/expert must continue following implementation and decide whether more frequent intermediate controls are needed, in addition to recording measures and dates in writing.",
+          "proposedCorrection": "Restore the follow-up and interim-control decision duties; preserve the red-plate consequence.",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: § 3 adds 'volgt de implementatie van de maatregelen verder op en beslist of frequentere tussentijdse controles van de betrokken houder en de installatie nodig zijn'. The exception of lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be now states both, with the red sticker or plate.",
+          "resolutionEvidence": ["p-c1b8263da9b39dd08ffdd0bd"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f3] Inspection periodicity, certificate issuance and orange-plate remediation are separate duties of different actors.",
+          "proposedCorrection": "Split operator and expert obligations while preserving shared scope.",
+          "evidenceIds": ["e2", "e4", "e5", "e7", "e8"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into the periodic control (lk-9416b8b4-ea67-4093-b390-e3681d0cf08c) and the orange-plate regime (lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be); the certificate and plate rule of art. 6.5.5.2, § 1 is kept as the precondition of the orange-plate regime, and its lack of an own record is reported.",
+          "resolutionEvidence": [
+            "p-78498d83e9de3a3fd789bb48",
+            "p-c1b8263da9b39dd08ffdd0bd",
+            "p-f774c254dc9bd083620d9643"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.5.7.2 (version from 1 January 2025): installations with underground tanks put into use before 1 January 2025 keep the date of their next control, by derogation from art. 6.5.5.1, and only then follow the five-yearly periodicity. The record states the five-year interval from placement without this transitional rule (it is stated in lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. 6.5.7.2 derogation to the five-year timing, or link lk-2d3cfaa0.",
+          "resolutionNote": "As GPT f1: the art. 6.5.7.2 derogation is quoted in lk-9416b8b4-ea67-4093-b390-e3681d0cf08c, whose limitation names lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96.",
+          "resolutionEvidence": ["p-fd31c82a7a5c35d1e4e534e7"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title also states the five-year periodic control and the certificate and plate marking as rules, though the operative content is the orange-plate regime of art. 6.5.5.2 § 3; those parts are framing conditions. A non-split is justified if the title says so.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Lead the title with the orange-plate rule and present the control and marking as its preconditions.",
+          "resolutionNote": "Resolved by the split proposed by rev-b instead of a retitle: lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be leads with the orange-plate rule and keeps the control and plate marking as preconditions.",
+          "resolutionEvidence": ["p-c1b8263da9b39dd08ffdd0bd"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states that underground-tank installations are controlled every five years from the date of placement but omits the transitional derogation of art. 6.5.7.2 (version from 1 January 2025, passage p-fd31c82a7a5c35d1e4e534e7): installations with underground tanks put into use before 1 January 2025 keep the date of their next control, by derogation from art. 6.5.5.1, and only afterwards follow the five-year periodicity. For most existing tanks the next due date is therefore not computed from placement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add art. 6.5.7.2 as an exception to the five-year rule (or an EXCEPTION_TO edge to the record that states it, lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96, with its digest).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As GPT f1.",
+          "resolutionEvidence": ["p-fd31c82a7a5c35d1e4e534e7"]
+        },
+        {
+          "id": "f7",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The record joins the periodic five-yearly control of art. 6.5.5.1 § 1 (trigger: tank placement; actor: operator and recognised technician) with the orange-plate transition regime of art. 6.5.5.2 § 3 (trigger: an orange plate; consequences: six-month filling period, repair, new control, possible extension, red label). These are independently amendable rules with different triggers; the control interval is placed in the conditions of a record whose kind and action concern the orange-plate period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into a record on art. 6.5.5.1 § 1 (five-yearly control by a recognised technician or environmental expert, with the art. 6.5.7.2 exception) and a record on art. 6.5.5.2 § 3 (orange plate), keeping the certificate and plate sentences of § 1 as context where needed.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-9416b8b4-ea67-4093-b390-e3681d0cf08c (art. 6.5.5.1, § 1), lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be (art. 6.5.5.2, § 3), each with a SPLIT_FROM edge, and the original keeps its text, evidence and history.",
+          "resolutionEvidence": ["p-78498d83e9de3a3fd789bb48", "p-c1b8263da9b39dd08ffdd0bd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9133059840163eac5e6d5a88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78498d83e9de3a3fd789bb48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a783767d004529cb8cfae335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f774c254dc9bd083620d9643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1b8263da9b39dd08ffdd0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48ead7d927e1c88ddc1ddafc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into periodic control and orange-plate regime.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-9416b8b4-ea67-4093-b390-e3681d0cf08c",
+        "lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be"
+      ]
+    },
+    {
+      "propositionId": "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8",
+      "inputSha256": "93ca87984549032adc7e6cec9d8711df1e989b646cc09a43868cbab0b6cc9bf4",
+      "outputSha256": "adf08568c5efd532917abe44387cdc92e8759619f13354b1f83f9250fd7513e6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] Formal conditions omit the chapter 6.5 restriction to private tanks below 5,000 kg serving predominantly residential heating; the scope is confined to limitations.",
+          "proposedCorrection": "Promote the exact chapter applicability to formal conditions and avoid applying the private rule to classified tanks.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 6.5.1.1 limits chapter 6.5 to private storage installations whose fuel-oil tank holds less than 5,000 kg and that serve to heat a building used mainly as a dwelling. The scope is now the first condition with its quotation and says that it does not govern classified tanks.",
+          "resolutionEvidence": ["p-0f774482b41e248fe316019b"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] Owner emptying/cleaning, buried-tank removal and the technician's certification are distinct duties and triggers.",
+          "proposedCorrection": "Split linked owner and expert obligations; do not conflate the 36-month deadline with removal/certification timing.",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "rootCause": "COMPOUND",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not split: both blind Opus reviews passed the record, and the duties follow one decommissioning event ('Naar aanleiding van de buitengebruikstelling van de rechtstreeks in de grond ingegraven houder stelt de erkende technicus ... een attest op'). The conflation of the 36-month period with removal and certification is corrected: the action says that the 36 months govern emptying and cleaning and that the text sets no separate period for removal or filling, and the certificate dates stay in the timing.",
+          "resolutionEvidence": ["p-a430c144d87dbdee2cd50dd1"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.5.5.5 is worded in the passive ('worden ... geledigd en gereinigd', 'worden verwijderd'); it names the owner only as the one who decommissions. The limitation's statement that the owner, not the contractor, is the duty-holder is an inference and should be marked as such (the operator duty of art. 6.5.5.4 and the passive wording leave room for the operator).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mark the owner as the person who decommissions, and the duty-holder for emptying, cleaning and removal as not named in the text.",
+          "resolutionNote": "Verified: art. 6.5.5.5 is passive ('worden ... geledigd en gereinigd', 'worden verwijderd') and names the owner as the one who decommissions ('die de eigenaar definitief buiten gebruik stelt'). The actor now says the duty-holder is not named, and the limitation marks the owner reading as an inference.",
+          "resolutionEvidence": ["p-a430c144d87dbdee2cd50dd1"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] 'Met behoud van de toepassing van' the Materials Decree is a saving clause (the decree applies as well), not an exception to the duty; listing it under exceptions can be read as a derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the Materials Decree clause to a condition or limitation as a cumulative regime.",
+          "rootCause": "OTHER",
+          "resolutionNote": "'Met behoud van de toepassing van het decreet van 23 december 2011' is a saving clause; it moved from the exceptions to a condition stating a cumulative regime.",
+          "resolutionEvidence": ["p-a430c144d87dbdee2cd50dd1"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The 36-month period applies to emptying and cleaning; the text sets no separate period for removing or filling a directly buried tank. The action sentence can be read as putting removal under the same 36 months.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Say that the 36 months govern emptying and cleaning and that the text sets no own deadline for removal or filling.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The action now says that the 36 months govern emptying and cleaning and that the text sets no own deadline for removing or filling a buried tank.",
+          "resolutionEvidence": ["p-a430c144d87dbdee2cd50dd1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Scope condition added; actor, timing and saving clause corrected.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cf30352b-e25c-4d92-8649-5199f0769c4a",
+      "inputSha256": "ea0b0eaa7c0e8825e6ce43df27f67988d205b407813c11665af1bf68f9438c08",
+      "outputSha256": "584ba35d3600bd4d676d39717430f35a2b4a5c56d94594cdc0b973fd1b5ebdff",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] The §5 acceptance statement omits technical processability and, where necessary and relevant, regular waste analyses/tests. It also omits the conditional landfill refusal notification.",
+          "proposedCorrection": "Add the technical acceptance condition and a separate landfill refusal notification requirement, preserving the cross-reference and scope.",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Verified: the third paragraph of § 5 bases acceptance on the permitted waste, technical processability and, where necessary and relevant, regular analyses or tests; it is quoted and stated in lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c. The landfill refusal notification ('In geval van stortplaatsen stelt de exploitant ... de toezichthoudende overheid onverwijld in kennis van een weigering') applies to landfills only; it is recorded in lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15 as read and not claimed rather than added as a new record.",
+          "resolutionEvidence": ["p-94066e064927facce81dce4f"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] Permit acceptance, treatment, inspection, written confirmation, and totals are separate obligations.",
+          "proposedCorrection": "Split duties into linked operator records and distinguish the producer-site acceptance exception from other obligations.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into linked records (lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c, lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15, lk-74d7f256-994a-4011-b537-81cbfa0bafdb); the producer-site exception of art. 5.2.1.1, § 3, which names conditions on acceptance, is attached to the two acceptance successors only, and lk-74d7f256-994a-4011-b537-81cbfa0bafdb says it is not claimed for the totals.",
+          "resolutionEvidence": [
+            "p-94066e064927facce81dce4f",
+            "p-37ffb3f522f0759e42209a97",
+            "p-516a3862efc1c268a557b9e6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins independently amendable rules with different triggers: art. 5.2.1.2 § 5, first and second paragraphs (only permitted waste and permitted treatments; default to the application), § 5, fourth paragraph (inspection of every load, non-conformity procedure, written confirmation of each accepted delivery) and § 6 (totals by waste-catalogue code on the supervisor's request). The neighbouring records on this section state one paragraph or sentence each.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into a record for the permit limits on waste and treatments (§ 5, first and second paragraphs), one for load inspection and written acceptance (§ 5, fourth paragraph) and one for totals (§ 6), each with the art. 5.2.1.1 §§ 1, 3 and 6 scope.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c (§ 5, first to third paragraphs), lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15 (§ 5, fourth paragraph), lk-74d7f256-994a-4011-b537-81cbfa0bafdb (§ 6), each with a SPLIT_FROM edge, and the original keeps its text, evidence and history. Each keeps the art. 5.2.1.1 §§ 1 and 6 scope; § 3 is attached where it applies.",
+          "resolutionEvidence": ["p-94066e064927facce81dce4f", "p-37ffb3f522f0759e42209a97"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] § 5, third paragraph (the operator is responsible for acceptance, which rests on the permitted waste, technical processability and, where needed, regular analyses or tests) is neither stated nor recorded as read and left out.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record the third paragraph as stated or as read and not claimed.",
+          "resolutionNote": "The third paragraph of § 5 is now quoted and stated in lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c.",
+          "resolutionEvidence": ["p-94066e064927facce81dce4f"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins art. 5.2.1.2 § 5 (acceptance: only waste and treatments named in the permit or application; inspection of every load; non-conformity procedure; written confirmation of each accepted delivery) with § 6 (the operator must be able to totalise supplied, treated, stored and removed waste and give totals per waste-catalogue code on the supervisor's request). § 6 has a different trigger (a supervisor's request) and consequence (record-keeping) and is independently amendable; the § 3 exception of art. 5.2.1.1 applies to acceptance conditions only, which the combined record blurs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into an art. 5.2.1.2 § 5 acceptance record (with the art. 5.2.1.1 § 3 and § 6 exceptions) and an art. 5.2.1.2 § 6 totalisation record (with the art. 5.2.1.1 § 6 exclusion).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: the rules have different triggers and are separately amendable; the record is SPLIT into lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c, lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15, lk-74d7f256-994a-4011-b537-81cbfa0bafdb, each with a SPLIT_FROM edge, and the original keeps its text, evidence and history. The § 6 totals record has the art. 5.2.1.1, § 6 exclusion and does not claim the § 3 exception.",
+          "resolutionEvidence": ["p-94066e064927facce81dce4f", "p-37ffb3f522f0759e42209a97"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] § 5 also makes the operator responsible for acceptance, based on the permitted waste, technical processability and, where needed, regular analyses or tests; not stated.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the third subparagraph of § 5 to the acceptance successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As rev-a f2.",
+          "resolutionEvidence": ["p-94066e064927facce81dce4f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94066e064927facce81dce4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ffb3f522f0759e42209a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into three successors.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c",
+        "lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15",
+        "lk-74d7f256-994a-4011-b537-81cbfa0bafdb"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15,
+      "detail": "exit 0; 9250 propositions (worktree at main 2fcc36f99cd0 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6,
+      "detail": "9250 records, 3329 edges, 0 errors, 0 dependency cycles, 32 warnings, none naming a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-fdc71e9f-1c4c-4c9d-ac9e-54fe8769690c and validate.history fr-a4399e4b-d61f-4bd9-a324-5a99a82aed32",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 25 records at main 0119127fdf1f (expectedDigests matched; only DIFFERS_FROM_MAIN info); history requires an IMPROVEMENT chain from the ten starting digests; 15 new successor records"
+    }
+  ],
+  "notes": "Merges not made: lk-c6609597 duplicates lk-7b940a3b-d70e-4225-92d9-29eb66c0892e (outside this package) and was narrowed with DEPENDS_ON; lk-c4fa447f's duplicate lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 was already narrowed. lk-2d3cfaa0-27cc-4bd9-b9a8-ceb160d28f96 could carry an EXCEPTION_TO edge to lk-9416b8b4-ea67-4093-b390-e3681d0cf08c (outside this package)."
+}
