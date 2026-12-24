@@ -243,7 +243,8 @@
     "The ADR is not archived and was not read: which vehicles need extinguishers, how many and of which capacity, which exemptions exist for small quantities, and which extinguishers section 8.1.4.1 a) means are UNKNOWN here. This record does not say that every vehicle carrying dangerous goods needs an extinguisher.",
     "The five-year limit is stated only for extinguishers with the BENOR V mark; the text gives no limit for those with another recognised mark. Inspection and sealing rules, if any, in the ADR are not restated. Vehicles registered outside Belgium are not covered by point 4.",
     "Art. 27 allows, for domestic transport, certain older vehicles that do not conform to the ADR; the text does not say how point 4 applies to them. Point 4.2 (main switch) has its own record, lk-690a723d-dc8a-470b-8e7a-986243575fa6.",
-    "Research proposition, not validated; no executable compliance rule. Not an instruction for transporting goods. Empty arrays do not establish absence of other conditions or exceptions."
+    "Research proposition, not validated; no executable compliance rule. Not an instruction for transporting goods. Empty arrays do not establish absence of other conditions or exceptions.",
+    "LR5 improvement 2026-12-24: split into lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7 (1°, conformity mark), lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5 (2°, final validity date) and lk-edc3a459-8300-48cb-84e9-ea87eebfb303 (3°, place in the cab). Use the successors."
   ],
   "review": null,
   "relationships": [
@@ -253,5 +254,14 @@
       "evidenceIds": ["e10"],
       "note": "That record states the scope of the decree and the restricted meaning of \"dangerous goods\" (Art. 1, 9°, and Art. 2)."
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The record joined three separately numbered rules with different triggers and consequences: the conformity mark (1°), the final validity date (2°) and the place in the cab (3°) (review claude-20261224-b26-rv11, ATOMICITY). The original claims and evidence are kept as history.",
+    "successorIds": [
+      "lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7",
+      "lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5",
+      "lk-edc3a459-8300-48cb-84e9-ea87eebfb303"
+    ]
+  }
 }
