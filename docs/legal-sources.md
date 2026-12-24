@@ -3092,3 +3092,19 @@ Original acquisition: [Actions run 51328889847](https://github.com/wvsever/Flie/
 | File id | Source | How | Authority | Status | Bytes | SHA-256 |
 |---|---|---|---|---|---|---|
 | `be-2024009613-gazette-article` | [Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-10-28&numac=2024009613) | browser | LEGISLATION | VERIFIED | 100051 | `7699547b0aa2c5827b4d189782357e5f6ad1819977ff93ab6f937ac792cb5770` |
+
+## Reviewed acquisition batch 2026-12-23 (run 51357050238)
+
+Original acquisition: [Actions run 51357050238](https://github.com/wvsever/Flie/actions/runs/51357050238). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2020030794-gazette-article` | [Erratum of 28 April 2020 to the royal decree of 8 September 2019 on Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2020030794, Dutch Gazette page: two references removed from the Book 3 concordance](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2020-04-28&numac=2020030794) | browser | LEGISLATION | VERIFIED | 10483 | `ce7b2acb1be12ee81ded3cd1513d0fd1f1abf29ed0d8ca656c770bb4f5a73610` |
+
+## Reviewed acquisition batch 2026-12-23 (run 51356803087)
+
+Original acquisition: [Actions run 51356803087](https://github.com/wvsever/Flie/actions/runs/51356803087). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2022015445-justel-nl` | [Royal decree of 10 July 2022 inserting chapter 7.22 in Book 1 and amending Books 1 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2022015445, Dutch Justel copy: arts. 1 to 5 and annex, without figures 7.17 to 7.20](https://www.ejustice.just.fgov.be/eli/besluit/2022/07/10/2022015445/justel) | browser | LEGISLATION | VERIFIED | 58375 | `1e454c8bdea420fca1dade185047c3d645cef6a18d1fca72bf663a846b326deb` |
