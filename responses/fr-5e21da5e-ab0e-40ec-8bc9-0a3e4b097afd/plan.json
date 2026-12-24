@@ -1,0 +1,572 @@
+{
+ "asOf": "2026-12-24",
+ "baseCommit": "e4f69b63a14bf006486ea00c1441caf0509f4e4f",
+ "counts": {
+  "IMPROVE": 0,
+  "RECHECK": 1
+ },
+ "items": [
+  {
+   "constructionRelevance": "UNKNOWN",
+   "currentDigest": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+   "findings": [
+    {
+     "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+     "blockingReasons": [
+      "ASSESSMENT_CONFLICT",
+      "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+      "MISSING_OR_UNREAD_SOURCE",
+      "UNRESOLVED_REVIEW_DISPOSITION"
+     ],
+     "finding": {
+      "code": "TIME",
+      "explanation": "The record describes a duty that applied only in the past, but gives only its end (1 July 2013). It never says when the duty began. Art. 167 of the act, as published, says: 'Dit hoofdstuk treedt in werking op 1 april 2007.' The title ('historical, until 30 June 2013') and limitation 1 (Gazette text of 28 December 2006) leave the reader to infer that the duty applied from the publication in December 2006, which is wrong for the period before 1 April 2007.",
+      "id": "f1",
+      "path": "/timing",
+      "proposedCorrection": "Add a timing entry 'Applied from 1 April 2007 (art. 167)' with evidence from programme-act-2006-12-27-gazette passage p-e4ead5edf3c99c17471ce635, and give the period 1 April 2007 to 30 June 2013 in the title.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "adb827f45ad268161cd135605c1e0a635590f4f68fa4d1683059cc1b05c00adb",
+     "observationId": "lf-a6ca603312e8a40e5fdf2f63ec9da4420b018e54d0ec2028c4043ff6a5c5edb5",
+     "remediationEligible": false,
+     "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+     "resultSha256": "9b5818e098e5eda9f0589e2117483b24ab3f1a3a156796ccc7e14fdafee39c15",
+     "subcode": "INCORRECT_TIMING"
+    },
+    {
+     "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+     "blockingReasons": [
+      "ASSESSMENT_CONFLICT",
+      "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+      "MISSING_OR_UNREAD_SOURCE",
+      "UNRESOLVED_REVIEW_DISPOSITION"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "explanation": "The duty is stated for every posted trainee, with an empty exceptions list and no limitation about exclusions. Art. 138, second paragraph, of the act as published let the King exclude categories of posted trainees and their institutions from the whole chapter. The report to the King printed with the royal decree of 20 March 2007 says that arts. 1 to 3 do this and describes art. 3, 1° as covering trainees who follow a compulsory traineeship or vocational training in Belgium as part of their studies. That would take a large part of the group out of the duty. The report is explanatory, not binding; the operative art. 3 of 2007-2013 is not in the archive (the consolidation shows the later art. 3 on risk sectors), so the exact scope of the exclusion stays UNKNOWN.",
+      "id": "f2",
+      "missingSource": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+      "path": "/exceptions",
+      "proposedCorrection": "Record the power in art. 138, second paragraph (passage p-f22e114e9d0406cf288d5889) as a qualification of the duty, and state in the limitations that art. 3 of the royal decree of 20 March 2007 excluded trainee categories according to the report to the King, that its original wording is not archived and that its exact scope is UNKNOWN. Do not state the exclusion as binding text on the report alone.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "findingId": "f2",
+     "findingSha256": "f262009daac52e9ef2c825c8d47faef7fb878849b18e90a0e734c573f2a276d0",
+     "observationId": "lf-9e0f28563065399a1127d41b27313198b91882df36242c6bdfe99382963ab53c",
+     "remediationEligible": false,
+     "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+     "resultSha256": "9b5818e098e5eda9f0589e2117483b24ab3f1a3a156796ccc7e14fdafee39c15",
+     "subcode": "MISSING_EXCEPTION"
+    },
+    {
+     "assessmentId": "qa-b7356c57ec17532aa489523b72511a9eb4b41d3163d7438a994a5051ed951bd8",
+     "blockingReasons": [
+      "ASSESSMENT_CONFLICT",
+      "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+      "MISSING_OR_UNREAD_SOURCE",
+      "UNRESOLVED_REVIEW_DISPOSITION"
+     ],
+     "finding": {
+      "code": "EVIDENCE",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "explanation": "All quotes for the duty itself (e1 to e5) come from programme-act-2006-limosa, a two-column extract that the registry marks SUPERSEDED, so the Factory reports these passages as unverified. The extraction also splits the paragraph over two passages and labels them Art. 140, while the text belongs to art. 139. The full Gazette text is archived as programme-act-2006-12-27-gazette (VERIFIED); its passage p-eb69082d36445aea0e4ce2b4 holds the whole second paragraph of art. 139 under the right article. The wording is the same, so the rule does not change, but the record rests on the wrong copy.",
+      "id": "f1",
+      "path": "/evidence/0",
+      "proposedCorrection": "Move e1 to e5 to programme-act-2006-12-27-gazette, passage p-eb69082d36445aea0e4ce2b4, with one continuous quote of the second paragraph; update the first limitation, which still names the old copy.",
+      "resolution": "OPEN",
+      "rootCause": "STALE_VERSION",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "d9ad91d8e08fd68e986b3cb636a9fda7882ac8562bcafdee5a145f60e098ff26",
+     "observationId": "lf-3d94f5b66838090d6dca71e77061a1d51ad3f4e6299111293d1851c7443ae0b3",
+     "remediationEligible": false,
+     "resultReference": "docs/legal-knowledge/review/results/lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+     "resultSha256": "eabfe640d5491d6541edfc9df5b63eef00b144df2ed4d7b4147ea8cb957993cf",
+     "subcode": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+     "assessmentId": "qa-b7356c57ec17532aa489523b72511a9eb4b41d3163d7438a994a5051ed951bd8",
+     "blockingReasons": [
+      "ASSESSMENT_CONFLICT",
+      "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+      "MISSING_OR_UNREAD_SOURCE",
+      "UNRESOLVED_REVIEW_DISPOSITION"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e2",
+       "e4"
+      ],
+      "explanation": "The record states the duty without any exception. Art. 138, second paragraph (passage p-f22e114e9d0406cf288d5889), let the King exclude categories of posted trainees and their institutions from the whole chapter. The report to the King on the royal decree of 20 March 2007 (passages p-01b786b1c69432d4d73ed5ca and p-e8d59d5776f7ae5a0ed74da0) says that arts. 1 to 3 of the decree make such exclusions and that art. 3 covers trainees who do a compulsory traineeship or vocational training in Belgium as part of their studies. For them no declaration was due. The original operative wording of art. 3 is not in the archive: the consolidated decree shows only the later art. 3 on risk sectors (passage p-92e2747bcaa214842902fd28).",
+      "id": "f2",
+      "path": "/exceptions",
+      "proposedCorrection": "Add an exception: the King could exclude categories of posted trainees (art. 138, second paragraph), and according to the report to the King art. 3 of the royal decree of 20 March 2007 excluded trainees doing a compulsory traineeship or vocational training as part of their studies. Say in a limitation that the original operative wording of art. 3 was not read.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "findingId": "f2",
+     "findingSha256": "16cd3ca08a82042ab1a8ba7685700403b2c8ae4cd433341e89dab2f303e27a4e",
+     "observationId": "lf-b44f4dfe13a9a1360c0550f49292d64f5a6a0ba4e9c8d0f5695d2fbcd89cefef",
+     "remediationEligible": false,
+     "resultReference": "docs/legal-knowledge/review/results/lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+     "resultSha256": "eabfe640d5491d6541edfc9df5b63eef00b144df2ed4d7b4147ea8cb957993cf",
+     "subcode": "MISSING_EXCEPTION"
+    }
+   ],
+   "historyReconciliations": [],
+   "id": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+   "openSourceGaps": [],
+   "pinnedDigest": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+   "planningOnlyAssessments": [],
+   "reasons": [
+    "ASSESSMENT_CONFLICT",
+    "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+    "MISSING_OR_UNREAD_SOURCE",
+    "UNRESOLVED_REVIEW_DISPOSITION"
+   ],
+   "recheckTargets": [
+    {
+     "assessmentId": "qa-48ab51a39e4d8ed2516e4ffd115074758d5f3965000caf6b0adf49577a804e02",
+     "missingSourceLabels": [
+      "Authentic Act of 11 November 2013 Article 4 and historical commencement/exemption implementing instruments",
+      "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+      "Verified programme-act-2006-12-27-gazette Article 139"
+     ],
+     "resultReference": "docs/legal-knowledge/review/results/lp-8cde4ad2bc753bb37c053951-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+     "resultSha256": "8a8801b9b7016655665858a4d2011c320f84701940394d74946215889137369d",
+     "sources": [
+      {
+       "indexSha256": "eb54af6fee8898fb5b54be3cc5818ac454f1e8800d5c6b6614125a01757b146c",
+       "sourceId": "programme-act-2006-12-27-gazette",
+       "sourceSha256": "b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2"
+      }
+     ]
+    }
+   ],
+   "retrievalPromotionAuthorized": false,
+   "route": "RECHECK",
+   "sourceBlockerDiagnostics": [
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "SOURCE_IDENTITY_UNVERIFIED",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "VERIFY_AUTHORITATIVE_SOURCE_IDENTITY",
+     "scope": "dimensions/contextCompleteness",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [
+        "p-b2a0d728185997bdc4c7849b",
+        "p-f22e114e9d0406cf288d5889",
+        "p-01b786b1c69432d4d73ed5ca"
+       ],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/dimensions/contextCompleteness/missingSources",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "SOURCE_IDENTITY_UNVERIFIED",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "VERIFY_AUTHORITATIVE_SOURCE_IDENTITY",
+     "scope": "dimensions/correctness",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [
+        "p-eb69082d36445aea0e4ce2b4",
+        "p-e4ead5edf3c99c17471ce635",
+        "p-d5daa6f2190e0069043f05e0",
+        "p-bbd8cffdf2a533225d752d53"
+       ],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/dimensions/correctness/missingSources",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "SOURCE_IDENTITY_UNVERIFIED",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "VERIFY_AUTHORITATIVE_SOURCE_IDENTITY",
+     "scope": "dimensions/evidenceCompleteness",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "p-eb69082d36445aea0e4ce2b4",
+        "p-d5daa6f2190e0069043f05e0"
+       ],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/dimensions/evidenceCompleteness/missingSources",
+       "relatedSourceIds": [
+        "programme-act-2006-12-27",
+        "programme-act-2006-limosa"
+       ],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "SOURCE_IDENTITY_UNVERIFIED",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "VERIFY_AUTHORITATIVE_SOURCE_IDENTITY",
+     "scope": "dimensions/logicalCompleteness",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [
+        "p-eb69082d36445aea0e4ce2b4",
+        "p-f22e114e9d0406cf288d5889",
+        "p-e4ead5edf3c99c17471ce635"
+       ],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/dimensions/logicalCompleteness/missingSources",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "SOURCE_IDENTITY_UNVERIFIED",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "VERIFY_AUTHORITATIVE_SOURCE_IDENTITY",
+     "scope": "finding",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [],
+       "explanation": "The duty is stated for every posted trainee, with an empty exceptions list and no limitation about exclusions. Art. 138, second paragraph, of the act as published let the King exclude categories of posted trainees and their institutions from the whole chapter. The report to the King printed with the royal decree of 20 March 2007 says that arts. 1 to 3 do this and describes art. 3, 1° as covering trainees who follow a compulsory traineeship or vocational training in Belgium as part of their studies. That would take a large part of the group out of the duty. The report is explanatory, not binding; the operative art. 3 of 2007-2013 is not in the archive (the consolidation shows the later art. 3 on risk sectors), so the exact scope of the exclusion stays UNKNOWN.",
+       "findingId": "f2",
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/exceptions",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "SOURCE_IDENTITY_UNVERIFIED",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "VERIFY_AUTHORITATIVE_SOURCE_IDENTITY",
+     "scope": "review",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/unreadSources",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "SOURCE_NOT_REVIEWED",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "INDEPENDENT_SOURCE_CONTEXT_REVIEW",
+     "scope": "review",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/unreadSources",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "UNKNOWN",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "INVESTIGATE_WITHOUT_ASSUMING_ABSENCE",
+     "scope": "dimensions/contextCompleteness",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [
+        "p-b2a0d728185997bdc4c7849b",
+        "p-f22e114e9d0406cf288d5889",
+        "p-01b786b1c69432d4d73ed5ca"
+       ],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/dimensions/contextCompleteness/missingSources",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "UNKNOWN",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "INVESTIGATE_WITHOUT_ASSUMING_ABSENCE",
+     "scope": "dimensions/correctness",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [
+        "p-eb69082d36445aea0e4ce2b4",
+        "p-e4ead5edf3c99c17471ce635",
+        "p-d5daa6f2190e0069043f05e0",
+        "p-bbd8cffdf2a533225d752d53"
+       ],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/dimensions/correctness/missingSources",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "UNKNOWN",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "INVESTIGATE_WITHOUT_ASSUMING_ABSENCE",
+     "scope": "dimensions/evidenceCompleteness",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "p-eb69082d36445aea0e4ce2b4",
+        "p-d5daa6f2190e0069043f05e0"
+       ],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/dimensions/evidenceCompleteness/missingSources",
+       "relatedSourceIds": [
+        "programme-act-2006-12-27",
+        "programme-act-2006-limosa"
+       ],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "UNKNOWN",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "INVESTIGATE_WITHOUT_ASSUMING_ABSENCE",
+     "scope": "dimensions/logicalCompleteness",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [
+        "p-eb69082d36445aea0e4ce2b4",
+        "p-f22e114e9d0406cf288d5889",
+        "p-e4ead5edf3c99c17471ce635"
+       ],
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/dimensions/logicalCompleteness/missingSources",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    },
+    {
+     "classificationBasis": "REVIEW_REPORTED",
+     "code": "UNKNOWN",
+     "dependencyPropositionId": null,
+     "legalProvision": null,
+     "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+     "recommendedResolution": "INVESTIGATE_WITHOUT_ASSUMING_ABSENCE",
+     "scope": "finding",
+     "severity": "MAJOR",
+     "sourceId": null,
+     "sourceReference": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+     "supportingEvidence": [
+      {
+       "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+       "evidenceRefs": [],
+       "explanation": "The duty is stated for every posted trainee, with an empty exceptions list and no limitation about exclusions. Art. 138, second paragraph, of the act as published let the King exclude categories of posted trainees and their institutions from the whole chapter. The report to the King printed with the royal decree of 20 March 2007 says that arts. 1 to 3 do this and describes art. 3, 1° as covering trainees who follow a compulsory traineeship or vocational training in Belgium as part of their studies. That would take a large part of the group out of the duty. The report is explanatory, not binding; the operative art. 3 of 2007-2013 is not in the archive (the consolidation shows the later art. 3 on risk sectors), so the exact scope of the exclusion stays UNKNOWN.",
+       "findingId": "f2",
+       "kind": "INDEPENDENT_REVIEW",
+       "path": "/exceptions",
+       "relatedSourceIds": [],
+       "resultReference": "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json",
+       "reviewerSession": "claude-20261224-rv279p"
+      }
+     ]
+    }
+   ],
+   "sourceBlockers": [
+    {
+     "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+     "blocksConstructionCorrection": true,
+     "category": "OPEN_FINDING_SOURCE_GAP",
+     "requiresIndependentReview": true,
+     "scope": "f2",
+     "source": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived"
+    },
+    {
+     "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+     "blocksConstructionCorrection": true,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived"
+    },
+    {
+     "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+     "blocksConstructionCorrection": true,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived"
+    },
+    {
+     "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+     "blocksConstructionCorrection": true,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived"
+    },
+    {
+     "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+     "blocksConstructionCorrection": true,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived"
+    },
+    {
+     "assessmentId": "qa-838af1db4732a6074bd3b728a6b66e0b90a414531740ca6d1aadbf778aa6eda9",
+     "blocksConstructionCorrection": true,
+     "category": "UNREAD_SOURCE",
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived"
+    }
+   ],
+   "supersededBlockedReviews": [
+    {
+     "blockedReason": "Deferred to separate source-specific assessment package; primary evidence and context not yet sufficiently examined.",
+     "resultReference": "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json",
+     "supersededBy": [
+      "docs/legal-knowledge/review/results/lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+      "docs/legal-knowledge/review/results/lp-8cde4ad2bc753bb37c053951-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+      "docs/legal-knowledge/review/results/lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+      "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json"
+     ]
+    },
+    {
+     "blockedReason": "Deferred to separate evidence-review package; full primary passages have not yet been assessed.",
+     "resultReference": "docs/legal-knowledge/review/results/lp-8f2072e47cd9e3a9795d680e-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json",
+     "supersededBy": [
+      "docs/legal-knowledge/review/results/lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+      "docs/legal-knowledge/review/results/lp-8cde4ad2bc753bb37c053951-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+      "docs/legal-knowledge/review/results/lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+      "docs/legal-knowledge/review/results/lp-db18285ed90ac8c6daacd156-INITIAL_REVIEW-claude-20261224-rv279p.json"
+     ]
+    }
+   ]
+  }
+ ],
+ "packages": [],
+ "parentPackageId": "lp-db18285ed90ac8c6daacd156",
+ "recheckPackages": [],
+ "schemaVersion": "1.0.0"
+}
