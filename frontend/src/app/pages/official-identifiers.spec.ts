@@ -1,14 +1,11 @@
+import { enterpriseNumberLooksValid } from '../shared/enterprise-number';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { OfficialIdentifiers as Identifiers } from '../api/models';
 import { settle } from '../testing/settle';
-import {
-  OfficialIdentifiers,
-  enterpriseNumberLooksValid,
-  nationalNumberLooksValid,
-} from './official-identifiers';
+import { OfficialIdentifiers, nationalNumberLooksValid } from './official-identifiers';
 
 /** Synthetic: birth month 13 is used by no Belgian numbering scheme. */
 const NATIONAL = '99.13.99-001.72';

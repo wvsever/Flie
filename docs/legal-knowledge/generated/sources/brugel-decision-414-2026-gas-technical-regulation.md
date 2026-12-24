@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/brugel-decision-414-2026-gas-technical-regulation.pdf)
 
+Explicit source-ID mentions in regulatory register: [REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46](../topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 - Low/no text on physical PDF pages: 111, 112. Inspect visually (possibly scans, diagrams or blank pages).

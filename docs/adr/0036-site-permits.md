@@ -212,3 +212,14 @@ An AI reading of the saved copies, not legal advice ([fifth reading](../legal-an
 ## Implementation note: the reminder on Sites for supervisors (7 December 2026)
 
 The reminder the Overview shows administrators, permits whose last day falls within the company's reminder period with no later permit of the same kind, is also shown to supervisors at the top of **Sites**. It is the same browser component and the same `GET /site-permits` request, which the server already limits to the supervisor's own active sites; no route, permission or stored data changes, and e-mail still goes only to the company's own sender address ([ADR 0052](0052-permit-reminders-by-email.md)).
+
+## Amendment, 23 December 2026: GIPOD on Flemish permits and what the signs ask of the crew
+
+Built locally for [BC16](../belgian-construction-plan.md#ticket-bc16) (migration `0143`), from what was already accepted: the GIPOD fields by the agent in [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](../decisions-details.md#d-3387ca1a-0698-488e-9ad2-d585cd0c9594), the help line for the crew by the owner in [D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776). An AI reading, not validated by a specialist.
+
+- **GIPOD, three optional fields** with the office's own follow-up dates: the reference, "project request entered in GIPOD on" and "entered in GIPOD on". They are asked for only on a site recorded in Flanders and only for the listed kinds, which concern the road; a permit of another kind has none. The server stores them for any permit and checks only a real day and 40 characters.
+- **Dated help text, no rule.** It gives the terms of the government decree of 9 December 2016 (arts. 3/1, 3/4 and 3/7), and, since 23 July 2026, the project request sixty days before works larger than 50 m² (GIPOD decree, art. 11/1) and the entry of works on physical infrastructure larger than 50 m² (art. 9, § 1/1). Flie counts no term, asks GIPOD nothing and warns of nothing left empty.
+- **The crew's Today.** Under a *parking ban*, *road closure* or *container* permit on a site recorded in Flanders or Brussels, one tap shows what the ministerial decree of 7 May 1999 asks on site: the authorisation stays at the works and is shown on request, work starts once the signs are up, and they come down when it ends (arts. 1.2.1, 1.2.2 and 1.5.1; Road Code, art. 78). A container adds its stripes, D1 sign, flashing light and the responsible person's name and number (art. 8). Nothing shows in Wallonia, with no region recorded, or from 1 June 2027.
+- **Data.** `GET /me/site-permits` now also gives each permit's site region, from which the phone picks the lines, also offline. It never gives the GIPOD fields. The audit trail holds none of them.
+
+Not built: the checklist with signal persons, the Ghent lines and the *works stopped by order* fact.

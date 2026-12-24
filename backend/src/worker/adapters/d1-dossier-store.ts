@@ -1,4 +1,4 @@
-import type { DossierStore, OnwardSubcontracting } from '../../application/dossier';
+import type { DossierStore, LimosaSeen, OnwardSubcontracting } from '../../application/dossier';
 import type { DocumentKind, DossierDocument } from '../../domain/dossier';
 
 interface Row {
@@ -99,6 +99,41 @@ export class D1DossierStore implements DossierStore {
       .bind(JSON.stringify(subjects.workerIds), JSON.stringify(subjects.employerIds))
       .all<Row>();
     return rows.results.map(toDocument);
+  }
+
+  async listLimosaSeen(): Promise<LimosaSeen[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, limosa_seen_on FROM engagements
+         WHERE limosa_seen_on IS NOT NULL AND posting_status = 'posted'`,
+      )
+      .all<{ id: string; limosa_seen_on: string }>();
+    return rows.results.map((row) => ({ engagementId: row.id, seenOn: row.limosa_seen_on }));
+  }
+
+  async setLimosaSeen(
+    actorId: string,
+    engagementId: string,
+    seenOn: string | null,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    const [result] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE engagements SET limosa_seen_on = ?, version = version + 1, updated_at = ?
+           WHERE id = ? AND version = ?`,
+        )
+        .bind(seenOn, now, engagementId, expectedVersion),
+      // Names the change, never the day, as the other dossier events.
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'engagement.limosa-seen.set', 'engagement', ?, ?, '{}' WHERE changes() = 1`,
+        )
+        .bind(this.newId(), actorId, engagementId, now),
+    ]);
+    return (result?.meta.changes ?? 0) === 1;
   }
 
   async get(id: string): Promise<DossierDocument | null> {

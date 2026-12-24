@@ -1,6 +1,7 @@
 import type { SiteCoordinationStore } from '../../application/site-coordination';
 import type {
   RiskActivity,
+  RiskActivityDays,
   SiteCoordination,
   SiteCoordinationFacts,
   SiteSurface,
@@ -12,6 +13,7 @@ interface Row {
   surface: SiteSurface | null;
   annex_v: number | null;
   risk_activities: string | null;
+  risk_activity_days: string | null;
   working_days: number | null;
   peak_workers: number | null;
   man_days: number | null;
@@ -34,6 +36,8 @@ const toCoordination = (r: Row): SiteCoordination => ({
   annexV: r.annex_v === null ? null : r.annex_v === 1,
   riskActivities:
     r.risk_activities === null ? null : (JSON.parse(r.risk_activities) as RiskActivity[]),
+  riskActivityDays:
+    r.risk_activity_days === null ? null : (JSON.parse(r.risk_activity_days) as RiskActivityDays),
   workingDays: r.working_days,
   peakWorkers: r.peak_workers,
   manDays: r.man_days,
@@ -53,6 +57,7 @@ const COLUMNS = [
   'surface',
   'annex_v',
   'risk_activities',
+  'risk_activity_days',
   'working_days',
   'peak_workers',
   'man_days',
@@ -69,6 +74,7 @@ const values = (f: SiteCoordinationFacts): unknown[] => [
   f.surface,
   f.annexV === null ? null : f.annexV ? 1 : 0,
   f.riskActivities === null ? null : JSON.stringify(f.riskActivities),
+  f.riskActivityDays === null ? null : JSON.stringify(f.riskActivityDays),
   f.workingDays,
   f.peakWorkers,
   f.manDays,

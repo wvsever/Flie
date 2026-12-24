@@ -1,0 +1,584 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import type { BillableSources } from '../api/models';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
+import { afterPaint, holdFocus } from '../shared/focus';
+import { QUOTATION_UNITS } from '../shared/quotations';
+import { ClaimStatementPrint } from './claim-statement-print';
+import {
+  aboveListed,
+  CLAIM_LINE_KINDS,
+  earlierStatements,
+  itemsFor,
+  lineCents,
+  LINES_PER_STATEMENT,
+  quantitiesOf,
+  statementCents,
+  type ClaimLine,
+  type ClaimLineKind,
+  type StatementItem,
+  type StoredStatement,
+} from './claim-statement-rules';
+import {
+  formatMoney,
+  formatQuantity,
+  parseCents,
+  parseDecimal,
+  plainAmount,
+  plainQuantity,
+  unitKey,
+} from './invoice-rules';
+import type { PublicClaim, PublicContract } from './public-contract-rules';
+
+/** A line outside the items shown: extra work, or an item typed by hand. */
+interface OtherDraft {
+  readonly id: string;
+  readonly kind: ClaimLineKind;
+  readonly description: string;
+  readonly unit: string;
+  readonly price: string;
+  readonly listed: string;
+  readonly quantity: string;
+}
+interface NumberField {
+  readonly name: 'price' | 'listed' | 'quantity';
+  readonly label: MessageKey;
+}
+interface Draft {
+  readonly quantities: Readonly<Record<string, string>>;
+  readonly others: readonly OtherDraft[];
+}
+
+const parseQuantity = (text: string): number | null => parseDecimal(text, 3, true);
+
+/**
+ * The detailed statement behind one claim on a public works contract, for administrators (BC25,
+ * ADR 0094). The office types what was carried out; the browser adds the earlier claims and works
+ * out the amounts. A quantity above the listed one is shown, never refused.
+ */
+@Component({
+  selector: 'flie-claim-statement',
+  imports: [ClaimStatementPrint, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .line {
+      display: grid;
+      gap: 0.5rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border, #d0d5dd);
+    }
+    .line p {
+      margin: 0;
+    }
+    .line input[inputmode] {
+      max-width: 12rem;
+    }
+  `,
+  template: `
+    <div class="page">
+      <a class="back-link" routerLink="/sites">← {{ i18n.t('claimStatement.back') }}</a>
+      <header class="page-header">
+        <h1>{{ i18n.t('claimStatement.open') }}</h1>
+        @if (claim(); as claim) {
+          <p class="muted">
+            {{ project() }} ·
+            {{ i18n.t('publicContract.claimName', { label: claim.label }) }}
+          </p>
+        }
+        <p class="muted">{{ i18n.t('claimStatement.intro') }}</p>
+      </header>
+      @if (notice(); as notice) {
+        <p
+          class="notice"
+          tabindex="-1"
+          [class.notice-error]="notice.error"
+          [attr.role]="notice.error ? 'alert' : 'status'"
+        >
+          {{ notice.text }}
+        </p>
+      }
+      @if (claim(); as claim) {
+        @if (difference(); as difference) {
+          <p class="notice">{{ difference }}</p>
+        }
+        <form (submit)="$event.preventDefault(); save()">
+          <section class="card" aria-labelledby="claim-items">
+            <h2 id="claim-items">{{ i18n.t('claimStatement.items') }}</h2>
+            <p class="small muted">
+              {{
+                i18n.t(items().length === 0 ? 'claimStatement.noItems' : 'claimStatement.itemsHint')
+              }}
+            </p>
+            @for (row of rows(); track row.item.key) {
+              <div class="line" data-item>
+                <p>
+                  <strong>{{ row.item.description }}</strong>
+                  <br />
+                  <span class="small muted">{{ row.listed }} · {{ row.earlier }}</span>
+                </p>
+                <div class="field">
+                  <label class="small" [attr.for]="'claim-item-' + row.item.key"
+                    >{{ row.label
+                    }}<span class="visually-hidden">: {{ row.item.description }}</span></label
+                  >
+                  <input
+                    [id]="'claim-item-' + row.item.key"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    [value]="draft().quantities[row.item.key] ?? ''"
+                    (input)="setQuantity(row.item.key, $event)"
+                  />
+                </div>
+                @if (row.result) {
+                  <p class="small">{{ row.result }}</p>
+                }
+                @if (row.above) {
+                  <p class="small">
+                    <strong>{{ row.above }}</strong>
+                  </p>
+                }
+              </div>
+            }
+          </section>
+          <section class="card" aria-labelledby="claim-others">
+            <h2 id="claim-others">{{ i18n.t('claimStatement.others') }}</h2>
+            @for (line of draft().others; track line.id; let index = $index) {
+              <div
+                class="line"
+                role="group"
+                data-other
+                [attr.aria-label]="i18n.t('claimStatement.line', { number: index + 1 })"
+              >
+                <div class="field">
+                  <label class="small" [attr.for]="line.id + 'kind'">{{
+                    i18n.t('claimStatement.kind')
+                  }}</label>
+                  <select [id]="line.id + 'kind'" (change)="setOther(line.id, 'kind', $event)">
+                    @for (kind of kinds; track kind) {
+                      <option [value]="kind" [selected]="kind === line.kind">
+                        {{ i18n.t(kindKey(kind)) }}
+                      </option>
+                    }
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="small" [attr.for]="line.id + 'description'">{{
+                    i18n.t('claimStatement.description')
+                  }}</label>
+                  <input
+                    [id]="line.id + 'description'"
+                    type="text"
+                    maxlength="200"
+                    [value]="line.description"
+                    (input)="setOther(line.id, 'description', $event)"
+                  />
+                </div>
+                <div class="field">
+                  <label class="small" [attr.for]="line.id + 'unit'">{{
+                    i18n.t('claimStatement.unit')
+                  }}</label>
+                  <select [id]="line.id + 'unit'" (change)="setOther(line.id, 'unit', $event)">
+                    @for (unit of units; track unit) {
+                      <option [value]="unit" [selected]="unit === line.unit">
+                        {{ unitName(unit) }}
+                      </option>
+                    }
+                  </select>
+                </div>
+                @for (field of numbersOf(line); track field.name) {
+                  <div class="field">
+                    <label class="small" [attr.for]="line.id + field.name">{{
+                      i18n.t(field.label)
+                    }}</label>
+                    <input
+                      [id]="line.id + field.name"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      [value]="line[field.name]"
+                      (input)="setOther(line.id, field.name, $event)"
+                    />
+                  </div>
+                }
+                <p>
+                  <button type="button" class="btn btn-secondary" (click)="removeOther(line.id)">
+                    {{ i18n.t('claimStatement.remove', { number: index + 1 }) }}
+                  </button>
+                </p>
+              </div>
+            }
+            <p>
+              <button type="button" class="btn btn-secondary" (click)="addOther()">
+                {{ i18n.t('claimStatement.add') }}
+              </button>
+            </p>
+          </section>
+          <p>
+            <strong data-total>{{
+              i18n.t('claimStatement.total', { amount: money(typedCents()) })
+            }}</strong>
+          </p>
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="busy()">
+              {{ i18n.t('claimStatement.save') }}
+            </button>
+            @if (stored().length > 0) {
+              <button
+                type="button"
+                class="btn btn-secondary"
+                [disabled]="busy()"
+                (click)="send([], claim.amountCents)"
+              >
+                {{ i18n.t('claimStatement.clear') }}
+              </button>
+            }
+          </div>
+        </form>
+        @if (stored().length > 0 && contract(); as contract) {
+          <section class="card" [attr.aria-label]="i18n.t('claimStatement.document')">
+            @if (dirty()) {
+              <p class="muted">{{ i18n.t('claimStatement.saveFirst') }}</p>
+            } @else {
+              <p>
+                <button type="button" class="btn btn-secondary" (click)="print()">
+                  {{ i18n.t('claimStatement.print') }}
+                </button>
+              </p>
+              <flie-claim-statement-print
+                [company]="company.name()"
+                [project]="project()"
+                [contract]="contract"
+                [claim]="claim"
+                [lines]="stored()"
+                [earlier]="earlier()"
+              />
+            }
+          </section>
+        }
+        <p class="small muted">{{ i18n.t('claimStatement.source') }}</p>
+      } @else if (notice() === null) {
+        <p class="muted" role="status">{{ i18n.t('claimStatement.loading') }}</p>
+      }
+    </div>
+  `,
+})
+export class ClaimStatementPage implements OnInit {
+  protected readonly i18n = inject(I18n);
+  protected readonly company = inject(CompanyProfile);
+  private readonly api = inject(Api);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** Both bound from the route's parameters. */
+  readonly id = input.required<string>();
+  readonly claimId = input.required<string>();
+
+  protected readonly kinds = CLAIM_LINE_KINDS;
+  protected readonly units = QUOTATION_UNITS;
+  protected readonly project = signal('');
+  protected readonly contract = signal<PublicContract | null>(null);
+  protected readonly claim = signal<PublicClaim | null>(null);
+  protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
+  protected readonly busy = signal(false);
+  private readonly quoted = signal<BillableSources['quotationLines']>([]);
+  private readonly before = signal<readonly StoredStatement[]>([]);
+  /** The lines as last saved. */
+  protected readonly stored = signal<readonly ClaimLine[]>([]);
+  protected readonly draft = signal<Draft>({ quantities: {}, others: [] });
+  private readonly clean = signal('');
+
+  protected readonly earlier = computed(() => quantitiesOf(this.before()));
+  protected readonly items = computed(() => itemsFor(this.quoted(), this.before(), this.stored()));
+  protected readonly dirty = computed(() => JSON.stringify(this.draft()) !== this.clean());
+
+  protected readonly rows = computed(() =>
+    this.items().map((item) => {
+      const unit = this.unitName(item.unit);
+      const quantity = (value: number): string => `${this.quantity(value)} ${unit}`;
+      const before = this.earlier().get(item.key) ?? 0;
+      const now = parseQuantity(this.draft().quantities[item.key] ?? '');
+      const toDate = before + (now ?? 0);
+      const above = aboveListed(toDate, item.listedThousandths);
+      return {
+        item,
+        label: this.i18n.t('claimStatement.quantity', { unit }),
+        listed: this.i18n.t('claimStatement.listed', {
+          quantity: quantity(item.listedThousandths),
+          price: this.money(item.unitPriceCents),
+        }),
+        earlier: this.i18n.t('claimStatement.earlier', { quantity: quantity(before) }),
+        result:
+          now === null
+            ? ''
+            : this.i18n.t('claimStatement.toDate', {
+                quantity: quantity(toDate),
+                amount: this.money(lineCents({ ...item, quantityThousandths: now })),
+              }),
+        above:
+          above === 0 ? '' : this.i18n.t('claimStatement.above', { quantity: quantity(above) }),
+      };
+    }),
+  );
+
+  /** The total of what can be read so far; an unreadable line is named when saving. */
+  protected readonly typedCents = computed(() => statementCents(this.read().lines));
+
+  protected readonly difference = computed(() => {
+    const claim = this.claim();
+    const statement = statementCents(this.stored());
+    if (claim === null || this.stored().length === 0 || claim.amountCents === statement)
+      return null;
+    return this.i18n.t('claimStatement.differs', {
+      claim: this.money(claim.amountCents),
+      statement: this.money(statement),
+    });
+  });
+
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  protected kindKey(kind: ClaimLineKind): MessageKey {
+    return `claimStatement.kind.${kind}`;
+  }
+
+  protected unitName(unit: string): string {
+    const key = unitKey(unit);
+    return key === null ? unit : this.i18n.t(key);
+  }
+
+  protected money(cents: number): string {
+    return formatMoney(cents, this.i18n.locale());
+  }
+
+  protected numbersOf(line: OtherDraft): readonly NumberField[] {
+    const price: NumberField = { name: 'price', label: 'claimStatement.price' };
+    const quantity: NumberField = { name: 'quantity', label: 'claimStatement.plainQuantity' };
+    const listed: NumberField = { name: 'listed', label: 'claimStatement.listedQuantity' };
+    return line.kind === 'item' ? [price, listed, quantity] : [price, quantity];
+  }
+
+  protected setQuantity(key: string, event: Event): void {
+    const { value } = event.target as HTMLInputElement;
+    this.draft.update((draft) => ({
+      ...draft,
+      quantities: { ...draft.quantities, [key]: value },
+    }));
+  }
+
+  protected setOther(id: string, name: Exclude<keyof OtherDraft, 'id'>, event: Event): void {
+    const { value } = event.target as HTMLInputElement | HTMLSelectElement;
+    this.draft.update((draft) => ({
+      ...draft,
+      others: draft.others.map((line) => (line.id === id ? { ...line, [name]: value } : line)),
+    }));
+  }
+
+  protected addOther(): void {
+    const id = crypto.randomUUID();
+    const line: OtherDraft = {
+      id,
+      kind: this.items().length === 0 ? 'item' : 'order',
+      description: '',
+      unit: 'hour',
+      price: '',
+      listed: '',
+      quantity: '',
+    };
+    this.draft.update((draft) => ({ ...draft, others: [...draft.others, line] }));
+    afterPaint(() => document.getElementById(`${id}kind`)?.focus());
+  }
+
+  protected removeOther(id: string): void {
+    const restore = holdFocus(() => this.find('button[type=submit]'));
+    this.draft.update((draft) => ({
+      ...draft,
+      others: draft.others.filter((line) => line.id !== id),
+    }));
+    restore();
+  }
+
+  protected save(): void {
+    const { lines, bad } = this.read();
+    const total = statementCents(lines);
+    if (bad !== null) this.say(this.i18n.t('claimStatement.bad', { name: bad }));
+    else if (lines.length === 0) this.say(this.i18n.t('claimStatement.empty'));
+    else if (lines.length > LINES_PER_STATEMENT) this.say(this.i18n.t('claimStatement.tooMany'));
+    else if (total <= 0) this.say(this.i18n.t('claimStatement.tooLow'));
+    else void this.send(lines, total);
+  }
+
+  /** Without lines the statement is removed and the claim keeps its amount. */
+  protected async send(lines: readonly ClaimLine[], amountCents: number): Promise<void> {
+    const claim = this.claim();
+    if (claim === null || this.busy()) return;
+    const restore = holdFocus(() => this.find('.notice'));
+    this.busy.set(true);
+    this.notice.set(null);
+    try {
+      const saved = await this.api.send<{ claim: PublicClaim; lines: ClaimLine[] }>(
+        'PUT',
+        `/public-claims/${claim.id}/statement`,
+        { version: claim.version, amountCents, lines },
+      );
+      this.claim.set(saved.claim);
+      this.reset(saved.lines);
+      this.notice.set({
+        text:
+          lines.length === 0
+            ? this.i18n.t('claimStatement.cleared')
+            : this.i18n.t('claimStatement.saved', { amount: this.money(saved.claim.amountCents) }),
+        error: false,
+      });
+    } catch (error: unknown) {
+      this.say(this.failure(error));
+    } finally {
+      this.busy.set(false);
+      restore();
+    }
+  }
+
+  protected print(): void {
+    document.body.classList.add('printing-claim');
+    try {
+      window.print();
+    } finally {
+      document.body.classList.remove('printing-claim');
+    }
+  }
+
+  /** What is typed as lines, with the first line that cannot be read. An empty item is left out. */
+  private read(): { lines: ClaimLine[]; bad: string | null } {
+    const { quantities, others } = this.draft();
+    const lines: ClaimLine[] = [];
+    let bad: string | null = null;
+    for (const item of this.items()) {
+      const text = (quantities[item.key] ?? '').trim();
+      const quantityThousandths = parseQuantity(text);
+      // Zero carried out is the same as nothing typed.
+      if (text === '' || quantityThousandths === 0) continue;
+      if (quantityThousandths === null) bad ??= item.description;
+      else lines.push(this.itemLine(item, quantityThousandths));
+    }
+    for (const [index, line] of others.entries()) {
+      const description = line.description.trim();
+      const unitPriceCents = parseCents(line.price);
+      const quantityThousandths = parseQuantity(line.quantity);
+      const listed = line.kind === 'item' ? parseQuantity(line.listed) : null;
+      if (
+        description === '' ||
+        unitPriceCents === null ||
+        quantityThousandths === null ||
+        quantityThousandths === 0 ||
+        (line.kind === 'item' && (listed === null || listed <= 0))
+      )
+        bad ??=
+          description === ''
+            ? this.i18n.t('claimStatement.line', { number: index + 1 })
+            : description;
+      else
+        lines.push({
+          kind: line.kind,
+          itemKey: line.kind === 'item' ? line.id : null,
+          description,
+          unit: line.unit,
+          unitPriceCents,
+          listedThousandths: listed,
+          quantityThousandths,
+        });
+    }
+    return { lines, bad };
+  }
+
+  private itemLine(item: StatementItem, quantityThousandths: number): ClaimLine {
+    return {
+      kind: 'item',
+      itemKey: item.key,
+      description: item.description,
+      unit: item.unit,
+      unitPriceCents: item.unitPriceCents,
+      listedThousandths: item.listedThousandths,
+      quantityThousandths,
+    };
+  }
+
+  /** The form as the saved lines say; an item typed by hand moves up among the items. */
+  private reset(lines: readonly ClaimLine[]): void {
+    this.stored.set(lines);
+    this.draft.set({
+      quantities: Object.fromEntries(
+        lines.flatMap((line) =>
+          line.itemKey === null ? [] : [[line.itemKey, plainQuantity(line.quantityThousandths)]],
+        ),
+      ),
+      others: lines
+        .filter((line) => line.itemKey === null)
+        .map((line) => ({
+          id: crypto.randomUUID(),
+          kind: line.kind,
+          description: line.description,
+          unit: line.unit,
+          price: plainAmount(line.unitPriceCents),
+          listed: '',
+          quantity: plainQuantity(line.quantityThousandths),
+        })),
+    });
+    this.clean.set(JSON.stringify(this.draft()));
+  }
+
+  private quantity(thousandths: number): string {
+    return formatQuantity(thousandths, this.i18n.locale());
+  }
+
+  private find(selector: string): HTMLElement | null {
+    return this.host.nativeElement.querySelector<HTMLElement>(selector);
+  }
+
+  private say(text: string): void {
+    this.notice.set({ text, error: true });
+    afterPaint(() => this.find('.notice-error')?.focus());
+  }
+
+  private failure(error: unknown): string {
+    if (!(error instanceof ApiError)) return this.i18n.t('error.generic');
+    if (error.status === 409) return this.i18n.t('claimStatement.conflict');
+    return this.i18n.t(error.status === 404 ? 'claimStatement.missing' : error.messageKey());
+  }
+
+  private async load(): Promise<void> {
+    const path = `/projects/${this.id()}`;
+    try {
+      const [{ contract, claims }, { statements }, billable] = await Promise.all([
+        this.api.get<{ contract: PublicContract | null; claims: PublicClaim[] }>(
+          `${path}/public-contract`,
+        ),
+        this.api.get<{ statements: StoredStatement[] }>(`${path}/claim-statements`),
+        this.api.get<BillableSources>(`${path}/billable`),
+      ]);
+      const claim = claims.find((each) => each.id === this.claimId()) ?? null;
+      if (contract === null || claim === null) {
+        this.say(this.i18n.t('claimStatement.missing'));
+        return;
+      }
+      this.project.set(billable.project.label);
+      this.contract.set(contract);
+      this.quoted.set(billable.quotationLines);
+      this.before.set(earlierStatements(claim, claims, statements));
+      this.reset(statements.find((each) => each.claimId === claim.id)?.lines ?? []);
+      this.claim.set(claim);
+    } catch (error: unknown) {
+      this.say(this.failure(error));
+    }
+  }
+}

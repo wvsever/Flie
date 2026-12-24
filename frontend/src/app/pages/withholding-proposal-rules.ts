@@ -7,6 +7,7 @@
 import { csvField } from '../shared/trip-csv';
 import { plainAmount } from './invoice-rules';
 import { daysBetween, isDay } from './payment-advice-rules';
+import type { RetainmentStatus } from './withholding-consult';
 
 /** The three withholdings: RSZ (social), FOD Financiën (tax) and RSVZ (self-employed). */
 export type Regime = 'rsz' | 'tax' | 'rsvz';
@@ -89,6 +90,23 @@ export type Proposal =
       readonly lines: readonly ProposalLine[];
       readonly totalCents: number;
     };
+
+/**
+ * The debts behind the percentages of RSZ's service, as its published test scenarios combine them:
+ * the social part is 35 for RSZ, 15 for RSVZ and 50 for both. RSVZ stays out of the answer when RSZ
+ * and tax debts are both shown. Null for a combination those scenarios don't have: the office then
+ * ticks the debts itself.
+ */
+export function debtsShown({
+  social,
+  tax,
+}: Pick<RetainmentStatus, 'social' | 'tax'>): Readonly<Record<Regime, boolean>> | null {
+  const taxed = tax.situation === 'obligation';
+  if (social.situation !== 'obligation') return { rsz: false, tax: taxed, rsvz: false };
+  if (social.percentage === 35) return { rsz: true, tax: taxed, rsvz: false };
+  if (social.percentage === 15) return { rsz: false, tax: taxed, rsvz: true };
+  return social.percentage === 50 && !taxed ? { rsz: true, tax: false, rsvz: true } : null;
+}
 
 /** A percentage of an amount in whole cents, half a cent up. */
 const share = (cents: number, percent: number): number => Math.floor((cents * percent + 50) / 100);

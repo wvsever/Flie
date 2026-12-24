@@ -29,6 +29,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   CREW_MESSAGES,
+  PURCHASES,
   DIARY_NOTES,
   GROUND_WORKS,
   SNAG_LINK_LABEL,
@@ -46,6 +47,7 @@ import {
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
 import { freshLocalDatabase } from './local-d1.ts';
 import { checkPort } from './ports.ts';
+import { addDays, isoWeekday, isWorkday } from './demo-calendar.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -136,50 +138,17 @@ function instant(date: string, minutes: number): string {
   return new Date(guess - offsetMs(first)).toISOString();
 }
 
-function addDays(date: string, days: number): string {
-  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
-
-/** 1 for Monday to 7 for Sunday. */
-function isoWeekday(date: string): number {
-  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
-  return ((new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7) + 1;
-}
-
 const mondayOf = (date: string): string => addDays(date, 1 - isoWeekday(date));
 const hhmm = (minutes: number): string =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
-/** Belgian public holidays: fixed dates and the Easter-based ones. */
-function holidays(year: number): Set<string> {
-  // Anonymous Gregorian algorithm for Easter Sunday.
-  const a = year % 19;
-  const b = Math.floor(year / 100);
-  const c = year % 100;
-  const d = Math.floor(b / 4);
-  const e = b % 4;
-  const f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4);
-  const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  const easter = `${String(year)}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-  return new Set([
-    ...['01-01', '05-01', '07-21', '08-15', '11-01', '11-11', '12-25'].map(
-      (md) => `${String(year)}-${md}`,
-    ),
-    addDays(easter, 1),
-    addDays(easter, 39),
-    addDays(easter, 50),
-  ]);
+// Every date below counts from one Brussels day, and the server refuses a trip more than seven days
+// old. A build that starts just before midnight would end on the next day, so it waits for that day.
+const MIDNIGHT_MARGIN_MINUTES = 3;
+while (localParts(Date.now()).minutes >= 24 * 60 - MIDNIGHT_MARGIN_MINUTES) {
+  console.log('Waiting for midnight in Brussels, so that the whole build falls on one day.');
+  await new Promise((resolve) => setTimeout(resolve, 60_000 - (Date.now() % 60_000)));
 }
-const isWorkday = (date: string): boolean =>
-  isoWeekday(date) <= 5 && !holidays(Number(date.slice(0, 4))).has(date);
 
 const now = Date.now();
 const today = localParts(now).date;
@@ -338,6 +307,7 @@ const projectIds: Record<ProjectKey, string> = {
   flats: randomUUID(),
   school: randomUUID(),
   offices: randomUUID(),
+  townHall: randomUUID(),
   finished: randomUUID(),
 };
 const siteProject: Record<SiteKey, ProjectKey | null> = {
@@ -1368,17 +1338,27 @@ function planDay(key: PersonKey, date: string): PlannedDay {
 
 /**
  * The company's days off (BC12, ADR 0033), invented for the demo: a collective rest day on the
- * Friday after next week and a two-week building holiday five weeks ahead, both from one source.
+ * Friday after next week and a two-week building holiday five weeks ahead, both from one source,
+ * and a day three weeks ahead on which only the school site is closed.
  */
 const restDay = addDays(thisMonday, 18);
+const siteClosedDay = addDays(thisMonday, 23);
 const closure = { startsOn: addDays(thisMonday, 35), endsOn: addDays(thisMonday, 46) };
 
 async function companyCalendar(): Promise<number> {
-  const { origin, restDay: restName, closure: closureName } = text.calendar;
+  const { origin, restDay: restName, closure: closureName, siteClosed } = text.calendar;
   const { entries } = await api<{ entries: unknown[] }>('admin', 'POST', '/calendar/entries', {
     entries: [
       { id: randomUUID(), kind: 'rest-day', name: restName, startsOn: restDay, origin },
       { id: randomUUID(), kind: 'building-holiday', name: closureName, ...closure, origin },
+      {
+        id: randomUUID(),
+        kind: 'rest-day',
+        name: siteClosed,
+        startsOn: siteClosedDay,
+        origin,
+        worksiteId: siteIds.leuven,
+      },
     ],
   });
   return entries.length;
@@ -1416,6 +1396,215 @@ async function workingTimeArrangements(): Promise<void> {
     endsOn: null,
     reference: text.overtimeAgreementKept,
   });
+}
+
+/**
+ * The wage categories of two of the crew (BC35, ADR 0077): the Gent worker moved from II to II A
+ * last Wednesday, and the first worker is in III and leads a crew. The others have none recorded,
+ * so the payroll export shows what is missing.
+ */
+async function wageCategories(): Promise<void> {
+  const from = `${today.slice(0, 4)}-01-01`;
+  for (const value of [
+    { workerId: workerOf(SATURDAY_WORK.key), category: 'II', crewLeader: false, startsOn: from },
+    {
+      workerId: workerOf(SATURDAY_WORK.key),
+      category: 'II-A',
+      crewLeader: false,
+      startsOn: addDays(lastWeek, 2),
+    },
+    { workerId: workerOf('e1'), category: 'III', crewLeader: true, startsOn: from },
+  ])
+    await api('admin', 'POST', '/payroll/wage-categories', { ...value, id: randomUUID() });
+}
+
+/**
+ * The certificate checklist of the flats project (BC40, ADR 0079): two documents present, one that
+ * does not apply and a warranty; the rest shows as not recorded. Synthetic references only.
+ */
+async function projectCertificates(): Promise<void> {
+  const present = { state: 'present', issuer: 'Inspection body (demo)', issuedOn: lastWeek };
+  for (const line of [
+    { ...present, kind: 'electrical-inspection', reference: 'SYNTH-ELEC-01' },
+    { ...present, kind: 'airtightness', reference: 'SYNTH-AIR-01' },
+    { kind: 'demolition', state: 'not-applicable' },
+    { state: 'present', kind: 'warranty', label: 'Roof (demo)', reference: 'SYNTH-ROOF-10' },
+  ])
+    await api('admin', 'POST', `/projects/${projectIds.flats}/certificates`, {
+      id: randomUUID(),
+      ...line,
+    });
+}
+
+/**
+ * The town hall is a synthetic municipality's contract (BC25, ADR 0082): one claim is paid, and the
+ * second waits for the invoice the municipality's record asked for. It falls under subcategory D8
+ * (BC31, ADR 0083), for which the company's recorded class 2 is too low, and its chain has a third
+ * level. No site is linked, so nothing is planned there.
+ */
+async function publicContract(): Promise<void> {
+  const project = projectIds.townHall;
+  const party = async (body: Record<string, unknown>): Promise<string> =>
+    (
+      await api<{ party: { id: string } }>('admin', 'POST', `/projects/${project}/chain`, {
+        id: randomUUID(),
+        ...body,
+      })
+    ).party.id;
+  const authority = await party({ role: 'client', name: text.town });
+  let above = await party({
+    role: 'main-contractor',
+    parentId: authority,
+    name: text.company,
+    companyNumber: '0123456749',
+    ownCompany: true,
+  });
+  above = await party({
+    role: 'subcontractor',
+    parentId: above,
+    name: text.roofer,
+    companyNumber: '0876543270',
+  });
+  for (const name of [text.gutters, text.zinc])
+    above = await party({ role: 'subcontractor', parentId: above, name });
+  const own = (body: Record<string, unknown>): Promise<unknown> =>
+    api('admin', 'POST', '/company-recognitions', { id: randomUUID(), ...body });
+  // The company's prevention documents (BC37, ADR 0084): the yearly plan ends soon.
+  const year = Number(today.slice(0, 4));
+  for (const document of [
+    {
+      kind: 'global-plan',
+      reference: 'SYNTH-GPP',
+      startsOn: `${String(year - 2)}-01-01`,
+      endsOn: `${String(year + 2)}-12-31`,
+    },
+    {
+      kind: 'action-plan',
+      reference: 'SYNTH-JAP',
+      startsOn: addDays(today, -335),
+      endsOn: addDays(today, 30),
+    },
+    {
+      kind: 'external-service',
+      organisation: text.preventionService,
+      startsOn: `${String(year - 3)}-01-01`,
+    },
+  ])
+    await api('admin', 'POST', '/prevention-documents', { id: randomUUID(), ...document });
+  await own({
+    category: 'D8',
+    recognitionClass: 2,
+    registerNumber: 'SYNTH-0001',
+    provisional: false,
+    validUntil: null,
+  });
+  await own({
+    category: 'D',
+    recognitionClass: 4,
+    registerNumber: 'SYNTH-0001',
+    provisional: true,
+    validUntil: addDays(today, 100),
+  });
+  await api('admin', 'PUT', `/projects/${project}/public-contract`, {
+    version: 0,
+    authority: text.town,
+    reference: 'SYNTH-PUB-2026-01',
+    guaranteeBasisPoints: 500,
+    warrantyMonths: 12,
+    processingDays: 30,
+    category: 'D8',
+    estimatedValueCents: 38_000_000,
+    orderedOn: addDays(today, -120),
+    completedOn: null,
+    provisionalOn: null,
+    finalOn: null,
+  });
+  const received = { projectId: project, version: 0, suspendedDays: 0 };
+  const [paid, open] = [randomUUID(), randomUUID()];
+  await api('admin', 'PUT', `/public-claims/${paid}`, {
+    ...received,
+    label: '1',
+    amountCents: 3_250_000,
+    receivedOn: addDays(today, -60),
+    recordOn: addDays(today, -48),
+    invoiceOn: addDays(today, -45),
+    paidOn: addDays(today, -33),
+  });
+  await api('admin', 'PUT', `/public-claims/${open}`, {
+    ...received,
+    label: '2',
+    amountCents: 4_180_000,
+    receivedOn: addDays(today, -12),
+    recordOn: addDays(today, -2),
+    invoiceOn: null,
+    paidOn: null,
+  });
+  // The statements behind both claims (ADR 0094): the gutters pass the listed length in the second.
+  const item = (
+    description: string,
+    unit: string,
+    unitPriceCents: number,
+    listedThousandths: number,
+  ): Record<string, unknown> => ({
+    kind: 'item',
+    itemKey: randomUUID(),
+    description,
+    unit,
+    unitPriceCents,
+    listedThousandths,
+  });
+  const gutter = item(text.claimLines.gutter, 'metre', 25_000, 160_000);
+  const scaffold = item(text.claimLines.scaffold, 'lump-sum', 750_000, 1_000);
+  const roof = item(text.claimLines.roof, 'square-metre', 5_000, 900_000);
+  await api('admin', 'PUT', `/public-claims/${paid}/statement`, {
+    version: 1,
+    amountCents: 3_250_000,
+    lines: [
+      { ...gutter, quantityThousandths: 100_000 },
+      { ...scaffold, quantityThousandths: 1_000 },
+    ],
+  });
+  await api('admin', 'PUT', `/public-claims/${open}/statement`, {
+    version: 1,
+    amountCents: 4_180_000,
+    lines: [
+      { ...gutter, quantityThousandths: 72_000 },
+      { ...roof, quantityThousandths: 440_000 },
+      {
+        kind: 'order',
+        itemKey: null,
+        description: text.claimLines.order,
+        unit: 'lump-sum',
+        unitPriceCents: 180_000,
+        listedThousandths: null,
+        quantityThousandths: 1_000,
+      },
+    ],
+  });
+}
+
+/**
+ * Last week's travel of the same two (BC35, ADR 0077 amendment): the first drove the other in the
+ * van on Monday and Tuesday, and on Wednesday the Gent worker came by train and bus.
+ */
+async function travelDays(): Promise<void> {
+  const driver = workerOf('e1');
+  const rider = workerOf(SATURDAY_WORK.key);
+  for (const [workerId, day, role, kilometres] of [
+    [driver, 0, 'driver-staff', 74],
+    [rider, 0, 'passenger', 62.5],
+    [driver, 1, 'driver-staff', 74],
+    [rider, 1, 'passenger', 62.5],
+    [rider, 2, 'train', 58],
+    [rider, 2, 'own', 6.4],
+  ] as const)
+    await api('admin', 'POST', '/payroll/travel-days', {
+      id: randomUUID(),
+      workerId,
+      date: addDays(lastWeek, day),
+      role,
+      kilometres,
+    });
 }
 
 /**
@@ -1526,6 +1715,30 @@ async function crewEconomicUnemployment(): Promise<number> {
   return planned.reduce((sum, worker) => sum + worker.days, 0);
 }
 
+/**
+ * A letter to the social inspector for a Saturday two weeks ago at the Gent site (BC22, ADR 0044
+ * amendment of 23 December 2026), with an invented office. Next Saturday's shift is outside the
+ * work rules too and has no letter yet, so Weekend and public-holiday work shows it as due and
+ * fills in the address used here. Nothing is sent anywhere.
+ */
+async function weekendLetter(): Promise<boolean> {
+  const saturday = addDays(thisMonday, -9);
+  const letter = await api<{ days: readonly { date: string }[] }>(
+    'admin',
+    'POST',
+    '/working-time/weekend-notices',
+    {
+      id: randomUUID(),
+      worksiteId: siteIds.ghent,
+      notifiedOn: addDays(saturday, -2),
+      notifiedTo: text.weekendNotice.to,
+      ground: text.weekendNotice.ground,
+      days: [{ date: saturday, kind: 'saturday', startsAt: '07:00', endsAt: '15:00', crew: 2 }],
+    },
+  );
+  return letter.days.length === 1;
+}
+
 /** Next week's Saturday, planned outside the hours the work rules state (BC41). */
 const workRulesSaturday = addDays(thisMonday, 12);
 
@@ -1591,6 +1804,20 @@ async function newcomers(): Promise<string> {
     }
   }
   return agencyEngagement;
+}
+
+/**
+ * The first-aid card on every worker's phone (BC44, ADR 0065 amendment of 23 December 2026), with
+ * two crew members who give first aid and invented texts. Company choices switches it on; a new
+ * installation has it off.
+ */
+async function firstAidCard(): Promise<number> {
+  const card = await api<{ people: unknown[] }>('admin', 'PUT', '/first-aid-card', {
+    ...text.firstAid,
+    workerIds: [workerOf('e3'), workerOf('e4')],
+    version: 0,
+  });
+  return card.people.length;
 }
 
 /** The agency worker's workstation sheet: its number only, health surveillance unknown. */
@@ -1982,6 +2209,113 @@ async function expenseReceipts(): Promise<number> {
   return receipts;
 }
 
+/**
+ * Purchases (BC13, ADR 0086): ten boards asked and ordered at Mechelen of which eight arrived,
+ * a request there still to order, and pipes expected at Bruges for a worker to record. Without
+ * photos of delivery notes, since the public demo has no storage.
+ */
+async function purchases(): Promise<number> {
+  const words = PURCHASES[language];
+  let delivered = addDays(today, -1);
+  while (!isWorkday(delivered)) delivered = addDays(delivered, -1);
+  interface Line {
+    readonly item: string;
+    readonly quantityThousandths: number;
+    readonly unit: string;
+  }
+  const line = (item: string, quantity: number, unit: string): Line => ({
+    item,
+    quantityThousandths: quantity * 1000,
+    unit,
+  });
+  const ask = async (site: SiteKey, neededOn: string, lines: Line[]): Promise<string> => {
+    const id = randomUUID();
+    await api('sup1', 'POST', '/purchase-requests', {
+      id,
+      worksiteId: siteIds[site],
+      workOrderId: null,
+      neededOn,
+      note: words.needed,
+      lines,
+    });
+    return id;
+  };
+  const order = async (
+    requestId: string,
+    supplierName: string,
+    reference: string,
+    expectedOn: string,
+    lines: (Line & { readonly unitPriceCents: number })[],
+  ): Promise<string> => {
+    const id = randomUUID();
+    await api('admin', 'POST', '/purchase-orders', {
+      id,
+      requestId,
+      requestVersion: 1,
+      completesRequest: true,
+      supplierName,
+      supplierNumber: null,
+      reference,
+      orderedOn: addDays(delivered, -3),
+      expectedOn,
+      lines: lines.map((each, index) => ({ ...each, requestLine: index + 1 })),
+    });
+    return id;
+  };
+  const boards = line(words.boards, 10, 'piece');
+  const screws = line(words.screws, 2, 'piece');
+  const boardOrder = await order(
+    await ask('mechelen', today, [boards, screws]),
+    words.boardSupplier,
+    'BST-0117',
+    delivered,
+    [
+      { ...boards, unitPriceCents: 1_145 },
+      { ...screws, unitPriceCents: 890 },
+    ],
+  );
+  await api('sup1', 'POST', `/purchase-orders/${boardOrder}/deliveries`, {
+    id: randomUUID(),
+    deliveredOn: delivered,
+    noteNumber: 'LB-20418',
+    note: words.damaged,
+    lines: [
+      { orderLine: 1, quantityThousandths: 8_000 },
+      { orderLine: 2, quantityThousandths: 2_000 },
+    ],
+  });
+  // The supplier invoiced all ten boards: unapproved until the office says why (BC13).
+  const invoice = randomUUID();
+  await api('admin', 'POST', '/supplier-invoices', {
+    id: invoice,
+    kind: 'invoice',
+    companyNumber: '0102030439',
+    supplierName: words.boardSupplier,
+    number: 'SYNTH-BOUW-0117',
+    issuedOn: delivered,
+    netCents: 10 * 1_145 + 2 * 890,
+    vatCents: 2_778,
+  });
+  await api('admin', 'PUT', `/supplier-invoices/${invoice}/order`, {
+    orderId: boardOrder,
+    version: 0,
+    lines: [
+      { orderLine: 1, quantityThousandths: 10_000 },
+      { orderLine: 2, quantityThousandths: 2_000 },
+    ],
+  });
+  const pipe = line(words.pipe, 12, 'metre');
+  await order(
+    await ask('bruges', addDays(today, 2), [pipe]),
+    words.pipeSupplier,
+    'BST-0118',
+    addDays(today, 1),
+    [{ ...pipe, unitPriceCents: 735 }],
+  );
+  await ask('mechelen', addDays(today, 7), [line(words.insulation, 24, 'square-metre')]);
+  return 3;
+}
+
 /** The first workday on or after a date. */
 function workdayFrom(date: string): string {
   let day = date;
@@ -2078,6 +2412,7 @@ async function payrollMappings(): Promise<number> {
       'compensatory-rest': 'D-210',
       'family-event': 'D-220',
       training: 'D-300',
+      'weather-stop': 'D-400',
     },
   });
   return 2;
@@ -2145,6 +2480,7 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
     subcontractingLevels: 1,
     priorNotice: true,
   },
+  townHall: { contractValueExclVatEur: 400_000 },
   school: {
     contractValueExclVatEur: 42_000,
     contractRole: 'subcontractor',
@@ -2159,7 +2495,8 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
  * company's reference and contract (ADR 0030 amendment of 4 December 2026). The electrician's
  * contract records the art. 31 instructions clause (BC26, ADR 0047 amendment of 7 December
  * 2026), so a crew message in Mechelen or Gent shows no note, while one in Brugge, whose project
- * has no chain, does. Synthetic company numbers and references only; nothing is sent anywhere.
+ * has no chain, does. The roofer's Flemish statement and documents are recorded as received, the
+ * electrician's not yet (ADR 0031 amendment of 23 December 2026). Synthetic company numbers and references only; nothing is sent anywhere.
  */
 async function projectChain(): Promise<number> {
   const path = `/projects/${projectIds.flats}/chain`;
@@ -2188,6 +2525,11 @@ async function projectChain(): Promise<number> {
     declarationStatus: 'declared',
     declarationReference: 'SYNTH30B00001',
     declaredOn: weeks[0],
+    // Flanders: statement and documents received (ADR 0031 amendment of 23 December 2026).
+    startsOn: weeks[0],
+    statementReceivedOn: weeks[0],
+    evidenceAskedOn: weeks[0],
+    evidenceCompleteOn: weeks[1],
   });
   await add({
     role: 'subcontractor',
@@ -2230,8 +2572,13 @@ async function lendingChain(): Promise<number> {
  * hours and a lump sum, sent and accepted, so it is the project budget; then an amendment in
  * draft that adds a wall to tile with no cost estimate yet, so the margin shows unknown while the
  * accepted version stays as it was. Invented amounts; nothing is sent to anyone.
+ *
+ * Its contract checks (BC24, ADR 0087): an architect is required, so the invented ten-year
+ * insurance is named; signed at the customer's home and no substantial conversion, so the
+ * withdrawal text is printed; and whether the Breyne Act applies is left to the adviser.
  */
 async function quotation(): Promise<{
+  checks: number;
   revisions: number;
   budget: boolean;
   codes: { readonly standard: string; readonly renovation: string };
@@ -2323,7 +2670,26 @@ async function quotation(): Promise<{
     'GET',
     `/quotations/${id}`,
   );
+  await api('admin', 'PUT', '/liability-insurance', {
+    version: 0,
+    insurerName: text.quotation.insurer,
+    insurerNumber: '0123.456.749',
+    policyNumber: 'DEMO-10-0001',
+  });
+  const { version: checks } = await api<{ version: number }>(
+    'admin',
+    'PUT',
+    `/quotations/${id}/contract-checks`,
+    {
+      version: 0,
+      architectRequired: 'yes',
+      breyne: 'adviser',
+      offPremises: 'yes',
+      newOrConverted: 'no',
+    },
+  );
   return {
+    checks,
     revisions: detail.revisions.length,
     budget: detail.budgetRevisionId === first,
     codes: { standard, renovation },
@@ -2378,16 +2744,44 @@ async function companyChoices(): Promise<{
     // A worker's receipt form stays short: the office fills in supplier and invoice number.
     workerInvoiceFields: false,
     // The demo company lets its workers do everything the demo guide walks through on the
-    // phone: receipts, time off, snags, trips, material and the customer's signature. A new
-    // installation has all six off (decision of 6 December 2026).
+    // phone: receipts, time off, snags, trips, material, the customer's signature and deliveries.
+    // A new installation has all of them off (decision of 6 December 2026).
     workerExpenseReceipts: true,
     workerTimeOff: true,
     workerSnags: true,
     workerTrips: true,
     workerMaterials: true,
     workerSignature: true,
+    workerFirstAid: true,
+    workerDeliveries: true,
+    // And drivers read their vehicle's inspection certificate's last day (BC45).
+    workerVehiclePapers: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
+    // The site diary's cold and heat tick list (BC37); off in a new installation.
+    diaryTemperature: true,
+    // The yearly kilometres on the daily travel page (BC35); off in a new installation.
+    mobilityCount: true,
+    // Every regional rule Flie holds (BC39); all but the dust rules are off in a new installation.
+    regionalDewatering: true,
+    // On here so the demo shows it; off in a new installation (ADR 0111).
+    equipmentRegister: true,
+    // Also on here only (ADR 0112).
+    accidentLog: true,
+    weatherListActivity: 'yes',
+    // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
+    limosaSeen: true,
+    // The weather page also takes who was told not to come or could not start (BC6).
+    weatherAbsences: true,
+    regionalWalloonSoil: true,
+    regionalBrusselsSoil: true,
+    regionalFlemishSoil: true,
+    regionalFlemishCrusher: true,
+    regionalGasProof: true,
+    federalAsbestos: true,
+    federalElectricalCheck: true,
+    regionalBrusselsWaste: true,
+    regionalEnergyPapers: true,
     version: 0,
   });
 }
@@ -2459,6 +2853,65 @@ async function withholdingChecks(): Promise<{
 }
 
 /**
+ * Invoices received from suppliers (BC38, ADR 0080): the roofer's, linked to the project whose
+ * chain holds it, and the facade company's invoice and credit note, still without a project.
+ * Invented numbers and amounts; the VAT is under reverse charge.
+ */
+async function supplierInvoices(): Promise<{ recorded: number; linked: number }> {
+  const daysAgo = (days: number): string =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+      new Date(now - days * 86_400_000),
+    );
+  const { counterparties } = await api<{
+    counterparties: { companyNumber: string; name: string; projectIds: string[] }[];
+  }>('admin', 'GET', '/withholding-checks');
+  const roofer = counterparties.find((company) => company.companyNumber === '0876543270');
+  const facades = { companyNumber: '0203040596', supplierName: text.withholdingFacades };
+  const documents = [
+    {
+      kind: 'invoice',
+      companyNumber: '0876543270',
+      supplierName: roofer?.name ?? 'Roofing (demo)',
+      number: 'SYNTH-DAK-0002',
+      issuedOn: daysAgo(14),
+      dueOn: daysAgo(-16),
+      netCents: 482_000,
+      projectId: roofer?.projectIds[0] ?? null,
+    },
+    {
+      kind: 'invoice',
+      ...facades,
+      number: 'SYNTH-GEVEL-0001',
+      issuedOn: daysAgo(35),
+      dueOn: daysAgo(5),
+      netCents: 393_000,
+    },
+    {
+      kind: 'credit-note',
+      ...facades,
+      number: 'SYNTH-GEVEL-C001',
+      issuedOn: daysAgo(9),
+      netCents: 25_000,
+    },
+  ];
+  for (const document of documents)
+    await api('admin', 'POST', '/supplier-invoices', {
+      id: randomUUID(),
+      vatCents: 0,
+      ...document,
+    });
+  const { invoices } = await api<{ invoices: { projectId: string | null }[] }>(
+    'admin',
+    'GET',
+    '/supplier-invoices',
+  );
+  return {
+    recorded: invoices.length,
+    linked: invoices.filter((invoice) => invoice.projectId !== null).length,
+  };
+}
+
+/**
  * Payments recorded by hand (BC3, ADR 0053 amendment): to the roofer today, resting on this
  * morning's check, and eleven days ago with a typing mistake corrected, when the service had given
  * no answer; to the facade company twenty days ago, after a check that reported an obligation.
@@ -2494,6 +2947,8 @@ async function counterpartyPayments(): Promise<{ payments: number; corrected: nu
     paidOn: daysAgo(20),
     amountCents: 196_500,
     invoiceReference: 'SYNTH-GEVEL-0001',
+    // 35% and 15% of an invented €3,930 without VAT (BC34); the VAT is under reverse charge.
+    withheld: { rszCents: 137_550, taxCents: 58_950, rsvzCents: 0 },
   });
   const { companies } = await api<{ companies: { payments: number }[] }>(
     'admin',
@@ -2788,7 +3243,7 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
  * two tax codes, two progress claims on the contract value with approved hours and a skip,
  * the second claim corrected by a credit note, a third claim left as a draft, and a draft that
  * bills two lines of the accepted quotation: part of the tiler's hours, and more tiles than were
- * quoted, which shows the advice. Numbers are given once and in order; nothing is sent anywhere.
+ * quoted, which shows the advice, with a premium sheet that lacks one fact. Numbers are given once and in order; nothing is sent anywhere.
  * Returns the numbers given.
  */
 async function invoices(codes: {
@@ -2798,6 +3253,7 @@ async function invoices(codes: {
   readonly issued: string[];
   readonly drafts: number;
   readonly quoted: readonly { quantityThousandths: number; billedThousandths: number }[];
+  readonly premium: number;
 }> {
   const wording = INVOICE_TEXT[language];
   await api('admin', 'PUT', '/invoice-settings', {
@@ -2935,7 +3391,43 @@ async function invoices(codes: {
       quantityThousandths: each.description === text.quotation.tiler ? 25_000 : 20_000,
       taxCodeId: each.taxCodeId,
     });
-  return { issued, drafts: 2, quoted: await quotedLines() };
+  // A renovation premium sheet on that draft (BC17, ADR 0088): the wall was insulated on the
+  // outside, and the Rd value the region asks is still missing.
+  const wall = await line(fourth, {
+    kind: 'other',
+    description: wording.wallInsulation,
+    quantityThousandths: 60_000,
+    unit: 'square-metre',
+    unitPriceCents: 9_500,
+    taxCodeId: reduced,
+  });
+  const { version: premium } = await api<{ version: number }>(
+    'admin',
+    'PUT',
+    `/invoices/${fourth.id}/premium-sheet`,
+    {
+      version: 0,
+      worksiteId: siteIds.bruges,
+      applied: 'from-march-2026',
+      applicantNamed: 'yes',
+      worksDoneOn: addDays(today, -6),
+      lines: {
+        [wall]: {
+          kind: 'wall-outside',
+          values: {
+            material: 'mineral',
+            brand: wording.insulationBrand,
+            type: 'WF-14',
+            area: '60',
+            thickness: '14',
+            materialCost: '2400',
+            placementCost: '3300',
+          },
+        },
+      },
+    },
+  );
+  return { issued, drafts: 2, quoted: await quotedLines(), premium };
 }
 
 /**
@@ -3116,6 +3608,9 @@ async function sitePermits(): Promise<{ recorded: number; container: string }> {
       validFrom: addDays(thisMonday, -7),
       validUntil: addDays(thisMonday, 20),
       conditions: signallingConditions,
+      // Entered in GIPOD five weeks before the works (ADR 0036 amendment of 23 December 2026).
+      gipodReference: 'SYNTH-GIPOD-0001',
+      gipodEnteredOn: addDays(thisMonday, -42),
     },
     // A planning permit recorded as another kind, with the office's follow-up dates (ADR 0036
     // amendment of 5 December 2026); its crew reads it on Today with the note on keeping one.
@@ -3198,6 +3693,7 @@ async function siteCoordination(): Promise<string[]> {
         surface: 'under-500',
         annexV: false,
         riskActivities: ['burial-sinking-falling'],
+        riskActivityDays: { 'burial-sinking-falling': 4 },
         workingDays: 8,
         peakWorkers: 4,
         contractors: 2,
@@ -3246,6 +3742,129 @@ async function siteCoordination(): Promise<string[]> {
     states.push(`${site}:${String(saved.version)}`);
   }
   return states;
+}
+
+/**
+ * Risk assessments and toolbox talks as references (BC37, ADR 0089): Bruges has an assessment for
+ * its roof work, Mechelen one whose own review day has come and a talk its supervisor held this
+ * Monday or, on a Monday, today. Invented references; no copy, no names.
+ */
+async function safetyRecords(): Promise<number> {
+  const lines: [PersonKey, SiteKey, Record<string, unknown>][] = [
+    [
+      'admin',
+      'bruges',
+      {
+        kind: 'risk-assessment',
+        subject: text.safetyRecords.roof,
+        reference: 'SYNTH-RA-0001',
+        doneOn: addDays(today, -7),
+        reviewOn: addDays(today, 90),
+      },
+    ],
+    [
+      'admin',
+      'mechelen',
+      {
+        kind: 'risk-assessment',
+        subject: text.safetyRecords.stairs,
+        reference: 'SYNTH-RA-0002',
+        doneOn: addDays(today, -120),
+        reviewOn: addDays(today, -2),
+      },
+    ],
+    [
+      supervisorOf.mechelen ?? 'admin',
+      'mechelen',
+      { kind: 'toolbox-talk', subject: text.safetyRecords.ladders, doneOn: thisMonday },
+    ],
+  ];
+  for (const [as, site, line] of lines)
+    await api(as, 'POST', `/worksites/${siteIds[site]}/safety-records`, {
+      id: randomUUID(),
+      ...line,
+    });
+  const kept = await api<{ records: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.mechelen}/safety-records`,
+  );
+  return kept.records.length;
+}
+
+/**
+ * The log of accidents and first aid (BC37, ADR 0112): one the office still has to declare and one
+ * with first aid only. Invented people and events; no injury is recorded.
+ */
+async function accidentLog(): Promise<number> {
+  const common = {
+    worksiteId: siteIds.mechelen,
+    place: text.accidents.place,
+    commuting: false,
+    police: 'no',
+    thirdParty: 'no',
+  };
+  const lines = [
+    {
+      ...common,
+      workerId: workerOf('e6'),
+      happenedOn: addDays(today, -3),
+      toldOn: addDays(today, -3),
+      happenedAt: '10:20',
+      ...text.accidents.ladder,
+      protection: ['helmet', 'shoes'],
+      witnesses: 'yes',
+      handling: 'declare',
+    },
+    {
+      ...common,
+      workerId: workerOf('e7'),
+      happenedOn: addDays(today, -16),
+      toldOn: addDays(today, -16),
+      happenedAt: '14:05',
+      ...text.accidents.pallet,
+      protection: ['gloves', 'shoes'],
+      witnesses: 'no',
+      handling: 'first-aid',
+    },
+  ];
+  for (const line of lines) await api('admin', 'POST', '/accidents', { id: randomUUID(), ...line });
+  return (await api<{ accidents: unknown[] }>('admin', 'GET', '/accidents')).accidents.length;
+}
+
+/**
+ * The register of equipment inspections (BC37, ADR 0111): Mechelen's hoist, inspected with remarks
+ * and due again later, and a forklift whose report named a day that has passed. All invented.
+ */
+async function equipmentRegister(): Promise<number> {
+  const lines = [
+    {
+      kind: 'lifting',
+      equipment: text.equipment.hoist,
+      identifier: 'SYNTH-HOIST-1',
+      worksiteId: siteIds.mechelen,
+      inspectedOn: addDays(today, -20),
+      result: 'remarks',
+      reference: 'SYNTH-EI-0001',
+      nextOn: addDays(today, 70),
+    },
+    {
+      kind: 'lifting',
+      equipment: text.equipment.forklift,
+      inspectedOn: addDays(today, -95),
+      result: 'clear',
+      reference: 'SYNTH-EI-0002',
+      nextOn: addDays(today, -4),
+    },
+  ];
+  for (const line of lines)
+    await api('admin', 'POST', '/equipment-inspections', {
+      id: randomUUID(),
+      inspectedBy: text.equipment.inspector,
+      ...line,
+    });
+  return (await api<{ inspections: unknown[] }>('admin', 'GET', '/equipment-inspections'))
+    .inspections.length;
 }
 
 /**
@@ -3488,9 +4107,47 @@ async function siteDiary(): Promise<number> {
       version: 0,
       weather: entry.weather,
       note: entry.note,
+      // The frost day's tick list (BC37), as the foreman left it.
+      ...(entry.weather === 'frost'
+        ? { dayMark: 'cold', measures: ['heating', 'heating-on', 'warm-drinks'] }
+        : {}),
     });
   }
   return days.length;
+}
+
+/**
+ * A weather stop (BC6, ADR 0091) on the last working day before today at the Mechelen flats: the
+ * supervisor stopped the crew for rain at 10:00, kept them under shelter and let them resume at
+ * 10:45. Everyone stayed, so the time counts as worked and no hours are lost.
+ */
+async function weatherStop(): Promise<{ workers: number; resumed: boolean }> {
+  let date = addDays(today, -1);
+  while (!isWorkday(date)) date = addDays(date, -1);
+  const stop = await api<{ id: string; workers: readonly unknown[] }>(
+    'sup1',
+    'POST',
+    `/worksites/${siteIds.mechelen}/weather-stops`,
+    {
+      id: randomUUID(),
+      date,
+      weather: 'rain',
+      stoppedAt: instant(date, 10 * 60),
+      keptAvailable: true,
+    },
+  );
+  const resumed = await api<{ resumedAt: string | null }>(
+    'sup1',
+    'POST',
+    `/weather-stops/${stop.id}/actions`,
+    {
+      mutationId: randomUUID(),
+      action: 'resume',
+      version: 1,
+      resumedAt: instant(date, 10 * 60 + 45),
+    },
+  );
+  return { workers: stop.workers.length, resumed: resumed.resumedAt !== null };
 }
 
 /**
@@ -3617,7 +4274,7 @@ async function groundWorks(): Promise<{ findings: number; told: number }> {
  * site's supervisor recorded a gas pipe not on the plans: the office and the supervisor see the
  * 24-hour note on it; the worker's screens show nothing new. Invented reference, no photos.
  */
-async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> {
+async function groundWorksNotes(): Promise<{ klip: boolean; pipeline: boolean; walloon: boolean }> {
   const content = GROUND_WORKS[language];
   interface Order {
     readonly id: string;
@@ -3635,6 +4292,25 @@ async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> 
     klipReference: 'DEMO-KLIP-0002',
     requestedOn: addDays(today, -3),
     plansReceivedOn: null,
+  });
+  // Near a transport pipeline (ADR 0090): the operators answered, the start is not confirmed yet.
+  const pipeline = (
+    await api<{ workOrder: Order }>('admin', 'POST', `/worksites/${siteIds.ghent}/work-orders`, {
+      id: randomUUID(),
+      title: content.pipelineTitle,
+      plannedOn: addDays(today, 1),
+    })
+  ).workOrder;
+  await api('admin', 'PUT', `/work-orders/${pipeline.id}/ground-works`, {
+    version: 0,
+    flagged: true,
+    klipReference: 'DEMO-KLIP-0003',
+    requestedOn: addDays(today, -28),
+    plansReceivedOn: addDays(today, -21),
+    nearPipeline: true,
+    operatorsNotifiedOn: addDays(today, -21),
+    operatorsAnsweredOn: addDays(today, -7),
+    nearGas: true,
   });
   const walloon = (
     await api<{ workOrder: Order }>('admin', 'POST', `/worksites/${siteIds.namur}/work-orders`, {
@@ -3659,6 +4335,7 @@ async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> 
   });
   const check = await api<{
     groundWorks: { workOrderId: string; region: string | null; plansReceived: boolean }[];
+    pipelineWorks: { workOrderId: string; answered: boolean; startConfirmed: boolean }[];
   }>('admin', 'GET', `/ready-check?date=${addDays(today, 1)}`);
   const page = await api<{ workOrder: { region?: string | null }; findings: unknown[] }>(
     'sup2',
@@ -3669,6 +4346,9 @@ async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> 
     klip: check.groundWorks.some(
       (entry) =>
         entry.workOrderId === klip.id && entry.region === 'flanders' && !entry.plansReceived,
+    ),
+    pipeline: check.pipelineWorks.some(
+      (entry) => entry.workOrderId === pipeline.id && entry.answered && !entry.startConfirmed,
     ),
     walloon: page.workOrder.region === 'wallonia' && page.findings.length === 1,
   };
@@ -3769,6 +4449,14 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
 ]);
 const DATE_COLUMNS = new Set([
+  'ordered_on',
+  'completed_on',
+  'provisional_on',
+  'final_on',
+  'received_on',
+  'record_on',
+  'invoice_on',
+  'paid_on',
   'starts_on',
   'ends_on',
   'week_start',
@@ -3777,8 +4465,15 @@ const DATE_COLUMNS = new Set([
   'absence_date',
   'from_date',
   'trip_date',
+  // Daily travel (BC35).
+  'travel_date',
   // Expense receipts (BC14): the day of the expense.
   'spent_on',
+  // Purchases (BC13): when material is needed, ordered, expected and delivered.
+  'needed_on',
+  'ordered_on',
+  'expected_on',
+  'delivered_on',
   'paid_on',
   'first_date',
   'last_date',
@@ -3791,6 +4486,11 @@ const DATE_COLUMNS = new Set([
   'declared_on',
   // The day a contract's art. 31 instructions clause was signed (BC26).
   'instructions_clause_on',
+  'statement_received_on',
+  'limosa_seen_on',
+  'evidence_asked_on',
+  'evidence_complete_on',
+  'evidence_reported_on',
   // Crew messages (BC20).
   'message_date',
   // A new worker's welcome and an agency worker's workstation sheet (BC44).
@@ -3798,6 +4498,18 @@ const DATE_COLUMNS = new Set([
   'sheet_date',
   // Site diary entries (BC7).
   'diary_date',
+  // Equipment inspections (BC37).
+  'inspected_on',
+  'next_on',
+  // The accident and first-aid log (BC37).
+  'happened_on',
+  'told_on',
+  'worsened_on',
+  'declared_on',
+  'stop_date',
+  // Letters on weekend work (BC22): the day of work and the day of the letter.
+  'work_date',
+  'notified_on',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -3820,15 +4532,26 @@ const DATE_COLUMNS = new Set([
   'notice_posted_on',
   'start_letter_sent_on',
   'must_start_by',
+  'gipod_requested_on',
+  'gipod_entered_on',
   // Prior notice and coordination per site (BC23, ADR 0046).
   'notice_sent_on',
   'coordinator_appointed_on',
+  // Risk assessments and toolbox talks (BC37, ADR 0089).
+  'done_on',
+  'review_on',
   // Ground works and utility plans (BC27, ADR 0066): the office's request and receipt days.
   'requested_on',
   'plans_received_on',
+  'operators_notified_on',
+  'operators_answered_on',
+  'start_confirmed_on',
+  'findings_signed_on',
   // Invoices (B3): the issue and due dates. The number keeps the year it was given in.
   'issued_on',
   'due_on',
+  // When the works on a renovation premium sheet were done (BC17, ADR 0088).
+  'works_done_on',
   // Economic unemployment notices (BC42 Part B, ADR 0064): the period, the notice day and the
   // RVA number's date as the office states them.
   'first_day',
@@ -3839,6 +4562,7 @@ const DATE_COLUMNS = new Set([
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
   'schedule_revisions.shifts': 'plan',
+  'schedule_revision_parts.shifts': 'plan',
   'audit_events.metadata': 'audit',
   // A week's audit events name it as `<workerId>/<week start>`; retention matches on it.
   'audit_events.resource_id': 'week-suffix',
@@ -3847,12 +4571,15 @@ const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
 };
 /** `_at` columns that hold a local clock time (HH:MM), which never moves. */
 const CLOCK_TIMES = new Set([
+  'weekend_work_notices.starts_at',
+  'weekend_work_notices.ends_at',
   'shifts.starts_at',
   'shifts.ends_at',
   'absences.starts_at',
   'absences.ends_at',
   'absence_request_days.starts_at',
   'absence_request_days.ends_at',
+  'accident_log.happened_at',
 ]);
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const STATEMENT_BYTES = 90_000; // D1 allows 100 KB per statement.
@@ -3905,6 +4632,11 @@ async function writeSnapshot(file: string): Promise<string> {
     if (table === 'expense_receipts' && records.some((r) => r['object_key'] !== null)) {
       throw new Error(
         'A demo snapshot must not contain receipt photos: the public demo has no storage.',
+      );
+    }
+    if (table === 'purchase_deliveries' && records.some((r) => r['object_key'] !== null)) {
+      throw new Error(
+        'A demo snapshot must not contain photos of delivery notes: the public demo has no storage.',
       );
     }
     if (table === 'customer_invitations' && records.some((r) => r['state'] === 'pending')) {
@@ -4029,6 +4761,8 @@ async function main(): Promise<void> {
     const sheetHealth = await workstationSheet(agencyEngagement);
     await catchUpRest();
     await workingTimeArrangements();
+    await wageCategories();
+    await travelDays();
     await jointCommittee();
     const economicDays = await economicUnemployment();
     const crewDays = await crewEconomicUnemployment();
@@ -4037,17 +4771,22 @@ async function main(): Promise<void> {
     const zones = await lowEmissionZone();
     const papers = await vehiclePapers();
     const receipts = await expenseReceipts();
+    const purchased = await purchases();
     const requests = await timeOffRequests();
     const mappings = await payrollMappings();
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    await projectCertificates();
+    await publicContract();
     const lending = await lendingChain();
     const lent = await lendingNote();
     const quoted = await quotation();
     const withholding = await withholdingChecks();
     const paid = await counterpartyPayments();
+    const received = await supplierInvoices();
     const choices = await companyChoices();
+    const firstAiders = await firstAidCard();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
       'admin',
@@ -4066,6 +4805,9 @@ async function main(): Promise<void> {
     const reminded = await permitReminders(container, papers.van1);
     const coordinated = await siteCoordination();
     const coordinationGapShown = await coordinationGap();
+    const mechelenSafety = await safetyRecords();
+    const inspected = await equipmentRegister();
+    const accidents = await accidentLog();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -4074,6 +4816,8 @@ async function main(): Promise<void> {
     const groundNotes = await groundWorksNotes();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
+    const stopped = await weatherStop();
+    const letterRecorded = await weekendLetter();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -4104,6 +4848,11 @@ async function main(): Promise<void> {
         }[];
       }>('admin', 'GET', `/expense-receipts?from=${addDays(today, -30)}&to=${today}`)
     ).receipts;
+    const purchaseList = await api<{
+      requests: { state: string }[];
+      orders: { deliveries: { lines: { quantityThousandths: number }[] }[] }[];
+      invoices: { state: string }[];
+    }>('admin', 'GET', `/purchases?from=${addDays(today, -30)}&to=${today}`);
     const houseVisits = (
       await api<{
         visits: {
@@ -4307,6 +5056,10 @@ async function main(): Promise<void> {
         workRulesNote,
       ],
       [
+        'weekend work: a letter to the inspector recorded, next Saturday still without one',
+        letterRecorded && workRulesNote,
+      ],
+      [
         'joint committee: 124 for manual workers this year, nothing for other staff; the crew manual, a site manager other staff',
         committeeRecorded,
       ],
@@ -4336,6 +5089,7 @@ async function main(): Promise<void> {
           billed.quoted.filter((each) => each.billedThousandths > each.quantityThousandths)
             .length === 1,
       ],
+      ['a renovation premium sheet on that draft', billed.premium === 1],
       ['a project chain with a declaration recorded', chained === 4],
       [
         "the art. 31 note: Brugge's roofers without a clause, Mechelen's electrician with one",
@@ -4347,9 +5101,14 @@ async function main(): Promise<void> {
         'two newcomers to welcome, an agency one with a sheet number and health surveillance unknown',
         agencyEngagement !== '' && sheetHealth === 'unknown',
       ],
+      ['a first-aid card on the phone with two people who give first aid', firstAiders === 2],
       [
         'a quotation for the house: version 1 accepted as the budget, version 2 in draft',
         quoted.revisions === 2 && quoted.budget,
+      ],
+      [
+        "that quotation's contract checks, with the company's ten-year insurance",
+        quoted.checks === 1,
       ],
       [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
@@ -4372,7 +5131,10 @@ async function main(): Promise<void> {
           safe.temporaryMobile === 'yes' &&
           safe.profiles === 2,
       ],
-      ['a rest day and a building holiday in the company calendar', daysOff === 2],
+      [
+        'a rest day and a building holiday in the company calendar, and a day off of one site',
+        daysOff === 3,
+      ],
       [
         'a holiday over the rest day, kept as a holiday line with the day named for a worker not marked PC 124',
         restDayHoliday,
@@ -4401,6 +5163,9 @@ async function main(): Promise<void> {
         "the ready-to-start check reads Leuven's coordination facts for its coordinator gap",
         coordinationGapShown,
       ],
+      ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
+      ['two equipment inspections, one past the day its report names', inspected === 2],
+      ['an accident to declare and one with first aid only', accidents === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.
@@ -4426,10 +5191,14 @@ async function main(): Promise<void> {
       ],
       [
         'ground works at the Gent flats tomorrow with no plans received, and a Walloon finding (ADR 0069)',
-        groundNotes.klip && groundNotes.walloon,
+        groundNotes.klip && groundNotes.pipeline && groundNotes.walloon,
       ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],
+      [
+        'a weather stop at the Mechelen flats with its crew, resumed the same morning',
+        stopped.workers > 0 && stopped.resumed,
+      ],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,
@@ -4446,6 +5215,10 @@ async function main(): Promise<void> {
       [
         'three payments to counterparties recorded by hand, one corrected',
         paid.payments === 3 && paid.corrected === 1,
+      ],
+      [
+        'four documents received from suppliers, one linked to a project',
+        received.recorded === 4 && received.linked === 1,
       ],
       [
         'a company choice away from its default: evidence asked on every withholding check',
@@ -4491,6 +5264,14 @@ async function main(): Promise<void> {
           receiptStates.some((r) => r.state === 'rejected' && r.decisionReason !== null) &&
           receiptStates.some((r) => r.state === 'submitted') &&
           receiptStates.some((r) => r.state === 'submitted' && r.rejections.length === 1),
+      ],
+      [
+        'purchases: ten boards ordered and invoiced, eight delivered, pipes expected, and a request to order',
+        purchased === 3 &&
+          purchaseList.invoices.filter((invoice) => invoice.state === 'open').length === 1 &&
+          purchaseList.requests.filter((r) => r.state === 'open').length === 1 &&
+          purchaseList.orders.length === 2 &&
+          purchaseList.orders.some((o) => o.deliveries[0]?.lines[0]?.quantityThousandths === 8_000),
       ],
       [
         'customer visits: done, planned, and moved with a note and an open flag',

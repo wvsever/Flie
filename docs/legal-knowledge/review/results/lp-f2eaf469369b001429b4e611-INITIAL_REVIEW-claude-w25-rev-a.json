@@ -1,0 +1,494 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f2eaf469369b001429b4e611",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+  "startedAt": "2026-12-23T19:56:24Z",
+  "completedAt": "2026-12-23T20:00:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    }
+  ],
+  "assigned": [
+    "lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7",
+    "lk-53ac5bda-c125-4904-aa32-7f38eac2e830",
+    "lk-795e0b5b-5484-4db8-9478-0dfd59ddb284",
+    "lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391",
+    "lk-97f0e961-a06a-4460-ac0a-540746bf9270",
+    "lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0",
+    "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+    "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1dfe4d18-8eed-411b-9edc-86d4393d72e7",
+      "inputSha256": "4be94eaf2920353ad25994ea4aeb8e5a078a0c3cc1527429642cc5bb19be793d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 112 of the decree (version from 3 November 2020) makes the lapse regime of arts. 99 and 101 apply mutatis mutandis (van overeenkomstige toepassing) to the meldingsakte; the record does not mention this extension of scope.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that art. 112 applies the lapse regime of arts. 99 and 101 mutatis mutandis to a meldingsakte, and that how the per-phase rule works for a meldingsakte was not researched.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68dc43fc54eb7879ec94127b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6013a581d810fb30d3308212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54f200c67e67ee3c1a645cad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c": "d15ed66d63c9bf7ea6e93cdf5323278487a9d8334ef2aec0812860506b1414b1"
+      },
+      "unreadSources": [
+        "Official Belgian Gazette text of the decree of 25 April 2014 and of the amending act that produced the art. 99/101 versions from 20 August 2026 (and any transitional provision in it): not archived; the archived Codex Vlaanderen consolidation was read instead.",
+        "Any amendment of art. 99 after the archived Codex copy was taken: not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "4be94eaf2920353ad25994ea4aeb8e5a078a0c3cc1527429642cc5bb19be793d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may itself be the applicant or holder of a Flemish environmental permit for building works, or act for one, so this procedural rule can reach it directly.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 99, § 1, last subparagraph of Codex version 1548810 exactly; per-phase counting covers the two-, three- and five-year periods; art. 101 suspension and § 3 partial lapse read as context and correctly left to other records. No other ACTIVE record states the rule (art. 102, § 3 is the separate subdivision-permit counterpart)."
+    },
+    {
+      "propositionId": "lk-53ac5bda-c125-4904-aa32-7f38eac2e830",
+      "inputSha256": "03f9e793d1922774bd5603b3d6ff4e313353636d02e68782496896da0e38dd54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Beveiligde zending' is defined in art. 2, 2° of the decree (version from 3 November 2026) as a registered letter, delivery against receipt, or another mode allowed by the Flemish Government that fixes the notification date with certainty; 'secured mail' alone may be read as postal only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Gloss beveiligde zending with the art. 2, 2° definition (registered letter, delivery against receipt or another Government-approved mode).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 112 of the decree applies the lapse regime of arts. 99 and 101 mutatis mutandis to the meldingsakte; not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation naming art. 112 and stating that its effect on the extension procedure was not researched.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68dc43fc54eb7879ec94127b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6013a581d810fb30d3308212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54f200c67e67ee3c1a645cad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c": "d15ed66d63c9bf7ea6e93cdf5323278487a9d8334ef2aec0812860506b1414b1"
+      },
+      "unreadSources": [
+        "Official Belgian Gazette text of the decree of 25 April 2014 and of the amending act that produced the art. 99/101 versions from 20 August 2026 (and any transitional provision in it): not archived; the archived Codex Vlaanderen consolidation was read instead.",
+        "Any amendment of art. 99 after the archived Codex copy was taken: not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "03f9e793d1922774bd5603b3d6ff4e313353636d02e68782496896da0e38dd54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may itself be the applicant or holder of a Flemish environmental permit for building works, or act for one, so this procedural rule can reach it directly.",
+        "blind": true
+      },
+      "notes": "All five quotations match Codex version 1548810 of art. 99, § 1; the extension covers only 1°, and an approved extension extends 3° to 6° but not 2°, as stated. Actor, refusal grounds, deadline on pain of lapse and deemed approval are correct. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-795e0b5b-5484-4db8-9478-0dfd59ddb284",
+      "inputSha256": "74bf77fb488586de5b3aef3d10754fd199b880518bd13c25149d6eca80227514",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-146cd93670e5c1a5c4daf5fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b64babaffd37c626a46f80d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9425d1098d7867277dd750f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1456ab2f9d0acc6f1f116d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34daacbefac5f66ac4e0bfd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-695c7afd66b9b0dd91580af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49140de76a0eb576114d7cfe",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-48584a7e0ef0212b76b23898",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-54739770439e37284b25866f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe5fa88679354ee7ccc497d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-811dad4af07d3bea43a88ce4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426": "92de6c86f8a04e2292205f4186c50a82058d44e1dfc68efa91ebd100e91beb86"
+      },
+      "unreadSources": [
+        "Any amendment of the Government decree of 27 November 2015 after the archived Codex copy was taken: not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "74bf77fb488586de5b3aef3d10754fd199b880518bd13c25149d6eca80227514",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may itself be the applicant or holder of a Flemish environmental permit for building works, or act for one, so this procedural rule can reach it directly.",
+        "blind": true
+      },
+      "notes": "Quotations match arts. 55 (1283671), 56 (1283672) and 59 (1406287); no future version of art. 59 in the archive. The art. 55 definition and art. 56, second paragraph, are cross-referenced qualifications already held by lk-3f9e418e (DEPENDS_ON present), not a duplicate of the art. 59 rule. The 'artikel 20' reference is handled correctly as unresolved (art. 20, § 2 contains the same self-reference for the inquiry poster)."
+    },
+    {
+      "propositionId": "lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391",
+      "inputSha256": "09630d316a1b37dc77cc827c53db1d4fd8c757529f9dfc8cf590a5b4ae4bb0c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2e252d849a63cdda8b62a281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-695c7afd66b9b0dd91580af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ee4640136bf77d0fc0b5724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b64babaffd37c626a46f80d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Government decree of 27 November 2015 after the archived Codex copy was taken: not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "09630d316a1b37dc77cc827c53db1d4fd8c757529f9dfc8cf590a5b4ae4bb0c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may itself be the applicant or holder of a Flemish environmental permit for building works, or act for one, so this procedural rule can reach it directly.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 58 (single version 1283674). Actor, trigger (dispute and request) and absence of a period are correctly stated; no duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-97f0e961-a06a-4460-ac0a-540746bf9270",
+      "inputSha256": "a1061d63588ba34518d6aca4e4b0303312e5dc6dc16ff4047c61d66791f25667",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319ec940cf677ae41494fea4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-75a23442e2d54ae00cf79261",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea88ce358a89afbddf8f88a2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Implementing rules of the Flemish Government under art. 14/1, fifth and sixth paragraphs (outage rules), and the language legislation referred to in the third paragraph: not read.",
+        "Any amendment of art. 14/1 after the archived Codex copy was taken, and the entry-into-force date of the future version 1513320 (placeholder 3000-01-01): not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "a1061d63588ba34518d6aca4e4b0303312e5dc6dc16ff4047c61d66791f25667",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may itself be the applicant or holder of a Flemish environmental permit for building works, or act for one, so this procedural rule can reach it directly.",
+        "blind": true
+      },
+      "notes": "Quotations match art. 14/1, second, third, fifth and sixth paragraphs of Codex version 1479317 and art. 153/1 (1406315); paragraph numbering verified (first: digital procedures; fourth: request for digital copies; seventh: definition). Future version 1513320 (3000-01-01) correctly flagged as not covered. Art. 153/1 stated only as a cross-reference to lk-5af706ec, not duplicated."
+    },
+    {
+      "propositionId": "lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0",
+      "inputSha256": "802a769050fa6943e581b0966f150b2e68b8cf868a6172d8e32c1480f0ba38d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319ec940cf677ae41494fea4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-75a23442e2d54ae00cf79261",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Implementing rules of the Flemish Government under art. 14/1, fifth and sixth paragraphs (outage rules), and the language legislation referred to in the third paragraph: not read.",
+        "Any amendment of art. 14/1 after the archived Codex copy was taken, and the entry-into-force date of the future version 1513320 (placeholder 3000-01-01): not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "802a769050fa6943e581b0966f150b2e68b8cf868a6172d8e32c1480f0ba38d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may itself be the applicant or holder of a Flemish environmental permit for building works, or act for one, so this procedural rule can reach it directly.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 14/1, fourth paragraph of Codex version 1479317; actors including the appellant, the authority's discretion ('kan') and 'onverwijld' are correct; no consequence of non-compliance stated in the text. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-b9f100f9-527d-4020-9add-1587b770eb6b",
+      "inputSha256": "5027120d2385523ef5b3ccf7a11ef5fef348cce7a0650faf5900a40fc66bcd2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68dc43fc54eb7879ec94127b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6013a581d810fb30d3308212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54f200c67e67ee3c1a645cad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette text of the decree of 25 April 2014 and of the amending act that produced the art. 99/101 versions from 20 August 2026 (and any transitional provision in it): not archived; the archived Codex Vlaanderen consolidation was read instead.",
+        "Any amendment of art. 99 after the archived Codex copy was taken: not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "5027120d2385523ef5b3ccf7a11ef5fef348cce7a0650faf5900a40fc66bcd2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may itself be the applicant or holder of a Flemish environmental permit for building works, or act for one, so this procedural rule can reach it directly.",
+        "blind": false
+      },
+      "notes": "Historical compound record correctly retained with lifecycle SPLIT; successors lk-53ac5bda and lk-1dfe4d18 exist, are ACTIVE, carry SPLIT_FROM edges and together cover its content; its quotations match Codex version 1548810. Attested non-blind because the bundle lists known review exposure."
+    },
+    {
+      "propositionId": "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+      "inputSha256": "ba869acb89ff69f909719bc73d6b5352296b35c4dd25a8e349c59e7d4ca179f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/lifecycle/successorIds",
+          "explanation": "lk-5af706ec-9856-4523-a1bf-4cf1ef270479 (ACTIVE, art. 153/1) still has a DEPENDS_ON edge to this SPLIT record; the dependency now belongs to the successor lk-97f0e961-a06a-4460-ac0a-540746bf9270, which holds the art. 14/1 list and French-language derogation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Retarget the DEPENDS_ON edge of lk-5af706ec from lk-c4bc925b to lk-97f0e961.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319ec940cf677ae41494fea4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-75a23442e2d54ae00cf79261",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea88ce358a89afbddf8f88a2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Implementing rules of the Flemish Government under art. 14/1, fifth and sixth paragraphs (outage rules), and the language legislation referred to in the third paragraph: not read.",
+        "Any amendment of art. 14/1 after the archived Codex copy was taken, and the entry-into-force date of the future version 1513320 (placeholder 3000-01-01): not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "ba869acb89ff69f909719bc73d6b5352296b35c4dd25a8e349c59e7d4ca179f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may itself be the applicant or holder of a Flemish environmental permit for building works, or act for one, so this procedural rule can reach it directly.",
+        "blind": false
+      },
+      "notes": "Historical compound record correctly retained with lifecycle SPLIT; successors lk-97f0e961 and lk-a1fbafc9 exist, are ACTIVE and carry SPLIT_FROM edges; quotations match Codex versions 1479317 and 1406315. Attested non-blind because the bundle lists known review exposure."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Each record verified against the archived Codex Vlaanderen JSON of both instruments (current and future article versions); duplicates searched across ACTIVE propositions at origin/main d976310a; dependency digests computed with scripts/legal-review.py proposition_digest."
+}

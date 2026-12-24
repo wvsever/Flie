@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
   "kind": "amendment",
   "title": "Historical (text in force from 1 January 1990 until 31 December 1992 per FisconetPlus): VAT Code art. 53, § 1 made the customer jointly liable with the supplier for the VAT when the invoice was not issued or had wrong names, addresses, nature or quantity, price or VAT, unless the customer proved the supplier's identity and payment of price and VAT; § 2 put supplementary VAT after an expert valuation on the person against whom it is brought; § 3 put VAT on certain services by foreign suppliers on the recipient",
@@ -123,7 +123,8 @@
     "Source: VAT Code art. 53 as published on FisconetPlus (vat-code-art-53): the current Dutch text 'met ingang van 20.02.2026' followed by earlier versions and a history list. It is an administrative consolidation, not the Official Gazette text; the passages have no version ID, and force on 8 December 2026 and later amendments were not verified.",
     "Historical text only; it no longer applies. Whether a similar joint liability of the customer exists today (for example in VAT Code art. 51bis) was not checked and must not be inferred from this text.",
     "For Flie: no product rule.",
-    "Research proposition rejected by Fable; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition rejected by Fable; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "Split on 23 December 2026 into lk-e1ba226d-8da3-4bd8-8adf-2b32939cd28e (the joint liability for a missing or incorrect invoice (old art. 53, § 1)); lk-0491fbb7-f536-4c65-bb54-4cd438ba8751 (supplementary VAT after an expert valuation (old art. 53, § 2)); lk-3c5722f7-b08a-4cbe-8d5b-134302935ea3 (services by foreign suppliers (old art. 53, § 3)). This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
   ],
   "secondOpinions": [
     {
@@ -133,14 +134,14 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the 1990 to 1992 text of VAT Code art. 53 and the heading of its replacement; the quotes are right, but the text was replaced on 1 January 1993 by an article on a different subject. It is of no use to a company running Flie today."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The old art. 53 of the VAT Code contained three separate rules on who owed the tax, with different persons and triggers. Successors: lk-e1ba226d-8da3-4bd8-8adf-2b32939cd28e (the joint liability for a missing or incorrect invoice (old art. 53, § 1)); lk-0491fbb7-f536-4c65-bb54-4cd438ba8751 (supplementary VAT after an expert valuation (old art. 53, § 2)); lk-3c5722f7-b08a-4cbe-8d5b-134302935ea3 (services by foreign suppliers (old art. 53, § 3)).",
+    "successorIds": [
+      "lk-e1ba226d-8da3-4bd8-8adf-2b32939cd28e",
+      "lk-0491fbb7-f536-4c65-bb54-4cd438ba8751",
+      "lk-3c5722f7-b08a-4cbe-8d5b-134302935ea3"
+    ]
   }
 }

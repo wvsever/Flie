@@ -15,6 +15,7 @@ import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import {
   SITE_PERMIT_KINDS,
+  asksGipod,
   permitState,
   signallingNotes,
   type PermitState,
@@ -37,15 +38,33 @@ const STATUS: Readonly<Record<PermitState, string>> = {
   ended: 'expired',
 };
 
-type OfficeDateKey = 'noticePostedOn' | 'startLetterSentOn' | 'mustStartBy';
-type OfficeDates = Readonly<Record<OfficeDateKey, string>>;
-const NO_DATES: OfficeDates = { noticePostedOn: '', startLetterSentOn: '', mustStartBy: '' };
-const DATE_FIELDS: readonly {
-  key: OfficeDateKey;
+type OfficeFieldKey =
+  | 'noticePostedOn'
+  | 'startLetterSentOn'
+  | 'mustStartBy'
+  | 'gipodReference'
+  | 'gipodRequestedOn'
+  | 'gipodEnteredOn';
+type OfficeFields = Readonly<Record<OfficeFieldKey, string>>;
+const NO_FIELDS: OfficeFields = {
+  noticePostedOn: '',
+  startLetterSentOn: '',
+  mustStartBy: '',
+  gipodReference: '',
+  gipodRequestedOn: '',
+  gipodEnteredOn: '',
+};
+interface OfficeField {
+  key: OfficeFieldKey;
   label: MessageKey;
   hint: MessageKey;
   shown: MessageKey;
-}[] = [
+  /** Only for a permit on the road of a Flemish site (ADR 0036, 23 December 2026). */
+  gipod?: true;
+  /** A line of text rather than a day. */
+  text?: true;
+}
+const OFFICE_FIELDS: readonly OfficeField[] = [
   {
     key: 'noticePostedOn',
     label: 'sitePermits.noticePostedOn',
@@ -64,13 +83,37 @@ const DATE_FIELDS: readonly {
     hint: 'sitePermits.mustStartHint',
     shown: 'sitePermits.mustStartShown',
   },
+  {
+    key: 'gipodReference',
+    label: 'sitePermits.gipodReference',
+    hint: 'sitePermits.gipodReferenceHint',
+    shown: 'sitePermits.gipodReferenceShown',
+    gipod: true,
+    text: true,
+  },
+  {
+    key: 'gipodRequestedOn',
+    label: 'sitePermits.gipodRequestedOn',
+    hint: 'sitePermits.gipodRequestedHint',
+    shown: 'sitePermits.gipodRequestedShown',
+    gipod: true,
+  },
+  {
+    key: 'gipodEnteredOn',
+    label: 'sitePermits.gipodEnteredOn',
+    hint: 'sitePermits.gipodEnteredHint',
+    shown: 'sitePermits.gipodEnteredShown',
+    gipod: true,
+  },
 ];
-/** An empty date is sent as none. */
-const datesBody = (dates: OfficeDates): Record<OfficeDateKey, string | null> => ({
-  noticePostedOn: dates.noticePostedOn === '' ? null : dates.noticePostedOn,
-  startLetterSentOn: dates.startLetterSentOn === '' ? null : dates.startLetterSentOn,
-  mustStartBy: dates.mustStartBy === '' ? null : dates.mustStartBy,
-});
+/** The fields shown, each sent as none when empty; one that is not shown is not sent. */
+const fieldsBody = (
+  fields: readonly OfficeField[],
+  values: OfficeFields,
+): Partial<Record<OfficeFieldKey, string | null>> =>
+  Object.fromEntries(
+    fields.map(({ key }) => [key, values[key].trim() === '' ? null : values[key].trim()]),
+  );
 
 /** The name a permit goes by: its kind, or the name given to another kind. */
 export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'>): string {
@@ -159,14 +202,15 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
                         {{ i18n.t('sitePermits.editDatesOne', { name: name(permit) }) }}
                       </p>
                       <div class="form-row">
-                        @for (field of dateFields; track field.key) {
+                        @for (field of officeFields(permit.kind); track field.key) {
                           <div class="field grow">
                             <label class="field-label" [for]="field.key + '-' + permit.id">{{
                               i18n.t(field.label)
                             }}</label>
                             <input
                               [id]="field.key + '-' + permit.id"
-                              type="date"
+                              [type]="field.text ? 'text' : 'date'"
+                              [attr.maxlength]="field.text ? 40 : null"
                               [value]="edited()[field.key]"
                               (input)="editDate(field.key, $any($event.target).value)"
                             />
@@ -356,14 +400,15 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
           <fieldset>
             <legend class="field-label">{{ i18n.t('sitePermits.officeDates') }}</legend>
             <p class="muted small">{{ i18n.t('sitePermits.officeDatesHint') }}</p>
-            @for (field of dateFields; track field.key) {
+            @for (field of officeFields(kind()); track field.key) {
               <div class="field">
                 <label class="field-label" [for]="'permit-' + field.key">{{
                   i18n.t(field.label)
                 }}</label>
                 <input
                   [id]="'permit-' + field.key"
-                  type="date"
+                  [type]="field.text ? 'text' : 'date'"
+                  [attr.maxlength]="field.text ? 40 : null"
                   [attr.aria-describedby]="'permit-' + field.key + '-hint'"
                   [value]="added()[field.key]"
                   (input)="addDate(field.key, $any($event.target).value)"
@@ -410,10 +455,9 @@ export class SitePermits implements OnInit {
   protected readonly conditions = signal('');
   protected readonly extending = signal<string | null>(null);
   /** The office's own follow-up dates, typed and never counted (ADR 0036 amendment). */
-  protected readonly dateFields = DATE_FIELDS;
-  protected readonly added = signal<OfficeDates>(NO_DATES);
+  protected readonly added = signal<OfficeFields>(NO_FIELDS);
   protected readonly dating = signal<string | null>(null);
-  protected readonly edited = signal<OfficeDates>(NO_DATES);
+  protected readonly edited = signal<OfficeFields>(NO_FIELDS);
   protected readonly newUntil = signal('');
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly complete = computed(
@@ -459,7 +503,6 @@ export class SitePermits implements OnInit {
     return STATUS[this.state(permit)];
   }
 
-  /** The office dates recorded for a permit, on one line; null when there are none. */
   /** The dated, regional notes for a signalling authorisation; null for any other kind. */
   protected signalling(permit: SitePermit): MessageKey[] | null {
     const notes = signallingNotes(permit, this.region());
@@ -468,21 +511,31 @@ export class SitePermits implements OnInit {
       : notes.map((note): MessageKey => `sitePermits.signalling.${note}`);
   }
 
+  /** The follow-up fields for a kind of permit here; the GIPOD ones only in Flanders. */
+  protected officeFields(kind: SitePermitKind): OfficeField[] {
+    const gipod = asksGipod(kind, this.region());
+    return OFFICE_FIELDS.filter((field) => field.gipod !== true || gipod);
+  }
+
+  /** What the office recorded for its follow-up, on one line; null when there is nothing. */
   protected followUp(permit: SitePermit): string | null {
-    const parts = DATE_FIELDS.flatMap((field) => {
-      const date = permit[field.key];
-      return date === null
-        ? []
-        : [this.i18n.t(field.shown, { date: this.i18n.formatLocalDate(date) })];
+    const parts = OFFICE_FIELDS.flatMap((field) => {
+      const value = permit[field.key];
+      if (value === null) return [];
+      return [
+        field.text === true
+          ? this.i18n.t(field.shown, { reference: value })
+          : this.i18n.t(field.shown, { date: this.i18n.formatLocalDate(value) }),
+      ];
     });
     return parts.length === 0 ? null : parts.join(' · ');
   }
 
-  protected addDate(key: OfficeDateKey, value: string): void {
+  protected addDate(key: OfficeFieldKey, value: string): void {
     this.added.update((dates) => ({ ...dates, [key]: value }));
   }
 
-  protected editDate(key: OfficeDateKey, value: string): void {
+  protected editDate(key: OfficeFieldKey, value: string): void {
     this.edited.update((dates) => ({ ...dates, [key]: value }));
   }
 
@@ -492,6 +545,9 @@ export class SitePermits implements OnInit {
       noticePostedOn: permit.noticePostedOn ?? '',
       startLetterSentOn: permit.startLetterSentOn ?? '',
       mustStartBy: permit.mustStartBy ?? '',
+      gipodReference: permit.gipodReference ?? '',
+      gipodRequestedOn: permit.gipodRequestedOn ?? '',
+      gipodEnteredOn: permit.gipodEnteredOn ?? '',
     });
     this.dating.set(permit.id);
   }
@@ -500,7 +556,7 @@ export class SitePermits implements OnInit {
     event.preventDefault();
     await this.run(async () => {
       await this.api.send('PATCH', `/site-permits/${permit.id}`, {
-        ...datesBody(this.edited()),
+        ...fieldsBody(this.officeFields(permit.kind), this.edited()),
         version: permit.version,
       });
       this.dating.set(null);
@@ -528,9 +584,9 @@ export class SitePermits implements OnInit {
         validFrom: this.validFrom(),
         validUntil: this.validUntil(),
         conditions: optional(this.conditions()),
-        ...datesBody(this.added()),
+        ...fieldsBody(this.officeFields(this.kind()), this.added()),
       });
-      this.added.set(NO_DATES);
+      this.added.set(NO_FIELDS);
       this.label.set('');
       this.reference.set('');
       this.validFrom.set('');
