@@ -1,0 +1,75 @@
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ApiError } from '../api/api';
+import type { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
+
+const REFUSALS: Readonly<Record<string, MessageKey>> = {
+  'switched-off': 'records.error.off',
+  'too-many-records': 'records.error.full',
+  'not-after-today': 'records.error.future',
+  order: 'records.error.order',
+  required: 'records.error.required',
+  'above-held': 'held.error.above',
+  'below-releases': 'held.error.below',
+  'site-archived': 'afterSales.error.archived',
+  'project-archived': 'afterSales.error.archived',
+};
+
+/** What the server refused, in words. */
+export const refusalKey = (error: unknown): MessageKey =>
+  error instanceof ApiError
+    ? (REFUSALS[error.reason ?? ''] ?? error.messageKey())
+    : 'error.generic';
+
+/** Runs what a page's buttons do, one at a time: busy while it lasts, then what came of it. */
+export class PageRun {
+  readonly busy = signal(false);
+  readonly message = signal<{ readonly text: string; readonly error: boolean } | null>(null);
+
+  constructor(
+    private readonly i18n: I18n,
+    /** Reads the page again; also after a refusal, which may mean that somebody changed it. */
+    private readonly reload: () => Promise<void>,
+  ) {}
+
+  /** True when the action succeeded; `saved` is what the page says then. */
+  async do(action: () => Promise<unknown>, saved: MessageKey | null = null): Promise<boolean> {
+    if (this.busy()) return false;
+    this.busy.set(true);
+    this.message.set(null);
+    let done = false;
+    try {
+      await action();
+      done = true;
+      if (saved !== null) this.message.set({ text: this.i18n.t(saved), error: false });
+    } catch (error: unknown) {
+      this.message.set({ text: this.i18n.t(refusalKey(error)), error: true });
+    }
+    try {
+      await this.reload();
+    } catch (error: unknown) {
+      this.message.set({ text: this.i18n.t(refusalKey(error)), error: true });
+    }
+    this.busy.set(false);
+    return done;
+  }
+}
+
+@Component({
+  selector: 'flie-run-message',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (run().message(); as message) {
+      <p
+        class="notice"
+        [class.notice-error]="message.error"
+        [attr.role]="message.error ? 'alert' : 'status'"
+      >
+        {{ message.text }}
+      </p>
+    }
+  `,
+})
+export class RunMessage {
+  readonly run = input.required<PageRun>();
+}

@@ -19,6 +19,8 @@ export interface Period {
   readonly setting: string;
   readonly unit: 'years' | 'days';
   readonly from: Text;
+  /** Named only while this setting is on. */
+  readonly when?: string;
 }
 
 export interface KindInfo {
@@ -583,7 +585,7 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Letting the customer follow their own project',
     },
     groups: ['customers'],
-    when: ['holds.customers'],
+    when: ['holds.customers', 'choice.afterSales'],
     periods: [
       years(
         'ended',
@@ -591,6 +593,34 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         'après la fin de l’accès',
         'after access was closed',
       ),
+      {
+        setting: 'choice.afterSalesYears',
+        unit: 'years',
+        from: {
+          nl: 'na het sluiten van een klacht over een oplevering',
+          fr: 'après la clôture d’une plainte après réception',
+          en: 'after a complaint about handed-over work was closed',
+        },
+        when: 'choice.afterSales',
+      },
+    ],
+    extra: [
+      {
+        when: 'choice.afterSales',
+        data: {
+          nl: 'klachten na oplevering, met wie ze meldde, foto’s en de afspraken over de herstelling',
+          fr: 'plaintes après réception, avec la personne qui les a signalées, photos et suivi de la réparation',
+          en: 'complaints after handover, with who reported them, photos and how the repair was followed',
+        },
+      },
+      {
+        when: 'choice.maintenanceRegister',
+        data: {
+          nl: 'naam op een onderhoudscontract, looptijd en opzegdagen',
+          fr: 'nom sur un contrat d’entretien, durée et jours de résiliation',
+          en: 'name on a maintenance contract, its term and the days to object',
+        },
+      },
     ],
   },
   counterparties: {
@@ -918,6 +948,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Onderhoud van ketels en koeling, met wie het deed',
     fr: 'Entretien des chaudières et du froid, avec qui l’a fait',
     en: 'Maintenance of boilers and cooling, with who did it',
+  },
+  'choice.afterSales': {
+    nl: 'Klachten en herstellingen na oplevering',
+    fr: 'Plaintes et réparations après réception',
+    en: 'Complaints and repairs after handover',
+  },
+  'choice.afterSalesYears': {
+    nl: 'Bewaartermijn van gesloten klachten na oplevering',
+    fr: 'Conservation des plaintes clôturées après réception',
+    en: 'How long closed complaints after handover are kept',
   },
   'choice.workerEnergyPhoto': {
     nl: 'Foto van de isolatie op de telefoon',

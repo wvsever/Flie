@@ -241,6 +241,10 @@ export const AUDIT_RECORD_TYPES = [
   'access-notice',
   // Letters about a vehicle's fines (BC60, ADR 0128).
   'vehicle-letter',
+  // Complaints after handover (BC64), money held back (BC68) and maintenance contracts (BC76).
+  'after-sales-file',
+  'held-amount',
+  'maintenance-contract',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',

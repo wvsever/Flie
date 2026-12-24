@@ -20,6 +20,7 @@ import { ProposalsReminder } from './proposals-reminder';
 import { ObligationsSummary } from './obligations-summary';
 import { InstallerNoticesReminder } from './installer-notices-reminder';
 import { RecognitionReminder } from './recognition-reminder';
+import { HandoverReminder } from './handover-reminder';
 import { TenderReminder } from './tender-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
@@ -38,6 +39,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     InstallerNoticesReminder,
     RecognitionReminder,
     TenderReminder,
+    HandoverReminder,
     RouterLink,
     SitePermitReminder,
     VehicleLetterReminder,
@@ -183,6 +185,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <flie-recognition-reminder />
         <flie-installer-notices-reminder />
         <flie-tender-reminder />
+        <flie-handover-reminder />
       }
       <flie-ready-reminder />
       @if (refusals(); as alerts) {

@@ -89,6 +89,8 @@ export const PRIVACY_CHOICES = {
   partTimeAppNotice: false,
   teamWork: true,
   maintenanceRegister: true,
+  afterSales: true,
+  afterSalesYears: true,
   energyEvidence: false,
   workerEnergyPhoto: true,
   paySpecialWork: true,

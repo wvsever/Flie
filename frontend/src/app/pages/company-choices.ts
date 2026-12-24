@@ -55,6 +55,7 @@ export type ChoiceCard =
   | 'privacyLog'
   | 'maintenanceRegister'
   | 'energyEvidence'
+  | 'afterSales'
   | PayrollChoiceCard
   | 'wasteRegister';
 /**
@@ -196,6 +197,9 @@ export interface CompanyChoices extends Partial<PayrollChoices> {
   /** Boilers and cooling in service (BC57), and energy evidence per project (BC62); both off by default. */
   readonly maintenanceRegister?: boolean;
   readonly energyEvidence?: boolean;
+  /** Complaints and repairs after handover (BC64), and the years a closed file is kept. */
+  readonly afterSales?: boolean;
+  readonly afterSalesYears?: number;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -278,6 +282,7 @@ const ASBESTOS_CHECK: readonly Option<boolean>[] = [
 const REGISTERS = [
   { field: 'maintenanceRegister', key: 'maintenance', link: '/maintenance' },
   { field: 'energyEvidence', key: 'energy', link: '/sites' },
+  { field: 'afterSales', key: 'afterSales', link: '/after-sales' },
 ] as const;
 type RegisterField = (typeof REGISTERS)[number]['field'];
 const WASTE_REGISTER: readonly Option<boolean>[] = [
@@ -1415,6 +1420,26 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
                   </label>
                 }
               </fieldset>
+              @if (register.field === 'afterSales') {
+                <div class="field">
+                  <label class="field-label" for="after-sales-years">{{
+                    i18n.t('choices.afterSales.years')
+                  }}</label>
+                  <input
+                    id="after-sales-years"
+                    type="number"
+                    min="1"
+                    max="11"
+                    required
+                    aria-describedby="after-sales-years-hint"
+                    [value]="draftAfterSalesYears()"
+                    (input)="draftAfterSalesYears.set(+$any($event.target).value)"
+                  />
+                  <span id="after-sales-years-hint" class="muted small">{{
+                    i18n.t('choices.afterSales.yearsHint')
+                  }}</span>
+                </div>
+              }
               <dl>
                 <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
                 <dd>{{ i18n.t(registerKey(register.key, 'what')) }}</dd>
@@ -1594,9 +1619,11 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftOwnTools = signal(false);
   protected readonly draftPrivacyLog = signal(false);
   protected readonly draftPrivacyLogYears = signal(5);
+  protected readonly draftAfterSalesYears = signal(10);
   protected readonly draftRegisters = signal<Readonly<Record<RegisterField, boolean>>>({
     maintenanceRegister: false,
     energyEvidence: false,
+    afterSales: false,
   });
   protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
@@ -1639,6 +1666,7 @@ export class CompanyChoicesPage implements OnInit {
       this.validYears(this.draftPaymentYears()) &&
       this.validYears(this.draftAccidentYears()) &&
       this.validYears(this.draftPrivacyLogYears()) &&
+      this.within(this.draftAfterSalesYears(), 1, 11) &&
       (this.payrollCards()?.valid() ?? true) &&
       this.validYears(this.draftInstallerYears()) &&
       this.within(this.draftVehicleLetterDays(), 30, 365) &&
@@ -1786,7 +1814,9 @@ export class CompanyChoicesPage implements OnInit {
     this.draftRegisters.set({
       maintenanceRegister: choices.maintenanceRegister ?? false,
       energyEvidence: choices.energyEvidence ?? false,
+      afterSales: choices.afterSales ?? false,
     });
+    this.draftAfterSalesYears.set(choices.afterSalesYears ?? 10);
     this.draftWasteRegister.set(choices.wasteRegister ?? false);
   }
 
@@ -1860,6 +1890,7 @@ export class CompanyChoicesPage implements OnInit {
           regionalEnergyPapers: this.draftEnergyPapers(),
           chainCheck: this.draftChainCheck(),
           ...this.draftRegisters(),
+          afterSalesYears: this.draftAfterSalesYears(),
           ...this.payrollCards()?.values(),
           version: current.version,
         }),

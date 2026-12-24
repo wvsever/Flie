@@ -114,6 +114,28 @@ export type RouteId =
   | 'equipmentInspections.list'
   | 'equipmentInspections.add'
   | 'equipmentInspection.remove'
+  | 'project.acceptance.get'
+  | 'project.acceptance.save'
+  | 'project.acceptance.remove'
+  | 'afterSales.list'
+  | 'afterSales.add'
+  | 'afterSalesFile.update'
+  | 'afterSalesFile.remove'
+  | 'afterSalesPhoto.get'
+  | 'afterSalesPhoto.put'
+  | 'afterSalesPhoto.remove'
+  | 'heldAmounts.list'
+  | 'heldAmounts.add'
+  | 'heldAmount.update'
+  | 'heldAmount.remove'
+  | 'heldAmount.releases.add'
+  | 'heldRelease.update'
+  | 'heldRelease.remove'
+  | 'maintenanceContracts.list'
+  | 'maintenanceContracts.add'
+  | 'maintenanceContract.update'
+  | 'maintenanceContract.remove'
+  | 'handoverReminders.get'
   | 'maintainedAppliances.list'
   | 'maintainedAppliances.add'
   | 'maintainedAppliance.update'
@@ -693,6 +715,48 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  // Acceptance and guarantee dates (BC65), complaints after handover (BC64), money held back
+  // (BC68), maintenance contracts (BC76), and what the overview shows of them.
+  {
+    path: '/projects/:id/acceptance',
+    methods: {
+      GET: 'project.acceptance.get',
+      PUT: 'project.acceptance.save',
+      DELETE: 'project.acceptance.remove',
+    },
+  },
+  { path: '/after-sales', methods: { GET: 'afterSales.list', POST: 'afterSales.add' } },
+  {
+    path: '/after-sales/:id',
+    methods: { PUT: 'afterSalesFile.update', DELETE: 'afterSalesFile.remove' },
+  },
+  {
+    path: '/after-sales/:id/photos/:photoId',
+    methods: {
+      GET: 'afterSalesPhoto.get',
+      PUT: 'afterSalesPhoto.put',
+      DELETE: 'afterSalesPhoto.remove',
+    },
+  },
+  { path: '/held-amounts', methods: { GET: 'heldAmounts.list', POST: 'heldAmounts.add' } },
+  {
+    path: '/held-amounts/:id',
+    methods: { PUT: 'heldAmount.update', DELETE: 'heldAmount.remove' },
+  },
+  { path: '/held-amounts/:id/releases', methods: { POST: 'heldAmount.releases.add' } },
+  {
+    path: '/held-releases/:id',
+    methods: { PUT: 'heldRelease.update', DELETE: 'heldRelease.remove' },
+  },
+  {
+    path: '/maintenance-contracts',
+    methods: { GET: 'maintenanceContracts.list', POST: 'maintenanceContracts.add' },
+  },
+  {
+    path: '/maintenance-contracts/:id',
+    methods: { PUT: 'maintenanceContract.update', DELETE: 'maintenanceContract.remove' },
+  },
+  { path: '/handover-reminders', methods: { GET: 'handoverReminders.get' } },
   {
     path: '/maintained-appliances',
     methods: { GET: 'maintainedAppliances.list', POST: 'maintainedAppliances.add' },

@@ -39,6 +39,12 @@ import { SitePermitReminder } from './site-permit-reminder';
         @if (choices().maintenanceRegister) {
           <a routerLink="/maintenance">{{ i18n.t('maintenance.title') }}</a>
         }
+        @if (choices().afterSales) {
+          <a routerLink="/after-sales">{{ i18n.t('afterSales.title') }}</a>
+        }
+        @if (admin()) {
+          <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a>
+        }
       </header>
 
       <!-- Supervisors: the permits ending soon on their own sites (administrators see it on the
@@ -198,6 +204,9 @@ import { SitePermitReminder } from './site-permit-reminder';
                       <a class="small" [routerLink]="['/projects', project.id, 'handover']">{{
                         i18n.t('handover.open')
                       }}</a>
+                      <a class="small" [routerLink]="['/projects', project.id, 'acceptance']">{{
+                        i18n.t('acceptance.title')
+                      }}</a>
                       @if (choices().energyEvidence) {
                         <a class="small" [routerLink]="['/projects', project.id, 'energy']">{{
                           i18n.t('energy.open')
@@ -246,6 +255,7 @@ export class Sites implements OnInit {
   protected readonly choices = signal<{
     readonly maintenanceRegister?: boolean;
     readonly energyEvidence?: boolean;
+    readonly afterSales?: boolean;
   }>({});
   protected readonly loaded = signal(false);
   protected readonly busy = signal(false);

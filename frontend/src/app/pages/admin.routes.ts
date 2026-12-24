@@ -24,6 +24,30 @@ export const ADMIN_ROUTES: Routes = [
     path: 'equipment-inspections',
     loadComponent: () => import('./equipment-inspections').then((m) => m.EquipmentInspections),
   },
+  // Acceptance and guarantee dates of a project (BC65, ADR 0129).
+  {
+    path: 'projects/:id/acceptance',
+    loadComponent: () => import('./project-acceptance').then((m) => m.ProjectAcceptance),
+  },
+  // Complaints and repairs after handover, a company choice (BC64, ADR 0130).
+  {
+    path: 'after-sales',
+    loadComponent: () => import('./after-sales').then((m) => m.AfterSales),
+  },
+  {
+    path: 'after-sales/:id',
+    loadComponent: () => import('./after-sales-file').then((m) => m.AfterSalesFilePage),
+  },
+  // Money held back and guarantees (BC68, ADR 0131).
+  {
+    path: 'held-amounts',
+    loadComponent: () => import('./held-amounts').then((m) => m.HeldAmounts),
+  },
+  // Maintenance contracts and their renewal (BC76, ADR 0132); before the page of one appliance.
+  {
+    path: 'maintenance/contracts',
+    loadComponent: () => import('./maintenance-contracts').then((m) => m.MaintenanceContracts),
+  },
   // Boilers and cooling in service for customers, a company choice (BC57, ADR 0116).
   {
     path: 'maintenance',

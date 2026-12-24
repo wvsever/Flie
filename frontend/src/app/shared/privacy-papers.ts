@@ -86,7 +86,8 @@ function kept(id: KindId, settings: PrivacySettings, language: PaperLanguage): s
   const { periods, fixed } = KINDS[id];
   return [
     ...(fixed === undefined ? [] : [fixed[language]]),
-    ...periods.map(({ setting, unit, from }) => {
+    ...periods.flatMap(({ setting, unit, from, when }) => {
+      if (when !== undefined && settings[when] !== true) return [];
       const value = settings[setting];
       return typeof value === 'number'
         ? `${unit === 'years' ? text.years(value) : text.days(value)} ${from[language]}`

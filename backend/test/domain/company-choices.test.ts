@@ -77,6 +77,8 @@ describe('company choices', () => {
       regionalEnergyPapers: false,
       chainCheck: false,
       maintenanceRegister: false,
+      afterSales: false,
+      afterSalesYears: 10,
       energyEvidence: false,
       sickPaySize: null,
       sickPaySizeOn: null,
