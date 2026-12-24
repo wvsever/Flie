@@ -1,0 +1,665 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e86fde27910cfe02ecc6ddc5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:58:20Z",
+  "completedAt": "2026-12-24T14:04:01Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+    "lk-1912c637-a43f-4f8c-a1db-d0df97d50ed9",
+    "lk-22af8fb3-1739-4903-9b84-17875f08f863",
+    "lk-3d963930-5338-4934-a2a7-29c91344ad93",
+    "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+    "lk-71b090da-6c31-4634-9fd3-2021da923625",
+    "lk-8608fc91-1059-4f21-9d04-12ca87e8d7cf",
+    "lk-a11c191f-04ec-4264-8b54-510a1a27b711",
+    "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31",
+    "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+      "inputSha256": "d6ae36d89e3c6b139e081888f4825fb8754c50f6ece388ba29c203a83f69f8af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Energiedecreet art. 11.2.1 § 2 is passive ('wordt ... aangebracht') and names no duty-holder; the actor text names buildings, not a person. Energiebesluit art. 9.2.10/2 (archived) puts the display duty on the user of a public building of at least 250 m2 and a copy duty on the owner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the decree names no duty-holder and point to Energiebesluit art. 9.2.10/2 (user displays; owner supplies a copy) as the implementing rule, without merging it."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins two triggers of the same display duty (public-service buildings > 250 m2 from 2015; frequently visited non-residential buildings > 500 m2 from 2013). Acceptable as one disjunctive display rule, but the two limbs have different area tests ('groter dan' / 'meer dan') and the second limb has no implementing rule in Energiebesluit art. 9.2.10/2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Keep, but state the decree's thresholds as 'greater than 250 m2' and 'more than 500 m2' and note that the implementing decree only regulates public buildings (at least 250 m2)."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The reference to commencement on 1 September 2026 concerns art. 11.2/2.1 (renovation obligation, version 1540861), not art. 11.2.1; art. 11.2.1 version 1540860 runs from 21 March 2026 with no end date and the archived Codex JSON holds no future version of it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the 11.2/2.1 commencement note with: art. 11.2.1 version from 21 March 2026, no future version in the archived copy."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3de825b086e947dd67c7336a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73366566bce9764024d6cd44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit ministerial rules on determining usable floor area (not read)",
+        "EU Directive 2024/1275 art. 13 display rules (not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "d6ae36d89e3c6b139e081888f4825fb8754c50f6ece388ba29c203a83f69f8af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company using or owning a public building, or building such buildings, meets the display rule only as context; it informs, it does not block site work.",
+        "blind": true
+      },
+      "notes": "Verified against Energiedecreet art. 11.2.1 (Codex version 1540860, from 21 March 2026, open-ended; read whole article and list of future article versions) and Energiebesluit art. 9.2.10/2."
+    },
+    {
+      "propositionId": "lk-1912c637-a43f-4f8c-a1db-d0df97d50ed9",
+      "inputSha256": "c8247282ae8769b23fc10b34e12f3994134daebe0f7cd4daa74dfca7c212da67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The duty applies only to EPB units within the scope of Book 2, Title 2, Chapter 1 (art. 2.2.1 excludes e.g. existing places of worship, low-demand agricultural/industrial/storage units, stand-alone buildings under 50 m2 gross unless they contain a dwelling, temporary constructions of two years or less, seasonal residential buildings). The record does not mention these exclusions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition referring to the art. 2.2.1 exclusions."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The French text (brussels-air-climate-energy-code-2013-fr, art. 2.2.5 and DROIT FUTUR) confirms the same structure: 'conseiller PEB' in the current text and 'expert PEB' in the future text, the footnote (ORD 2024-03-07/16 art. 10) again showing entry into force 01-04-2024. The record says the French text was not compared; the unresolved adviser/expert question remains but is not a legal defect of the duty stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note that the French text was compared and shows the same two versions; keep the adviser/expert question open."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5c809c6897ac241ae68d82d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac39b592d8d45d118e409d36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785aa806d78647066b41ea03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0535a6b225d16a5b4ca866d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "c8247282ae8769b23fc10b34e12f3994134daebe0f7cd4daa74dfca7c212da67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Design-and-build contractors acting as declarant or preparing permit files in Brussels meet this duty.",
+        "blind": true
+      },
+      "notes": "Read art. 2.2.5 current and TOEKOMSTIG RECHT versions in NL and FR, art. 2.1.1 definitions (current and future), art. 2.2.1 scope and art. 2.2.7."
+    },
+    {
+      "propositionId": "lk-22af8fb3-1739-4903-9b84-17875f08f863",
+      "inputSha256": "81f319dc0f859e90cbdbfa81db1d71f9f4c712b07d251990990d07a2332c9b73",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 2.6.4 §§ 3-4 (payment ends further fines; doubling for a repeat within three years) are general rules for all fines of the chapter (arts. 2.6.1, 2.6.2, 2.6.3), not conditions of art. 2.6.1 only; art. 2.6.4 § 1 also applies the procedure of the Brussels environmental inspection code (arts. 45, 47, 49, 51, 54).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Label these as chapter-wide rules from art. 2.6.4 and mention the art. 2.6.4 § 1 procedural reference."
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantities omit 0.48 euro per 1,000 Kh per m3 overheating, 2.5 euro per kWh/year net need and 125 to 25,000 euro for other requirements (by power of the installations and the gap), which the title states; they are in the same list of art. 2.6.1.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the three missing amounts to quantities with quotes."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65639372adb3b1e8505b3fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b89a3b5bd347b5ef765b9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-449bb07de393b23eb828903f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc113754bdb05b02f928567a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6694aaf38cb603bbefd8627e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "81f319dc0f859e90cbdbfa81db1d71f9f4c712b07d251990990d07a2332c9b73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor acting as declarant (works in its own name and for its own account) can be fined; otherwise context for clients.",
+        "blind": true
+      },
+      "notes": "Read arts. 2.6.1 to 2.6.4 and 2.6.5 (NL) and the definition of declarant (art. 2.1.1, 10°). Administrative fine; Criminal Code art. 78 not relevant."
+    },
+    {
+      "propositionId": "lk-3d963930-5338-4934-a2a7-29c91344ad93",
+      "inputSha256": "31fa9526fd7a6fd883d7cd4e75e85ce53c178e65c97a576dffaa0c3826362e7d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two separate sanction rules: art. 2.6.2 (breach of art. 2.2.15 requirements shown by the art. 2.2.17 check document; 125 to 25,000 euro; up to five years after filing of the document) and art. 2.6.2/1 (breach of art. 2.2.28 boiler obligations shown by the EPB declaration, certificate or check document; 3,000 to 125,000 euro per boiler; up to five years after the finding). Triggers, evidence documents, amounts and time limits differ.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record for art. 2.6.2 and one for art. 2.6.2/1, each keeping the non-classified-installation condition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Both articles let the government set the amount per deviation or a fixed band by nominal boiler power (second paragraphs of arts. 2.6.2 and 2.6.2/1); the record omits this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the government's power to set amounts within the ranges."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19bb691d03dad5d8c7a61eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b2bbddf0c10c224debc303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-449bb07de393b23eb828903f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc113754bdb05b02f928567a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "31fa9526fd7a6fd883d7cd4e75e85ce53c178e65c97a576dffaa0c3826362e7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and owners of non-classified installations in Brussels may be the person who must comply.",
+        "blind": true
+      },
+      "notes": "Read arts. 2.6.2, 2.6.2/1 (NL and FR), 2.6.4, 2.6.5 (1° to 24°; 7°, 17°, 24° cover classified installations and dangerous breaches) and 2.2.15, 2.2.17, 2.2.28. Legal content otherwise accurate."
+    },
+    {
+      "propositionId": "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+      "inputSha256": "8d6959725a1fa406664bccce4ac2c591f388b57cd809cf294de12be33d1e77bd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The record states boilers installed 'from 1 June 2025' and reconstructs the garbled Dutch 'nss' as 'vanaf'. The equally authentic French text of art. 2.2.28 § 1 reads 'Toute chaudière alimentée par un combustible liquide, placée après le 1er juin 2025' (placed after 1 June 2025). The boundary stated in action, title and timing is therefore not supported and the reconstruction contradicts the French text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State 'liquid-fuel boilers placed after 1 June 2025' citing the French text (brussels-air-climate-energy-code-2013-fr, art. 2.2.28 § 1) and keep the Dutch 'nss' anomaly as an extraction note.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc381cf4484761ac2c48e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7761f05bd798495dcfdd783f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "8d6959725a1fa406664bccce4ac2c591f388b57cd809cf294de12be33d1e77bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers placing oil boilers in Brussels are directly concerned.",
+        "blind": true
+      },
+      "notes": "Read art. 2.2.28 in NL and FR, footnotes, arts. 2.6.2/1 and 2.6.5, 24°. Renewable liquid fuel definition, derogation and appeal elements verified."
+    },
+    {
+      "propositionId": "lk-71b090da-6c31-4634-9fd3-2021da923625",
+      "inputSha256": "65d9a8507f9f0c3ecdf932e86c54157eb6d6b6c181e6a563076bf17e9012651a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One definition record holds five unrelated definitions (art. 2.1.1, 9° EPB declaration, 10° declarant, 15° EPB adviser, 18° EPB controller, 39° HE installer) plus the future 15° EPB expert. Each term is a separate definition with its own dependants and amendment history (e.g. 15° changes in the future version, 16° is repealed there, 18° marker changes).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into one definition record per term (and keep the future 15° 'EPB-deskundige' as a separate future-version record or timing entry of the 15° record).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'Declarant (building owner or client)' adds an interpretation; art. 2.1.1, 10° defines the declarant as the person bound to meet the EPB requirements in whose name and for whose account the works are carried out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use the statutory wording only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ee1ef4f2da877d54fb5c987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f72e9d8bb406563a4a98dd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483b83aea2c3bb683c206722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a18e3c4040fc7d363f5d4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0c231e97ab1819000d6f76a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8eb5a8282093dd262f3c14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "65d9a8507f9f0c3ecdf932e86c54157eb6d6b6c181e6a563076bf17e9012651a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors in Brussels EPB works need these role definitions.",
+        "blind": true
+      },
+      "notes": "Read art. 2.1.1 current and TOEKOMSTIG RECHT versions in full with footnotes (future 15°/16° by ORD 2024-03-07/16 art. 9 §§ 12-13, entry into force not set). Quotes and current/future split verified."
+    },
+    {
+      "propositionId": "lk-8608fc91-1059-4f21-9d04-12ca87e8d7cf",
+      "inputSha256": "fe99b13892161570c0314e358beb6a2f7778a71b0a1ffce0b4bd4e6eab9e90a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'Drawn up by an approved expert' is not in art. 2.2.4/1; in the current art. 2.1.1 the certificate is issued by the 'certificateur' (16°), and the 'EPB-deskundige' wording is future law.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the drafter or cite art. 2.1.1, 16° (current) and the future 15°."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record is classified 'threshold' but states certificate content and a maximum validity; art. 2.2.4/1 §§ 3-5 (government form and content; Brussels Environment may end validity or draw up the certificate; indicative price list) are not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reclassify (e.g. definition/obligation) and mention §§ 3-4 as dependent government rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-daf1d9468df417740f8d87f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf5f118747aba3091f0a8aa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78a0d187cd956a6a0405c235",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "fe99b13892161570c0314e358beb6a2f7778a71b0a1ffce0b4bd4e6eab9e90a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Context for renovation quotes in Brussels; no direct duty on the contractor.",
+        "blind": true
+      },
+      "notes": "Read art. 2.2.4/1 (§§ 1-5), arts. 2.2.4, 2.2.4/2 to 2.2.4/5 and the current/future definitions."
+    },
+    {
+      "propositionId": "lk-a11c191f-04ec-4264-8b54-510a1a27b711",
+      "inputSha256": "90b5079bad555d033fe5af321c32720843ded7533200ee97de120334884effe0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The Dutch 'anaf' anomaly is resolved by the equally authentic French text: 'A partir du 1er septembre 2021, il est interdit de placer des générateurs de chaleur alimentés au charbon'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the French text for the start date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-461567b205d633be042b99a6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "90b5079bad555d033fe5af321c32720843ded7533200ee97de120334884effe0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers in Brussels must not place coal-fired heat generators.",
+        "blind": true
+      },
+      "notes": "Read art. 2.2.27 NL and FR with chapter 6 heading and footnotes; no derogation in art. 2.2.27 and no administrative fine for it in arts. 2.6.1 to 2.6.3."
+    },
+    {
+      "propositionId": "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31",
+      "inputSha256": "d2661a29c071b360ff0549447e265d2d74056f78daf23d4045a48677b7993457",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The French text ('d'un projet, pour lequel il existe une demande de permis d'urbanisme') supports the literal reading; it does not say 'applications filed from 1 January 2025'. The open question is correctly flagged.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention that the French text has the same wording."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc381cf4484761ac2c48e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "d2661a29c071b360ff0549447e265d2d74056f78daf23d4045a48677b7993457",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Design-and-build contractors and heating installers on Brussels permit projects are directly concerned.",
+        "blind": true
+      },
+      "notes": "Read art. 2.2.28 §§ 1, 1/1, 1/2 and 2 in NL and FR with footnotes, and definitions of new/assimilated/heavily renovated units."
+    },
+    {
+      "propositionId": "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1",
+      "inputSha256": "a70c45771945889353798d0453afe1ddaa55d813ecc81e11964b5ff374b865b6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines different rules with different actors: art. 2.2.15 (enabling power: the government sets EPB requirements for technical installations and may require building automation and control from 31 December 2024), art. 2.2.17 §§ 1-2 (accessible parts of heating and air-conditioning systems are checked by an EPB controller at installation, modification and regular intervals) and art. 2.2.17 § 3 (the controller gives users the results and recommendations).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into: art. 2.2.15 government powers (including the building-automation power); art. 2.2.17 §§ 1-2 controls; art. 2.2.17 § 3 controller's reporting duty.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 2.2.15 imposes no direct duty on installers or users; the duty arises only from the government's implementing requirements. The actor/action text ('installations meet government-set EPB requirements') should say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State art. 2.2.15 as a government power and keep installers/users only for the requirements set under it."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2.2.16 allows a full or partial derogation from the technical-installation EPB requirements where compliance is technically, functionally or economically not feasible, requested from Brussels Environment before the art. 2.2.17 control or within the government's time limit; the record lists no exceptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 2.2.16 as an exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-831d838873db058fccb3e3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa014181145c5c13d5b24e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03601477bc93960a44b94021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-031f6ebc06af6d04962d24bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21b3c583b5ba9447fd37390f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government implementing decrees under COBRACE (not archived; not read)",
+        "Amendments to COBRACE after the Justel text update of 28 March 2025 (no later consolidation or amending ordinance archived; currency after that date unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "a70c45771945889353798d0453afe1ddaa55d813ecc81e11964b5ff374b865b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating and air-conditioning installers in Brussels work with EPB controller checks.",
+        "blind": true
+      },
+      "notes": "Read arts. 2.2.14 to 2.2.17/1 (NL, and FR for 2.2.15 and 2.2.17 § 1), arts. 2.6.2 and 2.6.5, 7°/17°/18°. Quotes accurate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.4
+    }
+  ],
+  "notes": "Blind initial review; binding texts read locally from legal-sources (NL and FR COBRACE Justel copies updated to 28 March 2025; Flemish Codex JSON)."
+}

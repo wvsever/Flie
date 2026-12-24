@@ -1,0 +1,704 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e86fde27910cfe02ecc6ddc5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:58:20Z",
+  "completedAt": "2026-12-24T14:03:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+    "lk-1912c637-a43f-4f8c-a1db-d0df97d50ed9",
+    "lk-22af8fb3-1739-4903-9b84-17875f08f863",
+    "lk-3d963930-5338-4934-a2a7-29c91344ad93",
+    "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+    "lk-71b090da-6c31-4634-9fd3-2021da923625",
+    "lk-8608fc91-1059-4f21-9d04-12ca87e8d7cf",
+    "lk-a11c191f-04ec-4264-8b54-510a1a27b711",
+    "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31",
+    "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+      "inputSha256": "d6ae36d89e3c6b139e081888f4825fb8754c50f6ece388ba29c203a83f69f8af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation asks to verify commencement 'including 1 September 2026 for article 11.2/2.1'. Art. 11.2/2.1 (version 1540861 from 1 September 2026) is a separate article on minimum energy performance after transfers; it does not amend art. 11.2.1, whose version 1540860 runs from 21 March 2026 with no end date and no future version in the archived Codex JSON. The note is misleading.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that art. 11.2.1 is read in version 1540860 (from 21 March 2026, no end date or future version in the archived copy) and drop the reference to art. 11.2/2.1.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 11.2.1 § 2 is passive ('wordt een geldig energieprestatiecertificaat aangebracht'); the decree names no duty-bearer. The actor text describes buildings, not a person.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say the decree does not name who must display the certificate (owner, user or occupant to be identified from implementing rules, not read).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3de825b086e947dd67c7336a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73366566bce9764024d6cd44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Energy Order (Energiebesluit) rules on determining usable floor area and on which parts of the EPC are displayed (implementing rules delegated by art. 11.2.1 § 2, not read for this record)."
+      ],
+      "attestation": {
+        "propositionSha256": "d6ae36d89e3c6b139e081888f4825fb8754c50f6ece388ba29c203a83f69f8af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company occupying, building or handing over a public-service or frequently visited non-residential building over the thresholds may meet the display duty; it is context, not a site duty.",
+        "blind": true
+      },
+      "notes": "Quotations match Codex JSON art. 11.2.1 version 1540860 (from 21 March 2026, open-ended). Both thresholds (public-service buildings: 1,000 → 500 m² in 2013 → 250 m² in 2015; frequently visited non-residential > 500 m² from 2013) are correctly stated; one display duty with alternative scopes. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-1912c637-a43f-4f8c-a1db-d0df97d50ed9",
+      "inputSha256": "c8247282ae8769b23fc10b34e12f3994134daebe0f7cd4daa74dfca7c212da67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5c809c6897ac241ae68d82d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac39b592d8d45d118e409d36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785aa806d78647066b41ea03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0535a6b225d16a5b4ca866d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b843a8328dffc23069f2c370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abfb3d649b8cf27add474f77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f72e9d8bb406563a4a98dd5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5e5c8a46e7f8ed1c05f1bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown.",
+        "Brussels government decree specifying the content of the EPB proposal (art. 2.2.5 § 6), not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c8247282ae8769b23fc10b34e12f3994134daebe0f7cd4daa74dfca7c212da67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Brussels design-and-build contractor that files or prepares urban planning permit applications for EPB units.",
+        "blind": true
+      },
+      "notes": "Current NL and FR text (art. 2.2.5 §§ 1-3, FR 'conseiller PEB') match. The future version replaces adviser by 'EPB-deskundige'/'expert PEB'; the definition of 'EPB-deskundige' in art. 2.1.1, 15° (future) has 'Inwerkingtreding: onbepaald' (ORD 2024-03-07/16, art. 9 §12-§13), so the current 'EPB-adviseur' wording governs; the limitation correctly keeps the footnote inconsistency open. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-22af8fb3-1739-4903-9b84-17875f08f863",
+      "inputSha256": "81f319dc0f859e90cbdbfa81db1d71f9f4c712b07d251990990d07a2332c9b73",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 2.6.4 § 4 measures the three-year repeat period from the date of the document referred to in arts. 2.6.1, 2.6.2 or 2.6.3, not from the earlier fine; and § 1 applies the procedure of arts. 45, 47, 49, 51 and 54 of the Brussels environmental inspection code, with the fine paid to the Energy Policy Fund (§ 2). These are not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say the doubling applies to a new breach found within three years of the date of the document on which the fine was based, and add that art. 2.6.4 §§ 1-2 apply the inspection-code procedure.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65639372adb3b1e8505b3fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b89a3b5bd347b5ef765b9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6694aaf38cb603bbefd8627e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449bb07de393b23eb828903f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc113754bdb05b02f928567a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown.",
+        "Brussels Code of environmental inspection (arts. 45-54) applied by art. 2.6.4 § 1, not read for this record; annex 2.4 of COBRACE not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "81f319dc0f859e90cbdbfa81db1d71f9f4c712b07d251990990d07a2332c9b73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Brussels contractor acting as declarant (own-account works) can be fined; for client works the declarant bears the fine and the contractor faces only contractual recourse.",
+        "blind": true
+      },
+      "notes": "All amounts, the 125 euro floor, the five-year limit, § 3 and § 4 of art. 2.6.4 match the text in force since 1 April 2024. These are administrative fines in euro set by the ordinance; Criminal Code art. 78 multipliers do not apply. Art. 2.6.1/1 (certificate-based fine) is a separate rule. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-3d963930-5338-4934-a2a7-29c91344ad93",
+      "inputSha256": "31fa9526fd7a6fd883d7cd4e75e85ce53c178e65c97a576dffaa0c3826362e7d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two separate administrative-fine rules: art. 2.6.2 (breach of art. 2.2.15 installation requirements shown by the art. 2.2.17 check document; 125 to 25,000 euro by power and gap; five years after filing the document) and art. 2.6.2/1 (breach of the art. 2.2.28 boiler obligations shown by the EPB declaration, certificate or check document; 3,000 to 125,000 euro per boiler; five years after the finding; inserted from 1 April 2024). Triggers, evidence documents, amounts, limitation periods and the art. 2.6.4 § 4 doubling (which names art. 2.6.2 but not 2.6.2/1) differ.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record for art. 2.6.2 (e1, e2, e4, e6) and one for art. 2.6.2/1 (e3, e4, e5), each with its own trigger, amount range, timing and limitations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19bb691d03dad5d8c7a61eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b2bbddf0c10c224debc303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-449bb07de393b23eb828903f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc113754bdb05b02f928567a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b89a3b5bd347b5ef765b9ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown.",
+        "Brussels government decree on heating and air-conditioning systems (EPB requirements under art. 2.2.15 and any fine bands under arts. 2.6.2 and 2.6.2/1), not archived."
+      ],
+      "notes": "Quotations, amounts and the non-classified-installation condition are correct. Art. 2.6.5 is numbered 1° to 18°; the stale 'g)' cross-reference is correctly bounded in the limitations (7° appears to be the corresponding point)."
+    },
+    {
+      "propositionId": "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+      "inputSha256": "8d6959725a1fa406664bccce4ac2c591f388b57cd809cf294de12be33d1e77bd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The timing field and action state boilers installed 'from 1 June 2025'. The Dutch copy is garbled ('nss 1 juni 2025'), but the equally authentic French text archived as brussels-air-climate-energy-code-2013-fr reads 'Toute chaudière alimentée par un combustible liquide, placée après le 1er juin 2025' (p-6a370b099e886d2d8ab944de). The boundary is therefore 'after 1 June 2025', not 'from'; the archived evidence settles the point that the title leaves open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State 'installed after 1 June 2025' (French authentic text 'placée après le 1er juin 2025'), add the French quotation as evidence, and keep a limitation that the Dutch archived word is garbled.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 2.2.28 § 2 tells the government to organise the appeal 'taking into account' the listed elements (Environment College, registered letter within thirty working days, 60/75-day decision, tacit confirmation); it is a framework for the implementing decree, not a self-standing appeal right. The derogation criteria and procedure are also left to the government.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Say the derogation and appeal are organised by government decree along the listed elements, and that the decree was not read.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc381cf4484761ac2c48e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a370b099e886d2d8ab944de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7761f05bd798495dcfdd783f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e46ffb8d0e3f72dac5d04d01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b2bbddf0c10c224debc303",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown.",
+        "Brussels government decree setting derogation criteria, procedure and appeal for art. 2.2.28 § 2, not archived.",
+        "Provisions under art. 28 of the Brussels electricity market ordinance of 19 July 2001 on sustainability criteria for renewable liquid fuel, not read."
+      ],
+      "notes": "Conditions 1° and 2°, the renewable-liquid-fuel definition and the derogation text match NL and FR. Fines for breach are in art. 2.6.2/1 (separate record). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-71b090da-6c31-4634-9fd3-2021da923625",
+      "inputSha256": "65d9a8507f9f0c3ecdf932e86c54157eb6d6b6c181e6a563076bf17e9012651a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles five independent definitions of art. 2.1.1 (9° EPB declaration, 10° declarant, 15° EPB adviser, 18° EPB controller, 39° installateur HE) plus the future 15° 'EPB-deskundige'. Each defined term is a separate rule that other records depend on (e.g. the declarant for arts. 2.6.1 and 2.2.5, the EPB controller for art. 2.2.17), and a correction or currency change in one (the adviser/expert switch) would invalidate the whole record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into one definition record per term (at least 9°, 10°, 15° current with the future 15° kept as a timing note, 18° and 39°).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ee1ef4f2da877d54fb5c987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f72e9d8bb406563a4a98dd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483b83aea2c3bb683c206722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a18e3c4040fc7d363f5d4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0c231e97ab1819000d6f76a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8eb5a8282093dd262f3c14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5e5c8a46e7f8ed1c05f1bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-163fe9761a847fd27e7f7945",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown."
+      ],
+      "notes": "Each quoted definition matches the current version (footnotes 3, 7 and 8 in force 1 January 2019 / 1 April 2024). The future 15° depends on ORD 2024-03-07/16 art. 9 §12-§13 with 'Inwerkingtreding: onbepaald', as the record says. Overlaps with lk-3be68494 only by adjacent points (3°-5°), not a duplicate."
+    },
+    {
+      "propositionId": "lk-8608fc91-1059-4f21-9d04-12ca87e8d7cf",
+      "inputSha256": "fe99b13892161570c0314e358beb6a2f7778a71b0a1ffce0b4bd4e6eab9e90a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'Drawn up by an approved expert' anticipates the EPB-deskundige; in the current art. 2.1.1 the certificates are issued by the 'certificateur' (16°), and the 'EPB-deskundige' definition is future law with no commencement date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'issued by an approved certifier (art. 2.1.1, 16°); the future EPB expert role is not yet in force'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-daf1d9468df417740f8d87f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf5f118747aba3091f0a8aa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78a0d187cd956a6a0405c235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e06fda500dece1c2485a6ecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown.",
+        "Brussels government decree on form and content of the EPB certificate (art. 2.2.4/1 § 3), not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "fe99b13892161570c0314e358beb6a2f7778a71b0a1ffce0b4bd4e6eab9e90a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Informational for Brussels renovation contractors reading a client's EPB certificate; no direct contractor duty.",
+        "blind": true
+      },
+      "notes": "Art. 2.2.4/1 §§ 1-2 inserted by ORD 2024-03-07/16 art. 20, in force 1 April 2024; no future version of this article in the copy. Content and ten-year maximum validity are correctly stated. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-a11c191f-04ec-4264-8b54-510a1a27b711",
+      "inputSha256": "90b5079bad555d033fe5af321c32720843ded7533200ee97de120334884effe0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b192a2a9c7e444162026b30e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-461567b205d633be042b99a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "90b5079bad555d033fe5af321c32720843ded7533200ee97de120334884effe0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds Brussels heating installers and contractors placing heat generators.",
+        "blind": true
+      },
+      "notes": "French authentic text 'A partir du 1er septembre 2021, il est interdit de placer des générateurs de chaleur alimentés au charbon' confirms the reading of the truncated Dutch 'anaf'. Art. 2.2.28 § 2 derogations refer to 'paragraphes précédents' of art. 2.2.28 only, so none applies to art. 2.2.27. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31",
+      "inputSha256": "d2661a29c071b360ff0549447e265d2d74056f78daf23d4045a48677b7993457",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a370b099e886d2d8ab944de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc381cf4484761ac2c48e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e46ffb8d0e3f72dac5d04d01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown.",
+        "Brussels government decree defining an efficient thermal energy network and the derogation criteria (art. 2.2.28 §§ 1/1 and 2), not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "d2661a29c071b360ff0549447e265d2d74056f78daf23d4045a48677b7993457",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the design and heating installation of Brussels new, assimilated (from 2025) and heavily renovated (from 2030) EPB projects that contractors build.",
+        "blind": true
+      },
+      "notes": "NL and FR (\"pour lequel il existe une demande de permis d'urbanisme\") agree; the limitation correctly leaves open whether the 2025 date attaches to applications filed from that date. Quotations, dates and the § 2 derogation are correct; wording from ORD 2024-03-07/16 art. 45, in force 1 April 2024. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1",
+      "inputSha256": "a70c45771945889353798d0453afe1ddaa55d813ecc81e11964b5ff374b865b6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record merges two different rules: art. 2.2.15 (an enabling power: the government sets EPB requirements for technical installations and may require building automation and control systems from 31 December 2024 where technically and economically feasible) and art. 2.2.17 (a duty: accessible parts of heating and air-conditioning systems are checked by an EPB controller at installation, modification and regular intervals, and the controller gives users results and recommendations). They have different actors, modality (power vs. obligation) and timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into a record for art. 2.2.15 (e1, e2; enabling power, modality 'may') and one for art. 2.2.17 §§ 1-3 (e3, e4, e5).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2.2.16 (context passage p-03601477bc93960a44b94021) allows a full or partial derogation from the EPB requirements for technical installations where compliance is technically, functionally or economically not feasible, requested from Brussels Environment before the art. 2.2.17 check; the record has no exceptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "In the art. 2.2.15 successor, add the art. 2.2.16 derogation as an exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-831d838873db058fccb3e3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa014181145c5c13d5b24e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-031f6ebc06af6d04962d24bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03601477bc93960a44b94021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21b3c583b5ba9447fd37390f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19bb691d03dad5d8c7a61eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidations of COBRACE (Dutch and French Justel text after the 28 March 2025 update) are not archived; currency after that date is unknown.",
+        "Brussels government decree on EPB requirements, maintenance and checks of heating and air-conditioning systems (arts. 2.2.15 and 2.2.17 § 4), not archived."
+      ],
+      "notes": "Quotations match the current text (art. 2.2.15 as amended by ORD 2024-03-07/16 art. 41; art. 2.2.17 by art. 43 and art. 10,3°, in force 1 April 2024). No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "notes": "Blind initial review against archived Justel NL/FR COBRACE (updated to 28 March 2025) and Codex JSON of the Flemish Energy Decree."
+}
