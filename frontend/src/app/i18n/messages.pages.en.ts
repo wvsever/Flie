@@ -1241,6 +1241,8 @@ export const pagesEn = {
     'The customer can withdraw within 14 days. Give the withdrawal information and the model form before signing; without them the customer has 12 months more. Urgent repairs the customer called you for are an exception.',
   'contract.note.withdrawal-until':
     'Signed: the customer can withdraw up to and including {date}, for a contract for services.',
+  'contract.note.withdrawal-moved':
+    'Signed: the customer can withdraw up to and including {date}, for a contract for services. The 14 days end on {counted}, a weekend day or public holiday, so the period runs to the next working day (Regulation 1182/71, art. 3).',
   'contract.copy.insurance':
     'Ten-year liability insurance: {insurer}, enterprise number {number}, policy number {policy}.',
   'contract.copy.dutchOnly':

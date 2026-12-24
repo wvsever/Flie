@@ -1278,6 +1278,8 @@ export const pagesFr: PageMessages = {
     'Le client peut se rétracter dans les 14 jours. Remettez l’information sur la rétractation et le formulaire type avant la signature ; sans eux, le client a 12 mois de plus. Les réparations urgentes pour lesquelles le client vous a appelé sont une exception.',
   'contract.note.withdrawal-until':
     'Signé : le client peut se rétracter jusqu’au {date} inclus, pour un contrat de services.',
+  'contract.note.withdrawal-moved':
+    'Signé : le client peut se rétracter jusqu’au {date} inclus, pour un contrat de services. Les 14 jours se terminent le {counted}, un jour de week-end ou férié, donc le délai court jusqu’au jour ouvrable suivant (règlement 1182/71, art. 3).',
   'contract.copy.insurance':
     'Assurance de la responsabilité décennale : {insurer}, numéro d’entreprise {number}, numéro de police {policy}.',
   'contract.copy.dutchOnly':

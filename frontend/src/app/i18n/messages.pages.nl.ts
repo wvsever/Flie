@@ -1261,6 +1261,8 @@ export const pagesNl: PageMessages = {
     'De klant kan binnen 14 dagen herroepen. Geef de herroepingsinformatie en het modelformulier voor de ondertekening; zonder die informatie krijgt de klant 12 maanden extra. Dringende herstellingen waarvoor de klant u liet komen zijn een uitzondering.',
   'contract.note.withdrawal-until':
     'Getekend: de klant kan herroepen tot en met {date}, bij een dienstenovereenkomst.',
+  'contract.note.withdrawal-moved':
+    'Getekend: de klant kan herroepen tot en met {date}, bij een dienstenovereenkomst. De 14 dagen eindigen op {counted}, een weekenddag of feestdag, dus loopt de termijn tot de volgende werkdag (Verordening 1182/71, art. 3).',
   'contract.copy.insurance':
     'Verzekering tienjarige aansprakelijkheid: {insurer}, ondernemingsnummer {number}, polisnummer {policy}.',
   'contract.copy.dutchOnly':
