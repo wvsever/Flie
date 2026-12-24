@@ -39,3 +39,7 @@ Working out interest and costs (art. XIX.4; the law on late payment between busi
 - **A second number of years.** Rejected: one more setting for the same kind of record.
 - **"Paid" as a tick.** Rejected: it cannot hold a part payment, a withheld part or a refund.
 - **Proposing costs after the term.** Rejected: whether the contract allows them, and how much, is not something Flie can know.
+
+## Amendment: interest, costs and the bank file (24 December 2026)
+
+The office can work out interest and costs on a late invoice, with a letter ([ADR 0177](0177-interest-and-costs-on-late-payment.md)); the first reminder still asks neither. Payments can be recorded from a bank file read on the device ([ADR 0178](0178-matching-a-bank-file.md)).

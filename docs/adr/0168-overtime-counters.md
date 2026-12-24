@@ -29,3 +29,7 @@ Recorded time does not say on which legal ground an hour above the limits was wo
 - **"Hours still to recover", or rest days due as hours divided by eight.** Rejected: the second reading showed that neither is an upper or a lower bound.
 - **A meter for the internal limit of 143 hours.** Rejected: it needs every absence and the grounds. The page shows a reminder from 143 hours instead.
 - **A page of its own.** Rejected: the same weeks are already read here.
+
+## Amendment, 24 December 2026: a worksheet
+
+[ADR 0182](0182-recovery-worksheet.md) adds a worksheet where the office types what Flie cannot know. The two rejected figures stay rejected as something Flie works out by itself.

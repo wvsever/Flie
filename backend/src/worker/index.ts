@@ -317,7 +317,12 @@ import * as supplierInvoices from '../application/supplier-invoices';
 import * as supplierSettlements from '../application/supplier-settlements';
 import { D1SettlementStore } from './adapters/d1-settlement-store';
 import * as customerPayments from '../application/customer-payments';
+import * as invoiceSends from '../application/e-invoice-sends';
+import { D1InvoiceSendStore } from './adapters/d1-invoice-send-store';
+import { eInvoiceProvider } from './e-invoice-provider';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
+import * as interestRates from '../application/interest-rates';
+import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
 import * as quotationFollowUps from '../application/quotation-follow-ups';
 import { D1FollowUpStore } from './adapters/d1-follow-up-store';
 import * as paymentHolds from '../application/payment-holds';
@@ -2921,7 +2926,9 @@ const heldDeps = (c: Context): heldAmounts.HeldAmountDeps => ({
   ...c.sites,
   held: new D1HeldAmountStore(c.env.DB),
 });
-const contractDeps = (c: Context): maintenanceContracts.MaintenanceContractDeps => ({
+const contractDeps = (
+  c: Context,
+): maintenanceContracts.MaintenanceContractDeps & planning.PlanningDeps => ({
   ...c.sites,
   contracts: new D1MaintenanceContractStore(c.env.DB),
 });
@@ -3258,6 +3265,9 @@ const HANDED_OVER_HANDLERS = {
   ),
   'maintenanceContract.update': siteMutation((c, b) =>
     maintenanceContracts.updateContract(contractDeps(c), c.actor, id(c), b),
+  ),
+  'maintenanceContract.visits.add': added((c, b) =>
+    maintenanceContracts.planVisit(contractDeps(c), c.actor, id(c), b),
   ),
   'maintenanceContract.remove': siteRead(
     (c) => maintenanceContracts.removeContract(contractDeps(c), c.actor, id(c)),
@@ -3699,6 +3709,17 @@ function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
   return { ...c.sites, customerPayments: new D1CustomerPaymentStore(c.env.DB) };
 }
 
+const invoiceSendDeps = (c: Context): invoiceSends.EInvoiceSendDeps => ({
+  clock: c.sites.clock,
+  sends: new D1InvoiceSendStore(c.env.DB),
+  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+});
+
+const interestRateDeps = (c: Context): interestRates.InterestRateDeps => ({
+  interestRates: new D1InterestRateStore(c.env.DB),
+  clock: c.sites.clock,
+});
+
 function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
   return {
     followUps: new D1FollowUpStore(c.env.DB),
@@ -3802,12 +3823,40 @@ const OFFICE_MONEY_HANDLERS = {
       const result = await customerPayments.addPaymentEntry(deps, c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
     }),
+  'invoiceSends.list': siteRead(
+    (c) => invoiceSends.listInvoiceSends(invoiceSendDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'invoiceSends.send': (c) =>
+    withJson(
+      c,
+      async (body) => {
+        const result = await invoiceSends.sendInvoice(invoiceSendDeps(c), c.actor, id(c), body);
+        return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+      },
+      // The file, with room for the characters JSON escapes.
+      1_100_000,
+    ),
+  'invoiceSends.followUp': siteMutation((c) =>
+    invoiceSends.followUpSend(invoiceSendDeps(c), c.actor, id(c)),
+  ),
+  'invoiceSends.file': siteRead(
+    (c) => invoiceSends.readSentFile(invoiceSendDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'customerPayments.saveCollection': siteMutation((c, b) =>
     customerPayments.saveCollection(customerPaymentDeps(c), c.actor, id(c), b),
   ),
   'customerPaymentEntry.remove': siteRead(
     (c) => customerPayments.removePaymentEntry(customerPaymentDeps(c), c.actor, id(c)),
     (value) => value,
+  ),
+  'interestRates.list': siteRead(
+    (c) => interestRates.listInterestRates(interestRateDeps(c), c.actor),
+    (value) => value,
+  ),
+  'interestRates.save': siteMutation((c, b) =>
+    interestRates.saveInterestRate(interestRateDeps(c), c.actor, b),
   ),
   'quotationFollowUps.list': siteRead(
     (c) => quotationFollowUps.listFollowUps(followUpDeps(c), c.actor),
@@ -3832,6 +3881,13 @@ const OFFICE_MONEY_HANDLERS = {
     }),
   'supplierInvoiceSettlement.remove': siteRead(
     (c) => supplierSettlements.removeSettlement(settlementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'supplierPaymentFiles.add': added((c, b) =>
+    supplierSettlements.addPaymentFile(settlementDeps(c), c.actor, b),
+  ),
+  'supplierPaymentFile.remove': siteRead(
+    (c) => supplierSettlements.removePaymentFile(settlementDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'paymentHolds.list': siteRead(

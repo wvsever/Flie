@@ -1921,6 +1921,12 @@ export class D1RetentionStore implements RetentionStore {
     const matches = ['supplier_invoice_order_lines', 'supplier_invoice_orders'].map((table) =>
       this.db.prepare(`DELETE FROM ${table} WHERE invoice_id IN (${old})`).bind(beforeDay, limit),
     );
+    // Which payment files they went into (BC70, ADR 0179).
+    matches.push(
+      this.db
+        .prepare(`DELETE FROM supplier_payment_file_lines WHERE invoice_id IN (${old})`)
+        .bind(beforeDay, limit),
+    );
     // An amount held back from one keeps standing without the link (BC68, ADR 0172).
     matches.push(
       this.db
@@ -1945,7 +1951,7 @@ export class D1RetentionStore implements RetentionStore {
       ORDER BY f.closed_on, f.id LIMIT ?2`;
     const statement = (sql: string): D1PreparedStatement =>
       this.db.prepare(sql).bind(beforeDay, limit);
-    const [, , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
+    const [, , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
       await this.db.batch([
         ...matches,
         statement(`DELETE FROM supplier_invoice_settlements

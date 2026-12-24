@@ -10,6 +10,8 @@ import { hoursLabel } from '../shared/absences';
 import { SelectField, TextField, type SelectOption } from '../shared/text-field';
 import { PRINT_AREA_STYLES, printArea } from '../shared/print-area';
 import { RegisterActions, RegisterHead, RegisterPage, type Stored } from './people-register-page';
+import { TrainingNeeds, type TrainingIdea } from './training-needs';
+import { TrainingQualifications } from './training-qualifications';
 import {
   claimAmount,
   DAY_MINUTES,
@@ -64,7 +66,14 @@ const BLANK: Draft = {
  */
 @Component({
   selector: 'flie-trainings',
-  imports: [RegisterActions, RegisterHead, SelectField, TextField],
+  imports: [
+    RegisterActions,
+    RegisterHead,
+    SelectField,
+    TextField,
+    TrainingNeeds,
+    TrainingQualifications,
+  ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: PRINT_AREA_STYLES,
@@ -288,6 +297,9 @@ const BLANK: Draft = {
                       {{ i18n.t('trainings.printClaim') }}
                     </button>
                   }
+                  @if (row.record.attendance.length > 0) {
+                    <flie-training-qualifications [training]="row.record" [nameOf]="nameOf" />
+                  }
                 </div>
                 <flie-register-actions
                   [what]="row.record.title"
@@ -300,6 +312,10 @@ const BLANK: Draft = {
               <li class="muted">{{ i18n.t('trainings.empty') }}</li>
             }
           </ul>
+        </section>
+
+        <section class="card" aria-labelledby="training-needs">
+          <flie-training-needs [today]="today()" [workers]="active()" (planned)="begin($event)" />
         </section>
 
         <section class="card" aria-labelledby="training-year">
@@ -426,6 +442,16 @@ export class TrainingsPage extends RegisterPage<Training> implements OnInit {
     return end !== '' && end < today ? end : today;
   });
 
+  protected readonly nameOf = (workerId: string): string => this.name(workerId);
+  protected readonly active = computed(
+    () =>
+      new Map(
+        this.workers()
+          .filter((worker) => worker.active && !worker.erased)
+          .map((worker) => [worker.id, worker.displayName]),
+      ),
+  );
+
   protected readonly rows = computed(() => {
     const [records, today] = [this.records(), this.today()];
     return records.map((record) => ({
@@ -535,6 +561,13 @@ export class TrainingsPage extends RegisterPage<Training> implements OnInit {
 
   protected set(change: Partial<Draft>): void {
     this.draft.update((draft) => ({ ...draft, ...change }));
+  }
+
+  /** Starts a new training from qualifications that end soon. */
+  protected begin({ title, people }: TrainingIdea): void {
+    this.cancel();
+    this.set({ title, plannedPeople: String(people) });
+    document.getElementById('training-form')?.scrollIntoView();
   }
 
   /** Adds one worker's hours of a day to the form; the same worker and day again replaces them. */

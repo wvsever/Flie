@@ -17,6 +17,8 @@ import { FormField, type FieldOption } from '../shared/form-field';
 import type { PageRun } from '../shared/page-run';
 import { PrintPaper } from '../shared/print-paper';
 import { HeldAmountForm } from './held-amount-form';
+import { InterestRateForm } from './interest-rate-form';
+import { percentText, type InterestRate } from './interest-rules';
 import {
   askable,
   centsText,
@@ -24,6 +26,7 @@ import {
   PARTS,
   readCents,
   releaseBy,
+  releaseInterest,
   unasked,
   type HeldAmount,
   type HeldDocument,
@@ -35,7 +38,7 @@ import {
 /** One amount held back or guarantee (BC68, ADR 0131), its requests, and the letter that asks. */
 @Component({
   selector: 'flie-held-amount',
-  imports: [FormField, HeldAmountForm, PrintPaper, RouterLink],
+  imports: [FormField, HeldAmountForm, InterestRateForm, PrintPaper, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p>
@@ -88,6 +91,9 @@ import {
               >{{ partName(release.part) }}: {{ euro(release.amountCents) }}</span
             >
             <span class="row-meta">{{ line(release) }}</span>
+            @for (text of interest(release); track text) {
+              <span class="row-meta" data-interest>{{ text }}</span>
+            }
           </div>
           <div class="row-actions">
             @if (release.releasedOn === null) {
@@ -114,6 +120,9 @@ import {
         <li class="muted">{{ i18n.t('held.releases.none') }}</li>
       }
     </ul>
+    @for (period of missingRates(); track period) {
+      <flie-interest-rate-form kind="legal" [startsOn]="period" (saved)="ratesSaved.emit($event)" />
+    }
     @if (free() > 0) {
       <form class="form" (submit)="ask($event)">
         <flie-form-field
@@ -175,6 +184,9 @@ import {
             })
           }}
         </p>
+        @if (letterInterest(); as text) {
+          <p>{{ text }}</p>
+        }
         <p class="paper-sign">{{ company.name() }}</p>
       </article>
     }
@@ -204,6 +216,9 @@ export class HeldAmountDetail {
   readonly documents = input<readonly HeldDocument[]>([]);
   readonly today = input.required<string>();
   readonly run = input.required<PageRun>();
+  /** Official rates the office typed for periods this version does not know (ADR 0177). */
+  readonly rates = input<readonly InterestRate[]>([]);
+  readonly ratesSaved = output<readonly InterestRate[]>();
   readonly gone = output();
 
   protected readonly dots = '…………………………';
@@ -240,6 +255,29 @@ export class HeldAmountDetail {
       date: since === null ? this.dots : this.day(since),
     });
   });
+  /** Years whose legal rate the office still has to type. */
+  protected readonly missingRates = computed(() => [
+    ...new Set(
+      this.held().releases.flatMap(
+        (release) =>
+          releaseInterest(this.held(), release, this.today(), this.rates())?.missing ?? [],
+      ),
+    ),
+  ]);
+  /** What the letter asks on top when the last open request is late. */
+  protected readonly letterInterest = computed(() => {
+    const open = this.held()
+      .releases.filter((release) => release.releasedOn === null)
+      .at(-1);
+    if (open === undefined) return null;
+    const due = releaseInterest(this.held(), open, this.today(), this.rates());
+    return due === null || due.missing.length > 0
+      ? null
+      : this.i18n.t('held.doc.interest', {
+          day: this.day(this.today()),
+          amount: this.euro(due.totalCents),
+        });
+  });
   /** Kept until the request is added or edited, so sending it again adds it once. */
   private sendId: string = crypto.randomUUID();
 
@@ -275,6 +313,21 @@ export class HeldAmountDetail {
     ]
       .filter((part) => part !== '')
       .join(' · ');
+  }
+
+  /** Interest on a late release, line by line; nothing while a rate is missing. */
+  protected interest(release: Release): string[] {
+    const due = releaseInterest(this.held(), release, this.today(), this.rates());
+    return due === null || due.missing.length > 0
+      ? []
+      : due.lines.map((line) =>
+          this.i18n.t('held.interest', {
+            amount: this.euro(line.interestCents),
+            rate: percentText(line.rateBp, this.i18n.locale()),
+            from: this.day(line.from),
+            until: this.day(line.until),
+          }),
+        );
   }
 
   protected renew(): void {

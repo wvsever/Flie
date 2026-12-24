@@ -34,3 +34,7 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 ## Amendment, 23 December 2026
 
 For a project marked as a public works contract, the card fills in the contract's reference and the file carries it ([ADR 0094](0094-claim-detailed-statement.md)). The other reference rules of public authorities were still not read.
+
+## Amendment, 24 December 2026
+
+An installation can hand the file to a provider from the same card ([ADR 0184](0184-handing-invoices-to-a-peppol-provider.md)). Only a mock provider exists.

@@ -10817,13 +10817,44 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /maintenance-contracts/{id}/visits:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: planMaintenanceContractVisit
+      summary: Plan a visit under a contract (administrators, BC76, ADR 0181).
+      description: >-
+        Adds a shift to the draft plan at the contract's site, with the contract's name as its note, by the rules of
+        POST /plan/shifts; workers see it once the plan is published. The browser chooses the id; the same id and
+        fields again answers 200, other fields or another contract 409 mutation-reused. 409 contract-ended for a day
+        after the contract stopped, 409 switched-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, date, startsAt, endsAt]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                date: { type: string, format: date }
+                startsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+                endsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+      responses:
+        '200': { description: The visit was planned before. }
+        '201': { description: Planned. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /handover-reminders:
     get:
       operationId: getHandoverReminders
       summary: What the overview shows administrators about work that was handed over (BC64, BC65, BC68, BC76).
       description: >-
         Guarantees and warranties ending within 60 days, complaints not closed yet, amounts not wholly released and
-        contracts that renew. A part whose company choice is off is empty.
+        contracts that renew or promise visits. A part whose company choice is off is empty.
       responses:
         '200':
           description: The records; the browser works out which day matters.
@@ -13378,6 +13409,97 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/sends:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listInvoiceSends
+      summary: What was handed to the company's Peppol provider for an issued invoice (administrators).
+      responses:
+        '200':
+          description: The configured provider, or null, and the sends, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [provider, sends]
+                properties:
+                  provider: { type: [string, 'null'] }
+                  sends:
+                    type: array
+                    items: { $ref: '#/components/schemas/InvoiceSend' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: sendInvoice
+      summary: Hand an issued invoice's structured file to the company's Peppol provider (administrators).
+      description: >-
+        The file must state the invoice as issued. An invoice goes out once: 409 already-sent unless the earlier send was refused, switched-off without a provider.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, xml]
+              properties:
+                id: { type: string, format: uuid }
+                xml: { type: string, minLength: 1, maxLength: 500000 }
+      responses:
+        '200':
+          description: The same request was recorded before.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSendResult' }
+        '201':
+          description: Recorded; the state says what the provider answered.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSendResult' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoice-sends/{id}/follow-up:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: followUpInvoiceSend
+      summary: Offer an unconfirmed send again with the same file, or ask what became of one (administrators).
+      description: >-
+        409 switched-off without a provider, other-provider when another one is configured now.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The send as it is now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSend' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /invoice-sends/{id}/file:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSentInvoiceFile
+      summary: The structured file exactly as it was handed over (administrators).
+      responses:
+        '200':
+          description: The file.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [xml]
+                properties:
+                  xml: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /invoice-payment-entries/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -13483,7 +13605,8 @@ paths:
       summary: Supplier invoices with what is still open, and what settled them (administrators, BC70, ADR 0135).
       description: >-
         openCents is what an invoice still asks, or what a credit note still has to set off. payments are recorded payments with
-        an amount no invoice is linked to yet. Flie pays nothing and prepares no transfer.
+        an amount no invoice is linked to yet. filed says which
+        invoices went into a payment file made in the browser; Flie pays nothing and does not know whether the bank did.
       responses:
         '200':
           description: The documents, the links and the payments without one.
@@ -13491,7 +13614,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [documents, settlements, payments, truncated]
+                required: [documents, settlements, payments, filed, truncated]
                 properties:
                   documents:
                     { type: array, items: { $ref: '#/components/schemas/PayableDocument' } }
@@ -13502,6 +13625,8 @@ paths:
                     }
                   payments:
                     { type: array, items: { $ref: '#/components/schemas/UnlinkedSupplierPayment' } }
+                  filed:
+                    { type: array, items: { $ref: '#/components/schemas/FiledSupplierInvoice' } }
                   truncated: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
@@ -13564,6 +13689,92 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /supplier-payment-files:
+    post:
+      operationId: recordSupplierPaymentFile
+      summary: Remember which invoices went into a payment file for the bank (administrators, BC70, ADR 0179).
+      description: >-
+        The browser makes the file itself; its account numbers and names are never sent. 422 over-invoice when an amount is more
+        than the invoice still has. The browser chooses the id; the same id and lines again answers 200, other lines 409
+        mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, payOn, lines]
+              properties:
+                id: { type: string, format: uuid }
+                payOn: { type: string, format: date }
+                lines:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items:
+                    type: object
+                    required: [invoiceId, amountCents]
+                    properties:
+                      invoiceId: { type: string, format: uuid }
+                      amountCents: { type: integer, minimum: 1 }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201': { description: Remembered. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /supplier-payment-files/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: forgetSupplierPaymentFile
+      summary: Forget a payment file that nobody gave to the bank (administrators).
+      responses:
+        '200': { description: Forgotten; the invoices stay. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /interest-rates:
+    get:
+      operationId: listInterestRates
+      summary: Official rates of interest on a late payment that the office typed (administrators, ADR 0177).
+      description: >-
+        Only periods the installed version does not know. The browser holds the published rates and works out the interest.
+      responses:
+        '200': { $ref: '#/components/responses/InterestRates' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveInterestRate
+      summary: Store the official rate of one half year or year, or remove it (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, startsOn, rateBp]
+              properties:
+                kind: { type: string, enum: [commercial, legal] }
+                startsOn:
+                  {
+                    type: string,
+                    format: date,
+                    description: 1 January or 1 July for commercial and 1 January for legal.,
+                  }
+                rateBp:
+                  {
+                    type: [integer, 'null'],
+                    minimum: 1,
+                    maximum: 5000,
+                    description: Hundredths of a percent a year; null removes the rate.,
+                  }
+      responses:
+        '200': { $ref: '#/components/responses/InterestRates' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /shortcomings:
     get:
       operationId: listShortcomings
@@ -17003,6 +17214,11 @@ paths:
                     description: >-
                       Administrators only, and only while the company's choice flexiJobs is on: GET
                       /flexi-jobs/day has the notes for the day (ADR 0154).
+                  apprentices:
+                    type: boolean
+                    description: >-
+                      Administrators only, and only while the company's choice apprentices is on: GET /apprentices
+                      names the mentor to suggest for a newcomer's welcome (ADR 0180).
                   chainChecks:
                     type: array
                     description: >-
@@ -20167,6 +20383,28 @@ components:
             id: { type: string, format: uuid }
             invoiceId: { type: string, format: uuid }
             recordedAt: { type: string, format: date-time }
+    InvoiceSend:
+      type: object
+      required: [id, invoiceId, provider, state, failure, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        provider: { type: string }
+        state:
+          type: string
+          enum: [unconfirmed, sent, delivered, refused]
+          description: Unconfirmed until the provider answered; nobody knows whether it was sent.
+        failure:
+          type: [string, 'null']
+          enum: [rejected, unknown-receiver, unauthorized, rate-limited, unavailable, null]
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    InvoiceSendResult:
+      type: object
+      required: [send, replayed]
+      properties:
+        send: { $ref: '#/components/schemas/InvoiceSend' }
+        replayed: { type: boolean }
     InvoiceCollectionFields:
       type: object
       required: [customerKind]
@@ -20346,6 +20584,15 @@ components:
         invoiceReference: { type: [string, 'null'] }
         totalCents: { type: integer }
         leftCents: { type: integer, minimum: 0 }
+    FiledSupplierInvoice:
+      type: object
+      required: [fileId, invoiceId, amountCents, payOn, madeAt]
+      properties:
+        fileId: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        amountCents: { type: integer, minimum: 1 }
+        payOn: { type: string, format: date }
+        madeAt: { type: string, format: date-time }
     BankruptcyClaimLine:
       type: object
       required: [kind, description]
@@ -21129,6 +21376,13 @@ components:
             maximum: 10000000000,
             description: The price of one such period without VAT.,
           }
+        visitMonths:
+          {
+            type: [integer, 'null'],
+            minimum: 1,
+            maximum: 120,
+            description: Months between two visits the contract promises (ADR 0181).,
+          }
     MaintenanceContract:
       allOf:
         - $ref: '#/components/schemas/MaintenanceContractFields'
@@ -21141,7 +21395,7 @@ components:
       allOf:
         - $ref: '#/components/schemas/MaintenanceContract'
         - type: object
-          required: [siteLabel, siteAddress, invoices]
+          required: [siteLabel, siteAddress, invoices, visits]
           properties:
             siteLabel: { type: string }
             siteAddress: { type: string }
@@ -21156,6 +21410,20 @@ components:
                   number: { type: [string, 'null'] }
                   from: { type: string, format: date }
                   to: { type: string, format: date }
+            visits:
+              description: The latest shifts planned from the contract (ADR 0181), earliest first.
+              type: array
+              maxItems: 12
+              items:
+                type: object
+                required: [shiftId, date, startsAt, endsAt, workerId, workerName]
+                properties:
+                  shiftId: { type: string, format: uuid }
+                  date: { type: string, format: date }
+                  startsAt: { type: string }
+                  endsAt: { type: string }
+                  workerId: { type: string, format: uuid }
+                  workerName: { type: string }
     MaintainedAppliance:
       allOf:
         - $ref: '#/components/schemas/ApplianceFields'
@@ -26960,6 +27228,23 @@ components:
         receipt: { $ref: '#/components/schemas/ExpenseReceipt' }
         replayed: { type: boolean }
   responses:
+    InterestRates:
+      description: What the office typed, by kind and day.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [rates]
+            properties:
+              rates:
+                type: array
+                items:
+                  type: object
+                  required: [kind, startsOn, rateBp]
+                  properties:
+                    kind: { type: string, enum: [commercial, legal] }
+                    startsOn: { type: string, format: date }
+                    rateBp: { type: integer, minimum: 1, maximum: 5000 }
     Removed:
       description: removed is false when nothing was stored.
       content:
