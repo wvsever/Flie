@@ -35,11 +35,11 @@ All of them advise and never block, file or pay, and none changes a worker's scr
 
 **Decisions only the owner can take**
 
-The owner accepted all tickets except BC85 on 24 December 2026, with personal data only encrypted and deletable ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)). These keep new personal data, each as a company setting that is off by default:
+The owner accepted all tickets on 24 December 2026, BC85 as a printed sheet only ([D-39426cf3-900b-452b-8e80-32a8ef39f264](decisions/d-39426cf3-900b-452b-8e80-32a8ef39f264.md#d-39426cf3-900b-452b-8e80-32a8ef39f264)) and the others with personal data only encrypted and deletable ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)). These keep new personal data, each as a company setting that is off by default:
 
 - **BC82:** a debt of a sole trader. The part about workers' wages comes later and separately.
 - **BC83:** that a named customer applies for a loan.
-- **BC85:** answers about a named self-employed person. The first slice stores nothing.
+- **BC85:** answers about a named self-employed person. Nothing is stored.
 - **BC87:** who checked the signs and when, and a contact's work number.
 - **BC89, BC90 and BC91:** pensioner or student status, and that a worker made a request.
 - **BC92:** letters about an alleged offence of the company.
