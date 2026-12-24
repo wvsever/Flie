@@ -74,8 +74,12 @@ describe('ProjectPublicContract (BC25)', () => {
     root().querySelector('form')?.dispatchEvent(new Event('submit'));
     await settle(fixture);
   };
+  let tenders: unknown[] = [];
   const answer = async (contract: PublicContract | null, claims: PublicClaim[]): Promise<void> => {
     http.expectOne({ method: 'GET', url: PATH }).flush({ contract, claims });
+    await settle(fixture);
+    if (contract !== null) return;
+    http.expectOne('/api/v1/tenders').flush({ tenders });
     await settle(fixture);
   };
   async function open(contract: PublicContract | null, claims: PublicClaim[] = []): Promise<void> {
@@ -88,6 +92,7 @@ describe('ProjectPublicContract (BC25)', () => {
   }
 
   beforeEach(() => {
+    tenders = [];
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -104,6 +109,29 @@ describe('ProjectPublicContract (BC25)', () => {
   afterEach(() => {
     http.verify();
     fixture.destroy();
+  });
+
+  it('begins with the project’s own tender when one was recorded (BC58)', async () => {
+    tenders = [
+      {
+        projectId: 'p1',
+        authority: 'Town (synthetic)',
+        reference: 'SYNTH-9',
+        estimateCents: 22_000_000,
+        refusedOn: null,
+      },
+    ];
+    await open(null);
+    button('This is a public works contract').click();
+    await settle(fixture);
+    const value = (name: string) =>
+      root().querySelector<HTMLInputElement>(`[name="${name}"]`)?.value;
+    expect([value('authority'), value('reference'), value('estimatedValue')]).toEqual([
+      'Town (synthetic)',
+      'SYNTH-9',
+      '220000.00',
+    ]);
+    expect(text('[role="status"]')).toContain('come from the tender');
   });
 
   it('says nothing about a project that is not marked, and marks it with the usual terms', async () => {

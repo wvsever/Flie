@@ -2751,6 +2751,46 @@ async function quotation(): Promise<{
 }
 
 /**
+ * A quotation in draft for a public tender that closes in nine days (BC58, ADR 0126), so the
+ * Overview names it and the card shows that errors can no longer be reported in time. Invented
+ * authority and amounts; nothing is submitted or sent.
+ */
+async function publicTender(standard: string): Promise<number> {
+  const id = randomUUID();
+  const revisionId = randomUUID();
+  await api('admin', 'POST', '/quotations', {
+    id,
+    revisionId,
+    projectId: projectIds.school,
+    title: text.quotation.tenderTitle,
+  });
+  await api('admin', 'PUT', `/quotation-revisions/${revisionId}`, {
+    version: 1,
+    lines: [
+      {
+        id: randomUUID(),
+        kind: 'labour',
+        description: text.quotation.tiler,
+        quantityThousandths: 320_000,
+        unit: 'hour',
+        unitPriceCents: 4800,
+        unitCostCents: 3300,
+        taxCodeId: standard,
+      },
+    ],
+  });
+  await api('admin', 'PUT', `/quotations/${id}/tender`, {
+    version: 0,
+    authority: text.quotation.tenderAuthority,
+    reference: 'SYNTH-TENDER-01',
+    procedure: 'open',
+    closesOn: addDays(today, 9),
+    estimateCents: 12_000_000,
+  });
+  return (await api<{ tenders: unknown[] }>('admin', 'GET', '/tenders')).tenders.length;
+}
+
+/**
  * A lending note (BC26, ADR 0047 amendment of 6 December 2026): the office recorded that one of
  * the Leuven crew is lent to the school's main contractor, by an invented company number, with
  * an invented permission reference, for this week and the next. The Plan page reads the question
@@ -4540,6 +4580,13 @@ const DATE_COLUMNS = new Set([
   'first_date',
   'last_date',
   'day_date',
+  // The days of a public tender (BC58).
+  'closes_on',
+  'price_question_on',
+  'price_answered_on',
+  'refused_on',
+  'reasons_asked_on',
+  'reasons_sent_on',
   'effective_from',
   'evaluation_date',
   // Low-emission zones (BC21): when a rule's source was read, and a kept plan's day.
@@ -4844,6 +4891,7 @@ async function main(): Promise<void> {
     const lending = await lendingChain();
     const lent = await lendingNote();
     const quoted = await quotation();
+    const tendered = await publicTender(quoted.codes.standard);
     const withholding = await withholdingChecks();
     const paid = await counterpartyPayments();
     const received = await supplierInvoices();
@@ -5226,6 +5274,7 @@ async function main(): Promise<void> {
         coordinationGapShown,
       ],
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
+      ['a quotation for a public tender that is still open', tendered === 1],
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['an accident to declare and one with first aid only', accidents === 2],
       [

@@ -9194,6 +9194,81 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /tenders:
+    get:
+      operationId: listTenders
+      summary: The public tenders of every quotation, with the project each is for (BC58, ADR 0126; administrators).
+      description: For the Overview's reminder and to begin a project's public contract. At most 500, latest last day first.
+      responses:
+        '200':
+          description: The tenders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tenders]
+                properties:
+                  tenders:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Tender'
+                        - type: object
+                          required: [projectId]
+                          properties:
+                            projectId: { type: string, format: uuid }
+        '403': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}/tender:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getTender
+      summary: The public tender a quotation is priced for, or null (BC58, ADR 0126; administrators).
+      description: The browser works out every last day from versioned rules; no rule on the server reads these facts.
+      responses:
+        '200':
+          description: The tender.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TenderAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveTender
+      summary: Mark a quotation as a public tender (version 0) or change it (administrators).
+      description: >-
+        A stale version is 409 stale-version; the same request again answers 200. A day that answers a letter cannot
+        come before it. Nothing is refused because a day passed, and nothing is sent to the authority.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TenderFields' }
+      responses:
+        '200':
+          description: The tender as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TenderAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeTender
+      summary: Remove the tender's facts; the quotation stays (administrators).
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [removed]
+                properties:
+                  removed: { type: boolean, const: true }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /quotations/{id}/contract-checks:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -15103,6 +15178,53 @@ components:
         rulesVersion: { type: integer, minimum: 1 }
         content: { $ref: '#/components/schemas/PremiumContent' }
         issuedAt: { type: string, format: date-time }
+    TenderAnswer:
+      type: object
+      required: [tender]
+      properties:
+        tender:
+          oneOf:
+            - $ref: '#/components/schemas/Tender'
+            - type: 'null'
+    Tender:
+      allOf:
+        - $ref: '#/components/schemas/TenderFields'
+        - type: object
+          required: [quotationId]
+          properties:
+            quotationId: { type: string, format: uuid }
+    TenderFields:
+      type: object
+      description: Facts typed by the office. Null is not recorded. Amounts are euro cents without VAT.
+      required: [authority, procedure, version]
+      properties:
+        authority: { type: string, minLength: 1, maxLength: 120 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        procedure:
+          type: string
+          enum:
+            - open
+            - restricted
+            - competitive-negotiated
+            - simplified-negotiated
+            - negotiated-without-notice
+            - unknown
+        closesOn: { type: [string, 'null'], format: date, description: The last day to submit. }
+        estimateCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000000 }
+        bindingDays: { type: integer, minimum: 1, maximum: 3650, default: 90 }
+        priceCheck:
+          type: string
+          enum: ['yes', 'no', unknown]
+          default: unknown
+          description: Whether the tender documents themselves apply the article on price questions.
+        priceQuestionOn: { type: [string, 'null'], format: date }
+        priceAnswerDays: { type: integer, minimum: 1, maximum: 365, default: 12 }
+        priceAnsweredOn: { type: [string, 'null'], format: date }
+        refusedOn: { type: [string, 'null'], format: date }
+        awardCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000000 }
+        reasonsAskedOn: { type: [string, 'null'], format: date }
+        reasonsSentOn: { type: [string, 'null'], format: date }
+        version: { type: integer, minimum: 0 }
     ContractChecks:
       type: object
       description: Facts typed by the office. Null is not recorded. Amounts are euro cents, tax included.

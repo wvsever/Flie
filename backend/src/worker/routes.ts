@@ -343,6 +343,10 @@ export type RouteId =
   | 'quotation.get'
   | 'quotation.revisions.create'
   // Private-customer contract checks and the ten-year insurance (BC24, ADR 0087).
+  | 'tenders.list'
+  | 'quotation.tender.get'
+  | 'quotation.tender.save'
+  | 'quotation.tender.remove'
   | 'quotation.contractChecks.get'
   | 'quotation.contractChecks.save'
   | 'liabilityInsurance.get'
@@ -776,6 +780,16 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/quotations', methods: { GET: 'quotations.list', POST: 'quotations.create' } },
   { path: '/quotations/:id', methods: { GET: 'quotation.get' } },
   { path: '/quotations/:id/revisions', methods: { POST: 'quotation.revisions.create' } },
+  // The dates of a public tender (BC58, ADR 0126): administrators only.
+  { path: '/tenders', methods: { GET: 'tenders.list' } },
+  {
+    path: '/quotations/:id/tender',
+    methods: {
+      GET: 'quotation.tender.get',
+      PUT: 'quotation.tender.save',
+      DELETE: 'quotation.tender.remove',
+    },
+  },
   {
     path: '/quotations/:id/contract-checks',
     methods: { GET: 'quotation.contractChecks.get', PUT: 'quotation.contractChecks.save' },

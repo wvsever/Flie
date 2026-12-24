@@ -1518,6 +1518,125 @@ export const pagesFr: PageMessages = {
   'claimStatement.signature': 'Nom et signature de l’entrepreneur :',
   'claimStatement.source':
     'Arrêté royal du 14 janvier 2013, art. 95, § 1er ; aucun spécialiste n’a vérifié ceci. L’autorité vérifie l’état et peut le corriger. Vos documents du marché peuvent demander une autre forme.',
+  'tender.title': 'Marché public : la soumission',
+  'tender.intro':
+    'Pour un devis que vous remettez à une autorité publique. Recopiez les jours de l’invitation et des lettres, et Flie calcule le dernier jour pour chaque étape. Flie ne dépose aucune offre, n’envoie rien et ne dit d’aucun prix qu’il est normal.',
+  'tender.mark': 'C’est une offre pour un marché public',
+  'tender.save': 'Enregistrer la soumission',
+  'tender.saved': 'Soumission enregistrée.',
+  'tender.unmark': 'Pas un marché public',
+  'tender.unmarked': 'Les jours de la soumission sont supprimés. Le devis reste.',
+  'tender.confirmUnmark': 'Supprimer les jours de la soumission de ce devis ?',
+  'tender.stale':
+    'Un autre administrateur a modifié cette soumission. Sa version est affichée ; saisissez à nouveau votre changement.',
+  'tender.badValue': 'Vérifiez les montants et les nombres de jours.',
+  'tender.badOrder':
+    'Une réponse ne peut pas précéder la lettre à laquelle elle répond. Vérifiez les jours.',
+  'tender.noDates': 'Indiquez le dernier jour pour remettre l’offre pour voir les dates.',
+  'tender.field.authority': 'Autorité',
+  'tender.field.reference': 'Sa référence (facultatif)',
+  'tender.field.procedure': 'Procédure',
+  'tender.field.closesOn': 'Dernier jour pour remettre l’offre',
+  'tender.field.estimateCents': 'Valeur estimée hors TVA (€)',
+  'tender.field.bindingDays': 'Jours pendant lesquels votre prix vous engage',
+  'tender.field.priceCheck':
+    'Les documents appliquent-ils l’article 36 sur les questions de prix ?',
+  'tender.field.priceQuestionOn': 'Date de la lettre qui interroge un prix',
+  'tender.field.priceAnswerDays': 'Jours que cette lettre vous donne',
+  'tender.field.priceAnsweredOn': 'Répondu le',
+  'tender.field.refusedOn': 'Date de la lettre disant que vous n’êtes pas choisi',
+  'tender.field.awardCents': 'Montant attribué hors TVA (€)',
+  'tender.field.reasonsAskedOn': 'Motifs demandés le',
+  'tender.field.reasonsSentOn': 'Date de la lettre avec les motifs',
+  'tender.procedure.open': 'Procédure ouverte',
+  'tender.procedure.restricted': 'Procédure restreinte',
+  'tender.procedure.competitive-negotiated': 'Procédure concurrentielle avec négociation',
+  'tender.procedure.simplified-negotiated': 'Procédure négociée directe avec publication préalable',
+  'tender.procedure.negotiated-without-notice': 'Procédure négociée sans publication préalable',
+  'tender.procedure.unknown': 'Inconnue',
+  'tender.priceCheck.unknown': 'Inconnu',
+  'tender.priceCheck.yes': 'Oui',
+  'tender.priceCheck.no': 'Non',
+  'tender.date.errors': 'Signalez les erreurs des documents au plus tard le',
+  'tender.date.bound': 'Votre prix vous engage au moins jusqu’au',
+  'tender.date.price': 'Répondez à la question de prix au plus tard le',
+  'tender.date.reasons': 'Demandez les motifs au plus tard le',
+  'tender.date.suspension': 'Demandez la suspension au juge au plus tard le',
+  'tender.source.errors':
+    'Arrêté royal du 18 avril 2017, art. 81. Signalez une erreur dès que vous la trouvez.',
+  'tender.source.bound':
+    'Arrêté royal du 18 avril 2017, art. 58. Le délai peut s’arrêter un temps pendant l’attente avant la conclusion du marché.',
+  'tender.source.price':
+    'Arrêté royal du 18 avril 2017, art. 36, § 2, compté à partir de la date de la lettre. Vous devez pouvoir prouver l’envoi de votre réponse.',
+  'tender.source.reasons':
+    'Loi du 17 juin 2013, art. 29/1, § 1er, compté à partir du jour où l’autorité a envoyé sa lettre.',
+  'tender.source.suspension':
+    'Loi du 17 juin 2013, art. 23, compté à partir de la dernière lettre envoyée, une fois les motifs donnés.',
+  'tender.other.workingDay':
+    'Ce jour n’est pas ouvrable ; le dernier jour ouvrable avant lui est le {date}.',
+  'tender.other.short': 'Dans certains cas (art. 18) le délai est de dix jours : {date}.',
+  'tender.missing.procedure-unknown': 'inconnu ; choisissez la procédure.',
+  'tender.missing.negotiated': 'pas de date légale pour cette procédure ; lisez les documents.',
+  'tender.missing.documents':
+    'pas de date légale pour cette procédure et cette valeur, sauf si les documents appliquent l’article 36. Répondez dans les jours de la lettre.',
+  'tender.missing.estimate-unknown': 'inconnu ; indiquez la valeur estimée.',
+  'tender.missing.award-unknown': 'inconnu ; indiquez le montant attribué.',
+  'tender.missing.amounts-unknown':
+    'inconnu ; les montants légaux de cette année ne sont pas dans Flie.',
+  'tender.missing.low-value': 'pas de date légale, car l’estimation est inférieure à 30.000 €.',
+  'tender.missing.comes-with-letter':
+    'rien à demander. Au-dessus de 140.000 €, l’autorité envoie elle-même ses motifs.',
+  'tender.missing.no-reasons': 'le délai commence quand l’autorité a donné ses motifs.',
+  'tender.contest':
+    'Voulez-vous contester la décision ? Appelez un avocat maintenant. Les délais sont courts et Flie ne connaît pas votre dossier.',
+  'tender.before': 'Avant de remettre l’offre',
+  'tender.before.recognition':
+    'Agréation : {own}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
+  'tender.before.recognitionClass':
+    'Agréation : {own}. Une estimation de cette taille demande la classe {class}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
+  'tender.before.noRecognition': 'aucune enregistrée pour ce jour',
+  'tender.before.debts':
+    'Sous-traitants que vous citez : regardez leur dernier contrôle des dettes.',
+  'tender.before.debtsLink': 'Ouvrir les contrôles des dettes',
+  'tender.before.safety':
+    'Plan de sécurité et de santé : regardez si les documents demandent des pièces avec votre prix.',
+  'tender.counting':
+    'Le jour de la lettre ne compte pas. Un dernier jour qui tombe un samedi, un dimanche ou un jour férié passe au jour ouvrable suivant ; un jour compté à rebours ne bouge pas. Aucun spécialiste n’a vérifié ces dates.',
+  'tender.letters': 'Lettres à imprimer',
+  'tender.letter.errors': 'Erreurs dans les documents du marché',
+  'tender.letter.price': 'Justification des prix',
+  'tender.letter.reasons': 'Demande des motifs',
+  'tender.letter.to': 'À : {authority}',
+  'tender.letter.reference': 'Votre référence : {reference}',
+  'tender.letter.notKept':
+    'Ce que vous écrivez ici sert seulement à l’impression. Flie ne le garde pas.',
+  'tender.letter.print': 'Imprimer cette lettre',
+  'tender.letter.sign': 'Nom et signature :',
+  'tender.opening.errors':
+    'Dans les documents du marché dont les offres sont attendues pour le {date}, nous avons trouvé les erreurs ou omissions ci-dessous. Elles rendent impossible le calcul d’un prix ou la comparaison des offres (arrêté royal du 18 avril 2017, art. 81).',
+  'tender.opening.price':
+    'Par votre lettre du {date}, vous nous avez interrogés sur nos prix. Voici notre justification (arrêté royal du 18 avril 2017, art. 36, § 2).',
+  'tender.opening.reasons':
+    'Par votre lettre du {date}, vous nous avez dit que notre offre n’était pas choisie. Nous vous demandons la décision motivée ou, si notre offre a été écartée, les motifs de cette décision (loi du 17 juin 2013, art. 29/1, § 1er). La loi vous donne quinze jours à partir de la réception de cette demande.',
+  'tender.price.choose': 'Postes sur lesquels l’autorité pose des questions',
+  'tender.price.noLines': 'Cette version n’a pas de postes enregistrés.',
+  'tender.price.showCost': 'Montrer le coût et la marge par unité',
+  'tender.price.reveals': 'Cette feuille montre à l’autorité votre propre coût et votre marge.',
+  'tender.part.errors': 'Erreurs ou omissions',
+  'tender.part.process': '1. Économie du procédé de construction',
+  'tender.part.solutions': '2. Solutions techniques ou conditions exceptionnellement favorables',
+  'tender.part.originality': '3. Originalité des travaux',
+  'tender.part.aid': '4. Aide publique reçue',
+  'tender.part.duties':
+    'Obligations sociales, de droit du travail et environnementales, avec le bien-être, les salaires et la sécurité sociale',
+  'tender.reminder.title': 'Marchés publics',
+  'tender.reminder.errors': 'signalez les erreurs des documents au plus tard le {date}',
+  'tender.reminder.closes': 'dernier jour pour remettre l’offre : {date}',
+  'tender.reminder.price': 'répondez à la question de prix au plus tard le {date}',
+  'tender.reminder.reasons': 'demandez les motifs au plus tard le {date}',
+  'tender.reminder.suspension': 'dernier jour pour demander la suspension : {date}',
+  'tender.takenOver':
+    'L’autorité, la référence et l’estimation viennent de la soumission sur le devis de ce projet. Vérifiez-les.',
   'publicContract.title': 'Marché public de travaux',
   'publicContract.intro':
     'Pour un marché avec une autorité publique : Flie calcule les délais de paiement et de réception à partir des jours que vous enregistrez. Il n’introduit aucune déclaration de créance, ne calcule aucun intérêt et ne dit rien des autres contrats.',

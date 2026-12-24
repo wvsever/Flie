@@ -34,6 +34,7 @@ import type { ContractRecord } from './contract-check-rules';
 import { ContractChecksCard } from './contract-checks';
 import { ContractCopy } from './contract-copy';
 import { parseQuantity } from './materials';
+import { TenderCard } from './tender';
 
 /** A line as typed: text fields stay text until saved. */
 interface EditLine {
@@ -63,7 +64,7 @@ type Parsed = TotalsLine & {
  */
 @Component({
   selector: 'flie-quotation',
-  imports: [RouterLink, ContractChecksCard, ContractCopy],
+  imports: [RouterLink, ContractChecksCard, ContractCopy, TenderCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .quote-line {
@@ -451,6 +452,7 @@ type Parsed = TotalsLine & {
           [priceCents]="totals().grossCents"
           (recorded)="contract.set($event)"
         />
+        <flie-tender [quotationId]="id()" [subject]="subject()" [lines]="shown.lines" />
         @if (shown.state !== 'draft') {
           <article class="card quote-copy" [attr.aria-label]="i18n.t('quotes.copyTitle')">
             <h2>{{ company.name() }} · {{ i18n.t('quotes.copyTitle') }}</h2>
@@ -531,6 +533,11 @@ export class QuotationPage implements OnInit {
     const revisions = this.detail()?.revisions ?? [];
     return revisions.find((each) => each.id === this.shownId()) ?? revisions.at(-1) ?? null;
   });
+
+  /** What a letter to an authority is about (BC58). */
+  protected readonly subject = computed(() =>
+    [this.shown()?.title, this.project()?.label].filter((part) => part !== undefined).join(' · '),
+  );
 
   protected readonly hasOpen = computed(() =>
     (this.detail()?.revisions ?? []).some(

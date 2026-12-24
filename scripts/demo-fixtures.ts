@@ -416,6 +416,9 @@ export interface DemoText {
     readonly extraWall: string;
     /** The company's invented ten-year liability insurer (BC24, ADR 0087). */
     readonly insurer: string;
+    /** A quotation for a public tender that is still open (BC58, ADR 0126). */
+    readonly tenderTitle: string;
+    readonly tenderAuthority: string;
   };
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
@@ -675,6 +678,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       skip: 'Container puin, forfait (demo)',
       extraWall: 'Extra wand betegelen (demo)',
       insurer: 'Verzekeraar Voorbeeld (demo)',
+      tenderTitle: 'Refter vernieuwen (demo)',
+      tenderAuthority: 'Scholengroep Voorbeeld (demo)',
     },
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
@@ -928,6 +933,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       skip: 'Conteneur gravats, forfait (démo)',
       extraWall: 'Carreler un mur supplémentaire (démo)',
       insurer: 'Assureur Exemple (démo)',
+      tenderTitle: 'Rénovation du réfectoire (démo)',
+      tenderAuthority: 'Groupe scolaire Exemple (démo)',
     },
     receipts: {
       parking: 'Parking près du chantier (démo)',

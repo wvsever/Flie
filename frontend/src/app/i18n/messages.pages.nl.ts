@@ -1501,6 +1501,124 @@ export const pagesNl: PageMessages = {
   'claimStatement.signature': 'Naam en handtekening van de aannemer:',
   'claimStatement.source':
     'Koninklijk besluit van 14 januari 2013, art. 95, § 1; geen specialist heeft dit nagekeken. De overheid kijkt de staat na en kan hem verbeteren. Je opdrachtdocumenten kunnen een andere vorm vragen.',
+  'tender.title': 'Openbare aanbesteding',
+  'tender.intro':
+    'Voor een offerte die u bij een overheid indient. Neem de dagen over uit de uitnodiging en de brieven, en Flie berekent voor elke stap de laatste dag. Flie dient geen offerte in, verstuurt niets en noemt geen enkele prijs normaal.',
+  'tender.mark': 'Dit is een openbare aanbesteding',
+  'tender.save': 'Aanbesteding bewaren',
+  'tender.saved': 'Aanbesteding bewaard.',
+  'tender.unmark': 'Geen openbare aanbesteding',
+  'tender.unmarked': 'De dagen van de aanbesteding zijn verwijderd. De offerte blijft.',
+  'tender.confirmUnmark': 'De dagen van de aanbesteding van deze offerte verwijderen?',
+  'tender.stale':
+    'Een andere beheerder wijzigde deze aanbesteding. U ziet die versie; voer uw wijziging opnieuw in.',
+  'tender.badValue': 'Controleer de bedragen en het aantal dagen.',
+  'tender.badOrder':
+    'Een antwoord kan niet vóór de brief komen waarop het antwoordt. Controleer de dagen.',
+  'tender.noDates': 'Vul de laatste dag om in te dienen in om de dagen te zien.',
+  'tender.field.authority': 'Overheid',
+  'tender.field.reference': 'Referentie van de overheid (optioneel)',
+  'tender.field.procedure': 'Procedure',
+  'tender.field.closesOn': 'Laatste dag om in te dienen',
+  'tender.field.estimateCents': 'Geraamde waarde zonder btw (€)',
+  'tender.field.bindingDays': 'Dagen dat uw prijs u bindt',
+  'tender.field.priceCheck': 'Passen de documenten artikel 36 over prijsvragen toe?',
+  'tender.field.priceQuestionOn': 'Datum van de brief met een vraag over een prijs',
+  'tender.field.priceAnswerDays': 'Dagen die de brief u geeft',
+  'tender.field.priceAnsweredOn': 'Beantwoord op',
+  'tender.field.refusedOn': 'Datum van de brief dat u niet gekozen bent',
+  'tender.field.awardCents': 'Gegund bedrag zonder btw (€)',
+  'tender.field.reasonsAskedOn': 'Motieven gevraagd op',
+  'tender.field.reasonsSentOn': 'Datum van de brief met de motieven',
+  'tender.procedure.open': 'Openbare procedure',
+  'tender.procedure.restricted': 'Niet-openbare procedure',
+  'tender.procedure.competitive-negotiated': 'Mededingingsprocedure met onderhandeling',
+  'tender.procedure.simplified-negotiated':
+    'Vereenvoudigde onderhandelingsprocedure met voorafgaande bekendmaking',
+  'tender.procedure.negotiated-without-notice':
+    'Onderhandelingsprocedure zonder voorafgaande bekendmaking',
+  'tender.procedure.unknown': 'Niet bekend',
+  'tender.priceCheck.unknown': 'Niet bekend',
+  'tender.priceCheck.yes': 'Ja',
+  'tender.priceCheck.no': 'Nee',
+  'tender.date.errors': 'Meld fouten in de documenten uiterlijk op',
+  'tender.date.bound': 'Uw prijs bindt u minstens tot',
+  'tender.date.price': 'Beantwoord de prijsvraag uiterlijk op',
+  'tender.date.reasons': 'Vraag de motieven uiterlijk op',
+  'tender.date.suspension': 'Vraag de rechter om schorsing uiterlijk op',
+  'tender.source.errors':
+    'Koninklijk besluit van 18 april 2017, art. 81. Meld een fout zodra u ze vindt.',
+  'tender.source.bound':
+    'Koninklijk besluit van 18 april 2017, art. 58. De termijn kan een tijd stilstaan tijdens de wachttermijn vóór de sluiting van het contract.',
+  'tender.source.price':
+    'Koninklijk besluit van 18 april 2017, art. 36, § 2, geteld vanaf de datum van de brief. U moet kunnen bewijzen dat u uw antwoord hebt verstuurd.',
+  'tender.source.reasons':
+    'Wet van 17 juni 2013, art. 29/1, § 1, geteld vanaf de dag waarop de overheid haar brief verstuurde.',
+  'tender.source.suspension':
+    'Wet van 17 juni 2013, art. 23, geteld vanaf de laatst verstuurde brief, zodra de motieven gegeven zijn.',
+  'tender.other.workingDay': 'Die dag is geen werkdag; de laatste werkdag ervoor is {date}.',
+  'tender.other.short': 'In sommige gevallen (art. 18) is de termijn tien dagen: {date}.',
+  'tender.missing.procedure-unknown': 'niet bekend; kies de procedure.',
+  'tender.missing.negotiated': 'geen wettelijke dag voor deze procedure; lees de documenten.',
+  'tender.missing.documents':
+    'geen wettelijke dag voor deze procedure en waarde, tenzij de documenten artikel 36 toepassen. Antwoord binnen de dagen van de brief.',
+  'tender.missing.estimate-unknown': 'niet bekend; vul de geraamde waarde in.',
+  'tender.missing.award-unknown': 'niet bekend; vul het gegunde bedrag in.',
+  'tender.missing.amounts-unknown':
+    'niet bekend; de wettelijke bedragen voor dat jaar staan niet in Flie.',
+  'tender.missing.low-value': 'geen wettelijke dag, omdat de raming lager is dan € 30.000.',
+  'tender.missing.comes-with-letter':
+    'u hoeft niets te vragen. Boven € 140.000 stuurt de overheid haar motieven zelf.',
+  'tender.missing.no-reasons': 'de termijn begint zodra de overheid haar motieven heeft gegeven.',
+  'tender.contest':
+    'Wilt u de beslissing betwisten? Bel nu een advocaat. De termijnen zijn kort en Flie kent uw zaak niet.',
+  'tender.before': 'Voordat u indient',
+  'tender.before.recognition':
+    'Erkenning: {own}. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
+  'tender.before.recognitionClass':
+    'Erkenning: {own}. Een raming van deze grootte vraagt klasse {class}. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
+  'tender.before.noRecognition': 'geen opgenomen voor die dag',
+  'tender.before.debts': 'Onderaannemers die u noemt: bekijk hun laatste schuldcontrole.',
+  'tender.before.debtsLink': 'Open de schuldcontroles',
+  'tender.before.safety':
+    'Veiligheids- en gezondheidsplan: kijk of de documenten papieren bij uw prijs vragen.',
+  'tender.counting':
+    'De dag van de brief telt niet mee. Een laatste dag op een zaterdag, zondag of feestdag schuift op naar de volgende werkdag; een dag die achteruit wordt geteld schuift niet op. Geen specialist heeft deze dagen nagekeken.',
+  'tender.letters': 'Brieven om af te drukken',
+  'tender.letter.errors': 'Fouten in de aanbestedingsdocumenten',
+  'tender.letter.price': 'Prijsverantwoording',
+  'tender.letter.reasons': 'Vraag naar de motieven',
+  'tender.letter.to': 'Aan: {authority}',
+  'tender.letter.reference': 'Uw referentie: {reference}',
+  'tender.letter.notKept':
+    'Wat u hier schrijft, dient alleen voor de afdruk. Flie bewaart het niet.',
+  'tender.letter.print': 'Deze brief afdrukken',
+  'tender.letter.sign': 'Naam en handtekening:',
+  'tender.opening.errors':
+    'In de documenten voor de aanbesteding die sluit op {date} vonden wij de onderstaande fouten of leemten. Ze maken het onmogelijk een prijs te berekenen of de offertes te vergelijken (koninklijk besluit van 18 april 2017, art. 81).',
+  'tender.opening.price':
+    'Met uw brief van {date} stelde u vragen over onze prijzen. Dit is onze verantwoording (koninklijk besluit van 18 april 2017, art. 36, § 2).',
+  'tender.opening.reasons':
+    'Met uw brief van {date} meldde u dat onze offerte niet gekozen is. Wij vragen u de gemotiveerde beslissing of, als onze offerte geweerd is, de motieven daarvoor (wet van 17 juni 2013, art. 29/1, § 1). De wet geeft u vijftien dagen vanaf de ontvangst van dit verzoek.',
+  'tender.price.choose': 'Posten waarover de overheid vragen stelt',
+  'tender.price.noLines': 'Deze versie heeft geen bewaarde posten.',
+  'tender.price.showCost': 'Kost en marge per eenheid tonen',
+  'tender.price.reveals': 'Dit blad toont uw eigen kost en marge aan de overheid.',
+  'tender.part.errors': 'Fouten of leemten',
+  'tender.part.process': '1. Doelmatigheid van het bouwproces',
+  'tender.part.solutions': '2. Technische oplossingen of uitzonderlijk gunstige omstandigheden',
+  'tender.part.originality': '3. Originaliteit van de werken',
+  'tender.part.aid': '4. Ontvangen overheidssteun',
+  'tender.part.duties':
+    'Sociale, arbeidsrechtelijke en milieuverplichtingen, met welzijn, lonen en sociale zekerheid',
+  'tender.reminder.title': 'Openbare aanbestedingen',
+  'tender.reminder.errors': 'meld fouten in de documenten uiterlijk op {date}',
+  'tender.reminder.closes': 'laatste dag om in te dienen: {date}',
+  'tender.reminder.price': 'beantwoord de prijsvraag uiterlijk op {date}',
+  'tender.reminder.reasons': 'vraag de motieven uiterlijk op {date}',
+  'tender.reminder.suspension': 'laatste dag om schorsing te vragen: {date}',
+  'tender.takenOver':
+    'Overheid, referentie en raming komen uit de aanbesteding op de offerte van dit project. Kijk ze na.',
   'publicContract.title': 'Overheidsopdracht voor werken',
   'publicContract.intro':
     'Voor een opdracht van een overheid: Flie berekent de betalings- en opleveringstermijnen uit de dagen die je vastlegt. Het dient geen schuldvordering in, berekent geen intrest en zegt niets over andere contracten.',

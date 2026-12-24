@@ -187,6 +187,8 @@ import { sendVehiclePaperReminders } from '../application/vehicle-paper-reminder
 import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
+import * as tenders from '../application/tenders';
+import { D1TenderStore } from './adapters/d1-tender-store';
 import * as contractChecks from '../application/contract-checks';
 import * as premiumSheets from '../application/premium-sheets';
 import { D1ContractCheckStore } from './adapters/d1-contract-check-store';
@@ -1812,6 +1814,15 @@ function quotationDeps(c: Context): quotations.QuotationDeps {
   };
 }
 
+/** The dates of a public tender (BC58, ADR 0126); administrators only. */
+function tenderDeps(c: Context): tenders.TenderDeps {
+  return {
+    tenders: new D1TenderStore(c.env.DB),
+    quotations: new D1QuotationStore(c.env.DB),
+    clock: c.sites.clock,
+  };
+}
+
 /** Private-customer contract checks (BC24, ADR 0087); administrators only. */
 function contractCheckDeps(c: Context): contractChecks.ContractCheckDeps {
   return {
@@ -1845,6 +1856,21 @@ const QUOTATION_HANDLERS = {
         result.ok && result.value.replayed ? 200 : 201,
       );
     }),
+  'tenders.list': siteRead(
+    (c) => tenders.listTenders(tenderDeps(c), c.actor),
+    (value) => value,
+  ),
+  'quotation.tender.get': siteRead(
+    (c) => tenders.getTender(tenderDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.tender.save': siteMutation((c, b) =>
+    tenders.saveTender(tenderDeps(c), c.actor, id(c), b),
+  ),
+  'quotation.tender.remove': siteRead(
+    (c) => tenders.removeTender(tenderDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'quotation.contractChecks.get': siteRead(
     (c) => contractChecks.getContractChecks(contractCheckDeps(c), c.actor, id(c)),
     (value) => value,

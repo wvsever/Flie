@@ -19,6 +19,7 @@ import { DossierReminder } from './dossier-reminder';
 import { ProposalsReminder } from './proposals-reminder';
 import { ObligationsSummary } from './obligations-summary';
 import { RecognitionReminder } from './recognition-reminder';
+import { TenderReminder } from './tender-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
 import { VehiclePaperReminder } from './vehicle-paper-reminder';
@@ -33,6 +34,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     ProposalsReminder,
     ReadyReminder,
     RecognitionReminder,
+    TenderReminder,
     RouterLink,
     SitePermitReminder,
     VehiclePaperReminder,
@@ -174,6 +176,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <flie-site-permit-reminder />
         <flie-vehicle-paper-reminder />
         <flie-recognition-reminder />
+        <flie-tender-reminder />
       }
       <flie-ready-reminder />
       @if (refusals(); as alerts) {
