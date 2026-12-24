@@ -7721,6 +7721,42 @@ export const pagesNl: PageMessages = {
     'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',
   'eInvoice.intro':
     'Voor een zakelijke klant in België is een gestructureerde factuur via het Peppol-netwerk de standaard. Flie maakt het bestand en verstuurt het niet: laad het in bij je eigen Peppol-aanbieder of facturatieprogramma.',
+  'eInvoice.introSend':
+    'Voor een zakelijke klant in België is een gestructureerde factuur via het Peppol-netwerk de standaard. Flie maakt het bestand en kan het aan je Peppol-aanbieder geven, of je downloadt het en verstuurt het zelf.',
+  'eInvoice.send.title': 'Versturen via Peppol',
+  'eInvoice.send.mock': 'Dit is een testaanbieder: er verlaat niets deze installatie.',
+  'eInvoice.send.start': 'Naar de klant versturen',
+  'eInvoice.send.confirm':
+    '{number} versturen naar {customer}? Je kunt het niet terugnemen; een fout verbeter je met een creditnota.',
+  'eInvoice.send.yes': 'Ja, versturen',
+  'eInvoice.send.retry': 'Opnieuw proberen',
+  'eInvoice.send.ask': 'Vragen wat ermee gebeurde',
+  'eInvoice.send.file': 'Verstuurd bestand downloaden',
+  'eInvoice.send.state.unconfirmed':
+    'Niet bevestigd: er kwam nog geen antwoord, dus misschien is ze verstuurd en misschien niet.',
+  'eInvoice.send.state.sent': 'Je aanbieder heeft ze aangenomen.',
+  'eInvoice.send.state.delivered': 'Afgeleverd bij de aanbieder van de klant.',
+  'eInvoice.send.state.refused': 'Geweigerd.',
+  'eInvoice.send.failure.rejected':
+    'De aanbieder of de kant van de klant heeft ze niet aanvaard. Controleer het bestand met je aanbieder.',
+  'eInvoice.send.failure.unknown-receiver':
+    'De klant is niet gevonden op het Peppol-netwerk. Verstuur de factuur op een andere manier, of vraag het aan de klant.',
+  'eInvoice.send.failure.unauthorized':
+    'Je aanbieder aanvaardde de toegang van deze installatie niet. Controleer de instellingen met wie ze beheert.',
+  'eInvoice.send.failure.rate-limited': 'Je aanbieder vraagt om even te wachten.',
+  'eInvoice.send.failure.unavailable': 'Je aanbieder antwoordde niet.',
+  'eInvoice.send.error.already-sent': 'Deze factuur is al aan je aanbieder gegeven.',
+  'eInvoice.send.error.switched-off': 'Deze installatie heeft geen aanbieder meer.',
+  'eInvoice.send.error.other-provider':
+    'Ze ging naar een andere aanbieder dan de huidige. Kijk daar wat ermee gebeurde.',
+  'eInvoice.send.error.amounts':
+    'De bedragen in het bestand verschillen van de uitgereikte factuur. Laad de pagina opnieuw en probeer nog eens.',
+  'eInvoice.send.error.parties':
+    'De ondernemingsnummers in het bestand verschillen van de uitgereikte factuur. Laad de pagina opnieuw en probeer nog eens.',
+  'eInvoice.send.error.unread':
+    'Flie kon niet lezen of deze factuur verstuurd is. Laad de pagina opnieuw.',
+  'eInvoice.send.error.general':
+    'Dat is niet gelukt. Kijk onder de titel wat er genoteerd is en probeer opnieuw.',
   'eInvoice.contract': 'Referentie van de overheidsopdracht',
   'eInvoice.contractHint':
     'Overgenomen uit de opdrachtgegevens van het project. Ze komt in het bestand als referentie van de opdracht; leeg laat ze weg. Kijk in de opdrachtdocumenten na wat de overheid nog vraagt.',
@@ -9207,7 +9243,7 @@ export const pagesNl: PageMessages = {
   'choices.customerPayments.what':
     'Per verstuurde factuur de dag en het bedrag van elke betaling, de herinneringen, het soort klant en of de klant de factuur betwist. Betalingen van een particulier zijn persoonsgegevens. Ze blijven even lang bewaard als de betalingen aan onderaannemers. Uitschakelen verbergt alles en verwijdert niets.',
   'choices.customerPayments.law':
-    'Een particulier krijgt na een eerste, gratis herinnering minstens veertien kalenderdagen voor er kosten mogen worden gevraagd (art. XIX.2 WER). Flie toont die termijn en rekent zelf nooit rente of kosten. Een specialist heeft dit niet nagekeken.',
+    'Een particulier krijgt na een eerste, gratis herinnering minstens veertien kalenderdagen voor er kosten mogen worden gevraagd (art. XIX.2 WER). Flie toont die termijn en berekent rente en kosten alleen als je erom vraagt. Een specialist heeft dit niet nagekeken.',
   'choices.customerPayments.link': 'Betaalde en late facturen openen',
   'choices.bankruptcy.title': 'Dossiers bij een faillissement',
   'choices.bankruptcy.question':
@@ -9237,7 +9273,7 @@ export const pagesNl: PageMessages = {
   'customerPayments.off':
     'Dit bedrijf volgt betalingen van klanten niet op in Flie. Een beheerder kan het inschakelen bij',
   'customerPayments.never':
-    'Je noteert zelf wat er binnenkwam. Flie leest geen bankrekening, verstuurt geen herinnering en rekent geen rente of kosten.',
+    'Je noteert zelf wat er gebeurde, of bevestigt het uit een bankbestand. Flie leest geen bankrekening en verstuurt geen herinnering. Rente en kosten berekent het alleen als je erom vraagt.',
   'customerPayments.truncated': 'Alleen de nieuwste 1.000 facturen staan hier.',
   'customerPayments.group.late-more': 'Meer dan 60 dagen te laat',
   'customerPayments.group.late-60': '31 tot 60 dagen te laat',
@@ -9381,7 +9417,7 @@ export const pagesNl: PageMessages = {
   'toPay.title': 'Leveranciersfacturen te betalen',
   'toPay.hint': 'Wat je nog moet betalen, op vervaldag, met de laatste controle ernaast.',
   'toPay.never':
-    'Flie betaalt niets, maakt geen overschrijving en zegt nooit dat een betaling mag. Betaal in je bank en noteer hier welke factuur je betaalde.',
+    'Flie betaalt niets en zegt nooit dat een betaling mag. Het kan een bestand met overschrijvingen maken dat jij bij je bank ondertekent. Noteer hier welke factuur je betaalde.',
   'toPay.group.overdue': 'Vervallen',
   'toPay.group.week': 'Deze week',
   'toPay.group.later': 'Later',
@@ -9423,6 +9459,156 @@ export const pagesNl: PageMessages = {
   'toPay.error.already-settled': 'Iemand anders koppelde dit intussen. Laad de pagina opnieuw.',
   'toPay.error.other-company': 'Dat hoort bij een ander bedrijf.',
   'toPay.error.future': 'De dag mag niet na vandaag vallen.',
+  'interest.missing.commercial':
+    'Flie kent de rentevoet voor te late betaling tussen ondernemingen vanaf {day} nog niet. Vul de officiële rentevoet in; het hele bedrijf gebruikt die dan.',
+  'interest.missing.legal':
+    'Flie kent de wettelijke rentevoet vanaf {day} nog niet. Vul de officiële rentevoet in; het hele bedrijf gebruikt die dan.',
+  'interest.official': 'Zoek hem op bij de FOD Financiën',
+  'interest.rate': 'Rentevoet vanaf {day}, in % per jaar',
+  'interest.save': 'Rentevoet opslaan',
+  'interest.failed': 'Dat lukte niet. Probeer opnieuw.',
+  'lateClaim.title': 'Rente en kosten',
+  'lateClaim.open': 'Rente en kosten berekenen',
+  'lateClaim.lastDay': 'Laatste dag om te betalen',
+  'lateClaim.lastDayHint':
+    'Deze factuur heeft geen vervaldag. Zonder afspraak betaalt een onderneming of overheid binnen 30 dagen na ontvangst van de factuur, of na het werk als dat later kwam. Flie bewaart deze dag niet.',
+  'lateClaim.rate': 'Rente in jullie voorwaarden, in % per jaar (niet verplicht)',
+  'lateClaim.rateHint.business': 'Laat het leeg om de officiële rentevoet te gebruiken.',
+  'lateClaim.rateHint.consumer':
+    'Een particulier is alleen verschuldigd wat in jullie voorwaarden staat, hoogstens de officiële rentevoet tussen ondernemingen.',
+  'lateClaim.compensation': 'Vaste vergoeding in jullie voorwaarden, in euro (niet verplicht)',
+  'lateClaim.compensationHint':
+    'Hoogstens € 20 bij een open bedrag tot € 150; € 30 plus 10% van het deel tussen € 150 en € 500; € 65 plus 5% van het deel boven € 500, en nooit meer dan € 2.000. Flie verlaagt wat daarboven ligt.',
+  'lateClaim.fromReminder':
+    'Ons bedrijf is een kmo en laat de rente lopen vanaf de dag na de herinnering',
+  'lateClaim.wrong': 'Vul een bedrag of percentage in, bijvoorbeeld 100 of 8,5.',
+  'lateClaim.failed': 'De rentevoeten konden niet geladen worden. Laad de pagina opnieuw.',
+  'lateClaim.line': 'Rente van {rate}% op {amount}, {from} tot en met {until} ({days} dagen)',
+  'lateClaim.line.one': 'Rente van {rate}% op {amount}, {from} (1 dag)',
+  'lateClaim.costs.business': 'Vast bedrag voor invorderingskosten',
+  'lateClaim.costs.consumer': 'Vaste vergoeding volgens onze voorwaarden',
+  'lateClaim.total': '{extra} erbovenop, vandaag samen {total}',
+  'lateClaim.rateLowered':
+    'De rente in jullie voorwaarden ligt boven het maximum voor een particulier. Flie rekende met de officiële rentevoet.',
+  'lateClaim.costsLowered':
+    'De vergoeding in jullie voorwaarden ligt boven het maximum voor dit bedrag. Flie rekende met het maximum.',
+  'lateClaim.check.business':
+    'Ga eerst na dat jullie deden wat het contract vraagt en dat de klant geen geldige reden voor de vertraging heeft. Een vergoeding in jullie voorwaarden en hogere kosten, zoals die van een advocaat, zijn hier niet meegeteld.',
+  'lateClaim.check.consumer':
+    'Je mag dit alleen vragen als het in jullie voorwaarden staat, als die de klant een gelijkwaardig recht tegenover jullie geven en als de eerste herinnering volledig was. Vraag bij twijfel raad aan je adviseur.',
+  'lateClaim.check.authority':
+    'Bij overheidsopdrachten komt de termijn om je vorderingsstaat na te kijken vóór de betaaltermijn. De laatste dag om te betalen kan dus later zijn dan op de factuur staat.',
+  'lateClaim.counted':
+    'Enkelvoudige rente, 365 dagen per jaar, vanaf de dag na de laatste dag om te betalen. De dag van een betaling telt nog mee. Een betaling verlaagt eerst de factuur; ingehouden geld en creditnota’s brengen geen rente op. De factuur zelf verandert niet en Flie bewaart hier niets van.',
+  'lateClaim.source':
+    'Wet van 2 augustus 2002, art. 5 en 6; Wetboek van economisch recht, art. XIX.2 en XIX.4; rentevoeten van de FOD Financiën. Een AI-lezing van de officiële teksten; geen jurist keek ze na.',
+  'lateClaim.state.unknown-customer':
+    'Kies hierboven wat voor klant dit is. De regels verschillen, dus Flie berekent nog niets.',
+  'lateClaim.state.disputed': 'De klant betwist deze factuur. Los dat eerst op.',
+  'lateClaim.state.no-day': 'Vul de laatste dag om te betalen in.',
+  'lateClaim.state.not-late':
+    'Er is niets te laat betaald. Er is dus geen rente en er zijn geen kosten.',
+  'lateClaim.state.no-reminder':
+    'Stuur na de vervaldag een eerste, gratis herinnering en noteer die hierboven. Pas na de termijn daarvan mag je een particulier rente of kosten vragen.',
+  'lateClaim.state.term-runs':
+    'De termijn van de eerste herinnering loopt tot en met {day}. Tot dan mag je geen rente en geen kosten vragen.',
+  'lateClaim.state.no-terms':
+    'Vul in wat jullie voorwaarden bij te late betaling vragen. Staat daar niets over in, vraag dan je adviseur wat je kunt eisen.',
+  'lateClaim.letter': 'Tekst van de brief',
+  'lateClaim.doc.subject': 'Te late betaling van factuur {number}',
+  'lateClaim.doc.open':
+    'Factuur {number} moest uiterlijk op {day} betaald zijn. Er staat nog {amount} open.',
+  'lateClaim.doc.late':
+    'Factuur {number} moest uiterlijk op {day} betaald zijn. Ze is na die dag betaald.',
+  'lateClaim.doc.reminded':
+    'We stuurden je op {day} een eerste herinnering, en de termijn daarvan is voorbij.',
+  'lateClaim.doc.basis.business':
+    'We vragen daarom rente en een vast bedrag voor invorderingskosten (wet van 2 augustus 2002, art. 5 en 6).',
+  'lateClaim.doc.basis.consumer':
+    'We vragen daarom wat onze voorwaarden bij te late betaling bepalen, binnen de grenzen van art. XIX.4 van het Wetboek van economisch recht.',
+  'lateClaim.doc.total': 'Te betalen op {day}: {amount}',
+  'lateClaim.doc.runs': 'De rente loopt door tot de dag dat je betaalt.',
+  'held.interest': '{amount} rente van {rate}%, {from} tot en met {until}',
+  'held.doc.interest':
+    'De vijftien dagen zijn voorbij. Tot en met {day} is er ook {amount} rente verschuldigd tegen de wettelijke rentevoet, en die loopt door tot de vrijgave.',
+  'bankFile.title': 'Betalingen uit een bankbestand',
+  'bankFile.hint':
+    'Open het afschriftbestand van je bank en zie voor welke factuur elke betaling is.',
+  'bankFile.choose': 'Afschriftbestand van je bank',
+  'bankFile.chooseHint':
+    'Een CODA-bestand of een camt.053-bestand (XML). Je maakt het in je online bankieren, of vraag het je bank.',
+  'bankFile.private':
+    'Het bestand blijft op dit toestel en is weg als je de pagina verlaat. Flie toont geen rekeningnummers en bewaart er geen. Alleen een betaling die je noteert wordt bewaard, met dag en bedrag.',
+  'bankFile.payments': 'Geld dat binnenkwam',
+  'bankFile.found': 'Betalingen in het bestand: {count}. Volledig genoteerd: {done}.',
+  'bankFile.skipped':
+    'Weggelaten, omdat de bank ze nog niet boekte of een betaling terugdraaide: {count}.',
+  'bankFile.none': 'Volgens dit bestand kwam er geen geld binnen.',
+  'bankFile.noName': 'geen naam',
+  'bankFile.noText': 'Geen mededeling',
+  'bankFile.invoice': 'Voor factuur',
+  'bankFile.pick': 'Niet voor een factuur, of kies er een',
+  'bankFile.option': '{number} · {name} · {amount} open',
+  'bankFile.match.number': 'De mededeling noemt deze factuur.',
+  'bankFile.match.amount-and-name': 'Zelfde bedrag en zelfde naam. Kijk het na.',
+  'bankFile.match.amount': 'Alleen het bedrag is hetzelfde. Kijk het na.',
+  'bankFile.match.name': 'Alleen de naam is dezelfde. Kijk het na.',
+  'bankFile.amount': 'Bedrag voor deze factuur, in euro',
+  'bankFile.rest': '{amount} van deze betaling is nog niet genoteerd.',
+  'bankFile.record': 'Noteren',
+  'bankFile.recordNamed': 'Betaling noteren: {payment}',
+  'bankFile.recorded': '{amount} genoteerd bij {number}',
+  'bankFile.typed': 'Misschien typte iemand deze betaling al in: zie {number}.',
+  'bankFile.reused': 'Iemand noteerde deze betaling intussen. De lijst is weer bijgewerkt.',
+  'bankFile.problem.not-a-statement':
+    'Dit is geen CODA- of camt.053-bestand. Vraag je bank om een van deze twee.',
+  'bankFile.problem.damaged':
+    'Het bestand is niet volledig of de totalen kloppen niet. Download het opnieuw bij je bank.',
+  'bankFile.problem.not-euro': 'De rekening in dit bestand is niet in euro.',
+  'bankFile.problem.too-large': 'Het bestand is groter dan 10 MB. Download een kortere periode.',
+  'paymentFile.title': 'Betaalbestand voor de bank',
+  'paymentFile.hint':
+    'Vink de facturen aan die je wilt betalen en maak één bestand met alle overschrijvingen.',
+  'paymentFile.never':
+    'Flie betaalt niets en verstuurt niets. Jij laadt het bestand op bij je bank, kijkt het daar na en ondertekent het. Flie zegt niet dat een betaling mag.',
+  'paymentFile.from': 'Betaald van',
+  'paymentFile.payerName': 'Naam van jullie rekening',
+  'paymentFile.payerIban': 'Jullie rekeningnummer (IBAN)',
+  'paymentFile.payOn': 'Betalen op',
+  'paymentFile.invoices': 'Facturen',
+  'paymentFile.read': 'Rekeningnummers lezen uit de factuurbestanden van de leveranciers',
+  'paymentFile.readHint':
+    'De XML-bestanden die je ontving, bijvoorbeeld via Peppol. Ze blijven op dit toestel. Je kunt de nummers ook typen.',
+  'paymentFile.readDone': 'Rekeningnummers gelezen uit {found} van {count} bestanden.',
+  'paymentFile.fraud':
+    'Flie bewaart geen rekeningnummers. Is een nummer nieuw of anders dan vroeger? Bel de leverancier op een nummer dat je al kent. Oplichters sturen facturen met hun eigen rekening.',
+  'paymentFile.iban': 'Rekeningnummer van de leverancier (IBAN)',
+  'paymentFile.amount': 'Bedrag in euro',
+  'paymentFile.withhold':
+    'De laatste controle meldde een inhoudingsplicht. Vul alleen in wat naar de leverancier gaat; de rest betaal je zelf aan RSZ of fiscus.',
+  'paymentFile.message': 'Mededeling',
+  'paymentFile.messageHint':
+    'Een gestructureerde mededeling zoals +++090/9337/55493+++, of het factuurnummer.',
+  'paymentFile.problem.name': 'De leverancier heeft geen naam die de bank kan lezen.',
+  'paymentFile.problem.iban': 'Dit rekeningnummer is niet volledig of niet juist.',
+  'paymentFile.problem.amount': 'Vul een bedrag in boven nul en niet meer dan er open staat.',
+  'paymentFile.problem.message':
+    'Vul een mededeling in. Een gestructureerde mededeling moet precies zijn zoals op de factuur.',
+  'paymentFile.none': 'Geen leveranciersfacturen te betalen.',
+  'paymentFile.total': 'Facturen: {count}, samen {amount}',
+  'paymentFile.make': 'Bestand maken',
+  'paymentFile.after':
+    'Het bestand komt bij je downloads en bevat rekeningnummers: verwijder het zodra de bank het heeft. Heeft de bank betaald, noteer dan de betaling zoals anders. Tot dan blijven de facturen open.',
+  'paymentFile.made':
+    'Bestand gemaakt met {count} overschrijvingen. Laad het op bij je bank en onderteken het daar.',
+  'paymentFile.failed': 'Het bestand is niet gemaakt. Controleer je verbinding en probeer opnieuw.',
+  'paymentFile.filed': 'Zit al in een betaalbestand voor {day}: {amount}',
+  'paymentFile.forget': 'Dat bestand is niet gebruikt',
+  'paymentFile.confirmForget':
+    'Gaf niemand dit bestand aan de bank? Flie vergeet het dan voor alle facturen erin.',
+  'paymentFile.forgotten': 'Vergeten. De facturen kunnen in een nieuw bestand.',
+  'paymentFile.confirmTwice':
+    'Zit al in een vroeger bestand: {numbers}. Heeft de bank dat bestand, dan betaal je twee keer. Toch een nieuw bestand maken?',
   'bankruptcy.title': 'Faillissement van een klant of onderaannemer',
   'bankruptcy.hint': 'Wat er nog openstaat en ten laatste wanneer je je schuldvordering aangeeft.',
   'bankruptcy.off':
@@ -9744,7 +9930,7 @@ export const pagesNl: PageMessages = {
   'held.left': 'Nog ingehouden: {left} van {total}',
   'held.canAsk': 'Je kunt {amount} terugvragen ({part}, genoteerd op {date}).',
   'held.breyneHint':
-    'KB van 21 oktober 1971, art. 3: de koper geeft elke helft vrij binnen vijftien dagen na de aanvraag. Daarna is interest verschuldigd; Flie berekent die niet. Niet nagekeken door een specialist.',
+    'KB van 21 oktober 1971, art. 3: de koper geeft elke helft vrij binnen vijftien dagen na de aanvraag. Daarna is interest verschuldigd; de wettelijke rentevoet telt, en Flie toont ze bij elke late aanvraag. Niet nagekeken door een specialist.',
   'held.releases': 'Aanvragen tot vrijgave',
   'held.releases.none': 'Geen aanvraag genoteerd.',
   'held.part': 'Voor',
@@ -11970,4 +12156,99 @@ export const pagesNl: PageMessages = {
     'Voor een buitengewone vermeerdering van werk (art. 25) of dringend werk voor een derde (art. 26 § 2) mogen hoogstens 65 uren nog ingehaald worden tot {until}, maar niet met een flexibel rooster (art. 20bis).',
   'overtime.source':
     'Alleen advies. Geteld uit de geregistreerde tijd, goedgekeurd of niet; elk uur telt op zijn eigen datum, dus deze cijfers kunnen wat verschillen van de tellingen hierboven. Flie weet niet op welke wettelijke grond een uur boven de grenzen gewerkt is. Een AI-lezing van de officiële teksten; geen jurist keek ze na.',
+  'teamWork.listed':
+    'Aangevinkt op basis van je lijsten van studenten en leerlingen. Vink het uit als het niet klopt.',
+  'teamWork.listsUnread':
+    'Je lijsten van studenten en leerlingen konden niet gelezen worden, dus Flie vinkte niemand aan. Vink ze zelf aan.',
+  'teamWork.notTicked':
+    'Die dag op je lijst van studenten of leerlingen, maar hier niet aangevinkt: {names}. Kijk na of dat klopt.',
+  'trainings.qualify': 'Kwalificaties noteren',
+  'trainings.qualifyOne': 'Kwalificaties noteren uit {title}',
+  'trainings.qualifyHint':
+    'Vink alleen aan wie het attest behaalde: een opleiding volgen is niet hetzelfde als slagen. De datum van behalen is de laatste dag van de opleiding.',
+  'trainings.qualifyWho': 'Wie behaalde het?',
+  'trainings.qualifyPerson': '{name}, {hours} uur op {date}',
+  'trainings.qualifyRecorded': '{name}, {hours} uur op {date} (al genoteerd)',
+  'trainings.qualifySave': 'Kwalificaties bewaren',
+  'trainings.qualifySaved': 'Bewaarde kwalificaties: {n}.',
+  'trainings.needs': 'Kwalificaties die een opleiding vragen',
+  'trainings.needsHint':
+    'Veiligheidskwalificaties van actieve werknemers die het voorbije jaar afliepen of binnen {days} dagen aflopen, zonder een nieuwere.',
+  'trainings.needsShow': 'Toon de lijst',
+  'trainings.needsPlan': 'Opleiding plannen',
+  'trainings.needsPlanOne': 'Opleiding plannen: {title}',
+  'trainings.needsNone': 'Voor geen enkele kwalificatie is nu een opleiding nodig.',
+  'trainings.needsEnded': '{name}: afgelopen op {date}',
+  'trainings.needsEnds': '{name}: loopt af op {date}',
+  'welcome.mentorPicked':
+    'Al gekozen: de begeleider op het werk uit je lijst van leerlingen. Kies iemand anders als dat nodig is.',
+  'welcome.mentorAway':
+    'De begeleider op het werk uit je lijst van leerlingen staat niet in deze lijst. Kies een andere collega.',
+  'contracts.visitMonths': 'Een bezoek om de … maanden',
+  'contracts.visitMonthsHint':
+    'Wat het contract de klant belooft. Laat leeg als er geen bezoeken in staan.',
+  'contracts.visits': 'Bezoeken',
+  'contracts.visits.none': 'Nog geen bezoek gepland vanuit dit contract.',
+  'contracts.visits.planned': 'Het bezoek staat in de ontwerpplanning.',
+  'contracts.visits.next': 'Eén bezoek om de {months} maanden. Het volgende is gepland op {date}.',
+  'contracts.visits.due':
+    'Eén bezoek om de {months} maanden. Het volgende valt op {date} en is nog niet gepland.',
+  'contracts.visits.unknown':
+    'Eén bezoek om de {months} maanden. Er is hier geen bezoek gepland, dus Flie weet niet wanneer het laatste was.',
+  'contracts.visits.plan': 'Bezoek plannen',
+  'contracts.visits.add': 'Bezoek in de planning zetten',
+  'contracts.visits.crewHint': 'De werknemer moet die dag aan deze werf toegewezen zijn.',
+  'contracts.visits.hint':
+    'Werknemers zien een bezoek zodra je de planning publiceert. Verplaatsen of schrappen doe je daar. Flie weet wat gepland was, niet of het bezoek plaatsvond.',
+  'contracts.visits.ended':
+    'Dit contract is stopgezet, dus je kunt er geen bezoek meer uit plannen.',
+  'contracts.next.visit': 'Bezoek te plannen tegen {date}',
+  'worksheet.title': 'Rekenblad voor inhaalrust',
+  'worksheet.about':
+    'Flie vult in wat geregistreerd is; jij typt wat Flie niet kan weten. Niets op dit rekenblad wordt bewaard.',
+  'worksheet.rest': 'Uren waar nog geen rust tegenover staat',
+  'worksheet.above': 'Uren boven de grenzen',
+  'worksheet.aboveHint':
+    'Geteld in deze periode. Rust die nog openstaat uit de vorige periode zit er niet in. Je kunt 12:30 of 12,5 typen.',
+  'worksheet.noRest': 'Waarvan uren die hier geen rust vragen',
+  'worksheet.noRestHint':
+    'Vrijwillige overuren (art. 25bis), werk bij een ongeval of dringende herstelling van eigen machines (art. 26 § 1, 1° en 2°), uren uitbetaald op vraag van de werknemer (art. 26bis § 2bis) en uren volgens koninklijk besluit nr. 213, dat eigen regels heeft. Uren boven de grenzen terwijl een akkoord over vrijwillige overuren liep: {agreed}.',
+  'worksheet.days': 'Volle rustdagen al gegeven voor deze uren',
+  'worksheet.daysHint':
+    'Inhaalrustdagen in Flie: {given} gegeven, {planned} gepland. Tel rust voor werk op zondag of een feestdag niet mee, en ook geen rustdagen volgens koninklijk besluit nr. 213.',
+  'worksheet.left':
+    'Nog geen rust voor: {hours}. Dat zijn {days} volle dagen van 8 uur en {remainder} over.',
+  'worksheet.restNote':
+    'Dit is een optelsom, niet wat de wet vraagt. Het echte aantal kan hoger of lager zijn, want de wet kijkt naar de gemiddelde werkweek over de hele periode, waarin feestdagen en afwezigheden als arbeidsduur gelden. Bij elke 8 uur hoort een volle rustdag (Arbeidswet, art. 26bis § 3); de wet zegt niet wat er met een kleinere rest gebeurt.',
+  'worksheet.limit': 'De grens van 143 uur',
+  'worksheet.start': 'Tellen vanaf',
+  'worksheet.startHint':
+    'De eerste dag van de periode, of de eerste dag in dienst als die later valt. Eerste dag met geregistreerde tijd: {date}. Ontbreekt werk van vóór die dag in Flie, dan is dit cijfer te laag.',
+  'worksheet.startNone': 'Flie heeft geen geregistreerde tijd voor deze werknemer in deze periode.',
+  'worksheet.recorded': 'Geregistreerd van {from} tot {to}: {hours}',
+  'worksheet.leftOut': 'Geregistreerde uren die niet meetellen voor de grens',
+  'worksheet.leftOutHint':
+    'Uren uitbetaald op vraag van de werknemer (art. 26bis § 2bis) en, volgens de FOD Werkgelegenheid, vrijwillige overuren.',
+  'worksheet.average': 'Gemiddeld aantal uren per week',
+  'worksheet.averageHint':
+    '40, of de kortere week van een cao. Nooit de contracturen van een deeltijdse werknemer.',
+  'worksheet.limitHours': 'Grens in uren',
+  'worksheet.limitHint':
+    '143; 280 alleen voor arbeiders aan bepaalde wegenwerken (cao van 30 september 2019 in PC 124).',
+  'worksheet.absent': 'Uren van feestdagen en afwezigheden',
+  'worksheet.absentHint':
+    'Of deze meetellen voor deze grens staat niet vast. Vul ze in om een tweede, strenger cijfer te zien. Tel nooit inhaalrustdagen mee.',
+  'worksheet.higher': 'Op {date}: {hours} boven het gemiddelde, naast een grens van {limit}.',
+  'worksheet.lower':
+    'Op {date}: niet boven het gemiddelde ({hours} eronder), naast een grens van {limit}.',
+  'worksheet.strict': 'Met feestdagen en afwezigheden meegeteld: {result}',
+  'worksheet.reached':
+    'Volgens deze cijfers is de grens bereikt. Uren die ervoor meetellen mogen er niet boven gaan. Volgens de FOD Werkgelegenheid kan er pas nieuw overwerk van die soort zijn nadat inhaalrust gegeven is. Kijk het na met je sociaal secretariaat.',
+  'worksheet.limitNote':
+    'Dit cijfer geldt alleen voor {date}. De wet stelt de grens voor elk ogenblik van de periode (Arbeidswet, art. 26bis § 1bis), en het kan op een andere dag hoger geweest zijn. Een deel van een week telt naar het aantal dagen; dat is een keuze van Flie.',
+  'worksheet.tooEarly':
+    'Sinds die dag is nog geen volledige week voorbij, of de dag valt buiten de periode.',
+  'worksheet.unreadable': 'Vul in elk veld een aantal uren in, zoals 12:30 of 12,5.',
+  'worksheet.source':
+    'Alleen advies: op basis hiervan wordt niets geweigerd, ingediend of betaald. Een AI-lezing van de officiële teksten zoals bewaard tot 1 juni 2026; geen jurist keek ze na.',
 };

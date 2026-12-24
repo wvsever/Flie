@@ -28,6 +28,8 @@ import {
   type TeamWorkMonth,
 } from '../shared/team-work';
 import { localToday, shiftDays } from '../shared/today';
+import type { Apprentice } from './apprentice-rules';
+import { learnersOn, type Learners, type StudentList } from './team-learners';
 import { TeamWorkCard, type TeamAnswer } from './team-work-card';
 
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
@@ -90,12 +92,18 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
           <section class="card" aria-labelledby="team-open">
             <h2 id="team-open">{{ i18n.t('teamWork.open') }}</h2>
             <p class="small">{{ i18n.t('teamWork.openHint') }}</p>
+            @if (unread()) {
+              <p class="notice small" role="note" data-unread>
+                {{ i18n.t('teamWork.listsUnread') }}
+              </p>
+            }
             @for (day of together(); track day.date + day.worksiteId) {
               <flie-team-work-card
                 [day]="day"
                 [site]="siteLabel(day.worksiteId)"
                 [nameOf]="nameOf"
                 [task]="taskAt(day.worksiteId)"
+                [learners]="learnersOn(day.date)"
                 [busy]="busy()"
                 (answered)="answer(day, $event)"
               />
@@ -112,6 +120,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     [site]="siteLabel(day.worksiteId)"
                     [nameOf]="nameOf"
                     [task]="taskAt(day.worksiteId)"
+                    [learners]="learnersOn(day.date)"
                     [busy]="busy()"
                     (answered)="answer(day, $event)"
                   />
@@ -136,6 +145,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     <span class="small">{{ members(day) }}</span>
                     @if (verdictText(day); as text) {
                       <span class="small" data-verdict>{{ text }}</span>
+                    }
+                    @if (notTicked(day); as names) {
+                      <span class="notice small" data-not-ticked>{{
+                        i18n.t('teamWork.notTicked', { names })
+                      }}</span>
                     }
                     <span class="muted small">{{
                       i18n.t('teamWork.confirmed', {
@@ -245,6 +259,12 @@ export class TeamWork implements OnInit {
   protected readonly busy = signal(false);
   protected readonly month = signal('');
 
+  /** The lists of students and apprentices; read once, and null where one could not be read. */
+  private readonly learners = signal<Learners>({ students: null, apprentices: null });
+  protected readonly unread = computed(
+    () => this.learners().students === null || this.learners().apprentices === null,
+  );
+
   private readonly names = computed(
     () => new Map((this.data()?.people ?? []).map((p) => [p.workerId, p.workerName])),
   );
@@ -270,6 +290,44 @@ export class TeamWork implements OnInit {
     // The month that just ended is the one the payroll office works on.
     const today = localToday(this.company.timeZone());
     void this.show(shiftDays(`${today.slice(0, 7)}-01`, -1).slice(0, 7));
+  }
+
+  /** The same set for a day until the lists change: a new one would reset what a card holds. */
+  private readonly learnersPerDay = computed(() => {
+    const [lists, days] = [this.learners(), new Map<string, ReadonlySet<string>>()];
+    return (date: string): ReadonlySet<string> => {
+      const known = days.get(date) ?? learnersOn(lists, date);
+      days.set(date, known);
+      return known;
+    };
+  });
+  protected learnersOn(date: string): ReadonlySet<string> {
+    return this.learnersPerDay()(date);
+  }
+
+  /** Members of a team the lists name as a student or learner, while the answer does not. */
+  protected notTicked(day: TeamWorkDay): string {
+    if (day.outcome !== 'team') return '';
+    const listed = this.learnersOn(day.date);
+    return day.members
+      .filter((member) => !member.learner && listed.has(member.workerId))
+      .map((member) => this.nameOf(member.workerId))
+      .join(', ');
+  }
+
+  private listsRead: Promise<void> | null = null;
+  /** Before the first month shows, so a tick never changes under the office's hands. */
+  private readLists(): Promise<void> {
+    this.listsRead ??= Promise.all([
+      this.api.get<StudentList>('/student-contracts').catch(() => null),
+      this.api
+        .get<{ records: Apprentice[] }>('/apprentices')
+        .then(({ records }) => records)
+        .catch(() => null),
+    ]).then(([students, apprentices]) => {
+      this.learners.set({ students, apprentices });
+    });
+    return this.listsRead;
   }
 
   protected hours(minutes: number): string {
@@ -352,6 +410,7 @@ export class TeamWork implements OnInit {
     this.month.set(month);
     try {
       const data = await this.api.get<TeamWorkMonth>(`/payroll/team-work?month=${month}`);
+      if (data.enabled) await this.readLists();
       if (this.month() === month) this.data.set(data);
     } catch (error: unknown) {
       this.fail(error);

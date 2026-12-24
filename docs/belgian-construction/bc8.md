@@ -24,6 +24,8 @@ Record applicable basic safety training, exemptions, qualifications, toolbox tal
 
 **Fifth reading, 6 December 2026** (AI reading of the texts the owner saved, not legal advice; [fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)): the royal decree of 12 May 2024 (in force 20 June 2024) inserts Codex art. I.1-5: FOD WASO publishes the Codex's models and forms on its website, and "als de gebruiker geen gebruik maakt van de modellen", the user bears "de verantwoordelijkheid voor de volledige overeenstemming" with their content (§ 2). So a sheet Flie prints for a Codex model is preparation only and says so, unless it mirrors the official model field for field with its version. The model itself is not saved (owner item 145 stays open).
 
+**Link with trainings done locally, 24 December 2026** ([ADR 0180](../adr/0180-links-between-worker-records.md), [EV-8f527f24-5ebb-446d-ab85-2e8b597ef90f](../evidence/ev-8f527f24-5ebb-446d-ab85-2e8b597ef90f.md)): see [BC74](bc74.md).
+
 ## Acceptance evidence
 
 Missing or expired qualification raises planning warning; actual hours always recordable; restricted incident details. Third reading (proposed): a synthetic worker slips from a ladder at 10:20 on 11 January 2027 on a site planned 07:30–16:00; the foreman records it offline with helmet and safety shoes ticked and one witness; the office sees "declare to the insurer by 19 January" and a worksheet with the held fields filled and the health fields shown as "fill in on the insurer's form"; on the fourth day of the linked absence the accident-sheet line appears; ticking "fall from height" shows the immediate-report line. A supervisor of another site gets 404.

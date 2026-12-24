@@ -168,3 +168,4 @@
 | [D-da9f9b4c-06c2-449b-b009-3e1e046b3999](decisions/d-da9f9b4c-06c2-449b-b009-3e1e046b3999.md#d-da9f9b4c-06c2-449b-b009-3e1e046b3999) | BC17: premium product facts on a quotation line |
 | [D-4b0c257d-98db-4a76-8f65-e8c63405b6b6](decisions/d-4b0c257d-98db-4a76-8f65-e8c63405b6b6.md#d-4b0c257d-98db-4a76-8f65-e8c63405b6b6) | BC10: a VAT treatment suggested per invoice line and confirmed by the office |
 | [D-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35](decisions/d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35.md#d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35) | BC10: reduced VAT rates for special buildings and a suggestion on quotations |
+| [D-a8086d01-26c6-4a5c-886e-acf18828a798](decisions/d-a8086d01-26c6-4a5c-886e-acf18828a798.md#d-a8086d01-26c6-4a5c-886e-acf18828a798) | BC38: handing invoices to a Peppol provider |

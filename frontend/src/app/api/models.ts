@@ -1921,3 +1921,19 @@ export interface CustomerHandoverPage {
   /** The version shared before it, to say what changed. */
   readonly previous: { readonly number: number; readonly lines: readonly DossierLine[] } | null;
 }
+
+/** An issued invoice handed to the company's Peppol provider (BC38, ADR 0184). */
+export interface InvoiceSend {
+  id: string;
+  invoiceId: string;
+  provider: string;
+  state: 'unconfirmed' | 'sent' | 'delivered' | 'refused';
+  failure: 'rejected' | 'unknown-receiver' | 'unauthorized' | 'rate-limited' | 'unavailable' | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface InvoiceSends {
+  provider: string | null;
+  sends: InvoiceSend[];
+}

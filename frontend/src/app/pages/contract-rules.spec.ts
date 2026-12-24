@@ -4,6 +4,7 @@ import {
   nextDay,
   reminderAdvice,
   renewed,
+  visitAdvice,
   type ContractFields,
   type MaintenanceContract,
 } from './contract-rules';
@@ -23,6 +24,7 @@ const contract = (over: Partial<ContractFields> = {}): ContractFields => ({
   endedOn: null,
   billingMonths: null,
   priceCents: null,
+  visitMonths: null,
   ...over,
 });
 
@@ -92,6 +94,7 @@ describe('periods to invoice (ADR 0173)', () => {
     siteLabel: '',
     siteAddress: null,
     invoices: [],
+    visits: [],
     ...over,
   });
   const days = (one: MaintenanceContract, today = '2026-12-24') =>
@@ -118,5 +121,47 @@ describe('periods to invoice (ADR 0173)', () => {
     expect(days(billed({ renewalMonths: null }), later).at(-1)?.[1]).toBe('2027-06-30');
     expect(days(billed(), later).at(-1)?.[1]).toBe('2027-12-31');
     expect(days(billed({ startsOn: '1990-01-01', billingMonths: 1 }))).toHaveLength(13);
+  });
+});
+
+describe('the next visit (ADR 0181)', () => {
+  const visited = (over: Partial<MaintenanceContract>): MaintenanceContract => ({
+    ...contract({ startsOn: '2026-01-31', endsOn: null, renewalMonths: null, visitMonths: 6 }),
+    id: 'c1',
+    version: 1,
+    siteLabel: '',
+    siteAddress: null,
+    invoices: [],
+    visits: [],
+    ...over,
+  });
+  const on = (date: string) => ({
+    shiftId: date,
+    date,
+    startsAt: '08:00',
+    endsAt: '10:00',
+    workerId: 'w1',
+    workerName: 'Noa (demo)',
+  });
+
+  it('counts from the last visit, or from the start in the first interval', () => {
+    expect(visitAdvice(visited({}), '2026-07-31')).toEqual({ kind: 'due', on: '2026-07-31' });
+    expect(visitAdvice(visited({}), '2026-08-01')).toEqual({ kind: 'unknown' });
+    const once = visited({ visits: [on('2026-07-20')] });
+    expect(visitAdvice(once, '2026-12-24')).toEqual({ kind: 'due', on: '2027-01-20' });
+    expect(visitAdvice(once, '2027-03-01')).toEqual({ kind: 'due', on: '2027-01-20' });
+    const planned = visited({ visits: [on('2026-07-20'), on('2027-02-01')] });
+    expect(visitAdvice(planned, '2027-02-01')).toEqual({ kind: 'planned', on: '2027-02-01' });
+  });
+
+  it('says nothing without an interval, once stopped, or past an end that does not renew', () => {
+    expect(visitAdvice(visited({ visitMonths: null }), '2026-02-01')).toBeNull();
+    expect(visitAdvice(visited({ endedOn: '2026-03-01' }), '2026-04-01')).toBeNull();
+    const short = { endsOn: '2026-05-31' };
+    expect(visitAdvice(visited(short), '2026-04-01')).toBeNull();
+    expect(visitAdvice(visited({ ...short, renewalMonths: 12 }), '2026-04-01')).toEqual({
+      kind: 'due',
+      on: '2026-07-31',
+    });
   });
 });

@@ -33,6 +33,7 @@ import {
   type Group,
   type PaymentEntry,
 } from './customer-payment-rules';
+import { LateClaimPanel } from './late-claim';
 import { OfficePaper } from './office-paper';
 
 const REFUSALS: ReadonlySet<string> = new Set([
@@ -51,12 +52,13 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
 
 /**
  * What customers paid on issued invoices and what is late (BC66, ADR 0133), for administrators,
- * while the company records it. The office types each payment and each reminder; Flie reads no bank
- * account, sends nothing and adds no interest or costs. The reminder is a text to print or copy.
+ * while the company records it. The office types each payment and each reminder, or confirms a
+ * payment found in a bank file (ADR 0178); Flie reads no bank account and sends nothing. The
+ * reminder is a text to print or copy; interest and costs are worked out on request (ADR 0177).
  */
 @Component({
   selector: 'flie-customer-payments',
-  imports: [RouterLink, OfficePaper],
+  imports: [LateClaimPanel, RouterLink, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -96,6 +98,11 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
           </p>
         } @else {
           <p class="notice small" role="note">{{ i18n.t('customerPayments.never') }}</p>
+          <p>
+            <a class="btn btn-secondary" routerLink="/invoices/bank-file">{{
+              i18n.t('bankFile.title')
+            }}</a>
+          </p>
           @if (listed.truncated) {
             <p class="notice small" role="note">{{ i18n.t('customerPayments.truncated') }}</p>
           }
@@ -330,6 +337,19 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                             />
                           }
                         }
+
+                        <h3>{{ i18n.t('lateClaim.title') }}</h3>
+                        @if (claiming()) {
+                          <flie-late-claim [invoice]="invoice" [today]="today()" />
+                        } @else {
+                          <button
+                            type="button"
+                            class="btn btn-secondary"
+                            (click)="claiming.set(true)"
+                          >
+                            {{ i18n.t('lateClaim.open') }}
+                          </button>
+                        }
                       </div>
                     }
                   </li>
@@ -360,6 +380,8 @@ export class CustomerPaymentsPage implements OnInit {
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   /** The one invoice that is open, so its fields and its letter appear once. */
   protected readonly opened = signal<string | null>(null);
+  /** Whether the open invoice shows its interest and costs. */
+  protected readonly claiming = signal(false);
   protected readonly kind = signal<EntryKind>('payment');
   protected readonly day = signal('');
   protected readonly amount = signal('');
@@ -430,6 +452,7 @@ export class CustomerPaymentsPage implements OnInit {
   protected toggle(invoice: CollectedInvoice): void {
     this.message.set(null);
     this.clause.set('');
+    this.claiming.set(false);
     this.opened.update((id) => (id === invoice.id ? null : invoice.id));
     this.fresh(invoice);
   }
