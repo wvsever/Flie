@@ -248,6 +248,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De uitvoering van de arbeidsovereenkomst kan bij toepassing van de artikelen 49, 50 en 51 maar worden geschorst, wanneer de werknemer al zijn volledige dagen inhaalrust waarop hij recht heeft"
+    },
+    {
+      "id": "e25",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-00f7f97073566f20f03da580",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hetzij de naam, de voornamen en het identificatienummer van de sociale zekerheid van de werkloos gestelde werklieden, hetzij de afdeling(en) van de onderneming waar de arbeid wordt geschorst"
+    },
+    {
+      "id": "e26",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d3080e58279770367262458f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever wordt van deze mededeling vrijgesteld indien gedurende de kalendermaand voor de betrokken werknemer reeds mededeling werd gedaan met toepassing [3 van artikel 49, � 2, eerste lid, of]3 van artikel 50, derde lid."
     }
   ],
   "actor": {
@@ -255,8 +275,8 @@
     "evidenceIds": ["e1", "e15"]
   },
   "action": {
-    "text": "May fully suspend for at most four weeks or introduce partial work; must notify by posting in the premises or individual writing at least seven days ahead stating the workers, the number and dates of unemployment days, start and end dates and the commitment not to outsource; must send the same-day electronic notice to RVA/ONEM with the economic reasons, inform the works council or union delegation the same day, and report the first day of actual suspension each month.",
-    "evidenceIds": ["e1", "e3", "e4", "e5", "e7", "e9", "e11", "e12"]
+    "text": "May fully suspend for at most four weeks or introduce partial work; must notify by posting in the premises or individual writing at least seven days ahead stating the number and dates of unemployment days, start and end dates and the commitment not to outsource, and in a posting also either the workers concerned or the section(s) of the undertaking where work is suspended; must send the same-day electronic notice to RVA/ONEM with the economic reasons, inform the works council or union delegation the same day, and report the first day of actual suspension each month.",
+    "evidenceIds": ["e1", "e3", "e4", "e5", "e7", "e9", "e11", "e12", "e25"]
   },
   "conditions": [
     {
@@ -276,6 +296,10 @@
     {
       "text": "Where a royal decree under § 1 regulates the sector, its notice form, notice terms and durations apply instead of § 2. For PC 124 (construction) the royal decree of 30 July 2010 does so: notice by posting when all manual workers of the company or of a site are suspended collectively, otherwise by a written notice handed to each worker; full suspension notified at the latest four working days ahead so that it can start on the fifth day; partial work notified at least seven days ahead, day of posting not included; no maximum duration for partial work of at least three days a week or one week in two. The same-day electronic notice to RVA/ONEM also applies under a § 1 regime (§ 1, third paragraph).",
       "evidenceIds": ["e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+    },
+    {
+      "text": "The monthly notice of the first day of actual suspension is not required when a notice for the worker concerned was already made in the same calendar month under art. 49, § 2, first paragraph, or art. 50, third paragraph (§ 3quater, last paragraph).",
+      "evidenceIds": ["e26"]
     }
   ],
   "timing": [
@@ -295,8 +319,8 @@
     "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
     "The PC 124 royal decree of 30 July 2010 under § 1 (pc124-economic-unemployment-royal-decree-2010, in force 3 September 2010) is recorded in lk-742b6ea0-c85c-451b-a551-3b5b56f56587 (notice terms), lk-a6280b58-3113-428d-9920-2a4757b43f3b (form of notice), lk-8635ea07-6f3a-409a-822e-9314a02154ac (four weeks full) and lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771 (partial-work durations); this record only names that derogation. Decrees for other joint committees were not read. BC42 in the construction plan concerns this regime. Flie may prepare the posting text and planning view but must not file with RVA.",
     "No executable rule; empty collections do not imply absence.",
-    "Review 2026-12-10 (Fable, against the saved texts): added the two further sanctions of § 7 with quotes (wage set by the King after the first seven days; normal pay beyond the duration limits). Which paragraphs 'the first and third paragraphs' in that later paragraph of § 7 refers to is not clear from the consolidated text, and the royal decree setting that wage was not read for this proposition.",
-    "LR5 improvement 2026-12-10: two independent reviews found that the title and timing presented the § 2 default regime (seven days' notice for a full suspension) as the rule for all manual workers, although § 2 applies only \"bij ontstentenis van de bij § 1 getroffen regeling\" (e15) and the archived PC 124 royal decree of 30 July 2010 sets four working days for a full suspension. The title and actor now state the default regime, an exception records the § 1 derogation with the PC 124 terms (e16-e21), the § 3 boundaries for partial work were added (e22, e23), and a DEPENDS_ON link to art. 51bis (e24) was added. The Act's same-day RVA notice, § 2bis council notice, § 3quater monthly notice and § 7 sanctions are kept."
+    "Which paragraphs 'the first and third paragraphs' in the later paragraph of § 7 (wage set by the King after the first seven days) refers to is not clear from the consolidated text, and the royal decree setting that wage was not read for this record.",
+    "LR5 improvement 2026-12-10: § 2 applies only \"bij ontstentenis van de bij § 1 getroffen regeling\" (e15), and the archived PC 124 royal decree of 30 July 2010 sets four working days for a full suspension; the title and actor therefore state the default regime, and an exception records the § 1 derogation with the PC 124 terms (e16-e21). Art. 51bis is linked with DEPENDS_ON (e24)."
   ],
   "review": null,
   "secondOpinions": [

@@ -95,6 +95,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "<W 2018-12-19/31, art. 2, 042; Inwerkingtreding : 31-03-2019>"
+    },
+    {
+      "id": "e10",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-f5afdba6443e432595376d7d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De periode van negen weken begint te lopen de dag na de dag van de bevalling wanneer de werkneemster de arbeid nog heeft aangevat op de dag van de bevalling."
+    },
+    {
+      "id": "e11",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-f5afdba6443e432595376d7d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de werkneemster bevalt van een levenloos kind, wordt de arbeidsonderbreking toegekend op voorwaarde dat de zwangerschap minimaal honderdtachtig dagen heeft geduurd te rekenen van de verwekking."
+    },
+    {
+      "id": "e12",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-f5afdba6443e432595376d7d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze periode wordt, bij vroeggeboorte, verminderd met de dagen waarop arbeid verricht werd tijdens de periode van zeven dagen die de bevalling voorafgaat."
     }
   ],
   "actor": {
@@ -102,19 +132,23 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "On the employee's request the employer grants prenatal leave from at the earliest the sixth week before the expected birth (eighth week for a multiple birth); the employee may not work from the seventh day before the expected birth until nine weeks after the birth.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "On the employee's request the employer grants prenatal leave from at the earliest the sixth week before the expected birth (eighth week for a multiple birth); the employee may not work from the seventh day before the expected birth until the end of a period of nine weeks that starts on the day of the birth, or on the day after it if she had still started work on the day of the birth.",
+    "evidenceIds": ["e1", "e2", "e10"]
   },
   "conditions": [
     {
       "text": "The employee provides a medical certificate of the expected date (seven weeks before, nine for multiples); if the birth is late the leave runs to the actual birth.",
       "evidenceIds": ["e8"]
+    },
+    {
+      "text": "After the birth of a lifeless child the interruption of work is granted only if the pregnancy lasted at least 180 days from conception.",
+      "evidenceIds": ["e11"]
     }
   ],
   "exceptions": [
     {
-      "text": "On request: extension after the ninth week by the prenatal weeks worked; up to two more weeks for multiples; extension for a newborn hospitalised after its first seven days, at most 24 weeks; where she can extend the break after the ninth week by at least two weeks, conversion of the last two weeks into postnatal rest days taken within eight weeks.",
-      "evidenceIds": ["e3", "e4", "e5", "e6", "e7"]
+      "text": "On request: extension after the ninth week by the prenatal weeks worked, reduced for a premature birth by the days worked in the seven days before the birth; up to two more weeks for multiples; extension for a newborn hospitalised after its first seven days, at most 24 weeks; where she can extend the break after the ninth week by at least two weeks, conversion of the last two weeks into postnatal rest days taken within eight weeks.",
+      "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e12"]
     }
   ],
   "timing": [
@@ -125,8 +159,8 @@
   ],
   "quantities": [
     {
-      "text": "6 (8) weeks prenatal; 7 days before and 9 weeks after compulsory; +2 weeks multiples; max 24 weeks hospitalisation extension.",
-      "evidenceIds": ["e1", "e2", "e6", "e7"]
+      "text": "6 (8) weeks prenatal; 7 days before and 9 weeks after compulsory; +2 weeks multiples; max 24 weeks hospitalisation extension; lifeless child: pregnancy of at least 180 days.",
+      "evidenceIds": ["e1", "e2", "e6", "e7", "e11"]
     }
   ],
   "limitations": [

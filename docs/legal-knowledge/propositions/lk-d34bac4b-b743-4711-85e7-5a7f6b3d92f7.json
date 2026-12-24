@@ -318,6 +318,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de erkende leerlingen;"
+    },
+    {
+      "id": "e32",
+      "sourceId": "contractor-recognition-royal-decree-1991",
+      "sourceSha256": "65b34f43a4f5ba81a69b063751ac008c73f71ddcfbc3be809bb6c68ca12350b1",
+      "passageId": "p-dcc9521eb663f0e4faabe453",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De voorlopige erkenning kan verkregen worden, overeenkomstig artikel 6, voor elke categorie of ondercategorie van activiteiten uitgeoefend sinds minder dan vijf jaar en waarvoor geen erkenning werd bekomen."
+    },
+    {
+      "id": "e33",
+      "sourceId": "contractor-recognition-royal-decree-1991",
+      "sourceSha256": "65b34f43a4f5ba81a69b063751ac008c73f71ddcfbc3be809bb6c68ca12350b1",
+      "passageId": "p-dcc9521eb663f0e4faabe453",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° het eigen vermogen en in geval van de herziening bedoeld in artikel 18 van de wet van 20 maart 1991 eveneens de solvabiliteitsratio;\n2° het aantal werklieden, alsmede het aantal kaderleden, op het tijdstip van het onderzoek van de aanvraag."
     }
   ],
   "actor": {
@@ -350,6 +370,10 @@
     {
       "text": "For recognition in subcategory D 23 the art. 10 equity criterion is additionally reduced by 50% (art. 12).",
       "evidenceIds": ["e18"]
+    },
+    {
+      "text": "Provisional recognition (art. 14), for a category or subcategory in which the contractor has been active for less than five years and for which it has no recognition, is set on equity (and, at revision, the solvency ratio) and on the numbers of workers and managerial staff at the time the application is examined; the turnover, the references of works and the three-semester staff averages stated here are not among its criteria.",
+      "evidenceIds": ["e32", "e33"]
     }
   ],
   "timing": [],
@@ -376,8 +400,8 @@
     "Source: royal decree of 26 September 1991 laying down implementing measures of the Act of 20 March 1991 on the recognition of contractors of works, archived Justel consolidated Dutch text (text updated to 26 April 2024; in force 1 November 1991). The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid them. Amendments after 26 April 2024 and any regional rules were not verified.",
     "The staff table is split over extracted lines (columns: workers type A, type B, managerial staff); values were matched by order and must be checked in the official PDF. Art. 10 § 2 still refers to the royal decree of 8 October 1976 on annual accounts.",
     "For Flie: Flie holds engagement and time data; an office export of average headcount per RSZ semester could help a company prepare a recognition file, but Flie does not compute or assert compliance with these criteria.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "Improvement (run-imp-c4307d20-9b1a6d58): art. 10 (financial and economic capacity) and art. 11 (technical capacity) are separate, independently amendable articles with the same actor and trigger; this record keeps them together and was not split. The art. 12 reductions are now an exception; the reduced figures are not computed here."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "Art. 10 (financial and economic capacity) and art. 11 (technical capacity) are separate, independently amendable articles with the same actor and trigger; this record keeps them together. The art. 12 reductions and the art. 14 provisional recognition are exceptions; the reduced figures are not computed here. Provisional recognition is recorded in lk-f9df9274-dd73-4e06-af72-e89c8a573431 and lk-472e2697-875e-4015-afe5-a27164a09392."
   ],
   "secondOpinions": [
     {
@@ -409,18 +433,5 @@
       "result": "docs/legal-knowledge/review/results/lp-c4307d20e1e561083232f4e0-IMPROVEMENT-run-imp2-c4307d20-2d3c.json"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "65b729a9477485d55f2ff6f3ef2092a6b2be2032773f3e86527ea8ca838f3738",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Formal review: read arts. 10, 11 and 12 of the royal decree of 26 September 1991 (archived Justel text); the equity and turnover amounts for classes 2 to 8, the solvency ratios 21.7% and 14.3%, the 20% decline with the Minister's accountant review instead of refusal, the tender-time test, the equity definition, the reference table as alternatives, the type A or type B worker columns and the art. 12 reductions (30% for U, V and D 23; 50% equity for D 23) match the text, and the criteria apply to construction contractors seeking recognition for public works. Both initial MAJOR findings (art. 12) are resolved. Applicability checked: yes.",
-    "digestVersion": "2",
-    "sessionId": "run-fin-opus-c4307d20-0b7e",
-    "reviewedAt": "2026-12-10T15:20:24Z",
-    "result": "docs/legal-knowledge/review/results/lp-c4307d20e1e561083232f4e0-FINAL_REVIEW-run-fin-opus-c4307d20-0b7e.json"
-  }
+  "review": null
 }
