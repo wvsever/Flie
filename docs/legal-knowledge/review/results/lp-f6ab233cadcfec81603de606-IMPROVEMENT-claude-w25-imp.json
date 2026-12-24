@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f6ab233cadcfec81603de606",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+  "startedAt": "2026-12-24T00:54:26Z",
+  "completedAt": "2026-12-24T01:05:16Z",
+  "assigned": [
+    "lk-20c462d7-0f4b-4a55-8d2d-4d39dd15d0e4",
+    "lk-325bfcf5-c193-43ec-93be-67ae6b3d6ad6",
+    "lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4",
+    "lk-a7efa27e-7c78-4477-b590-80aabb1616fc",
+    "lk-f574fa51-cbd1-40d1-b654-136d5223491c"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9056 propositions (worktree at main 1e86a847a9e3 with the corrections); no errors; ENDS_SOON warnings on lk-f6c7c6fc, lk-fd4a0faa and lk-3bc1cc3b only reflect the quoted art. 53/6 version ending 31 December 2026, as for the original"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9056 records, 3087 edges, 0 errors, 0 dependency cycles, 30 warnings (none on changed or new records)"
+    },
+    {
+      "command": "validate.proposition fr-c72b8c17-c026-454d-99a2-cf07a0b379d9 and validate.history fr-8c8f6c1e-7fc1-475e-897a-27ea799faea7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 12 records (5 corrected, 7 new) at main 1e86a847a9e3; every original's current digest equals its starting digest; history requires one IMPROVEMENT item per changed original"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "items": [
+    {
+      "propositionId": "lk-20c462d7-0f4b-4a55-8d2d-4d39dd15d0e4",
+      "inputSha256": "e4a287a089679264c80ced92e40142e5f2c5e891e14e55247be411d90efcd33a",
+      "outputSha256": "c96e99f94a69b514052283dff43adc53779af3490ed35d733f8872eb33ec9371",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 39/1, first subparagraph, 1° (show on request the equipment used for the recognised works) and 2° (carry out the inspection of VLAREM II art. 5.16.3.3, § 3, 4° correctly and interpret its results correctly) are separately numbered, independently amendable use requirements with different triggers: 1° is triggered by a request and concerns equipment, 2° applies to every inspection performed. Art. 58/1, § 2 refers to the inspections of point 2° on their own, which confirms that 2° has its own legal role. Showing equipment is not part of the conduct of the inspection, so the grouping is not a justified non-split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split into one record for art. 39/1, first subparagraph, 1° (show equipment on request) and one for 2° (correct execution and interpretation of the inspection), each citing the same passage and keeping the current limitations; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived art. 39/1 (version from 1 January 2026): 1° ('toont op verzoek het materiaal') and 2° ('voert de keuring ... correct uit en interpreteert de resultaten correct') are separately numbered with different triggers; art. 58/1, § 2 refers to the inspections of 2° alone. Split into lk-d13cf250 (1°) and lk-3e4faffe (2°), each with actor evidence e1 and its own quote; the original is SPLIT with successorIds.",
+          "resolutionEvidence": ["p-75218895d2230b033e383519", "p-91228dfe74eae1f76ecdf5db"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 39/1, first subparagraph, 1° (show the equipment used, triggered by a request) and 2° (carry out each inspection of VLAREM II art. 5.16.3.3, § 3, 4° correctly and interpret the results correctly) are two separate use requirements with different triggers and different compliance facts; the record still joins them, which is the defect for which the compound predecessor was split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split into one record for art. 39/1, first subparagraph, 1° (show the equipment on request) and one for 2° (correct execution of the inspection and correct interpretation of its results), each with actor evidence e1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived art. 39/1 (version from 1 January 2026): 1° ('toont op verzoek het materiaal') and 2° ('voert de keuring ... correct uit en interpreteert de resultaten correct') are separately numbered with different triggers; art. 58/1, § 2 refers to the inspections of 2° alone. Split into lk-d13cf250 (1°) and lk-3e4faffe (2°), each with actor evidence e1 and its own quote; the original is SPLIT with successorIds.",
+          "resolutionEvidence": ["p-75218895d2230b033e383519", "p-91228dfe74eae1f76ecdf5db"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75218895d2230b033e383519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91228dfe74eae1f76ecdf5db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II art. 5.16.3.3 (content of a correct inspection; not read for this record)",
+        "Belgian Official Gazette text of art. 39/1 (not archived)"
+      ],
+      "notes": "Split into one record per point of art. 39/1, first subparagraph (1° and 2°).",
+      "successorIds": [
+        "lk-d13cf250-056c-449a-9501-53c9c0829291",
+        "lk-3e4faffe-5471-4a74-91c7-0e3c05682fe8"
+      ]
+    },
+    {
+      "propositionId": "lk-325bfcf5-c193-43ec-93be-67ae6b3d6ad6",
+      "inputSha256": "4455ec2db3f734c9a461fd7a68d5c0e024af5ba70bd65de76750090170a8cd29",
+      "outputSha256": "56d1c6802b573ccafdfbfe27d99821348d9ce5c2c592dd3ee4fff4decabb259c",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 55, § 4 (both archived versions) obliges the competent division to inform the person of the suspension or lapse by right of the recognition; the record does not mention it, although it matters to a holder whose recognition is suspended under § 2/2. The force-majeure derogation of § 3 does not cover § 2/2, which the record correctly does not claim.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation that under art. 55, § 4 the competent division informs the person of the suspension or lapse by right.",
+          "resolutionNote": "Verified: art. 55, § 4 reads 'De bevoegde afdeling brengt de persoon op de hoogte van de schorsing of het verval van rechtswege van zijn erkenning.' in both archived versions. Added a limitation naming § 4 and cross-referencing lk-97f53fc1, which states it, and noting that the force-majeure derogations of §§ 3 and 3/0 do not mention § 2/2. The rule stated is unchanged.",
+          "resolutionEvidence": [
+            "p-90bb5697c77a526a3d608f02",
+            "p-ee65ef8e6b5eb45aab9672b2",
+            "p-74af18caec36e0f8648a9ff1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40af349db8ce4902ccd16f5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bb5697c77a526a3d608f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee65ef8e6b5eb45aab9672b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74af18caec36e0f8648a9ff1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian Official Gazette text of art. 55 (not archived)"],
+      "notes": "Added the art. 55, § 4 information-duty limitation."
+    },
+    {
+      "propositionId": "lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4",
+      "inputSha256": "628c9e20f6b0b20b2b8c9b9b94a4845eecc34292a12365abc8d7401d901f9dbf",
+      "outputSha256": "d5e7c6515244a4a77734cea12640016394c75fc48c946d65aab3e05a42e79200",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 39/1, first subparagraph, 4° (keep all data of each inspection so that its course can be checked, retain those data and the report for at least three years and keep them available to the competent division and the art. 58/2 inspection body) and 5° (keep an overview list of all inspections carried out in the previous calendar year) are separately numbered, independently amendable duties with different triggers and contents: 4° is per inspection with a three-year retention and named recipients, 5° is a yearly list for which the text states neither a retention period nor a recipient. Joining them lets the three-year retention and recipients of 4° be read as applying to the list of 5°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record for 4° (inspection data and report, at least three years, available to the competent division and the art. 58/2 inspection body) and one for 5° (overview list of the previous calendar year's inspections, stating that no retention period or recipient is given in 5°); retain this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagreed (rev-a MAJOR split, rev-b MINOR optional split); the archived art. 39/1 supports the split: 4° concerns the data of each inspection and, with the inspection report, retention for 'ten minste drie jaar' at the disposal of the competent division and the art. 58/2 inspection body, while 5° ('houdt een overzichtslijst bij ... in het voorbije kalenderjaar') states no retention period or recipient. Split into lk-8a84d8ba (4°) and lk-787754ea (5°, with a limitation that 5° states no retention, recipient, form or date); the original is SPLIT with successorIds.",
+          "resolutionEvidence": ["p-75218895d2230b033e383519"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Points 4° (keep the inspection data traceably, retain data and reports at least three years for the competent division and the art. 58/2 inspection body) and 5° (keep an overview list of the previous calendar year's inspections) are two record-keeping duties with different objects; both are standing record-keeping duties of the same actor without a separate trigger, so joining them is tolerable but a split would be cleaner.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Optionally split point 5° (overview list) from point 4° (inspection data and report retention).",
+          "resolutionNote": "Reviewers disagreed (rev-a MAJOR split, rev-b MINOR optional split); the archived art. 39/1 supports the split: 4° concerns the data of each inspection and, with the inspection report, retention for 'ten minste drie jaar' at the disposal of the competent division and the art. 58/2 inspection body, while 5° ('houdt een overzichtslijst bij ... in het voorbije kalenderjaar') states no retention period or recipient. Split into lk-8a84d8ba (4°) and lk-787754ea (5°, with a limitation that 5° states no retention, recipient, form or date); the original is SPLIT with successorIds.",
+          "resolutionEvidence": ["p-75218895d2230b033e383519"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75218895d2230b033e383519",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian Official Gazette text of art. 39/1 (not archived)"],
+      "notes": "Split into one record per point of art. 39/1, first subparagraph (4° and 5°).",
+      "successorIds": [
+        "lk-8a84d8ba-5ca8-4d31-899e-6135c537f3c8",
+        "lk-787754ea-17d5-425f-bbb9-efdcc8846da0"
+      ]
+    },
+    {
+      "propositionId": "lk-a7efa27e-7c78-4477-b590-80aabb1616fc",
+      "inputSha256": "0f84a4c7180cb426bea195b401b5180bad7190b3c6fb0269a25b560d7ff0cd2b",
+      "outputSha256": "f9368e22d1c817de9ee5653fb387d0b6c7ad5b350a15c1f7d33b840862206085",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 53/6, 7° joins independently amendable duties with different scopes and triggers: (a) a precondition that works concerning classified installations are carried out only when the necessary permit or acknowledged notification is available (scope: classified installations only), (b) a prior notification of the start of all drilling and backfilling works through the DOV web application to the competent division and the department (scope: all works, classified or not; trigger: before each start), and (c) compliance with the applicable environmental conditions. The record's own condition has to explain that (a) and (b) have different scopes; a workflow would model the notification as a separate pre-start step from the permit check.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Split into a record for the prior start notification of all drilling and backfilling works through DOV (keeping the limitation that VLAREL sets no notice period and pointing to the VLAREM II two-day notices) and a record for the permit or acknowledgement precondition for works on classified installations; state the environmental-conditions clause in its own record or explicitly with the precondition; retain this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived art. 53/6, 7° (versions from 8 April 2025 and from 1 January 2027, same wording): three coordinated requirements with different scopes: 'voert alleen werken uit met betrekking tot ingedeelde inrichtingen als de nodige vergunning of aktename daarvoor voorhanden is', 'meldt de start van alle boor- en opvulwerken voorafgaandelijk via een webapplicatie van de Databank Ondergrond Vlaanderen aan de bevoegde afdeling en het departement' and 'houdt zich aan de geldende milieuvoorwaarden'. Split into lk-f6c7c6fc (permit or acknowledgement precondition), lk-fd4a0faa (prior start notification, keeping the no-notice-period and VLAREM II two-day limitations) and lk-3bc1cc3b (applicable environmental conditions); the original is SPLIT with successorIds.",
+          "resolutionEvidence": ["p-845b0f007a8dcbd78183f0e1", "p-092a2bc275e1c228fb9e8f81"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 53/6, 7° contains three separate use requirements: (a) works for classified installations only when the permit or acknowledged notification is available (a precondition limited to ingedeelde inrichtingen), (b) prior notification of the start of all drilling and backfilling works through the DOV web application to the competent division and the department (a notification duty covering all works), and (c) compliance with the applicable environmental conditions. They have different scopes, triggers and compliance facts, as the record's own condition notes; joining them repeats the compound defect for which lk-665d775a was split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Split into a record for the permit/acknowledgement precondition for works on classified installations, a record for the prior start notification of all drilling and backfilling works through the DOV web application, and (optionally, or as a limitation) the general duty to comply with the applicable environmental conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived art. 53/6, 7° (versions from 8 April 2025 and from 1 January 2027, same wording): three coordinated requirements with different scopes: 'voert alleen werken uit met betrekking tot ingedeelde inrichtingen als de nodige vergunning of aktename daarvoor voorhanden is', 'meldt de start van alle boor- en opvulwerken voorafgaandelijk via een webapplicatie van de Databank Ondergrond Vlaanderen aan de bevoegde afdeling en het departement' and 'houdt zich aan de geldende milieuvoorwaarden'. Split into lk-f6c7c6fc (permit or acknowledgement precondition), lk-fd4a0faa (prior start notification, keeping the no-notice-period and VLAREM II two-day limitations) and lk-3bc1cc3b (applicable environmental conditions); the original is SPLIT with successorIds.",
+          "resolutionEvidence": ["p-845b0f007a8dcbd78183f0e1", "p-092a2bc275e1c228fb9e8f81"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-845b0f007a8dcbd78183f0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-092a2bc275e1c228fb9e8f81",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Rules on which works concern classified installations and which permit or notification they need (not researched)",
+        "Applicable environmental conditions, e.g. VLAREM II (not read for this record)",
+        "Belgian Official Gazette text of art. 53/6 (not archived)"
+      ],
+      "notes": "Split into one record per requirement of art. 53/6, 7°.",
+      "successorIds": [
+        "lk-f6c7c6fc-4270-4b90-8d9e-3153d9a4a57a",
+        "lk-fd4a0faa-9d28-47a8-a6e6-17107fe3d7cb",
+        "lk-3bc1cc3b-9b9a-4bbb-831d-10d7a0ef513e"
+      ]
+    },
+    {
+      "propositionId": "lk-f574fa51-cbd1-40d1-b654-136d5223491c",
+      "inputSha256": "73c954e3d031a39547604c2d7e446ebcee5104adf09ddae1632a0c50d9af484d",
+      "outputSha256": "013ffdac1f557572785b6e20034d62ff6ec51a25c9377e43f1a016c5ecf24b92",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says 'any further paragraphs were not read', but the archived art. 58/1 (version from 1 July 2024, the only archived version) has a § 4 on refrigeration installations and refrigeration technicians and no other paragraph; the limitation can say so instead of leaving it open.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'any further paragraphs were not read' with 'art. 58/1, § 4 (refrigeration installations and technicians) concerns another recognition and is not restated'.",
+          "resolutionNote": "Verified in the archived art. 58/1 (version from 1 July 2024, passages p-3caf20b1…, p-b45c4a29…, p-91228dfe…, p-1c57a4c9…, p-51b97d46…, then art. 58/2): § 4 concerns refrigeration installations, heat pumps, refrigeration units and the refrigeration recognitions, and there is no other paragraph; the limitation now says so. The first sentence of § 2 is a power ('kan ... op ieder moment onderwerpen aan een controle'), the second is mandatory ('wordt aan een controle onderworpen'); the action text now says so. Kind obligation kept because the record's second sentence is a duty of the competent division.",
+          "resolutionEvidence": [
+            "p-91228dfe74eae1f76ecdf5db",
+            "p-51b97d46d0a78c39a0e3e32e",
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 58/1, § 2 joins a discretionary power (\"kan ... op ieder moment onderwerpen aan een controle\") with a mandatory random sample (\"wordt aan een controle onderworpen\"); the action text states both, but the record kind is obligation. Also the limitation that further paragraphs were not read is stale: art. 58/1 has a § 4 (refrigeration), which concerns another recognition and does not affect § 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Say in the action or a condition that the first sentence is a power and the second a duty of the competent division; replace \"any further paragraphs were not read\" with a note that § 4 concerns refrigeration technicians and companies.",
+          "resolutionNote": "Verified in the archived art. 58/1 (version from 1 July 2024, passages p-3caf20b1…, p-b45c4a29…, p-91228dfe…, p-1c57a4c9…, p-51b97d46…, then art. 58/2): § 4 concerns refrigeration installations, heat pumps, refrigeration units and the refrigeration recognitions, and there is no other paragraph; the limitation now says so. The first sentence of § 2 is a power ('kan ... op ieder moment onderwerpen aan een controle'), the second is mandatory ('wordt aan een controle onderworpen'); the action text now says so. Kind obligation kept because the record's second sentence is a duty of the competent division.",
+          "resolutionEvidence": [
+            "p-91228dfe74eae1f76ecdf5db",
+            "p-51b97d46d0a78c39a0e3e32e",
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91228dfe74eae1f76ecdf5db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3caf20b1616d3c6ce8fc069b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b45c4a293b17f42b460d83d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c57a4c977ef2c4e79620047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian Official Gazette text of art. 58/1 (not archived)"],
+      "notes": "Action distinguishes the power and the mandatory random check; limitation names art. 58/1, § 4."
+    }
+  ]
+}

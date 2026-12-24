@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e0adfefe072ae7c4dc380950",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+  "startedAt": "2026-12-24T00:54:28Z",
+  "completedAt": "2026-12-24T01:03:43Z",
+  "assigned": [
+    "lk-049eff59-18f7-46dc-a9b6-038018acc777",
+    "lk-094b16cf-3765-4d54-9197-718ba89652df",
+    "lk-1e16879b-8a51-4bcd-9cb8-2f1d6bc08684",
+    "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+    "lk-910f502f-5d67-4930-a03c-85dcdc6a481b"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9049 propositions (worktree at main 1e86a847a9e3 with the corrections); no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9049 records, 3080 edges, 0 errors, 0 dependency cycles, 30 warnings (none on changed records)"
+    },
+    {
+      "command": "validate.proposition fr-9d3f6406-7537-44f9-bb5e-0d0bee301e36 and validate.history fr-ec03297d-f7bc-4e4f-bc48-6733e5558f3c",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for the 5 corrected records at main 1e86a847a9e3 (expectedDigests matched); history requires an IMPROVEMENT chain from the starting digests; no new records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-049eff59-18f7-46dc-a9b6-038018acc777",
+      "inputSha256": "40b159cb70e21800528a48e83725a4064e4b3cc30bc72cec59b3961b75867a7b",
+      "outputSha256": "d6f325e7aed42f72925fbe7f1614aa260e4298befec8c16c7402c440fd61df47",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The timing entry states the installation deadline of Rainwater Regulation 2023 art. 5 (install and take into use the tank or facility at the latest when the covered construction or paving is taken into use, and keep it in use), which is a separate substantive rule with a different trigger from the form declaration that is the action; it is correctly sourced but not a time element of signing the declaration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e9"],
+          "proposedCorrection": "Keep the art. 5 deadline as context in a limitation or in a separate record on art. 5, or say expressly that it times the installation and not the declaration.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The timing entry now says expressly that art. 5 of the Rainwater Regulation 2023 is a separate rule timing the installation and use of the facilities, not a deadline for the declaration; a dated limitation records the change. The art. 5 text was re-read in the archive.",
+          "resolutionEvidence": ["e9", "p-77c0ef9e8592b31b2bf060e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77c0ef9e8592b31b2bf060e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Timing entry clarified as a separate installation rule; the declaration rule is unchanged."
+    },
+    {
+      "propositionId": "lk-094b16cf-3765-4d54-9197-718ba89652df",
+      "inputSha256": "5eddcc10031ff152f33ec5e7b4a43d2cc36e0c4b756c354814240fa30b7f0271",
+      "outputSha256": "b9942346c9fa688195e8370907542e26288dd28185188fcfdcf244eb4d8e0ad3",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The actor text adds that in practice the building owner is often assisted by a contractor or architect placing the poster; art. 20 names only the applicant (vergunningsaanvrager) and no archived text supports the practice statement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Drop the practice clause from the actor or move it to a limitation marked as non-legal context.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Removed the practice clause from the actor; art. 20, § 2, names only the vergunningsaanvrager (re-read in the archived passage).",
+          "resolutionEvidence": ["e2", "e5", "p-811dad4af07d3bea43a88ce4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-811dad4af07d3bea43a88ce4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Actor reduced to what art. 20 names; no other change."
+    },
+    {
+      "propositionId": "lk-1e16879b-8a51-4bcd-9cb8-2f1d6bc08684",
+      "inputSha256": "35243f309b4d6b020a1c9403c2071e92cc9d71573c9f407039399f1813f17483",
+      "outputSha256": "a332b127ce674e37b6cdb11e642cc3081c9c650dd19ca897ddef13dc82dac8bd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The action restates the consequence of art. 11, 1°, a) (the simplified procedure applies to a limited change), which is a separate rule already described in lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6; for a definition record the art. 11 consequence is better kept as a reference only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Keep the action to the art. 12 test and mention art. 11, 1°, a) only as a cross-reference to lk-f3d8d795, or move the qualifiers to that record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The action now keeps only the art. 12 test and refers to lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6 for the art. 11, 1°, a) procedure; e5 and e6 stay cited for that cross-reference.",
+          "resolutionEvidence": ["e1", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The record says art. 17, §§ 3 and 4, of the decree of 25 April 2014 were not read, but they are archived (flemish-permit-decree-2014, version 1382418 from 1 September 2019): the simplified procedure does not apply to projects whose application must include an EIA, a safety report or an appropriate assessment, nor to projects needing a municipal-council decision on a municipal road under art. 31. Stating them would complete the consequence sentence.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the not-read limitation by the content of art. 17, §§ 3 and 4, of the decree of 25 April 2014 (flemish-permit-decree-2014, p-20818f5d529b7a4d6e4fe6bc and p-d404a2c2e05d2279ac855364), or leave the consequence to lk-f3d8d795 only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Read art. 17, §§ 3 and 4, of the decree of 25 April 2014 in the archive (flemish-permit-decree-2014, version 1382418 from 1 September 2019): the not-read limitation is replaced by their content (no simplified procedure where the application must include an EIA report, a safety report or an appropriate assessment, or where a municipal-council decision under art. 31 on a municipal road is needed), stated as a limit on the procedure, not on the definition.",
+          "resolutionEvidence": ["p-20818f5d529b7a4d6e4fe6bc", "p-d404a2c2e05d2279ac855364"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Definition record narrowed to the art. 12 test; art. 17, §§ 3-4 content stated as context. Twin: lk-f3d8d795 still says those paragraphs were not read (unassigned, not edited)."
+    },
+    {
+      "propositionId": "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+      "inputSha256": "22b87b5d35f1b7416ca4dfbd879c93665a9f97502b66dc032c283580109f75fe",
+      "outputSha256": "ecc844cd40bbf363b32ad35436712a70918cc4dc19ed1d5c27aebf4bab3d959f",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation names lk-ee178905-8769-4ce3-8812-a3e4156cf2e5 as the companion proposition on art. 7.1, but that record is SPLIT; the ACTIVE successors are lk-01c1d237-09a3-4152-9eee-3e3420ac79cd (art. 7.1, first paragraph) and lk-d1a78b41-8337-430f-99a5-f24cccc2fe61 (art. 7.1, second paragraph).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point the limitation to the two successor records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The limitation now names the active successors lk-01c1d237-09a3-4152-9eee-3e3420ac79cd (art. 7.1, first paragraph) and lk-d1a78b41-8337-430f-99a5-f24cccc2fe61 (art. 7.1, second paragraph) of the split record lk-ee178905-8769-4ce3-8812-a3e4156cf2e5, whose lifecycle lists them as successorIds."
+        }
+      ],
+      "passages": [],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Stale cross-reference updated; no legal content changed."
+    },
+    {
+      "propositionId": "lk-910f502f-5d67-4930-a03c-85dcdc6a481b",
+      "inputSha256": "0b15b588a7240da3e17fa69337f1675cfe7fc5c5d3142df29474a005055b3609",
+      "outputSha256": "1a1a76012497495b188f33146e97f68c180791d0ecad47ccf024abc20ad1eecc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/7",
+          "explanation": "[Opus claude-w25-rev-a f1] The LR5 improvement note says the type I rule is stated with 'e16, e17', but the record has no e17; the type I condition b) (no treatment banned under arts. 3 and 5), which the third condition states, has no quotation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Either add a quotation of art. 2, 3°, b) of the decree of 27 March 1985 ('b) het geen behandeling betreft, verboden overeenkomstig artikel 3 en artikel 5.') as e17, or change the note to cite e15 and e16 only.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Added the quotation of art. 2, 3°, b) of the decree of 27 March 1985 as e17 (cited by the third condition) and corrected the earlier improvement note to e15, e16 and e17.",
+          "resolutionEvidence": ["e15", "e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.5.7.1 of the same chapter 6.5 (version from 1 January 2025, open-ended in the Codex copy of 13 December 2026) provides that, without prejudice to the other provisions of the chapter, the chapter's prohibition and distance rules and its construction and installation methods do not apply to existing tanks, i.e. tanks first filled before 1 August 1995, and that a replacement tank must comply. Art. 6.5.2.1 lists the permitted above-ground tank types (materials, pressure-tested plastics, accepted alternative systems), which is a construction requirement; the record states it as applying to every chapter 6.5 above-ground tank without this transitional exception, which materially changes its scope for older dwellings. The companion record on art. 6.5.2.2 (lk-9fdbc1e4) already states the art. 6.5.7.1 rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception: by art. 6.5.7.1 (p-ad2057b3fb29f367f1e29850; Codex copy p-4b6ed137effd4bbebb26293e) the tank-type requirement does not apply to existing tanks first filled before 1 August 1995, but a replacement tank must meet it; whether art. 6.5.2.1 is a construction method within art. 6.5.7.1 is the reading also used for art. 6.5.2.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 6.5.7.1 (version from 1 January 2025) in the archived VLAREM II text and in the Codex copy of 13 December 2026 (identical wording, open end). Added it as an exception with quotations e18-e20: tanks first filled before 1 August 1995 are existing tanks to which the chapter's prohibition and distance rules and construction and installation methods do not apply; a replacement tank must meet the chapter except the prohibition and distance rules. Treating art. 6.5.2.1 as a construction or installation method is stated as the record's reading, with the consequence if it were read as a prohibition rule.",
+          "resolutionEvidence": ["e18", "e19", "e20", "p-ad2057b3fb29f367f1e29850"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/7",
+          "explanation": "[Opus claude-w25-rev-b f2] The improvement limitation says the water-catchment reservation states the type I rule with evidence e16 and e17, but the record has no e17; the type I rule is carried by e15 and e16.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Correct the evidence reference to e15 and e16.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same fix as f1: e17 added and the note now cites e15, e16 and e17.",
+          "resolutionEvidence": ["e15", "e16", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc8f97b9824d5261ebc0ba88",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Existing-tank exception of art. 6.5.7.1 added; type I condition b) quoted. The dedicated art. 6.5.7.1 record lk-48513488 has no typed link to this record (not edited)."
+    }
+  ]
+}
