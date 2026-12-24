@@ -2,7 +2,7 @@
 
 [Assignment P1-138](../research/legal-research-p1-138.md) · [P1-139](../research/legal-research-p1-139.md) · [P1-140](../research/legal-research-p1-140.md) · [Legal knowledge](../README.md)
 
-This report records 117 new propositions from three archived Walloon texts on works on the public road. It is unreviewed research, not legal advice, a compliance rule or an independent review.
+This report records 117 new propositions from three archived Walloon texts on works on the public road. It is unreviewed research, not legal advice, a compliance rule or an independent review. Follow-up of the same day: 72 of these records were [reviewed independently](p1-138-140-review-2026-12-24.md) and partly corrected.
 
 The user who ran this session asked for new propositions, at least 100 in one pull request so that the queue is not flooded. The project otherwise avoids routine growth of the record set during [LR5 stabilization](../review/quality-dimensions.md); this addition rests on that explicit request.
 
@@ -39,7 +39,7 @@ CITED: at least one new record quotes the passage; this does not prove that ever
 - **Arts. 43 and 47** may have lost a sentence on a 30 km/h limit. The records say what the archived text says.
 - **Amending decree of 6 June 2024.** Not archived, and its NUMAC is unknown. The wording before 28 November 2024 was not compared.
 - **Road Code.** The 2020 decree names signs of the 1975 Road Code, which Wallonia repeals from 1 June 2027. How the references read from then on is UNKNOWN.
-- **Penalty for unsignalled works.** Art. 16 of the 2007 decree penalises only art. 10, § 1 (obstacles). Which penalty applies to § 2 (works) was not established.
+- **Penalty for unsignalled works.** Art. 16 of the 2007 decree penalises only art. 10, § 1 (obstacles). Which penalty applies to § 2 (works) was not established. Correction after review: art. 16 also names "ses règlements d'application"; see the [review report](p1-138-140-review-2026-12-24.md).
 - **2009 decree, start dates.** Inline Wallex notes give 1 December 2017 for some articles; art. 52, as later amended, gives 1 April 2018. The records follow art. 52.
 - **2009 decree, vectorised network data (art. 48bis).** The decree entered into force in stages, so the end of the ten years is UNKNOWN.
 - **Regulations of the Commission.** The rules on the closed period, the as-built plan, legitimate reasons and the pilot coordinator's fees were not looked up.

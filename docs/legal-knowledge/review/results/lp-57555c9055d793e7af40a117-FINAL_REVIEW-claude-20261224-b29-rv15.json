@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-57555c9055d793e7af40a117",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-rv15"
+  },
+  "baseCommit": "e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7",
+  "startedAt": "2026-12-24T17:23:44Z",
+  "completedAt": "2026-12-24T17:29:21Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    },
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    }
+  ],
+  "assigned": [
+    "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+    "lk-1fb258ce-9db7-4d54-a9d9-b15f1ac30f9e",
+    "lk-dbd04af8-35d7-4267-9245-3ef7dd3a459a",
+    "lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+      "inputSha256": "040da63c51f17607d771b5a20680c17156d8e1da5da7e50ba8d932d8772c65e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The open question is stated correctly, but the record does not say that the same annex 1 separately lists Flemish record duties for refrigeration installations and heat pumps, whatever the answer on Regulation 517/2014. Art. 12 (VLAREM II, art. 5.16.3.3, § 8, 2°: logbook kept by the manager of the installation) and art. 16 (VLAREL, art. 53/7, 2° and 3°: the approved refrigeration company supplies a copy of the registrations and keeps them for at least five years) are listed as infringements, in the archived version from 3 November 2026. A reader could wrongly conclude that a missing F-gas log for such equipment has no listed infringement if reading B is right.",
+          "proposedCorrection": "Add a limitation: annex 1, art. 12 (VLAREM II, art. 5.16.3.3, § 8) and art. 16 (VLAREL, art. 53/7, 2° and 3°) list separate Flemish logbook and registration duties for refrigeration installations and heat pumps; they are not worked out here and do not depend on the open question.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4/text",
+          "evidenceIds": ["e21", "e22", "e23"],
+          "explanation": "The condition on the function of the list omits art. 16.6.6, §1, second paragraph, DABM: listed infringements can only be conduct that breaches an environmental rule and also meets all five conditions there (among them no emissions as meant in art. 16.6.2, no harm to health or death, no missing permit or recognition). The text stands in the already cited passage p-e928c9f19b3a897496966bce. The stated fine range and the non-application of the criminal provision are correct.",
+          "proposedCorrection": "Add that art. 16.6.6, §1, second paragraph limits infringements to conduct that meets its five cumulative conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7f990a093b441861d91dbee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810553eaa6dabd9854b3228b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a80d1894c3c925f456b2e0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdbc8c86f44b9a57ad97e46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6ddc02ae00df48cda1a69b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17ce83cbc9f52e6225dd42b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea92e8059eb6b7e58fc3d32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29ae1c5b82b96c7e1cf2179f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d83223ba6252e552a8849f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50cb8767eab3d0241a5da6aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650d8dfae9dcaf59c01ba7ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1c660e22ce3d3c3527227e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9072a336390926a0049ebc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-902f0ae6dbff0e427b1b9c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5: the infringement list of art. 16.6.6, §1, DABM is annex 1."
+        },
+        {
+          "passageId": "p-cde10831266f00ae4a20d759",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex 1, art. 12: VLAREM II logbook row."
+        },
+        {
+          "passageId": "p-26df4243c6be08ece0da004c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex 1, art. 16: VLAREL refrigeration company rows."
+        }
+      ],
+      "unreadSources": [
+        "No amendment of annex 1, art. 28 naming Regulation (EU) 2024/573 and no published decision on the point was found in the archive.",
+        "Authentic Belgian Official Gazette text of the decree of 23 May 2025 and later corrections: not archived."
+      ],
+      "notes": "Checked in the archive: the table of contents shows annex 1, art. 28 with 01/04/2026 as its current version; the annex X row places art. 6 of Regulation 517/2014 next to art. 7 of Regulation 2024/573. The MAJOR CURRENCY finding answered by the improvement is honestly bounded: both readings are kept as UNKNOWN and no sanction or status is derived. The earlier MINOR findings are resolved. The combined two rows are justified. Improvement result read only after own assessment.",
+      "attestation": {
+        "propositionSha256": "040da63c51f17607d771b5a20680c17156d8e1da5da7e50ba8d932d8772c65e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006",
+      "inputSha256": "c24ad2894904a554ee0b6da309f986044266b9925ed73307746c60fbbbb11ea2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4/text",
+          "evidenceIds": ["e5"],
+          "explanation": "The condition says that unlawfully placed equipment may not be exported and stops there. Art. 11(1) then allows re-export where the non-compliance is established before release for free circulation, and storage or transport only for later disposal with prior gas recovery or for re-export (same passage p-72af2cdf20072e9576b288ef).",
+          "proposedCorrection": "Add: re-export is allowed where non-compliance was established before release for free circulation; otherwise such equipment may only be stored or transported for disposal, with recovery of the gas first, or for re-export.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The title states the prohibition without the safety exception that is part of point 9(c) itself. The exception is stated in the record, so the claim is not wrong, but the title alone reads as absolute.",
+          "proposedCorrection": "Add 'except where needed to meet safety requirements at the site' and the source (Art. 11(1), Annex IV point 9(c)) to the title.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe7a9b03eb815628f1e1989",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text, other language versions and amendments after the archived consolidation of Regulation (EU) 2024/573: not archived; the archived Dutch consolidation was read.",
+        "Implementing acts under Article 11(5) of Regulation (EU) 2024/573 for point 9(c): none found in the archive."
+      ],
+      "notes": "Date, capacity limit, GWP limit, definitions, military, ecodesign, repair-part and Article 11(5) exceptions and the separate Article 13(19)-(20) rule match the archived text. The MAJOR MODALITY finding answered by the improvement is resolved. The Dutch footnote (1) is ambiguous on fixed heat pumps; keeping that UNKNOWN is right. Improvement result read only after own assessment.",
+      "attestation": {
+        "propositionSha256": "c24ad2894904a554ee0b6da309f986044266b9925ed73307746c60fbbbb11ea2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1fb258ce-9db7-4d54-a9d9-b15f1ac30f9e",
+      "inputSha256": "6a98ed8f196f99ffeac60d9fef6c5f12f3895b277f55f36345cdf26e3bcc5f4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc213f520dbafc20b312bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3487d3d62031ab0afd03a52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text, other language versions and amendments after the archived consolidation of Regulation (EU) 2024/573: not archived; the archived Dutch consolidation was read."
+      ],
+      "notes": "Actor, trigger, gas scope (Annex I and section 1 of Annex II), date, means (destruction), the definitions of Art. 3(45)-(46) and the destruction rule of Art. 8(11) match the archived text. The split resolves the MAJOR ATOMICITY finding on the composite record lk-5bc8d274: the qualification rule is no longer attached to owners and contractors. Sharing of the duty between owner and contractor rightly stays UNKNOWN. Improvement result read only after own assessment.",
+      "attestation": {
+        "propositionSha256": "6a98ed8f196f99ffeac60d9fef6c5f12f3895b277f55f36345cdf26e3bcc5f4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-dbd04af8-35d7-4267-9245-3ef7dd3a459a",
+      "inputSha256": "1085b7f382f6ae43b864ed53a52c43dce69b0a647a6ebc44a7d3bd44aaec3392",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/2/text",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "explanation": "Two archived provisions support the UNKNOWN and could be mentioned: Art. 8(4) defines who counts as appropriately qualified only for vehicle air conditioning and certain mobile equipment, and Art. 10(14) leaves Member States free to set up certification and training programmes for other equipment and activities.",
+          "proposedCorrection": "Optionally add Art. 8(4) and Art. 10(14) as context for the open qualification question.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc213f520dbafc20b312bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3487d3d62031ab0afd03a52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1bd7d07dba2dcd75fae0e50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e52f37ed1fa5b543d73083d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10(14), last sentence of Article 10."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text, other language versions and amendments after the archived consolidation of Regulation (EU) 2024/573: not archived; the archived Dutch consolidation was read.",
+        "Belgian or regional rule that defines the appropriate qualification for recovering gas from foam panels: none found by targeted search in the archive."
+      ],
+      "notes": "The restriction binds the natural person who recovers the gas, applies only if recovery takes place, and takes its gases and works from the first sentence, as the record says. Art. 10(1) does not name Art. 8(8), so the UNKNOWN qualification is right. The dependency lk-1fb258ce was read in the same package. Improvement result read only after own assessment.",
+      "attestation": {
+        "propositionSha256": "1085b7f382f6ae43b864ed53a52c43dce69b0a647a6ebc44a7d3bd44aaec3392",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-1fb258ce-9db7-4d54-a9d9-b15f1ac30f9e": "6a98ed8f196f99ffeac60d9fef6c5f12f3895b277f55f36345cdf26e3bcc5f4c"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.0
+    }
+  ]
+}

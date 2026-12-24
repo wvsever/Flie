@@ -1,0 +1,783 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3595d837b819a0fd228b3b8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "937631fb930fad1edfe3cc6628e459856a8b67a7",
+  "startedAt": "2026-12-24T18:29:14Z",
+  "completedAt": "2026-12-24T18:34:19Z",
+  "assigned": [
+    "lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820",
+    "lk-818653db-b888-483b-8bad-a54d6345bd48",
+    "lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741",
+    "lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe",
+    "lk-ab418d53-1a36-4175-a3f1-287e019daa4c",
+    "lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5",
+    "lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b",
+    "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820",
+      "inputSha256": "fee3e92670568c35b358ef56b4ad0dafab38016955ff4d1f32da96c901e46228",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 11 October 1976 on minimum dimensions and placement of road signs: not archived.",
+        "Annex 1-4 drawings of the ministerial decree of 7 May 1999: images not captured by the text extraction.",
+        "Any Flemish or Brussels act repealing or replacing the ministerial decree of 7 May 1999 before 1 June 2027: none archived; force in those regions on the current date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "fee3e92670568c35b358ef56b4ad0dafab38016955ff4d1f32da96c901e46228",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that signals works on the public road or acts through site supervisors on such works falls under this rule where the instrument is in force in its region.",
+        "blind": true
+      },
+      "notes": "Art. 1.3.1-1.3.2 checked against the French and Dutch Gazette columns and the Justel consolidation (updated to 11 February 2021, no amendment); entry into force 1 July 1999 under art. 13; Walloon repeal by arts. 72-73 of the decree of 16 December 2020 with the non-category-1 transitional rule correctly stated. One provision, stripe rule correctly limited to arts. 7.1.1° and 8.1 and the annexes. No other active record states art. 1.3."
+    },
+    {
+      "propositionId": "lk-818653db-b888-483b-8bad-a54d6345bd48",
+      "inputSha256": "ef5862995c082b17994698891850fb804e0f50d39766988e9851152c4a731cae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 2.1.1.1° e) also lets the A51 'FILE POSSIBLE' sign be repeated earlier and be incorporated in the type I device of annex 3 ('Il peut être répété avant. Ce signal peut être incorporé dans le dispositif du type I de l'annexe 3'); the record states the A51 placement and flashing light but not these two options.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22", "e23"],
+          "proposedCorrection": "Add to the advance-signalling condition that the A51 may be repeated earlier and may be incorporated in the type I annex 3 device (art. 2.1.1.1° e).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d845e94398cbbba81845289c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 11 October 1976 on minimum dimensions and placement of road signs: not archived.",
+        "Annex 1-4 drawings of the ministerial decree of 7 May 1999: images not captured by the text extraction.",
+        "Any Flemish or Brussels act repealing or replacing the ministerial decree of 7 May 1999 before 1 June 2027: none archived; force in those regions on the current date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "ef5862995c082b17994698891850fb804e0f50d39766988e9851152c4a731cae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that signals works on the public road or acts through site supervisors on such works falls under this rule where the instrument is in force in its region.",
+        "blind": true
+      },
+      "notes": "Art. 2.1.1 (1° to 5°) checked line by line against the French Gazette column and the Dutch Justel text: A31 at least 150 m, guidance and 5 m beacons, D1 signs, F79-F85 at 1,500/1,000/250 m, C43 90 km/h at 1,100 m announced at 300 m, 70 km/h at 500/150 m, 50 km/h and 30 km/h options, A51 between 3,000 and 1,500 m, both sides, type II annex 3 device, lateral beacons 30 m with 0.50 m zone or physical separation, F47 at about 50 m, lane markings over 7 calendar days. Category 1 definition (art. 1.11), art. 6.1.1 and art. 9.1 cross-references correct; Walloon art. 73 transitional rule excludes category 1. Only a minor omission of the A51 options."
+    },
+    {
+      "propositionId": "lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741",
+      "inputSha256": "fc15fa7a0c471216d1d58ff892321668a616759b2912d6a3a4b0569067797dc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 11 October 1976 on minimum dimensions and placement of road signs: not archived.",
+        "Annex 1-4 drawings of the ministerial decree of 7 May 1999: images not captured by the text extraction.",
+        "Any Flemish or Brussels act repealing or replacing the ministerial decree of 7 May 1999 before 1 June 2027: none archived; force in those regions on the current date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "fc15fa7a0c471216d1d58ff892321668a616759b2912d6a3a4b0569067797dc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that signals works on the public road or acts through site supervisors on such works falls under this rule where the instrument is in force in its region.",
+        "blind": true
+      },
+      "notes": "Art. 2.1.2 checked against both language versions: F79-F85 1,000-800 m repeated at 250 m, C43 90 km/h 750-550 m announced at 200 m, 70 km/h 550-350 m, at least 200 m apart and 50 m from F79-F85; start devices for full closure and for local traffic (C3 with 'EXCEPTE CIRCULATION LOCALE', 1.50 m, amber light); lateral and end signalling by reference. DEPENDS_ON target lk-818653db read at its current digest.",
+      "dependencyDigests": {
+        "lk-818653db-b888-483b-8bad-a54d6345bd48": "ef5862995c082b17994698891850fb804e0f50d39766988e9851152c4a731cae"
+      }
+    },
+    {
+      "propositionId": "lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe",
+      "inputSha256": "ab340389e8639afc469d480b81d819983984c69be0cdefe8e4e98ef887d7a403",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee49b85d050e6f92a2c3c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-145f3aa091593e9553ce16a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f753677747a271babdc0b4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0746902fc970ffdc8eb241b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f38303d781b1e33c4870de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-799b0716c296a5594799a738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 11 October 1976 on minimum dimensions and placement of road signs: not archived.",
+        "Annex 1-4 drawings of the ministerial decree of 7 May 1999: images not captured by the text extraction.",
+        "Any Flemish or Brussels act repealing or replacing the ministerial decree of 7 May 1999 before 1 June 2027: none archived; force in those regions on the current date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "ab340389e8639afc469d480b81d819983984c69be0cdefe8e4e98ef887d7a403",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that signals works on the public road or acts through site supervisors on such works falls under this rule where the instrument is in force in its region.",
+        "blind": true
+      },
+      "notes": "Art. 2.2.2 checked: C43 90 km/h at 350 m announced at 200 m, A7 announced at 700 m, the French/Dutch divergence of 2.2.2.1° c) is accurately described (French incorporates C43 and A7 placed at 150 m together with A31 and D1; Dutch places C43 and A7 at 150 m and incorporates A31 and D1), corridor of at least 1.00 m with separation and lighting rules, safety zone of art. 2.1.1.3° not compulsory. DEPENDS_ON target lk-ab418d53 read at its current digest.",
+      "dependencyDigests": {
+        "lk-ab418d53-1a36-4175-a3f1-287e019daa4c": "6978080b6ce57cfeefdec22ec5971637dff7ffe9543baa2d47d3c80ee50e84d2"
+      }
+    },
+    {
+      "propositionId": "lk-ab418d53-1a36-4175-a3f1-287e019daa4c",
+      "inputSha256": "6978080b6ce57cfeefdec22ec5971637dff7ffe9543baa2d47d3c80ee50e84d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee49b85d050e6f92a2c3c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145f3aa091593e9553ce16a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f753677747a271babdc0b4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0746902fc970ffdc8eb241b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 11 October 1976 on minimum dimensions and placement of road signs: not archived.",
+        "Annex 1-4 drawings of the ministerial decree of 7 May 1999: images not captured by the text extraction.",
+        "Any Flemish or Brussels act repealing or replacing the ministerial decree of 7 May 1999 before 1 June 2027: none archived; force in those regions on the current date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "6978080b6ce57cfeefdec22ec5971637dff7ffe9543baa2d47d3c80ee50e84d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that signals works on the public road or acts through site supervisors on such works falls under this rule where the instrument is in force in its region.",
+        "blind": true
+      },
+      "notes": "Art. 2.2.1 checked: cases A (narrowing) and B (no narrowing) kept apart; C43 90 km/h at 400 m announced at 300 m and repeated at 150 m or 70 km/h at 150 m; A7 at 150 m announced at 1,000 m; type I annex 3 option; annex 4 barrier, D1 at 1.50 m with amber light and at least three amber lights at most 1.00 m apart; type I annex 3 replacement; lateral beacons 30 m lit; F47 at about 50 m. The French cross-reference 'article 2.2. 1° A. b)' reading is reasonable."
+    },
+    {
+      "propositionId": "lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5",
+      "inputSha256": "c44e6f4318461e7b2e5548058bd0c099b3692f582e9f9a617263279d5ecd3985",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 11 October 1976 on minimum dimensions and placement of road signs: not archived.",
+        "Annex 1-4 drawings of the ministerial decree of 7 May 1999: images not captured by the text extraction.",
+        "Any Flemish or Brussels act repealing or replacing the ministerial decree of 7 May 1999 before 1 June 2027: none archived; force in those regions on the current date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "c44e6f4318461e7b2e5548058bd0c099b3692f582e9f9a617263279d5ecd3985",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that signals works on the public road or acts through site supervisors on such works falls under this rule where the instrument is in force in its region.",
+        "blind": true
+      },
+      "notes": "Art. 1.4 checked in French and Dutch: applies only where a lighting device is provided; dusk to dawn and when visibility is below about 200 m; 150 m visibility in clear weather; optional amber flashing lights flashing independently, simultaneously or in sequence. Art. 6 relaxations correctly cross-referenced; Walloon repeal and transitional rule correct."
+    },
+    {
+      "propositionId": "lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b",
+      "inputSha256": "7388d59fd209380a37fdc88fa484b203c705c8cdc4742f82db8ecab20741eaa3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-059d433647db1230c24c0343",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070a53675a7bf6ae7552407b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7078c24e26ff3a89f14faaf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38cdee08379e3c52bce4be27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e693efaac58e58cf22b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d091fbc5ecbbbad776e35a8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e27dcb0ecfa6fc4664e45d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ae36c76a22aa3c19693cc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8875a5526389ddeb131e82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51fd0ba4617bd5628b303c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea986bb1b8baed4349586721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3091697348cc6a913acca4c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df2333e24d397afd71b646c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 1 December 1975 determining the characteristics of certain discs, signals and plates (disc characteristics): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "7388d59fd209380a37fdc88fa484b203c705c8cdc4742f82db8ecab20741eaa3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that signals works on the public road or acts through site supervisors on such works falls under this rule where the instrument is in force in its region.",
+        "blind": false
+      },
+      "notes": "Royal decree of 7 May 1999 art. 2 (1° to 3°) and art. 4 read in the Gazette; consolidated Road Code art. 41 (Justel, updated to 16 October 2026) still holds 41.3.1, 2°, d) and 41.3.2 with site supervisors. The Justel header of the Road Code still notes repeal for the Walloon and Brussels regions on 1 September 2026, but the archived Walloon decree of 17 July 2025 (art. 30), Brussels decree of 29 August 2024 (art. 26), federal royal decree of 30 June 2026 (art. 58) and the Flemish start-date decree of 26 June 2026 move the start to 1 June 2027, so the record's statement that the Road Code is replaced from 1 June 2027 is correct. Heading divergence between FR and NL accurately noted. Not blind: listed in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873",
+      "inputSha256": "ce32f3bacc81a5545b00d2fc53cd8b5cb176b921bce25a404069f640805de544",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de8cfa0e5451e499a3567f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3330610e7c3435e8e8bf56fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af27bb28aad58c5b5bf51d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ea0f2769bf9db3863bb059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 1 December 1975 determining the characteristics of certain discs, signals and plates: not archived (original or consolidated)."
+      ],
+      "attestation": {
+        "propositionSha256": "ce32f3bacc81a5545b00d2fc53cd8b5cb176b921bce25a404069f640805de544",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that signals works on the public road or acts through site supervisors on such works falls under this rule where the instrument is in force in its region.",
+        "blind": false
+      },
+      "notes": "Ministerial decree of 7 May 1999 (amending the ministerial decree of 1 December 1975) preamble, art. 1 and art. 2 read in the Gazette; the record correctly states that art. 1 amends the heading of art. 2 of the 1975 decree and that the 1975 decree and the disc characteristics are not archived. Not blind: listed in knownReviewExposure; the law was verified independently."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.9
+    }
+  ],
+  "notes": "Final review of improved and split successor records of the ministerial decree, royal decree and amending ministerial decree of 7 May 1999 (Gazette 21 May 1999). Verified against the archived Gazette PDF (both columns), the Justel consolidation of the ministerial decree, the Walloon decree of 16 December 2020, the consolidated Road Code and the archived successor traffic codes for currency. No duplicate ACTIVE records found."
+}

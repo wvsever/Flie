@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f1e2a53111a5376b833dde98",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-walloon-road-improver-20261224-2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe0c4ecc2f956854121656e8b8a10d01b21e0ce7",
+  "startedAt": "2026-12-24T18:28:57Z",
+  "completedAt": "2026-12-24T18:29:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "walloon-road-works-decree-2009",
+      "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+    },
+    {
+      "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+      "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-1738a439-4136-43c3-a39e-223c34ad3555",
+    "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+    "lk-0a178ba0-0920-48af-bbe0-d95680b21948"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1738a439-4136-43c3-a39e-223c34ad3555",
+      "inputSha256": "2da354fc7b78658a8cd7e2a0ef4bd182ab7ee571854d805f30219a40b8a10ffd",
+      "outputSha256": "5d1e536c5f4d0006e239f4270d6f975ece14de220983eb210ea8839a6791416f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-walloon-road-20261224-b f1] Art. 21, § 1, governs category 1 works that strongly hinder traffic on a motorway, and art. 26 extends it to such works on other roads above 90 km/h. The record does not state this. Its title gives the T3, H2 and end requirements without limit, so they read as valid for any temporary barrier, also on a 50 km/h road. The first condition (\"Applies where two-way traffic is set up on one carriageway\") goes wrong the other way: two-way traffic triggers only the mandatory barrier of the fourth paragraph, whereas the levels and end rules also cover a restraint device chosen as side signalling under the first paragraph, 2°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "State in title and conditions that the article covers category 1 works that strongly hinder traffic on motorways and, through art. 26, on other roads above 90 km/h (cite p-9f0564062b04625a8c7e15c3). Limit the two-way-traffic condition to the mandatory barrier at the central reservation, and say that the T3/H2 levels, ends and one-kilometre rule apply to every temporary barrier used under art. 21.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The scope (category 1 works that strongly hinder traffic, arts. 21 and 26) was added, and the two-way-traffic condition now concerns only the mandatory barrier.",
+          "resolutionEvidence": ["e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f646fb03753ac6d9fda60492",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f0564062b04625a8c7e15c3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+      "inputSha256": "2b8493bd69b496af55bf4eb1d6d32e83954b2946f146d24a74fdaa2bd0592a5f",
+      "outputSha256": "eadb4941df2dcf221f03204f5c412f655184f61c428a8b01762985735092db3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-walloon-road-20261224-b f1] The record makes the coordination applicant \"prepare the agreement\". Art. 15, § 2, only provides that the agreement is worked out during the meeting and names no author, and art. 7 of the technical regulation of 20 March 2015 gives the task to someone else: \"le coordinateur-pilote établit une convention\". The applicant does it only when it is itself the pilot coordinator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Limit the applicant's action to calling and holding the meeting. State as a condition that the agreement is worked out at the meeting and drawn up by the pilot coordinator, citing art. 7 of the regulation (walloon-site-coordination-rules-decree-2015-07-16-fr, p-212eee2cde0f322f2fbae593).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The applicant is no longer said to prepare the agreement; art. 15, § 2, names no author and art. 7 of the regulation names the pilot coordinator.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d557be8766d1c3a75a0ff3be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e0c850813dd9e7db861392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34731178fb78d8a50bd4d55c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-212eee2cde0f322f2fbae593",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+      "inputSha256": "5e428eea827de34c8b11cede886a24b9dde2c97ceb3e0ec98fee6f85aba7866a",
+      "outputSha256": "86fe9f0165178ed1cf3425dd99d36ff589457356dfdf496cf113d5de28ccf862",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-walloon-road-20261224-b f1] Title and first condition send an appeal against \"a ban\" to the Commission without reservation. For the three-year ban on persons who failed to register, art. 9, last paragraph, provides otherwise: \"En application de l'article 28, les personnes visées à l'article 8 peuvent introduire un recours à l'encontre de la décision d'interdiction d'exécution de chantier prévue à l'alinéa 1er auprès du Gouvernement\". A person under that ban who follows this record goes to the wrong authority within a thirty-day period. The corpus record on art. 9 (lk-a0c5dd3a) already says that this appeal goes to the Government.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the exception that the ban of art. 9 is appealed to the Government under art. 28 (p-dbc1e8970bf3f3f996c1e4f2; lk-a0c5dd3a, lk-aa861ba6), and qualify \"a ban\" in the title. State as a limitation that arts. 9 and 26 are not aligned on which ban is meant.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The separate appeal route for the ban of art. 9 added. Art. 26 mentions a ban without distinction and art. 9 sends the ban it sets to the Government; the text does not align the two, and which other bans art. 26 means was not established.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87425f423ad5e19401b9687a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2403c56ef088d374ecd3aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25d4c729ed8ccd3aa5c3d8d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a87e54ccd66d3c942662c86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbc1e8970bf3f3f996c1e4f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session is also the session that authored the records; it reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}
