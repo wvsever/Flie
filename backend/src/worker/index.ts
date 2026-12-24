@@ -3756,6 +3756,10 @@ const OFFICE_MONEY_HANDLERS = {
     (c) => quotationFollowUps.listFollowUps(followUpDeps(c), c.actor),
     (value) => value,
   ),
+  'quotationRevision.followUp.get': siteRead(
+    (c) => quotationFollowUps.getFollowUp(followUpDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'quotationRevision.followUp': siteMutation((c, b) =>
     quotationFollowUps.saveFollowUp(followUpDeps(c), c.actor, id(c), b),
   ),

@@ -1075,6 +1075,7 @@ export const pagesNl: PageMessages = {
   'quotes.costsPrivate':
     'Kosten en marges ziet alleen een beheerder, nooit op het exemplaar voor de klant.',
   'quotes.copyTitle': 'Offerte',
+  'quotes.holdsHint': 'Komt op dit exemplaar. Een lege dag wordt niet afgedrukt.',
   'quotes.print': 'Exemplaar voor de klant afdrukken',
   'quotes.saved': 'Ontwerp bewaard.',
   'quotes.moved.in-review': 'Ter beoordeling verstuurd.',
@@ -1408,6 +1409,7 @@ export const pagesNl: PageMessages = {
     'Niet in Flie: plannen en as-builttekeningen, productdocumenten van de materialen en het postinterventiedossier van de coördinator. Voeg die zelf toe.',
   'handover.open': 'Opleverdossier openen',
   'handover.photos': 'Foto’s: {count}',
+  'handover.proofs': 'Gekoppelde leveringen, materiaal en foto’s: {count}',
   'handover.file.not-a-dossier': 'Dit is geen opleverbestand van Flie.',
   'handover.file.other-project': 'Dit bestand is van een ander project.',
   'handover.section.certificates': 'Attesten en waarborgen',
@@ -1415,6 +1417,7 @@ export const pagesNl: PageMessages = {
   'handover.section.signatures': 'Handtekening van de klant op aanvaard werk',
   'handover.section.photos': 'Foto’s van het werk',
   'handover.section.materials': 'Gebruikte materialen',
+  'handover.section.energy': 'Bewijzen voor de energieprestatieaangifte',
   'handover.section.snags': 'Opleverpunten',
   'handover.state.present': 'Aanwezig',
   'handover.state.not-applicable': 'Niet van toepassing',
@@ -9155,12 +9158,14 @@ export const pagesNl: PageMessages = {
   'customerPayments.group.not-due': 'Nog niet vervallen',
   'customerPayments.group.no-day': 'Zonder vervaldag',
   'customerPayments.group.disputed': 'Betwist door de klant',
+  'customerPayments.group.held': 'Alleen ingehouden geld',
   'customerPayments.group.overpaid': 'Te veel betaald',
   'customerPayments.group.settled': 'Betaald',
   'customerPayments.noDayHint':
     'Een onderneming betaalt binnen 30 dagen na ontvangst van de factuur als jullie niets afspraken, of na de levering of het werk als dat later kwam. Afspreken kan tot 60 dagen (wet van 2 augustus 2002, art. 4).',
   'customerPayments.total': 'Samen {amount}',
   'customerPayments.stillOpen': '{amount} open',
+  'customerPayments.held': '{amount} hiervan is ingehouden tot de vrijgave.',
   'customerPayments.over': '{amount} te veel',
   'customerPayments.settled': 'Betaald',
   'customerPayments.issued': 'verstuurd op {day}',
@@ -9231,6 +9236,7 @@ export const pagesNl: PageMessages = {
   'customerPayments.doc.due': 'Vervaldag: {day}',
   'customerPayments.doc.gross': 'Bedrag van de factuur: {amount}',
   'customerPayments.doc.paid': 'Al betaald of gecrediteerd: {amount}',
+  'customerPayments.doc.held': 'Ingehouden tot de vrijgave, nu niet gevraagd: {amount}',
   'customerPayments.doc.left': 'Nog te betalen: {amount}',
   'customerPayments.doc.reference': 'Je referentie: {reference}',
   'customerPayments.doc.earlier': 'Eerdere herinnering: {days}.',
@@ -9374,6 +9380,14 @@ export const pagesNl: PageMessages = {
   'bankruptcy.invoicesFull':
     'Met het volle bedrag: Flie volgt betalingen van klanten hier niet op. Trek af wat al betaald is.',
   'bankruptcy.invoiceLine': 'Factuur {number}',
+  'bankruptcy.addRemarks': 'Open klachten over het werk van deze onderaannemer toevoegen ({count})',
+  'bankruptcy.addRemarksHint':
+    'Ze komen erbij zonder bedrag: vul in wat het herstel je kost, of laat het weg.',
+  'bankruptcy.remarkLine': 'klacht van {day}: {text}',
+  'bankruptcy.remarks.subcontractor':
+    'Open klachten over het werk van deze onderaannemer: {count}. Wijzig het dossier om ze toe te voegen.',
+  'bankruptcy.remarks.customer':
+    'Open klachten op de projecten van deze klant: {count}. Ze staan niet in de aangifte. Vermeld ze aan je advocaat.',
   'bankruptcy.save': 'Bewaren',
   'bankruptcy.saved': 'Bewaard.',
   'bankruptcy.edit': 'Wijzigen',
@@ -9622,6 +9636,11 @@ export const pagesNl: PageMessages = {
   'held.form.deposit': 'Geld in bewaring',
   'held.amount': 'Bedrag in euro',
   'held.amountWrong': 'Typ een bedrag zoals 1250,50.',
+  'held.invoice': 'Ingehouden van factuur',
+  'held.invoiceHint':
+    'De uitgereikte factuur die niet volledig betaald is. Flie laat dit bedrag dan weg uit een herinnering.',
+  'held.invoice.none': 'Geen factuur',
+  'held.fromInvoice': 'Ingehouden van factuur {number}',
   'held.rule': 'Wanneer het vrijkomt',
   'held.rule.contract': 'Zoals het contract zegt',
   'held.rule.breyne': 'Wet-Breyne: de helft bij elke oplevering',
@@ -9664,6 +9683,7 @@ export const pagesNl: PageMessages = {
   'held.doc.to': 'Aan: {name}',
   'held.doc.works': 'Werken: {name}',
   'held.doc.reference': 'Referentie: {reference}',
+  'held.doc.invoice': 'Factuur: {number}',
   'held.doc.ask': 'We vragen je {amount} van de waarborg vrij te geven.',
   'held.doc.ask.provisional':
     'De voorlopige oplevering vond plaats op {date}. We vragen je {amount} van de waarborg vrij te geven.',
@@ -9700,6 +9720,29 @@ export const pagesNl: PageMessages = {
   'contracts.notice': 'Opzegtermijn na een verlenging, in maanden',
   'contracts.endedOn': 'Stopgezet op',
   'contracts.endedOnHint': 'Alleen als het contract definitief is gestopt.',
+  'contracts.billingMonths': 'Facturatie om de … maanden',
+  'contracts.billingHint':
+    'Geteld vanaf het begin van het contract. Laat leeg als je hier geen facturen maakt.',
+  'contracts.price': 'Prijs per periode, zonder btw',
+  'contracts.invoices': 'Facturen per periode',
+  'contracts.invoices.noPrice':
+    'Vul hieronder in hoe vaak je factureert en de prijs van één periode. Dan kun je hier de facturen maken.',
+  'contracts.invoices.hint':
+    'De laatste twaalf periodes en de volgende. Flie maakt een ontwerp; jij kijkt het na en reikt het uit.',
+  'contracts.invoices.noProject':
+    'Een factuur hoort bij een project. Zet deze werf eerst onder een project.',
+  'contracts.invoices.noCustomer': 'Vul eerst de klant in.',
+  'contracts.invoices.short': 'Het contract stopt voor deze periode om is: kijk de prijs na.',
+  'contracts.invoices.period': '{from} tot en met {to}',
+  'contracts.invoices.draft': 'Ontwerp',
+  'contracts.invoices.open': 'Geen factuur',
+  'contracts.invoices.make': 'Ontwerp maken',
+  'contracts.invoices.makeFor': 'Ontwerp maken voor {period}',
+  'contracts.invoices.prepare': 'Factuur maken',
+  'contracts.invoices.taxHint': 'Eén periode kost {price} zonder btw.',
+  'draftInvoice.tax': 'Btw-tarief',
+  'draftInvoice.chooseTax': 'Kies een btw-tarief',
+  'draftInvoice.customer': 'Klant op de factuur',
   'contracts.next.none': 'Geen einddatum genoteerd',
   'contracts.next.remind': 'Verwittig de klant tegen {date}',
   'contracts.next.object': 'De klant kan weigeren tot {date}',
@@ -10833,6 +10876,24 @@ export const pagesNl: PageMessages = {
   'stop.doc.undecided': 'Artikelen zonder antwoord over terugsturen, niet meegeteld: {count}',
   'stop.source':
     'Niet nagekeken door een specialist. Een clausule in het contract kan een ander bedrag bepalen, en voor een consument kan zo’n clausule onrechtmatig zijn. Wat de ploeg in die tijd elders verdient, moet misschien worden afgetrokken. Vraag raad aan uw adviseur voor u dit verstuurt.',
+  'stop.invoice': 'Factuur vanuit dit blad',
+  'stop.invoice.hint':
+    'Flie maakt een ontwerp met het uitgevoerde werk, de goederen die u houdt en de gederfde winst, en trekt af wat u al factureerde. Geld dat u zonder factuur kreeg, gaat er niet af. Kijk het ontwerp na voor u het uitreikt.',
+  'stop.invoice.prepare': 'Factuur voorbereiden',
+  'stop.invoice.make': 'Ontwerp maken',
+  'stop.invoice.draft': 'Er is een ontwerp vanuit dit blad gemaakt',
+  'stop.invoice.made': 'Factuur {number} is vanuit dit blad gemaakt',
+  'stop.invoice.tax': 'Btw-tarief voor de goederen en de gederfde winst',
+  'stop.invoice.taxHint': 'Het uitgevoerde werk houdt het tarief van de offerte.',
+  'stop.invoice.vat':
+    'Het Europees Hof van Justitie ziet wat een klant verschuldigd is nadat hij begonnen werken stopzet, die de aannemer wilde afmaken, als de prijs van een dienst, dus met btw (C-622/23, 28 november 2024). Flie vond hierover geen pagina van de Belgische fiscus. Vraag uw boekhouder welk tarief geldt.',
+  'stop.invoice.total': 'Totaal zonder btw: {amount}',
+  'stop.invoice.nothing':
+    'Er blijft niets te factureren. Factureerde u te veel, maak dan een creditnota op die factuur.',
+  'stop.invoice.tooMany': 'Een factuur telt hoogstens {max} lijnen. Maak deze met de hand.',
+  'stop.invoice.done': '{line} ({percent}% uitgevoerd)',
+  'stop.invoice.margin': 'Gederfde winst op het niet uitgevoerde deel',
+  'stop.invoice.before': 'Al gefactureerd',
   'choices.renovationLoans.title': 'Verbouwleningen van klanten',
   'choices.renovationLoans.question':
     'Noteert het kantoor op een offerte dat een particuliere klant een verbouwlening aanvraagt?',

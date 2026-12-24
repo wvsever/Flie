@@ -61,6 +61,23 @@ const SOURCES: DossierSources = {
     { item: 'brick ', unit: 'piece', quantityThousandths: 500_500, reversed: false },
     { item: 'Brick', unit: 'piece', quantityThousandths: 9_000_000, reversed: true },
   ],
+  energy: [
+    {
+      part: 'insulation',
+      product: 'Wool 035 (demo)',
+      thicknessMm: 120,
+      links: [
+        { kind: 'delivery', recordId: 'd1', line: 1 },
+        { kind: 'quotation', recordId: 'q1', line: 0 },
+      ],
+    },
+    {
+      part: 'glazing',
+      product: 'Glass (demo)',
+      thicknessMm: null,
+      links: [{ kind: 'quotation', recordId: 'q2', line: 0 }],
+    },
+  ],
   snags: [
     {
       id: 'n1',
@@ -85,6 +102,9 @@ it('assembles every part and names what is not recorded', () => {
     'signatures / Order o2 / not-recorded / ',
     'photos / Order o1 / present / 3',
     'materials / Brick / piece / 2500.5',
+    'energy / insulation / present / 1 · Wool 035 (demo) · 120 mm',
+    // A quoted line does not show that the product was used.
+    'energy / glazing / not-recorded / 0 · Glass (demo)',
   ]);
 });
 

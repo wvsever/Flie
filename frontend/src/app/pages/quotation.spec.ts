@@ -89,6 +89,9 @@ describe('QuotationPage (B1)', () => {
     // Extra work for the customer to approve (ADR 0163): not marked here.
     for (const request of http.match(`/api/v1/quotations/${QUOTATION}/extra`))
       request.flush({ extra: null, customers: [], answers: [] });
+    // The last day the price holds, on the copy of a sent version (ADR 0172).
+    for (const request of http.match((one) => one.url.endsWith('/follow-up')))
+      request.flush({ validUntil: null, askAgainOn: null, lostReason: null, version: 0 });
     http.verify();
     fixture.destroy();
   });

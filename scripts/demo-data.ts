@@ -4769,6 +4769,28 @@ async function afterHandover(): Promise<number> {
     renewalMonths: 12,
     objectBy: addDays(today, 34),
     noticeMonths: 2,
+    billingMonths: 3,
+    priceCents: 18_000,
+  });
+  // Five hundred euro the customer holds on an invoice (BC68, ADR 0172).
+  const { invoices: issued } = await api<{
+    invoices: { id: string; billToName: string; creditedCents: number }[];
+  }>('admin', 'GET', '/customer-payments');
+  const heldOn = issued.find(
+    (invoice) => invoice.creditedCents === 0 && invoice.billToName === text.customer,
+  );
+  if (heldOn === undefined) throw new Error('no issued invoice to hold money on');
+  await api('admin', 'POST', '/held-amounts', {
+    id: randomUUID(),
+    projectId: projectIds.house,
+    side: 'ours',
+    party: text.customer,
+    form: 'money',
+    amountCents: 50_000,
+    rule: 'contract',
+    condition: text.afterHandover.reservation,
+    invoiceId: heldOn.id,
+    heldOn: addDays(today, -18),
   });
   const reminders = await api<{
     ending: { guarantees: unknown[] };

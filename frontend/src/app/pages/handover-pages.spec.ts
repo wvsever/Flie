@@ -2,6 +2,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { I18n } from '../i18n/i18n.service';
+import { PageRun } from '../shared/page-run';
 import { settle } from '../testing/settle';
 import { localToday, shiftDays } from '../shared/today';
 import type { AcceptancePage } from './acceptance-rules';
@@ -9,6 +11,7 @@ import type { MaintenanceContract } from './contract-rules';
 import { HandoverReminder } from './handover-reminder';
 import { HeldAmounts } from './held-amounts';
 import type { HeldAmount } from './held-rules';
+import { MaintenanceContractInvoices } from './maintenance-contract-invoices';
 import { MaintenanceContracts } from './maintenance-contracts';
 import { ProjectAcceptance } from './project-acceptance';
 
@@ -27,6 +30,9 @@ const HELD: HeldAmount = {
   reference: null,
   heldOn: null,
   endsOn: null,
+  invoiceId: null,
+  supplierInvoiceId: null,
+  invoiceNumber: null,
   provisionalOn: shiftDays(TODAY, -3),
   finalOn: null,
   releases: [],
@@ -46,6 +52,9 @@ const CONTRACT: MaintenanceContract = {
   noticeMonths: 3,
   remindedOn: null,
   endedOn: null,
+  billingMonths: null,
+  priceCents: null,
+  invoices: [],
   siteLabel: 'Harbour',
   siteAddress: null,
 };
@@ -124,6 +133,25 @@ describe('HeldAmounts (BC68)', () => {
     const fixture = TestBed.createComponent(HeldAmounts);
     fixture.detectChanges();
     http.expectOne('/api/v1/projects').flush({ projects: [{ id: 'p1', label: 'Quay (demo)' }] });
+    http.expectOne('/api/v1/invoices').flush({
+      invoices: [
+        { id: 'i1', projectId: 'p1', kind: 'invoice', state: 'issued', number: 'SYNTH-7' },
+        { id: 'i2', projectId: 'p1', kind: 'invoice', state: 'draft', number: null },
+        { id: 'i3', projectId: 'p2', kind: 'invoice', state: 'issued', number: 'SYNTH-8' },
+      ].map((one) => ({ ...one, billToName: 'Buyer (demo)', issuedOn: '2026-05-01' })),
+    });
+    http.expectOne('/api/v1/supplier-invoices').flush({
+      invoices: [
+        {
+          id: 'r1',
+          kind: 'invoice',
+          projectId: null,
+          number: 'SUB-1',
+          supplierName: 'Roofer (demo)',
+          issuedOn: '2026-05-02',
+        },
+      ],
+    });
     await settle(fixture);
     http.expectOne('/api/v1/held-amounts').flush({ amounts: [HELD] });
     await settle(fixture);
@@ -131,6 +159,16 @@ describe('HeldAmounts (BC68)', () => {
     button(root, 'Quay (demo): Buyer (demo)').click();
     await settle(fixture);
     expect(root.querySelector('.paper-doc')?.textContent).toContain('provisional acceptance');
+    // Only money is held back from an invoice, and only the project's issued ones are offered.
+    expect(root.querySelector('#field-documenth1')).toBeNull();
+    type(root, '#field-formh1', 'money', 'change');
+    await settle(fixture);
+    const offered = (): string[] =>
+      [...root.querySelectorAll('#field-documenth1 option')].map((one) => one.textContent.trim());
+    expect(offered()).toEqual(['No invoice', 'SYNTH-7 · Buyer (demo) · 1 May 2026']);
+    type(root, '#field-sideh1', 'theirs', 'change');
+    await settle(fixture);
+    expect(offered()[1]).toContain('SUB-1 · Roofer (demo)');
     button(root, 'Record the request').closest('form')?.dispatchEvent(new Event('submit'));
     const post = http.expectOne({ method: 'POST', url: '/api/v1/held-amounts/h1/releases' });
     expect(post.request.body).toMatchObject({
@@ -139,6 +177,52 @@ describe('HeldAmounts (BC68)', () => {
       askedOn: TODAY,
       releasedOn: null,
     });
+  });
+});
+
+describe('MaintenanceContractInvoices (BC76, ADR 0173)', () => {
+  it('shows which period has an invoice, and makes a draft for another', async () => {
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(MaintenanceContractInvoices);
+    const run = new PageRun(TestBed.inject(I18n), () => Promise.resolve());
+    const contract: MaintenanceContract = {
+      ...CONTRACT,
+      customer: 'Customer Example',
+      siteAddress: '1 Example Street',
+      startsOn: '2026-01-01',
+      billingMonths: 6,
+      priceCents: 24_000,
+      invoices: [{ invoiceId: 'i1', number: 'SYNTH-1', from: '2026-01-01', to: '2026-06-30' }],
+    };
+    fixture.componentRef.setInput('contract', contract);
+    fixture.componentRef.setInput('sites', [{ id: 's1', projectId: 'p1' }]);
+    fixture.componentRef.setInput('today', '2026-12-24');
+    fixture.componentRef.setInput('run', run);
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('a[href="/invoices/i1"]')?.textContent).toContain('SYNTH-1');
+    button(root, 'Make an invoice').click();
+    http
+      .expectOne('/api/v1/invoices')
+      .flush({ invoices: [], taxCodes: [{ id: 't1', label: '6%', active: true }] });
+    await settle(fixture);
+    // Two periods have none: the running one and the next.
+    expect(root.querySelectorAll('[data-periods] button')).toHaveLength(2);
+    expect(button(root, 'Make a draft').disabled).toBe(true);
+    type(root, '#field-taxc1', 't1', 'change');
+    await settle(fixture);
+    button(root, 'Make a draft').click();
+    const post = http.expectOne({ method: 'POST', url: '/api/v1/invoices' });
+    expect(post.request.body).toMatchObject({
+      projectId: 'p1',
+      billToName: 'Customer Example',
+      billToAddress: '1 Example Street',
+      origin: { kind: 'contract-period', contractId: 'c1', from: '2026-07-01', to: '2026-12-31' },
+    });
+    post.flush({ reason: 'already-billed' }, { status: 409, statusText: 'Conflict' });
+    await settle(fixture);
+    expect(run.message()?.text).toContain('already on another invoice');
+    http.verify();
   });
 });
 

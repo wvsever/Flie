@@ -32,7 +32,7 @@ import { SECTIONS, type DossierLine, type Section } from './handover-rules';
       <form class="form" (submit)="$event.preventDefault(); share()">
         <fieldset>
           <legend>{{ i18n.t('handoverShare.parts') }}</legend>
-          @for (section of sections; track section) {
+          @for (section of sections(); track section) {
             <label class="choice">
               <input type="checkbox" [checked]="chosen().has(section)" (change)="toggle(section)" />
               {{ i18n.t(text.sectionKey(section)) }}
@@ -87,7 +87,11 @@ export class HandoverSharing implements OnInit {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   protected readonly text = new HandoverText(this.i18n);
-  protected readonly sections = SECTIONS;
+  /** Whether the dossier has energy evidence (BC62). */
+  readonly energy = input(false);
+  protected readonly sections = computed(() =>
+    SECTIONS.filter((section) => section !== 'energy' || this.energy()),
+  );
   protected readonly chosen = signal<ReadonlySet<Section>>(
     new Set(SECTIONS.filter((section) => section !== 'snags')),
   );
@@ -133,7 +137,7 @@ export class HandoverSharing implements OnInit {
 
   protected async share(): Promise<void> {
     const content = {
-      sections: SECTIONS.filter((section) => this.chosen().has(section)),
+      sections: this.sections().filter((section) => this.chosen().has(section)),
       lines: this.picked(),
     };
     const body = JSON.stringify(content);

@@ -18,6 +18,7 @@ export const HANDOVER_SECTIONS = [
   'signatures',
   'photos',
   'materials',
+  'energy',
   'snags',
 ] as const;
 export type HandoverSection = (typeof HANDOVER_SECTIONS)[number];

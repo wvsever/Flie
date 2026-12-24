@@ -9,6 +9,7 @@ import type {
   EarlierDocument,
   Invoice,
   InvoiceLine,
+  InvoiceOrigin,
   InvoiceLineView,
   InvoiceSettings,
   InvoiceStore,
@@ -148,6 +149,11 @@ const ORDER_PROJECT = `(SELECT s.project_id FROM worksites s WHERE s.id = o.work
 const CURRENT_REVISION = (quotation: string): string => `(
   SELECT MAX(n.number) FROM quotation_revisions n
   WHERE n.quotation_id = ${quotation} AND n.state = 'accepted')`;
+
+/** Whether invoice `alias` still bills what it was started from: a draft, or not all credited. */
+export const liveOrigin = (alias: string): string =>
+  `(${alias}.state = 'draft' OR EXISTS (SELECT 1 FROM invoice_lines l
+    WHERE l.invoice_id = ${alias}.id AND l.released_by_line_id IS NULL))`;
 
 /**
  * Invoices and credit notes (B3, ADR 0068). Every change writes an audit event in the same batch
@@ -620,15 +626,40 @@ export class D1InvoiceStore implements InvoiceStore {
       .bind(this.newId(), actorId, action, resourceType, resourceId, now, JSON.stringify(metadata));
   }
 
-  async create(actorId: string, invoice: Invoice, now: string): Promise<'created' | 'duplicate'> {
+  async hasOrigin(origin: InvoiceOrigin, projectId: string): Promise<boolean> {
+    const found =
+      origin.kind === 'project-stop'
+        ? this.db.prepare('SELECT 1 FROM project_stops WHERE project_id = ?').bind(projectId)
+        : this.db
+            .prepare(
+              `SELECT 1 FROM maintenance_contracts c JOIN worksites s ON s.id = c.worksite_id
+               WHERE c.id = ? AND s.project_id = ?`,
+            )
+            .bind(origin.contractId, projectId);
+    return (await found.first()) !== null;
+  }
+
+  async create(
+    actorId: string,
+    invoice: Invoice,
+    origin: InvoiceOrigin | null,
+    now: string,
+  ): Promise<'created' | 'duplicate' | 'already-billed'> {
+    const period = origin?.kind === 'contract-period' ? origin : null;
+    // One statement checks and writes, so two requests cannot both bill the same period or stop.
+    const taken = `SELECT 1 FROM invoice_origins o JOIN invoices i ON i.id = o.invoice_id
+      WHERE o.kind = ?14 AND ${liveOrigin('i')} AND CASE ?14
+        WHEN 'project-stop' THEN i.project_id = ?3
+        ELSE o.contract_id = ?15 AND o.period_from <= ?17 AND o.period_to >= ?16 END`;
     try {
-      await this.db.batch([
+      const [created] = await this.db.batch([
         this.db
           .prepare(
             `INSERT INTO invoices (id, kind, project_id, credits_invoice_id, bill_to_name, bill_to_address,
                bill_to_vat_number, customer_reference, note, payment_term_days, state, created_by,
                version, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, 1, ?, ?)`,
+             SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'draft', ?11, 1, ?12, ?13
+             WHERE NOT EXISTS (${taken})`,
           )
           .bind(
             invoice.id,
@@ -644,13 +675,33 @@ export class D1InvoiceStore implements InvoiceStore {
             actorId,
             now,
             now,
+            origin?.kind ?? null,
+            period?.contractId ?? null,
+            period?.from ?? null,
+            period?.to ?? null,
           ),
         this.audit(actorId, 'invoice.created', 'invoice', invoice.id, now, {
           kind: invoice.kind,
           version: 1,
         }),
+        ...(origin === null
+          ? []
+          : [
+              this.db
+                .prepare(
+                  `INSERT INTO invoice_origins (invoice_id, kind, contract_id, period_from, period_to)
+                   SELECT id, ?2, ?3, ?4, ?5 FROM invoices WHERE id = ?1`,
+                )
+                .bind(
+                  invoice.id,
+                  origin.kind,
+                  period?.contractId ?? null,
+                  period?.from ?? null,
+                  period?.to ?? null,
+                ),
+            ]),
       ]);
-      return 'created';
+      return (created?.meta.changes ?? 0) === 1 ? 'created' : 'already-billed';
     } catch (error: unknown) {
       if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return 'duplicate';
       throw error;
@@ -698,7 +749,11 @@ export class D1InvoiceStore implements InvoiceStore {
     const draft = `EXISTS (SELECT 1 FROM invoices WHERE id = ?1 AND version = ?2 AND state = 'draft')`;
     // A draft credit note's lines go too; the lines they named were never released by a draft.
     // So does a premium sheet started on the draft (BC17); statements exist for issued ones only.
-    const [, , , deleted] = await this.db.batch([
+    // What it was started from can be invoiced again (ADR 0173).
+    const [, , , , deleted] = await this.db.batch([
+      this.db
+        .prepare(`DELETE FROM invoice_origins WHERE invoice_id = ?1 AND ${draft}`)
+        .bind(id, expectedVersion),
       this.db
         .prepare(`DELETE FROM premium_sheets WHERE invoice_id = ?1 AND ${draft}`)
         .bind(id, expectedVersion),

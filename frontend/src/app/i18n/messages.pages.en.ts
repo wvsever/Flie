@@ -1063,6 +1063,7 @@ export const pagesEn = {
   'quotes.costsPrivate':
     'Costs and margins are shown to administrators only, never on the customer copy.',
   'quotes.copyTitle': 'Quotation',
+  'quotes.holdsHint': 'Printed on this copy. An empty day is not printed.',
   'quotes.print': 'Print customer copy',
   'quotes.saved': 'Draft saved.',
   'quotes.moved.in-review': 'Sent for review.',
@@ -1386,6 +1387,7 @@ export const pagesEn = {
     'Not held in Flie: plans and as-built drawings, product documents of the materials, and the coordinator’s post-intervention file. Add those yourself.',
   'handover.open': 'Open the handover dossier',
   'handover.photos': 'Photos: {count}',
+  'handover.proofs': 'Deliveries, material and photos linked: {count}',
   'handover.file.not-a-dossier': 'This is not a handover file from Flie.',
   'handover.file.other-project': 'This file is from another project.',
   'handover.section.certificates': 'Certificates and warranties',
@@ -1393,6 +1395,7 @@ export const pagesEn = {
   'handover.section.signatures': 'Customer’s signature on accepted work',
   'handover.section.photos': 'Photos of the work',
   'handover.section.materials': 'Materials used',
+  'handover.section.energy': 'Evidence for the energy performance declaration',
   'handover.section.snags': 'Snags',
   'handover.state.present': 'Present',
   'handover.state.not-applicable': 'Not applicable',
@@ -8995,12 +8998,14 @@ export const pagesEn = {
   'customerPayments.group.not-due': 'Not due yet',
   'customerPayments.group.no-day': 'Without a due day',
   'customerPayments.group.disputed': 'Disputed by the customer',
+  'customerPayments.group.held': 'Only money that is held back',
   'customerPayments.group.overpaid': 'Paid too much',
   'customerPayments.group.settled': 'Paid',
   'customerPayments.noDayHint':
     'A business pays within 30 days of receiving the invoice when you agreed nothing, or of the delivery or work if that came later. You can agree up to 60 days (Act of 2 August 2002, art. 4).',
   'customerPayments.total': '{amount} in all',
   'customerPayments.stillOpen': '{amount} open',
+  'customerPayments.held': '{amount} of this is held back until its release.',
   'customerPayments.over': '{amount} too much',
   'customerPayments.settled': 'Paid',
   'customerPayments.issued': 'issued {day}',
@@ -9072,6 +9077,7 @@ export const pagesEn = {
   'customerPayments.doc.due': 'Due day: {day}',
   'customerPayments.doc.gross': 'Amount of the invoice: {amount}',
   'customerPayments.doc.paid': 'Already paid or credited: {amount}',
+  'customerPayments.doc.held': 'Held back until its release, not asked now: {amount}',
   'customerPayments.doc.left': 'Still to pay: {amount}',
   'customerPayments.doc.reference': 'Your reference: {reference}',
   'customerPayments.doc.earlier': 'Earlier reminder: {days}.',
@@ -9213,6 +9219,14 @@ export const pagesEn = {
   'bankruptcy.invoicesFull':
     'With the full amount: Flie does not follow customers’ payments here. Take off what was already paid.',
   'bankruptcy.invoiceLine': 'Invoice {number}',
+  'bankruptcy.addRemarks': 'Add open complaints about this subcontractor’s work ({count})',
+  'bankruptcy.addRemarksHint':
+    'They are added without an amount: fill in what the repair costs you, or leave it out.',
+  'bankruptcy.remarkLine': 'complaint of {day}: {text}',
+  'bankruptcy.remarks.subcontractor':
+    'Open complaints about this subcontractor’s work: {count}. Change the file to add them.',
+  'bankruptcy.remarks.customer':
+    'Open complaints on this customer’s projects: {count}. They are not in the claim. Mention them to your lawyer.',
   'bankruptcy.save': 'Save',
   'bankruptcy.saved': 'Saved.',
   'bankruptcy.edit': 'Change',
@@ -9458,6 +9472,11 @@ export const pagesEn = {
   'held.form.deposit': 'Money on deposit',
   'held.amount': 'Amount in euro',
   'held.amountWrong': 'Type an amount such as 1250,50.',
+  'held.invoice': 'Held back from invoice',
+  'held.invoiceHint':
+    'The issued invoice that was not paid in full. Flie then leaves this amount out of a reminder.',
+  'held.invoice.none': 'No invoice',
+  'held.fromInvoice': 'Held back from invoice {number}',
   'held.rule': 'When it is released',
   'held.rule.contract': 'As the contract says',
   'held.rule.breyne': 'Breyne Act: half at each acceptance',
@@ -9499,6 +9518,7 @@ export const pagesEn = {
   'held.doc.to': 'To: {name}',
   'held.doc.works': 'Works: {name}',
   'held.doc.reference': 'Reference: {reference}',
+  'held.doc.invoice': 'Invoice: {number}',
   'held.doc.ask': 'We ask you to release {amount} of the guarantee.',
   'held.doc.ask.provisional':
     'The provisional acceptance took place on {date}. We ask you to release {amount} of the guarantee.',
@@ -9535,6 +9555,29 @@ export const pagesEn = {
   'contracts.notice': 'Notice after a renewal, in months',
   'contracts.endedOn': 'Stopped on',
   'contracts.endedOnHint': 'Only when the contract stopped for good.',
+  'contracts.billingMonths': 'Invoiced every … months',
+  'contracts.billingHint':
+    'Counted from the start of the contract. Leave it empty when you make no invoices from here.',
+  'contracts.price': 'Price per period, without VAT',
+  'contracts.invoices': 'Invoices per period',
+  'contracts.invoices.noPrice':
+    'Fill in below how often you invoice and the price of one period. Then you can make the invoices here.',
+  'contracts.invoices.hint':
+    'The last twelve periods and the next one. Flie makes a draft; you check it and issue it.',
+  'contracts.invoices.noProject':
+    'An invoice belongs to a project. Put this site under a project first.',
+  'contracts.invoices.noCustomer': 'Fill in the customer first.',
+  'contracts.invoices.short': 'The contract stops before this period is over: check the price.',
+  'contracts.invoices.period': '{from} to {to}',
+  'contracts.invoices.draft': 'Draft',
+  'contracts.invoices.open': 'No invoice',
+  'contracts.invoices.make': 'Make a draft',
+  'contracts.invoices.makeFor': 'Make a draft for {period}',
+  'contracts.invoices.prepare': 'Make an invoice',
+  'contracts.invoices.taxHint': 'One period costs {price} without VAT.',
+  'draftInvoice.tax': 'VAT rate',
+  'draftInvoice.chooseTax': 'Choose a VAT rate',
+  'draftInvoice.customer': 'Customer on the invoice',
   'contracts.next.none': 'No end recorded',
   'contracts.next.remind': 'Remind the customer by {date}',
   'contracts.next.object': 'The customer can object until {date}',
@@ -10654,6 +10697,24 @@ export const pagesEn = {
   'stop.doc.undecided': 'Items without an answer about returning them, not counted: {count}',
   'stop.source':
     'Not checked by a specialist. A clause in the contract may set another sum, and for a consumer such a clause can be unfair. What the crew earns elsewhere in that time may have to be deducted. Ask your adviser before you send this.',
+  'stop.invoice': 'Invoice from this sheet',
+  'stop.invoice.hint':
+    'Flie makes a draft with the work done, the goods you keep and the lost profit, and takes off what you invoiced before. It does not take off money you received without an invoice. Check the draft before you issue it.',
+  'stop.invoice.prepare': 'Prepare the invoice',
+  'stop.invoice.make': 'Make the draft',
+  'stop.invoice.draft': 'A draft was made from this sheet',
+  'stop.invoice.made': 'Invoice {number} was made from this sheet',
+  'stop.invoice.tax': 'VAT rate for the goods and the lost profit',
+  'stop.invoice.taxHint': 'The work done keeps the rate of the quotation.',
+  'stop.invoice.vat':
+    'The European Court of Justice counts what a customer owes after ending works that had started, and that the contractor was ready to finish, as the price of a service, so with VAT (C-622/23, 28 November 2024). Flie found no page of the Belgian tax authority about it. Ask your accountant which rate applies.',
+  'stop.invoice.total': 'Total without VAT: {amount}',
+  'stop.invoice.nothing':
+    'Nothing is left to invoice. If you invoiced too much, make a credit note on that invoice.',
+  'stop.invoice.tooMany': 'An invoice holds at most {max} lines. Make this one by hand.',
+  'stop.invoice.done': '{line} ({percent}% carried out)',
+  'stop.invoice.margin': 'Lost profit on the part not carried out',
+  'stop.invoice.before': 'Already invoiced',
   'choices.renovationLoans.title': 'Renovation loans of customers',
   'choices.renovationLoans.question':
     'Does the office mark on a quotation that a private customer applies for a renovation loan?',

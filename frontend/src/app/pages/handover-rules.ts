@@ -7,6 +7,7 @@ import type { DossierLine, Worksite, WorkOrder } from '../api/models';
 import type { Snag } from '../shared/snags';
 import { quantityText } from '../shared/quantity-text';
 import { csvField } from '../shared/trip-csv';
+import type { PartEvidence } from './energy-rules';
 import type { ProjectCertificate } from './project-certificates';
 
 export const SECTIONS = [
@@ -15,6 +16,7 @@ export const SECTIONS = [
   'signatures',
   'photos',
   'materials',
+  'energy',
   'snags',
 ] as const satisfies readonly DossierLine['section'][];
 export type Section = DossierLine['section'];
@@ -38,6 +40,8 @@ export interface DossierSources {
   /** How many photos each order has. */
   readonly photos: ReadonlyMap<string, number>;
   readonly materials: readonly BookedMaterial[];
+  /** The trades' parts of the energy evidence (BC62), while the company keeps it. */
+  readonly energy: readonly PartEvidence[];
   readonly snags: readonly Snag[];
 }
 
@@ -50,6 +54,27 @@ const certificateLine = (kind: string, stored: ProjectCertificate | null): Dossi
     .filter((part) => part != null)
     .join(' · '),
 });
+
+/**
+ * How many records show a part, then its product and thickness. A quoted line shows no use of a
+ * product, so it does not count (ADR 0117).
+ */
+function energyLine(part: PartEvidence): DossierLine {
+  const proofs = part.links.filter(({ kind }) => kind !== 'quotation').length;
+  return {
+    section: 'energy',
+    key: part.part,
+    name: part.part,
+    state: proofs > 0 && part.product !== null ? 'present' : 'not-recorded',
+    detail: [
+      String(proofs),
+      part.product,
+      part.thicknessMm === null ? null : `${String(part.thicknessMm)} mm`,
+    ]
+      .filter((one) => one !== null)
+      .join(' · '),
+  };
+}
 
 /** Every line of the dossier, by section; what is not recorded is a line too, never left out. */
 export function dossierLines(sources: DossierSources): DossierLine[] {
@@ -112,6 +137,7 @@ export function dossierLines(sources: DossierSources): DossierLine[] {
       state: unit,
       detail: quantityText(quantity),
     })),
+    ...sources.energy.map(energyLine),
     ...sources.snags.map((snag) => ({
       section: 'snags' as const,
       key: snag.id,
