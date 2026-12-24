@@ -28,6 +28,7 @@ const FIELDS = [
   'endedOn',
   'billingMonths',
   'price',
+  'visitMonths',
 ] as const;
 type Field = (typeof FIELDS)[number];
 type Draft = Readonly<Record<Field, string>>;
@@ -158,6 +159,16 @@ type Draft = Readonly<Record<Field, string>>;
           (valueChange)="set('price', $event)"
         />
       }
+      <flie-form-field
+        [name]="name('visits')"
+        kind="number"
+        [label]="i18n.t('contracts.visitMonths')"
+        [hint]="i18n.t('contracts.visitMonthsHint')"
+        [min]="1"
+        [max]="120"
+        [value]="draft().visitMonths"
+        (valueChange)="set('visitMonths', $event)"
+      />
       @if (contract() !== null) {
         <flie-form-field
           [name]="name('ended-on')"
@@ -261,6 +272,7 @@ export class MaintenanceContractForm {
       endedOn: text('endedOn'),
       billingMonths,
       priceCents,
+      visitMonths: months('visitMonths'),
     });
   }
 }

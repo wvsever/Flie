@@ -16,6 +16,7 @@ import { afterPaint } from '../shared/focus';
 import { localToday, shiftDays } from '../shared/today';
 import { lacksText } from './safety-text';
 import { permitName } from './site-permits';
+import { mentorFor, type Apprentice } from './apprentice-rules';
 import { loadReadyCheck } from './ready-check-load';
 import {
   A1_POSTING_MONTHS,
@@ -178,6 +179,7 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
                   [entry]="entry"
                   [name]="nameOf(entry.workerId)"
                   [planned]="planned()"
+                  [mentor]="mentorOf(entry.workerId)"
                   (changed)="load()"
                 />
               }
@@ -301,6 +303,8 @@ export class ReadyCheckSection {
     const check = this.check();
     return check === null ? [] : this.welcome().filter((entry) => isNewcomer(entry, check.date));
   });
+  /** The office's list of apprentices, for the mentor (BC75, ADR 0180); never read by others. */
+  private readonly apprentices = signal<readonly Apprentice[]>([]);
   private open = false;
   /** Counts the reads, so an answer that arrives after a later one's request is dropped. */
   private reads = 0;
@@ -339,11 +343,26 @@ export class ReadyCheckSection {
       this.flexiJobs.set(loaded.flexiJobs);
       this.published.set(loaded.plan === 'published');
       this.error.set(null);
+      if (loaded.apprentices && this.newcomers().some((entry) => entry.record === null))
+        void this.readApprentices();
     } catch (error: unknown) {
       if (read !== this.reads) return;
       this.check.set(null);
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }
+  }
+
+  protected mentorOf(workerId: string): string | null {
+    return mentorFor(this.apprentices(), workerId, this.check()?.date ?? '');
+  }
+
+  private async readApprentices(): Promise<void> {
+    await this.api
+      .get<{ records: Apprentice[] }>('/apprentices')
+      .then(({ records }) => {
+        this.apprentices.set(records);
+      })
+      .catch(() => undefined);
   }
 
   protected text(item: ReadyItem): string {

@@ -4792,6 +4792,8 @@ async function afterHandover(): Promise<number> {
     noticeMonths: 2,
     billingMonths: 3,
     priceCents: 18_000,
+    // One yearly visit, a month early: it falls in about five weeks and is not planned yet (ADR 0181).
+    visitMonths: 11,
   });
   // Five hundred euro the customer holds on an invoice (BC68, ADR 0172).
   const { invoices: issued } = await api<{

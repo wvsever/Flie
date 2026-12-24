@@ -67,6 +67,9 @@ interface Line {
               />
               <span>{{ i18n.t('teamWork.isLearner') }}</span>
             </label>
+            @if (learners().has(line.workerId)) {
+              <span class="muted small" data-listed>{{ i18n.t('teamWork.listed') }}</span>
+            }
           }
         </div>
       }
@@ -139,6 +142,8 @@ export class TeamWorkCard {
   /** A first text for the task; the office changes it when the day was different. */
   readonly task = input('');
   readonly busy = input(false);
+  /** Workers the lists of students and apprentices name that day: ticked, and still a choice. */
+  readonly learners = input<ReadonlySet<string>>(new Set());
   readonly answered = output<TeamAnswer>();
 
   protected readonly key = computed(() => `${this.day().date}-${this.day().worksiteId}`);
@@ -150,7 +155,7 @@ export class TeamWorkCard {
       open: candidate.open,
       in: !together || candidate.together > 0,
       minutes: together && candidate.together > 0 ? candidate.together : candidate.open,
-      learner: false,
+      learner: this.learners().has(candidate.workerId),
     }));
   });
   protected readonly partner = signal<TeamPartner | ''>('');

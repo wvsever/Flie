@@ -64,6 +64,7 @@ export function welcomeEngagement(
             [entry]="entry"
             [name]="name()"
             [planned]="colleagues()"
+            [mentor]="mentor()"
             (changed)="saved()"
           />
         }
@@ -84,6 +85,8 @@ export class WorkerWelcome {
   readonly name = input.required<string>();
   /** The active workers: anyone of them may have accompanied the newcomer. */
   readonly colleagues = input.required<readonly { readonly id: string; readonly name: string }[]>();
+  /** An apprentice's mentor, who often is the one that accompanies them. */
+  readonly mentor = input<string | null>(null);
 
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);

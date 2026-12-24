@@ -389,6 +389,8 @@ export interface ReadyCheckAnswer {
   readonly untoldDevices?: readonly UntoldDevices[];
   /** Administrators only, while the company keeps flexi-jobs (BC89, ADR 0154). */
   readonly flexiJobs?: true;
+  /** Administrators only, while the company keeps apprentices (BC75, ADR 0180). */
+  readonly apprentices?: true;
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Contracts a customer may still withdraw from (BC79); administrators only. */

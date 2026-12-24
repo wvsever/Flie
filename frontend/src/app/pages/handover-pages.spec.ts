@@ -12,6 +12,7 @@ import { HandoverReminder } from './handover-reminder';
 import { HeldAmounts } from './held-amounts';
 import type { HeldAmount } from './held-rules';
 import { MaintenanceContractInvoices } from './maintenance-contract-invoices';
+import { MaintenanceContractVisits } from './maintenance-contract-visits';
 import { MaintenanceContracts } from './maintenance-contracts';
 import { ProjectAcceptance } from './project-acceptance';
 
@@ -54,7 +55,9 @@ const CONTRACT: MaintenanceContract = {
   endedOn: null,
   billingMonths: null,
   priceCents: null,
+  visitMonths: null,
   invoices: [],
+  visits: [],
   siteLabel: 'Harbour',
   siteAddress: null,
 };
@@ -152,6 +155,7 @@ describe('HeldAmounts (BC68)', () => {
         },
       ],
     });
+    http.expectOne('/api/v1/interest-rates').flush({ rates: [] });
     await settle(fixture);
     http.expectOne('/api/v1/held-amounts').flush({ amounts: [HELD] });
     await settle(fixture);
@@ -226,6 +230,62 @@ describe('MaintenanceContractInvoices (BC76, ADR 0173)', () => {
   });
 });
 
+describe('MaintenanceContractVisits (BC76, ADR 0181)', () => {
+  it('says when the next visit falls and plans one, once', async () => {
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(MaintenanceContractVisits);
+    const run = new PageRun(TestBed.inject(I18n), () => Promise.resolve());
+    fixture.componentRef.setInput('contract', {
+      ...CONTRACT,
+      startsOn: '2026-07-10',
+      visitMonths: 6,
+    });
+    fixture.componentRef.setInput('today', '2026-12-24');
+    fixture.componentRef.setInput('run', run);
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('[data-next-visit]')?.textContent).toContain(
+      'falls on 10 Jan 2027 and is not planned yet',
+    );
+    button(root, 'Plan a visit').click();
+    http.expectOne('/api/v1/workers').flush({
+      workers: [
+        { id: 'w1', displayName: 'Noa (demo)', active: true, erased: false },
+        { id: 'w2', displayName: 'Ben (demo)', active: false, erased: false },
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelectorAll('#field-visit-workerc1 option')).toHaveLength(2);
+    expect(root.querySelector<HTMLInputElement>('#field-visit-datec1')?.value).toBe('2027-01-10');
+    type(root, '#field-visit-workerc1', 'w1', 'change');
+    await settle(fixture);
+    const submit = (): void =>
+      void root.querySelector('[data-visit-form]')?.dispatchEvent(new Event('submit'));
+    submit();
+    const lost = http.expectOne({
+      method: 'POST',
+      url: '/api/v1/maintenance-contracts/c1/visits',
+    });
+    expect(lost.request.body).toMatchObject({
+      workerId: 'w1',
+      date: '2027-01-10',
+      startsAt: '08:00',
+      endsAt: '10:00',
+    });
+    lost.flush(null, { status: 503, statusText: 'x' });
+    await settle(fixture);
+    // Sent again with the same id, so the visit cannot be planned twice.
+    submit();
+    const post = http.expectOne('/api/v1/maintenance-contracts/c1/visits');
+    expect(post.request.body).toEqual(lost.request.body);
+    post.flush({});
+    await settle(fixture);
+    expect(run.message()?.text).toBe('The visit is in the draft plan.');
+    expect(root.querySelector('[data-visit-form]')).toBeNull();
+    http.verify();
+  });
+});
+
 describe('MaintenanceContracts (BC76)', () => {
   it('warns, prints the shorter notice and records a renewal', async () => {
     const http = TestBed.inject(HttpTestingController);
@@ -266,12 +326,25 @@ describe('HandoverReminder', () => {
       },
       afterSales: [{ id: 'f1', state: 'new', reportedOn: TODAY, nextBy: shiftDays(TODAY, -1) }],
       held: [HELD, { ...HELD, id: 'h2', provisionalOn: null }],
-      contracts: [CONTRACT],
+      contracts: [
+        CONTRACT,
+        // Only its visits bring this one here: it does not renew.
+        {
+          ...CONTRACT,
+          id: 'c2',
+          endsOn: null,
+          renewalMonths: null,
+          objectBy: null,
+          startsOn: shiftDays(TODAY, -20),
+          visitMonths: 1,
+        },
+      ],
     });
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
     const lines = [...root.querySelectorAll('li')].map((line) => line.textContent);
-    expect(lines).toHaveLength(4);
+    expect(lines).toHaveLength(5);
+    expect(lines.some((line) => line.includes('Visit to plan by'))).toBe(true);
     expect(lines[0]).toContain('1, of which late: 1');
     expect(lines[2]).toContain('attention: 1');
 

@@ -7583,6 +7583,42 @@ export const pagesEn = {
     'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',
   'eInvoice.intro':
     'For a business customer in Belgium, the default is a structured invoice sent over the Peppol network. Flie makes the file and does not send it: load it into your own Peppol provider or invoicing tool.',
+  'eInvoice.introSend':
+    'For a business customer in Belgium, the default is a structured invoice sent over the Peppol network. Flie makes the file and can hand it to your Peppol provider, or you download it and send it yourself.',
+  'eInvoice.send.title': 'Send over Peppol',
+  'eInvoice.send.mock': 'This is a test provider: nothing leaves this installation.',
+  'eInvoice.send.start': 'Send to the customer',
+  'eInvoice.send.confirm':
+    'Send {number} to {customer}? You cannot take it back; a mistake is corrected with a credit note.',
+  'eInvoice.send.yes': 'Yes, send it',
+  'eInvoice.send.retry': 'Try again',
+  'eInvoice.send.ask': 'Ask what happened',
+  'eInvoice.send.file': 'Download what was sent',
+  'eInvoice.send.state.unconfirmed':
+    'Not confirmed: no answer yet, so it may or may not have been sent.',
+  'eInvoice.send.state.sent': 'Your provider took it.',
+  'eInvoice.send.state.delivered': 'Delivered to the customer’s provider.',
+  'eInvoice.send.state.refused': 'Refused.',
+  'eInvoice.send.failure.rejected':
+    'The provider or the customer’s side did not accept it. Check the file with your provider.',
+  'eInvoice.send.failure.unknown-receiver':
+    'The customer was not found on the Peppol network. Send the invoice another way, or ask the customer.',
+  'eInvoice.send.failure.unauthorized':
+    'Your provider did not accept this installation’s access. Check the settings with whoever manages it.',
+  'eInvoice.send.failure.rate-limited': 'Your provider asks to wait a moment.',
+  'eInvoice.send.failure.unavailable': 'Your provider did not answer.',
+  'eInvoice.send.error.already-sent': 'This invoice was already handed to your provider.',
+  'eInvoice.send.error.switched-off': 'This installation has no provider any more.',
+  'eInvoice.send.error.other-provider':
+    'It was handed to another provider than the one configured now. Look there what happened.',
+  'eInvoice.send.error.amounts':
+    'The amounts in the file differ from the invoice as issued. Reload the page and try again.',
+  'eInvoice.send.error.parties':
+    'The company numbers in the file differ from the invoice as issued. Reload the page and try again.',
+  'eInvoice.send.error.unread':
+    'Flie could not read whether this invoice was sent. Reload the page.',
+  'eInvoice.send.error.general':
+    'That did not work. Look below the title what was recorded, and try again.',
   'eInvoice.contract': 'Reference of the public contract',
   'eInvoice.contractHint':
     'Taken from the project’s contract terms. It goes into the file as the contract reference; empty leaves it out. Check the contract documents for what else the authority asks for.',
@@ -9046,7 +9082,7 @@ export const pagesEn = {
   'choices.customerPayments.what':
     'Per issued invoice, the day and amount of each payment, the reminders, the kind of customer and whether the customer disputes it. A private customer’s payments are personal data. They are kept as long as payments to subcontractors. Switching it off hides everything and deletes nothing.',
   'choices.customerPayments.law':
-    'After a first reminder, which is free, a consumer has at least fourteen calendar days before any costs may be asked (art. XIX.2, Economic Law Code). Flie shows that term and never adds interest or costs. A specialist has not reviewed this.',
+    'After a first reminder, which is free, a consumer has at least fourteen calendar days before any costs may be asked (art. XIX.2, Economic Law Code). Flie shows that term and works out interest and costs only when you ask. A specialist has not reviewed this.',
   'choices.customerPayments.link': 'Open paid and late invoices',
   'choices.bankruptcy.title': 'Files for a bankruptcy',
   'choices.bankruptcy.question':
@@ -9076,7 +9112,7 @@ export const pagesEn = {
   'customerPayments.off':
     'This company does not follow customers’ payments in Flie. An administrator can switch it on under',
   'customerPayments.never':
-    'You record what came in yourself. Flie reads no bank account, sends no reminder and adds no interest or costs.',
+    'You record what happened yourself, or confirm it from a bank file. Flie reads no bank account and sends no reminder. It works out interest and costs only when you ask.',
   'customerPayments.truncated': 'Only the newest 1,000 invoices are shown.',
   'customerPayments.group.late-more': 'More than 60 days late',
   'customerPayments.group.late-60': '31 to 60 days late',
@@ -9220,7 +9256,7 @@ export const pagesEn = {
   'toPay.title': 'Supplier invoices to pay',
   'toPay.hint': 'What is still to pay, by due day, with the latest check beside it.',
   'toPay.never':
-    'Flie pays nothing, prepares no transfer and never says that a payment may be made. Pay at your bank and record here which invoice you paid.',
+    'Flie pays nothing and never says that a payment may be made. It can make a file with transfers that you sign at your bank. Record here which invoice you paid.',
   'toPay.group.overdue': 'Overdue',
   'toPay.group.week': 'This week',
   'toPay.group.later': 'Later',
@@ -9262,6 +9298,151 @@ export const pagesEn = {
   'toPay.error.already-settled': 'Somebody else linked this meanwhile. Reload the page.',
   'toPay.error.other-company': 'That belongs to another company.',
   'toPay.error.future': 'The day cannot be after today.',
+  'interest.missing.commercial':
+    'Flie does not know the rate for late payment between businesses from {day} yet. Type the official rate; everyone in the company then uses it.',
+  'interest.missing.legal':
+    'Flie does not know the legal rate of interest from {day} yet. Type the official rate; everyone in the company then uses it.',
+  'interest.official': 'Look it up at FPS Finance',
+  'interest.rate': 'Rate from {day}, in % a year',
+  'interest.save': 'Save the rate',
+  'interest.failed': 'That did not work. Try again.',
+  'lateClaim.title': 'Interest and costs',
+  'lateClaim.open': 'Work out interest and costs',
+  'lateClaim.lastDay': 'Last day to pay',
+  'lateClaim.lastDayHint':
+    'This invoice has no due day. Without an agreement a business or public authority pays within 30 days of receiving the invoice, or of the work if that came later. Flie does not keep this day.',
+  'lateClaim.rate': 'Interest in your terms, in % a year (optional)',
+  'lateClaim.rateHint.business': 'Leave it empty to use the official rate.',
+  'lateClaim.rateHint.consumer':
+    'A private person owes only what your terms say, up to the official rate between businesses.',
+  'lateClaim.compensation': 'Fixed compensation in your terms, in euro (optional)',
+  'lateClaim.compensationHint':
+    'Up to €20 for an open amount up to €150; €30 plus 10% of the part from €150 to €500; €65 plus 5% of the part above €500, and never more than €2,000. Flie lowers what is above that.',
+  'lateClaim.fromReminder':
+    'Our company is an SME and lets interest run from the day after the reminder',
+  'lateClaim.wrong': 'Type an amount or a percentage, for example 100 or 8.5.',
+  'lateClaim.failed': 'The rates could not be loaded. Reload the page.',
+  'lateClaim.line': 'Interest at {rate}% on {amount}, {from} to {until} ({days} days)',
+  'lateClaim.line.one': 'Interest at {rate}% on {amount}, {from} (1 day)',
+  'lateClaim.costs.business': 'Fixed amount for recovery costs',
+  'lateClaim.costs.consumer': 'Fixed compensation in our terms',
+  'lateClaim.total': '{extra} on top, {total} in all today',
+  'lateClaim.rateLowered':
+    'The interest in your terms is above the most allowed for a private person. Flie used the official rate.',
+  'lateClaim.costsLowered':
+    'The compensation in your terms is above the most allowed for this amount. Flie used the maximum.',
+  'lateClaim.check.business':
+    'Check first that you did what the contract asks and that the customer has no valid reason for the delay. Compensation in your terms and higher costs, such as a lawyer’s, are not counted here.',
+  'lateClaim.check.consumer':
+    'You may ask this only if your terms say it, if they give the customer a similar right against you, and if the first reminder was complete. In doubt, ask your adviser.',
+  'lateClaim.check.authority':
+    'For public works the time to check your statement comes before the time to pay, so the last day to pay can be later than on the invoice.',
+  'lateClaim.counted':
+    'Simple interest, 365 days a year, from the day after the last day to pay. The day of a payment still counts. Payments lower the invoice first; money held back and credit notes bear no interest. The invoice itself does not change and Flie keeps nothing of this.',
+  'lateClaim.source':
+    'Act of 2 August 2002, arts. 5 and 6; Economic Law Code, arts. XIX.2 and XIX.4; rates published by FPS Finance. An AI reading of the official texts; no lawyer checked it.',
+  'lateClaim.state.unknown-customer':
+    'Choose above what kind of customer this is. The rules differ, so Flie works nothing out yet.',
+  'lateClaim.state.disputed': 'The customer disputes this invoice. Settle that first.',
+  'lateClaim.state.no-day': 'Type the last day to pay.',
+  'lateClaim.state.not-late':
+    'Nothing was paid late, so there is no interest and there are no costs.',
+  'lateClaim.state.no-reminder':
+    'Send a first, free reminder after the due day and record it above. Only after its term may you ask a private person for interest or costs.',
+  'lateClaim.state.term-runs':
+    'The term of the first reminder runs up to and including {day}. Until then you may ask no interest and no costs.',
+  'lateClaim.state.no-terms':
+    'Type what your terms ask for late payment. If they say nothing about it, ask your adviser what you can claim.',
+  'lateClaim.letter': 'Text of the letter',
+  'lateClaim.doc.subject': 'Late payment of invoice {number}',
+  'lateClaim.doc.open': 'Invoice {number} was payable by {day}. {amount} is still open.',
+  'lateClaim.doc.late': 'Invoice {number} was payable by {day}. It was paid after that day.',
+  'lateClaim.doc.reminded': 'We sent you a first reminder on {day}, and its term has ended.',
+  'lateClaim.doc.basis.business':
+    'We therefore ask for interest and a fixed amount for recovery costs (Act of 2 August 2002, arts. 5 and 6).',
+  'lateClaim.doc.basis.consumer':
+    'We therefore ask for what our terms provide for late payment, within the limits of art. XIX.4 of the Economic Law Code.',
+  'lateClaim.doc.total': 'To pay on {day}: {amount}',
+  'lateClaim.doc.runs': 'Interest goes on until the day you pay.',
+  'held.interest': '{amount} interest at {rate}%, {from} to {until}',
+  'held.doc.interest':
+    'The fifteen days are over. Up to and including {day} we are also owed {amount} of interest at the legal rate, and it goes on until the release.',
+  'bankFile.title': 'Payments from a bank file',
+  'bankFile.hint':
+    'Open the statement file of your bank and see which invoice each payment is for.',
+  'bankFile.choose': 'Statement file of your bank',
+  'bankFile.chooseHint':
+    'A CODA file or a camt.053 file (XML). Your online banking can make one, or ask your bank.',
+  'bankFile.private':
+    'The file stays on this device and is gone when you leave the page. Flie shows no account numbers and keeps none. Only a payment you record is stored, with its day and amount.',
+  'bankFile.payments': 'Money that came in',
+  'bankFile.found': 'Payments in the file: {count}. Fully recorded: {done}.',
+  'bankFile.skipped':
+    'Left out, because the bank had not booked them yet or turned a payment back: {count}.',
+  'bankFile.none': 'No money came in according to this file.',
+  'bankFile.noName': 'no name',
+  'bankFile.noText': 'No message',
+  'bankFile.invoice': 'For invoice',
+  'bankFile.pick': 'Not for an invoice, or choose one',
+  'bankFile.option': '{number} · {name} · {amount} open',
+  'bankFile.match.number': 'The message names this invoice.',
+  'bankFile.match.amount-and-name': 'Same amount and same name. Check it.',
+  'bankFile.match.amount': 'Only the amount is the same. Check it.',
+  'bankFile.match.name': 'Only the name is the same. Check it.',
+  'bankFile.amount': 'Amount for this invoice, in euro',
+  'bankFile.rest': '{amount} of this payment is not recorded yet.',
+  'bankFile.record': 'Record',
+  'bankFile.recordNamed': 'Record the payment {payment}',
+  'bankFile.recorded': '{amount} recorded on {number}',
+  'bankFile.typed': 'Somebody may have typed this payment already: see {number}.',
+  'bankFile.reused': 'Somebody recorded this payment meanwhile. The list is up to date again.',
+  'bankFile.problem.not-a-statement':
+    'This is not a CODA or camt.053 file. Ask your bank for one of these.',
+  'bankFile.problem.damaged':
+    'The file is not complete or its totals are wrong. Download it again from your bank.',
+  'bankFile.problem.not-euro': 'The account in this file is not in euro.',
+  'bankFile.problem.too-large': 'The file is larger than 10 MB. Download a shorter period.',
+  'paymentFile.title': 'Payment file for the bank',
+  'paymentFile.hint': 'Tick the invoices you want to pay and make one file with all the transfers.',
+  'paymentFile.never':
+    'Flie pays nothing and sends nothing. You upload the file at your bank, check it there and sign it. Flie does not say that a payment may be made.',
+  'paymentFile.from': 'Paid from',
+  'paymentFile.payerName': 'Name of your account',
+  'paymentFile.payerIban': 'Your account number (IBAN)',
+  'paymentFile.payOn': 'Pay on',
+  'paymentFile.invoices': 'Invoices',
+  'paymentFile.read': 'Read account numbers from the suppliers’ invoice files',
+  'paymentFile.readHint':
+    'The XML files you received, for example through Peppol. They stay on this device. You can also type the numbers.',
+  'paymentFile.readDone': 'Account numbers read from {found} of {count} files.',
+  'paymentFile.fraud':
+    'Flie keeps no account numbers. Is a number new or different from before? Call the supplier on a number you already know. Fraudsters send invoices with their own account.',
+  'paymentFile.iban': 'Account number of the supplier (IBAN)',
+  'paymentFile.amount': 'Amount in euro',
+  'paymentFile.withhold':
+    'The last check reported a duty to withhold. Type only what goes to the supplier; you pay the rest to RSZ or tax yourself.',
+  'paymentFile.message': 'Message',
+  'paymentFile.messageHint':
+    'A structured reference such as +++090/9337/55493+++, or the number of the invoice.',
+  'paymentFile.problem.name': 'The supplier has no name the bank can read.',
+  'paymentFile.problem.iban': 'This account number is not complete or not right.',
+  'paymentFile.problem.amount': 'Type an amount above zero and no more than is open.',
+  'paymentFile.problem.message':
+    'Type a message. A structured reference has to be exactly as on the invoice.',
+  'paymentFile.none': 'No supplier invoices to pay.',
+  'paymentFile.total': 'Invoices: {count}, {amount} in all',
+  'paymentFile.make': 'Make the file',
+  'paymentFile.after':
+    'The file goes to your downloads and holds account numbers: delete it once the bank has it. When the bank has paid, record the payment as usual. The invoices stay open until then.',
+  'paymentFile.made': 'File made with {count} transfers. Upload it at your bank and sign it there.',
+  'paymentFile.failed': 'The file was not made. Check your connection and try again.',
+  'paymentFile.filed': 'Already in a payment file for {day}: {amount}',
+  'paymentFile.forget': 'That file was not used',
+  'paymentFile.confirmForget':
+    'Did nobody give this file to the bank? Flie then forgets it for all invoices in it.',
+  'paymentFile.forgotten': 'Forgotten. The invoices can go into a new file.',
+  'paymentFile.confirmTwice':
+    'Already in an earlier file: {numbers}. If the bank has that file, you pay twice. Make a new file anyway?',
   'bankruptcy.title': 'Bankruptcy of a customer or subcontractor',
   'bankruptcy.hint': 'What is still owed and the last day to enter your claim.',
   'bankruptcy.off':
@@ -9579,7 +9760,7 @@ export const pagesEn = {
   'held.left': 'Still held: {left} of {total}',
   'held.canAsk': 'You can ask for {amount} ({part}, recorded on {date}).',
   'held.breyneHint':
-    'Royal decree of 21 October 1971, art. 3: the buyer releases each half within fifteen days of the request. After that, interest is due; Flie does not work it out. Not checked by a specialist.',
+    'Royal decree of 21 October 1971, art. 3: the buyer releases each half within fifteen days of the request. After that, interest is due; the legal rate counts, and Flie shows it below each late request. Not checked by a specialist.',
   'held.releases': 'Requests to release',
   'held.releases.none': 'No request recorded.',
   'held.part': 'For',
@@ -11770,4 +11951,97 @@ export const pagesEn = {
     'For an exceptional increase of work (art. 25) or urgent work for a third party (art. 26 § 2), at most 65 hours may still be recovered until {until}, but not with a flexible schedule (art. 20bis).',
   'overtime.source':
     'Advice only. Counted from the recorded time, approved or not; each hour counts on its own date, so these figures can differ a little from the counts above. Flie does not know on which legal ground an hour above the limits was worked. An AI reading of the official texts; no lawyer checked it.',
+  'teamWork.listed':
+    'Ticked from your lists of students and apprentices. Untick it if it is wrong.',
+  'teamWork.listsUnread':
+    'Your lists of students and apprentices could not be read, so nobody is ticked for you. Tick them yourself.',
+  'teamWork.notTicked':
+    'On your list of students or apprentices that day, but not ticked here: {names}. Check whether that is right.',
+  'trainings.qualify': 'Record qualifications',
+  'trainings.qualifyOne': 'Record qualifications from {title}',
+  'trainings.qualifyHint':
+    'Tick only who obtained the certificate: following a training is not the same as passing it. The date obtained is the training’s last day.',
+  'trainings.qualifyWho': 'Who obtained it?',
+  'trainings.qualifyPerson': '{name}, {hours} hours on {date}',
+  'trainings.qualifyRecorded': '{name}, {hours} hours on {date} (already recorded)',
+  'trainings.qualifySave': 'Save the qualifications',
+  'trainings.qualifySaved': 'Qualifications saved: {n}.',
+  'trainings.needs': 'Qualifications that need a training',
+  'trainings.needsHint':
+    'Safety qualifications of active workers that ended in the past year or end within {days} days, without a newer one.',
+  'trainings.needsShow': 'Show the list',
+  'trainings.needsPlan': 'Plan a training',
+  'trainings.needsPlanOne': 'Plan a training: {title}',
+  'trainings.needsNone': 'No qualification needs a training now.',
+  'trainings.needsEnded': '{name}: ended on {date}',
+  'trainings.needsEnds': '{name}: ends on {date}',
+  'welcome.mentorPicked':
+    'Chosen for you: the mentor at work from your list of apprentices. Choose somebody else if needed.',
+  'welcome.mentorAway':
+    'The mentor at work from your list of apprentices is not in this list. Choose another colleague.',
+  'contracts.visitMonths': 'A visit every … months',
+  'contracts.visitMonthsHint':
+    'What the contract promises the customer. Leave it empty when it names no visits.',
+  'contracts.visits': 'Visits',
+  'contracts.visits.none': 'No visit planned from this contract yet.',
+  'contracts.visits.planned': 'The visit is in the draft plan.',
+  'contracts.visits.next': 'One visit every {months} months. The next one is planned on {date}.',
+  'contracts.visits.due':
+    'One visit every {months} months. The next one falls on {date} and is not planned yet.',
+  'contracts.visits.unknown':
+    'One visit every {months} months. No visit was planned from here, so Flie does not know when the last one was.',
+  'contracts.visits.plan': 'Plan a visit',
+  'contracts.visits.add': 'Put the visit in the plan',
+  'contracts.visits.crewHint': 'The worker must be assigned to this site on that day.',
+  'contracts.visits.hint':
+    'Workers see a visit once you publish the plan. You move or remove it there. Flie knows what was planned, not whether the visit took place.',
+  'contracts.visits.ended': 'This contract has ended, so no visit can be planned from it.',
+  'contracts.next.visit': 'Visit to plan by {date}',
+  'worksheet.title': 'Worksheet for catch-up rest',
+  'worksheet.about':
+    'Flie fills in what it recorded; you type what it cannot know. Nothing on this worksheet is kept.',
+  'worksheet.rest': 'Hours not yet matched by rest',
+  'worksheet.above': 'Hours above the limits',
+  'worksheet.aboveHint':
+    'Counted in this period. Rest still open from the period before is not included. You can type 12:30 or 12,5.',
+  'worksheet.noRest': 'Of which hours that need no rest here',
+  'worksheet.noRestHint':
+    'Voluntary overtime (art. 25bis), work after an accident or urgent repairs to your own machines (art. 26 § 1, 1° and 2°), hours paid out at the worker’s request (art. 26bis § 2bis) and hours under royal decree no. 213, which has its own rules. Hours above the limits while a voluntary overtime agreement ran: {agreed}.',
+  'worksheet.days': 'Full rest days already given for these hours',
+  'worksheet.daysHint':
+    'Catch-up rest days in Flie: {given} given, {planned} planned. Leave out rest for work on a Sunday or public holiday, and rest days under royal decree no. 213.',
+  'worksheet.left':
+    'Not yet matched by rest: {hours}. That is {days} full days of 8 hours and {remainder} left over.',
+  'worksheet.restNote':
+    'This is a sum, not what the law requires. The real amount can be higher or lower, because the law looks at the average working week over the whole period, in which holidays and absences count as working time. One full rest day goes with each 8 hours (Labour Act, art. 26bis § 3); the act does not say what happens to a smaller remainder.',
+  'worksheet.limit': 'The limit of 143 hours',
+  'worksheet.start': 'Count from',
+  'worksheet.startHint':
+    'The first day of the period, or the worker’s first day of employment if that is later. First day with recorded time: {date}. If work before that day is missing from Flie, this figure is too low.',
+  'worksheet.startNone': 'Flie has no recorded time for this worker in this period.',
+  'worksheet.recorded': 'Recorded from {from} to {to}: {hours}',
+  'worksheet.leftOut': 'Recorded hours the limit leaves out',
+  'worksheet.leftOutHint':
+    'Hours paid out at the worker’s request (art. 26bis § 2bis) and, according to the employment service, voluntary overtime.',
+  'worksheet.average': 'Average hours a week',
+  'worksheet.averageHint':
+    '40, or the shorter week of a collective agreement. Never the contract hours of a part-time worker.',
+  'worksheet.limitHours': 'Limit in hours',
+  'worksheet.limitHint':
+    '143; 280 only for workers on certain road works (agreement of 30 September 2019 in PC 124).',
+  'worksheet.absent': 'Hours of holidays and absences',
+  'worksheet.absentHint':
+    'Whether these count for this limit is not settled. Type them to see a second, stricter figure. Never add catch-up rest days.',
+  'worksheet.higher': 'On {date}: {hours} above the average, beside a limit of {limit}.',
+  'worksheet.lower':
+    'On {date}: not above the average ({hours} below it), beside a limit of {limit}.',
+  'worksheet.strict': 'With holidays and absences counted: {result}',
+  'worksheet.reached':
+    'On these figures the limit is reached. Hours that count towards it may not go above it. According to the employment service, new overtime of that kind is possible only after catch-up rest has been given. Check with your payroll office.',
+  'worksheet.limitNote':
+    'This figure holds for {date} only. The law sets the limit for every moment of the period (Labour Act, art. 26bis § 1bis), and it may have been higher on another day. A part of a week counts by its days, which is Flie’s choice.',
+  'worksheet.tooEarly': 'No full week has passed since that day, or it falls outside the period.',
+  'worksheet.unreadable': 'Fill in every field with a number of hours, such as 12:30 or 12,5.',
+  'worksheet.source':
+    'Advice only: nothing is refused, filed or paid from this. An AI reading of the official texts as saved up to 1 June 2026; no lawyer checked it.',
 } as const;
