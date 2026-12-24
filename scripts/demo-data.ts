@@ -6744,8 +6744,8 @@ async function main(): Promise<void> {
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['two appliances in service, one with an unknown leak check', maintained === 2],
       [
-        'a guarantee ending, an open complaint, a deposit and a contract that renews',
-        handedOver === 4,
+        'a guarantee ending, an open complaint, a deposit, money held on an invoice and a contract that renews',
+        handedOver === 5,
       ],
       ['a file about a subcontractor who did not finish, with its term', noticed],
       ['energy evidence of the flats, linked to a delivery', energyKept],
