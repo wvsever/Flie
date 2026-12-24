@@ -120,8 +120,6 @@ export interface SiteConditionStore {
   countPhotos(placeId: string): Promise<number>;
   reservePhoto(photo: ConditionPhoto): Promise<'reserved' | 'duplicate-id'>;
   markPhotoStored(id: string, by: Stamp): Promise<void>;
-  staleReservations(before: string, limit: number): Promise<ConditionPhoto[]>;
-  deleteReservation(id: string): Promise<void>;
   listAccess(worksiteId: string): Promise<AccessNotice[]>;
   getAccess(id: string): Promise<AccessNotice | null>;
   addAccess(notice: AccessNotice, by: Stamp): Promise<'added' | 'duplicate'>;
@@ -131,12 +129,22 @@ export interface SiteConditionStore {
   firstPlannedOn(worksiteId: string): Promise<LocalDate | null>;
   /** What the ready-to-start check asks about sites about to start. */
   startFacts(worksiteIds: readonly string[]): Promise<Map<string, ConditionStart>>;
-  /** Rounds of sites where nothing recorded here is dated on or after `beforeDay`. */
-  oldRounds(beforeDay: LocalDate, limit: number): Promise<string[]>;
-  /** Deletes such rounds without an actor, with their audit events. */
-  deleteRounds(ids: readonly string[]): Promise<void>;
-  /** The same for access notices of such sites. */
-  deleteOldAccess(beforeDay: LocalDate, limit: number): Promise<number>;
+  /**
+   * The nightly work in one call to D1, as a run may make fewer than 50: photos reserved before
+   * `reservedBefore`, the oldest rounds of sites where nothing recorded here is dated on or after
+   * `beforeDay` with their photos, and the access notices of such sites, which it deletes.
+   */
+  sweep(reservedBefore: string, beforeDay: LocalDate, rounds: number): Promise<ConditionSweep>;
+  /** Deletes what the sweep found, once its objects are gone, with the audit events. */
+  deleteSwept(reservations: readonly string[], rounds: readonly string[]): Promise<void>;
+}
+
+type SweptPhoto = Pick<ConditionPhoto, 'id' | 'objectKey'>;
+export interface ConditionSweep {
+  readonly reservations: readonly SweptPhoto[];
+  readonly rounds: readonly string[];
+  readonly photos: readonly SweptPhoto[];
+  readonly accessNotices: number;
 }
 
 /** Whether a coming site has photos from before the work, and access notices not sent yet. */
@@ -632,28 +640,32 @@ export const CONDITION_ROUNDS_PER_NIGHT = 10;
  * Objects go first, so a failure leaves the rows for the next night; safe to repeat.
  */
 export async function siteConditionMaintenance(
-  deps: Pick<SiteConditionDeps, 'condition' | 'objects' | 'choices' | 'companyTimeZone'>,
+  deps: Pick<SiteConditionDeps, 'condition' | 'objects' | 'companyTimeZone'> & {
+    readonly choices: Pick<CompanyChoicesDeps['choices'], 'get'>;
+  },
   now: string,
 ): Promise<{ reservations: number; rounds: number; photos: number; accessNotices: number }> {
   const before = new Date(Date.parse(now) - RESERVATION_TTL_MS).toISOString();
-  const abandoned = await deps.condition.staleReservations(before, 100);
-  for (const photo of abandoned) {
-    await deps.objects.delete(photo.objectKey);
-    await deps.condition.deleteReservation(photo.id);
-  }
   const { neighbourPhotoYears } = await currentChoices(deps.choices);
   const cutoff = checkCutoffDay(
     localDateIn(new Date(now), await deps.companyTimeZone()),
     neighbourPhotoYears,
   );
-  const accessNotices = await deps.condition.deleteOldAccess(cutoff, 100);
-  const rounds = await deps.condition.oldRounds(cutoff, CONDITION_ROUNDS_PER_NIGHT);
-  let photos = 0;
-  for (const id of rounds)
-    for (const key of await deps.condition.objectKeys({ kind: 'round', id })) {
-      await deps.objects.delete(key);
-      photos += 1;
-    }
-  if (rounds.length > 0) await deps.condition.deleteRounds(rounds);
-  return { reservations: abandoned.length, rounds: rounds.length, photos, accessNotices };
+  const { reservations, rounds, photos, accessNotices } = await deps.condition.sweep(
+    before,
+    cutoff,
+    CONDITION_ROUNDS_PER_NIGHT,
+  );
+  for (const { objectKey } of [...reservations, ...photos]) await deps.objects.delete(objectKey);
+  if (reservations.length + rounds.length > 0)
+    await deps.condition.deleteSwept(
+      reservations.map(({ id }) => id),
+      rounds,
+    );
+  return {
+    reservations: reservations.length,
+    rounds: rounds.length,
+    photos: photos.length,
+    accessNotices,
+  };
 }

@@ -1,5 +1,4 @@
 import type { LetterPeople, VehicleLetterStore } from '../../application/vehicle-letters';
-import type { LocalDate } from '../../domain/dates';
 import {
   LETTERS_MAX,
   type Holder,
@@ -201,34 +200,35 @@ export class D1VehicleLetterStore implements VehicleLetterStore {
       .run();
   }
 
-  async endLinks(today: LocalDate, days: number, at: string, limit: number): Promise<number> {
-    // A new version, so a form opened before this cannot write the worker back.
-    const result = await this.db
-      .prepare(
-        `UPDATE vehicle_letters SET worker_id = NULL, link_ended_on = ?1, version = version + 1,
-           updated_at = ?3
-         WHERE id IN (
-           SELECT id FROM vehicle_letters
-           WHERE link_ended_on IS NULL
-             AND date(CASE outcome WHEN 'contested' THEN closed_on ELSE answered_on END,
-                   '+' || ?2 || ' days') < ?1
-           ORDER BY facts_on, id LIMIT ?4)`,
-      )
-      .bind(today, days, at, limit)
-      .run();
-    return result.meta.changes;
-  }
-
-  async deleteOld(beforeDay: LocalDate, limit: number): Promise<number> {
+  async sweep({
+    now,
+    today,
+    beforeDay,
+    days,
+    limit,
+  }: Parameters<VehicleLetterStore['sweep']>[0]): Promise<{ links: number; letters: number }> {
     const old = 'SELECT id FROM vehicle_letters WHERE facts_on < ?1 ORDER BY facts_on, id LIMIT ?2';
-    const [, letters] = await this.db.batch([
+    const [, letters, links] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'vehicle-letter' AND resource_id IN (${old})`,
         )
         .bind(beforeDay, limit),
       this.db.prepare(`DELETE FROM vehicle_letters WHERE id IN (${old})`).bind(beforeDay, limit),
+      // A new version, so a form opened before this cannot write the worker back.
+      this.db
+        .prepare(
+          `UPDATE vehicle_letters SET worker_id = NULL, link_ended_on = ?1, version = version + 1,
+             updated_at = ?3
+           WHERE id IN (
+             SELECT id FROM vehicle_letters
+             WHERE link_ended_on IS NULL
+               AND date(CASE outcome WHEN 'contested' THEN closed_on ELSE answered_on END,
+                     '+' || ?2 || ' days') < ?1
+             ORDER BY facts_on, id LIMIT ?4)`,
+        )
+        .bind(today, days, now, limit),
     ]);
-    return letters?.meta.changes ?? 0;
+    return { links: links?.meta.changes ?? 0, letters: letters?.meta.changes ?? 0 };
   }
 }

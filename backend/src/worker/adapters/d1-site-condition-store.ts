@@ -7,6 +7,7 @@ import type {
   ConditionRound,
   SiteConditionStore,
   ConditionStart,
+  ConditionSweep,
   Stamp,
 } from '../../application/site-condition';
 import type { LocalDate } from '../../domain/dates';
@@ -421,23 +422,6 @@ export class D1SiteConditionStore implements SiteConditionStore {
     ]);
   }
 
-  async staleReservations(before: string, limit: number): Promise<ConditionPhoto[]> {
-    const rows = await this.db
-      .prepare(
-        "SELECT * FROM condition_photos WHERE state = 'reserved' AND created_at < ? ORDER BY created_at LIMIT ?",
-      )
-      .bind(before, limit)
-      .all<PhotoRow>();
-    return rows.results.map(toPhoto);
-  }
-
-  async deleteReservation(id: string): Promise<void> {
-    await this.db
-      .prepare("DELETE FROM condition_photos WHERE id = ? AND state = 'reserved'")
-      .bind(id)
-      .run();
-  }
-
   async listAccess(worksiteId: string): Promise<AccessNotice[]> {
     const rows = await this.db
       .prepare('SELECT * FROM site_access_notices WHERE worksite_id = ? ORDER BY from_on, id')
@@ -519,45 +503,65 @@ export class D1SiteConditionStore implements SiteConditionStore {
     );
   }
 
-  async oldRounds(beforeDay: LocalDate, limit: number): Promise<string[]> {
-    const rows = await this.db
-      .prepare(
-        `SELECT r.id FROM condition_rounds r
-         WHERE r.taken_on < ?1 AND ${LATEST('r.worksite_id')} < ?1 ORDER BY r.taken_on, r.id LIMIT ?2`,
-      )
-      .bind(beforeDay, limit)
-      .all<{ id: string }>();
-    return rows.results.map((row) => row.id);
+  async sweep(
+    reservedBefore: string,
+    beforeDay: LocalDate,
+    rounds: number,
+  ): Promise<ConditionSweep> {
+    const oldRounds = `SELECT r.id FROM condition_rounds r
+      WHERE r.taken_on < ?1 AND ${LATEST('r.worksite_id')} < ?1 ORDER BY r.taken_on, r.id LIMIT ?2`;
+    const oldAccess = `SELECT n.id FROM site_access_notices n
+      WHERE n.until_on < ?1 AND ${LATEST('n.worksite_id')} < ?1 ORDER BY n.until_on, n.id LIMIT 100`;
+    const [reserved, found, photos, , access] = await this.db.batch<Record<string, string>>([
+      this.db
+        .prepare(
+          `SELECT id, object_key FROM condition_photos
+           WHERE state = 'reserved' AND created_at < ? ORDER BY created_at LIMIT 100`,
+        )
+        .bind(reservedBefore),
+      this.db.prepare(oldRounds).bind(beforeDay, rounds),
+      this.db
+        .prepare(
+          `SELECT id, object_key FROM condition_photos WHERE place_id IN (
+             SELECT id FROM condition_places WHERE round_id IN (${oldRounds}))`,
+        )
+        .bind(beforeDay, rounds),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'access-notice' AND resource_id IN (${oldAccess})`,
+        )
+        .bind(beforeDay),
+      this.db.prepare(`DELETE FROM site_access_notices WHERE id IN (${oldAccess})`).bind(beforeDay),
+    ]);
+    const objects = (
+      rows: D1Result<Record<string, string>> | undefined,
+    ): ConditionSweep['photos'] =>
+      (rows?.results ?? []).map((row) => ({
+        id: row['id'] ?? '',
+        objectKey: row['object_key'] ?? '',
+      }));
+    return {
+      reservations: objects(reserved),
+      rounds: (found?.results ?? []).map((row) => row['id'] ?? ''),
+      photos: objects(photos),
+      accessNotices: access?.meta.changes ?? 0,
+    };
   }
 
-  async deleteRounds(ids: readonly string[]): Promise<void> {
-    const list = JSON.stringify(ids);
+  async deleteSwept(reservations: readonly string[], rounds: readonly string[]): Promise<void> {
     const old = 'SELECT value FROM json_each(?1)';
-    await this.db.batch(
-      [
+    await this.db.batch([
+      this.db
+        .prepare(`DELETE FROM condition_photos WHERE state = 'reserved' AND id IN (${old})`)
+        .bind(JSON.stringify(reservations)),
+      ...[
         `DELETE FROM audit_events WHERE resource_type = 'condition-round' AND resource_id IN (${old})`,
         `DELETE FROM condition_photos WHERE place_id IN (
            SELECT id FROM condition_places WHERE round_id IN (${old}))`,
         `DELETE FROM condition_places WHERE round_id IN (${old})`,
         `DELETE FROM condition_rounds WHERE id IN (${old})`,
-      ].map((sql) => this.db.prepare(sql).bind(list)),
-    );
-  }
-
-  async deleteOldAccess(beforeDay: LocalDate, limit: number): Promise<number> {
-    const old = `SELECT n.id FROM site_access_notices n
-      WHERE n.until_on < ?1 AND ${LATEST('n.worksite_id')} < ?1 ORDER BY n.until_on, n.id LIMIT ?2`;
-    const [, deleted] = await this.db.batch([
-      this.db
-        .prepare(
-          `DELETE FROM audit_events WHERE resource_type = 'access-notice' AND resource_id IN (${old})`,
-        )
-        .bind(beforeDay, limit),
-      this.db
-        .prepare(`DELETE FROM site_access_notices WHERE id IN (${old})`)
-        .bind(beforeDay, limit),
+      ].map((sql) => this.db.prepare(sql).bind(JSON.stringify(rounds))),
     ]);
-    return deleted?.meta.changes ?? 0;
   }
 
   private async insert(statements: D1PreparedStatement[]): Promise<'added' | 'duplicate'> {

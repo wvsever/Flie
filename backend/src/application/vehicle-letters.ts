@@ -45,10 +45,18 @@ export interface VehicleLetterStore {
   remove(id: string, actorId: string, at: string): Promise<boolean>;
   /** Records that somebody read the letters; written before they are returned. */
   viewed(actorId: string, at: string, letters: number): Promise<void>;
-  /** Removes the link to the worker where it ended before `today`; returns how many. */
-  endLinks(today: LocalDate, days: number, at: string, limit: number): Promise<number>;
-  /** Deletes letters with facts before the day, with the audit events about them. */
-  deleteOld(beforeDay: LocalDate, limit: number): Promise<number>;
+  /**
+   * The nightly work in one call to D1, as a run may make fewer than 50: deletes letters with
+   * facts before `beforeDay`, with the audit events about them, and removes the link to the worker
+   * where it ended before `today`, `days` after the answer.
+   */
+  sweep(at: {
+    readonly now: string;
+    readonly today: LocalDate;
+    readonly beforeDay: LocalDate;
+    readonly days: number;
+    readonly limit: number;
+  }): Promise<{ readonly links: number; readonly letters: number }>;
 }
 
 export interface VehicleLetterDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
@@ -277,15 +285,18 @@ export async function removeLetter(
 
 /** Nightly, also while the choice is off: ends links to workers and deletes old letters. */
 export async function vehicleLetterMaintenance(
-  deps: Pick<VehicleLetterDeps, 'letters' | 'choices' | 'companyTimeZone'>,
+  deps: Pick<VehicleLetterDeps, 'letters' | 'companyTimeZone'> & {
+    readonly choices: Pick<CompanyChoicesDeps['choices'], 'get'>;
+  },
   now: string,
 ): Promise<{ links: number; letters: number }> {
-  const { vehicleLetterDays, vehicleLetterYears } = await currentChoices(deps.choices);
+  const { vehicleLetterDays: days, vehicleLetterYears } = await currentChoices(deps.choices);
   const day = localDateIn(new Date(now), await deps.companyTimeZone());
-  const letters = await deps.letters.deleteOld(
-    lettersCutoffDay(day, vehicleLetterYears),
-    PER_NIGHT,
-  );
-  const links = await deps.letters.endLinks(day, vehicleLetterDays, now, PER_NIGHT);
-  return { links, letters };
+  return deps.letters.sweep({
+    now,
+    today: day,
+    beforeDay: lettersCutoffDay(day, vehicleLetterYears),
+    days,
+    limit: PER_NIGHT,
+  });
 }

@@ -1573,13 +1573,6 @@ export class D1RetentionStore implements RetentionStore {
     return { invoices: changes(invoices), auditEvents: changes(auditEvents) };
   }
 
-  async accidentYears(): Promise<number> {
-    const row = await this.db
-      .prepare('SELECT accident_years FROM company_choices WHERE id = 1')
-      .first<{ accident_years: number }>();
-    return row?.accident_years ?? DEFAULT_CHOICES.accidentYears;
-  }
-
   async deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents> {
     const old = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
       ORDER BY a.happened_on, a.id LIMIT ?2`;

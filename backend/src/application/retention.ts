@@ -25,6 +25,7 @@ import type {
   RetentionYears,
   SweepRecord,
 } from './retention-ports';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 
 export interface RetentionDeps {
   readonly retention: RetentionStore;
@@ -32,6 +33,8 @@ export interface RetentionDeps {
   readonly objects: ObjectStore;
   readonly clock: Clock;
   readonly companyTimeZone: () => Promise<string>;
+  /** The periods under Company choices; the nightly run reads them once for every step. */
+  readonly choices: Pick<CompanyChoicesStore, 'get'>;
   /** Material rows deleted per night, from the installation's settings (MATERIAL_ROWS_PER_NIGHT). */
   readonly materialRowsPerNight?: number;
 }
@@ -241,13 +244,15 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [timeZone, withholdingCheckYears, counterpartyPaymentYears, accidentYears] =
-    await Promise.all([
-      deps.companyTimeZone(),
-      deps.retention.withholdingCheckYears(),
-      deps.retention.counterpartyPaymentYears(),
-      deps.retention.accidentYears(),
-    ]);
+  const [timeZone, choices] = await Promise.all([
+    deps.companyTimeZone(),
+    currentChoices(deps.choices),
+  ]);
+  const {
+    withholdingYears: withholdingCheckYears,
+    paymentYears: counterpartyPaymentYears,
+    accidentYears,
+  } = choices;
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
 

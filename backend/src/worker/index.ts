@@ -4263,7 +4263,13 @@ export default {
     // The run makes a limited number of database calls, so the time zone is read once for all steps.
     const sites = siteDeps(env, deps);
     const timeZone = await sites.companyTimeZone();
-    const nightlySites = { ...sites, companyTimeZone: () => Promise.resolve(timeZone) };
+    // So are the periods under Company choices.
+    const choices = await sites.choices.get();
+    const nightlySites = {
+      ...sites,
+      companyTimeZone: () => Promise.resolve(timeZone),
+      choices: { get: () => Promise.resolve(choices) },
+    };
     const result = await photos.photoMaintenance(nightlySites, now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
     const snagPhotos = await snags.snagPhotoMaintenance(nightlySites, now);
