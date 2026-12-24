@@ -1,0 +1,1412 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e2e1a35c-14b1-41ed-806d-efb39550554d",
+  "sessionId": "claude-20261224-lr7g2-b1a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1750,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-903b2ae9799d6f8c06583759",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7g2-b1a"
+      },
+      "baseCommit": "e4f69b63a14bf006486ea00c1441caf0509f4e4f",
+      "startedAt": "2026-12-24T09:14:36Z",
+      "completedAt": "2026-12-24T09:29:37Z",
+      "assigned": [
+        "lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed",
+        "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
+        "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+        "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+        "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+        "lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9",
+        "lk-60f82e7a-466e-4130-808b-d53e7b2c1840",
+        "lk-68d0262e-0b4f-4687-9cd2-fa43f84d682f",
+        "lk-6eb5f9a0-f90a-4ebf-b1c4-44dc27a5d5e3",
+        "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+        "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+        "lk-9b7519fb-0ca3-4803-9a2d-834b0406800b",
+        "lk-a6a40b74-29b6-44c2-9ec8-530090aa4c19",
+        "lk-a8c03d1f-31c9-4c12-8d35-af3754bce2cc",
+        "lk-abe0e395-7735-4f33-80c0-8308ea63866e",
+        "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+        "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+        "lk-c53a394b-c673-48db-abbd-352eef4d81d3",
+        "lk-f03b1fce-9a65-45ad-9750-6da2b02b4870",
+        "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed",
+          "inputSha256": "7ffb89b499648453c06386f218334239aee0dd175def9630fcb523fd88eb73d4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/quantities/0/text",
+              "explanation": "The action and quantities give EUR 710 and 765 as 'the maximum' without saying that they are base amounts that are indexed (765 became EUR 1,540 for assessment year 2026), and without the end of the 52.54% and EUR 765 figures from assessment year 2027. Both points stand only in the limitations.",
+              "resolution": "OPEN",
+              "proposedCorrection": "33.14% (part A), 52.54% (part B); maximum EUR 710 (assessment year 2025), then EUR 765 (assessment year 2026), both base amounts that are indexed. From assessment year 2027 the Act of 15 July 2026 replaces 52.54% by 63% and EUR 765 by EUR 970 (base amount).",
+              "rootCause": "STALE_VERSION",
+              "evidenceIds": [
+                "e2",
+                "e6"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a4638a866378b13ef3f9adb0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-803bbc421457dcbdf128890b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-02a0cc83cf995c19913263c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-475f543cfdeadc9f3dd32a78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ad884f30c7ba28281867e4d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3e416f82c27f37cdf49764a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f5eda4bbb410d10884ae809",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8a2fa6b30136cecec1f1bd5c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-855b1ab689f05542785bbe94",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b89bef2a190eac73c06201e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c6e9e669a5b4fe02f66341f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Compared with arts. 19-20 of the Programme Act of 22 December 2023, arts. 96-97 of the Act of 15 July 2026, the FisconetPlus versions of art. 289ter/1 and the indexation notices.",
+          "attestation": {
+            "propositionSha256": "7ffb89b499648453c06386f218334239aee0dd175def9630fcb523fd88eb73d4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Bill text, not law; the adopted figures are superseded from assessment year 2027. Background for payroll export only.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
+          "inputSha256": "bffcbc8da377b3b937b96215fb21d7f9a31904e827454415df8dc76b08aec678",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Art. 18 § 1 applies without prejudice to the special contributions of arts. 6 and 14, and art. 19 separately finances certain assimilated days by a withholding. The record does not mention this; it does not change the stated rule.",
+              "resolution": "OPEN",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fbf832bc071a218a617506dc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3d97215a073559b56563ca16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6ee590dbec949f5451d6fd3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f74582756d59661f5b26cf04",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d156190044495989f6b7546f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cdeada9c0b69d8bc7c95f07",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79149387101701d4544feb11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f1fa640e9528b2542b5f049e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb49f6570902d07fba1f17bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f6d788e72396472b37b7e3fc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f8eae5c28d960c8654cbb1c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e120ea10299a8aedf7039e1f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Arts. 2ter, 12 and 18-23 of the coordinated laws and art. 5 § 3 of the flexi-job Act read.",
+          "attestation": {
+            "propositionSha256": "bffcbc8da377b3b937b96215fb21d7f9a31904e827454415df8dc76b08aec678",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manual workers of PC 124 employers fall under the holiday-fund system; white-collar and flexi-job workers are excluded as stated.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+          "inputSha256": "78ef696231dec8f0dfb8176bf84ae1ec25bb219c8a0adbcb0e5dddc5d8571463",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-c4ed2da57cb0153f1f146da6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d2c84fc3e7501fffe8a074b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-304f2149250b39257009546a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Notice and agreement text compared; no royal decree making 199091 binding was found.",
+          "attestation": {
+            "propositionSha256": "78ef696231dec8f0dfb8176bf84ae1ec25bb219c8a0adbcb0e5dddc5d8571463",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Only PC 124 undertakings that produce and/or deliver ready-mix concrete, as the record states.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+          "inputSha256": "5b3bfcf14f5e2364c1259715d6306f646220d8c46f7eab5539995fc751d274d3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/4",
+              "explanation": "The record names arts. 2.3.24 and 2.3.26 as not covered, but not the duty to update the plan (art. 2.3.27), the default procedure (arts. 2.3.28-2.3.29) or the criminal penalty for not drawing up, completing, implementing or updating the plan (art. 2.6.7, inserted from 1 April 2024).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add: 'Also not covered: the company must update its transport plan in accordance with arts. 2.3.23 to 2.3.26 (art. 2.3.27, p-a84a16fd341ad869869cc193); arts. 2.3.28-2.3.29 govern default; art. 2.6.7 (p-0cf48d71f7ffe5ea8dba02dc, in force 1 April 2024) penalises failure to draw up, complete, implement or update the plan or to end an established default.'",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-268e4e7c606331d718fdd231",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1588274c9dfc7eaff091b962",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bab55cdd9b7b09caa372ba17",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a39805c3a99a35483090cead",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-74e31cb2e473c6167c8e9559",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f60d37d51281f983ec1ccac5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-67b274a79659e7259c2a3d43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d2876293bbfec0f391d8ee2a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a77c94a8b4c2384eca80ac42",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a84a16fd341ad869869cc193",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0cf48d71f7ffe5ea8dba02dc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Implementing decree on company transport plans (not archived)"
+          ],
+          "notes": "Arts. 2.3.1 and 2.3.21-2.3.29 and 2.6.7 read in Dutch; French arts. 2.3.22-2.3.23 compared.",
+          "attestation": {
+            "propositionSha256": "5b3bfcf14f5e2364c1259715d6306f646220d8c46f7eab5539995fc751d274d3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "applicabilityBasis": "Whether a construction company employs more than one hundred workers on one Brussels 'site', and whether a temporary construction site counts, is open; amendments after 28 March 2025 were not verified.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+          "inputSha256": "2059eda4d79737c25eb65cbc867da2ab18f36ac9597a60c095a543c7bdc71aa5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-936e0c5bb5e3dd7f9fde7d2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f6d788e72396472b37b7e3fc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f8eae5c28d960c8654cbb1c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e120ea10299a8aedf7039e1f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79149387101701d4544feb11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f1fa640e9528b2542b5f049e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb49f6570902d07fba1f17bf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Art. 9 and the linked flexi-job provisions read.",
+          "attestation": {
+            "propositionSha256": "2059eda4d79737c25eb65cbc867da2ab18f36ac9597a60c095a543c7bdc71aa5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Holiday pay basis for workers under the coordinated laws, including PC 124 manual workers, with the stated white-collar and flexi-job derogations.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9",
+          "inputSha256": "c2007d18d6c7e26a090859cbf5c0018daf56f96dc5f943494c418239dd2a2dde",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "The option of a different ceiling set by a binding collective agreement and the EUR 10.97 hotel minimum are bill wording that did not become the current rule. The record discloses this in its limitations only.",
+              "resolution": "OPEN",
+              "rootCause": "STALE_VERSION",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e7f5ea724aa03a6d17323d7a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0846ef8020a4e561844be32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23dac052335ede67c085d41b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8b7bcf3d62f8ae60c4ff1c70",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-451c348a1f7073d375a8f6b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5082c6731aa72a61a5334151",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-004840144c13de2c4bedc28a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1a20cdb9e0c92f55c534680d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Compared with the adopted Programme Act, the current art. 5 of the flexi-job Act and the Act of 28 June 2026.",
+          "attestation": {
+            "propositionSha256": "c2007d18d6c7e26a090859cbf5c0018daf56f96dc5f943494c418239dd2a2dde",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Bill text, not law; the flexi-job rules in force differ on the points the record lists as contradictions.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-60f82e7a-466e-4130-808b-d53e7b2c1840",
+          "inputSha256": "ab0111df3d9793e875c55d23db1137f44aae8bd9e992cd6542e2d797a221adfc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor is limited to a 'new employer' and a 'former employer'. Departure holiday pay under art. 46 is also paid on, for example, a career break or military service, after which the worker may return to the same employer; art. 41, 17° does not require a change of employer.",
+              "resolution": "OPEN",
+              "proposedCorrection": "The employer calculating the holiday pay of a white-collar worker who takes holiday days already covered by single departure holiday pay (art. 46), usually paid by a former employer.",
+              "rootCause": "OVERGENERALISED",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-43f4dc9d875626f8c4b75e87",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e9a709e494e9fef14afc885",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4001b1c613d01c71646293f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eba856fa8160e154d0de8ee3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7744cbff5037a04a46fdcf6a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ae015b05e67ae1587cd732cb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25bc857620e632a8490f3651",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e288770ea066c995a51ac26e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d9384db6978a1ffaa695e515",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-713efade2b2108166422b111",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4be42df2de7fbf5dae671720",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b91f1a86835650338c6caeba",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Arts. 41, 42 and 46 of the decree and arts. 177-178 of the Programme Act (I) 2006 read.",
+          "attestation": {
+            "propositionSha256": "ab0111df3d9793e875c55d23db1137f44aae8bd9e992cd6542e2d797a221adfc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "White-collar staff of construction companies who take days covered by departure holiday pay.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-68d0262e-0b4f-4687-9cd2-fa43f84d682f",
+          "inputSha256": "302856c9e6f4fc7db628fee9af7fd0b08397b51e34aee5334c65337b81e7a61f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-84e7a997708db3c0f5b5373e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c4ed2da57cb0153f1f146da6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6d2c84fc3e7501fffe8a074b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-304f2149250b39257009546a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-580f556e467b26436cc9acf9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ab7eb48116467c2e3840ec6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a794b47587c4b1359a0ba1e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-09950557de83032859c83924",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5dabd3bbccf46c2a792afb9f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c5490138f5b76d2b59951341",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49ad5a807ce57d98bbe5bb28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Notice, agreement text, royal decree of 3 September 2026 and art. 32 of the 1968 Act read.",
+          "attestation": {
+            "propositionSha256": "302856c9e6f4fc7db628fee9af7fd0b08397b51e34aee5334c65337b81e7a61f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "PC 124 employers and their workers; generally binding from 1 April 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-6eb5f9a0-f90a-4ebf-b1c4-44dc27a5d5e3",
+          "inputSha256": "57f529a49d5775ff565a0acd73974bdd6549d75157a80089ff7af9e57657daa4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-607c66e2f1ee24230d5f0e01",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73cc1a51b5debd01730d8e59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e159b3478147580a51c6efd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d5a44eb328160807ebc2bb94",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b25f2eb5860e2a40288fe31a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a245fe8636442d9884cf80fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b7d56900a2caa83712689200",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a4edefe6c0a4fb39cb28fc0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Arts. 39 and 39bis and the Fedris amounts compared.",
+          "attestation": {
+            "propositionSha256": "57f529a49d5775ff565a0acd73974bdd6549d75157a80089ff7af9e57657daa4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Private-sector accident-at-work compensation, including construction workers; concerns the insurer and Fedris, not a duty of the employer.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+          "inputSha256": "675c82c3108015f92ce752cc2192c69c8d100d18815be06711d38db27090bc29",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a7470766299776fe83ff3631",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-223ef70bab11ccc32e565a7d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d028f9ec1a4b05b54823d619",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d13538fb6b5353aab8733a47",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3833e3947f79f9c9e9719cb8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4fdb13e4eedfb931cc94e47",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cabee284364d6197ad7eb094",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-29180ce57df58fd2a13d715f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c54e833660d0eab8670a2941",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b654c649156885eaf5e92b74",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-36a9cc3e736c8903030147ce",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Notice, agreement, royal decree of 24 March 2024 and arts. 32-33 of the 1968 Act read.",
+          "attestation": {
+            "propositionSha256": "675c82c3108015f92ce752cc2192c69c8d100d18815be06711d38db27090bc29",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "PC 124 workers within the agreement's conditions; the agreement expires on 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+          "inputSha256": "701d38104568e2a2fd203544ac0338c2e9b07e3a085944b9b3580555da05d5cc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-223ef70bab11ccc32e565a7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d028f9ec1a4b05b54823d619",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10de4f8baeabfc96ab093ef3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a374b4baa71645bd9ce41de",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Matches the notice.",
+          "attestation": {
+            "propositionSha256": "701d38104568e2a2fd203544ac0338c2e9b07e3a085944b9b3580555da05d5cc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "PC 111 (bridge and metal-frame assembly), not PC 124; both agreements have expired.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-9b7519fb-0ca3-4803-9a2d-834b0406800b",
+          "inputSha256": "aa9669b0d350da039e0f6664ccba034cce9117a9d62290379eb643398d4502c8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-288761481dea5a42ace13bdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c2191cd7f824baff8e07e48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-523d48ea031aefb9daa79f4f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1a5e3ba4d8413c9ec7228e8e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Compared with arts. 26, 45 and 46 of the royal decree of 25 January 2001.",
+          "attestation": {
+            "propositionSha256": "aa9669b0d350da039e0f6664ccba034cce9117a9d62290379eb643398d4502c8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Explanatory memorandum: background, not a rule.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a6a40b74-29b6-44c2-9ec8-530090aa4c19",
+          "inputSha256": "23f21795c9b74b7a6d59b6ceb12c9fb94e69692e6383c720219f55f3e104b083",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d7775e56fefc91e4569c3343",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bec96b88cca92a836bde5ec1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bfc834ff94f5e3060579e364",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Notice and agreement text compared.",
+          "attestation": {
+            "propositionSha256": "23f21795c9b74b7a6d59b6ceb12c9fb94e69692e6383c720219f55f3e104b083",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "PC 124 employers, including temporary-work agencies, for the fourth quarter of 2026; general binding force not found.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a8c03d1f-31c9-4c12-8d35-af3754bce2cc",
+          "inputSha256": "8016ddea0ea23731398241df6fbfe27e3ab518dc55f8900f18dea6b711849c6f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f7d165ce44d538b48e9cf3da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d7775e56fefc91e4569c3343",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bec96b88cca92a836bde5ec1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bfc834ff94f5e3060579e364",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Notice and agreement text compared.",
+          "attestation": {
+            "propositionSha256": "8016ddea0ea23731398241df6fbfe27e3ab518dc55f8900f18dea6b711849c6f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "PC 124 employers and manual workers, without students and flexi-job workers; general binding force not found.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-abe0e395-7735-4f33-80c0-8308ea63866e",
+          "inputSha256": "2804288f3bbf6e4f15edeec02010907e286ea19bf293d83eeb2d3373eda83ed3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e7f62625578fea8ae7a1b4e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b563d7be23efc5f483a5a830",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e72a9447833bca47e7aa0279",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3b345445c098451124d5f48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1c7894082b53cdb63c9edbd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1667f3c115106c9eb61dc4d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Arts. 16 to 19 read. The archived consolidation runs to 18 October 2023.",
+          "attestation": {
+            "propositionSha256": "2804288f3bbf6e4f15edeec02010907e286ea19bf293d83eeb2d3373eda83ed3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manual workers under the holiday-fund system, including PC 124.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+          "inputSha256": "d37c93f8eafc82eb2e7d626532134eec8d68a13ef49d263a8498afb0bb8389ed",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7b6e36923be69ce5e564b658",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-952b56f6c6975de8ab80b15a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0feaf5ee280b23672ece7f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a737d603da2feb68ec895ec6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50979f4bb1bd747bfff41914",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6c74bc426594fc00257ceb62",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-85c2dba64e4410dc3f6f2e86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-140e9d47a03416ebbec2e0e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-07885e2068cc65c96076895c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45c3ee7d2b490adc58304418",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd58771d2eff8f8c5d5849a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47634b600e5998c07f35c260",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-759e811ed8ffedaf490a8bdf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Bill compared with the adopted articles.",
+          "attestation": {
+            "propositionSha256": "d37c93f8eafc82eb2e7d626532134eec8d68a13ef49d263a8498afb0bb8389ed",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Bill text; the adopted arts. 31sexies and 31octies of the Welfare Act govern.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+          "inputSha256": "f5a5d501ec8123986a063e16391fda2e31d6f4dce6e3548173afd6f523c0d315",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title says 'became white-collar in the service year'. Art. 49 concerns a white-collar worker who worked as a manual worker during the service year; the change of status may come later. The actor field is correct.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Royal decree 30 March 1967 art. 49: white-collar worker who worked as a manual worker during the holiday service year: employer pays simple holiday pay less a flat 90% of the gross daily wage of the holiday month (or an actual deduction per holiday day) and double holiday pay less the gross double holiday pay the holiday fund paid",
+              "rootCause": "OVERGENERALISED",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fd9a290e39acb66cf66f57fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56987bf24b6df849c53404e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-095f7ad0064a182bc2470f9f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c63f90f97839e0e02b7b7316",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfcf92a98e2e2a957f464807",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ccb139501b9d650fe25c7ac1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72b21b0eedad62f37b63d4b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3b345445c098451124d5f48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b1c7894082b53cdb63c9edbd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Royal decree of 9 December 2026 amending the art. 15 withholding (not archived; only a secondary web source seen)"
+          ],
+          "notes": "Art. 49 and the 2023 amending decree read. A secondary source (Partena, web) confirms the change of the art. 15 withholding from 2027; that decree itself was not read.",
+          "attestation": {
+            "propositionSha256": "f5a5d501ec8123986a063e16391fda2e31d6f4dce6e3548173afd6f523c0d315",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "White-collar staff of construction companies who worked as manual workers in the holiday service year.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c53a394b-c673-48db-abbd-352eef4d81d3",
+          "inputSha256": "3687895cc4826439890a9cf46b644db27815057f22d3f3a909eed5ced11b082c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-223ef70bab11ccc32e565a7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d028f9ec1a4b05b54823d619",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10de4f8baeabfc96ab093ef3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7016f27d2a72432fc33ec5b7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f1ae2f069529a56d436275b4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cccd41c7071e51b3dc6ffae4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-636bcc417893d212870a7c6e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-facccf0d5e534693f7175814",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7ef5e9eae94f2b1517792fd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cbf01bad75754215a5b5da84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f0e70de9983ded90a29997a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8e6fbefd4eaab90e1499abd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d44663b779870467cbc263ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dad394501340f0f18b9483f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bc4991cfb8ef381c0eb2008e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6fe461a171376d6f6283c0a6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Notice, both royal decrees and art. 32 of the 1968 Act read.",
+          "attestation": {
+            "propositionSha256": "3687895cc4826439890a9cf46b644db27815057f22d3f3a909eed5ced11b082c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "PC 124 employers and manual workers; both agreements generally binding from the stated dates.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f03b1fce-9a65-45ad-9750-6da2b02b4870",
+          "inputSha256": "7476982605a2b3c068914ab95086bc29973f9f018022baeb45988befcb7b3565",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The choices under arts. 4 and 5 for 2027 had to be made in December 2026 (1 and 15 December), so 'open to a different choice' is no longer current for 2027. Without a timely choice under art. 4 the regional regime applies.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add after 'under art. 4': 'these choices for 2027 had to be made by 1 December 2026 (art. 4, and art. 5 by agreement with the union delegation) or before 15 December 2026 (art. 5, decision by the employer)'.",
+              "rootCause": "STALE_NOTE",
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f7d165ce44d538b48e9cf3da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d7775e56fefc91e4569c3343",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bec96b88cca92a836bde5ec1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-050ea9750804db43f089030d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-765ef5c26c137eee7503429b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-16b28aaf460b2aeeee17c393",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ef14e3b6199bdd0c02ca804d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e72824f537129fe39b9fc29e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78edadedb095c624f30e634f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25252bcb01422057352db9cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3b396287e57d17a4bd18b3c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Notice, agreement 200903 with erratum read.",
+          "attestation": {
+            "propositionSha256": "7476982605a2b3c068914ab95086bc29973f9f018022baeb45988befcb7b3565",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "PC 124 employers, manual workers and temporary agency workers; general binding force of 200903 not found.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+          "inputSha256": "1e137284f1327ff94e6f9824ea39ac0d36079617dd521900981b83fc9e061330",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The cap on the deduction (fifth paragraph) and the double holiday pay rule (third paragraph) are only named as 'not summarised'. The cap limits the 90% deduction that the record states. The record does not deny either rule and points to both, so it is incomplete but not wrong.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add condition: 'The deductions may not exceed the holiday pay that the current employer would owe for the work done for other employers during the holiday service year if that work had been done in its service (fifth paragraph).' Quote: 'Deze uitgevoerde aftrekken mogen evenwel niet meer bedragen dan het vakantiegeld dat door de werkgever, die de bediende of de leerling-bediende te werk stelt op het ogenblik van de vakantie, verschuldigd zijn'. Add to the action: 'When the main holiday is taken the employer also pays double holiday pay calculated under arts. 38 or 39, after deducting the double holiday pay already paid under art. 46, § 1, for the holiday service year (third paragraph).' Quote: 'De werkgever betaalt overeenkomstig de artikelen 38 of 39 berekende eveneens een dubbel vakantiegeld uit bij het nemen van de hoofdvakantie'. Then remove the last sentence of limitation 4.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e2"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4eb1c4824bccd0468c942afe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd9a290e39acb66cf66f57fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56987bf24b6df849c53404e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c63f90f97839e0e02b7b7316",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfcf92a98e2e2a957f464807",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ccb139501b9d650fe25c7ac1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Whole art. 48 and arts. 2 and 4 of the 2023 amending decree read.",
+          "attestation": {
+            "propositionSha256": "1e137284f1327ff94e6f9824ea39ac0d36079617dd521900981b83fc9e061330",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "White-collar staff of construction companies who changed employer. In art. 48 as replaced from holiday year 2024. Later amendments of the decree after the archived consolidation (18 October 2023) were not checked for this article.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 14.9,
+          "detail": "run by the remote factory executor at e4f69b63a14bf006486ea00c1441caf0509f4e4f"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 7.6,
+          "detail": "run by the remote factory executor at e4f69b63a14bf006486ea00c1441caf0509f4e4f"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "accidents-at-work-act-1971",
+          "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd"
+        },
+        {
+          "sourceId": "annual-holidays-laws-1971",
+          "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+        },
+        {
+          "sourceId": "annual-holidays-royal-decree-1967",
+          "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+        },
+        {
+          "sourceId": "brussels-air-climate-energy-code-2013",
+          "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+        },
+        {
+          "sourceId": "brussels-air-climate-energy-code-2013-fr",
+          "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+        },
+        {
+          "sourceId": "cao-deposit-notice-2023-12-15",
+          "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+        },
+        {
+          "sourceId": "cao-deposit-notice-2026-04-23",
+          "sourceSha256": "40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990"
+        },
+        {
+          "sourceId": "cao-deposit-notice-2026-08-17",
+          "sourceSha256": "da639d09f1c9a10abb976cea87e5c225528da42c875719f4730be466d6220327"
+        },
+        {
+          "sourceId": "chamber-55-3697-016",
+          "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042"
+        },
+        {
+          "sourceId": "chamber-doc-53-3053-001",
+          "sourceSha256": "d3e12bf0341223e30710c4262b63bce20a8db03a716bf1ff5e23d00a18fe2718"
+        },
+        {
+          "sourceId": "chamber-dossier-56k1243-income-tax-reform-2026",
+          "sourceSha256": "53862a69e4ba9b42cbc67d9ae36639d7ea19856ace837bdf8a8dfa1b8656d9f9"
+        },
+        {
+          "sourceId": "collective-agreements-act-1968",
+          "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+        },
+        {
+          "sourceId": "fedris-terminology-accidents-at-work",
+          "sourceSha256": "84c94f58ac4570e7cc96ff70d5dbde30064e082e5f3264f0170a6fab178d8357"
+        },
+        {
+          "sourceId": "fisconet-automatic-indexation-aj-2026",
+          "sourceSha256": "ce1df74c59ac79059b40b56b6e9bc13e107e761435771ea44723519a5763becf"
+        },
+        {
+          "sourceId": "fisconet-automatic-indexation-aj-2027",
+          "sourceSha256": "24e4199cbe985aa4874a119d7d3dac53bd0109406209af3530399baafbd92fb5"
+        },
+        {
+          "sourceId": "flexi-job-act-2015-11-16",
+          "sourceSha256": "d8f45c9008f0d9de5d3d916ed3467c5236636e0a961f7e56be6f2f7de305a9d5"
+        },
+        {
+          "sourceId": "holiday-royal-decree-2023-09-28",
+          "sourceSha256": "512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf"
+        },
+        {
+          "sourceId": "income-tax-code-art-178-income-2026",
+          "sourceSha256": "36211c9081d72f144ded6ddfa5bf03305d30f734112c222de1227134e8336442"
+        },
+        {
+          "sourceId": "income-tax-code-art-289ter-1-income-2027",
+          "sourceSha256": "e22d27bf98412d5b35901177dfdf0d7e0758e27d473cd87fa6e1f1f998c8f1e6"
+        },
+        {
+          "sourceId": "pc124-basic-safety-cao-binding-2024-02-21",
+          "sourceSha256": "4b98f16bc9b29fff35f41aa9c0fddf462283aa3ddf965204153a8263130682b5"
+        },
+        {
+          "sourceId": "pc124-cao-2023-09-14-promotion-allowance-binding-royal-decree-2024-03-26",
+          "sourceSha256": "c7a015fb78e76bb0bedd0166771450e0ed6adf4b938be0336e624e36b46ab20b"
+        },
+        {
+          "sourceId": "pc124-cao-2023-10-12-adapted-availability-exemption-binding-royal-decree-2024-03-24",
+          "sourceSha256": "03df1b188155242f365aad09ec314a38bf576c5eb7d9ef94f003eb5156f2225b"
+        },
+        {
+          "sourceId": "pc124-cao-2026-07-02-rest-days",
+          "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077"
+        },
+        {
+          "sourceId": "pc124-safety-cao-binding-2026-09-03",
+          "sourceSha256": "087771c8ff6ee0ccce0c88aaccbb480ce2f203dcd69e126d32dfd10ff5771b31"
+        },
+        {
+          "sourceId": "personal-income-tax-reform-act-2026-07-15",
+          "sourceSha256": "90f5feb3ca4bb7f8ff9b7523924c8fae130e60065be9b74af63d3a01b8d3b630"
+        },
+        {
+          "sourceId": "programme-act-2006-12-27",
+          "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+        },
+        {
+          "sourceId": "programme-act-2023-12-22",
+          "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6"
+        },
+        {
+          "sourceId": "royal-decree-2001-01-25",
+          "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93"
+        },
+        {
+          "sourceId": "welfare-act-1996",
+          "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+        },
+        {
+          "sourceId": "withholding-rules-royal-decree-2026-07-24",
+          "sourceSha256": "adaeae73bf1f37cf9daa7272574f27eddbd3262b9112d119116045b719545446"
+        }
+      ]
+    }
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "createdAt": "2026-12-24T09:29:38Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
