@@ -24,6 +24,7 @@ describe('reading a payroll mapping', () => {
         formatName: 'Example payroll CSV',
         codes: {
           worked: 'X-100',
+          'weather-stop': null,
           holiday: 'X-200',
           'compensatory-rest': null,
           'unpaid-leave': null,
@@ -47,6 +48,7 @@ describe('reading a payroll mapping', () => {
       'public-holiday',
       'rest-day',
       'construction-catch-up-rest',
+      'weather-stop',
     ]);
   });
 

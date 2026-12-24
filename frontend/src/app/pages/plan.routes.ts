@@ -9,6 +9,12 @@ export const PLAN_ROUTES: Routes = [
     path: 'catch-up-rest',
     loadComponent: () => import('./catch-up-rest').then((m) => m.CatchUpRestPage),
   },
+  // Weekend and public-holiday work and its letter to the social inspector (BC22, ADR 0044
+  // amendment of 23 December 2026).
+  {
+    path: 'weekend-work',
+    loadComponent: () => import('./weekend-work').then((m) => m.WeekendWorkPage),
+  },
   // Notice days, limits and the monthly message for economic unemployment in PC 124 (BC42 Part A,
   // ADR 0064): worked out in the browser, nothing stored.
   {

@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9459df68911aaddcc3218da3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:30Z",
+  "completedAt": "2026-12-23T18:56:41Z",
+  "assigned": [
+    "lk-8d1905c8-ea5a-4e4a-84d3-33793b6eac6d",
+    "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+    "lk-8f85051e-b249-49f1-9076-95981c65d304",
+    "lk-910f502f-5d67-4930-a03c-85dcdc6a481b",
+    "lk-93589747-222b-4e1c-96c3-a6e0718c930f",
+    "lk-93946c7d-d159-46d1-a9a9-631850f6efca",
+    "lk-95220654-65ed-435f-b1b4-10bc24898c5b",
+    "lk-95df0a2e-0e40-435f-a276-1c1d9bb3726c",
+    "lk-9687da64-ae9e-4823-94de-00db19164500",
+    "lk-97bc7dee-4d50-4bd9-81f8-39f27c349c21"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8d1905c8-ea5a-4e4a-84d3-33793b6eac6d",
+      "inputSha256": "7b4ed26f513a423dbee0585ecbe1bb5e1f5b8e55eed0e53dd37a3cd197a28a20",
+      "outputSha256": "0885a92b221a81b4092b803cb553905a9a23ca51ccba36f6f7e37845c3d9969c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f1] The record duty is limited to the alternative thresholds and permit proviso of art. 4.4.7.2.3; its standalone title reads as a general maintenance-record requirement. The types of installation stated in the title are in art. 4.4.7.1.1 §2, which was read as context but is not cited as evidence.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Put the conditional classified-installation scope in the title, cite §2 directly and link the existing threshold proposition if it is a canonical dependency. Do not invent a retention term.",
+          "resolutionNote": "The title now states that art. 4.4.7.2.3 applies the duty only, unless the permit provides otherwise, to installations with more than 5,000 m² storage ground area or more than 70,000 tonnes transshipment a year; art. 4.4.7.1.1, § 2 is quoted as e3 and used in the action and a condition; a DEPENDS_ON edge to the threshold record lk-5123126d is added with e2. No retention term was invented: neither article sets one.",
+          "resolutionEvidence": ["p-43a2c3799b69fe5f7930a825", "p-63fd265cf3468851b75d0c71"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says force on 9 December 2026 was not verified; the archived Codex consolidation of 13 December 2026 shows art. 4.4.7.2.4 (from 1 October 2019), art. 4.4.7.2.3 (from 23 February 2017) and art. 4.4.7.1.1 (from 19 April 2013) with an open end and no future version.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the currency limitation to cite the 13 December 2026 consolidation; keep the Gazette caveat.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The force limitation now cites the archived Codex copy of the versions in force on 13 December 2026 (arts. 4.4.7.2.4 from 1 October 2019, 4.4.7.2.3 from 23 February 2017, 4.4.7.1.1 from 19 April 2013, open end); the Gazette caveat is kept.",
+          "resolutionEvidence": ["p-2a81824dcea2fa57d8d5fe02", "p-43a2c3799b69fe5f7930a825"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a81824dcea2fa57d8d5fe02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a2c3799b69fe5f7930a825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63fd265cf3468851b75d0c71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II arts. 4.4.7.1.1, 4.4.7.2.3 and 4.4.7.2.4"
+      ],
+      "notes": "Conditional scope of art. 4.4.7.2.3 and permit proviso now in the title; art. 4.4.7.1.1, § 2 quoted; DEPENDS_ON lk-5123126d; force re-checked on the 13 December 2026 Codex copy."
+    },
+    {
+      "propositionId": "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+      "inputSha256": "910ebc00893c39f899b0cbc4d8b432e01e82342556ac43f9e8d501c42086a45b",
+      "outputSha256": "e67d2aeddff22221341d452c6066b4aeb09d6e64ce189b3a952f37600493d552",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record bundles two articles and at least six separate duties with different triggers: room construction to collect spills with a no-connection rule and a gutters-and-pits rule for category 1-2 flammable liquids (art. 5.17.4.3.10 § 1), pumping over a leaking container and immobilising spills (§ 2, first and second sentences), keeping intervention materials (§ 2, third sentence), emptying collection systems and removing the waste (§ 3), and regular removal of rainwater from the bund after checking it for product (art. 5.17.4.3.11). These cannot be evaluated or cited as one rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into atomic records: (a) art. 5.17.4.3.10 § 1 collection construction (with the category 1-2 gutter/pit rule and the no-connection condition); (b) § 2 leaking containers and spills without delay; (c) § 2 intervention materials kept present; (d) § 3 emptying collection systems at least after each incident; (e) art. 5.17.4.3.11 rainwater removal after checking for product.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into lk-d5dd9c55, lk-0ba49559, lk-b8a611e8, lk-9feb0418, lk-30789505: § 1 collection construction with the category 1-2 gutter and pit rule and the no-connection rule (whose reference 'de vermelde opvanginrichting' is stated as tied to the category 1-2 sentence), § 2 leaking containers and spills, § 2 intervention means, § 3 emptying collection systems, and art. 5.17.4.3.11 rainwater after checking for product.",
+          "resolutionEvidence": [
+            "p-3b4ff4bb309230fb60244dbf",
+            "p-ec755265b95d8210434dc9a2",
+            "p-ffe9be45f2f62c8b7147f165",
+            "p-a334472ec31e9aea66d0eefe"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins five separately amendable duties from two articles: art. 5.17.4.3.10 § 1 (construction of handling rooms so spills are collected, the category 1-2 gutter/pit rule and the no-connection rule), § 2 (immediate transfer of a leaking container, immobilising spills, keeping intervention means ready), § 3 (emptying collection systems regularly and after each incident, waste removal) and art. 5.17.4.3.11 (removing rainwater from the bund after checking for product). They have different triggers and timing; the wording of each is correctly quoted.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record per paragraph/article: 5.17.4.3.10 § 1 (collection construction with the no-connection rule), § 2 (leak and spill response and intervention means, or two records), § 3 (emptying collection systems) and 5.17.4.3.11 (rainwater in bunds).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per paragraph or article, with § 2 in two records (leak and spill response; intervention means): lk-d5dd9c55, lk-0ba49559, lk-b8a611e8, lk-9feb0418, lk-30789505.",
+          "resolutionEvidence": [
+            "p-3b4ff4bb309230fb60244dbf",
+            "p-ec755265b95d8210434dc9a2",
+            "p-ffe9be45f2f62c8b7147f165",
+            "p-a334472ec31e9aea66d0eefe"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f2] The actor should name the scope article 5.17.4.1.1 (rubric 17, dangerous solids and liquids) and the exclusion in art. 5.17.4.1.2 § 2 of short-term storage linked to transport; for fuels only pictogram GHS02 counts (art. 5.17.4.1.2 § 1).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the scope article and the transport-storage exclusion to the successors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor quotes the scope article 5.17.4.1.1 (rubric 17, dangerous solids or liquids), the GHS02-only rule for liquid fuels of art. 5.17.4.1.2, § 1, and states the transport-storage exclusion of § 2 as an exception, with a pointer to lk-0790c314 for its second subparagraph.",
+          "resolutionEvidence": [
+            "p-bed215324516fc36b4f4ceb3",
+            "p-256c0827eccaf30608e03f3f",
+            "p-87ff9921f54b4ffc71c6d2eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4ff4bb309230fb60244dbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec755265b95d8210434dc9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffe9be45f2f62c8b7147f165",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a334472ec31e9aea66d0eefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREMA rules on removal of the waste stream"],
+      "notes": "Split into five records: art. 5.17.4.3.10 § 1, § 2 (two records), § 3 and art. 5.17.4.3.11; scope art. 5.17.4.1.1 and transport exclusion art. 5.17.4.1.2 § 2 added to each.",
+      "successorIds": [
+        "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+        "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+        "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+        "lk-9feb0418-2635-4896-965a-944630c62943",
+        "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af"
+      ]
+    },
+    {
+      "propositionId": "lk-8f85051e-b249-49f1-9076-95981c65d304",
+      "inputSha256": "05c63fa36a958d91ac3b144312e44490df8bf44310ed56f79c36c70abab1a51c",
+      "outputSha256": "a3325b20b95a61fb59054234407e7d779e3f8c88c2ee04d5a291369eeee501bd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins rules with different actors and triggers from art. 5.2.4.1.3: the requirement of a basic characterisation for each waste type with its content list (1° and 2°), the producer's or waste manager's responsibility for the correctness of the information (1°, fourth subparagraph), the landfill operator's 10-year retention (1°, fifth subparagraph), the per-batch characterisation for irregular waste (3° b) and the cases where no tests are needed (4°). A single record with two actors (producer and landfill operator) cannot be applied as one rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into: (a) basic characterisation required for each waste type before acceptance, with the essential elements of 2° and the per-batch rule of 3° b and the no-test cases of 4° as conditions/exceptions; (b) the producer or person responsible for management is responsible for the correctness of the characterisation information; (c) the landfill operator keeps the information for 10 years.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-fb8be1db, lk-cfd6b099, lk-09652428: (a) basic characterisation required for each waste type with the essential requirements of 2°, the per-batch rule of 3° b) and the no-test cases of 4°; (b) the producer or manager responsible for correct information; (c) the operator keeps the information for 10 years.",
+          "resolutionEvidence": [
+            "p-1cd6af8dc25f36d5b355607b",
+            "p-dac1acae218525d6006261cf",
+            "p-368492b1da41bc471281ff82"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The text makes the producer responsible for the correctness of the information; it does not say that the producer 'provides' the characterisation (3° a 2) assigns supplying information to the operator of the producing installation for regular waste).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Use the wording 'is responsible for the correctness of the characterisation information'.",
+          "resolutionNote": "The producer record now says the producer or manager 'is responsible for the correctness of the information on the characterisation', and states that the text does not say who carries out the characterisation; the 3° a) 2) supply duty of the producing installation's operator is noted as a separate rule.",
+          "resolutionEvidence": ["p-1cd6af8dc25f36d5b355607b", "p-dac1acae218525d6006261cf"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins duties of two different actors in art. 5.2.4.1.3: the requirement of a basic characterisation for each waste type, with the producer or waste manager responsible for the correctness of its information (1°, fourth paragraph), and the landfill operator's duty to keep the information for 10 years (1°, fifth paragraph); it also folds in the separate per-batch rule for irregular waste (3° b) and the test exemptions (4°). A user cannot tell which conditions and exceptions bind which actor.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split at least into (a) basic characterisation required for each waste type, producer/manager responsible for correct information, with the 2° content requirements, the 3° b per-batch rule and the 4° test exemptions; and (b) the landfill operator keeps the characterisation information for 10 years.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-fb8be1db, lk-cfd6b099, lk-09652428; the 2° content, the 3° b) per-batch rule and the 4° test exemptions sit with the characterisation requirement, the 10-year retention with the operator (read as the landfill operator, which the sentence does not state expressly).",
+          "resolutionEvidence": [
+            "p-1cd6af8dc25f36d5b355607b",
+            "p-dac1acae218525d6006261cf",
+            "p-368492b1da41bc471281ff82",
+            "p-f6f1d0c5c643b217b9c92173"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] 'Provides a correct basic characterisation' overstates the text: art. 5.2.4.1.3 makes the producer or waste manager responsible for the correctness of the characterisation information and says characterisation is required, without naming who performs it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Phrase the producer's duty as responsibility for the correctness of the characterisation information.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Phrased as responsibility for the correctness of the characterisation information; the characterisation record says the text names no performer.",
+          "resolutionEvidence": ["p-1cd6af8dc25f36d5b355607b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cd6af8dc25f36d5b355607b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac1acae218525d6006261cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-368492b1da41bc471281ff82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6f1d0c5c643b217b9c92173",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e5888e29ca51610acedaab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43011e3edc0d34a1b7bfdd05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II point B of subsection 5.2.4.1 (acceptance criteria and the list of waste needing no tests) and art. 5.2.4.1.2"
+      ],
+      "notes": "Split into three records by actor: characterisation required with its content, per-batch and no-test rules; producer or manager responsible for correct information; operator keeps the information 10 years.",
+      "successorIds": [
+        "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4",
+        "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+        "lk-09652428-f5c6-47e2-b57a-d4736ac6834a"
+      ]
+    },
+    {
+      "propositionId": "lk-910f502f-5d67-4930-a03c-85dcdc6a481b",
+      "inputSha256": "75f2552dae987a4f77f6289d5a1f2bff1c903bd249df87ca30fe039f8b2f90f5",
+      "outputSha256": "0b15b588a7240da3e17fa69337f1675cfe7fc5c5d3142df29474a005055b3609",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "[Opus claude-w25-rev-a f1] The condition presents the water-catchment rule reserved by art. 6.5.2.1 as the type II and III ban with the hydrocarbon-storage exception (activities decree arts. 3, 2°, and 4, 3°), but omits art. 2 of the same decree: in water-catchment areas and protection zones type I only acts needed for drinking-water production, for groundwater protection, or non-polluting acts with a favourable opinion of the drinking-water company are allowed. The hydrocarbon exception therefore does not reach type I zones, and the condition as written can be read as allowing a compliant tank in every zone.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the reservation completely: type I and water-catchment areas allow only the acts of art. 2 of the decree of 27 March 1985; in type II and III zones storage of list I substances (mineral oils and hydrocarbons) is banned except where the tank meets VLAREM II title II. Or reduce the condition to a pointer to lk-95a32afc.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified the archived 1985 activities decree: in water-catchment areas and protection zones type I only acts necessary for drinking-water production, acts protecting groundwater, or non-polluting acts with the drinking-water company's favourable opinion are allowed; the hydrocarbon exception is worded only in the type II and type III provisions. The condition now states both and that a type I zone is not settled here, with a pointer to lk-95a32afc.",
+          "resolutionEvidence": [
+            "p-dc8f97b9824d5261ebc0ba88",
+            "p-cffc124eaa6637b16eef6c5a",
+            "p-91403191b54437be8b997a28"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The annex 5.17.2 rule that all openings and connections sit above the maximum fuel level is a separate construction obligation (art. 6.5.1.1, second subparagraph, with annex 5.17.2), not a condition of the permitted-tank-types rule; the classification thresholds of rubrics 6.4 and 17.3.2.1.1 are context.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move conditions 2 and 3 to limitations or relationships (for example to lk-e04c5bbd for annex 5.17.2).",
+          "resolutionNote": "The openings-and-connections rule and the annex 5.17.2 construction rule are no longer conditions; a limitation names them as separate rules (art. 6.5.1.4, annex 5.17.2, art. 6.5.1.1, second subparagraph, see lk-e04c5bbd). The classification thresholds are applicability context.",
+          "resolutionEvidence": [
+            "p-8de5ce5db15598241ea54e7e",
+            "p-da22ed0b9544e428d3702f4d",
+            "p-0f774482b41e248fe316019b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f3] Chapter 6.5 names no addressee; 'the installer placing the tank' is an interpretation.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say the text names no addressee and that the duty falls in practice on the owner or user and the installer.",
+          "resolutionNote": "Actor now says art. 6.5.2.1 names no addressee and that the owner or user of the installation stores the fuel; installers are not named.",
+          "resolutionEvidence": ["p-2b6f00368beb26670be05275"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f1] Condition 3 states a separate construction duty (all openings and connections above the maximum fuel level, except above-ground tanks for heaters without suction) as if it were a condition of the art. 6.5.2.1 permitted-tank-type rule. In chapter 6.5 this duty is a separate article, art. 6.5.1.4 (version from 1 March 2009, current), which the record does not cite; the annex 5.17.2 passage repeats it. Conditions 4 and 5 likewise restate the classification list and the 1985 water-catchment bans, which are applicability context, not conditions of this rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove condition 3 (or move it to limitations with a reference to art. 6.5.1.4 or a separate record); move conditions 4 and 5 to limitations as applicability context; keep the chapter scope (art. 6.5.1.1) and the pressure-test and expert-acceptance conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 6.5.1.4 (version from 1 March 2009, also in the 13 December 2026 Codex copy): 'Alle openingen en aansluitingen aan de houder dienen geplaatst boven het maximumpeil van de opgeslagen brandstof ...'. The former condition 3 was removed and is described in a limitation as a separate rule; the classification list moved to an applicability block and a limitation; the 1985 water-catchment rule stays as the reservation the article itself makes ('Onverminderd de bepalingen van het besluit ... van 27 maart 1985'), now complete. Chapter scope, pressure-test and expert-acceptance conditions are kept.",
+          "resolutionEvidence": [
+            "p-8de5ce5db15598241ea54e7e",
+            "p-2b6f00368beb26670be05275",
+            "p-c91c23bcbc4e1b8c95d727cb",
+            "p-eebc543041c06a7aaa448dce"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 6.5.2.1 is a permission rule addressed to whoever stores fuel; it does not name the installer. The installer is relevant to construction and placement (art. 6.5.1.1 second paragraph, section 6.5.4), not to this rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the owner or user of the private storage installation as actor; mention installers only in limitations.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor rephrased: the article is a permission rule naming no addressee; the owner or user stores the fuel; installers are relevant to construction and placement only.",
+          "resolutionEvidence": ["p-2b6f00368beb26670be05275", "p-0f774482b41e248fe316019b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b6f00368beb26670be05275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cffc124eaa6637b16eef6c5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d00e896e3ab464ce1ecc982d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91403191b54437be8b997a28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc8f97b9824d5261ebc0ba88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Delineation decisions and maps of water-catchment areas and protection zones"
+      ],
+      "notes": "Water-catchment reservation completed with the type I rule; separate construction rules (art. 6.5.1.4, annex 5.17.2, art. 6.5.1.1 second subparagraph) moved out of the conditions; classification thresholds moved to applicability context; actor names no installer."
+    },
+    {
+      "propositionId": "lk-93589747-222b-4e1c-96c3-a6e0718c930f",
+      "inputSha256": "a45151d19d35cb767fa34e6ec7e4e7a925dbe4b88ccdcb309a0b0fe364379664",
+      "outputSha256": "78354520623461baa786c9dac1a7b8799eee97a8a742d05149497774e92d999c",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f1] Related timing rules are not mentioned: after an orange label a new inspection is due before the end of the six-month period (art. 5.6.1.3.16, second paragraph); and for existing tanks and tanks newly classified on 1 June 2015 the first general inspection had transitional dates (art. 5.6.1.3.17 § 3, art. 5.6.1.3.18 § 1), all past. They do not change the intervals of art. 5.6.1.3.14.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation pointing to arts. 5.6.1.3.16-5.6.1.3.18.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation added on the orange-label six-month period with a new inspection before it ends (art. 5.6.1.3.16, second subparagraph) and the past first-inspection dates of art. 5.6.1.3.17, § 3 and art. 5.6.1.3.18, § 1.",
+          "resolutionEvidence": [
+            "p-599b3be0ed38b2c2bf51e60c",
+            "p-14bb781225c6837ce1709d66",
+            "p-0ff62a3fd331e5eebcc43b26"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The 13 December 2026 Codex consolidation shows art. 5.6.1.3.14 (from 1 January 2025) with an open end and no future version.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the currency limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The force limitation cites the 13 December 2026 Codex copy, which shows art. 5.6.1.3.14 from 1 January 2025 with an open end.",
+          "resolutionEvidence": ["p-5727c4816cc103089e9f2a2c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5727c4816cc103089e9f2a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1820457c7641312c85cab86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-085f82ec373050ef6fec98f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8087dcd65b95b70472648a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Limitations only: force re-checked on the 13 December 2026 Codex copy and pointer to arts. 5.6.1.3.16 to 5.6.1.3.18; claims unchanged."
+    },
+    {
+      "propositionId": "lk-93946c7d-d159-46d1-a9a9-631850f6efca",
+      "inputSha256": "892301bd70d971c1988f00bce4318bea5cdf255a783c10908ea52644c520cfd6",
+      "outputSha256": "a0aec80ff4d112959bd260b1a6e9af2f02f67b3bca07a9424b69ba5281552df3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record merges two articles in different sections with different scopes and thresholds (art. 5.6.1.2.4 §§ 3-4, rubric 6.4 flammable liquids, metal tanks from 10,000 l; art. 5.17.4.2.4 § 3, rubric 17 dangerous liquids, from 5,000 l or 10,000 l for group 2). The cathodic-protection consequences for dangerous liquids come from art. 5.17.4.2.4 § 4, which the record applies without citing it (e6 and e7 quote only art. 5.6.1.2.4 § 4).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record per article (rubric 6.4 and rubric 17), each with its own § 3 study and § 4 cathodic-protection rule quoted from its own article.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-17f651a4, lk-09a08bb2; the rubric 17 record quotes art. 5.17.4.2.4, § 4 (p-3b54b1d97a35ba5f336799e0) for its cathodic-protection consequences instead of art. 5.6.1.2.4, § 4.",
+          "resolutionEvidence": [
+            "p-c8eb7cb63a5b359c049016fc",
+            "p-8502942c46fd4781339d9502",
+            "p-423e269bbe29bc276653c710",
+            "p-3b54b1d97a35ba5f336799e0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separately amendable articles in different sections with different scopes and thresholds: art. 5.6.1.2.4 §§ 3-4 (rubric 6.4 flammable liquids, metal tanks from 10,000 l) and art. 5.17.4.2.4 § 3 (rubric 17 dangerous liquids, from 5,000 l or 10,000 l for group 2). It also applies the cathodic-protection rules of § 4 to both regimes while quoting only art. 5.6.1.2.4 § 4; art. 5.17.4.2.4 § 4 is cited only as context. The corpus keeps these parallel articles in separate records (e.g. lk-f0bab40c and lk-57c2dea0 for § 5).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record for art. 5.6.1.2.4 §§ 3-4 and one for art. 5.17.4.2.4 §§ 3-4, each quoting its own § 4.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per article (lk-17f651a4, lk-09a08bb2), each with its own § 3 thresholds and its own § 4 quoted, and each with its section's scope article.",
+          "resolutionEvidence": [
+            "p-c8eb7cb63a5b359c049016fc",
+            "p-8502942c46fd4781339d9502",
+            "p-423e269bbe29bc276653c710",
+            "p-3b54b1d97a35ba5f336799e0",
+            "p-3635f90ffdd36990cb507b64",
+            "p-bed215324516fc36b4f4ceb3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREM II annex 5.17.5 (corrosivity methods)"],
+      "notes": "Split per article: art. 5.6.1.2.4 §§ 3-4 (rubric 6.4) and art. 5.17.4.2.4 §§ 3-4 (rubric 17), each quoting its own § 4.",
+      "successorIds": [
+        "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+        "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc"
+      ]
+    },
+    {
+      "propositionId": "lk-95220654-65ed-435f-b1b4-10bc24898c5b",
+      "inputSha256": "9a5b7ea5c6928fc71bb4d715dd5280ce7821dedf93a9468386034cb0fbe45741",
+      "outputSha256": "64239104dacf29630f7e94ff605a40d324a7661c4004fc64dc97bae0b806683a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states four distinct rules from two articles with different scopes (art. 5.17.3.1.1, rubric 17.1.2 gas stores; art. 5.16.1.1, all rubric 16 installations): the filling restriction for liquefied gases of groups 1-3 (§ 2), the ban on storing gases outside the designated store (§ 3, 1°), the precautions against contact between incompatible gases (§ 3, 2°) and the four-group classification by pictogram (§ 4, a definition).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into: (a) filling restriction (art. 5.17.3.1.1 § 2; parallel art. 5.16.1.1 § 2 separately); (b) gases stored only in the designated store (§ 3, 1°); (c) precautions against dangerous contact (§ 3, 2°); (d) a definition record for the gas groups (§ 4); and separate records for the art. 5.16.1.1 rubric 16 rules.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into lk-14d90f9c, lk-f3f2224c, lk-31105b5f, lk-d71fec97, lk-ff296563, lk-9a1f8d1e, lk-c4b6dacc, lk-5cb29e42: per article the § 2 filling restriction, § 3, 1° designated store, § 3, 2° contact precautions and the § 4 gas groups as a definition record; the parallel rubric 16 rules of art. 5.16.1.1 have their own records.",
+          "resolutionEvidence": [
+            "p-24498dd82d79576fcd226467",
+            "p-573066ce750d2ea496e6145b",
+            "p-8a613ed7a2e04360c2a3b4c6",
+            "p-0ac84703a9f7f2fadcf00d22",
+            "p-e8b54299f3a1384df8e298e0",
+            "p-3a4f36a89da3dc27650bd2b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two articles of different chapters (art. 5.17.3.1.1 for rubric 17.1.2 gas stores and art. 5.16.1.1 for rubric 16 gas installations) and, within them, three distinct provisions: the § 2 prohibition on filling other than listed containers with liquefied gases of groups 1-3 from a portable container or tanker, the § 3 storage rules (designated store, separation of reactive gases) and the § 4 group definitions. The filling prohibition is a separate rule with its own addressees and is wrongly filed as a condition of the storage duty.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split: (a) art. 5.17.3.1.1 § 3 storage rules for rubric 17.1.2; (b) art. 5.17.3.1.1 § 2 filling restriction; (c) the parallel art. 5.16.1.1 §§ 2-3 for rubric 16 in their own records; keep § 4 groups as a definition or limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-14d90f9c, lk-f3f2224c, lk-31105b5f, lk-d71fec97, lk-ff296563, lk-9a1f8d1e, lk-c4b6dacc, lk-5cb29e42; the filling prohibition is its own record per article and no longer a condition of the storage duty; the § 4 groups are definition records.",
+          "resolutionEvidence": [
+            "p-24498dd82d79576fcd226467",
+            "p-573066ce750d2ea496e6145b",
+            "p-0ac84703a9f7f2fadcf00d22",
+            "p-e8b54299f3a1384df8e298e0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b54299f3a1384df8e298e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4f36a89da3dc27650bd2b3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into eight records: arts. 5.17.3.1.1 and 5.16.1.1, each into § 2 filling restriction, § 3, 1° designated store, § 3, 2° contact precautions and § 4 gas-group definition.",
+      "successorIds": [
+        "lk-14d90f9c-9ca3-4b6c-b81a-0a012871f629",
+        "lk-f3f2224c-8f44-43e0-95c0-668922f60975",
+        "lk-31105b5f-97f2-48f5-9989-508c98358603",
+        "lk-d71fec97-9eef-4a31-9333-ad3ec7217bed",
+        "lk-ff296563-b15a-468c-93a0-5ddc0f158072",
+        "lk-9a1f8d1e-6507-4be7-8660-15b6f56ec75b",
+        "lk-c4b6dacc-6651-4e26-862d-7fed9a767213",
+        "lk-5cb29e42-124c-4ef4-899c-b6c470d6435c"
+      ]
+    },
+    {
+      "propositionId": "lk-95df0a2e-0e40-435f-a276-1c1d9bb3726c",
+      "inputSha256": "891c6d6b0988ce23cbd4ddfb82c90a7e871c8aa27383bb020345f72d54b52778",
+      "outputSha256": "3c5ea31bb36e13a0f948ba2a3882b36529635a35f0fae8b06152cc6e7489ae28",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] The record omits the scope article of the same instrument: art. 2.5.1.1 § 2 makes annex 2.5.2 the dust-deposition quality standards and § 4 provides that the guide and limit values of annexes 2.5.1 and 2.5.2 apply in all areas other than protection zones (beschermingszones) (Codex version from 11 December 2026). The values are therefore not universal as presented.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 2.5.1.1 §§ 2 and 4 (version from 11 December 2026) as evidence and state that the values apply in all areas other than protection zones.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 2.5.1.1, §§ 2 and 4 (version from 11 December 2026, Codex copy of 13 December 2026) as e5 and e6: the values apply in all areas other than protection zones; also art. 2.5.1.2, § 2 (in protection zones the guide values apply as limit values, 80 % of the limit values where no guide value exists) and the air-pollution definition of protection zone in art. 1.1.2 (version from 12 December 2026). Title and conditions now state the territorial scope.",
+          "resolutionEvidence": [
+            "p-1b3baec7ac5ac4e19fad4614",
+            "p-fd93bcee6c371474c714f946",
+            "p-17cf42dd3bf93ad30592b222",
+            "p-4bf4b06b5480e65b89710d1e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Annex 2.5.2.a art. 3 (same instrument) says that, for a measuring network around an installation, the guide and limit values apply to the arithmetic mean of the weighted annual means of all jars in the assessment area; the annex also states that no specific standard exists for sampling thallium, and the title omits thallium although the quantities list it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention the annex 2.5.2.a art. 3 assessment rule, the thallium sampling sentence, and add thallium (guide 10 µg/m2/day, annual average) to the title.",
+          "resolutionNote": "Added the annex 2.5.2.a, art. 3 rule (values apply to the arithmetic mean of the weighted annual means of all jars in the assessment area), the thallium sampling sentence and thallium in the title.",
+          "resolutionEvidence": ["p-79763a97e0243d22d1ccc04c", "p-31a9b1f7cc90ed2b6bcf7077"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus claude-w25-rev-b f1] The record cites only the annex. The provision giving it force is art. 2.5.1.1 § 2 (version from 11 December 2026, after the air-quality amendment decree of 1 October 2026): 'Als milieukwaliteitsnormen voor stofneerslag gelden de normen, opgenomen in bijlage 2.5.2.' Annex 2.5.2 itself is unchanged (version from 1 January 2024).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 2.5.1.1 § 2 as the legal basis and record that the 2026 air-quality decree left annex 2.5.2 unchanged.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 2.5.1.1, § 2 is cited as the legal basis; a limitation records that the 13 December 2026 Codex copy shows annex 2.5.2 still in its version from 1 January 2024 and the new art. 2.5.1.1 version from 11 December 2026 with §§ 2 and 4 unchanged in wording.",
+          "resolutionEvidence": ["p-1b3baec7ac5ac4e19fad4614", "p-31a9b1f7cc90ed2b6bcf7077"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The quantities include the thallium guide value (10 µg Tl/m2/day, annual average) but the title omits it, and the annex's statement that no specific standard method exists for thallium is not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add thallium to the title and note the absence of a prescribed method for thallium.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Thallium (guide value 10 µg Tl/m2/day, annual average) is in the title, its row is quoted with its averaging line (e9), and the sentence that no specific European or Flemish standard describes its sampling and analysis is quoted (e10).",
+          "resolutionEvidence": ["p-31a9b1f7cc90ed2b6bcf7077"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31a9b1f7cc90ed2b6bcf7077",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b3baec7ac5ac4e19fad4614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93bcee6c371474c714f946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17cf42dd3bf93ad30592b222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bf4b06b5480e65b89710d1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79763a97e0243d22d1ccc04c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the air-quality amendment decree of 1 October 2026"
+      ],
+      "notes": "Legal basis and territorial scope added (art. 2.5.1.1 §§ 2 and 4, version from 11 December 2026), protection-zone rule (art. 2.5.1.2 § 2) and definition, annex 2.5.2.a assessment rule, thallium in title and its sampling sentence."
+    },
+    {
+      "propositionId": "lk-9687da64-ae9e-4823-94de-00db19164500",
+      "inputSha256": "433b3c2f0cf24e208697b43b0e27f205a303ea6c833a168215d731f3578bd16e",
+      "outputSha256": "124ba56aebbfb30698bf095bee223fa8bda06d08b4348a4ee84e892f77766b2e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines at least six distinct duties from two articles: the normally closed controlled valve (art. 5.16.4.4.4 § 10, 1°), operator and appointee competence (art. 5.16.4.4.7 § 3, first subparagraph, which applies to every station), presence and filling or supervision during operating hours with the training exception (§ 3, third subparagraph), preventing refuelling in the absence of the operator (§ 4), commissioning of the dispenser only by the operator and interruption by the valve (§ 5, first and second subparagraphs), and remote stopping of petrol or diesel pumps within three metres (§ 5, third subparagraph).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into atomic records per duty; state that the competence duty of § 3, first subparagraph, applies to all LPG stations and is not limited to non-public ones.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per duty (lk-a9f9a4c4, lk-1a09fe1a, lk-2a2ec3bb, lk-ab02b18e, lk-a2f8abd3, lk-169e594d); the competence record states that art. 5.16.4.4.7, § 3, first subparagraph applies to every LPG refuelling station of the subsection, not only to stations that are not publicly accessible.",
+          "resolutionEvidence": [
+            "p-f2d1d8c775ca62b624c7325b",
+            "p-21a789b4f2f0ea78fa7f8745",
+            "p-6a3bd49f96fdb3952fc362ab",
+            "p-2b117a3c631a218be58e4879"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The action lists six duties from two articles with different addressees and triggers: the normally closed controlled valve (art. 5.16.4.4.4 § 10, 1°, an equipment rule), the competence of operator and appointee (art. 5.16.4.4.7 § 3, first paragraph), presence and supervision during operating hours with the training exception (§ 3, third paragraph), preventing refuelling in their absence (§ 4), commissioning of the dispenser only by them (§ 5, first paragraph) and the interruption and remote-stop requirements (§ 5, second and third paragraphs). Each is separately amendable and has its own exception.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split at least into: the controlled valve without control cabin (5.16.4.4.4 § 10, 1°); operator competence (5.16.4.4.7 § 3, first paragraph); presence or supervision with the training exception (§ 3, third paragraph); refuelling only in presence (§ 4); dispenser commissioning, interruption and remote stop of nearby pumps (§ 5).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-a9f9a4c4, lk-1a09fe1a, lk-2a2ec3bb, lk-ab02b18e, lk-a2f8abd3, lk-169e594d, with § 5 in two records (commissioning and interruption; remote stop of petrol or diesel pumps within three metres).",
+          "resolutionEvidence": [
+            "p-f2d1d8c775ca62b624c7325b",
+            "p-21a789b4f2f0ea78fa7f8745",
+            "p-6a3bd49f96fdb3952fc362ab",
+            "p-2b117a3c631a218be58e4879"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 5.16.4.4.0, 6° allows the environmental permit to impose conditions deviating from the whole subsection 5.16.4.4 for refuelling vehicles that stay within the company; this is the general exception most relevant to a company's own station and belongs in exceptions, not only in limitations under art. 5.16.4.4.10 § 2.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 5.16.4.4.0, 6° permit derogation to the exceptions of each successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.16.4.4.0, 6° (permit conditions deviating from subsection 5.16.4.4 for refuelling vehicles that stay within the company) is quoted and stated as an exception in every successor; art. 5.16.4.4.10, § 2 stays a limitation.",
+          "resolutionEvidence": ["p-856abbf196f87981d9073c1f", "p-a04747077dacd459c98c6ed1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2d1d8c775ca62b624c7325b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21a789b4f2f0ea78fa7f8745",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a3bd49f96fdb3952fc362ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b117a3c631a218be58e4879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfbd5fd105541ce3b7eddf1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04747077dacd459c98c6ed1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c31e6adb8fbb73a7b3c2eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a9220c8e360ee4fb8dde46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into six records: controlled valve (§ 10, 1°), competence (§ 3, first subparagraph, all stations), presence and supervision (§ 3, third subparagraph), no refuelling in absence (§ 4), commissioning and interruption (§ 5) and remote stop of nearby pumps (§ 5); art. 5.16.4.4.0, 6° permit derogation added as an exception to each.",
+      "successorIds": [
+        "lk-a9f9a4c4-b327-4670-9376-573b92dccd36",
+        "lk-1a09fe1a-8469-4dd5-ba5a-cc2121272061",
+        "lk-2a2ec3bb-21c1-4cd6-a826-690aed2ac880",
+        "lk-ab02b18e-26d3-464d-bf29-b13336dd2db0",
+        "lk-a2f8abd3-ea81-4516-bff3-d9dde7111ffe",
+        "lk-169e594d-cc8a-4908-941b-5ad39ef1b6bc"
+      ]
+    },
+    {
+      "propositionId": "lk-97bc7dee-4d50-4bd9-81f8-39f27c349c21",
+      "inputSha256": "4ec4397eeb0627af0a69451f6ee1027944c1fd7a813d98443a7edb47cc65c003",
+      "outputSha256": "df94abcc0750c133ae1c11d90e820990be936ec93031fc62e73e655561758644",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record merges two parallel transitional articles of different sections (art. 5.6.1.2.12, rubric 6.4; art. 5.17.4.2.12, rubrics 17.2-17.3) with different corrosivity-study thresholds, and inside each joins an exemption (§ 1, first subparagraph), a first-general-inspection deadline (§ 1, second and third subparagraphs), a corrosivity-study deadline (§ 1, fourth subparagraph), an equipment deadline (§ 2) and an extension to permitted tanks under stricter conditions (§ 6).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split per article, and within each separate the exemption from the construction rules from the transitional deadlines (inspection, corrosivity study, equipment); keep § 6 as an exception of the matching record. Add that periodic inspections follow arts. 5.6.1.2.8-5.6.1.2.9 (or 5.17.4.2.8-5.17.4.2.9) from the first general inspection.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-d30cad33, lk-8486ce4e, lk-a1bd828c, lk-b80e5c81, lk-6513bb3a, lk-d940895f: per article the exemption of § 1, first subparagraph (with § 4 replacement, § 5 status at renewal and the § 6 extension), the inspection and corrosivity-study deadlines (with the sentence that periodic inspections follow arts. 5.6.1.2.8-5.6.1.2.9 or 5.17.4.2.8-5.17.4.2.9 from the first general inspection) and the § 2 equipment deadlines; § 6 is stated in each.",
+          "resolutionEvidence": [
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-f9634dd5049db60a734833dd",
+            "p-4104a89df2d3248d5a143b8f",
+            "p-80a4ef91bec1c10aedb66767",
+            "p-6c1a2b01b90144ea99275acf",
+            "p-90ed657e14799e3bee4d4026"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two articles of different sections (art. 5.6.1.2.12 for rubric 6.4 and art. 5.17.4.2.12 for rubric 17) and, within each, an ongoing exemption (§ 1, first paragraph: distance, prohibition, separation and construction rules do not apply), two dated transitional obligations (§ 1: first general inspection and corrosivity study; § 2: overfill, leak-detection and cathodic protection equipment) and the § 6 extension to stricter conditions. The exemption remains live while the obligations' deadlines are past, and the leak-detection exemptions of § 3 differ between the two articles.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split per article into (a) the ongoing exemption of § 1, first paragraph, with §§ 4-5 (replacement and status at permit renewal) as limits; (b) the § 1 first-general-inspection and corrosivity-study deadlines; (c) the § 2 equipment deadlines with the § 3 leak-detection exemptions; keep § 6 as an extension of each.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-d30cad33, lk-8486ce4e, lk-a1bd828c, lk-b80e5c81, lk-6513bb3a, lk-d940895f; the § 3 leak-detection exemptions, which differ between the two articles, are quoted in the equipment record of each, and §§ 4-5 are limits of the exemption record.",
+          "resolutionEvidence": [
+            "p-2cf67269a1f3f87ae385c2d6",
+            "p-58f77494570b7ecff5f758a6",
+            "p-05f5d7c050d8ee6026d81f8c",
+            "p-a611b130a66a7e094d9c46a2",
+            "p-c4cb2363e2a5488d89690daa",
+            "p-b060f0419df5983a00f32827"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4104a89df2d3248d5a143b8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90ed657e14799e3bee4d4026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f5d7c050d8ee6026d81f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a611b130a66a7e094d9c46a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf67269a1f3f87ae385c2d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cb2363e2a5488d89690daa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II arts. 5.6.1.2.8, 5.6.1.2.9, 5.6.1.2.11, 5.17.4.2.8, 5.17.4.2.9, 5.17.4.2.11 and annexes 5.17.3 and 5.17.7"
+      ],
+      "notes": "Split per article into the ongoing exemption (with §§ 4-6), the first-inspection and corrosivity-study deadlines (with the periodic inspections that follow) and the equipment deadlines (with the § 3 leak-detection exemptions).",
+      "successorIds": [
+        "lk-d30cad33-827b-482b-991a-becb0cee16f4",
+        "lk-8486ce4e-5c0f-4d48-8a47-2ac228133220",
+        "lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca",
+        "lk-b80e5c81-265c-4794-be5f-a0a375da8ab1",
+        "lk-6513bb3a-54d9-45ee-b780-aaef40efd8cd",
+        "lk-d940895f-b24d-49ae-ba12-21b6525e7737"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8807 propositions (worktree at main cd757a12c779 with the corrections and 30 successors)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8807 records, 2814 edges, 0 errors, 0 dependency cycles, 25 warnings (none on these records)"
+    },
+    {
+      "command": "validate.proposition fr-93089c4b-a93e-4dc5-ba80-e7a1a11b56df, fr-8eb32301-8c0f-4eed-a3c2-fa271ef2bf80; validate.history fr-032bed6b-c894-47c0-be6d-08a3f73f48a7, fr-09d7c09e-39fa-4f31-a603-7c281bea6905",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 40 records at main 68a7125be3ec (schema, evidence, graph); history requires an IMPROVEMENT chain from the starting digests for the 10 assigned records; 30 new successor records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  }
+}

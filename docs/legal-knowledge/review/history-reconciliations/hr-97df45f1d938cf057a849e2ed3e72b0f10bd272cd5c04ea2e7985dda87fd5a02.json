@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-457a1f07ad3d74a58426490f062671ed0b5fd3bf98bd1ceb015501b1de950297",
+        "assessmentSha256": "457a1f07ad3d74a58426490f062671ed0b5fd3bf98bd1ceb015501b1de950297",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json"
+      },
+      {
+        "assessmentId": "qa-9ac20cff1fb7a9a5a4bddd2f2d6ef8fb29ab8cc54ac91c6b5a192c8496df998c",
+        "assessmentSha256": "9ac20cff1fb7a9a5a4bddd2f2d6ef8fb29ab8cc54ac91c6b5a192c8496df998c",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json"
+      },
+      {
+        "assessmentId": "qa-dfda6fc3833b395eeb990fcaba1c625887cb1d9ed5471bfa79c0a205880ccb3f",
+        "assessmentSha256": "dfda6fc3833b395eeb990fcaba1c625887cb1d9ed5471bfa79c0a205880ccb3f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "969f05ea1866decd9d80beb9dd651cabc6be08ce02173b4a5d802e9fb8dffe0d",
+    "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+    "results": [
+      {
+        "completedAt": "2026-12-21T08:02:48Z",
+        "disposition": "CORRECT",
+        "itemSha256": "c9f9253ea15f615d10d78cb4657300570e36bc901e091903b6ebee95b88de818",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+        "resultSha256": "cc6335a089176ede46c1e93b7734b173076d1e3911fd6b91ae43b239e8818630",
+        "reviewerSession": "gpt62-lr7c-20261220-1723"
+      },
+      {
+        "completedAt": "2026-12-20T20:52:22Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "8f8413c7cbf5b33bf65d7de6b37ac925d3d87e8784cfa83d9d6fced6340b4d5d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json",
+        "resultSha256": "2cd2ed675adc66a70f8adeaba822040e49029e4043916ce2a3693e8461909802",
+        "reviewerSession": "chatgpt-20261220-1731-8c4f"
+      },
+      {
+        "completedAt": "2026-12-17T16:33:25Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "775057177792c4c0c5dc62fa7091b4f8baea9341ba336e76eb32835c2c3ae5be",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json",
+        "resultSha256": "206935a97c6d3374a0dfdc534e30cf69d0d07bb10a7395e6506ecd0981214b4e",
+        "reviewerSession": "gpt-lr7-energy-13-20261217"
+      }
+    ],
+    "sourceDigests": {
+      "brussels-air-climate-energy-code-2013": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    }
+  },
+  "packageId": "lp-8e970b306ebdc81802cc6025",
+  "fence": 1100,
+  "reviewerSession": "claude-20261223-lr7c-rec",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["SCOPE", "EVIDENCE_AVAILABILITY", "REMEDIATION_STRATEGY"],
+  "scope": "Brussels Air, Climate and Energy Code, article 2.5.7, in the archived consolidation: which enterprises must have an energy audit and which are exempt. Annex 2.3, the auditor rules, the French text and the Brussels transposition of the recast EU directive are not assessed.",
+  "conclusion": "All three reviews accept the thresholds and the four-year rhythm. The text confirms the omissions that the CORRECT result lists: a large enterprise is any entity with an economic activity in the sense of European law, whatever its legal form; the audit must be independent, cost-effective, by recognised auditors and meet the minimum criteria of annex 2.3; and the first exemption needs a system certified by an independent body under publicly available European or international standards that itself provides for such an audit. The two INCOMPLETE results start from the same exemption but give more weight to later changes that the archived consolidation cannot show. The labels therefore differ in whether the known omissions are repaired now or the record waits for the later rules. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json": "CORRECT with the fullest list: entity definition, audit quality, exemption and the 2018 amendment. The text and its amendment note, in force on 1 November 2018, confirm these.",
+    "docs/legal-knowledge/review/results/lp-c45e6a1295243086116e8d02-INITIAL_REVIEW-chatgpt-20261220-1731-8c4f.json": "INCOMPLETE for the full exemption criteria and the unverified present scope. Article 2.5.7, paragraph 2 confirms independent certification, public standards and an audit that meets annex 2.3.",
+    "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json": "INCOMPLETE because a consolidation updated to March 2025 does not prove the thresholds and exemptions that apply now. That limit is real; the later rules were not read here."
+  },
+  "evidence": [
+    {
+      "passageId": "p-18c42f0ca0528422d5005130",
+      "passageSha256": "e68f8c7eb2464d2295e3cb3738755b1f6bd237283020ed145914d015b5adf6f3",
+      "provision": "Brussels Air, Climate and Energy Code, article 2.5.7",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "versionId": ""
+    }
+  ],
+  "blockers": []
+}

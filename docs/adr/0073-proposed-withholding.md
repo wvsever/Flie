@@ -39,3 +39,14 @@ Nothing is validated by a specialist. The Dutch and French texts need a native s
 - **Waiting for the owner's answer on saved payments.** The office would keep computing by hand meanwhile.
 - **Taking the parts from the recorded check.** A check has one outcome for all three; splitting it changes the server and the history.
 - **Proposing the 50% cap as a rule of its own.** No law read states it; it follows from the RSVZ exclusion.
+
+## Amendment, 23 December 2026: the withheld amounts saved with a payment
+
+The owner accepted payments recorded by hand on 23 December 2026 (item 177) and the same day asked the agent to take over all the work that was left open there, which names saving the confirmed withholding amounts with a payment. The details below are the agent's, under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). They replace *Nothing is stored or sent* above for this step only.
+
+- **Storage.** Migration `0113_payment_withholdings.sql` adds three amounts in euro cents to an entry of `counterparty_payments`: RSZ, tax and RSVZ. All three are empty when the office recorded nothing about withholding, which is not the same as 0, *nothing withheld*. A correction carries its own amounts. A payment that was not made has none.
+- **From the proposal.** **Record this payment** on **Before a payment** opens **Payments to companies** with the day, the amount left for the company, the invoice number and the confirmed amounts filled in; the office still saves it there. The amounts travel in the page's memory, never in the address, and are used once and only for the same company. The button is absent for a later day: that payment is not made yet.
+- **By hand.** The same three fields are on the payment form. One left empty beside a filled one counts as 0.
+- **What is not kept:** the proposed amounts beside the confirmed ones, the rate version, the certificate and the debts the service showed. The downloaded list holds the first two.
+- **Personal data.** The amounts follow the payment: administrators only, the company's own number of years, the CSV per company (three columns at the end) and early deletion. The audit still holds the revision only.
+- Flie withholds, sends and pays nothing, and blocks no payment for its amounts. It does not compare the saved amounts with a proposal.
