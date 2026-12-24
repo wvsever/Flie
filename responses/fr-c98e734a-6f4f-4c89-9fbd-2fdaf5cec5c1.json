@@ -1,0 +1,702 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T17:27:35Z",
+  "executorCommit": "e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7",
+  "requestCommit": "fc54c5056c571f63a78a4d72123f89078156983c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 149328311,
+   "processPeakRssBytes": 930910208,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 149327649,
+   "waitedChildCpuNanoseconds": 3748000,
+   "waitedChildPeakRssBytes": 930910208
+  },
+  "runAttempt": "1",
+  "runId": "51634194308",
+  "startedAt": "2026-12-24T17:27:35Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-c98e734a-6f4f-4c89-9fbd-2fdaf5cec5c1",
+ "requestSha256": "6e1d1acacd90102aa0c4f4b70f64a5b2941e2927a4b40229e02e7e7bbba9b89e",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "373992419c701a0bc86120158ffc0e94f25236ed22fb2a1e4539fceadad4c66c",
+   "digestVersion": "2",
+   "executorCommit": "e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7",
+   "mainCommit": "e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7",
+   "propositionDigests": {
+    "lk-00e863d8-137c-470a-b65b-c4bbd76399ce": "06b6940a24e54fc2cd0e26660d758738e6544e4040c1cc92b22bb99860d058db",
+    "lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7": "599a3c940c14b50878c67dc90012f89cae512327edaf0e901a4cae511676dcb4",
+    "lk-1f398836-7ee1-4dd4-bfa2-d119a58e91fd": "ac6a3296e9716cf38f510c8f89c7ec97d8c9fbaddc907466cdf0bf45ad99ced2",
+    "lk-2c00d6fb-6e75-4476-8a5c-c31bcf89f12b": "38b4e669306382a80d6938b4ebd4fda3c5bcf73a417b1e69762ef602de3a3f6a",
+    "lk-3d963930-5338-4934-a2a7-29c91344ad93": "46b773b3463adc5d4b763690a9a8c45b6344394f4a315e8549cf4acfae859cea",
+    "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd": "1d85df4cf903674ffb41aca0cbf95d7d707b1e8307a8c12181060cdaf5c80221",
+    "lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2": "cdc4cab4c2950834d1e9d4da21e328204dae818ee9652da983975ed7bc4329a4",
+    "lk-65edacfb-8bf4-4b23-800d-d01249387ce6": "e11254d65d39eda7b88d65c7468cb5e6bcb1347121409a3c9686f7b0bc886542",
+    "lk-71b090da-6c31-4634-9fd3-2021da923625": "1eba4ef0cc51c5f36070298d6ba55771d0c28093c6fe371874dfa30cdccbac54",
+    "lk-8cd56516-3aef-4a13-a258-a199c6866487": "ca82e6f788659dcf636e964c1c13a7e7b0b023626173e9a0d0f32e07d773bd5e",
+    "lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8": "ffe7981a618d316edf5cf3336ec51a0ef24a68a61f118f5b96ed1e1eac831077",
+    "lk-ea2865be-9437-4fe8-b504-38ba451e1e72": "16322c7f79fcdcdb754114d7660be1b5b3f2812080ceec1bc482dc8067640476",
+    "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1": "74a39ce7827aa1684d0bac0f19b3b56fa3067571dcf16aa14be05cd4654304a8",
+    "lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba": "ab5cf402c6fe8c5e6ffe02bdd7cb18a00339599500456b422e23f1fe1aeaf4f5",
+    "lk-fba24987-40dd-4704-821e-1d59767fcfcb": "c170a920a9db115aae7d084b42e63dbf04203242e249845b802b57e336718426"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "da3d8965fb2db091ec9e07619ad2ebf0541624c9166f898d93789700480838fb",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "8aa3529d8acd85cc44e69390d2c8b89665c078fb886334b87463456fb830b368"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "d6ae36d89e3c6b139e081888f4825fb8754c50f6ece388ba29c203a83f69f8af",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d6ae36d89e3c; this record has 06b6940a24e5",
+      "propositionId": "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "06b6940a24e54fc2cd0e26660d758738e6544e4040c1cc92b22bb99860d058db",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3de825b086e947dd67c7336a",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3de825b086e947dd67c7336a",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3de825b086e947dd67c7336a",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3de825b086e947dd67c7336a",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3de825b086e947dd67c7336a",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+    "valid": true
+   },
+   {
+    "currentDigest": "31fa9526fd7a6fd883d7cd4e75e85ce53c178e65c97a576dffaa0c3826362e7d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 31fa9526fd7a; this record has 46b773b3463a",
+      "propositionId": "lk-3d963930-5338-4934-a2a7-29c91344ad93",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "46b773b3463adc5d4b763690a9a8c45b6344394f4a315e8549cf4acfae859cea",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-91b2bbddf0c10c224debc303",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-91b2bbddf0c10c224debc303",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-91b2bbddf0c10c224debc303",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3d963930-5338-4934-a2a7-29c91344ad93",
+    "valid": true
+   },
+   {
+    "currentDigest": "8d6959725a1fa406664bccce4ac2c591f388b57cd809cf294de12be33d1e77bd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8d6959725a1f; this record has 1d85df4cf903",
+      "propositionId": "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1d85df4cf903674ffb41aca0cbf95d7d707b1e8307a8c12181060cdaf5c80221",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7fc381cf4484761ac2c48e5c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6a370b099e886d2d8ab944de",
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0634cd19e3681d8de4af853d",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+    "valid": true
+   },
+   {
+    "currentDigest": "65d9a8507f9f0c3ecdf932e86c54157eb6d6b6c181e6a563076bf17e9012651a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 65d9a8507f9f; this record has 1eba4ef0cc51",
+      "propositionId": "lk-71b090da-6c31-4634-9fd3-2021da923625",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1eba4ef0cc51c5f36070298d6ba55771d0c28093c6fe371874dfa30cdccbac54",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f1e6a806880c00e6b194740",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3f1e6a806880c00e6b194740",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3f1e6a806880c00e6b194740",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3f1e6a806880c00e6b194740",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9ee1ef4f2da877d54fb5c987",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f72e9d8bb406563a4a98dd5e",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-71b090da-6c31-4634-9fd3-2021da923625",
+    "valid": true
+   },
+   {
+    "currentDigest": "a70c45771945889353798d0453afe1ddaa55d813ecc81e11964b5ff374b865b6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a70c45771945; this record has 74a39ce7827a",
+      "propositionId": "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "74a39ce7827aa1684d0bac0f19b3b56fa3067571dcf16aa14be05cd4654304a8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-831d838873db058fccb3e3ed",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-831d838873db058fccb3e3ed",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ca82e6f788659dcf636e964c1c13a7e7b0b023626173e9a0d0f32e07d773bd5e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4b89a3b5bd347b5ef765b9ee",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4ecaf2c4863bab9f1b3fd34c",
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8cd56516-3aef-4a13-a258-a199c6866487",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ffe7981a618d316edf5cf3336ec51a0ef24a68a61f118f5b96ed1e1eac831077",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-91b2bbddf0c10c224debc303",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-91b2bbddf0c10c224debc303",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-91b2bbddf0c10c224debc303",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-91b2bbddf0c10c224debc303",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-91b2bbddf0c10c224debc303",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ac6a3296e9716cf38f510c8f89c7ec97d8c9fbaddc907466cdf0bf45ad99ced2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f1e6a806880c00e6b194740",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1f398836-7ee1-4dd4-bfa2-d119a58e91fd",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ab5cf402c6fe8c5e6ffe02bdd7cb18a00339599500456b422e23f1fe1aeaf4f5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f1e6a806880c00e6b194740",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "38b4e669306382a80d6938b4ebd4fda3c5bcf73a417b1e69762ef602de3a3f6a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f1e6a806880c00e6b194740",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f72e9d8bb406563a4a98dd5e",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b5e5c8a46e7f8ed1c05f1bf8",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2c00d6fb-6e75-4476-8a5c-c31bcf89f12b",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "cdc4cab4c2950834d1e9d4da21e328204dae818ee9652da983975ed7bc4329a4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f1e6a806880c00e6b194740",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0a18e3c4040fc7d363f5d4ae",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c170a920a9db115aae7d084b42e63dbf04203242e249845b802b57e336718426",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9ee1ef4f2da877d54fb5c987",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fba24987-40dd-4704-821e-1d59767fcfcb",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "16322c7f79fcdcdb754114d7660be1b5b3f2812080ceec1bc482dc8067640476",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-831d838873db058fccb3e3ed",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-831d838873db058fccb3e3ed",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-831d838873db058fccb3e3ed",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-831d838873db058fccb3e3ed",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-03601477bc93960a44b94021",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-03601477bc93960a44b94021",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-03601477bc93960a44b94021",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-03601477bc93960a44b94021",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ea2865be-9437-4fe8-b504-38ba451e1e72",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "599a3c940c14b50878c67dc90012f89cae512327edaf0e901a4cae511676dcb4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "e11254d65d39eda7b88d65c7468cb5e6bcb1347121409a3c9686f7b0bc886542",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aa014181145c5c13d5b24e6c",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-65edacfb-8bf4-4b23-800d-d01249387ce6",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 5
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 15,
+   "valid": 15
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
