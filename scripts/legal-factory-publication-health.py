@@ -443,12 +443,18 @@ def preparation_status(raw, rid, request_sha):
     return "RECEIPT_BINDING_MISMATCH"
 
 
+PUBLISHABLE_DIGEST_STATES = frozenset({"MATCH", "PARTIAL"})
+
+
 def input_digest_diagnostic(result, main_read, digest_fn):
-    """Match the same input proposition digest check as publish.prepare, not its full validation."""
+    """Match the same input proposition digest check as publish.prepare, not its full validation.
+
+    PARTIAL: some records or dependencies changed, but an ordinary review still holds current items, so
+    publish.prepare accepts it when it carries no quality assessments."""
     items = result.get("items") if isinstance(result, dict) else None
     if not isinstance(items, list) or not items:
         return {"state": "UNVERIFIED", "changed": [], "missing": []}
-    changed, missing, seen = [], [], set()
+    changed, missing, seen, digests = [], [], set(), {}
     for item in items:
         if not isinstance(item, dict):
             return {"state": "UNVERIFIED", "changed": [], "missing": []}
@@ -468,10 +474,15 @@ def input_digest_diagnostic(result, main_read, digest_fn):
         except (ValueError, TypeError, KeyError, AttributeError):
             missing.append(pid)
             continue
+        digests[pid] = actual
         if actual != expected:
             changed.append(pid)
-    outdated = [] if changed or missing else changed_dependencies(result, main_read, digest_fn)
-    return {"state": ("CHANGED" if changed else "UNVERIFIED" if missing
+    outdated = [] if missing else changed_dependencies(result, main_read, digest_fn)
+    partial = ((changed or outdated) and not missing and result.get("phase") in remote.REVIEW_PHASES
+               and result.get("reviewPurpose") != "ADVERSARIAL"
+               and remote.protocol.current_items(result, {**{target: digest for target, digest in bound_dependencies(result)
+                                                             if target not in outdated}, **digests}))
+    return {"state": ("PARTIAL" if partial else "CHANGED" if changed else "UNVERIFIED" if missing
                       else "DEPENDENCY_CHANGED" if outdated else "MATCH"),
             "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen),
             **({"changedDependencies": outdated} if outdated else {})}
@@ -556,7 +567,7 @@ def staged_recovery_triage(row):
     if not paths or any(v != "ABSENT" for v in paths.values()):
         blockers.append("MAIN_PATH_RECONCILIATION_REQUIRED")
     digest = row.get("inputDigestCheck", {}).get("state")
-    if digest != "MATCH":
+    if digest not in PUBLISHABLE_DIGEST_STATES:
         blockers.append({"CHANGED": "INPUT_DIGEST_CHANGED", "DEPENDENCY_CHANGED": "REVIEW_DEPENDENCY_CHANGED"}.get(
             digest, "INPUT_DIGEST_UNVERIFIED"))
     return {"state": "REQUIRES_RECONCILIATION" if blockers else "CANDIDATE_FOR_PREPARE_CHECKS",
@@ -687,6 +698,8 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         row["reviewOnlyInventory"] = review_only_inventory(receipt, payloads, bound[prefix + "result.json"])
         row["inputDigestCheck"] = input_digest_diagnostic(
             json_object(bound[prefix + "result.json"]), main_read, remote.queue.review_module().proposition_digest)
+        if row["inputDigestCheck"]["state"] == "PARTIAL" and len(targets) > 1:
+            row["inputDigestCheck"]["state"] = "CHANGED"  # with quality assessments a review stays all or nothing
     # Advisory aggregation only: preserve the entire accepted review package. A later claim on the same
     # package (such as the independent second review) defers it while that lease is live, so it is not
     # published under an ongoing blind review; a finished one does not undo this accepted submission.
@@ -696,7 +709,7 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         if (reviewed and reviewed.get("phase") in remote.REVIEW_PHASES
                 and row.get("reviewOnlyInventory") == "REVIEW_ONLY"
                 and not result.get("corrections") and reviewed.get("blocked") == []
-                and row["inputDigestCheck"]["state"] == "MATCH"):
+                and row["inputDigestCheck"]["state"] in PUBLISHABLE_DIGEST_STATES):
             members = sorted(item["propositionId"] for item in reviewed["items"])
             if sorted(reviewed.get("assigned", [])) == members:
                 try:

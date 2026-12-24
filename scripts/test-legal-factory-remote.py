@@ -2069,6 +2069,24 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual(state(prop(2, "changed")), ("DEPENDENCY_CHANGED", [pid(2)]))
         self.assertEqual(state(None), ("DEPENDENCY_CHANGED", [pid(2)]))
         self.assertEqual(state(None, protocolVersion="1.0.0"), ("MATCH", None))
+        # A review that still holds a current item is published for that item.
+        mixed = dict(result, phase="FINAL_REVIEW", items=[
+            dict(item(1, DIGEST(proposal))), dict(item(3, DIGEST(prop(3))))])
+
+        def partial(third, **fields):
+            return health.input_digest_diagnostic(dict(mixed, **fields), lambda path: json.dumps(
+                proposal if pid(1) in path else third).encode(), DIGEST)["state"]
+        self.assertEqual(partial(prop(3)), "MATCH")
+        self.assertEqual(partial(prop(3, "changed")), "PARTIAL")
+        self.assertEqual(partial(prop(3, "changed"), phase="IMPROVEMENT"), "CHANGED")
+        self.assertEqual(partial(prop(3, "changed"), reviewPurpose="ADVERSARIAL"), "CHANGED")
+        spec = importlib.util.spec_from_file_location("bulk_wake", HERE / "legal-factory-bulk-wake.py")
+        wake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wake)
+        candidates = [("t", name, {pid(1)}, files) for name, files in (("plain", 1), ("assessed", 2))]
+        for found, kept in (("MATCH", ["plain", "assessed"]), ("PARTIAL", ["plain"]), ("CHANGED", [])):
+            self.assertEqual([c[1] for c in wake.current_candidates(
+                candidates, {"plain": b"{}", "assessed": b"{}"}, lambda _: found)], kept)
 
     def test_staged_diagnostic_binds_bytes_and_original_fence_without_authorizing_recovery(self):
         spec = importlib.util.spec_from_file_location(
@@ -5636,6 +5654,103 @@ class SubmissionTest(Fixture):
         self.assertEqual(failed["errors"][0]["code"], "PUBLICATION_CHECKS_FAILED")
         heads = git(self.origin, "for-each-ref", "--format=%(refname)", "refs/heads/" + remote.PUBLISH_PREFIX)
         self.assertEqual(heads, "")
+
+    def change_on_main(self, *numbers):
+        for n in numbers:
+            write_json(self.seed / queue.PROP_DIR / f"{pid(n)}.json", prop(n, "concurrent edit"))
+        git(self.seed, "commit", "--quiet", "-am", "concurrent")
+        git(self.seed, "push", "--quiet", "origin", "main")
+
+    def test_one_changed_record_does_not_hold_back_the_other_reviews_of_its_package(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1, 2])
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1)), item(2, self.digest(2))])})
+        self.change_on_main(1)
+        ex = self.runner()
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})["result"]
+        name = review["result"]["resultFile"]
+        self.assertEqual(published["outdated"], [{"resultFile": name, "propositionIds": [pid(1)]}])
+        self.assertIn("no longer counts for 1 record(s)", published["pullRequest"]["body"])
+        path = f"{queue.RESULTS}/{name}"
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", published["branch"]), path)
+        self.assertEqual(json.loads(git(self.origin, "show", f"{published['branch']}:{path}")),
+                         json.loads(ex.store.read(f"submissions/{review['requestId']}/result.json")))
+
+    def test_a_review_without_any_current_record_is_still_refused(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1, 2])
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1)), item(2, self.digest(2))])})
+        self.change_on_main(1, 2)
+        stale = self.send(self.runner(), self.request("publish.prepare", {
+            "submissionRequestIds": [review["requestId"]]}))
+        self.assertEqual((stale["status"], stale["errors"][0]["code"]), ("STALE", "DIGEST_CHANGED"))
+
+    def finished_review(self, ex, disposition="PASS", findings=()):
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "FINAL_REVIEW", SESSION_B,
+            [item(1, self.digest(1), disposition, findings)])}, SESSION_B)
+        self.ok(ex, "claims.complete", {"packageId": package["packageId"], "fence": fence}, SESSION_B)
+        return review["result"]["resultFile"]
+
+    def test_a_correction_waits_for_a_finished_review(self):
+        ex = self.runner()
+        name = self.finished_review(ex)
+        qid, package = self.define(ex, [1])
+        claimed = self.ok(ex, "claims.claim", {"packageId": package["packageId"], "role": "IMPROVER",
+                                               "queueRequestId": qid})["result"]
+        held = {pid(1): {"resultFiles": [name], "reviewers": []}}
+        self.assertEqual(claimed["waitingReviews"], held)
+        corrected = prop(1, "polished")
+
+        def submit(ex, severity="MINOR"):
+            finding = {"id": "f1", "code": "EXCEPTIONS", "severity": severity, "path": "/title", "explanation": "x",
+                       "resolution": "RESOLVED", "evidenceIds": ["e1"]}
+            it = dict(item(1, self.digest(1), "CORRECT", [finding]), outputSha256=DIGEST(corrected))
+            return self.send(ex, self.request("submit.result", {
+                "fence": claimed["fence"], "result": result(package["packageId"], "IMPROVEMENT", SESSION_A, [it]),
+                "propositions": {pid(1): corrected}}))
+        refused = submit(ex)
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("CONFLICT", "REVIEW_WAITING"))
+        self.assertEqual(refused["result"]["held"], held)
+        self.assertEqual(submit(ex, "MAJOR")["status"], "OK")  # a serious mistake never waits
+
+    def test_an_objection_releases_the_record_for_correction(self):
+        ex = self.runner()
+        self.finished_review(ex, "CORRECT")
+        self.assertEqual(self.improve(ex, 1, "corrected claim")[3]["status"], "OK")
+
+    def test_a_correction_waits_for_a_reviewer_at_work_until_the_lease_ends(self):
+        ex = self.runner()
+        self.claim(ex, [1], session=SESSION_B, ttl=600)
+        refused = self.improve(ex, 1, "polished")[3]
+        self.assertEqual(refused["result"]["held"], {pid(1): {"resultFiles": [], "reviewers": [SESSION_B]}})
+        self.clock.advance(601)
+        self.assertEqual(remote.waiting_reviews(ex, {pid(1): self.digest(1)}), {})
+
+    def test_waiting_reviews_cover_dependents_and_end(self):
+        ex = self.runner()
+        digests, raw = {pid(1): self.digest(1)}, {pid(2): dict(prop(2), relationships=[
+            {"type": sorted(protocol.DEPENDENCY_TYPES)[0], "target": pid(1)}])}
+        review = result("lp-" + "a" * 24, "FINAL_REVIEW", SESSION_B, [
+            dict(item(2, DIGEST(raw[pid(2)])), dependencyDigests={pid(1): self.digest(1)})])
+        name = "lp-" + "a" * 24 + f"-FINAL_REVIEW-{SESSION_B}.json"
+        with mock.patch.object(ex, "staged_results", return_value=[(name, review)]):
+            self.assertEqual(remote.waiting_reviews(ex, digests, raw=raw),
+                             {pid(1): {"resultFiles": [name], "reviewers": []}})
+            self.assertEqual(remote.waiting_reviews(ex, {pid(1): "f" * 64}, raw=raw), {})
+            raw[pid(2)]["relationships"] = []  # no longer a dependency, so nothing is wasted
+            review["items"][0]["inputSha256"] = DIGEST(raw[pid(2)])
+            self.assertEqual(remote.waiting_reviews(ex, digests, raw=raw), {})
+            review["items"] = [item(1, self.digest(1))]
+            self.assertIn(pid(1), remote.waiting_reviews(ex, digests))
+            write_json(ex.root / queue.RESULTS / name, review)  # on main: the review counted, so the wait is over
+            self.assertEqual(remote.waiting_reviews(ex, digests), {})
+            (ex.root / queue.RESULTS / name).unlink()
+            self.clock.advance(24 * 3600)
+            self.assertEqual(remote.waiting_reviews(ex, digests), {})  # an unpublished review cannot block for good
 
     def test_interrupted_publication_is_answered_from_its_branch(self):
         ex = self.runner()

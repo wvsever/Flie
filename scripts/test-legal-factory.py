@@ -1230,9 +1230,29 @@ class ImprovementRoutingTests(unittest.TestCase):
         self.assertEqual([i["route"] for i in result["items"]],
                          ["NO_EDIT", "IMPROVE", "RECHECK", "RECHECK", "RECHECK",
                           "EXCLUDED", "RECHECK", "IMPROVE", "RECHECK"])
-        self.assertEqual(result["counts"], {"IMPROVE": 2, "NO_EDIT": 1, "RECHECK": 5, "EXCLUDED": 1})
+        self.assertEqual(result["counts"], {"IMPROVE": 2, "REMARKS": 0, "NO_EDIT": 1, "RECHECK": 5, "EXCLUDED": 1})
         self.assertEqual([m["id"] for m in result["packages"][0]["members"]], [pid(2), pid(8)])
         self.assertEqual(result, improvement.plan(snap, package, [pid(8)]))
+
+    def test_minor_remarks_on_an_accepted_record_ask_for_no_edit(self):
+        from legalfactory import improvement
+
+        def route(severities, disposition="PASS", ready=True, follow_up=()):
+            snap, package = self.make()
+            package["members"] = package["members"][:1]
+            snap["records"][pid(1)]["ready"] = ready
+            snap["results"][0][1]["items"][0].update(disposition=disposition, findings=[
+                {"id": f"f{n}", "severity": severity} for n, severity in enumerate(severities)])
+            plan = improvement.plan(snap, package, follow_up)
+            self.assertEqual(bool(plan["packages"]), plan["items"][0]["route"] == "IMPROVE")
+            return plan["items"][0]["route"], plan["items"][0]["reviewResults"][0]["findingIds"]
+
+        self.assertEqual(route(["MINOR", "INFO"]), ("REMARKS", ["f0", "f1"]))  # still listed, never discarded
+        self.assertEqual(route(["MINOR"], follow_up=[pid(1)])[0], "IMPROVE")
+        self.assertEqual(route(["MINOR"], disposition="CORRECT")[0], "IMPROVE")
+        self.assertEqual(route(["MINOR", "MAJOR"])[0], "IMPROVE")
+        self.assertEqual(route(["CRITICAL"])[0], "IMPROVE")
+        self.assertEqual(route(["MINOR"], ready=False)[0], "RECHECK")  # it needs a review, not an edit
 
     def test_clean_pass_does_not_create_an_improvement_package(self):
         from legalfactory import improvement
