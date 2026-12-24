@@ -241,6 +241,8 @@ export const AUDIT_RECORD_TYPES = [
   'access-notice',
   // Letters about a vehicle's fines (BC60, ADR 0128).
   'vehicle-letter',
+  // Files for a claim in a bankruptcy (BC77, ADR 0136).
+  'bankruptcy-file',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',

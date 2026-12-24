@@ -227,6 +227,16 @@ export interface CompanyChoiceValues {
    */
   readonly energyEvidence: boolean;
   /**
+   * Whether the office records what customers paid and which reminders it sent (BC66, ADR 0133). Off
+   * by default; private customers' payments are personal data, kept as many years as `paymentYears`.
+   */
+  readonly customerPayments: boolean;
+  /**
+   * Whether administrators keep a file for the claim when a customer or subcontractor goes bankrupt
+   * (BC77, ADR 0136). Off by default; closed files go after `paymentYears`.
+   */
+  readonly bankruptcyFiles: boolean;
+  /**
    * The sick-pay refund page's own facts about the company (BC50, ADR 0123): the size class and
    * the day it is known from, the compensation office and who sends the certificates. Null is not
    * known. Nothing about a worker or an absence is stored.
@@ -339,6 +349,8 @@ export type ChoiceCard =
   | 'privacyLog'
   | 'maintenanceRegister'
   | 'energyEvidence'
+  | 'customerPayments'
+  | 'bankruptcyFiles'
   | 'sickPay'
   | 'partTime'
   | 'teamWork'
@@ -370,6 +382,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'privacyLog',
   'maintenanceRegister',
   'energyEvidence',
+  'customerPayments',
+  'bankruptcyFiles',
   'sickPay',
   'partTime',
   'teamWork',
@@ -451,6 +465,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   asbestosCheck: false,
   maintenanceRegister: false,
   energyEvidence: false,
+  customerPayments: false,
+  bankruptcyFiles: false,
   sickPaySize: null,
   sickPaySizeOn: null,
   sickPayOffice: null,
@@ -493,6 +509,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     privacyLog: null,
     maintenanceRegister: null,
     energyEvidence: null,
+    customerPayments: null,
+    bankruptcyFiles: null,
     sickPay: null,
     partTime: null,
     teamWork: null,
@@ -761,6 +779,10 @@ export function readChoiceValues(
   if (typeof maintenanceRegister !== 'boolean') return { ok: false, field: 'maintenanceRegister' };
   const energyEvidence = body['energyEvidence'] ?? current.energyEvidence;
   if (typeof energyEvidence !== 'boolean') return { ok: false, field: 'energyEvidence' };
+  const customerPayments = body['customerPayments'] ?? current.customerPayments;
+  if (typeof customerPayments !== 'boolean') return { ok: false, field: 'customerPayments' };
+  const bankruptcyFiles = body['bankruptcyFiles'] ?? current.bankruptcyFiles;
+  if (typeof bankruptcyFiles !== 'boolean') return { ok: false, field: 'bankruptcyFiles' };
   const added = readAddedChoices(body, current);
   if ('field' in added) return { ok: false, field: added.field };
   const installerNotices = body['installerNotices'] ?? current.installerNotices;
@@ -826,6 +848,8 @@ export function readChoiceValues(
       asbestosCheck,
       maintenanceRegister,
       energyEvidence,
+      customerPayments,
+      bankruptcyFiles,
       ...added.values,
       installerNotices,
       installerNoticeYears,
@@ -897,6 +921,8 @@ export function changedCards(
     changed.push('privacyLog');
   if (before.maintenanceRegister !== after.maintenanceRegister) changed.push('maintenanceRegister');
   if (before.energyEvidence !== after.energyEvidence) changed.push('energyEvidence');
+  if (before.customerPayments !== after.customerPayments) changed.push('customerPayments');
+  if (before.bankruptcyFiles !== after.bankruptcyFiles) changed.push('bankruptcyFiles');
   const differs = (...fields: readonly Field[]): boolean =>
     fields.some((field) => before[field] !== after[field]);
   if (differs('sickPaySize', 'sickPaySizeOn', 'sickPayOffice', 'sickPayOfficeUrl', 'sickPaySender'))

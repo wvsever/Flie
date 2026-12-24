@@ -1,0 +1,162 @@
+import type {
+  ListedSettlement,
+  PayableDocument,
+  SettlementStore,
+  UnlinkedPayment,
+} from '../../application/supplier-settlements';
+import type { Settlement } from '../../domain/supplier-settlements';
+
+/** What a recorded payment came to, by its latest correction, with what was withheld. */
+const paymentTotal = (paymentId: string): string => `(SELECT p.amount_cents
+    + COALESCE(p.withheld_rsz_cents, 0) + COALESCE(p.withheld_tax_cents, 0)
+    + COALESCE(p.withheld_rsvz_cents, 0)
+  FROM counterparty_payments p WHERE p.payment_id = ${paymentId}
+  ORDER BY p.revision DESC LIMIT 1)`;
+/** A link to a payment that was corrected to "not made" settles nothing. */
+const COUNTS = `(s.payment_id IS NULL OR ${paymentTotal('s.payment_id')} > 0)`;
+
+/** What document `d` still asks (an invoice) or still has to set off (a credit note). */
+export const OPEN_DOCUMENT_CENTS = `(d.net_cents + d.vat_cents - COALESCE((
+  SELECT SUM(s.amount_cents) FROM supplier_invoice_settlements s
+  WHERE CASE d.kind WHEN 'invoice' THEN s.invoice_id ELSE s.credit_note_id END = d.id
+    AND ${COUNTS}), 0))`;
+
+const LEFT = (paymentId: string): string => `(${paymentTotal(paymentId)} - COALESCE((
+  SELECT SUM(s.amount_cents) FROM supplier_invoice_settlements s
+  WHERE s.payment_id = ${paymentId}), 0))`;
+
+/** The newest entry of each payment `n`, with what no invoice names yet. */
+const PAYMENTS = `SELECT n.payment_id AS paymentId, n.company_number AS companyNumber,
+    n.paid_on AS paidOn, n.invoice_reference AS invoiceReference,
+    ${paymentTotal('n.payment_id')} AS totalCents, ${LEFT('n.payment_id')} AS leftCents
+  FROM counterparty_payments n
+  WHERE n.revision = (SELECT max(m.revision) FROM counterparty_payments m
+    WHERE m.payment_id = n.payment_id)`;
+
+const FIELDS = `s.id, s.invoice_id AS invoiceId, s.payment_id AS paymentId,
+  s.credit_note_id AS creditNoteId, s.paid_on AS paidOn, s.amount_cents AS amountCents,
+  s.recorded_at AS recordedAt`;
+
+/**
+ * What settled a supplier's invoice (BC70, ADR 0135). Each change is written with its audit event on
+ * the invoice, which holds what kind of link it is only: never a company, a day or an amount.
+ */
+export class D1SettlementStore implements SettlementStore {
+  constructor(
+    private readonly db: D1Database,
+    private readonly newId: () => string = () => crypto.randomUUID(),
+  ) {}
+
+  async documents(limit: number): Promise<PayableDocument[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT d.id, d.kind, d.company_number AS companyNumber, d.supplier_name AS supplierName,
+           d.number, d.issued_on AS issuedOn, d.due_on AS dueOn, d.project_id AS projectId,
+           d.net_cents AS netCents, d.vat_cents AS vatCents, ${OPEN_DOCUMENT_CENTS} AS openCents,
+           o.state AS approval
+         FROM supplier_invoices d LEFT JOIN supplier_invoice_orders o ON o.invoice_id = d.id
+         ORDER BY d.issued_on DESC, d.recorded_at DESC, d.id LIMIT ?`,
+      )
+      .bind(limit)
+      .all<PayableDocument>();
+    return rows.results;
+  }
+
+  async settlements(): Promise<ListedSettlement[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT ${FIELDS}, NOT ${COUNTS} AS cancelled,
+           COALESCE(s.paid_on, (SELECT c.issued_on FROM supplier_invoices c
+             WHERE c.id = s.credit_note_id), (SELECT p.paid_on FROM counterparty_payments p
+             WHERE p.payment_id = s.payment_id ORDER BY p.revision DESC LIMIT 1)) AS "on"
+         FROM supplier_invoice_settlements s ORDER BY s.recorded_at DESC, s.id LIMIT 5000`,
+      )
+      .all<Omit<ListedSettlement, 'cancelled'> & { cancelled: number }>();
+    return rows.results.map((row) => ({ ...row, cancelled: row.cancelled === 1 }));
+  }
+
+  async unlinkedPayments(): Promise<UnlinkedPayment[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT * FROM (${PAYMENTS}) WHERE leftCents > 0
+         ORDER BY paidOn DESC, paymentId LIMIT 1000`,
+      )
+      .all<UnlinkedPayment>();
+    return rows.results;
+  }
+
+  async get(id: string): Promise<Settlement | null> {
+    return this.db
+      .prepare(`SELECT ${FIELDS} FROM supplier_invoice_settlements s WHERE s.id = ?`)
+      .bind(id)
+      .first<Settlement>();
+  }
+
+  async openCents(documentId: string): Promise<number | null> {
+    const row = await this.db
+      .prepare(`SELECT ${OPEN_DOCUMENT_CENTS} AS cents FROM supplier_invoices d WHERE d.id = ?`)
+      .bind(documentId)
+      .first<{ cents: number }>();
+    return row?.cents ?? null;
+  }
+
+  async payment(paymentId: string): Promise<Omit<UnlinkedPayment, 'paymentId'> | null> {
+    return this.db
+      .prepare(`${PAYMENTS} AND n.payment_id = ?`)
+      .bind(paymentId)
+      .first<UnlinkedPayment>();
+  }
+
+  private audit(action: string, id: string, actorId: string, at: string): D1PreparedStatement {
+    return this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         SELECT ?1, ?2, ?3, 'supplier-invoice', invoice_id, ?5, json_object('by',
+           CASE WHEN payment_id IS NOT NULL THEN 'payment'
+             WHEN credit_note_id IS NOT NULL THEN 'credit-note' ELSE 'day' END)
+         FROM supplier_invoice_settlements WHERE id = ?4`,
+      )
+      .bind(this.newId(), actorId, action, id, at);
+  }
+
+  async add(value: Settlement, actorId: string): Promise<'added' | 'duplicate' | 'refused'> {
+    try {
+      // Checked again while writing, so two people linking at once cannot settle more than there is.
+      const [result] = await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO supplier_invoice_settlements
+               (id, invoice_id, payment_id, credit_note_id, paid_on, amount_cents, recorded_at)
+             SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
+             WHERE ?6 <= (SELECT ${OPEN_DOCUMENT_CENTS} FROM supplier_invoices d WHERE d.id = ?2)
+               AND (?4 IS NULL
+                 OR ?6 <= (SELECT ${OPEN_DOCUMENT_CENTS} FROM supplier_invoices d WHERE d.id = ?4))
+               AND (?3 IS NULL OR ?6 <= ${LEFT('?3')})`,
+          )
+          .bind(
+            value.id,
+            value.invoiceId,
+            value.paymentId,
+            value.creditNoteId,
+            value.paidOn,
+            value.amountCents,
+            value.recordedAt,
+          ),
+        this.audit('supplier-invoice.settled', value.id, actorId, value.recordedAt),
+      ]);
+      return (result?.meta.changes ?? 0) === 1 ? 'added' : 'refused';
+    } catch (error: unknown) {
+      if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return 'duplicate';
+      throw error;
+    }
+  }
+
+  async remove(id: string, actorId: string, at: string): Promise<boolean> {
+    // The audit event is written first, while the row still says what it was.
+    const [, result] = await this.db.batch([
+      this.audit('supplier-invoice.settlement-removed', id, actorId, at),
+      this.db.prepare('DELETE FROM supplier_invoice_settlements WHERE id = ?').bind(id),
+    ]);
+    return (result?.meta.changes ?? 0) === 1;
+  }
+}

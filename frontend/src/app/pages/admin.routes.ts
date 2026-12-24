@@ -96,6 +96,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/supplier-invoices',
     loadComponent: () => import('./supplier-invoices').then((m) => m.SupplierInvoicesPage),
   },
+  // Which of them to pay this week, and what settled them (BC70, ADR 0135).
+  {
+    path: 'withholding-checks/supplier-invoices/to-pay',
+    loadComponent: () => import('./supplier-to-pay').then((m) => m.SupplierToPay),
+  },
   // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
   {
     path: 'withholding-checks/supplier-invoices/:id/order',
@@ -104,6 +109,11 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
   { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },
+  // Quotations without an answer (BC69, ADR 0134); before the one by id.
+  {
+    path: 'quotations/follow-up',
+    loadComponent: () => import('./quotation-follow-up').then((m) => m.QuotationFollowUp),
+  },
   {
     path: 'quotations/:id',
     loadComponent: () => import('./quotation').then((m) => m.QuotationPage),

@@ -131,6 +131,10 @@ export interface DeletedCounterpartyPayments {
 export interface DeletedSupplierInvoices {
   readonly invoices: number;
   readonly auditEvents: number;
+  /** Customers' payments and reminders on invoices past the same years (BC66, ADR 0133). */
+  readonly customerPaymentEntries: number;
+  /** Bankruptcy files closed before them (BC77, ADR 0136). */
+  readonly bankruptcyFiles: number;
 }
 
 /** Accident log lines past the company's years (BC37, ADR 0112), with their audit events. */

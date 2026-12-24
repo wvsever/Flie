@@ -400,6 +400,8 @@ export async function sweepOldRecords(
       withholdingChecks.checks === 0 &&
       counterpartyPayments.payments === 0 &&
       supplierInvoices.invoices === 0 &&
+      supplierInvoices.customerPaymentEntries === 0 &&
+      supplierInvoices.bankruptcyFiles === 0 &&
       lendingNotes.notes === 0 &&
       accidentLog.accidents === 0 &&
       privacyLog.entries === 0 &&

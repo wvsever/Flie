@@ -55,6 +55,8 @@ export type ChoiceCard =
   | 'privacyLog'
   | 'maintenanceRegister'
   | 'energyEvidence'
+  | 'customerPayments'
+  | 'bankruptcyFiles'
   | PayrollChoiceCard
   | 'wasteRegister';
 /**
@@ -196,6 +198,9 @@ export interface CompanyChoices extends Partial<PayrollChoices> {
   /** Boilers and cooling in service (BC57), and energy evidence per project (BC62); both off by default. */
   readonly maintenanceRegister?: boolean;
   readonly energyEvidence?: boolean;
+  /** Customers' payments and reminders (BC66), and bankruptcy files (BC77); both off by default. */
+  readonly customerPayments?: boolean;
+  readonly bankruptcyFiles?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -278,6 +283,8 @@ const ASBESTOS_CHECK: readonly Option<boolean>[] = [
 const REGISTERS = [
   { field: 'maintenanceRegister', key: 'maintenance', link: '/maintenance' },
   { field: 'energyEvidence', key: 'energy', link: '/sites' },
+  { field: 'customerPayments', key: 'customerPayments', link: '/invoices/payments' },
+  { field: 'bankruptcyFiles', key: 'bankruptcy', link: '/invoices/bankruptcies' },
 ] as const;
 type RegisterField = (typeof REGISTERS)[number]['field'];
 const WASTE_REGISTER: readonly Option<boolean>[] = [
@@ -1597,6 +1604,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftRegisters = signal<Readonly<Record<RegisterField, boolean>>>({
     maintenanceRegister: false,
     energyEvidence: false,
+    customerPayments: false,
+    bankruptcyFiles: false,
   });
   protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
@@ -1786,6 +1795,8 @@ export class CompanyChoicesPage implements OnInit {
     this.draftRegisters.set({
       maintenanceRegister: choices.maintenanceRegister ?? false,
       energyEvidence: choices.energyEvidence ?? false,
+      customerPayments: choices.customerPayments ?? false,
+      bankruptcyFiles: choices.bankruptcyFiles ?? false,
     });
     this.draftWasteRegister.set(choices.wasteRegister ?? false);
   }

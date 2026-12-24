@@ -132,6 +132,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Public tender dates decision | [docs/adr/0126-public-tender-dates.md](adr/0126-public-tender-dates.md) |
 | Street and neighbour photos decision | [docs/adr/0127-street-and-neighbour-photos.md](adr/0127-street-and-neighbour-photos.md) |
 | Vehicle fine letters decision | [docs/adr/0128-vehicle-fine-letters.md](adr/0128-vehicle-fine-letters.md) |
+| Customers' payments and reminders decision | [docs/adr/0133-customer-payments-and-reminders.md](adr/0133-customer-payments-and-reminders.md) |
+| Quotation follow-up decision | [docs/adr/0134-quotation-follow-up.md](adr/0134-quotation-follow-up.md) |
+| Supplier invoices to pay decision | [docs/adr/0135-supplier-invoices-to-pay.md](adr/0135-supplier-invoices-to-pay.md) |
+| Bankruptcy claim files decision | [docs/adr/0136-bankruptcy-claim-files.md](adr/0136-bankruptcy-claim-files.md) |
 | Detailed statement of a public claim decision | [docs/adr/0094-claim-detailed-statement.md](adr/0094-claim-detailed-statement.md) |
 | Contractor recognition decision | [docs/adr/0083-contractor-recognition.md](adr/0083-contractor-recognition.md) |
 | Prevention documents decision | [docs/adr/0084-prevention-documents.md](adr/0084-prevention-documents.md) |

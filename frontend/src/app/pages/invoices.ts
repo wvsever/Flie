@@ -55,7 +55,9 @@ const text = (form: FormData, name: string): string => {
         <h1>{{ i18n.t('invoices.title') }}</h1>
         <p class="muted">{{ i18n.t('invoices.hint') }}</p>
         <p class="small">
-          <a routerLink="/invoices/price-revision">{{ i18n.t('priceRevision.title') }}</a>
+          <a routerLink="/invoices/price-revision">{{ i18n.t('priceRevision.title') }}</a> ·
+          <a routerLink="/invoices/payments">{{ i18n.t('customerPayments.title') }}</a> ·
+          <a routerLink="/invoices/bankruptcies">{{ i18n.t('bankruptcy.title') }}</a>
         </p>
       </header>
 

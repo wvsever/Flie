@@ -1342,6 +1342,11 @@ export const INVOICE_TEXT: Record<
     /** The insulated wall of the renovation premium sheet, and an invented brand (BC17). */
     readonly wallInsulation: string;
     readonly insulationBrand: string;
+    /** An invented bankrupt customer and what they still owe (BC77). */
+    readonly bankruptCustomer: string;
+    readonly trustee: string;
+    readonly bankruptWork: string;
+    readonly bankruptMaterial: string;
   }
 > = {
   nl: {
@@ -1356,6 +1361,10 @@ export const INVOICE_TEXT: Record<
     creditNote: 'Vorderingsstaat 2 te hoog ingediend; vervangen door een nieuwe staat.',
     wallInsulation: 'Buitenmuur langs buiten geïsoleerd, minerale wol 14 cm',
     insulationBrand: 'Voorbeeldwol (demo)',
+    bankruptCustomer: 'Voorbeeldwinkel (demo)',
+    trustee: 'Curator Voorbeeld, Rechtsstraat 3, 9999 Voorbeeldstad (demo)',
+    bankruptWork: 'Vloer gelegd, nog geen factuur',
+    bankruptMaterial: 'Stelling, 12 m, staat nog op de werf',
   },
   fr: {
     sellerAddress: 'Rue Exemple 1\n9999 Villexemple (démo)',
@@ -1369,5 +1378,9 @@ export const INVOICE_TEXT: Record<
     creditNote: 'État d’avancement 2 trop élevé ; remplacé par un nouvel état.',
     wallInsulation: 'Mur extérieur isolé par l’extérieur, laine minérale 14 cm',
     insulationBrand: 'Laine Exemple (démo)',
+    bankruptCustomer: 'Magasin Exemple (démo)',
+    trustee: 'Curateur Exemple, rue du Droit 3, 9999 Villexemple (démo)',
+    bankruptWork: 'Sol posé, pas encore facturé',
+    bankruptMaterial: 'Échafaudage, 12 m, encore sur le chantier',
   },
 };

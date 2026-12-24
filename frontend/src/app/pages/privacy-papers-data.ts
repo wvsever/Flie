@@ -74,7 +74,9 @@ export const KIND_IDS = [
   'dossier',
   'attendance',
   'customers',
+  'customer-payments',
   'counterparties',
+  'bankruptcies',
   'messages',
   'agents',
   'privacy-log',
@@ -593,6 +595,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       ),
     ],
   },
+  'customer-payments': {
+    name: {
+      nl: 'Betalingen van klanten',
+      fr: 'Paiements des clients',
+      en: 'Payments by customers',
+    },
+    data: {
+      nl: 'Per factuur de dag en het bedrag van elke betaling, verstuurde herinneringen, particulier of niet, en of de klant de factuur betwist',
+      fr: 'Par facture, le jour et le montant de chaque paiement, les rappels envoyés, particulier ou non, et une éventuelle contestation',
+      en: 'Per invoice the day and amount of each payment, reminders sent, private person or not, and whether the customer disputes it',
+    },
+    purpose: {
+      nl: 'Opvolgen welke facturen betaald of te laat zijn',
+      fr: 'Suivre les factures payées ou en retard',
+      en: 'Following which invoices are paid or late',
+    },
+    groups: ['customers'],
+    when: ['choice.customerPayments'],
+    periods: [
+      {
+        setting: 'choice.paymentYears',
+        unit: 'years',
+        from: {
+          nl: 'na de factuur en de laatste notitie',
+          fr: 'après la facture et la dernière note',
+          en: 'after the invoice and its last entry',
+        },
+      },
+    ],
+  },
   counterparties: {
     name: {
       nl: 'Aannemers en leveranciers',
@@ -628,6 +660,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'na het jaar van de betaling of factuur',
           fr: 'après l’année du paiement ou de la facture',
           en: 'after the year of the payment or invoice',
+        },
+      },
+    ],
+  },
+  bankruptcies: {
+    name: {
+      nl: 'Dossiers bij een faillissement',
+      fr: 'Dossiers en cas de faillite',
+      en: 'Files for a bankruptcy',
+    },
+    data: {
+      nl: 'Naam en ondernemingsnummer van de failliete klant of onderaannemer, dagen uit het vonnis, naam en adres van de curator, wat nog openstaat',
+      fr: 'Nom et numéro d’entreprise du client ou sous-traitant en faillite, dates du jugement, nom et adresse du curateur, ce qui reste dû',
+      en: 'Name and company number of the bankrupt customer or subcontractor, days in the judgment, name and address of the trustee, what is still owed',
+    },
+    purpose: {
+      nl: 'Een schuldvordering op tijd voorbereiden',
+      fr: 'Préparer une déclaration de créance à temps',
+      en: 'Preparing a claim in time',
+    },
+    groups: ['customers', 'traders'],
+    when: ['choice.bankruptcyFiles'],
+    periods: [
+      {
+        setting: 'choice.paymentYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten van het dossier',
+          fr: 'après la clôture du dossier',
+          en: 'after the file was closed',
         },
       },
     ],
@@ -918,6 +980,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Onderhoud van ketels en koeling, met wie het deed',
     fr: 'Entretien des chaudières et du froid, avec qui l’a fait',
     en: 'Maintenance of boilers and cooling, with who did it',
+  },
+  'choice.customerPayments': {
+    nl: 'Betalingen van klanten en herinneringen',
+    fr: 'Paiements des clients et rappels',
+    en: 'Payments by customers and reminders',
+  },
+  'choice.bankruptcyFiles': {
+    nl: 'Dossiers bij een faillissement',
+    fr: 'Dossiers en cas de faillite',
+    en: 'Files for a bankruptcy',
   },
   'choice.workerEnergyPhoto': {
     nl: 'Foto van de isolatie op de telefoon',

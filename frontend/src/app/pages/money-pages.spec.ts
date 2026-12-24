@@ -1,0 +1,509 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import type { Type } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { localToday, shiftDays } from '../shared/today';
+import { settle } from '../testing/settle';
+import { Bankruptcies } from './bankruptcies';
+import { claimState, claimTotal, lateUntil, type BankruptcyFile } from './bankruptcy-rules';
+import { CustomerPaymentsPage } from './customer-payments';
+import type { CollectedInvoice } from './customer-payment-rules';
+import { OfficeReminder } from './office-reminder';
+import { QuotationFollowUp } from './quotation-follow-up';
+import { groupOf, reasonCounts, type FollowUp } from './quotation-follow-up-rules';
+import { SupplierToPay } from './supplier-to-pay';
+import {
+  groupOf as payGroup,
+  sourcesFor,
+  type PayableDocument,
+  type ToPay,
+} from './supplier-to-pay-rules';
+
+// BC66, BC69, BC70 and BC77 (ADRs 0133 to 0136). Every party, number and amount is invented.
+const TODAY = localToday('Europe/Brussels');
+const API = '/api/v1';
+
+/** Opens a page and answers its first readings, in the order it makes them. */
+async function render<T>(page: Type<T>, ...answers: readonly (readonly [string, object])[]) {
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+  });
+  const http = TestBed.inject(HttpTestingController);
+  const fixture = TestBed.createComponent(page);
+  fixture.detectChanges();
+  const answer = async (path: string, body: object): Promise<void> => {
+    http.expectOne({ method: 'GET', url: `${API}${path}` }).flush(body);
+    await settle(fixture);
+  };
+  await settle(fixture);
+  for (const [path, body] of answers) await answer(path, body);
+  const root = fixture.nativeElement as HTMLElement;
+  const text = (within = ''): string =>
+    ((within === '' ? root : root.querySelector(within))?.textContent ?? '').replace(/\s+/g, ' ');
+  const button = (name: string): HTMLButtonElement => {
+    const found = [...root.querySelectorAll('button')].find((known) =>
+      (known.getAttribute('aria-label') ?? known.textContent).trim().startsWith(name),
+    );
+    if (found === undefined) throw new Error(name);
+    return found;
+  };
+  const click = (name: string): void => {
+    button(name).click();
+    fixture.detectChanges();
+  };
+  const fill = (id: string, value: string, event = 'input'): void => {
+    const input = root.querySelector<HTMLInputElement>(id);
+    if (input === null) throw new Error(id);
+    input.value = value;
+    input.dispatchEvent(new Event(event));
+    fixture.detectChanges();
+  };
+  return { http, fixture, root, text, button, click, fill, answer };
+}
+
+describe('CustomerPaymentsPage', () => {
+  const invoice = (over: Partial<CollectedInvoice> = {}): CollectedInvoice => ({
+    id: 'i1',
+    number: '2026-0001',
+    projectLabel: 'House (demo)',
+    billToName: 'Customer Example',
+    billToAddress: 'Example Street 1',
+    billToVatNumber: null,
+    customerReference: null,
+    issuedOn: shiftDays(TODAY, -60),
+    dueOn: shiftDays(TODAY, -20),
+    grossCents: 100_000,
+    creditedCents: 0,
+    sellerName: 'Company Example',
+    sellerAddress: 'Example Street 2',
+    sellerVatNumber: 'BE 0000.000.000',
+    sellerBankAccount: 'BE00 0000',
+    customerKind: 'consumer',
+    disputedSince: null,
+    version: 2,
+    entries: [],
+    ...over,
+  });
+  const listed = (...invoices: CollectedInvoice[]) => ({
+    enabled: true,
+    years: 7,
+    truncated: false,
+    invoices,
+  });
+  const PATH = '/customer-payments';
+
+  it('records a payment of what is open, and shows the invoice as paid', async () => {
+    const page = await render(CustomerPaymentsPage, [PATH, listed(invoice())]);
+    expect(page.text('[data-group=late-30]')).toContain('€1,000.00 open');
+    page.click('Payment or reminder for 2026-0001');
+    expect(page.root.querySelector<HTMLInputElement>('#entry-amount')?.value).toBe('1000.00');
+    page.click('Save');
+    const request = page.http.expectOne({
+      method: 'POST',
+      url: `${API}/invoices/i1/payment-entries`,
+    });
+    expect(request.request.body).toMatchObject({
+      kind: 'payment',
+      happenedOn: TODAY,
+      amountCents: 100_000,
+      channel: null,
+    });
+    request.flush({});
+    await settle(page.fixture);
+    const entry = { id: 'e1', kind: 'payment', happenedOn: TODAY, channel: null } as const;
+    await page.answer(PATH, listed(invoice({ entries: [{ ...entry, amountCents: 100_000 }] })));
+    expect(page.text('[data-group=settled]')).toContain('2026-0001');
+    expect(page.root.querySelector('flie-office-paper')).toBeNull();
+  });
+
+  it('writes a first reminder with the facts, a last day and no costs', async () => {
+    const page = await render(CustomerPaymentsPage, [PATH, listed(invoice())]);
+    page.click('Payment or reminder for 2026-0001');
+    const letter = page.text('article');
+    for (const part of [
+      'Company Example',
+      'BE 0000.000.000',
+      'Customer Example',
+      'Still to pay: €1,000.00',
+      'You have up to and including',
+      'We ask no interest and no costs',
+    ])
+      expect(letter).toContain(part);
+    expect(letter).not.toContain('Earlier reminder');
+  });
+
+  it('gives no new term after the first reminder, and says until when that one ran', async () => {
+    const reminder = {
+      id: 'e1',
+      kind: 'reminder',
+      happenedOn: shiftDays(TODAY, -15),
+      amountCents: null,
+      channel: 'electronic',
+    } as const;
+    const page = await render(CustomerPaymentsPage, [
+      PATH,
+      listed(invoice({ entries: [reminder] })),
+    ]);
+    expect(page.text()).toContain('The term of the first reminder ran up to and including');
+    page.click('Payment or reminder for 2026-0001');
+    expect(page.text('article')).toContain('Earlier reminder');
+    expect(page.text('article')).toContain('We ask you to pay this amount now.');
+  });
+
+  it('proposes no reminder for a disputed invoice', async () => {
+    const page = await render(CustomerPaymentsPage, [
+      PATH,
+      listed(invoice({ disputedSince: TODAY })),
+    ]);
+    page.click('Payment or reminder for 2026-0001');
+    expect(page.text('[data-group=disputed]')).toContain('Flie proposes no reminder.');
+    expect(page.root.querySelector('article')).toBeNull();
+  });
+
+  it('loads the invoices again when somebody changed the customer first', async () => {
+    const page = await render(CustomerPaymentsPage, [PATH, listed(invoice())]);
+    page.click('Payment or reminder for 2026-0001');
+    page.fill('#customer-kind', 'business', 'change');
+    const request = page.http.expectOne({ method: 'PUT', url: `${API}/invoices/i1/collection` });
+    expect(request.request.body).toEqual({
+      customerKind: 'business',
+      disputedSince: null,
+      version: 2,
+    });
+    request.flush({ reason: 'stale-version' }, { status: 409, statusText: 'Conflict' });
+    await settle(page.fixture);
+    await page.answer(PATH, listed(invoice({ version: 3 })));
+    expect(page.text('[role=alert]')).toContain('Somebody else changed this');
+  });
+
+  it('shows only a link to the choice while it is off', async () => {
+    const page = await render(CustomerPaymentsPage, [PATH, { ...listed(), enabled: false }]);
+    expect(page.text()).toContain('does not follow customers’ payments');
+    expect(page.root.querySelector('a[href="/settings/choices"]')).not.toBeNull();
+  });
+});
+
+describe('QuotationFollowUp', () => {
+  const item = (over: Partial<FollowUp> = {}): FollowUp => ({
+    revisionId: 'r1',
+    quotationId: 'q1',
+    projectLabel: 'House (demo)',
+    title: 'Roof',
+    number: 2,
+    state: 'in-review',
+    sentAt: `${shiftDays(TODAY, -14)}T10:00:00.000Z`,
+    decidedAt: null,
+    grossCents: 500_000,
+    validUntil: null,
+    askAgainOn: null,
+    lostReason: null,
+    version: 0,
+    ...over,
+  });
+
+  it('sorts by the day to ask again and the last day of the price', () => {
+    expect(groupOf(item(), TODAY)).toBe('waiting');
+    expect(groupOf(item({ askAgainOn: TODAY }), TODAY)).toBe('ask');
+    expect(groupOf(item({ askAgainOn: shiftDays(TODAY, 1) }), TODAY)).toBe('waiting');
+    expect(groupOf(item({ validUntil: TODAY }), TODAY)).toBe('waiting');
+    expect(groupOf(item({ validUntil: shiftDays(TODAY, -1) }), TODAY)).toBe('expired');
+    const lost = item({ state: 'rejected' });
+    expect(groupOf(lost, TODAY)).toBe('lost');
+    expect(
+      reasonCounts([lost, { ...lost, lostReason: 'price' }, { ...lost, lostReason: 'price' }]),
+    ).toEqual([
+      { reason: 'price', count: 2 },
+      { reason: null, count: 1 },
+    ]);
+  });
+
+  it('gives a question to copy and saves the next day to ask', async () => {
+    const page = await render(QuotationFollowUp, [
+      '/quotation-follow-ups',
+      { followUps: [item({ askAgainOn: TODAY, validUntil: shiftDays(TODAY, -1), version: 1 })] },
+    ]);
+    expect(page.text('[data-group=ask]')).toContain('Roof');
+    page.click('Follow up: Roof');
+    expect(page.text('article')).toContain('our quotation “Roof”');
+    expect(page.text('article')).toContain('The price held up to');
+    page.click('In 14 days');
+    page.click('Save');
+    const request = page.http.expectOne({
+      method: 'PUT',
+      url: `${API}/quotation-revisions/r1/follow-up`,
+    });
+    expect(request.request.body).toEqual({
+      validUntil: shiftDays(TODAY, -1),
+      askAgainOn: shiftDays(TODAY, 14),
+      lostReason: null,
+      version: 1,
+    });
+    request.flush({});
+    await settle(page.fixture);
+    await page.answer('/quotation-follow-ups', { followUps: [] });
+    expect(page.text()).toContain('No quotations waiting for an answer.');
+  });
+});
+
+describe('SupplierToPay', () => {
+  const invoice = (over: Partial<PayableDocument> = {}): PayableDocument => ({
+    id: 's1',
+    kind: 'invoice',
+    companyNumber: '0876543270',
+    supplierName: 'Roofing Example',
+    number: 'SYNTH-17',
+    issuedOn: shiftDays(TODAY, -40),
+    dueOn: shiftDays(TODAY, -1),
+    projectId: null,
+    netCents: 100_000,
+    vatCents: 0,
+    openCents: 100_000,
+    approval: null,
+    ...over,
+  });
+  const payment = (paymentId: string, leftCents: number, invoiceReference: string | null) => ({
+    paymentId,
+    companyNumber: '0876543270',
+    paidOn: TODAY,
+    invoiceReference,
+    totalCents: leftCents,
+    leftCents,
+  });
+  const all = (over: Partial<ToPay> = {}): ToPay => ({
+    documents: [invoice()],
+    settlements: [],
+    payments: [],
+    truncated: false,
+    ...over,
+  });
+  const checks = (outcome: string) => ({
+    checks: [
+      {
+        id: 'c1',
+        companyNumber: '0876543270',
+        counterpartyName: 'Roofing Example',
+        checkedAt: new Date().toISOString(),
+        recordedAt: new Date().toISOString(),
+        outcome,
+      },
+    ],
+    counterparties: [],
+    projects: [],
+    staleAfterDays: 7,
+    settingsVersion: 1,
+  });
+
+  it('sorts by due day, credit notes and settled documents apart', () => {
+    const on = (days: number) => payGroup(invoice({ dueOn: shiftDays(TODAY, days) }), TODAY);
+    expect([on(-1), on(0), on(7), on(8)]).toEqual(['overdue', 'week', 'week', 'later']);
+    expect(payGroup(invoice({ dueOn: null }), TODAY)).toBe('no-day');
+    expect(payGroup(invoice({ kind: 'credit-note' }), TODAY)).toBe('credit');
+    expect(payGroup(invoice({ openCents: 0 }), TODAY)).toBe('settled');
+  });
+
+  it('offers the payment that names the invoice first, and never another company’s', () => {
+    const payments = [
+      payment('p1', 500, null),
+      payment('p2', 100_000, null),
+      payment('p3', 200_000, 'invoice synth 17'),
+      { ...payment('p4', 100_000, 'SYNTH-17'), companyNumber: '0102030439' },
+    ];
+    const note = invoice({ id: 's2', kind: 'credit-note', openCents: 30_000 });
+    expect(
+      sourcesFor(invoice(), all({ documents: [invoice(), note], payments })).map(
+        ({ value, cents }) => [value, cents],
+      ),
+    ).toEqual([
+      ['payment:p3', 100_000],
+      ['payment:p2', 100_000],
+      ['payment:p1', 500],
+      ['credit:s2', 30_000],
+      ['day', 100_000],
+    ]);
+  });
+
+  it('names the company’s own period beside a check that is too old', async () => {
+    const old = checks('obligation');
+    const page = await render(
+      SupplierToPay,
+      [
+        '/withholding-checks',
+        {
+          ...old,
+          checks: old.checks.map((check) => ({
+            ...check,
+            checkedAt: new Date(Date.now() - 20 * 86_400_000).toISOString(),
+          })),
+        },
+      ],
+      ['/supplier-invoices-to-pay', all({})],
+    );
+    const line = page.root.querySelector('[data-advice=stale]')?.textContent;
+    expect(line).toContain('7');
+    expect(line).not.toContain('{');
+  });
+
+  it('shows the check beside an open invoice and links the payment that settled it', async () => {
+    const page = await render(
+      SupplierToPay,
+      ['/withholding-checks', checks('obligation')],
+      ['/supplier-invoices-to-pay', all({ payments: [payment('p1', 65_000, 'SYNTH-17')] })],
+    );
+    expect(page.root.querySelector('[data-advice=obligation]')).not.toBeNull();
+    page.click('SYNTH-17 was paid');
+    page.click('Link');
+    const request = page.http.expectOne({
+      method: 'POST',
+      url: `${API}/supplier-invoices/s1/settlements`,
+    });
+    expect(request.request.body).toMatchObject({
+      paymentId: 'p1',
+      creditNoteId: null,
+      paidOn: null,
+      amountCents: 65_000,
+    });
+    request.flush({ reason: 'over-payment' }, { status: 422, statusText: 'Unprocessable' });
+    await settle(page.fixture);
+    expect(page.text('[role=alert]')).toContain('more than is left of that payment');
+  });
+});
+
+describe('Bankruptcies', () => {
+  const file = (over: Partial<BankruptcyFile> = {}): BankruptcyFile => ({
+    id: 'b1',
+    partyKind: 'customer',
+    partyName: 'Customer Example',
+    companyNumber: null,
+    judgmentOn: shiftDays(TODAY, -40),
+    claimBy: shiftDays(TODAY, -5),
+    court: null,
+    trustee: 'Trustee Example',
+    enteredOn: null,
+    reference: null,
+    closedOn: null,
+    lines: [{ kind: 'work', invoiceId: null, description: 'Roof', amountCents: 5_000 }],
+    version: 1,
+    ...over,
+  });
+  const listed = (...files: BankruptcyFile[]) => ({ enabled: true, years: 7, files });
+  const off = { enabled: false, years: 7, invoices: [], truncated: false };
+
+  it('knows where a claim stands and when a late one ends', () => {
+    const on = (days: number) => claimState(file({ claimBy: shiftDays(TODAY, days) }), TODAY);
+    expect([on(-1), on(0), on(30), on(31)]).toEqual(['passed', 'soon', 'soon', 'open']);
+    expect(claimState(file({ claimBy: null }), TODAY)).toBe('no-day');
+    expect(claimState(file({ enteredOn: TODAY }), TODAY)).toBe('entered');
+    expect(claimState(file({ enteredOn: TODAY, closedOn: TODAY }), TODAY)).toBe('closed');
+    expect([lateUntil('2026-12-14'), lateUntil('2028-02-29')]).toEqual([
+      '2027-12-14',
+      '2029-02-28',
+    ]);
+    expect(
+      claimTotal([
+        ...file().lines,
+        { kind: 'other', invoiceId: null, description: 'Door', amountCents: null },
+      ]),
+    ).toEqual({
+      cents: 5_000,
+      without: 1,
+    });
+  });
+
+  it('warns once the last day has passed, and prints the list for the claim', async () => {
+    const page = await render(
+      Bankruptcies,
+      ['/bankruptcy-files', listed(file())],
+      ['/customer-payments', off],
+      ['/invoices', { invoices: [], taxCodes: [], settings: null }],
+    );
+    expect(page.text('[data-file]')).toContain('A late claim shares only in what was not paid out');
+    page.click('List for the claim: Customer Example');
+    expect(page.text('article')).toContain('Trustee and address: Trustee Example');
+    expect(page.text('article')).toContain('Work not invoiced: Roof, €50.00');
+  });
+
+  it('starts a file with what is still open on the customer’s invoices', async () => {
+    const invoice = {
+      id: 'i1',
+      number: '2026-0001',
+      billToName: 'Customer  example',
+      grossCents: 100_000,
+      creditedCents: 0,
+      entries: [{ id: 'e1', kind: 'payment', amountCents: 40_000 }],
+    };
+    const page = await render(
+      Bankruptcies,
+      ['/bankruptcy-files', listed()],
+      ['/customer-payments', { ...off, enabled: true, invoices: [invoice] }],
+    );
+    page.fill('#file-name', 'Customer Example');
+    page.fill('#file-judgmentOn', shiftDays(TODAY, -3));
+    page.click('Add this customer’s invoices (1)');
+    page.click('Save');
+    const request = page.http.expectOne({ method: 'POST', url: `${API}/bankruptcy-files` });
+    expect(request.request.body).toMatchObject({
+      partyKind: 'customer',
+      partyName: 'Customer Example',
+      claimBy: null,
+      lines: [
+        {
+          kind: 'invoice',
+          invoiceId: 'i1',
+          description: 'Invoice 2026-0001',
+          amountCents: 60_000,
+        },
+      ],
+    });
+    request.flush({});
+    await settle(page.fixture);
+    await page.answer('/bankruptcy-files', listed(file()));
+  });
+
+  it('loads a file again when somebody changed it first', async () => {
+    const page = await render(
+      Bankruptcies,
+      ['/bankruptcy-files', listed(file())],
+      ['/customer-payments', off],
+      ['/invoices', { invoices: [], taxCodes: [], settings: null }],
+    );
+    page.click('Change: Customer Example');
+    page.click('Save');
+    page.http
+      .expectOne({ method: 'PUT', url: `${API}/bankruptcy-files/b1` })
+      .flush({ reason: 'stale-version' }, { status: 409, statusText: 'Conflict' });
+    await settle(page.fixture);
+    await page.answer('/bankruptcy-files', listed(file({ trustee: 'Another', version: 2 })));
+    expect(page.text('[role=alert]')).toContain('It is loaded again.');
+    expect(page.root.querySelector<HTMLInputElement>('#file-trustee')?.value).toBe('Another');
+  });
+});
+
+describe('OfficeReminder', () => {
+  it('counts what is late and names the first day to enter a claim', async () => {
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 1,
+        quotationsToAsk: 2,
+        supplierInvoicesDue: 0,
+        claimDays: [shiftDays(TODAY, -1)],
+      },
+    ]);
+    expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/invoices/bankruptcies',
+      '/invoices/payments',
+      '/quotations/follow-up',
+    ]);
+    expect(page.text()).toContain('1 customer invoice is late');
+    expect(page.text()).toContain('the last day for your claim was');
+  });
+
+  it('shows nothing when there is nothing to do', async () => {
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      { lateInvoices: 0, quotationsToAsk: 0, supplierInvoicesDue: 0, claimDays: [] },
+    ]);
+    expect(page.root.querySelector('[data-office-reminder]')).toBeNull();
+  });
+});
