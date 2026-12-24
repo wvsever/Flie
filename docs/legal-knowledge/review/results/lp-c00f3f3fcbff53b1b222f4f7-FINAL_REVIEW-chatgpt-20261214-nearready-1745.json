@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c00f3f3fcbff53b1b222f4f7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261214-nearready-1745"
+  },
+  "baseCommit": "07412150da6eedf441df513a0ea0d3acdf70775d",
+  "startedAt": "2026-12-15T09:37:00Z",
+  "completedAt": "2026-12-15T14:51:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006",
+    "lk-e731b69a-e25a-4b13-8c40-8df9b31c000f",
+    "lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a",
+    "lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008",
+    "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006",
+      "inputSha256": "937242c7ea135f01ab1dbfa757ac3c3c041c8499548a94d88fe83f77562e3eeb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Annex IV point 9(c) specifies the category and date, but the operative first-placement prohibition is Article 11(1). The action merely says listed for restriction. Military exemption, ecodesign exception and Commission time-limited authorization are not captured as concrete market-scope qualifications. Fixed double-duct equipment counts as split under Annex IV footnote 1.",
+          "proposedCorrection": "Bind Article 11(1), (2), (5) and Annex IV footnote 1 to the prohibition; distinguish commissioning under Article 13(19)-(20) from first placement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "2029 future obligation; no blanket ban on installation or continued use."
+    },
+    {
+      "propositionId": "lk-e731b69a-e25a-4b13-8c40-8df9b31c000f",
+      "inputSha256": "594ec08f2324830f6e7f6f3d71491fb563dc7fca865c659b7e74f9aa22f64960",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 11(1) second subparagraph sets three cumulative limitations for necessary parts of existing Annex IV equipment; the proposition accurately captures this scoped exception.",
+      "attestation": {
+        "propositionSha256": "594ec08f2324830f6e7f6f3d71491fb563dc7fca865c659b7e74f9aa22f64960",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 11(1) second subparagraph sets three cumulative limitations for necessary parts of existing Annex IV equipment; the proposition accurately captures this scoped exception.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a",
+      "inputSha256": "7f8ae3a0e292ba295a5194c63b961d2ad35da5995932cbbb6f51ed39a627922f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f035e43d85fcbd96c49bcc2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-497598a68edaaeee9122ed45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-007e898595e952ff18898ec2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 25(1)-(5) supports the future 2028 prohibition, territory qualification, implementing-act exceptions and distinction from products made using HFCs. Does not determine actual counterpart status.",
+      "attestation": {
+        "propositionSha256": "7f8ae3a0e292ba295a5194c63b961d2ad35da5995932cbbb6f51ed39a627922f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 25(1)-(5) supports the future 2028 prohibition, territory qualification, implementing-act exceptions and distinction from products made using HFCs. Does not determine actual counterpart status.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008",
+      "inputSha256": "7f645b6505da64f64d965a880ef52df0a028677dc75b00634af5e742fd218a7c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 13(16) requires operator documentation for paragraph 10–15 derogations, retained at least five years, available upon request. Paragraph 17 notification is a separate obligation.",
+      "attestation": {
+        "propositionSha256": "7f645b6505da64f64d965a880ef52df0a028677dc75b00634af5e742fd218a7c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 13(16) requires operator documentation for paragraph 10–15 derogations, retained at least five years, available upon request. Paragraph 17 notification is a separate obligation.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+      "inputSha256": "3a166c379312865ecb70ec8ce7e67bf0e68f2118fd70a2ca3f3a2f2137816293",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex VI does not include every component indiscriminately: only emissive components fulfilling broadly the same function are relevant; unlisted substances default to zero and mass contribution tolerance is ±1%. The weighted formula alone is incomplete.",
+          "proposedCorrection": "Add the qualifying component rule, default zero for other unlisted substances, prescribed GWP values and weight tolerance, with evidence from the whole Annex VI passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2286bc285d1013bedd6b7b35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Formula is accurate but incomplete for use in threshold decisions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 6.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2
+    }
+  ],
+  "notes": "Independent review of unchanged digest-bound records, with current digest revalidation and renewed lease. Non-blind conservatively because previous session context/raw metadata was available. Archived binding evidence and context consulted; official EUR-Lex successor instruments checked for identified currency findings. No proposition edited; not an executable compliance rule."
+}
