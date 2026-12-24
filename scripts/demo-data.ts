@@ -4743,6 +4743,18 @@ const DATE_COLUMNS = new Set([
   'last_day',
   'notice_date',
   'rva_date',
+  // Street photos, access notices and vehicle fine letters (BC54, BC60).
+  'answered_on',
+  'closed_on',
+  'facts_on',
+  'from_on',
+  'invited_on',
+  'link_ended_on',
+  'restored_on',
+  'sent_on',
+  'signed_on',
+  'taken_on',
+  'until_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
