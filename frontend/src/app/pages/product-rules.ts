@@ -20,6 +20,8 @@ export interface HazardousProduct extends ProductSheet {
   readonly supplier: string | null;
   /** What a person read on the label or the sheet. */
   readonly diisocyanates: Diisocyanates;
+  /** What section 14 of the sheet says about transport, as a person copied it (BC78). */
+  readonly transportLine: string | null;
   readonly version: number;
 }
 export interface SiteProduct extends HazardousProduct {

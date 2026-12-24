@@ -1,0 +1,127 @@
+import { expect, test } from './fixtures';
+import { expectNoAxeViolations, signInAs } from './support';
+
+// BC67, BC72, BC73 and BC78 (ADRs 0137 to 0140): the office's registers, from an administrator's
+// first line to the paper it prints.
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+);
+const day = (offset: number): string =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+    Date.now() + offset * 86_400_000,
+  );
+
+test('company papers, the office year and the reminder on the Overview', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/dossier');
+  await page.getByRole('link', { name: 'Company papers' }).click();
+  await page.getByLabel('Kind of paper').selectOption('lease');
+  await page.getByLabel('Name', { exact: true }).fill('Yard lease (demo)');
+  await page.getByLabel('Ends on').fill(day(200));
+  await page.getByLabel('Last day to give notice').fill(day(9));
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Saved.');
+  const list = page.getByRole('region', { name: 'Papers', exact: true });
+  await expect(list).toContainText('Notice day soon');
+  await expectNoAxeViolations(page);
+
+  await page.goto('/');
+  await expect(page.locator('[data-office-due]')).toContainText(
+    'Company papers that end or need notice: 1',
+  );
+  await page.goto('/company-papers');
+  await page.getByRole('button', { name: 'Renew: Yard lease (demo)' }).click();
+  await page.getByLabel('Ends on').fill(day(565));
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(list.getByRole('listitem')).toHaveCount(1);
+  await expect(list).not.toContainText('Notice day soon');
+
+  await page.getByRole('link', { name: 'The office year' }).click();
+  await page.getByRole('button', { name: 'Tick Prevention action plan for next year' }).click();
+  await page.getByLabel('Where the proof is').fill('Green binder');
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Save', exact: true }).first().click();
+  await expect(page.getByRole('region', { name: /^Lines for/ })).toContainText('Green binder');
+});
+
+test('a hired machine, and things handed to a worker once the company turns it on', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/tools');
+  await page.getByLabel('Name', { exact: true }).fill('Mini digger (demo)');
+  await page.getByLabel('Owned or hired').selectOption('hired');
+  await page.getByLabel('Hired from').fill('Example Hire (demo)');
+  await page.getByLabel('Hire starts on').fill(day(-1));
+  await page.getByLabel('Hire ends on').fill(day(3));
+  await page.getByLabel('Cost per day, without VAT').fill('145');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('article', { name: 'Still on hire' })).toContainText(
+    '2 days: €290.00',
+  );
+  await expectNoAxeViolations(page);
+
+  await page.goto('/worker-items');
+  await page.getByRole('link', { name: 'Company choices' }).click();
+  const card = page.getByRole('region', { name: 'Things handed to workers' });
+  await card.getByLabel(/^Yes:/).check();
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  await card.getByRole('link', { name: 'Open the list' }).click();
+  await page.getByLabel('What', { exact: true }).fill('Harness (demo)');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('button', { name: /^Receipt to sign/ }).click();
+  await expect(page.getByRole('article', { name: 'Receipt to sign' })).toContainText(
+    'Harness (demo)',
+  );
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Returned today: Harness (demo)' }).click();
+  await expect(page.getByText('Nobody has anything from the company.')).toBeVisible();
+});
+
+test('a theft with a photo and a summary, and the products on board of a van', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/damage-files');
+  await page.getByLabel('What happened').selectOption('theft');
+  await page.getByLabel('Day it happened or was found').fill(day(-1));
+  await page.getByLabel('Place', { exact: true }).fill('Harbour site (demo)');
+  await page.getByLabel('What was damaged or stolen, and how').fill('Two drills gone.');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('button', { name: /^Photos and summary/ }).click();
+  await page
+    .getByLabel('Add a photo')
+    .setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: PNG });
+  await expect(page.getByRole('status')).toContainText('Photo saved.');
+  const sheet = page.getByRole('article', { name: 'Summary for the insurer' });
+  await expect(sheet.getByRole('img')).toHaveCount(1);
+  await expect(sheet).toContainText('Two drills gone.');
+  await expectNoAxeViolations(page);
+
+  const made = await page.evaluate(async () => {
+    const send = (path: string, body: object) =>
+      fetch(`/api/v1${path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+    const van = await send('/vehicles', { label: 'Load van (demo)', unit: 'km' });
+    const product = await send('/hazardous-products', {
+      id: crypto.randomUUID(),
+      name: 'Aerosol (demo)',
+      diisocyanates: 'no',
+      transportLine: 'UN 1950 (demo)',
+    });
+    return [van.status, product.status];
+  });
+  expect(made).toEqual([201, 201]);
+  await page.goto('/vehicle-loads');
+  await page.getByLabel('Vehicle', { exact: true }).selectOption({ label: 'Load van (demo)' });
+  await page.getByLabel('Product', { exact: true }).selectOption({ label: 'Aerosol (demo)' });
+  await page.getByLabel('Packages').fill('6');
+  await page.getByLabel('In each package').fill('0,75');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const load = page.getByRole('article', { name: 'Dangerous products on board' });
+  await expect(load).toContainText('UN 1950 (demo)');
+  await expect(load).toContainText('In all: 4.5 l');
+  await expectNoAxeViolations(page);
+});

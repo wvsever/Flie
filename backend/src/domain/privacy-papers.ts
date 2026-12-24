@@ -96,6 +96,8 @@ export const PRIVACY_CHOICES = {
   energyEvidence: false,
   customerPayments: true,
   bankruptcyFiles: true,
+  workerItems: true,
+  officeMail: false,
   workerEnergyPhoto: true,
   paySpecialWork: true,
   payShiftHours: true,

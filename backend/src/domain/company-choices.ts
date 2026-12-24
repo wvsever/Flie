@@ -233,6 +233,10 @@ export interface CompanyChoiceValues {
    * declaration (BC62, ADR 0117). Off by default, on the same terms.
    */
   readonly energyEvidence: boolean;
+  /** Whether the company records what it handed to each worker (BC72, ADR 0138); off by default. */
+  readonly workerItems: boolean;
+  /** Whether a weekly e-mail says how much office work is due, as counts (BC67, ADR 0137). */
+  readonly officeMail: boolean;
   /**
    * Whether the office records what customers paid and which reminders it sent (BC66, ADR 0133). Off
    * by default; private customers' payments are personal data, kept as many years as `paymentYears`.
@@ -361,6 +365,8 @@ export type ChoiceCard =
   | 'energyEvidence'
   | 'customerPayments'
   | 'bankruptcyFiles'
+  | 'workerItems'
+  | 'officeMail'
   | 'sickPay'
   | 'partTime'
   | 'teamWork'
@@ -395,6 +401,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'energyEvidence',
   'customerPayments',
   'bankruptcyFiles',
+  'workerItems',
+  'officeMail',
   'sickPay',
   'partTime',
   'teamWork',
@@ -480,6 +488,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   energyEvidence: false,
   customerPayments: false,
   bankruptcyFiles: false,
+  workerItems: false,
+  officeMail: false,
   sickPaySize: null,
   sickPaySizeOn: null,
   sickPayOffice: null,
@@ -525,6 +535,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     energyEvidence: null,
     customerPayments: null,
     bankruptcyFiles: null,
+    workerItems: null,
+    officeMail: null,
     sickPay: null,
     partTime: null,
     teamWork: null,
@@ -627,7 +639,7 @@ function readAddedChoices(
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
- * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, the equipment register, the
+ * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, the equipment register, the
  * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51 or BC55, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -807,6 +819,10 @@ export function readChoiceValues(
   if (typeof customerPayments !== 'boolean') return { ok: false, field: 'customerPayments' };
   const bankruptcyFiles = body['bankruptcyFiles'] ?? current.bankruptcyFiles;
   if (typeof bankruptcyFiles !== 'boolean') return { ok: false, field: 'bankruptcyFiles' };
+  const workerItems = body['workerItems'] ?? current.workerItems;
+  if (typeof workerItems !== 'boolean') return { ok: false, field: 'workerItems' };
+  const officeMail = body['officeMail'] ?? current.officeMail;
+  if (typeof officeMail !== 'boolean') return { ok: false, field: 'officeMail' };
   const added = readAddedChoices(body, current);
   if ('field' in added) return { ok: false, field: added.field };
   const installerNotices = body['installerNotices'] ?? current.installerNotices;
@@ -876,6 +892,8 @@ export function readChoiceValues(
       energyEvidence,
       customerPayments,
       bankruptcyFiles,
+      workerItems,
+      officeMail,
       ...added.values,
       installerNotices,
       installerNoticeYears,
@@ -951,6 +969,8 @@ export function changedCards(
   if (before.energyEvidence !== after.energyEvidence) changed.push('energyEvidence');
   if (before.customerPayments !== after.customerPayments) changed.push('customerPayments');
   if (before.bankruptcyFiles !== after.bankruptcyFiles) changed.push('bankruptcyFiles');
+  if (before.workerItems !== after.workerItems) changed.push('workerItems');
+  if (before.officeMail !== after.officeMail) changed.push('officeMail');
   const differs = (...fields: readonly Field[]): boolean =>
     fields.some((field) => before[field] !== after[field]);
   if (differs('sickPaySize', 'sickPaySizeOn', 'sickPayOffice', 'sickPayOfficeUrl', 'sickPaySender'))

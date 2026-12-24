@@ -148,6 +148,39 @@ export type RouteId =
   | 'maintenanceContract.update'
   | 'maintenanceContract.remove'
   | 'handoverReminders.get'
+  | 'companyPapers.list'
+  | 'companyPapers.add'
+  | 'companyPaper.update'
+  | 'companyPaper.remove'
+  | 'officeTasks.list'
+  | 'officeTasks.add'
+  | 'officeTask.update'
+  | 'officeTask.remove'
+  | 'officeTicks.list'
+  | 'officeTicks.add'
+  | 'officeTick.update'
+  | 'officeTick.remove'
+  | 'tools.list'
+  | 'tools.add'
+  | 'tool.update'
+  | 'tool.remove'
+  | 'workerItems.list'
+  | 'workerItems.add'
+  | 'workerItem.update'
+  | 'workerItem.remove'
+  | 'damageFiles.list'
+  | 'damageFiles.add'
+  | 'damageFile.update'
+  | 'damageFile.remove'
+  | 'vehicleLoads.list'
+  | 'vehicleLoads.add'
+  | 'vehicleLoad.update'
+  | 'vehicleLoad.remove'
+  | 'damageFile.photos'
+  | 'damageFile.photo.get'
+  | 'damageFile.photo.put'
+  | 'damageFile.photo.remove'
+  | 'officeDue.get'
   | 'maintainedAppliances.list'
   | 'maintainedAppliances.add'
   | 'maintainedAppliance.update'
@@ -798,6 +831,37 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'maintenanceContract.update', DELETE: 'maintenanceContract.remove' },
   },
   { path: '/handover-reminders', methods: { GET: 'handoverReminders.get' } },
+  // The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140).
+  { path: '/office-due', methods: { GET: 'officeDue.get' } },
+  { path: '/company-papers', methods: { GET: 'companyPapers.list', POST: 'companyPapers.add' } },
+  {
+    path: '/company-papers/:id',
+    methods: { PUT: 'companyPaper.update', DELETE: 'companyPaper.remove' },
+  },
+  { path: '/office-tasks', methods: { GET: 'officeTasks.list', POST: 'officeTasks.add' } },
+  { path: '/office-tasks/:id', methods: { PUT: 'officeTask.update', DELETE: 'officeTask.remove' } },
+  { path: '/office-ticks', methods: { GET: 'officeTicks.list', POST: 'officeTicks.add' } },
+  { path: '/office-ticks/:id', methods: { PUT: 'officeTick.update', DELETE: 'officeTick.remove' } },
+  { path: '/tools', methods: { GET: 'tools.list', POST: 'tools.add' } },
+  { path: '/tools/:id', methods: { PUT: 'tool.update', DELETE: 'tool.remove' } },
+  { path: '/worker-items', methods: { GET: 'workerItems.list', POST: 'workerItems.add' } },
+  { path: '/worker-items/:id', methods: { PUT: 'workerItem.update', DELETE: 'workerItem.remove' } },
+  { path: '/damage-files', methods: { GET: 'damageFiles.list', POST: 'damageFiles.add' } },
+  { path: '/damage-files/:id', methods: { PUT: 'damageFile.update', DELETE: 'damageFile.remove' } },
+  { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
+  {
+    path: '/vehicle-loads/:id',
+    methods: { PUT: 'vehicleLoad.update', DELETE: 'vehicleLoad.remove' },
+  },
+  { path: '/damage-files/:id/photos', methods: { GET: 'damageFile.photos' } },
+  {
+    path: '/damage-files/:id/photos/:photoId',
+    methods: {
+      GET: 'damageFile.photo.get',
+      PUT: 'damageFile.photo.put',
+      DELETE: 'damageFile.photo.remove',
+    },
+  },
   {
     path: '/maintained-appliances',
     methods: { GET: 'maintainedAppliances.list', POST: 'maintainedAppliances.add' },

@@ -1,0 +1,39 @@
+import { env } from 'cloudflare:workers';
+import { expect, it } from 'vitest';
+import worker from '../../src/worker/index';
+import { DEMO, json, resetDatabase, signIn, call, workerEnv } from '../support/api';
+import { meteredD1, newMeter } from './metered-d1';
+
+// ADR 0137: the heaviest quiet night, with every period set, the weekly office e-mail sent and an
+// old damage file deleted, stays under D1's 50 calls per run on the free plan.
+it('sends the weekly office e-mail within the calls of one nightly run', async () => {
+  await resetDatabase();
+  const cookie = await signIn(DEMO.admin);
+  const current = await json<object>(await call('/api/v1/company-choices', { cookie }));
+  const body = { ...current, officeMail: true };
+  expect((await call('/api/v1/company-choices', { method: 'PUT', cookie, body })).status).toBe(200);
+  const at = new Date().toISOString();
+  await env.DB.batch([
+    env.DB.prepare(
+      'INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years, version, updated_by, updated_at) VALUES (1, 1, 1, 1, 1, 1, 1, ?, ?)',
+    ).bind(DEMO.admin, at),
+    env.DB.prepare(
+      "INSERT INTO company_papers (id, kind, name, notice_by, created_at, updated_at) VALUES ('p', 'other', 'Paper', '2026-01-01', ?1, ?1)",
+    ).bind(at),
+    env.DB.prepare(
+      "INSERT INTO damage_files (id, kind, happened_on, place, description, closed_on, created_at, updated_at) VALUES ('d', 'theft', '2020-01-01', 'x', 'y', '2020-02-01', ?1, ?1)",
+    ).bind(at),
+  ]);
+  const meter = newMeter();
+  await worker.scheduled(
+    { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+    workerEnv({
+      DB: meteredD1(env.DB, meter),
+      MAIL_PROVIDER: 'mock',
+      MAIL_FROM: 'Office <office@example.invalid>',
+    }),
+  );
+  expect(await env.DB.prepare('SELECT state FROM office_mails').first('state')).toBe('sent');
+  expect(await env.DB.prepare('SELECT count(*) AS n FROM damage_files').first('n')).toBe(0);
+  expect(meter.calls).toBeLessThan(50);
+});

@@ -107,6 +107,9 @@ async function fixture(): Promise<void> {
       "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'plumbing', '2026-01-01', ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
     env.DB.prepare(
+      "INSERT INTO worker_items (id, worker_id, kind, name, quantity, given_on, created_at, updated_at) VALUES (?1, ?2, 'protective', 'Harness (demo)', 1, '2026-01-05', ?3, ?3)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
       "INSERT INTO privacy_log (id, kind, received_on, request_type, worker_id, note, created_at, updated_at) VALUES (?, 'request', '2026-01-05', 'access', ?, 'Asked by letter', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
@@ -417,6 +420,7 @@ describe('personal data export', () => {
         'travelDays',
         'supplementHours',
         'ownTools',
+        'workerItems',
         'teamWork',
         'teamWorkConfirmed',
         'vehicleAssignments',

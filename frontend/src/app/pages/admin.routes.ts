@@ -48,6 +48,26 @@ export const ADMIN_ROUTES: Routes = [
     path: 'maintenance/contracts',
     loadComponent: () => import('./maintenance-contracts').then((m) => m.MaintenanceContracts),
   },
+  // The office's plain registers (BC67, BC72, BC73, BC78; ADRs 0137 to 0140), linked from the
+  // Dossier, Vehicles, Workers and Hazardous products pages.
+  {
+    path: 'company-papers',
+    loadComponent: () => import('./company-papers').then((m) => m.CompanyPapers),
+  },
+  { path: 'office-year', loadComponent: () => import('./office-year').then((m) => m.OfficeYear) },
+  { path: 'tools', loadComponent: () => import('./tools').then((m) => m.Tools) },
+  {
+    path: 'worker-items',
+    loadComponent: () => import('./worker-items').then((m) => m.WorkerItems),
+  },
+  {
+    path: 'damage-files',
+    loadComponent: () => import('./damage-files').then((m) => m.DamageFiles),
+  },
+  {
+    path: 'vehicle-loads',
+    loadComponent: () => import('./vehicle-loads').then((m) => m.VehicleLoads),
+  },
   // Boilers and cooling in service for customers, a company choice (BC57, ADR 0116).
   {
     path: 'maintenance',

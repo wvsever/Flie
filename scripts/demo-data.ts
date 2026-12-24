@@ -3023,6 +3023,7 @@ async function companyChoices(): Promise<{
     // Boilers and cooling in service, and energy evidence per project: on here only (ADR 0116, 0117).
     maintenanceRegister: true,
     energyEvidence: true,
+    workerItems: true,
     workerEnergyPhoto: true,
     // Complaints and repairs after handover; also on here only (ADR 0130).
     afterSales: true,
@@ -4542,6 +4543,7 @@ async function hazardousProducts(): Promise<number> {
     sheetOn: addDays(today, -200),
     sheetLanguage: language,
     diisocyanates: 'yes',
+    transportLine: text.office.transportLine,
   });
   await api('admin', 'POST', '/hazardous-products', {
     id: primer,
@@ -4570,6 +4572,106 @@ async function hazardousProducts(): Promise<number> {
   return (
     await api<{ products: unknown[] }>('sup1', 'GET', `/worksites/${siteIds.mechelen}/products`)
   ).products.length;
+}
+
+/**
+ * The office's registers (ADRs 0137 to 0140): a policy, a lease to give notice on, a yearly task
+ * and a tick; a hired digger due back soon and an own drill; a harness and a key handed over; a
+ * theft to report, without photos; and what is on board of a van, one product without its
+ * transport line. All invented. Returns how many lines ask for a look.
+ */
+async function officeRegisters(vehicleId: string): Promise<number> {
+  const words = text.office;
+  const add = async (path: string, line: object): Promise<string> => {
+    const id = randomUUID();
+    await api('admin', 'POST', path, { id, ...line });
+    return id;
+  };
+  const paperId = await add('/company-papers', {
+    kind: 'insurance',
+    name: words.policy,
+    otherParty: words.insurer,
+    reference: 'SYNTH-POLICY-1',
+    startsOn: addDays(today, -165),
+    endsOn: addDays(today, 200),
+    noticeBy: addDays(today, 110),
+    keptAt: words.binder,
+  });
+  await add('/company-papers', {
+    kind: 'lease',
+    name: words.lease,
+    otherParty: words.lessor,
+    reference: 'SYNTH-LEASE-1',
+    endsOn: addDays(today, 195),
+    noticeBy: addDays(today, 12),
+    keptAt: words.binder,
+  });
+  const year = Number(today.slice(0, 4));
+  await add('/office-tasks', { name: words.task, dueDay: 30, dueMonth: 6, firstYear: year });
+  await add('/office-ticks', {
+    year,
+    line: 'replacement-days',
+    outcome: 'done',
+    doneOn: addDays(today, -6),
+    proof: words.binder,
+  });
+  await add('/tools', {
+    kind: 'machine',
+    name: words.digger,
+    identifier: 'SYNTH-DIGGER-1',
+    ownership: 'hired',
+    owner: words.hirer,
+    worksiteId: siteIds.mechelen,
+    placedOn: addDays(today, -9),
+    hiredOn: addDays(today, -9),
+    hireEndsOn: addDays(today, 4),
+    dayCostCents: 14_500,
+    conformity: 'yes',
+    conformityPlace: words.binder,
+  });
+  const toolId = await add('/tools', {
+    kind: 'tool',
+    name: words.drill,
+    identifier: 'SYNTH-DRILL-1',
+    ownership: 'own',
+    vehicleId,
+    conformity: 'unknown',
+  });
+  const handed = { workerId: workerOf('e3'), quantity: 1, givenOn: addDays(today, -60) };
+  await add('/worker-items', { ...handed, kind: 'protective', name: words.harness });
+  await add('/worker-items', { ...handed, kind: 'key', name: words.key, identifier: 'SYNTH-K7' });
+  await add('/damage-files', {
+    kind: 'theft',
+    happenedOn: addDays(today, -2),
+    place: words.place,
+    description: words.theft,
+    worksiteId: siteIds.mechelen,
+    toolId,
+    paperId,
+    policeReference: 'SYNTH-PV-1',
+    reportBy: addDays(today, 6),
+    estimatedCents: 118_000,
+  });
+  const { products } = await api<{ products: { id: string }[] }>(
+    'admin',
+    'GET',
+    '/hazardous-products',
+  );
+  for (const [index, product] of products.entries())
+    await add('/vehicle-loads', {
+      vehicleId,
+      productId: product.id,
+      packages: 6 - index * 4,
+      amountThousandths: 750 + index * 4250,
+      unit: 'l',
+      countedOn: addDays(today, -3),
+    });
+  const due = await api<Record<'papers' | 'tools' | 'damage', number>>(
+    'admin',
+    'GET',
+    '/office-due',
+  );
+  return due.papers + due.tools + due.damage;
 }
 
 /**
@@ -5460,6 +5562,17 @@ const DATE_COLUMNS = new Set([
   // Safety data sheets (BC49) and waste removals (BC52).
   'sheet_on',
   'removed_on',
+  // The office's registers (BC67, BC72, BC73, BC78).
+  'notice_by',
+  'placed_on',
+  'hired_on',
+  'hire_ends_on',
+  'gone_on',
+  'next_inspection_on',
+  'returned_on',
+  'report_by',
+  'answer_by',
+  'counted_on',
   // The accident and first-aid log (BC37).
   'happened_on',
   'told_on',
@@ -5566,6 +5679,7 @@ const CLOCK_TIMES = new Set([
   'absence_request_days.starts_at',
   'absence_request_days.ends_at',
   'accident_log.happened_at',
+  'damage_files.happened_at',
   'vehicle_letters.facts_at',
 ]);
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
@@ -5613,7 +5727,8 @@ async function writeSnapshot(file: string): Promise<string> {
         table === 'snag_photos' ||
         table === 'ground_finding_photos' ||
         table === 'condition_photos' ||
-        table === 'after_sales_photos') &&
+        table === 'after_sales_photos' ||
+        table === 'damage_photos') &&
       records.length > 0
     ) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
@@ -5813,6 +5928,7 @@ async function main(): Promise<void> {
     const inspected = await equipmentRegister();
     const products = await hazardousProducts();
     const receiptsMissing = await wasteRemovals();
+    const officeDue = await officeRegisters(papers.van1.vehicleId);
     const accidents = await accidentLog();
     const maintained = await appliances();
     const handedOver = await afterHandover();
@@ -6192,6 +6308,7 @@ async function main(): Promise<void> {
       ['energy evidence of the flats, linked to a delivery', energyKept],
       ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
       ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],
+      ['a lease, a hired digger and a theft for the office to look at', officeDue === 3],
       ['a letter about a van to answer, and one answered', letters === 2],
       [
         'one late customer invoice, one quotation to ask about, one overdue supplier invoice and one claim to enter',

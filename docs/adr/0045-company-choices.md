@@ -185,3 +185,6 @@ Accepted by the agent on 24 December 2026 with [ADR 0114](0114-hazardous-product
 ## Amendment: complaints and repairs after handover (24 December 2026)
 
 After the project owner accepted BC64 ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)), one more card, off by default, asks whether the company keeps complaints and repairs after handover in Flie, and for how many years a closed one stays, 1 to 11 and 10 by default ([ADR 0130](0130-after-sales.md)). Both are rows of `company_choice_values`, so no column is added. The card on boilers and cooling in service now also covers maintenance contracts ([ADR 0132](0132-maintenance-contracts.md)). A body without the fields keeps the stored values.
+## Amendment: things handed to workers, and the weekly office e-mail (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0138](0138-tools-and-items.md) and [ADR 0137](0137-office-registers.md). Two more cards, off by default: whether administrators record what each worker received and returned (`workerItems`), which the server refuses while it is off, and whether Flie e-mails the company once a week how many office dates need a look (`officeMail`). A body without the fields keeps the stored values.

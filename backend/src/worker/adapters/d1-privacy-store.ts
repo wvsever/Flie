@@ -380,6 +380,14 @@ const SECTIONS: readonly {
           FROM own_tools WHERE worker_id = ?1 ORDER BY starts_on`,
   },
   {
+    // Things the company handed to them (BC72, ADR 0138), also while the choice is off.
+    name: 'workerItems',
+    by: 'worker',
+    sql: `SELECT id, kind, name, identifier, quantity, given_on AS givenOn,
+            returned_on AS returnedOn, created_at AS createdAt
+          FROM worker_items WHERE worker_id = ?1 ORDER BY given_on, id`,
+  },
+  {
     // The teams they were confirmed in, or not (BC51, ADR 0125), without who else was in them.
     name: 'teamWork',
     by: 'worker',
@@ -956,6 +964,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM travel_days WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM supplement_hours WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM own_tools WHERE worker_id = ?1').bind(w),
+      // Things handed to them (BC72, ADR 0138).
+      this.db.prepare('DELETE FROM worker_items WHERE worker_id = ?1').bind(w),
       // Their privacy requests stay as proof of the answer, by dates and type only (ADR 0119).
       this.db.prepare('UPDATE privacy_log SET note = NULL WHERE worker_id = ?1').bind(w),
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.

@@ -151,6 +151,9 @@ describe('erasing a person', () => {
         "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'bricklaying', '2026-03-02', '2026-03-03T07:00:00.000Z')",
       ).bind(crypto.randomUUID(), person.workerId),
       env.DB.prepare(
+        "INSERT INTO worker_items (id, worker_id, kind, name, quantity, given_on, created_at, updated_at) VALUES (?, ?, 'key', 'Shed key (demo)', 1, '2026-03-02', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), person.workerId),
+      env.DB.prepare(
         "INSERT INTO privacy_log (id, kind, received_on, request_type, worker_id, note, created_at, updated_at) VALUES (?, 'request', '2026-03-02', 'erasure', ?, 'Asked by letter', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
       ).bind(crypto.randomUUID(), person.workerId),
     ]);
@@ -247,6 +250,7 @@ describe('erasing a person', () => {
     expect(await count('travel_days WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('supplement_hours WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('own_tools WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('worker_items WHERE worker_id = ?', person.workerId)).toBe(0);
     // Their privacy request keeps its dates, without what the office noted.
     expect(await count('privacy_log WHERE worker_id = ? AND note IS NULL', person.workerId)).toBe(
       1,

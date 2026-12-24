@@ -416,6 +416,23 @@ export interface DemoText {
     readonly nextStep: string;
     readonly contract: string;
   };
+  /** Lines in the office's registers (ADRs 0137 to 0140); every company named is invented. */
+  readonly office: {
+    readonly policy: string;
+    readonly insurer: string;
+    readonly lease: string;
+    readonly lessor: string;
+    readonly binder: string;
+    readonly task: string;
+    readonly digger: string;
+    readonly hirer: string;
+    readonly drill: string;
+    readonly harness: string;
+    readonly key: string;
+    readonly place: string;
+    readonly theft: string;
+    readonly transportLine: string;
+  };
   /** Two invented hazardous products (BC49, ADR 0114). */
   readonly products: {
     readonly foam: string;
@@ -733,6 +750,22 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       nextStep: 'Dakwerker laten kijken',
       contract: 'Jaarlijks onderhoud gasketel (demo)',
     },
+    office: {
+      policy: 'Polis materiaal op de werf (demo)',
+      insurer: 'Voorbeeld Verzekeringen (demo)',
+      lease: 'Huur van de loods (demo)',
+      lessor: 'Voorbeeld Vastgoed (demo)',
+      binder: 'Groene map op kantoor',
+      task: 'Jaarrekening klaarmaken',
+      digger: 'Minigraver (demo)',
+      hirer: 'Voorbeeld Verhuur (demo)',
+      drill: 'Kernboor (demo)',
+      harness: 'Valharnas (demo)',
+      key: 'Sleutel van de loods (demo)',
+      place: 'Werfkeet in Mechelen (demo)',
+      theft: 'Twee boormachines weg uit de werfkeet. Het slot was geforceerd.',
+      transportLine: 'UN 1950, spuitbussen, klasse 2.1 (demo)',
+    },
     products: {
       foam: 'PU-schuim Voorbeeld (demo)',
       primer: 'Primer Voorbeeld (demo)',
@@ -1043,6 +1076,22 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       leak: 'Infiltration au châssis de toit après de fortes pluies (démo)',
       nextStep: 'Faire venir le couvreur',
       contract: 'Entretien annuel de la chaudière gaz (démo)',
+    },
+    office: {
+      policy: 'Police matériel de chantier (demo)',
+      insurer: 'Exemple Assurances (demo)',
+      lease: 'Bail du hangar (demo)',
+      lessor: 'Exemple Immobilier (demo)',
+      binder: 'Classeur vert au bureau',
+      task: 'Préparer les comptes annuels',
+      digger: 'Mini-pelle (demo)',
+      hirer: 'Exemple Location (demo)',
+      drill: 'Carotteuse (demo)',
+      harness: 'Harnais antichute (demo)',
+      key: 'Clé du hangar (demo)',
+      place: 'Baraque de chantier à Malines (demo)',
+      theft: 'Deux foreuses disparues de la baraque. La serrure était forcée.',
+      transportLine: 'UN 1950, aérosols, classe 2.1 (demo)',
     },
     products: {
       foam: 'Mousse PU Exemple (démo)',
