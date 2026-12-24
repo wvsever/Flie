@@ -1,0 +1,60 @@
+{
+ "errors": [
+  {
+   "code": "RESULT_EVIDENCE_BINDING_INVALID",
+   "message": "asserted result bindings are not current"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-24T02:51:41Z",
+  "executorCommit": "bf360370e23dd2f9c4e764d71973aa7df78f95a2",
+  "requestCommit": "7995a3d62ad54addc0c421480c720f6065fb8e3f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 864120702,
+   "processPeakRssBytes": 565768192,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 864119961,
+   "waitedChildCpuNanoseconds": 138500000,
+   "waitedChildPeakRssBytes": 565768192
+  },
+  "runAttempt": "1",
+  "runId": "51494851163",
+  "startedAt": "2026-12-24T02:51:40Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-5a4965a4-c04f-4497-96fe-096939397254",
+ "requestSha256": "6a01ab2a90b47846c67c427590ac5710fcf623b1ef2995fb4dfc5e7157c33fb5",
+ "result": {
+  "blockers": [
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+    "passageId": "p-4dc82e955b7e7db11736821e",
+    "propositionId": "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+    "sourceId": "flemish-rainwater-decree-2023"
+   },
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7",
+    "passageId": "p-6ec7e2272857d66f9ddc5c96",
+    "propositionId": "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+    "sourceId": "flemish-permit-free-acts-architect-amendment-decree-2026-07-10"
+   },
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad",
+    "passageId": "p-cbd7e860d2a5a3d63def2606",
+    "propositionId": "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+    "sourceId": "vcro-codex"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-a",
+ "status": "STALE"
+}
