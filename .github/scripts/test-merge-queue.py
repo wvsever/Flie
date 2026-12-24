@@ -1690,13 +1690,32 @@ class QueueSimulation(unittest.TestCase):
         self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
         del self.gh.required_checks["h1"]
         self.gh.main = "m1"
-        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
         self.gh.up_to_date.add("h1")
         q.record_durable_refusal(pull, self.gh.main, self.gh.runs["h1"][-1])
         self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
         self.assertEqual(self.gh.deleted_labels(), [])
         self.gh.comments.clear()
         self.assertTrue(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(len(self.gh.deleted_labels()), 1)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_blocked_candidate_behind_main_returns_only_after_its_ci_passed(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"), ci="failure")
+        self.gh.main = "m1"
+        recover = lambda: q.recover_blocked_candidate(pull, OWNER, self.gh.main)  # noqa: E731
+        self.assertFalse(recover())
+        self.gh.runs["h1"][-1]["conclusion"] = "success"  # the failed job was re-run
+        self.gh.required_checks["h1"] = []
+        self.assertFalse(recover())
+        del self.gh.required_checks["h1"]
+        self.gh.threads[1] = 1
+        self.assertFalse(recover())
+        self.gh.threads[1] = 0
+        q.record_sync_refusal(pull, self.gh.main)
+        self.assertFalse(recover())
+        self.gh.comments.clear()
+        self.assertEqual(self.gh.deleted_labels(), [])
+        self.assertTrue(recover())
         self.assertEqual(len(self.gh.deleted_labels()), 1)
         self.assertEqual(self.gh.merges(), [])
 
