@@ -1,0 +1,453 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0acb3afe3c66ec1aa762583f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "startedAt": "2026-12-24T09:36:56Z",
+  "completedAt": "2026-12-24T09:47:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2016-07-15",
+      "sourceSha256": "b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    }
+  ],
+  "assigned": [
+    "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+    "lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0",
+    "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+    "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+    "lk-c61cd07c-62a8-46c8-8e48-04e1db30260f",
+    "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+    "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+    "lk-eeb5571d-c9fe-4113-a95e-64b13acde096"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+      "inputSha256": "af32500d8d849abb057169485b6669ec3f3d7039154e02a19f78b8f8f73221b5",
+      "outputSha256": "af32500d8d849abb057169485b6669ec3f3d7039154e02a19f78b8f8f73221b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.6.1.1.10, first subparagraph, 1° (measures against spills), 2° (screw coupling or equivalent of the supply hose) and 3° (supervision by the operator or appointee) are three distinct duties; they share the trigger (filling of fixed tanks and tank vehicles) and the record explains the non-split, which is acceptable, but each point can be amended on its own.",
+          "proposedCorrection": "Keep as is or model 1°, 2° and 3° as three separate checks in Flie; no change to the legal statement needed.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Kept as one record, as the reviewer accepted: limitation 5 already explains that 1°, 2° and 3° of art. 5.6.1.1.10, first subparagraph, share the trigger ('Met betrekking tot het vullen van de vaste houders en tankwagens') and that art. 4 of the decree of 6 September 2024 replaced 4°, 6° and 8° and left 1° to 3° unchanged; Flie may model them as three checks. No change to the record.",
+          "resolutionEvidence": [
+            "p-a4f55eb337eb0996be2c044a",
+            "p-c3caa1966e48806e0a86b8e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3caa1966e48806e0a86b8e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited provisions and their amending decrees: not read; the archived Codex Vlaanderen (and, for the permit-free acts decree, Justel) consolidations were used."
+      ],
+      "notes": "No change; the MINOR atomicity finding is bounded by the existing limitation 5."
+    },
+    {
+      "propositionId": "lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0",
+      "inputSha256": "a3d3451b2ea2797e5b1b7644a8105b4fdb61e2a0b04b326b9fb4c1610ce0a3c8",
+      "outputSha256": "079fb142e6e6872363c33ab24eebb79149bd9b929e1dcdf93007124ac9cb3ff4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] The record does not point to the section-wide exemptions from the provisions on the construction and installation of tanks, pipes and filling point for existing tanks (arts. 5.6.1.2.11 § 2 and 5.6.1.3.17 § 2) and for tanks first classified in rubric 6.4 on 1 June 2015 (arts. 5.6.1.2.12 § 1 and 5.6.1.3.18 § 1), which its sibling record for 6° (lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a) does name. Whether a means of level measurement is such a construction or installation provision is not settled by the text.",
+          "proposedCorrection": "Add a limitation naming those regimes (lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a, lk-83637f00-8b4d-4643-96f6-e080808f3ffc) and stating that their effect on 5° is not concluded.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Read arts. 5.6.1.2.11 § 2, 5.6.1.3.17 § 2, 5.6.1.2.12 § 1 and 5.6.1.3.18 § 1 in the archived VLAREM II text: existing tanks are outside 'de bepalingen van deze afdeling betreffende de constructie- en de installatiewijze van de houders, de bijhorende leidingen en het vulpunt', and 1 June 2015 tanks also outside those on the filling place (and, above ground, the bund). Added as an exception naming lk-a0b92e34 and lk-83637f00, stating that whether the level-measurement means of 5° is such a provision is not settled by the text.",
+          "resolutionEvidence": [
+            "p-27cbe38b26c94a6b48b436d4",
+            "p-e1961126c2102ffaadb4764c",
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-0ff62a3fd331e5eebcc43b26"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited provisions and their amending decrees: not read; the archived Codex Vlaanderen (and, for the permit-free acts decree, Justel) consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: existing-tank and 1 June 2015 exemptions added as an exception with unconcluded reach over 5°."
+    },
+    {
+      "propositionId": "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+      "inputSha256": "71d21440c3803d5af722c4ae91914084f63829f6c15de471a69cad6bdbe0e910",
+      "outputSha256": "feee99a8ca4ffa9426a576f5691c4243942b872b04a7069b6894d5cb47422669",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says the general limits of arts. 1.2 to 1.6 apply to every exemption and refers to 'the companion proposition', but names no ID and has no relationship; that record exists (lk-37e9d586-bb62-4535-84c5-998610ba3c5e, arts. 1.2 to 1.6).",
+          "proposedCorrection": "Name lk-37e9d586-bb62-4535-84c5-998610ba3c5e in the limitation and consider a DEPENDS_ON relationship to it.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in part. Limitation 2 now names lk-37e9d586-bb62-4535-84c5-998610ba3c5e, in the same wording as the other records of the decree that name it. No DEPENDS_ON added: none of the 38 records of this decree that name lk-37e9d586 carries such an edge, and the general limits are context rather than a typed dependency of art. 12.4.",
+          "resolutionEvidence": [
+            "p-6fa19445bfbc2db0c1c94161"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The archived Justel text carries note (3) 'BVR 2026-02-06/03, art. 23, Inwerkingtreding: 01-03-2026', which only added the third paragraph (fibre-optic networks); that explains the Codex article version from 1 March 2026 and shows the first paragraph unchanged since 22 November 2018, so the limitation's doubt about the version in force can be narrowed.",
+          "proposedCorrection": "State that the 1 March 2026 article version results from the third paragraph added by art. 23 of the decree of 6 February 2026 and did not change the first paragraph.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived Justel text of art. 12.4 marks only the third paragraph '[3 ... glasvezelnetwerken ...]3' with note (3) 'BVR 2026-02-06/03, art. 23, 023; Inwerkingtreding : 01-03-2026', and art. 23 of the decree of 6 February 2026 (archived Codex text) reads 'Aan artikel 12.4 ... wordt een derde lid toegevoegd'. Limitation 0 and the timing now state that the 1 March 2026 version results from that third paragraph and left the first paragraph unchanged; changes after the archived consolidations remain unknown.",
+          "resolutionEvidence": [
+            "p-6fa19445bfbc2db0c1c94161",
+            "p-c9968c75ba111659ed6f9696"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fa19445bfbc2db0c1c94161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9968c75ba111659ed6f9696",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited provisions and their amending decrees: not read; the archived Codex Vlaanderen (and, for the permit-free acts decree, Justel) consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: currency narrowed to the 2026 third-paragraph amendment; companion record named by ID."
+    },
+    {
+      "propositionId": "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+      "inputSha256": "b2f81a2a1bdfce594e26be70a5a4079a23f771d721af81f0a13ca860665f2b23",
+      "outputSha256": "2ab7256ab98a23ddb1da338959607eb524bc34c8fe5bacaf9f3aa1fbdce9014f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.17.4.2.12 § 6 gives tanks already permitted under rubric 17.2 or 17.3 before 1 June 2015 that became subject to stricter conditions the same transitional rules as § 1 tanks for those stricter conditions; the record bounds this as not analysed, so the title's 'every tank other than' may still be too broad for that group.",
+          "proposedCorrection": "Add § 6 to the exceptions (or the title bound) once analysed; until then the limitation suffices.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Read art. 5.17.4.2.12 § 6 in the archived VLAREM II text: tanks permitted on 1 June 2015 (or applied for before it) under rubric 17.2 or 17.3 as it then applied and classified in the amended rubrics from 1 June 2015 get 'ten aanzien van de strengere voorwaarden dezelfde overgangsbepalingen als voor de houders zoals vermeld in paragraaf 1'. Added to the title bound and as an exception; which conditions became stricter for a given tank is left unconcluded.",
+          "resolutionEvidence": [
+            "p-90ed657e14799e3bee4d4026",
+            "p-80a4ef91bec1c10aedb66767"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90ed657e14799e3bee4d4026",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited provisions and their amending decrees: not read; the archived Codex Vlaanderen (and, for the permit-free acts decree, Justel) consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 5.17.4.2.12 § 6 added to the title bound and the exceptions."
+    },
+    {
+      "propositionId": "lk-c61cd07c-62a8-46c8-8e48-04e1db30260f",
+      "inputSha256": "9a6784f413a40a41ca4743488f388f66bdf19267be2a3dfd879617f3a4041307",
+      "outputSha256": "3e0db05b6ac2f21a0554d403e6411deea742c443d88798c128701358e951f6e1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "[Opus claude-w25-rev-a f1] The annex 5.17.7 point 2.6 derogation for 'particuliere stookolietanks' under 5,000 kg (alarm whistle until 31 December 2035) is stated with a caveat that its reach under section 5.6.1 was not checked; private heating-oil installations for dwellings are governed by chapter 6.5 (see lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee), so for a classified rubric 6.4 store of a company the derogation will rarely apply.",
+          "proposedCorrection": "Optionally add that the derogation concerns private heating-oil tanks (chapter 6.5 regime) and is not expected to cover a company's classified store; keep it as unresolved otherwise.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Partly accepted. Art. 6.5.1.1 (read) applies chapter 6.5 to 'particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg' serving the heating of a property used mainly as a dwelling, and art. 6.5.1.3 sets the same 31 December 2035 alarm-whistle limit; the exception now names that regime and lk-e04c5bbd. The text read does not define 'particuliere stookolietanks' in annex 5.17.7, point 2.6, so the reviewer's expectation that the derogation will rarely reach a company's rubric 6.4 store is not stated as law; its reach stays unconcluded.",
+          "resolutionEvidence": [
+            "p-9ed01e47fe7b27bb9dc23111",
+            "p-0f774482b41e248fe316019b",
+            "p-28bbdbf39532d9e4451d2714"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] The record lists transitions and exceptions for 4° but does not point to the existing-tank and 1 June 2015 regimes of arts. 5.6.1.2.11, 5.6.1.2.12, 5.6.1.3.17 and 5.6.1.3.18; for underground tanks those articles required an overfill system meeting annex 5.17.7 by past deadlines (arts. 5.6.1.2.11 § 4, 1°, and 5.6.1.2.12 § 2, 1°), and for above-ground tanks they exempt construction and installation provisions without saying whether 4° is one. This does not change the stated rule for other fixed tanks.",
+          "proposedCorrection": "Add a limitation naming those regimes and records (lk-b380981e-24ca-42cd-a683-95e77faaf170, lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca, lk-83637f00-8b4d-4643-96f6-e080808f3ffc) without concluding their effect on 4° for above-ground tanks.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Read arts. 5.6.1.2.11 §§ 2 and 4, 5.6.1.2.12 §§ 1 and 2, 5.6.1.3.17 § 2 and 5.6.1.3.18 § 1 in the archived VLAREM II text. Two exceptions added: underground existing and 1 June 2015 tanks, outside the construction and installation provisions but bound to fit an overfill warning or protection system meeting annex 5.17.7 by the § 4 table dates (1 August 1998/1999 inside, 2000/2001 outside) or by 1 June 2016/2018 (lk-a0b92e34, lk-b380981e, lk-a1bd828c); above-ground tanks, whose exemptions do not say whether 4° is a construction or installation provision (lk-83637f00). Effect on 4° not concluded.",
+          "resolutionEvidence": [
+            "p-27cbe38b26c94a6b48b436d4",
+            "p-38d0ed5c817b306df9cbf997",
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-f9634dd5049db60a734833dd",
+            "p-e1961126c2102ffaadb4764c",
+            "p-0ff62a3fd331e5eebcc43b26"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38d0ed5c817b306df9cbf997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited provisions and their amending decrees: not read; the archived Codex Vlaanderen (and, for the permit-free acts decree, Justel) consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: existing-tank and 1 June 2015 overfill regimes and the chapter 6.5 context of the private fuel-oil derogation added."
+    },
+    {
+      "propositionId": "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+      "inputSha256": "9a9a224135daf4b467b89933144a5331d924518baaa82572901d81771bbaf53a",
+      "outputSha256": "3eb1b5e2f134c9e7877683778a265bcd03bd90de0da48656b67f9ae4b42a85dc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] Point 3.1 of annex 5.17.7 lets rainwater on liquid-tight floors pass 'via een koolwaterstofafscheider of een ander geschikt opvangsysteem', and point 3.3 excludes separators for some liquids; the quoted point 3.2 sentence ('is vereist') reads as absolute on its own. The record points to lk-6d324318 for point 3.3 but does not mention the point 3.1 alternative.",
+          "proposedCorrection": "Add a limitation that at tank loading areas point 3.1 allows another suitable collection system instead of a separator, stated in lk-6d324318-4de9-4259-832a-4f4ec44387b9.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Point 3.1 of annex 5.17.7 (archived text) reads 'Hemelwater dat op de vloeistofdichte vloeren terechtkomt, wordt via een koolwaterstofafscheider of een ander geschikt opvangsysteem geleid en gecontroleerd afgevoerd.' The condition on the point 3.2 requirement now names that alternative with a quotation and points to lk-6d324318, without concluding when another system suffices.",
+          "resolutionEvidence": [
+            "p-9ed01e47fe7b27bb9dc23111"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited provisions and their amending decrees: not read; the archived Codex Vlaanderen (and, for the permit-free acts decree, Justel) consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: point 3.1 alternative collection system named in the condition."
+    },
+    {
+      "propositionId": "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+      "inputSha256": "df9150ede681b1bba1b682952061388932c88d8b34bd7c1e5f87d7e2aa5d5143",
+      "outputSha256": "213d38223fbda95409ec40bd8b81ec9650c0a0e8025d1b816fe8c25a13b65b57",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.6.1.2.12 § 6 extends the § 1 transitional rules, for the stricter conditions, to underground tanks permitted under former rubric 17.2 or 17.3 before 1 June 2015 and classified in rubric 6.4 from that date; it is bounded as not analysed, so the title's 'every tank other than' may be too broad for that group.",
+          "proposedCorrection": "Add § 6 to the exceptions once analysed; until then the limitation suffices.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Read art. 5.6.1.2.12 § 6 in the archived VLAREM II text: underground tanks permitted on 1 June 2015 (or applied for before it) under rubric 17.2 or 17.3 as it then applied and classified in rubric 6.4 from 1 June 2015 get, for the stricter conditions, 'dezelfde overgangsbepalingen als voor de houders, vermeld in paragraaf 1'. Added to the title bound and as an exception; which conditions became stricter for a given tank is left unconcluded.",
+          "resolutionEvidence": [
+            "p-4104a89df2d3248d5a143b8f",
+            "p-f246dbecdaaa85efcb04bbb9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4104a89df2d3248d5a143b8f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited provisions and their amending decrees: not read; the archived Codex Vlaanderen (and, for the permit-free acts decree, Justel) consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 5.6.1.2.12 § 6 added to the title bound and the exceptions."
+    },
+    {
+      "propositionId": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+      "inputSha256": "0dbf5ebe676404319761aa936671e8d1c9f8c6126edae07278711b7ce9f2a9be",
+      "outputSha256": "51494ea40680603efbcf4dcd2b06c89911e406f19b3c8ce0bc6be3b95763eda9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.5.4.1 § 5 applies the annex 4.5.5 guide values to the applicable value for open-air noise of an incidental, fluctuating, intermittent or impulsive character; that can change the guide value against which the 10 dB(A) threshold of § 2 is measured, which matters for yard noise, but the record only notes § 5 as not claimed.",
+          "proposedCorrection": "Add that for incidental, fluctuating, intermittent or impulsive noise § 5 and annex 4.5.5 determine the applicable guide value, without concluding the outcome.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted as a bounded note. Art. 4.5.4.1 § 5 (archived text) reads that for incidental, fluctuating, intermittent or impulsive open-air noise 'worden de in bijlage 4.5.5 ... aangegeven richtwaarden toegepast op de toepasselijke waarde', the applicable value being the annex 4.5.4 guide value. Limitation 3 now states this and that § 5 may bear on the guide value for the § 2 threshold; annex 4.5.5 was not read, so the outcome stays unconcluded.",
+          "resolutionEvidence": [
+            "p-6944328d13c8ad2c885655ad"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6944328d13c8ad2c885655ad",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited provisions and their amending decrees: not read; the archived Codex Vlaanderen (and, for the permit-free acts decree, Justel) consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 4.5.4.1 § 5 note made explicit, outcome not concluded."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9463 propositions, worktree at main 752622393c7e with the seven corrections; no error and no warning on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9463 records, 3569 edges, 0 errors, 0 dependency cycles, 30 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-ea8a9741-3d18-4985-a506-33482ae1b71f and validate.history fr-ef2ae46c-e7a2-4a57-8b42-8c4aea655c89",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 7 records at main 20ee02a0698d, 0 errors and 0 warnings in validate.proposition; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-0acb3afe3c66ec1aa762583f, fence 1778 (scope improvement:lp-84bc308495602d780a299ab2), routed by improvement.plan fr-9379f435-c7b2-4f8e-a5ba-c2d4ccf6a2bd. Findings handled: the two blind Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-84bc308495602d780a299ab2 (all MINOR on the assigned records; seven resolved, three bounded, none dismissed). Seven records corrected, lk-06c887cf unchanged. No split, merge or new record. The excluded SPLIT record lk-57e864a3-be7a-4044-aa87-54c59134ef8f (rev-b f1 still OPEN) was not edited; the only typed edges to it are the SPLIT_FROM edges of its successors lk-2a5f0c65 and lk-c61cd07c. Twins not edited (outside the package): lk-cf181e0f-f9a8-49c2-89d8-23d79af17de2 and lk-3437d40b-2606-47da-ad9c-3fa16391c27c (art. 12.4, second and third paragraphs) keep the 'not verified' currency sentence and the unnamed companion proposition (43 records in all say 'see the companion proposition on those articles'); lk-6770bd2c-a40f-43f3-9631-4a31c8e288d1 (art. 5.17.4.1.16, rubric 17 counterpart) does not name the existing-tank, 1 June 2015 or private fuel-oil regimes for its overfill and level-measurement points."
+}
