@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-717a402e-0d99-4892-babf-6faaeb108460",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.6.1.2.2 § 2 and 5.6.1.3.5 § 2 (storage of flammable liquids, rubric 6.4, versions from 1 January 2025): near the filling opening and near the manhole of an underground tank, and near the filling opening and in a clearly visible place on an above-ground fixed tank, the tank number, the name or code numbers or letters of the stored flammable liquid and the tank's water capacity are marked clearly and legibly; this does not apply to stores intended exclusively for heating buildings",
@@ -68,6 +68,26 @@
       "versionStart": "2025-01-01",
       "versionEnd": "",
       "quote": "Deze paragraaf is niet van toepassing op opslagplaatsen voor brandbare vloeistoffen die uitsluitend bestemd zijn voor de verwarming van gebouwen."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bf97da3164fc5d6b797e6b03",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "ART. 5.6.1.2.2. (vanaf 2025-01-01)"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f44e99f616855a43b4e4b5c4",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "ART. 5.6.1.3.5. (vanaf 2025-01-01)"
     }
   ],
   "actor": {
@@ -121,14 +141,18 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "4e740ae8da5524ad4e3d255156293dbf0c8d2fac5d667bb03ee1c2e40919cca5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 5.6.1.1.1, 5.6.1.2.2 and 5.6.1.3.5 (versions from 1 January 2025, current in the table of contents) were read and the tank marking rule and heating exception match. It applies to a company with a classified flammable-liquid tank at its depot."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e7", "e8"],
+      "note": "Start of the version printed in the Codex Vlaanderen text: the latest start date shown for the quoted Art. 5.6.1.2.2, Art. 5.6.1.3.5. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
