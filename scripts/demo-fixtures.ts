@@ -397,6 +397,15 @@ export interface DemoText {
     readonly ladder: { readonly activity: string; readonly event: string };
     readonly pallet: { readonly activity: string; readonly event: string };
   };
+  /** The street and a neighbouring house before the work, and a scaffold there (BC54, ADR 0127). */
+  readonly condition: {
+    readonly remarks: string;
+    readonly places: readonly { readonly place: string; readonly remark: string | null }[];
+    readonly address: string;
+    readonly purpose: string;
+    readonly area: string;
+    readonly protection: string;
+  };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /**
@@ -666,6 +675,20 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         event: 'Een doos gleed van de stapel (demo)',
       },
     },
+    condition: {
+      remarks: 'Droog weer, straat vrij (demo)',
+      places: [
+        {
+          place: 'Voorbeeldstraat 14, voorgevel (demo)',
+          remark: 'Haarscheur boven de deur (demo)',
+        },
+        { place: 'Voetpad en boordsteen (demo)', remark: null },
+      ],
+      address: 'Voorbeeldstraat 14, Mechelen (demo)',
+      purpose: 'Stelling voor de zijgevel (demo)',
+      area: 'Strook van 1,5 m langs de gevel (demo)',
+      protection: 'Platen op het gras (demo)',
+    },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     quotation: {
       title: 'Badkamer en keuken vernieuwen (demo)',
@@ -920,6 +943,20 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         activity: 'Décharger des boîtes d’une palette (démo)',
         event: 'Une boîte a glissé de la pile (démo)',
       },
+    },
+    condition: {
+      remarks: 'Temps sec, rue dégagée (démo)',
+      places: [
+        {
+          place: 'Rue de l’Exemple 14, façade avant (démo)',
+          remark: 'Microfissure au-dessus de la porte (démo)',
+        },
+        { place: 'Trottoir et bordure (démo)', remark: null },
+      ],
+      address: 'Rue de l’Exemple 14, Malines (démo)',
+      purpose: 'Échafaudage pour la façade latérale (démo)',
+      area: 'Bande de 1,5 m le long de la façade (démo)',
+      protection: 'Plaques sur la pelouse (démo)',
     },
     withholdingFacades: 'Façades Exemple (démo)',
     quotation: {

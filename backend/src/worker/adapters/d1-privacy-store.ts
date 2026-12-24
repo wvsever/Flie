@@ -234,6 +234,30 @@ const SECTIONS: readonly {
           FROM ground_finding_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
+    // Rounds of photos of the street and the neighbours the person recorded (BC54, ADR 0127). They
+    // stay with the site when the person is erased, under the label.
+    name: 'conditionRounds',
+    by: 'user',
+    sql: `SELECT r.id, s.label AS worksite, r.kind, r.taken_on AS takenOn, r.remarks,
+            r.recorded_at AS recordedAt
+          FROM condition_rounds r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 ORDER BY r.recorded_at`,
+  },
+  {
+    name: 'conditionPlaces',
+    by: 'user',
+    sql: `SELECT id, round_id AS roundId, place, remark, interior, recorded_at AS recordedAt
+          FROM condition_places WHERE recorded_by = ?1 ORDER BY recorded_at`,
+  },
+  {
+    name: 'conditionPhotos',
+    by: 'user',
+    sql: `SELECT id, place_id AS placeId, content_type AS contentType, size_bytes AS sizeBytes, sha256,
+            state, taken_at AS takenAt, created_at AS createdAt,
+            '/api/v1/condition-places/' || place_id || '/photos/' || id AS download
+          FROM condition_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
     // Materials the person booked or reversed on work orders (E1, ADR 0026).
     name: 'materials',
     by: 'user',

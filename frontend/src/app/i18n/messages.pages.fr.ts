@@ -1637,6 +1637,156 @@ export const pagesFr: PageMessages = {
   'tender.reminder.suspension': 'dernier jour pour demander la suspension : {date}',
   'tender.takenOver':
     'L’autorité, la référence et l’estimation viennent de la soumission sur le devis de ce projet. Vérifiez-les.',
+  'choices.neighbours.title': 'Rue et voisins avant les travaux',
+  'choices.neighbours.question':
+    'L’entreprise consigne-t-elle dans Flie l’état de la rue et des voisins, avec des photos ?',
+  'choices.neighbours.off': 'Non : nous gardons ces photos ailleurs, ou n’en prenons pas',
+  'choices.neighbours.on':
+    'Oui : les administrateurs et le responsable du chantier font des rondes de photos',
+  'choices.neighbours.note':
+    'La photo d’une habitation liée à une adresse peut être une donnée personnelle de ses habitants. Seuls les administrateurs et le responsable du chantier voient les photos ; les ouvriers non. Flie imprime une note à remettre aux voisins. Demandez à votre conseiller ce que la loi sur la vie privée exige avant d’activer ce choix. Le désactiver masque les photos et ne supprime rien.',
+  'choices.neighbours.neighbourPhotoYears': 'Années de conservation des photos d’un chantier',
+  'choices.neighbours.neighbourPhotoYearsHint':
+    'De 1 à 30, à compter de la fin de l’année de la dernière ronde du chantier. Ensuite elles sont supprimées la nuit, même si ce choix est désactivé.',
+  'choices.neighbours.neighbourInteriors':
+    'Autoriser aussi des photos à l’intérieur de l’habitation d’un voisin, avec son accord',
+  'choices.neighbours.law':
+    'Aucun texte lu n’y oblige un entrepreneur à côté de voisins particuliers, et aucun ne donne un nombre d’années. Pour les travaux de voirie, certaines règles présument que la rue était en bon état faute de constat antérieur.',
+  'choices.neighbours.who':
+    'Votre conseiller en protection des données pour la base légale et la durée, et votre assureur pour ce qu’il veut voir.',
+  'siteCondition.title': 'Rue et voisins',
+  'siteCondition.back': 'Retour au chantier',
+  'siteCondition.open': 'Ouvrir les photos',
+  'siteCondition.none': 'Pas encore de photos de la rue et des voisins.',
+  'siteCondition.lastBefore': 'Avant les travaux, {date} : {count} photo(s).',
+  'siteCondition.lastAfter': 'Après les travaux, {date} : {count} photo(s).',
+  'siteCondition.offline':
+    'Pas de connexion. Ce que vous consignez attend sur ce téléphone et sera envoyé une fois en ligne.',
+  'siteCondition.rejected': 'Non consigné : {reason}',
+  'siteCondition.off': 'L’entreprise ne consigne pas ceci dans Flie.',
+  'siteCondition.openSettings': 'Ouvrir les choix de l’entreprise',
+  'siteCondition.whyTitle': 'À quoi cela sert',
+  'siteCondition.why':
+    'Des photos prises avant les travaux montrent plus tard ce qui était déjà fissuré ou usé. À côté de voisins particuliers, aucun texte lu ne les demande : c’est votre propre preuve. Flie ne dit jamais qui a causé un dégât.',
+  'siteCondition.road.flanders':
+    'Travaux d’infrastructure à Gand : le client ou l’entreprise d’utilité publique peut faire dresser un état des lieux avant le début, avec des photos datées. Invitez la ville au moins une semaine à l’avance. Sans constat accepté par tous, le lieu est présumé avoir été en bon état (règlement communal de 2021, art. 27). Les autres villes n’ont pas été lues.',
+  'siteCondition.road.brussels':
+    'Travaux sur la voie publique à Bruxelles : celui qui introduit l’avis de démarrage place d’abord des photos des dégâts existants dans le système de l’administration. Sans elles, le lieu est présumé en bon état (ordonnance du 3 mai 2018, art. 90). Des photos dans Flie ne suffisent pas : téléchargez-les ici et déposez-les là-bas.',
+  'siteCondition.road.wallonia':
+    'Travaux sur la voie publique en Wallonie : le lieu est présumé correspondre à l’état général du site. Ce n’est que si une partie le conteste qu’un état des lieux commun est dressé, au plus tard sept jours avant le début des travaux, sauf accord des parties (décret du 30 avril 2009, art. 31).',
+  'siteCondition.jointBy':
+    'Si l’état est contesté : constat commun au plus tard le {date}, compté depuis le premier jour planifié, le {start}.',
+  'siteCondition.keep':
+    'Les photos de ce chantier restent jusqu’à {years} an(s) après la fin de l’année de la dernière ronde. Vous pouvez retirer une photo à tout moment.',
+  'siteCondition.invitation': 'Invitation à une visite',
+  'siteCondition.privacyNote': 'Note sur la vie privée pour les voisins',
+  'siteCondition.before': 'Avant les travaux',
+  'siteCondition.after': 'Après les travaux',
+  'siteCondition.takenBy': 'Consigné par {name}',
+  'siteCondition.waiting': 'en attente d’envoi',
+  'siteCondition.interior': 'à l’intérieur',
+  'siteCondition.interiorAsk': 'À l’intérieur de l’habitation d’un voisin, avec son accord',
+  'siteCondition.photoAlt': 'Photo de {place}',
+  'siteCondition.removePhoto': 'Retirer la photo {n} de {place}',
+  'siteCondition.removePlace': 'Retirer {place} avec ses photos',
+  'siteCondition.newPlace': 'Ajouter un endroit',
+  'siteCondition.place': 'Endroit',
+  'siteCondition.placeHint': 'Par exemple : numéro 14, façade avant. Pas de noms de personnes.',
+  'siteCondition.remark': 'Ce que vous voyez',
+  'siteCondition.addPlace': 'Ajouter l’endroit',
+  'siteCondition.facts': 'Invitation, présence et signature',
+  'siteCondition.takenOn': 'Jour de la ronde',
+  'siteCondition.invitedOn': 'Autre partie invitée le',
+  'siteCondition.otherPresent': 'L’autre partie était-elle présente ?',
+  'siteCondition.yes': 'Oui',
+  'siteCondition.no': 'Non',
+  'siteCondition.signedOn': 'Exemplaire signé par les deux reçu le',
+  'siteCondition.remarks': 'Remarques',
+  'siteCondition.saved': 'Enregistré.',
+  'siteCondition.report': 'Rapport à imprimer et signer',
+  'siteCondition.download': 'Télécharger {count} photo(s)',
+  'siteCondition.fileName': 'photos',
+  'siteCondition.removeRound': 'Retirer cette ronde',
+  'siteCondition.confirmRemove': 'Retirer ceci avec les photos ? C’est irréversible.',
+  'siteCondition.newRound': 'Nouvelle ronde',
+  'siteCondition.kind': 'Quand',
+  'siteCondition.start': 'Commencer la ronde',
+  'siteCondition.sideBySide': 'Avant et après',
+  'siteCondition.sideBySideHint':
+    'La dernière ronde avant les travaux à côté de la dernière après, pour les endroits du même nom.',
+  'siteCondition.noPhoto': 'Pas de photo',
+  'siteCondition.error.switched-off': 'l’entreprise a désactivé ceci.',
+  'siteCondition.error.site-archived': 'le chantier est archivé.',
+  'siteCondition.error.too-many-photos':
+    'un endroit contient au plus cinq photos. Ajoutez un autre endroit.',
+  'siteCondition.error.too-many-records': 'le nombre maximum est atteint.',
+  'siteCondition.print': 'Imprimer',
+  'siteCondition.photosLoading': 'Chargement de {count} photo(s)…',
+  'siteCondition.visitOn': 'Jour de la visite',
+  'siteCondition.visitAt': 'Heure',
+  'siteCondition.takenAt': 'Prise le {at} (horloge du téléphone)',
+  'siteCondition.receivedAt': 'Reçue le {at}',
+  'siteCondition.reportNote':
+    'Ce rapport montre ce qui était visible ce jour-là. Il ne dit rien d’une cause ni d’une responsabilité.',
+  'siteCondition.signCompany': 'Date, nom et signature pour l’entreprise :',
+  'siteCondition.signOther':
+    'Date, nom et signature de l’autre partie, avec ses remarques éventuelles :',
+  'siteCondition.invite.body':
+    'Avant le début de nos travaux, nous souhaitons constater l’état de la rue et des bâtiments voisins du chantier, avec des photos. Nous passons le {date} à {time}.',
+  'siteCondition.invite.present':
+    'Vous pouvez être présent et ajouter vos remarques. Ce n’est pas obligatoire. Nous ne prenons des photos à l’intérieur de votre habitation qu’avec votre accord.',
+  'siteCondition.invite.contact': 'Questions : ………………………………………… (nom, téléphone ou e-mail)',
+  'siteCondition.privacy.what':
+    'Nous prenons des photos de la rue et de l’extérieur des bâtiments voisins de notre chantier, avec le numéro et la date. Nous n’en prenons pas à l’intérieur d’une habitation sans l’accord de ses habitants, et nous essayons de ne montrer ni personnes ni plaques d’immatriculation.',
+  'siteCondition.privacy.why':
+    'Pourquoi : pour pouvoir montrer plus tard quel était l’état avant nos travaux. Nous nous fondons sur notre intérêt légitime à disposer de cette preuve (RGPD, art. 6, 1, f).',
+  'siteCondition.privacy.who':
+    'Qui les voit : notre bureau et le responsable du chantier. Nous ne les montrons à d’autres qu’en cas de question sur un dégât, ou si une règle sur les travaux de voirie le demande.',
+  'siteCondition.privacy.years':
+    'Combien de temps : jusqu’à {years} an(s) après la fin de l’année où les dernières photos de ce chantier ont été prises.',
+  'siteCondition.privacy.rights':
+    'Vos droits : vous pouvez demander à voir les photos de votre habitation, vous y opposer ou en demander la suppression. Vous pouvez introduire une plainte auprès de l’Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles.',
+  'siteCondition.accessTitle': 'Accès par le terrain d’un voisin',
+  'siteCondition.accessHint':
+    'Un voisin doit tolérer l’accès nécessaire à des travaux de construction ou de réparation, après notification préalable, sauf motifs légitimes de refus ; le dommage est indemnisé (Code civil, art. 3.67, § 2). Ce droit est celui du propriétaire voisin : c’est donc votre client qui signe la notification. L’article ne fixe ni forme ni nombre de jours. Flie n’envoie rien.',
+  'siteCondition.accessNew': 'Nouvelle notification',
+  'siteCondition.accessNotice': 'Notification d’accès à votre terrain',
+  'siteCondition.confirmAccess': 'Retirer la notification pour {address} ?',
+  'siteCondition.change': 'Modifier',
+  'siteCondition.letterButton': 'Lettre',
+  'siteCondition.access.address': 'Adresse du voisin (sans nom)',
+  'siteCondition.access.purpose': 'Raison de l’accès',
+  'siteCondition.access.fromOn': 'Du',
+  'siteCondition.access.untilOn': 'Au',
+  'siteCondition.access.area': 'Partie du terrain utilisée',
+  'siteCondition.access.protection': 'Protection prévue',
+  'siteCondition.access.sentOn': 'Envoyée le',
+  'siteCondition.access.answer': 'Réponse',
+  'siteCondition.access.answeredOn': 'Réponse reçue le',
+  'siteCondition.access.restoredOn': 'Terrain remis en état le',
+  'siteCondition.access.none': 'Pas encore de réponse',
+  'siteCondition.access.agreed': 'Accord',
+  'siteCondition.access.refused': 'Refus',
+  'siteCondition.access.notSent': 'pas encore envoyée',
+  'siteCondition.access.sent': 'envoyée le {date}, pas encore de réponse',
+  'siteCondition.letter.from': 'De : ………………………………………… (propriétaire)',
+  'siteCondition.letter.owner': 'Adresse : …………………………………………',
+  'siteCondition.letter.to': 'Au propriétaire et à l’occupant de : {address}',
+  'siteCondition.letter.body':
+    'Je fais exécuter des travaux à l’adresse {address}. Pour ces travaux, un accès par votre terrain est nécessaire du {from} au {to}.',
+  'siteCondition.letter.purpose': 'Raison : {purpose}',
+  'siteCondition.letter.area': 'Partie de votre terrain utilisée : {area}',
+  'siteCondition.letter.protection': 'Protection : {protection}',
+  'siteCondition.letter.law':
+    'Je vous adresse cette notification préalable en vertu de l’article 3.67, § 2, du Code civil. L’accès se fait de la manière la moins dommageable pour vous. Si votre terrain subit un dommage, vous avez droit à une indemnisation. Si vous avez des motifs de refus, ou préférez un autre jour ou une autre manière, dites-le-moi.',
+  'siteCondition.letter.contractor': 'Les travaux sont exécutés par {company}.',
+  'siteCondition.letter.sign': 'Date, nom et signature du propriétaire qui notifie :',
+  'siteCondition.letter.answer':
+    'Réponse du voisin (accord, ou motifs de refus), date et signature :',
+  'startNotices.noPhotos':
+    'commence le {start} ; pas encore de photos de la rue et des voisins d’avant les travaux.',
+  'startNotices.accessToSend':
+    'commence le {start} ; une notification d’accès par le terrain d’un voisin n’est pas notée comme envoyée.',
   'publicContract.title': 'Marché public de travaux',
   'publicContract.intro':
     'Pour un marché avec une autorité publique : Flie calcule les délais de paiement et de réception à partir des jours que vous enregistrez. Il n’introduit aucune déclaration de créance, ne calcule aucun intérêt et ne dit rien des autres contrats.',

@@ -2862,6 +2862,8 @@ async function companyChoices(): Promise<{
     equipmentRegister: true,
     // Also on here only (ADR 0112).
     accidentLog: true,
+    // On in the demo only (ADR 0127).
+    neighbourPhotos: true,
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
@@ -3930,6 +3932,43 @@ async function accidentLog(): Promise<number> {
 }
 
 /**
+ * The street and the house next to Mechelen, looked at before the work (BC54, ADR 0127), and a
+ * scaffold on the neighbour's land whose notice is not sent yet. No photos, as the public demo
+ * has no storage. All invented.
+ */
+async function siteCondition(): Promise<{ places: number; notices: number }> {
+  const site = `/worksites/${siteIds.mechelen}`;
+  const roundId = randomUUID();
+  await api('admin', 'POST', `${site}/condition-rounds`, {
+    id: roundId,
+    kind: 'before',
+    takenOn: addDays(today, -20),
+    remarks: text.condition.remarks,
+  });
+  for (const place of text.condition.places)
+    await api('admin', 'POST', `/condition-rounds/${roundId}/places`, {
+      id: randomUUID(),
+      ...place,
+      interior: false,
+    });
+  await api('admin', 'POST', `${site}/access-notices`, {
+    id: randomUUID(),
+    address: text.condition.address,
+    purpose: text.condition.purpose,
+    fromOn: addDays(today, 21),
+    untilOn: addDays(today, 32),
+    area: text.condition.area,
+    protection: text.condition.protection,
+  });
+  const read = await api<{ rounds: { places: unknown[] }[]; access: unknown[] }>(
+    'admin',
+    'GET',
+    `${site}/condition`,
+  );
+  return { places: read.rounds[0]?.places.length ?? 0, notices: read.access.length };
+}
+
+/**
  * The register of equipment inspections (BC37, ADR 0111): Mechelen's hoist, inspected with remarks
  * and due again later, and a forklift whose report named a day that has passed. All invented.
  */
@@ -4733,7 +4772,8 @@ async function writeSnapshot(file: string): Promise<string> {
       (table === 'work_order_photos' ||
         table === 'shared_photos' ||
         table === 'snag_photos' ||
-        table === 'ground_finding_photos') &&
+        table === 'ground_finding_photos' ||
+        table === 'condition_photos') &&
       records.length > 0
     ) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
@@ -4918,6 +4958,7 @@ async function main(): Promise<void> {
     const mechelenSafety = await safetyRecords();
     const inspected = await equipmentRegister();
     const accidents = await accidentLog();
+    const condition = await siteCondition();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -5276,6 +5317,10 @@ async function main(): Promise<void> {
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
       ['a quotation for a public tender that is still open', tendered === 1],
       ['two equipment inspections, one past the day its report names', inspected === 2],
+      [
+        'two places next to Mechelen looked at before the work, and one access notice to send',
+        condition.places === 2 && condition.notices === 1,
+      ],
       ['an accident to declare and one with first aid only', accidents === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',

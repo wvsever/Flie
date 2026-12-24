@@ -236,6 +236,23 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
+    // A round of photos of the street Robin recorded (BC54, ADR 0127).
+    env.DB.prepare(
+      "INSERT INTO condition_rounds (id, worksite_id, kind, taken_on, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'before', '2026-06-01', ?, ?, ?)",
+    ).bind(HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO condition_places (id, round_id, place, interior, recorded_by, recorded_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c002', 'd0e1f2a3-0000-4000-8000-00000000c001', 'Number 14 (demo)', 0, ?, ?)",
+    ).bind(DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO condition_photos (id, place_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c002', ?, ?, 'image/jpeg', 10, ?, 'stored', ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      DEMO.employee,
+      `photos/${crypto.randomUUID()}`,
+      'c'.repeat(64),
+      at,
+      at,
+    ),
     // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason, after an
     // earlier rejection Robin corrected (ADR 0037 amendment).
     env.DB.prepare(
@@ -344,6 +361,9 @@ describe('personal data export', () => {
         'groundFindingsRecorded',
         'groundFindingReports',
         'groundFindingPhotos',
+        'conditionRounds',
+        'conditionPlaces',
+        'conditionPhotos',
         'timeAdjustments',
         'timeEvents',
         'timesheetApprovals',

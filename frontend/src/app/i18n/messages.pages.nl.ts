@@ -1619,6 +1619,156 @@ export const pagesNl: PageMessages = {
   'tender.reminder.suspension': 'laatste dag om schorsing te vragen: {date}',
   'tender.takenOver':
     'Overheid, referentie en raming komen uit de aanbesteding op de offerte van dit project. Kijk ze na.',
+  'choices.neighbours.title': 'Straat en buren vóór het werk',
+  'choices.neighbours.question':
+    'Legt het bedrijf de staat van de straat en de buren vast in Flie, met foto’s?',
+  'choices.neighbours.off': 'Nee: we bewaren zulke foto’s elders, of maken er geen',
+  'choices.neighbours.on': 'Ja: beheerders en de werfverantwoordelijke maken rondes met foto’s',
+  'choices.neighbours.note':
+    'Een foto van een woning met een adres erbij kan een persoonsgegeven zijn van wie er woont. Alleen beheerders en de werfverantwoordelijke zien de foto’s; arbeiders niet. Flie drukt een nota af die u aan de buren kunt geven. Vraag uw adviseur wat de privacywet van u vraagt voor u dit aanzet. Uitzetten verbergt de foto’s en verwijdert niets.',
+  'choices.neighbours.neighbourPhotoYears': 'Aantal jaren dat foto’s van een werf bewaard blijven',
+  'choices.neighbours.neighbourPhotoYearsHint':
+    'Van 1 tot 30, geteld vanaf het einde van het jaar van de laatste ronde op de werf. Daarna worden ze ’s nachts verwijderd, ook als dit uit staat.',
+  'choices.neighbours.neighbourInteriors':
+    'Ook foto’s binnen in de woning van een buur toelaten, als de buur akkoord gaat',
+  'choices.neighbours.law':
+    'Geen gelezen tekst verplicht een aannemer hiertoe naast particuliere buren, en geen enkele geeft een aantal jaren. Voor wegenwerken gaan sommige regels ervan uit dat de straat in goede staat was als er geen eerdere vaststelling is.',
+  'choices.neighbours.who':
+    'Uw adviseur gegevensbescherming voor de rechtsgrond en de termijn, en uw verzekeraar voor wat die wil zien.',
+  'siteCondition.title': 'Straat en buren',
+  'siteCondition.back': 'Terug naar de werf',
+  'siteCondition.open': 'Open de foto’s',
+  'siteCondition.none': 'Nog geen foto’s van de straat en de buren.',
+  'siteCondition.lastBefore': 'Vóór het werk, {date}: {count} foto(’s).',
+  'siteCondition.lastAfter': 'Na het werk, {date}: {count} foto(’s).',
+  'siteCondition.offline':
+    'Geen verbinding. Wat u vastlegt, wacht op deze telefoon en wordt verstuurd zodra u online bent.',
+  'siteCondition.rejected': 'Niet vastgelegd: {reason}',
+  'siteCondition.off': 'Het bedrijf legt dit niet vast in Flie.',
+  'siteCondition.openSettings': 'Open de bedrijfskeuzes',
+  'siteCondition.whyTitle': 'Waarvoor het dient',
+  'siteCondition.why':
+    'Foto’s van vóór het werk tonen later wat al gebarsten of versleten was. Naast particuliere buren vraagt geen gelezen tekst erom: het is uw eigen bewijs. Flie zegt nooit wie schade heeft veroorzaakt.',
+  'siteCondition.road.flanders':
+    'Infrastructuurwerken in Gent: de opdrachtgever of het nutsbedrijf kan voor de start een plaatsbeschrijving laten opmaken, met gedateerde foto’s. Nodig de stad minstens één week vooraf uit. Zonder vaststelling die iedereen aanvaardt, wordt de plaats geacht in goede staat te zijn geweest (stadsreglement van 2021, art. 27). Andere steden zijn niet gelezen.',
+  'siteCondition.road.brussels':
+    'Werken op de openbare weg in Brussel: wie het bericht van opstarting indient, zet eerst foto’s van bestaande schade in het systeem van de overheid. Zonder die foto’s wordt de plaats geacht in goede staat te zijn (ordonnantie van 3 mei 2018, art. 90). Foto’s in Flie volstaan niet: download ze hier en laad ze daar op.',
+  'siteCondition.road.wallonia':
+    'Werken op de openbare weg in Wallonië: de plaats wordt geacht overeen te stemmen met de algemene staat van de site. Alleen als een partij dat betwist, komt er een gezamenlijke vaststelling, uiterlijk zeven dagen voor de start van de werken, tenzij de partijen anders afspreken (decreet van 30 april 2009, art. 31).',
+  'siteCondition.jointBy':
+    'Als de staat betwist wordt: gezamenlijke vaststelling uiterlijk op {date}, geteld vanaf de eerste geplande dag, {start}.',
+  'siteCondition.keep':
+    'De foto’s van deze werf blijven tot {years} jaar na het einde van het jaar van de laatste ronde. U kunt één foto altijd verwijderen.',
+  'siteCondition.invitation': 'Uitnodiging voor een bezoek',
+  'siteCondition.privacyNote': 'Privacynota voor de buren',
+  'siteCondition.before': 'Vóór het werk',
+  'siteCondition.after': 'Na het werk',
+  'siteCondition.takenBy': 'Vastgelegd door {name}',
+  'siteCondition.waiting': 'wacht op verzending',
+  'siteCondition.interior': 'binnen in een woning',
+  'siteCondition.interiorAsk': 'Binnen in de woning van een buur, met diens akkoord',
+  'siteCondition.photoAlt': 'Foto van {place}',
+  'siteCondition.removePhoto': 'Verwijder foto {n} van {place}',
+  'siteCondition.removePlace': 'Verwijder {place} met de foto’s',
+  'siteCondition.newPlace': 'Plaats toevoegen',
+  'siteCondition.place': 'Plaats',
+  'siteCondition.placeHint': 'Bijvoorbeeld: nummer 14, voorgevel. Geen namen van personen.',
+  'siteCondition.remark': 'Wat u ziet',
+  'siteCondition.addPlace': 'Voeg plaats toe',
+  'siteCondition.facts': 'Uitnodiging, aanwezigheid en handtekening',
+  'siteCondition.takenOn': 'Dag van de ronde',
+  'siteCondition.invitedOn': 'Andere partij uitgenodigd op',
+  'siteCondition.otherPresent': 'Was de andere partij erbij?',
+  'siteCondition.yes': 'Ja',
+  'siteCondition.no': 'Nee',
+  'siteCondition.signedOn': 'Door beiden ondertekend exemplaar ontvangen op',
+  'siteCondition.remarks': 'Opmerkingen',
+  'siteCondition.saved': 'Opgeslagen.',
+  'siteCondition.report': 'Verslag om af te drukken en te tekenen',
+  'siteCondition.download': 'Download {count} foto(’s)',
+  'siteCondition.fileName': 'fotos',
+  'siteCondition.removeRound': 'Verwijder deze ronde',
+  'siteCondition.confirmRemove':
+    'Dit met de foto’s verwijderen? Dit kan niet ongedaan worden gemaakt.',
+  'siteCondition.newRound': 'Nieuwe ronde',
+  'siteCondition.kind': 'Wanneer',
+  'siteCondition.start': 'Start de ronde',
+  'siteCondition.sideBySide': 'Vóór en na',
+  'siteCondition.sideBySideHint':
+    'De laatste ronde vóór het werk naast de laatste erna, voor plaatsen met dezelfde naam.',
+  'siteCondition.noPhoto': 'Geen foto',
+  'siteCondition.error.switched-off': 'het bedrijf heeft dit uitgezet.',
+  'siteCondition.error.site-archived': 'de werf is gearchiveerd.',
+  'siteCondition.error.too-many-photos':
+    'een plaats bevat hoogstens vijf foto’s. Voeg een andere plaats toe.',
+  'siteCondition.error.too-many-records': 'het maximumaantal is bereikt.',
+  'siteCondition.print': 'Afdrukken',
+  'siteCondition.photosLoading': '{count} foto(’s) laden…',
+  'siteCondition.visitOn': 'Dag van het bezoek',
+  'siteCondition.visitAt': 'Uur',
+  'siteCondition.takenAt': 'Genomen op {at} (klok van de telefoon)',
+  'siteCondition.receivedAt': 'Ontvangen op {at}',
+  'siteCondition.reportNote':
+    'Dit verslag toont wat die dag zichtbaar was. Het zegt niets over een oorzaak of over wie aansprakelijk is.',
+  'siteCondition.signCompany': 'Datum, naam en handtekening voor het bedrijf:',
+  'siteCondition.signOther':
+    'Datum, naam en handtekening van de andere partij, met eventuele opmerkingen:',
+  'siteCondition.invite.body':
+    'Voor onze werken starten, willen we de staat van de straat en van de gebouwen naast de werf vastleggen, met foto’s. We komen langs op {date} om {time}.',
+  'siteCondition.invite.present':
+    'U mag erbij zijn en uw opmerkingen toevoegen. Dat hoeft niet. We nemen alleen foto’s binnen in uw woning als u akkoord gaat.',
+  'siteCondition.invite.contact': 'Vragen: ………………………………………… (naam, telefoon of e-mail)',
+  'siteCondition.privacy.what':
+    'Wij nemen foto’s van de straat en van de buitenkant van de gebouwen naast onze werf, met huisnummer en datum. Binnen in een woning nemen we er geen zonder akkoord van wie er woont, en we proberen mensen en nummerplaten buiten beeld te houden.',
+  'siteCondition.privacy.why':
+    'Waarom: om later te kunnen tonen wat de staat was vóór onze werken. We steunen op ons gerechtvaardigd belang bij dat bewijs (AVG, art. 6, 1, f).',
+  'siteCondition.privacy.who':
+    'Wie ze ziet: ons kantoor en de werfverantwoordelijke. We tonen ze alleen aan anderen bij een vraag over schade, of als een regel over wegenwerken erom vraagt.',
+  'siteCondition.privacy.years':
+    'Hoelang: tot {years} jaar na het einde van het jaar waarin de laatste foto’s van deze werf zijn genomen.',
+  'siteCondition.privacy.rights':
+    'Uw rechten: u kunt vragen de foto’s van uw woning te zien, bezwaar maken of vragen ze te verwijderen. U kunt een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.',
+  'siteCondition.accessTitle': 'Toegang over het terrein van een buur',
+  'siteCondition.accessHint':
+    'Een buur moet toegang dulden als die nodig is voor bouw- of herstellingswerken, na voorafgaande kennisgeving, tenzij er rechtmatige redenen zijn om te weigeren; schade wordt vergoed (Burgerlijk Wetboek, art. 3.67, § 2). Het recht is dat van de naburige eigenaar, dus uw klant tekent de kennisgeving. Het artikel geeft geen vorm of aantal dagen. Flie verstuurt niets.',
+  'siteCondition.accessNew': 'Nieuwe kennisgeving',
+  'siteCondition.accessNotice': 'Kennisgeving van toegang tot uw terrein',
+  'siteCondition.confirmAccess': 'De kennisgeving voor {address} verwijderen?',
+  'siteCondition.change': 'Wijzigen',
+  'siteCondition.letterButton': 'Brief',
+  'siteCondition.access.address': 'Adres van de buur (geen naam)',
+  'siteCondition.access.purpose': 'Waarvoor de toegang nodig is',
+  'siteCondition.access.fromOn': 'Van',
+  'siteCondition.access.untilOn': 'Tot en met',
+  'siteCondition.access.area': 'Gebruikt deel van het terrein',
+  'siteCondition.access.protection': 'Hoe het beschermd wordt',
+  'siteCondition.access.sentOn': 'Verstuurd op',
+  'siteCondition.access.answer': 'Antwoord',
+  'siteCondition.access.answeredOn': 'Antwoord ontvangen op',
+  'siteCondition.access.restoredOn': 'Terrein hersteld op',
+  'siteCondition.access.none': 'Nog geen antwoord',
+  'siteCondition.access.agreed': 'Akkoord',
+  'siteCondition.access.refused': 'Geweigerd',
+  'siteCondition.access.notSent': 'nog niet verstuurd',
+  'siteCondition.access.sent': 'verstuurd op {date}, nog geen antwoord',
+  'siteCondition.letter.from': 'Van: ………………………………………… (eigenaar)',
+  'siteCondition.letter.owner': 'Adres: …………………………………………',
+  'siteCondition.letter.to': 'Aan de eigenaar en bewoner van: {address}',
+  'siteCondition.letter.body':
+    'Ik laat werken uitvoeren op het adres {address}. Voor deze werken is toegang over uw terrein nodig van {from} tot en met {to}.',
+  'siteCondition.letter.purpose': 'Waarvoor: {purpose}',
+  'siteCondition.letter.area': 'Gebruikt deel van uw terrein: {area}',
+  'siteCondition.letter.protection': 'Bescherming: {protection}',
+  'siteCondition.letter.law':
+    'Ik geef u deze voorafgaande kennisgeving op grond van artikel 3.67, § 2, van het Burgerlijk Wetboek. De toegang gebeurt op de manier die u het minst belast. Als uw terrein schade lijdt, hebt u recht op vergoeding. Hebt u redenen om te weigeren, of verkiest u een andere dag of manier, laat het mij dan weten.',
+  'siteCondition.letter.contractor': 'De werken worden uitgevoerd door {company}.',
+  'siteCondition.letter.sign': 'Datum, naam en handtekening van de eigenaar die kennis geeft:',
+  'siteCondition.letter.answer':
+    'Antwoord van de buur (akkoord, of redenen om te weigeren), datum en handtekening:',
+  'startNotices.noPhotos':
+    'start op {start}; nog geen foto’s van de straat en de buren van vóór het werk.',
+  'startNotices.accessToSend':
+    'start op {start}; een kennisgeving voor toegang over het terrein van een buur staat niet als verstuurd.',
   'publicContract.title': 'Overheidsopdracht voor werken',
   'publicContract.intro':
     'Voor een opdracht van een overheid: Flie berekent de betalings- en opleveringstermijnen uit de dagen die je vastlegt. Het dient geen schuldvordering in, berekent geen intrest en zegt niets over andere contracten.',

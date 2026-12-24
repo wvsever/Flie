@@ -118,6 +118,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
 | Public works contracts decision | [docs/adr/0082-public-works-contracts.md](adr/0082-public-works-contracts.md) |
 | Public tender dates decision | [docs/adr/0126-public-tender-dates.md](adr/0126-public-tender-dates.md) |
+| Street and neighbour photos decision | [docs/adr/0127-street-and-neighbour-photos.md](adr/0127-street-and-neighbour-photos.md) |
 | Detailed statement of a public claim decision | [docs/adr/0094-claim-detailed-statement.md](adr/0094-claim-detailed-statement.md) |
 | Contractor recognition decision | [docs/adr/0083-contractor-recognition.md](adr/0083-contractor-recognition.md) |
 | Prevention documents decision | [docs/adr/0084-prevention-documents.md](adr/0084-prevention-documents.md) |

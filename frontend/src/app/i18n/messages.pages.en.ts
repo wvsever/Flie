@@ -1590,6 +1590,153 @@ export const pagesEn = {
   'tender.reminder.suspension': 'last day to ask for a suspension: {date}',
   'tender.takenOver':
     'Authority, reference and estimate come from the tender on this project’s quotation. Check them.',
+  'choices.neighbours.title': 'Street and neighbours before the work',
+  'choices.neighbours.question':
+    'Does the company record the state of the street and the neighbours in Flie, with photos?',
+  'choices.neighbours.off': 'No: we keep such photos elsewhere, or take none',
+  'choices.neighbours.on': 'Yes: administrators and the site’s supervisor take rounds of photos',
+  'choices.neighbours.note':
+    'A photo of a home tied to an address can be personal data of the people who live there. Only administrators and the site’s supervisor see the photos; workers do not. Flie prints a note you can give the neighbours. Ask your adviser what privacy law asks of you before you switch it on. Switching it off hides the photos and deletes nothing.',
+  'choices.neighbours.neighbourPhotoYears': 'Years to keep a site’s photos',
+  'choices.neighbours.neighbourPhotoYearsHint':
+    'From 1 to 30, counted from the end of the year of the site’s last round. After that they are deleted at night, also while this is off.',
+  'choices.neighbours.neighbourInteriors':
+    'Also allow photos inside a neighbour’s home, when the neighbour agrees',
+  'choices.neighbours.law':
+    'No text read obliges a contractor to do this beside private neighbours, and none gives a number of years. For road works some rules presume that the street was in good condition when no earlier record exists.',
+  'choices.neighbours.who':
+    'Your data protection adviser for the ground and the period, and your insurer for what it wants to see.',
+  'siteCondition.title': 'Street and neighbours',
+  'siteCondition.back': 'Back to the site',
+  'siteCondition.open': 'Open the photos',
+  'siteCondition.none': 'No photos of the street and the neighbours yet.',
+  'siteCondition.lastBefore': 'Before the work, {date}: {count} photo(s).',
+  'siteCondition.lastAfter': 'After the work, {date}: {count} photo(s).',
+  'siteCondition.offline':
+    'No connection. What you record waits on this phone and is sent once you are online.',
+  'siteCondition.rejected': 'Not recorded: {reason}',
+  'siteCondition.off': 'The company does not record this in Flie.',
+  'siteCondition.openSettings': 'Open the company choices',
+  'siteCondition.whyTitle': 'What it is for',
+  'siteCondition.why':
+    'Photos from before the work show later what was already cracked or worn. Beside private neighbours no text read asks for them: they are your own evidence. Flie never says who caused damage.',
+  'siteCondition.road.flanders':
+    'Infrastructure works in Ghent: the client or utility company may have the state of the place recorded before the works start, with dated photos. Invite the city at least one week ahead. Without a record accepted by all, the place is presumed to have been in good condition (city regulation of 2021, art. 27). Other cities were not read.',
+  'siteCondition.road.brussels':
+    'Works on the public road in Brussels: whoever files the start notice first puts photos of existing damage in the government’s own system. Without them the place is presumed to be in good condition (ordinance of 3 May 2018, art. 90). Photos in Flie alone do not do that: download them here and upload them there.',
+  'siteCondition.road.wallonia':
+    'Works on the public road in Wallonia: the place is presumed to match the general state of the site. Only if one side disputes that, a joint record is made, at the latest seven days before the works start unless the parties agree otherwise (decree of 30 April 2009, art. 31).',
+  'siteCondition.jointBy':
+    'If the condition is disputed: joint record by {date}, counted from the first planned day, {start}.',
+  'siteCondition.keep':
+    'The photos of this site stay until {years} year(s) after the end of the year of its last round. You can remove a single photo at any time.',
+  'siteCondition.invitation': 'Invitation for a visit',
+  'siteCondition.privacyNote': 'Privacy note for the neighbours',
+  'siteCondition.before': 'Before the work',
+  'siteCondition.after': 'After the work',
+  'siteCondition.takenBy': 'Recorded by {name}',
+  'siteCondition.waiting': 'waiting to be sent',
+  'siteCondition.interior': 'inside a home',
+  'siteCondition.interiorAsk': 'Inside a neighbour’s home, with the neighbour’s agreement',
+  'siteCondition.photoAlt': 'Photo of {place}',
+  'siteCondition.removePhoto': 'Remove photo {n} of {place}',
+  'siteCondition.removePlace': 'Remove {place} with its photos',
+  'siteCondition.newPlace': 'Add a place',
+  'siteCondition.place': 'Place',
+  'siteCondition.placeHint': 'For example: number 14, front wall. No names of people.',
+  'siteCondition.remark': 'What you see',
+  'siteCondition.addPlace': 'Add place',
+  'siteCondition.facts': 'Invitation, presence and signature',
+  'siteCondition.takenOn': 'Day of the round',
+  'siteCondition.invitedOn': 'Other side invited on',
+  'siteCondition.otherPresent': 'Was the other side there?',
+  'siteCondition.yes': 'Yes',
+  'siteCondition.no': 'No',
+  'siteCondition.signedOn': 'Copy signed by both received on',
+  'siteCondition.remarks': 'Remarks',
+  'siteCondition.saved': 'Saved.',
+  'siteCondition.report': 'Report to print and sign',
+  'siteCondition.download': 'Download {count} photo(s)',
+  'siteCondition.fileName': 'photos',
+  'siteCondition.removeRound': 'Remove this round',
+  'siteCondition.confirmRemove': 'Remove this with its photos? This cannot be undone.',
+  'siteCondition.newRound': 'New round',
+  'siteCondition.kind': 'When',
+  'siteCondition.start': 'Start the round',
+  'siteCondition.sideBySide': 'Before and after',
+  'siteCondition.sideBySideHint':
+    'The last round before the work beside the last one after it, for places with the same name.',
+  'siteCondition.noPhoto': 'No photo',
+  'siteCondition.error.switched-off': 'the company switched this off.',
+  'siteCondition.error.site-archived': 'the site is archived.',
+  'siteCondition.error.too-many-photos': 'a place holds at most five photos. Add another place.',
+  'siteCondition.error.too-many-records': 'the maximum number is reached.',
+  'siteCondition.print': 'Print',
+  'siteCondition.photosLoading': 'Loading {count} photo(s)…',
+  'siteCondition.visitOn': 'Day of the visit',
+  'siteCondition.visitAt': 'Time',
+  'siteCondition.takenAt': 'Taken {at} (phone’s clock)',
+  'siteCondition.receivedAt': 'Received {at}',
+  'siteCondition.reportNote':
+    'This report shows what was visible on that day. It says nothing about a cause or about who is liable.',
+  'siteCondition.signCompany': 'Date, name and signature for the company:',
+  'siteCondition.signOther': 'Date, name and signature of the other side, with any remarks:',
+  'siteCondition.invite.body':
+    'Before our works start we would like to record the state of the street and of the buildings next to the site, with photos. We come by on {date} at {time}.',
+  'siteCondition.invite.present':
+    'You are welcome to be there and to add your remarks. You do not have to. We only take photos inside your home if you agree.',
+  'siteCondition.invite.contact': 'Questions: ………………………………………… (name, phone or e-mail)',
+  'siteCondition.privacy.what':
+    'We take photos of the street and of the outside of the buildings next to our site, with the house number and the date. We take none inside a home without the agreement of who lives there, and we try to keep people and number plates out of the picture.',
+  'siteCondition.privacy.why':
+    'Why: to be able to show later what the state was before our works. We rely on our legitimate interest in having that evidence (GDPR, art. 6, 1, f).',
+  'siteCondition.privacy.who':
+    'Who sees them: our office and the site’s supervisor. We show them to others only when there is a question about damage, or when a rule on road works asks for them.',
+  'siteCondition.privacy.years':
+    'How long: until {years} year(s) after the end of the year in which the last photos of this site were taken.',
+  'siteCondition.privacy.rights':
+    'Your rights: you can ask to see the photos of your home, object to them or ask us to remove them. You can complain to the Data Protection Authority, Drukpersstraat 35, 1000 Brussels.',
+  'siteCondition.accessTitle': 'Access over a neighbour’s land',
+  'siteCondition.accessHint':
+    'A neighbour must allow access when it is needed for building or repair works, after a prior notice, unless there are legitimate reasons to refuse; damage is compensated (Civil Code, art. 3.67, § 2). The right is the neighbouring owner’s, so your client signs the notice. The article gives no form or number of days. Flie sends nothing.',
+  'siteCondition.accessNew': 'New access notice',
+  'siteCondition.accessNotice': 'Notice of access to your land',
+  'siteCondition.confirmAccess': 'Remove the notice for {address}?',
+  'siteCondition.change': 'Change',
+  'siteCondition.letterButton': 'Letter',
+  'siteCondition.access.address': 'Neighbour’s address (no name)',
+  'siteCondition.access.purpose': 'What the access is needed for',
+  'siteCondition.access.fromOn': 'From',
+  'siteCondition.access.untilOn': 'To',
+  'siteCondition.access.area': 'Part of the land used',
+  'siteCondition.access.protection': 'How it is protected',
+  'siteCondition.access.sentOn': 'Sent on',
+  'siteCondition.access.answer': 'Answer',
+  'siteCondition.access.answeredOn': 'Answer received on',
+  'siteCondition.access.restoredOn': 'Land left as it was on',
+  'siteCondition.access.none': 'No answer yet',
+  'siteCondition.access.agreed': 'Agreed',
+  'siteCondition.access.refused': 'Refused',
+  'siteCondition.access.notSent': 'not sent yet',
+  'siteCondition.access.sent': 'sent on {date}, no answer yet',
+  'siteCondition.letter.from': 'From: ………………………………………… (owner)',
+  'siteCondition.letter.owner': 'Address: …………………………………………',
+  'siteCondition.letter.to': 'To the owner and occupant of: {address}',
+  'siteCondition.letter.body':
+    'I am having works carried out at {address}. For these works access over your land is needed from {from} to {to}.',
+  'siteCondition.letter.purpose': 'What for: {purpose}',
+  'siteCondition.letter.area': 'Part of your land used: {area}',
+  'siteCondition.letter.protection': 'Protection: {protection}',
+  'siteCondition.letter.law':
+    'I give you this prior notice under article 3.67, § 2, of the Civil Code. The access is used in the way that burdens you least. If your land is damaged, you are entitled to compensation. If you have reasons to refuse, or prefer another day or way, please tell me.',
+  'siteCondition.letter.contractor': 'The works are carried out by {company}.',
+  'siteCondition.letter.sign': 'Date, name and signature of the owner who gives notice:',
+  'siteCondition.letter.answer':
+    'Answer of the neighbour (agreed, or reasons to refuse), date and signature:',
+  'startNotices.noPhotos':
+    'starts {start}; no photos of the street and the neighbours from before the work yet.',
+  'startNotices.accessToSend':
+    'starts {start}; a notice for access over a neighbour’s land is not recorded as sent.',
   'publicContract.title': 'Public works contract',
   'publicContract.intro':
     'For a contract with a public authority: Flie works out the payment and acceptance periods from the days you record. It files no claim, computes no interest and says nothing about other contracts.',

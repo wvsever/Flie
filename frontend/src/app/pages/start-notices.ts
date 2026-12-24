@@ -14,7 +14,12 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import { permitName } from './site-permits';
-import { startNotices, type ComingStart, type StartNotice } from './start-notices-rules';
+import {
+  conditionQuestions,
+  startNotices,
+  type ComingStart,
+  type StartNotice,
+} from './start-notices-rules';
 
 /**
  * The notices before a site starts (BC11, ADR 0032 amendment of 24 December 2026), in the
@@ -40,7 +45,7 @@ import { startNotices, type ComingStart, type StartNotice } from './start-notice
     }
   `,
   template: `
-    @if (notices().length > 0) {
+    @if (notices().length > 0 || questions().length > 0) {
       <section aria-labelledby="start-notices-heading" data-start-notices>
         <h3 id="start-notices-heading">{{ i18n.t('startNotices.title') }}</h3>
         <p class="small muted">{{ i18n.t('startNotices.hint') }}</p>
@@ -68,6 +73,20 @@ import { startNotices, type ComingStart, type StartNotice } from './start-notice
               <a [routerLink]="['/sites', notice.worksiteId]">{{ i18n.t('ready.openSite') }}</a>
             </li>
           }
+          @for (question of questions(); track question.worksiteId + question.ask) {
+            <li class="small" [attr.data-question]="question.ask">
+              <strong>{{ question.worksiteLabel }}</strong>:
+              {{
+                i18n.t(
+                  question.ask === 'photos' ? 'startNotices.noPhotos' : 'startNotices.accessToSend',
+                  { start: i18n.formatLocalDate(question.firstOn) }
+                )
+              }}
+              <a [routerLink]="['/sites', question.worksiteId, 'condition']">{{
+                i18n.t('siteCondition.open')
+              }}</a>
+            </li>
+          }
         </ul>
       </section>
     }
@@ -86,6 +105,8 @@ export class StartNotices {
   protected readonly notices = computed(() =>
     startNotices(this.starts(), localToday(this.company.timeZone())),
   );
+
+  protected readonly questions = computed(() => conditionQuestions(this.starts()));
 
   protected status(notice: StartNotice): string {
     return { late: 'expired', due: 'pending', done: 'accepted' }[notice.state];

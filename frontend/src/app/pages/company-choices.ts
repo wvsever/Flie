@@ -37,6 +37,7 @@ export type ChoiceCard =
   | 'groundPlansNote'
   | 'equipmentRegister'
   | 'accidentLog'
+  | 'neighbourPhotos'
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
@@ -130,6 +131,10 @@ export interface CompanyChoices {
   /** Whether Flie keeps the accident and first-aid log, and for how many years. */
   readonly accidentLog?: boolean;
   readonly accidentYears?: number;
+  /** Whether the state of the street and the neighbours is recorded with photos (BC54); off by default. */
+  readonly neighbourPhotos?: boolean;
+  readonly neighbourPhotoYears?: number;
+  readonly neighbourInteriors?: boolean;
   /** Is the work on the 1981 weather decree's list (BC6, ADR 0091)? Null while not known. */
   readonly weatherListActivity?: WeatherListActivity | null;
   /** Whether the day a Limosa receipt was seen is recorded; off by default. */
@@ -190,6 +195,10 @@ const PLANS_NOTE: readonly Option<boolean>[] = [
 const EQUIPMENT: readonly Option<boolean>[] = [
   { value: false, label: 'choices.equipment.off', isDefault: true },
   { value: true, label: 'choices.equipment.on', isDefault: false },
+];
+const NEIGHBOURS: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.neighbours.off', isDefault: true },
+  { value: true, label: 'choices.neighbours.on', isDefault: false },
 ];
 const ACCIDENTS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.accidents.off', isDefault: true },
@@ -887,6 +896,65 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('accidentLog') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-neighbours">
+            <h2 id="choice-neighbours">{{ i18n.t('choices.neighbours.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.neighbours.question') }}</legend>
+              @for (option of neighbours; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="neighbourPhotos"
+                    [value]="option.value"
+                    [checked]="draftNeighbourPhotos() === option.value"
+                    (change)="draftNeighbourPhotos.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="notice small" role="note">{{ i18n.t('choices.neighbours.note') }}</p>
+            <div class="field">
+              <label class="field-label" for="neighbour-photo-years">{{
+                i18n.t('choices.neighbours.neighbourPhotoYears')
+              }}</label>
+              <input
+                id="neighbour-photo-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="neighbour-photo-years-hint"
+                [value]="draftNeighbourPhotoYears()"
+                (input)="draftNeighbourPhotoYears.set(+$any($event.target).value)"
+              />
+              <span id="neighbour-photo-years-hint" class="muted small">{{
+                i18n.t('choices.neighbours.neighbourPhotoYearsHint')
+              }}</span>
+            </div>
+            <label class="choice">
+              <input
+                type="checkbox"
+                name="neighbourInteriors"
+                [checked]="draftNeighbourInteriors()"
+                (change)="draftNeighbourInteriors.set($any($event.target).checked)"
+              />
+              <span>{{ i18n.t('choices.neighbours.neighbourInteriors') }}</span>
+            </label>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.neighbours.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.neighbours.who') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('neighbourPhotos') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-weather">
             <h2 id="choice-weather">{{ i18n.t('choices.weather.title') }}</h2>
             <fieldset>
@@ -1078,6 +1146,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly noticeCount = NOTICE_COUNT;
   protected readonly equipment = EQUIPMENT;
   protected readonly accidents = ACCIDENTS;
+  protected readonly neighbours = NEIGHBOURS;
   protected readonly advices = ADVICES;
   protected readonly plansNote = PLANS_NOTE;
   protected readonly weatherList = WEATHER_LIST;
@@ -1116,6 +1185,9 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftEquipment = signal(false);
   protected readonly draftAccidents = signal(false);
   protected readonly draftAccidentYears = signal(10);
+  protected readonly draftNeighbourPhotos = signal(false);
+  protected readonly draftNeighbourPhotoYears = signal(5);
+  protected readonly draftNeighbourInteriors = signal(false);
   protected readonly draftWeatherList = signal<WeatherListActivity | null>(null);
   protected readonly draftLimosaSeen = signal(false);
   protected readonly draftChainCheck = signal(false);
@@ -1156,7 +1228,8 @@ export class CompanyChoicesPage implements OnInit {
     () =>
       this.validYears(this.draftYears()) &&
       this.validYears(this.draftPaymentYears()) &&
-      this.validYears(this.draftAccidentYears()),
+      this.validYears(this.draftAccidentYears()) &&
+      this.within(this.draftNeighbourPhotoYears(), 1, 30),
   );
 
   ngOnInit(): void {
@@ -1190,7 +1263,11 @@ export class CompanyChoicesPage implements OnInit {
   }
 
   protected validYears(years: number): boolean {
-    return Number.isInteger(years) && years >= 1 && years <= 30;
+    return this.within(years, 1, 30);
+  }
+
+  protected within(value: number, min: number, max: number): boolean {
+    return Number.isInteger(value) && value >= min && value <= max;
   }
 
   protected payrollKey(choice: AgencyPayrollChoice): MessageKey {
@@ -1263,6 +1340,9 @@ export class CompanyChoicesPage implements OnInit {
     this.draftEquipment.set(choices.equipmentRegister ?? false);
     this.draftAccidents.set(choices.accidentLog ?? false);
     this.draftAccidentYears.set(choices.accidentYears ?? 10);
+    this.draftNeighbourPhotos.set(choices.neighbourPhotos ?? false);
+    this.draftNeighbourPhotoYears.set(choices.neighbourPhotoYears ?? 5);
+    this.draftNeighbourInteriors.set(choices.neighbourInteriors ?? false);
     this.draftWeatherList.set(choices.weatherListActivity ?? null);
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
     this.draftChainCheck.set(choices.chainCheck ?? false);
@@ -1307,6 +1387,9 @@ export class CompanyChoicesPage implements OnInit {
           equipmentRegister: this.draftEquipment(),
           accidentLog: this.draftAccidents(),
           accidentYears: this.draftAccidentYears(),
+          neighbourPhotos: this.draftNeighbourPhotos(),
+          neighbourPhotoYears: this.draftNeighbourPhotoYears(),
+          neighbourInteriors: this.draftNeighbourInteriors(),
           weatherListActivity: this.draftWeatherList(),
           limosaSeen: this.draftLimosaSeen(),
           weatherAbsences: this.draftWeatherAbsences(),

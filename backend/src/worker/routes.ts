@@ -118,6 +118,18 @@ export type RouteId =
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
+  | 'worksite.condition.get'
+  | 'worksite.condition.addRound'
+  | 'conditionRound.update'
+  | 'conditionRound.remove'
+  | 'conditionRound.addPlace'
+  | 'conditionPlace.remove'
+  | 'conditionPhoto.get'
+  | 'conditionPhoto.put'
+  | 'conditionPhoto.remove'
+  | 'worksite.accessNotices.add'
+  | 'accessNotice.update'
+  | 'accessNotice.remove'
   | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
@@ -616,6 +628,31 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  // The street and the neighbours before and after the work, a company choice (BC54, ADR 0127).
+  { path: '/worksites/:id/condition', methods: { GET: 'worksite.condition.get' } },
+  {
+    path: '/worksites/:id/condition-rounds',
+    methods: { POST: 'worksite.condition.addRound' },
+  },
+  {
+    path: '/condition-rounds/:id',
+    methods: { PUT: 'conditionRound.update', DELETE: 'conditionRound.remove' },
+  },
+  { path: '/condition-rounds/:id/places', methods: { POST: 'conditionRound.addPlace' } },
+  { path: '/condition-places/:id', methods: { DELETE: 'conditionPlace.remove' } },
+  {
+    path: '/condition-places/:id/photos/:photoId',
+    methods: {
+      GET: 'conditionPhoto.get',
+      PUT: 'conditionPhoto.put',
+      DELETE: 'conditionPhoto.remove',
+    },
+  },
+  { path: '/worksites/:id/access-notices', methods: { POST: 'worksite.accessNotices.add' } },
+  {
+    path: '/access-notices/:id',
+    methods: { PUT: 'accessNotice.update', DELETE: 'accessNotice.remove' },
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
   { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },

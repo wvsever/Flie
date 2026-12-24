@@ -40,6 +40,7 @@ const DEFAULTS: CompanyChoices = {
     groundPlansNote: null,
     equipmentRegister: null,
     accidentLog: null,
+    neighbourPhotos: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
@@ -118,6 +119,7 @@ describe('CompanyChoicesPage', () => {
       'Ground works without utility plans',
       'Equipment inspections',
       'Accidents and first aid',
+      'Street and neighbours before the work',
       'Weather stops: is your work on the 1981 list?',
       'Limosa receipt seen',
       'Flemish subcontractors: statement and documents',
@@ -170,6 +172,7 @@ describe('CompanyChoicesPage', () => {
       'regionalEnergyPapers',
       'federalAsbestos',
       'federalElectricalCheck',
+      'neighbourInteriors',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -199,6 +202,7 @@ describe('CompanyChoicesPage', () => {
       'Energy performance: what the contractor hands over',
       'Belgium: asbestos before and during works',
       'Belgium: check of an electrical installation before use',
+      'Also allow photos inside a neighbour’s home, when the neighbour agrees',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -213,6 +217,7 @@ describe('CompanyChoicesPage', () => {
     radio('workerInvoiceFields', 'true').click();
     radio('equipmentRegister', 'true').click();
     radio('accidentLog', 'true').click();
+    radio('neighbourPhotos', 'true').click();
     for (const name of [
       'workerTimeOff',
       'workerSignature',
@@ -270,6 +275,9 @@ describe('CompanyChoicesPage', () => {
       equipmentRegister: true,
       accidentLog: true,
       accidentYears: 10,
+      neighbourPhotos: true,
+      neighbourPhotoYears: 5,
+      neighbourInteriors: false,
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,

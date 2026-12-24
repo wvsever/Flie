@@ -112,6 +112,15 @@ export interface CompanyChoiceValues {
   /** Years a line of that log is kept, also while it is off; the company's own choice. */
   readonly accidentYears: number;
   /**
+   * Whether supervisors and the office record the state of the street and the neighbours before the
+   * work, with photos (BC54, ADR 0127). Off by default; while off nothing is listed or added.
+   */
+  readonly neighbourPhotos: boolean;
+  /** Years a site's photos are kept after its last round, also while it is off. */
+  readonly neighbourPhotoYears: number;
+  /** Whether photos inside a neighbour's home may be recorded too; off by default. */
+  readonly neighbourInteriors: boolean;
+  /**
    * Whether the 1981 decree's list covers the company's work, as the company answers. Null only
    * changes wording; 'no' also keeps hours lost to a weather stop out of the payroll file.
    */
@@ -192,6 +201,9 @@ export function workerScreens(values: CompanyChoiceValues): WorkerScreens {
   };
 }
 
+/** The range an administrator can choose from. */
+export const SITE_PHOTO_YEARS = [1, 30] as const;
+
 /** The cards whose last change is recorded; the withholding card holds two values. */
 export type ChoiceCard =
   | 'subcontractorCounting'
@@ -208,6 +220,7 @@ export type ChoiceCard =
   | 'groundPlansNote'
   | 'equipmentRegister'
   | 'accidentLog'
+  | 'neighbourPhotos'
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
@@ -227,6 +240,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'groundPlansNote',
   'equipmentRegister',
   'accidentLog',
+  'neighbourPhotos',
   'weatherList',
   'limosaSeen',
   'chainCheck',
@@ -274,6 +288,9 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   equipmentRegister: false,
   accidentLog: false,
   accidentYears: 10,
+  neighbourPhotos: false,
+  neighbourPhotoYears: 5,
+  neighbourInteriors: false,
   weatherListActivity: null,
   limosaSeen: false,
   weatherAbsences: false,
@@ -309,6 +326,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     groundPlansNote: null,
     equipmentRegister: null,
     accidentLog: null,
+    neighbourPhotos: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
@@ -397,6 +415,18 @@ export function readChoiceValues(
     accidentYears > WITHHOLDING_YEARS_MAX
   )
     return { ok: false, field: 'accidentYears' };
+  const neighbourPhotos = body['neighbourPhotos'] ?? current.neighbourPhotos;
+  if (typeof neighbourPhotos !== 'boolean') return { ok: false, field: 'neighbourPhotos' };
+  const neighbourPhotoYears = body['neighbourPhotoYears'] ?? current.neighbourPhotoYears;
+  if (
+    typeof neighbourPhotoYears !== 'number' ||
+    !Number.isInteger(neighbourPhotoYears) ||
+    neighbourPhotoYears < SITE_PHOTO_YEARS[0] ||
+    neighbourPhotoYears > SITE_PHOTO_YEARS[1]
+  )
+    return { ok: false, field: 'neighbourPhotoYears' };
+  const neighbourInteriors = body['neighbourInteriors'] ?? current.neighbourInteriors;
+  if (typeof neighbourInteriors !== 'boolean') return { ok: false, field: 'neighbourInteriors' };
   const weatherList =
     'weatherListActivity' in body ? body['weatherListActivity'] : current.weatherListActivity;
   if (
@@ -456,6 +486,9 @@ export function readChoiceValues(
       equipmentRegister,
       accidentLog,
       accidentYears,
+      neighbourPhotos,
+      neighbourPhotoYears,
+      neighbourInteriors,
       weatherListActivity: weatherList as WeatherListActivity | null,
       limosaSeen,
       weatherAbsences,
@@ -513,6 +546,12 @@ export function changedCards(
   if (before.equipmentRegister !== after.equipmentRegister) changed.push('equipmentRegister');
   if (before.accidentLog !== after.accidentLog || before.accidentYears !== after.accidentYears)
     changed.push('accidentLog');
+  if (
+    before.neighbourPhotos !== after.neighbourPhotos ||
+    before.neighbourPhotoYears !== after.neighbourPhotoYears ||
+    before.neighbourInteriors !== after.neighbourInteriors
+  )
+    changed.push('neighbourPhotos');
   if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
   if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   if (before.chainCheck !== after.chainCheck) changed.push('chainCheck');

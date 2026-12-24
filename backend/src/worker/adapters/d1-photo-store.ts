@@ -162,7 +162,9 @@ export class D1PhotoStore implements PhotoStore {
            COUNT(*) AS n FROM (
              SELECT size_bytes FROM work_order_photos UNION ALL SELECT size_bytes FROM snag_photos
              -- Photos of ground findings (BC27, ADR 0066).
-             UNION ALL SELECT size_bytes FROM ground_finding_photos)`,
+             UNION ALL SELECT size_bytes FROM ground_finding_photos
+             -- Photos of the street and the neighbours (BC54, ADR 0127).
+             UNION ALL SELECT size_bytes FROM condition_photos)`,
       )
       .all<{ bytes: number; n: number }>();
     return { bytes: rows.results[0]?.bytes ?? 0, count: rows.results[0]?.n ?? 0 };

@@ -45,6 +45,7 @@ const SKIPPED_TABLES: ReadonlySet<string> = new Set([
   'rate_limit_refusals',
   'invitations',
   'snag_photos',
+  'condition_photos',
   ...(options.photos === undefined ? ['work_order_photos', 'shared_photos'] : []),
 ]);
 

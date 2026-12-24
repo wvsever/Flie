@@ -217,6 +217,8 @@ import * as equipmentInspections from '../application/equipment-inspections';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
 import * as accidentLog from '../application/accident-log';
 import { D1AccidentStore } from './adapters/d1-accident-store';
+import * as siteCondition from '../application/site-condition';
+import { D1SiteConditionStore } from './adapters/d1-site-condition-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
 import * as withholdingChecks from '../application/withholding-checks';
@@ -1760,6 +1762,7 @@ const SITE_PERMIT_HANDLERS = {
           welcome: new D1WelcomeStore(c.env.DB),
           coordination: new D1SiteCoordinationStore(c.env.DB),
           choices: new D1CompanyChoicesStore(c.env.DB),
+          condition: new D1SiteConditionStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2032,6 +2035,112 @@ const ACCIDENT_HANDLERS = {
   ),
   'accident.remove': siteRead(
     (c) => accidentLog.removeAccident(accidentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+function conditionDeps(c: Context): siteCondition.SiteConditionDeps {
+  return { ...c.sites, condition: new D1SiteConditionStore(c.env.DB) };
+}
+
+/** The street and the neighbours before and after the work, and access notices (BC54, ADR 0127). */
+const CONDITION_HANDLERS = {
+  'worksite.condition.get': siteRead(
+    (c) => siteCondition.readSiteCondition(conditionDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  // A replay answers 200 with the stored record, so a resend from the outbox is safe.
+  'worksite.condition.addRound': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteCondition.addRound(conditionDeps(c), c.actor, id(c), body);
+      return respond(
+        c,
+        result,
+        (outcome) => outcome.value,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'conditionRound.update': siteMutation((c, b) =>
+    siteCondition.updateRound(conditionDeps(c), c.actor, id(c), b),
+  ),
+  'conditionRound.remove': siteRead(
+    (c) => siteCondition.removePart(conditionDeps(c), c.actor, { kind: 'round', id: id(c) }),
+    (value) => value,
+  ),
+  'conditionRound.addPlace': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteCondition.addPlace(conditionDeps(c), c.actor, id(c), body);
+      return respond(
+        c,
+        result,
+        (outcome) => outcome.value,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'conditionPlace.remove': siteRead(
+    (c) => siteCondition.removePart(conditionDeps(c), c.actor, { kind: 'place', id: id(c) }),
+    (value) => value,
+  ),
+  'conditionPhoto.remove': siteRead(
+    (c) =>
+      siteCondition.removePart(
+        conditionDeps(c),
+        c.actor,
+        { kind: 'photo', id: c.params['photoId'] ?? '' },
+        id(c),
+      ),
+    (value) => value,
+  ),
+  'conditionPhoto.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const result = await siteCondition.uploadConditionPhoto(conditionDeps(c), c.actor, {
+      placeId: id(c),
+      photoId: c.params['photoId'] ?? '',
+      declaredType: (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null,
+      takenAt: c.url.searchParams.get('takenAt'),
+      bytes,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'conditionPhoto.get': async (c) => {
+    const result = await siteCondition.readConditionPhoto(
+      conditionDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
+  },
+  'worksite.accessNotices.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteCondition.addAccessNotice(conditionDeps(c), c.actor, id(c), body);
+      return respond(
+        c,
+        result,
+        (outcome) => outcome.value,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'accessNotice.update': siteMutation((c, b) =>
+    siteCondition.updateAccessNotice(conditionDeps(c), c.actor, id(c), b),
+  ),
+  'accessNotice.remove': siteRead(
+    (c) => siteCondition.removeAccessNotice(conditionDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3786,6 +3895,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_COORDINATION_HANDLERS,
   ...SITE_SAFETY_RECORD_HANDLERS,
   ...ACCIDENT_HANDLERS,
+  ...CONDITION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...SUPPLIER_INVOICE_HANDLERS,
@@ -4133,6 +4243,14 @@ export default {
         snagPhotos,
         findingPhotos,
       }),
+    );
+    // The street and the neighbours (BC54, ADR 0127): the years on Company choices. Counts only.
+    const condition = await siteCondition.siteConditionMaintenance(
+      { ...nightlySites, condition: new D1SiteConditionStore(env.DB) },
+      now,
+    );
+    console.log(
+      JSON.stringify({ level: 'info', message: 'site condition maintenance', ...condition }),
     );
     // Expense receipts (BC14, ADR 0037): their own period in whole years under Record retention.
     const period = await expenseReceipts.receiptPeriod(nightlySites, now);
