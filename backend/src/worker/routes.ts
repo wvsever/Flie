@@ -279,6 +279,8 @@ export type RouteId =
   | 'snag.photo.get'
   | 'snag.photo.put'
   // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
+  | 'workOrder.firePermission.get'
+  | 'workOrder.firePermission.put'
   | 'workOrder.groundWorks.get'
   | 'workOrder.groundWorks.put'
   | 'workOrder.groundFindings.create'
@@ -703,6 +705,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/snags/:id/photos/:photoId',
     methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
+  },
+  // Fire permission in a customer's business (BC61, ADR 0121).
+  {
+    path: '/work-orders/:id/fire-permission',
+    methods: { GET: 'workOrder.firePermission.get', PUT: 'workOrder.firePermission.put' },
   },
   // Ground works and utility plans (BC27, ADR 0066).
   {

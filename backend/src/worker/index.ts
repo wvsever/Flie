@@ -75,7 +75,9 @@ import * as weatherStops from '../application/weather-stops';
 import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
 import * as weekendWork from '../application/weekend-work';
 import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
+import * as firePermissions from '../application/fire-permissions';
 import * as groundWorks from '../application/ground-works';
+import { D1FirePermissionStore } from './adapters/d1-fire-permission-store';
 import { D1GroundWorksStore } from './adapters/d1-ground-works-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
@@ -350,6 +352,7 @@ interface Context {
     SiteDiaryDeps &
     SnagDeps &
     groundWorks.GroundWorksDeps &
+    firePermissions.FirePermissionDeps &
     weatherStops.WeatherStopDeps &
     weekendWork.WeekendNoticeDeps &
     PhotoDeps &
@@ -1194,6 +1197,14 @@ const SITE_HANDLERS = {
     );
     return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
   },
+  // Fire permission in a customer's business (BC61, ADR 0121): a record, nothing waits for it.
+  'workOrder.firePermission.get': siteRead(
+    (c) => firePermissions.readFirePermissionPage(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.firePermission.put': siteMutation((c, b) =>
+    firePermissions.saveFirePermission(c.sites, c.actor, id(c), b),
+  ),
   // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
   'workOrder.groundWorks.get': siteRead(
     (c) => groundWorks.readGroundWorksPage(c.sites, c.actor, id(c)),
@@ -3874,6 +3885,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     weekendNotices: new D1WeekendNoticeStore(env.DB),
     snags: new D1SnagStore(env.DB),
     groundWorks: new D1GroundWorksStore(env.DB),
+    firePermissions: new D1FirePermissionStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),

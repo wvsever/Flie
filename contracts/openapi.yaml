@@ -4316,6 +4316,104 @@ paths:
         '413': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/fire-permission:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getFirePermission
+      summary: The fire permission and safety information of a work order in a customer's business (BC61, ADR 0121).
+      description: >-
+        A record only: Flie decides nothing and nothing waits for it. Administrators and the site's supervisor today read
+        it; the assigned worker gets 403 and anyone else 404. record is null until something is saved. otherContractors
+        is true when the project's chain names a contractor other than the installation's
+        own company.
+      responses:
+        '200':
+          description: The page.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workOrder, record, otherContractors]
+                properties:
+                  workOrder:
+                    type: object
+                    required:
+                      [
+                        id,
+                        title,
+                        worksiteId,
+                        worksiteLabel,
+                        plannedOn,
+                        state,
+                        address,
+                        country,
+                      ]
+                    properties:
+                      id: { type: string, format: uuid }
+                      title: { type: string }
+                      worksiteId: { type: string, format: uuid }
+                      worksiteLabel: { type: string }
+                      plannedOn: { type: string, format: date }
+                      state: { type: string }
+                      address: { type: string }
+                      country: { type: string }
+                  record:
+                    oneOf:
+                      - $ref: '#/components/schemas/FirePermission'
+                      - type: 'null'
+                  otherContractors: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveFirePermission
+      summary: Save a work order's fire permission record. Administrators and the site's supervisor today.
+      description: >-
+        version is the record's version the person saw, 0 when there is none; an older one is 409 stale-version, and the
+        same values sent again return the record unchanged. A field left out is cleared. The four days of something done
+        are local dates no later than today (422 future); validUntil cannot be before validFrom (422 before-start). The
+        audit event says which fields are set, never their values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version, inBusiness, customerEmploys, fireRisk]
+              properties:
+                version: { type: integer, minimum: 0 }
+                inBusiness: { type: boolean }
+                customerEmploys: { type: string, enum: ['yes', 'no', unknown] }
+                fireRisk: { type: boolean }
+                kinds:
+                  type: array
+                  items:
+                    {
+                      type: string,
+                      enum: [welding, cutting, grinding, soldering, open-flame, other],
+                    }
+                risks: { type: [string, 'null'], maxLength: 2000 }
+                measures: { type: [string, 'null'], maxLength: 2000 }
+                risksSentOn: { type: [string, 'null'], format: date }
+                informationReceivedOn: { type: [string, 'null'], format: date }
+                crewToldOn: { type: [string, 'null'], format: date }
+                signedOn: { type: [string, 'null'], format: date }
+                validFrom: { type: [string, 'null'], format: date }
+                validUntil: { type: [string, 'null'], format: date }
+                paperPlace: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FirePermission' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/ground-works:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -9708,6 +9806,7 @@ paths:
                     groundWorks,
                     groundPlansNote,
                     pipelineWorks,
+                    fireWorks,
                     coordination,
                   ]
                 properties:
@@ -9910,6 +10009,35 @@ paths:
                         answered: { type: boolean }
                         startConfirmed: { type: boolean }
                         findingsSigned: { type: boolean }
+                  fireWorks:
+                    type: array
+                    description: >-
+                      The day's orders in a customer's business that stays in use, with work that can cause fire, in the
+                      caller's scope and not accepted (BC61, ADR 0121). The browser asks about the paper, as advice.
+                    items:
+                      type: object
+                      required:
+                        [
+                          workOrderId,
+                          title,
+                          worksiteId,
+                          worksiteLabel,
+                          country,
+                          customerEmploys,
+                          signed,
+                          validFrom,
+                          validUntil,
+                        ]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        country: { type: string }
+                        customerEmploys: { type: string, enum: ['yes', 'no', unknown] }
+                        signed: { type: boolean }
+                        validFrom: { type: [string, 'null'], format: date }
+                        validUntil: { type: [string, 'null'], format: date }
                   coordination:
                     description: >-
                       The planned sites' prior notice and coordination facts, where any were saved (BC23, ADR 0046 amendment
@@ -11423,6 +11551,49 @@ components:
           type: boolean
           description: >-
             Marked as mechanical ground works with a plans-received day recorded (BC27, ADR 0069); never the day itself.
+    FirePermission:
+      type: object
+      description: What the company recorded about work in a customer's business that stays in use (BC61, ADR 0121).
+      required:
+        [
+          workOrderId,
+          inBusiness,
+          customerEmploys,
+          fireRisk,
+          kinds,
+          risks,
+          measures,
+          risksSentOn,
+          informationReceivedOn,
+          crewToldOn,
+          signedOn,
+          validFrom,
+          validUntil,
+          paperPlace,
+          version,
+          updatedByName,
+          updatedAt,
+        ]
+      properties:
+        workOrderId: { type: string, format: uuid }
+        inBusiness: { type: boolean }
+        customerEmploys: { type: string, enum: ['yes', 'no', unknown] }
+        fireRisk: { type: boolean }
+        kinds:
+          type: array
+          items: { type: string, enum: [welding, cutting, grinding, soldering, open-flame, other] }
+        risks: { type: [string, 'null'], maxLength: 2000 }
+        measures: { type: [string, 'null'], maxLength: 2000 }
+        risksSentOn: { type: [string, 'null'], format: date }
+        informationReceivedOn: { type: [string, 'null'], format: date }
+        crewToldOn: { type: [string, 'null'], format: date }
+        signedOn: { type: [string, 'null'], format: date }
+        validFrom: { type: [string, 'null'], format: date }
+        validUntil: { type: [string, 'null'], format: date }
+        paperPlace: { type: [string, 'null'], maxLength: 200 }
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string }
+        updatedAt: { type: string, format: date-time }
     GroundWorks:
       type: object
       description: The office's ground-works record of a work order, typed by hand (BC27, ADR 0066). Not checked against KLIP.

@@ -3172,6 +3172,68 @@ export const pagesEn = {
   'groundWorks.workerLink': 'Unexpected cable or pipe?',
   'groundWorks.siteLink': 'Ground works and utility plans',
   'groundWorks.siteLinkMarked': 'Mechanical ground works',
+  'fire.siteLink': 'In a customer’s business or fire risk',
+  'fire.back': 'Back to the site',
+  'fire.title': 'Work in a customer’s business',
+  'fire.recordTitle': 'This work order',
+  'fire.inBusiness': 'In a customer’s business that stays in use (shop, factory, office, school)',
+  'fire.fireRisk': 'This work can cause fire',
+  'fire.advice.home':
+    'The rules on a customer’s fire permission are for businesses that employ people. Your own fire prevention still applies.',
+  'fire.advice.abroad':
+    'This site is outside Belgium. Flie knows only the Belgian rules; ask your prevention adviser.',
+  'fire.advice.noEmployees':
+    'The rules on outside companies are for a customer who employs people there (Well-being Act, art. 8). The customer or its insurer may still ask for a fire permission.',
+  'fire.advice.otherContractors':
+    'Other contractors are recorded on this project: the site rules may apply instead. Ask your prevention adviser.',
+  'fire.advice.employsUnknown':
+    'Ask the customer whether it employs people here: only then do these rules apply.',
+  'fire.advice.information':
+    'Tell the customer the risks of your work, ask for its safety information and pass that on to the crew (Well-being Act, art. 10, § 1; Code of well-being at work, art. III.3-27).',
+  'fire.advice.permission':
+    'If your work adds a fire risk, the customer first gives permission in a document that it, its prevention adviser and you sign (Code, art. III.3-28). The customer decides whether that is so. Not validated by a specialist.',
+  'fire.employs': 'Does the customer employ people here?',
+  'fire.employs.yes': 'Yes',
+  'fire.employs.no': 'No',
+  'fire.employs.unknown': 'Not known yet',
+  'fire.kinds': 'Kind of work',
+  'fire.kind.welding': 'Welding',
+  'fire.kind.cutting': 'Flame cutting',
+  'fire.kind.grinding': 'Grinding',
+  'fire.kind.soldering': 'Soldering',
+  'fire.kind.open-flame': 'Open flame',
+  'fire.kind.other': 'Other',
+  'fire.risks': 'Risks our work brings',
+  'fire.measures': 'Measures we take',
+  'fire.addAssessment': 'Refer to the risk assessment “{subject}”',
+  'fire.assessmentLine': 'See our risk assessment “{subject}” of {date}.',
+  'fire.papers': 'What went back and forth',
+  'fire.risksSentOn': 'Our risks sent to the customer on',
+  'fire.informationReceivedOn': 'Customer’s safety information received on',
+  'fire.crewToldOn': 'Passed on to the crew on',
+  'fire.signedOn': 'Signed fire permission received on',
+  'fire.signedInfoOn': 'Signed sheet received on',
+  'fire.validFrom': 'Valid from',
+  'fire.validUntil': 'Valid until',
+  'fire.validHint':
+    'Copy the days from the signed paper. The Code sets no period of validity; insurers often do.',
+  'fire.paperPlace': 'Where the paper is kept',
+  'fire.save': 'Save',
+  'fire.saved': 'Saved.',
+  'fire.updated': 'Last changed by {name} on {date}.',
+  'fire.noHold': 'Nothing waits for this: the work can always be planned and hours recorded.',
+  'fire.sheet.title': 'Paper for the customer',
+  'fire.sheet.hint':
+    'Your part is filled in with what is above. The customer fills in the rest by hand and everyone signs on paper. Whether an electronic signature is enough is not known.',
+  'fire.sheet.language': 'Language of the paper',
+  'fire.sheet.language.nl': 'Dutch',
+  'fire.sheet.language.fr': 'French',
+  'fire.sheet.language.en': 'English',
+  'fire.sheet.print': 'Print',
+  'fire.error.stale':
+    'Someone else saved this first. This is what they saved; make your change again.',
+  'fire.error.future': 'A day in the past or today is needed for what is already done.',
+  'fire.error.beforeStart': '“Valid until” cannot be before “valid from”.',
   'groundWorks.openFindings': '{count} not reported',
   'groundWorks.error.stale-version':
     'Someone changed this in the meantime. The page now shows the latest version.',
@@ -4107,6 +4169,17 @@ export const pagesEn = {
   'ready.pipeline.by': 'Phone the operators by {date} at the latest.',
   'ready.pipeline.source':
     'Royal decree of 21 September 1988, arts. 4 and 5. Urgent repairs and works for a pipeline or network operator follow other steps; Flie does not decide which. Not validated by a specialist.',
+  'ready.code.fire-permission-missing':
+    'Work that can cause fire in a customer’s business at {site}: the fire permission is not recorded. Does the customer want to give one first?',
+  'ready.code.fire-permission-ended':
+    'Work that can cause fire in a customer’s business at {site}: the recorded fire permission was valid until {date}. Is there a new one?',
+  'ready.code.fire-permission-early':
+    'Work that can cause fire in a customer’s business at {site}: the recorded fire permission is not valid yet on this day. Is the day right?',
+  'ready.code.fire-employer-unknown':
+    'Work that can cause fire in a customer’s business at {site}: no fire permission is recorded, nor whether the customer employs people there. Ask the customer.',
+  'ready.fire.source':
+    'Code of well-being at work, art. III.3-28. The customer decides whether it is needed; the shift can go ahead without it in Flie. Not validated by a specialist.',
+  'ready.openFire': 'Open the fire permission',
   'ready.openWorkers': 'Open Workers',
   'ready.openDossier': 'Open the dossier',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).

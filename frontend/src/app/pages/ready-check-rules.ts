@@ -72,6 +72,12 @@ export type ReadyCode =
   | 'ground-region-unknown'
   // BC27, ADR 0090: a marked order near a transport pipeline with a step not recorded.
   | 'pipeline-steps'
+  // BC61, ADR 0121: an order in a customer's business with work that can cause fire: no signed
+  // paper recorded, one that is not valid that day, or not known whether people work there.
+  | 'fire-permission-missing'
+  | 'fire-permission-ended'
+  | 'fire-permission-early'
+  | 'fire-employer-unknown'
   // BC36, ADR 0031 amendment: a direct subcontractor in Flanders without a recorded statement or
   // documents; only where the company switched the check on.
   | 'chain-check'
@@ -248,6 +254,19 @@ export interface ReadyGroundWorks {
   readonly plansReceived: boolean;
 }
 
+/** An order in a customer's business with work that can cause fire, that day (BC61, ADR 0121). */
+export interface PlannedFireWork {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly country: string;
+  readonly customerEmploys: 'yes' | 'no' | 'unknown';
+  readonly signed: boolean;
+  readonly validFrom: string | null;
+  readonly validUntil: string | null;
+}
+
 /** A marked order near a transport pipeline, planned from the checked day on (BC27, ADR 0090). */
 export interface PipelineWorks {
   readonly workOrderId: string;
@@ -291,6 +310,8 @@ export interface ReadyCheckAnswer {
   /** The company's choice to see the note on plans; absent (on) in an older answer. */
   readonly groundPlansNote?: boolean;
   readonly pipelineWorks?: readonly PipelineWorks[];
+  /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
+  readonly fireWorks?: readonly PlannedFireWork[];
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
@@ -371,6 +392,8 @@ export interface ReadyInputs {
   /** The company's choice to see the note on plans; absent (on) in an older answer. */
   readonly groundPlansNote?: boolean;
   readonly pipelineWorks?: readonly PipelineWorks[];
+  /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
+  readonly fireWorks?: readonly PlannedFireWork[];
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
@@ -756,6 +779,41 @@ function pipelineItems(inputs: ReadyInputs): ReadyItem[] {
   });
 }
 
+/**
+ * BC61, ADR 0121: the customer decides whether its permission is needed (Code of well-being at
+ * work, art. III.3-28), so a missing or expired paper is a question, never a gap. The rules are
+ * for a customer who employs people there; while that is not recorded, that is asked first.
+ */
+function fireItems(inputs: ReadyInputs): ReadyItem[] {
+  const codeOf = (order: PlannedFireWork): ReadyCode | null => {
+    if (order.country !== BELGIUM || order.customerEmploys === 'no') return null;
+    if (!order.signed)
+      return order.customerEmploys === 'unknown'
+        ? 'fire-employer-unknown'
+        : 'fire-permission-missing';
+    if (order.validUntil !== null && order.validUntil < inputs.date) return 'fire-permission-ended';
+    if (order.validFrom !== null && order.validFrom > inputs.date) return 'fire-permission-early';
+    return null;
+  };
+  return (inputs.fireWorks ?? []).flatMap((order): ReadyItem[] => {
+    const code = codeOf(order);
+    if (code === null) return [];
+    return [
+      {
+        subject: 'order',
+        id: order.workOrderId,
+        name: order.title,
+        site: order.worksiteLabel,
+        kind: 'unknown',
+        code,
+        ...(code === 'fire-permission-ended' && order.validUntil !== null
+          ? { endedOn: order.validUntil }
+          : {}),
+      },
+    ];
+  });
+}
+
 /** Each planned worker and site once, in the order first planned, with what is not ready. */
 export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const shifts = inputs.shifts.filter((shift) => shift.date === inputs.date);
@@ -780,9 +838,10 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   }
   const ground = groundWorksItems(inputs);
   const pipelines = pipelineItems(inputs);
+  const fire = fireItems(inputs);
   const chain = chainItems(sites, inputs);
   // A site is not ready when an order planned there that day is not; a later one leaves it be.
-  const groundSites = new Set([
+  const orderSites = new Set([
     ...(inputs.groundWorks ?? [])
       .filter((order) => ground.some((item) => item.id === order.workOrderId))
       .map((order) => order.worksiteId),
@@ -793,13 +852,16 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
           pipelines.some((item) => item.id === order.workOrderId),
       )
       .map((order) => order.worksiteId),
+    ...(inputs.fireWorks ?? [])
+      .filter((order) => fire.some((item) => item.id === order.workOrderId))
+      .map((order) => order.worksiteId),
   ]);
   for (const [id, name] of sites) {
     const found = [...siteItems(id, name, inputs), ...chain.filter((item) => item.id === id)];
-    if (found.length === 0 && !groundSites.has(id)) readySites.push(name);
+    if (found.length === 0 && !orderSites.has(id)) readySites.push(name);
     items.push(...found);
   }
-  items.push(...ground, ...pipelines);
+  items.push(...ground, ...pipelines, ...fire);
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]

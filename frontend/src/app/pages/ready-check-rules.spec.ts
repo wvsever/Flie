@@ -17,6 +17,7 @@ import {
   readyCheck,
   readyCounts,
   type PipelineWorks,
+  type PlannedFireWork,
   type ReadyChainCheck,
   type ReadyGroundWorks,
   type ReadyInputs,
@@ -894,6 +895,46 @@ describe('readyCheck, ground works without plans', () => {
 });
 
 // BC27, ADR 0090: royal decree of 21 September 1988, arts. 4 and 5, in every region.
+// BC61, ADR 0121: the acceptance example, a flue in a bakery that stays open on 9 February 2027.
+describe('readyCheck, fire permission in a customer’s business', () => {
+  const flue = (over: Partial<PlannedFireWork> = {}): PlannedFireWork => ({
+    workOrderId: 'o1',
+    title: 'Replace a flue',
+    worksiteId: 's1',
+    worksiteLabel: 'Bakery',
+    country: 'BE',
+    customerEmploys: 'yes',
+    signed: false,
+    validFrom: null,
+    validUntil: null,
+    ...over,
+  });
+  const found = (over: Partial<PlannedFireWork> = {}) => {
+    const { items } = readyCheck(inputs({ fireWorks: [flue(over)] }));
+    return items.filter((item) => item.id === 'o1').map((item) => [item.kind, item.code]);
+  };
+  const day = inputs({}).date;
+
+  it('asks while no signed copy is recorded, and stops once it is', () => {
+    expect(found()).toEqual([['unknown', 'fire-permission-missing']]);
+    expect(found({ signed: true })).toEqual([]);
+    expect(found({ signed: true, validFrom: day, validUntil: day })).toEqual([]);
+  });
+  it('asks again when the paper ended the day before or starts later', () => {
+    expect(found({ signed: true, validUntil: '2020-01-01' })).toEqual([
+      ['unknown', 'fire-permission-ended'],
+    ]);
+    expect(found({ signed: true, validFrom: '2099-01-01' })).toEqual([
+      ['unknown', 'fire-permission-early'],
+    ]);
+  });
+  it('asks first whether the customer employs people, and leaves the rest alone', () => {
+    expect(found({ customerEmploys: 'unknown' })).toEqual([['unknown', 'fire-employer-unknown']]);
+    expect(found({ customerEmploys: 'no' })).toEqual([]);
+    expect(found({ country: 'NL' })).toEqual([]);
+  });
+});
+
 describe('readyCheck, near a transport pipeline', () => {
   const works = (over: Partial<PipelineWorks> = {}): PipelineWorks => ({
     workOrderId: 'p1',

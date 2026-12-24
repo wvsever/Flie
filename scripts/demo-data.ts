@@ -31,6 +31,7 @@ import {
   CREW_MESSAGES,
   PURCHASES,
   DIARY_NOTES,
+  FIRE_WORK,
   GROUND_WORKS,
   SNAG_LINK_LABEL,
   SNAGS,
@@ -4382,6 +4383,37 @@ async function groundWorks(): Promise<{ findings: number; told: number }> {
 }
 
 /**
+ * Work in a customer's business (BC61, ADR 0121): welding planned for tomorrow at the Namur
+ * offices, which stay in use. The office sent its risks and the signed paper is not back, so
+ * tomorrow's ready-to-start check asks about it. Nothing waits for the paper.
+ */
+async function firePermission(): Promise<boolean> {
+  const content = FIRE_WORK[language];
+  const id = randomUUID();
+  await api('admin', 'POST', `/worksites/${siteIds.namur}/work-orders`, {
+    id,
+    title: content.title,
+    plannedOn: addDays(today, 1),
+  });
+  await api('admin', 'PUT', `/work-orders/${id}/fire-permission`, {
+    version: 0,
+    inBusiness: true,
+    customerEmploys: 'yes',
+    fireRisk: true,
+    kinds: ['welding'],
+    risks: content.risks,
+    measures: content.measures,
+    risksSentOn: addDays(today, -2),
+  });
+  const { fireWorks } = await api<{ fireWorks: { workOrderId: string; signed: boolean }[] }>(
+    'admin',
+    'GET',
+    `/ready-check?date=${addDays(today, 1)}`,
+  );
+  return fireWorks.some((order) => order.workOrderId === id && !order.signed);
+}
+
+/**
  * The office's ground-works notes (BC27, ADR 0069). At the Gent flats (Flanders), an order
  * planned for tomorrow is marked as mechanical ground works with the plans requested and not yet
  * received: tomorrow's ready-to-start check shows "ground works planned, no plans recorded as
@@ -4935,6 +4967,7 @@ async function main(): Promise<void> {
     const snagged = await snags();
     const grounded = await groundWorks();
     const groundNotes = await groundWorksNotes();
+    const fireAsked = await firePermission();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
     const stopped = await weatherStop();
@@ -5318,6 +5351,7 @@ async function main(): Promise<void> {
         'ground works at the Gent flats tomorrow with no plans received, and a Walloon finding (ADR 0069)',
         groundNotes.klip && groundNotes.pipeline && groundNotes.walloon,
       ],
+      ['welding tomorrow in offices that stay in use, signed permission not back', fireAsked],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],
       [

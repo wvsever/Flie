@@ -1288,9 +1288,11 @@ export class D1RetentionStore implements RetentionStore {
       // Purchases (BC13, ADR 0086) likewise keep their site.
       bind(`UPDATE purchase_requests SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`UPDATE purchase_orders SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
+      // Fire permission (BC61, ADR 0121): the paper itself was never in Flie.
+      bind(`DELETE FROM work_order_fire_permissions WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, , , , , history, , , , workOrders] =
+    const [auditEvents, , photos, materials, , signatures, , , , , history, , , , , workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,

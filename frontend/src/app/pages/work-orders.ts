@@ -666,6 +666,12 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                 }}</span>
               }
             </p>
+            <!-- Work in a customer's business (BC61, ADR 0121): the order's own page. -->
+            <p class="small">
+              <a [routerLink]="['/work-orders', order.id, 'fire-permission']">{{
+                i18n.t('fire.siteLink')
+              }}</a>
+            </p>
             @if (isPending(order, 'return')) {
               <flie-work-order-note
                 [orderId]="order.id"

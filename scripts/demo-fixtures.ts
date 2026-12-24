@@ -1091,6 +1091,23 @@ export const GROUND_WORKS: Record<
   },
 };
 
+/** BC61, ADR 0121: welding tomorrow at the Namur offices, which stay in use. Invented. */
+export const FIRE_WORK: Record<
+  DemoLanguage,
+  { readonly title: string; readonly risks: string; readonly measures: string }
+> = {
+  nl: {
+    title: 'Leuning lassen in de trapzaal',
+    risks: 'Vonken en rook in de trapzaal, warme delen tot een uur na het werk.',
+    measures: 'Lasdekens op de treden, twee brandblussers, iemand houdt toezicht.',
+  },
+  fr: {
+    title: 'Souder la rampe dans la cage d’escalier',
+    risks: 'Étincelles et fumée dans la cage d’escalier, pièces chaudes jusqu’à une heure après.',
+    measures: 'Couvertures anti-feu sur les marches, deux extincteurs, une personne surveille.',
+  },
+};
+
 /** The office's note on the read-only snag link it sent the roofer (BC19 second slice). */
 export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
   nl: 'Gestuurd naar de dakwerker',

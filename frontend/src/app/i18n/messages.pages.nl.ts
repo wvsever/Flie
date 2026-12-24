@@ -3220,6 +3220,70 @@ export const pagesNl: PageMessages = {
   'groundWorks.workerLink': 'Onverwachte kabel of leiding?',
   'groundWorks.siteLink': 'Grondwerken en leidingplannen',
   'groundWorks.siteLinkMarked': 'Mechanische grondwerken',
+  'fire.siteLink': 'Bij een klant in bedrijf of brandgevaar',
+  'fire.back': 'Terug naar de werf',
+  'fire.title': 'Werken in het bedrijf van een klant',
+  'fire.recordTitle': 'Deze werkbon',
+  'fire.inBusiness':
+    'In het bedrijf van een klant dat in gebruik blijft (winkel, fabriek, kantoor, school)',
+  'fire.fireRisk': 'Dit werk kan brand veroorzaken',
+  'fire.advice.home':
+    'De regels over de vuurvergunning van een klant gelden voor bedrijven met werknemers. Uw eigen brandpreventie blijft nodig.',
+  'fire.advice.abroad':
+    'Deze werf ligt buiten België. Flie kent alleen de Belgische regels; vraag het aan uw preventieadviseur.',
+  'fire.advice.noEmployees':
+    'De regels over ondernemingen van buitenaf gelden voor een klant die er werknemers tewerkstelt (welzijnswet, art. 8). De klant of zijn verzekeraar kan toch een vuurvergunning vragen.',
+  'fire.advice.otherContractors':
+    'Op dit project staan nog andere aannemers: misschien gelden de regels voor bouwplaatsen in plaats van deze. Vraag het aan uw preventieadviseur.',
+  'fire.advice.employsUnknown':
+    'Vraag de klant of er werknemers in dienst zijn op deze plaats: alleen dan gelden deze regels.',
+  'fire.advice.information':
+    'Meld de klant de risico’s van uw werk, vraag zijn veiligheidsinformatie en geef die door aan de ploeg (welzijnswet, art. 10, § 1; codex welzijn op het werk, art. III.3-27).',
+  'fire.advice.permission':
+    'Brengt uw werk een extra brandrisico mee, dan geeft de klant eerst toestemming in een document dat de klant, zijn preventieadviseur en u ondertekenen (codex, art. III.3-28). De klant beslist of dat zo is. Niet nagekeken door een specialist.',
+  'fire.employs': 'Heeft de klant hier werknemers?',
+  'fire.employs.yes': 'Ja',
+  'fire.employs.no': 'Nee',
+  'fire.employs.unknown': 'Nog niet bekend',
+  'fire.kinds': 'Soort werk',
+  'fire.kind.welding': 'Lassen',
+  'fire.kind.cutting': 'Snijbranden',
+  'fire.kind.grinding': 'Slijpen',
+  'fire.kind.soldering': 'Solderen',
+  'fire.kind.open-flame': 'Open vlam',
+  'fire.kind.other': 'Andere',
+  'fire.risks': 'Risico’s die ons werk meebrengt',
+  'fire.measures': 'Maatregelen die wij nemen',
+  'fire.addAssessment': 'Verwijs naar de risicoanalyse “{subject}”',
+  'fire.assessmentLine': 'Zie onze risicoanalyse “{subject}” van {date}.',
+  'fire.papers': 'Wat er is uitgewisseld',
+  'fire.risksSentOn': 'Onze risico’s bezorgd aan de klant op',
+  'fire.informationReceivedOn': 'Veiligheidsinformatie van de klant ontvangen op',
+  'fire.crewToldOn': 'Doorgegeven aan de ploeg op',
+  'fire.signedOn': 'Ondertekende vuurvergunning ontvangen op',
+  'fire.signedInfoOn': 'Ondertekend blad ontvangen op',
+  'fire.validFrom': 'Geldig van',
+  'fire.validUntil': 'Geldig tot en met',
+  'fire.validHint':
+    'Neem de dagen over van het ondertekende blad. De codex legt geen geldigheidsduur vast; verzekeraars vaak wel.',
+  'fire.paperPlace': 'Waar het blad bewaard wordt',
+  'fire.save': 'Opslaan',
+  'fire.saved': 'Opgeslagen.',
+  'fire.updated': 'Laatst gewijzigd door {name} op {date}.',
+  'fire.noHold':
+    'Niets wacht hierop: het werk kan altijd gepland worden en uren kunnen altijd geregistreerd worden.',
+  'fire.sheet.title': 'Blad voor de klant',
+  'fire.sheet.hint':
+    'Uw deel is ingevuld met wat hierboven staat. De klant vult de rest met de hand in en iedereen tekent op papier. Of een elektronische handtekening volstaat, is niet bekend.',
+  'fire.sheet.language': 'Taal van het blad',
+  'fire.sheet.language.nl': 'Nederlands',
+  'fire.sheet.language.fr': 'Frans',
+  'fire.sheet.language.en': 'Engels',
+  'fire.sheet.print': 'Afdrukken',
+  'fire.error.stale':
+    'Iemand anders heeft dit eerst opgeslagen. Dit is wat die persoon opsloeg; doe uw wijziging opnieuw.',
+  'fire.error.future': 'Voor wat al gedaan is, is een dag in het verleden of vandaag nodig.',
+  'fire.error.beforeStart': '“Geldig tot en met” kan niet vóór “geldig van” liggen.',
   'groundWorks.openFindings': '{count} niet gemeld',
   'groundWorks.error.stale-version':
     'Iemand wijzigde dit intussen. De pagina toont nu de laatste versie.',
@@ -4172,6 +4236,17 @@ export const pagesNl: PageMessages = {
   'ready.pipeline.by': 'Bel de vervoerders uiterlijk op {date}.',
   'ready.pipeline.source':
     'Koninklijk besluit van 21 september 1988, art. 4 en 5. Dringende herstellingen en werken voor een vervoerder of netbeheerder volgen andere stappen; Flie beslist niet welke. Niet gevalideerd door een specialist.',
+  'ready.code.fire-permission-missing':
+    'Werk dat brand kan veroorzaken in het bedrijf van een klant op {site}: de vuurvergunning is niet geregistreerd. Wil de klant er eerst een geven?',
+  'ready.code.fire-permission-ended':
+    'Werk dat brand kan veroorzaken in het bedrijf van een klant op {site}: de geregistreerde vuurvergunning was geldig tot en met {date}. Is er een nieuwe?',
+  'ready.code.fire-permission-early':
+    'Werk dat brand kan veroorzaken in het bedrijf van een klant op {site}: de geregistreerde vuurvergunning is op deze dag nog niet geldig. Klopt de dag?',
+  'ready.code.fire-employer-unknown':
+    'Werk dat brand kan veroorzaken in het bedrijf van een klant op {site}: er is geen vuurvergunning geregistreerd, en ook niet of de klant er werknemers heeft. Vraag het aan de klant.',
+  'ready.fire.source':
+    'Codex over het welzijn op het werk, art. III.3-28. De klant beslist of het nodig is; Flie houdt de dienst niet tegen. Niet nagekeken door een specialist.',
+  'ready.openFire': 'Open de vuurvergunning',
   'ready.openWorkers': 'Medewerkers openen',
   'ready.openDossier': 'Het dossier openen',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).

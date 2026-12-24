@@ -169,3 +169,4 @@ Each entry has its own page. The links below keep older links to this page worki
 
 **Owning detail** — [ADR 0058](adr/0058-legal-review-factory.md#amendment--one-review-when-only-a-start-date-is-added-23-december-2026).
 - <a id="d-f140303d-50e2-48de-9706-6d4f4d025302"></a>[The two safety-plan papers with a quotation](decisions/d-f140303d-50e2-48de-9706-6d4f4d025302.md)
+- <a id="d-1c8d5f27-b794-43f5-a891-a863cdf7c359"></a>[Fire permission in a customer's business](decisions/d-1c8d5f27-b794-43f5-a891-a863cdf7c359.md)

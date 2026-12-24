@@ -151,3 +151,4 @@
 | [D-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915](decisions/d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915.md#d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915) | BC36 with BC4: the owner accepts the Flemish chain check as a company setting, off by default and advice only |
 | [D-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md#d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18) | BC6: whole days not worked because of the weather are recorded only if the company's administrator switches it on |
 | [D-f140303d-50e2-48de-9706-6d4f4d025302](decisions/d-f140303d-50e2-48de-9706-6d4f4d025302.md#d-f140303d-50e2-48de-9706-6d4f4d025302) | BC59: a quotation answers the customer's safety and health plan with two printed papers, advice only (ADR 0120) |
+| [D-1c8d5f27-b794-43f5-a891-a863cdf7c359](decisions/d-1c8d5f27-b794-43f5-a891-a863cdf7c359.md#d-1c8d5f27-b794-43f5-a891-a863cdf7c359) | Fire permission in a customer's business |

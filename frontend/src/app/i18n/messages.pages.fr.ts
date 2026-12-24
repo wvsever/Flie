@@ -3255,6 +3255,70 @@ export const pagesFr: PageMessages = {
   'groundWorks.workerLink': 'Câble ou conduite imprévu ?',
   'groundWorks.siteLink': 'Terrassements et plans des impétrants',
   'groundWorks.siteLinkMarked': 'Terrassements mécaniques',
+  'fire.siteLink': 'Chez un client en activité ou risque d’incendie',
+  'fire.back': 'Retour au chantier',
+  'fire.title': 'Travaux dans l’entreprise d’un client',
+  'fire.recordTitle': 'Ce bon de travail',
+  'fire.inBusiness':
+    'Dans l’entreprise d’un client qui reste en activité (magasin, usine, bureau, école)',
+  'fire.fireRisk': 'Ce travail peut causer un incendie',
+  'fire.advice.home':
+    'Les règles sur le permis de feu d’un client valent pour les entreprises qui occupent des travailleurs. Votre propre prévention incendie reste nécessaire.',
+  'fire.advice.abroad':
+    'Ce chantier est hors de Belgique. Flie ne connaît que les règles belges ; demandez à votre conseiller en prévention.',
+  'fire.advice.noEmployees':
+    'Les règles sur les entreprises extérieures valent pour un client qui y occupe des travailleurs (loi sur le bien-être, art. 8). Le client ou son assureur peut quand même demander un permis de feu.',
+  'fire.advice.otherContractors':
+    'D’autres entrepreneurs sont enregistrés sur ce projet : les règles des chantiers s’appliquent peut-être à la place. Demandez à votre conseiller en prévention.',
+  'fire.advice.employsUnknown':
+    'Demandez au client s’il occupe des travailleurs sur place : ces règles ne valent que dans ce cas.',
+  'fire.advice.information':
+    'Informez le client des risques de votre travail, demandez ses informations de sécurité et transmettez-les à l’équipe (loi sur le bien-être, art. 10, § 1er ; Code du bien-être au travail, art. III.3-27).',
+  'fire.advice.permission':
+    'Si votre travail ajoute un risque d’incendie, le client donne d’abord son autorisation dans un document signé par lui, son conseiller en prévention et vous (Code, art. III.3-28). C’est le client qui en décide. Non validé par un spécialiste.',
+  'fire.employs': 'Le client occupe-t-il des travailleurs ici ?',
+  'fire.employs.yes': 'Oui',
+  'fire.employs.no': 'Non',
+  'fire.employs.unknown': 'Pas encore connu',
+  'fire.kinds': 'Type de travail',
+  'fire.kind.welding': 'Soudage',
+  'fire.kind.cutting': 'Oxycoupage',
+  'fire.kind.grinding': 'Meulage',
+  'fire.kind.soldering': 'Brasage',
+  'fire.kind.open-flame': 'Flamme nue',
+  'fire.kind.other': 'Autre',
+  'fire.risks': 'Risques propres à notre travail',
+  'fire.measures': 'Mesures que nous prenons',
+  'fire.addAssessment': 'Renvoyer à l’analyse des risques « {subject} »',
+  'fire.assessmentLine': 'Voir notre analyse des risques « {subject} » du {date}.',
+  'fire.papers': 'Ce qui a été échangé',
+  'fire.risksSentOn': 'Nos risques transmis au client le',
+  'fire.informationReceivedOn': 'Informations de sécurité du client reçues le',
+  'fire.crewToldOn': 'Transmises à l’équipe le',
+  'fire.signedOn': 'Permis de feu signé reçu le',
+  'fire.signedInfoOn': 'Fiche signée reçue le',
+  'fire.validFrom': 'Valable du',
+  'fire.validUntil': 'Valable jusqu’au',
+  'fire.validHint':
+    'Reprenez les jours du document signé. Le Code ne fixe pas de durée de validité ; les assureurs souvent si.',
+  'fire.paperPlace': 'Où le document est conservé',
+  'fire.save': 'Enregistrer',
+  'fire.saved': 'Enregistré.',
+  'fire.updated': 'Dernière modification par {name} le {date}.',
+  'fire.noHold':
+    'Rien n’attend cette fiche : le travail peut toujours être planifié et les heures enregistrées.',
+  'fire.sheet.title': 'Fiche pour le client',
+  'fire.sheet.hint':
+    'Votre partie reprend ce qui figure ci-dessus. Le client complète le reste à la main et chacun signe sur papier. On ignore si une signature électronique suffit.',
+  'fire.sheet.language': 'Langue de la fiche',
+  'fire.sheet.language.nl': 'Néerlandais',
+  'fire.sheet.language.fr': 'Français',
+  'fire.sheet.language.en': 'Anglais',
+  'fire.sheet.print': 'Imprimer',
+  'fire.error.stale':
+    'Quelqu’un d’autre a enregistré avant vous. Voici sa version ; refaites votre modification.',
+  'fire.error.future': 'Pour ce qui est déjà fait, il faut un jour passé ou aujourd’hui.',
+  'fire.error.beforeStart': '« Valable jusqu’au » ne peut pas précéder « valable du ».',
   'groundWorks.openFindings': '{count} non signalé(s)',
   'groundWorks.error.stale-version':
     "Quelqu'un a modifié ceci entre-temps. La page montre maintenant la dernière version.",
@@ -4210,6 +4274,17 @@ export const pagesFr: PageMessages = {
   'ready.pipeline.by': 'Téléphonez aux transporteurs au plus tard le {date}.',
   'ready.pipeline.source':
     'Arrêté royal du 21 septembre 1988, art. 4 et 5. Les réparations urgentes et les travaux pour un transporteur ou un gestionnaire de réseau suivent d’autres étapes ; Flie ne décide pas lesquelles. Non validé par un spécialiste.',
+  'ready.code.fire-permission-missing':
+    'Travail pouvant causer un incendie dans l’entreprise d’un client à {site} : le permis de feu n’est pas enregistré. Le client veut-il d’abord en donner un ?',
+  'ready.code.fire-permission-ended':
+    'Travail pouvant causer un incendie dans l’entreprise d’un client à {site} : le permis de feu enregistré était valable jusqu’au {date}. Y en a-t-il un nouveau ?',
+  'ready.code.fire-permission-early':
+    'Travail pouvant causer un incendie dans l’entreprise d’un client à {site} : le permis de feu enregistré n’est pas encore valable ce jour-là. Le jour est-il correct ?',
+  'ready.code.fire-employer-unknown':
+    'Travail pouvant causer un incendie dans l’entreprise d’un client à {site} : aucun permis de feu n’est enregistré, ni si le client y occupe des travailleurs. Demandez au client.',
+  'ready.fire.source':
+    'Code du bien-être au travail, art. III.3-28. Le client décide si c’est nécessaire ; Flie ne bloque pas le travail prévu. Non validé par un spécialiste.',
+  'ready.openFire': 'Ouvrir le permis de feu',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
