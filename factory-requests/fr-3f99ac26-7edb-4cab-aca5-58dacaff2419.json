@@ -1,0 +1,939 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3f99ac26-7edb-4cab-aca5-58dacaff2419",
+  "sessionId": "claude-20261224-fr26",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1817,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-5f08a5c0fdbad5ccfcb886a0",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-fr26"
+      },
+      "baseCommit": "4df862de4c3eb383058526999d55a375ffe99871",
+      "startedAt": "2026-12-24T10:33:26Z",
+      "completedAt": "2026-12-24T10:40:35Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+          "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-energy-ministerial-decision",
+          "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+        }
+      ],
+      "assigned": [
+        "lk-af6826f7-16a4-474f-9631-0c23d0c4fd55",
+        "lk-e4b5e814-a666-47cb-b1b4-16cd0cd5eb04",
+        "lk-ea47034f-ad3d-4f73-a6e7-cc77c9b01b6f",
+        "lk-f970e550-2c07-4677-98cf-aec49f1adb0b"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-af6826f7-16a4-474f-9631-0c23d0c4fd55",
+          "inputSha256": "c3926f0980c03a9f2b9074cf3b228fe1a34ae5b830e8571f518b4dd20c7dc0b1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/8",
+              "explanation": "The alternative-calculation route of art. 9.1.29 is stated without the conditions that the archived ministerial decree of 28 December 2018 sets for innovative buildings. Its art. 64, § 2 (p-63ae56201258746c31e9bdc7) requires that the building meets all EPB requirements without counting the innovative concept, has a protected volume of at least 3,000 m3 and saves at least 8% primary energy; § 1 closes the application once the start declaration is filed or the works have begun. As written, the exception can be read as a way to meet the E-level limit through the innovation. Art. 62 has a separate procedure for innovative systems.",
+              "proposedCorrection": "Add the conditions of art. 64, §§ 1 and 2 of the ministerial decree of 28 December 2018 with evidence, and mention the separate route for innovative systems (art. 62), or state in the limitations that these conditions exist and are not restated.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e27"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/conditions/6",
+              "explanation": "The calculation rule of § 6 is stated in its wording after art. 35 of the decree of 29 May 2026, which removed the words ', met uitzondering van het laatste lid van paragraaf 12.1.1 van bijlage V' (p-0b9a46dacf78450af1bf749a). That article applies only to EPB files for which the final EPB declaration had not yet been filed when art. 53 of that decree entered into force (p-46045bb50572ae134e67d5df). The limitation says that § 6 was changed, but not what changed or for which files, so a reader may apply the new calculation wording to a file already declared. The E-level limit itself is not affected.",
+              "proposedCorrection": "State in the condition or the limitation that files whose final EPB declaration was already filed at that date keep the earlier § 6, with the exception for the last paragraph of point 12.1.1 of Annex V.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e12"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/7",
+              "explanation": "Art. 9.1.26 (p-cf2765246bd3fb9c534af65d) lets buildings used for worship and religious activities be exempted only if they do not fall under art. 9.1.23 ('en die niet vallen onder de toepassing van artikel 9.1.23': protected monuments and existing buildings in protected landscapes, city or village views). The record leaves this restriction out.",
+              "proposedCorrection": "Add: 'buildings for worship that do not fall under art. 9.1.23'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e24"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6dacdbcb13c083f40cd39c3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee9fc4812325e08dc7241f7a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d8f30a5d798ef5271921ad0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16488804c1df152158ee3dab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13a618f326bae84e2b8c23e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f50004e7d9f57bc9a33c9785",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ad17608588f98200dec12b48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-057c0ef4ec012298d977a8dd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a1fd55609c7df725d968b04",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50f1d13f5c564a434a8186e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-219aadcb147b3ad7a79603f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff24193cf788fabd82865975",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf2765246bd3fb9c534af65d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a74dbea2a485eff94d32ab1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d2b8480199f8060be72c62f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80ccc87e7e40d5bfe47131c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-395066559418d9b096c27d53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-22820a3f3b1e94d20399225b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-548d7329321eae42005479e3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b76fa99e78471b917dca2bc6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-08a8560d341315166bbe3d52",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-55c8933a5bc2911c750ed602",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-83c75f079f03716c34475963",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a6ed129b25d42fd3032830cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63ae56201258746c31e9bdc7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-274ff767e0b12b81f0265ff8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b9a46dacf78450af1bf749a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-934b696d12b08179bd6f16da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e9d81d8ca86855053b497fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6b6c7e2cea067d78e571d59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-08476a34aa176a35857a5ab4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577bf33b0b25028b2d020d23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12aec8aba4894187a72b6cd8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c337a17ec2744acc2a870ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a724682977772969e0e18a10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7896c212c9d2a41d7f633c65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-529d425bbe28251596643a74",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-00da8b81-5828-41d2-98c8-86870c5d83a1": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+            "lk-4926dc1c-3bdd-4522-be54-adc1f86d9737": "eb6ecafe0651d87a4caf78dd0779b007e60108cf3f08f5d056ddbbf044955d92",
+            "lk-95b1a331-8136-49c8-bca6-7b067a928bc8": "07280f666d35feb3041436b16f724e961b3d42edf75ae67c644a126803954475",
+            "lk-a3bae6f3-d246-46a5-873f-639baf252f37": "64a4d9b56f636f2a5c09a2243203e19648668d10607abee07c64b05227f4b8e5",
+            "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+          },
+          "unreadSources": [
+            "Earlier versions of Energiebesluit art. 9.1.17, art. 9.1.20 (second paragraph) and art. 9.1.22: not archived. Effect: the wording that applied to files of 2015 and 2016 could not be compared; the record says so.",
+            "Annex VI (EPN calculation method) and the minister's default-value specifications: method not archived in full. Effect: none on the limit."
+          ],
+          "notes": "Checked against the full art. 9.1.17: actor, trigger dates, E90, the § 2/1 table rows for office and education, the scope of the § 5 tightening (§§ 1 and 2/1 only), art. 9.1.9 §§ 1 and 2, chapter exclusions, transition of the 29 May 2026 decree and permit changes. The unclear relation between § 2 and § 2/1 from 2017 lies in the law and is stated. The record carries a dated improvement note saying what was added on 24 December 2026; it gives no reviewer conclusion on the current text.",
+          "attestation": {
+            "propositionSha256": "c3926f0980c03a9f2b9074cf3b228fe1a34ae5b830e8571f518b4dd20c7dc0b1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Archived Codex text of arts. 9.1.1, 9.1.9, 9.1.17, 9.1.20 to 9.1.22 and 9.1.26 to 9.1.30 in force on the review date covers major energy renovation of office and school buildings in the Flemish Region, works a construction company carries out; earlier wordings were not archived.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e4b5e814-a666-47cb-b1b4-16cd0cd5eb04",
+          "inputSha256": "30053425f87b17490b46f653a5be5bff12544c73b9e3a1ea34f4861b8ca34cfd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/5",
+              "explanation": "The alternative-calculation route of art. 9.1.29 is stated without the conditions that the archived ministerial decree of 28 December 2018 sets for innovative buildings. Its art. 64, § 2 (p-63ae56201258746c31e9bdc7) requires that the building meets all EPB requirements without counting the innovative concept, has a protected volume of at least 3,000 m3 and saves at least 8% primary energy; § 1 closes the application once the start declaration is filed or the works have begun. As written, the exception can be read as a way to meet the E-level limit through the innovation. Art. 62 has a separate procedure for innovative systems.",
+              "proposedCorrection": "Add the conditions of art. 64, §§ 1 and 2 of the ministerial decree of 28 December 2018 with evidence, and mention the separate route for innovative systems (art. 62), or state in the limitations that these conditions exist and are not restated.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e30"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/conditions/6",
+              "explanation": "The calculation rule of § 6 is stated in its wording after art. 35 of the decree of 29 May 2026, which removed the words ', met uitzondering van het laatste lid van paragraaf 12.1.1 van bijlage V' (p-0b9a46dacf78450af1bf749a). That article applies only to EPB files for which the final EPB declaration had not yet been filed when art. 53 of that decree entered into force (p-46045bb50572ae134e67d5df). The limitation says that § 6 was changed, but not what changed or for which files, so a reader may apply the new calculation wording to a file already declared. The E-level limit itself is not affected.",
+              "proposedCorrection": "State in the condition or the limitation that files whose final EPB declaration was already filed at that date keep the earlier § 6, with the exception for the last paragraph of point 12.1.1 of Annex V.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e16"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/4",
+              "explanation": "Art. 9.1.26 (p-cf2765246bd3fb9c534af65d) lets buildings used for worship and religious activities be exempted only if they do not fall under art. 9.1.23 ('en die niet vallen onder de toepassing van artikel 9.1.23': protected monuments and existing buildings in protected landscapes, city or village views). The record leaves this restriction out.",
+              "proposedCorrection": "Add: 'buildings for worship that do not fall under art. 9.1.23'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e27"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-08a8560d341315166bbe3d52",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee9fc4812325e08dc7241f7a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d8f30a5d798ef5271921ad0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16488804c1df152158ee3dab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6ed129b25d42fd3032830cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13a618f326bae84e2b8c23e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ad17608588f98200dec12b48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-057c0ef4ec012298d977a8dd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-55c8933a5bc2911c750ed602",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a1fd55609c7df725d968b04",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50f1d13f5c564a434a8186e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-219aadcb147b3ad7a79603f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff24193cf788fabd82865975",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf2765246bd3fb9c534af65d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a74dbea2a485eff94d32ab1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d2b8480199f8060be72c62f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80ccc87e7e40d5bfe47131c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-83c75f079f03716c34475963",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-395066559418d9b096c27d53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6dacdbcb13c083f40cd39c3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22820a3f3b1e94d20399225b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-abd03b3218e2dcbcb5434438",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-548d7329321eae42005479e3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63ae56201258746c31e9bdc7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-274ff767e0b12b81f0265ff8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b9a46dacf78450af1bf749a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-934b696d12b08179bd6f16da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e9d81d8ca86855053b497fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6b6c7e2cea067d78e571d59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-08476a34aa176a35857a5ab4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577bf33b0b25028b2d020d23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12aec8aba4894187a72b6cd8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c337a17ec2744acc2a870ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a724682977772969e0e18a10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7896c212c9d2a41d7f633c65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-529d425bbe28251596643a74",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-00da8b81-5828-41d2-98c8-86870c5d83a1": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+            "lk-4926dc1c-3bdd-4522-be54-adc1f86d9737": "eb6ecafe0651d87a4caf78dd0779b007e60108cf3f08f5d056ddbbf044955d92",
+            "lk-70462f28-ab91-41af-a1cb-c044a60bae0c": "3498d74e6b9fd62f40b538e6eba007bddf8ef68d75f47e93872dbad35f66e30d",
+            "lk-95b1a331-8136-49c8-bca6-7b067a928bc8": "07280f666d35feb3041436b16f724e961b3d42edf75ae67c644a126803954475",
+            "lk-a3bae6f3-d246-46a5-873f-639baf252f37": "64a4d9b56f636f2a5c09a2243203e19648668d10607abee07c64b05227f4b8e5",
+            "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+          },
+          "unreadSources": [
+            "Earlier versions of Energiebesluit art. 9.1.17, and art. 9.1.20, second paragraph: not archived. Effect: an exception or proviso for files before 1 January 2027 stays unknown; the record says so.",
+            "Annex V (EPW calculation method): not archived in full. Effect: none on the limit."
+          ],
+          "notes": "Checked against the full art. 9.1.17: actor, the three dates and limits, § 3 joint E-level, § 4 default values, § 5 tightening by 10% with rounding up, § 6, chapter exclusions, transition of the 29 May 2026 decree and permit changes. The record carries a dated improvement note saying what was added on 24 December 2026; it gives no reviewer conclusion on the current text.",
+          "attestation": {
+            "propositionSha256": "30053425f87b17490b46f653a5be5bff12544c73b9e3a1ea34f4861b8ca34cfd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Archived Codex text of arts. 9.1.1, 9.1.8, 9.1.17, 9.1.20 to 9.1.22 and 9.1.26 to 9.1.30 in force on the review date covers major energy renovation of EPW units in the Flemish Region, works a construction company carries out; earlier wordings were not archived.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-ea47034f-ad3d-4f73-a6e7-cc77c9b01b6f",
+          "inputSha256": "9b41979c84c5ec1b19dcbb46c6812ffe9508746b05265899c7066f6a01062a8c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/3",
+              "explanation": "Art. 9.1.26 (p-cf2765246bd3fb9c534af65d) lets buildings used for worship and religious activities be exempted only if they do not fall under art. 9.1.23 ('en die niet vallen onder de toepassing van artikel 9.1.23': protected monuments and existing buildings in protected landscapes, city or village views). The record leaves this restriction out.",
+              "proposedCorrection": "Add: 'buildings for worship that do not fall under art. 9.1.23'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e24"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-08a8560d341315166bbe3d52",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee9fc4812325e08dc7241f7a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d8f30a5d798ef5271921ad0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1d225c2334703aa7ac7b386b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16488804c1df152158ee3dab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6ed129b25d42fd3032830cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13a618f326bae84e2b8c23e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a1fd55609c7df725d968b04",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50f1d13f5c564a434a8186e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-219aadcb147b3ad7a79603f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff24193cf788fabd82865975",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a74dbea2a485eff94d32ab1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf2765246bd3fb9c534af65d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d2b8480199f8060be72c62f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-395066559418d9b096c27d53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6dacdbcb13c083f40cd39c3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad17608588f98200dec12b48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-80ccc87e7e40d5bfe47131c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee1190cb1914db6fa151f219",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b9a46dacf78450af1bf749a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-934b696d12b08179bd6f16da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e9d81d8ca86855053b497fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6b6c7e2cea067d78e571d59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-08476a34aa176a35857a5ab4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577bf33b0b25028b2d020d23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12aec8aba4894187a72b6cd8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c337a17ec2744acc2a870ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a724682977772969e0e18a10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7896c212c9d2a41d7f633c65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-529d425bbe28251596643a74",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-00da8b81-5828-41d2-98c8-86870c5d83a1": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+            "lk-4926dc1c-3bdd-4522-be54-adc1f86d9737": "eb6ecafe0651d87a4caf78dd0779b007e60108cf3f08f5d056ddbbf044955d92",
+            "lk-95b1a331-8136-49c8-bca6-7b067a928bc8": "07280f666d35feb3041436b16f724e961b3d42edf75ae67c644a126803954475",
+            "lk-a3bae6f3-d246-46a5-873f-639baf252f37": "64a4d9b56f636f2a5c09a2243203e19648668d10607abee07c64b05227f4b8e5",
+            "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+          },
+          "unreadSources": [
+            "Annex IX (ventilation provisions): the archived item holds only a title. Effect: the content of the ventilation requirement is unknown; the record says so.",
+            "Energiebesluit art. 9.1.20, second paragraph, before its repeal: not archived; the record says so."
+          ],
+          "notes": "Checked item b) in all three date brackets, art. 9.1.6, scope, definitions, exclusions, exemptions, transition and permit changes. The general ministerial exemptions of arts. 53 to 60 of the ministerial decree of 28 December 2018 concern agricultural and similar spaces and Annex X, not EPW units. The record carries a dated improvement note saying what was added on 24 December 2026; it gives no reviewer conclusion on the current text.",
+          "attestation": {
+            "propositionSha256": "9b41979c84c5ec1b19dcbb46c6812ffe9508746b05265899c7066f6a01062a8c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Archived Codex text of arts. 9.1.1, 9.1.6, 9.1.17, 9.1.20 to 9.1.22 and 9.1.26 to 9.1.30 in force on the review date covers major energy renovation of EPW units in the Flemish Region, works a construction company carries out; Annex IX was not archived.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f970e550-2c07-4677-98cf-aec49f1adb0b",
+          "inputSha256": "250acc14000a52010c4b5309fe63fa94c90603183761432fae4ab06217e1e715",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The object of the duty is 'nieuwe, vernieuwde, na-geïsoleerde constructieonderdelen'. Two of these are defined terms in art. 1.1.1, § 2, and the record neither states nor flags the definitions. 104/1° (p-7896c212c9d2a41d7f633c65): a 'vernieuwd constructieonderdeel' is a component whose existing load-bearing structure is wholly or partly replaced ('waarvan de bestaande dragende structuur geheel of gedeeltelijk wordt vervangen'). 68/1° (p-529d425bbe28251596643a74): 'na-isoleren' is applying insulation outside, inside or between the existing separating structure that encloses the protected volume. The everyday word 'renewed' is much wider: a roof with new tiles or a facade with new cladding on an untouched load-bearing structure would seem to need the Annex VII U-value, while under 104/1° it is not a renewed component on that ground. The definition therefore decides which components the duty reaches. The record defines every other key term (EPW unit, major energy renovation, change of use, the excluded works), so the gap is not visible to a reader. Both definitions are in the archived version cited and stand unchanged in the version from 1 January 2027.",
+              "proposedCorrection": "Add a condition with evidence: a renewed component is one whose existing load-bearing structure is wholly or partly replaced (art. 1.1.1, § 2, 104/1°); post-insulating is applying insulation material to the outside or inside of, or within, the existing separating structure that encloses the protected volume (68/1°). Say that no definition of 'new' component was found in art. 1.1.1. The same gap exists in the parallel record lk-d182e25c-1905-47a2-a28b-f9b7dea72e5a and should be checked in lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461 (art. 9.1.15, 1°).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The archived Annex VII item (p-c12834e28851e5fd71219da4) does give two things the limitation leaves unsaid: a separate table of maximum U-values applies to files from 1 January 2019, and footnote 13 excludes existing walls when a large new part is added or in partial rebuilding. The record only says that values 'may differ by date'. The parallel record lk-d182e25c-1905-47a2-a28b-f9b7dea72e5a does mention footnote 13.",
+              "proposedCorrection": "Say that a new table applies to files from 1 January 2019 (Flemish government decree of 30 November 2018) and mention footnote 13 as in the parallel record.",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/3",
+              "explanation": "Art. 9.1.26 (p-cf2765246bd3fb9c534af65d) lets buildings used for worship and religious activities be exempted only if they do not fall under art. 9.1.23 ('en die niet vallen onder de toepassing van artikel 9.1.23': protected monuments and existing buildings in protected landscapes, city or village views). The record leaves this restriction out.",
+              "proposedCorrection": "Add: 'buildings for worship that do not fall under art. 9.1.23'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e23"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-08a8560d341315166bbe3d52",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee9fc4812325e08dc7241f7a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d8f30a5d798ef5271921ad0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16488804c1df152158ee3dab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6ed129b25d42fd3032830cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13a618f326bae84e2b8c23e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a1fd55609c7df725d968b04",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50f1d13f5c564a434a8186e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-219aadcb147b3ad7a79603f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff24193cf788fabd82865975",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a74dbea2a485eff94d32ab1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf2765246bd3fb9c534af65d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d2b8480199f8060be72c62f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-395066559418d9b096c27d53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6dacdbcb13c083f40cd39c3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad17608588f98200dec12b48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-80ccc87e7e40d5bfe47131c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c12834e28851e5fd71219da4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b9a46dacf78450af1bf749a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-934b696d12b08179bd6f16da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e9d81d8ca86855053b497fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6b6c7e2cea067d78e571d59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-08476a34aa176a35857a5ab4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577bf33b0b25028b2d020d23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12aec8aba4894187a72b6cd8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c337a17ec2744acc2a870ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a724682977772969e0e18a10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7896c212c9d2a41d7f633c65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-529d425bbe28251596643a74",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-00da8b81-5828-41d2-98c8-86870c5d83a1": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+            "lk-4926dc1c-3bdd-4522-be54-adc1f86d9737": "eb6ecafe0651d87a4caf78dd0779b007e60108cf3f08f5d056ddbbf044955d92",
+            "lk-95b1a331-8136-49c8-bca6-7b067a928bc8": "07280f666d35feb3041436b16f724e961b3d42edf75ae67c644a126803954475",
+            "lk-a3bae6f3-d246-46a5-873f-639baf252f37": "64a4d9b56f636f2a5c09a2243203e19648668d10607abee07c64b05227f4b8e5",
+            "lk-f4973d45-4205-449f-89b7-24f68ba81717": "3cf3ad5643e5f99cf64261f513aa63a46c392aa2a2b220cac2a26e79c528cb5c"
+          },
+          "unreadSources": [
+            "Annex VII tables of maximum U-values: only links to the Belgian Official Gazette are archived. Effect: the values are unknown; the record says so.",
+            "Energiebesluit art. 9.1.20, second paragraph, before its repeal: not archived; the record says so."
+          ],
+          "notes": "Everything else in the record (actor, dates, definitions of the renovation, exclusions, exemptions, transition, permit changes) agrees with the archived text. The record carries a dated improvement note saying what was added on 24 December 2026; it gives no reviewer conclusion on the current text."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 15.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 6.7
+        }
+      ]
+    }
+  },
+  "baseCommit": "4df862de4c3eb383058526999d55a375ffe99871",
+  "createdAt": "2026-12-24T10:40:36Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
