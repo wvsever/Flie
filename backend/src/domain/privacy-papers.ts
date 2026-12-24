@@ -144,6 +144,7 @@ export const PRIVACY_CHOICES = {
   signRoundYears: true,
   pumpingLog: false,
   signalChecklist: false,
+  signedPaperPhotos: true,
   publicSiteEvents: false,
   workerCatchUp: false,
   recoveryYearJuly: false,

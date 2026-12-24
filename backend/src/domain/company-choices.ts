@@ -351,6 +351,8 @@ export interface CompanyChoiceValues {
    * Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167).
    */
   readonly signalChecklist: boolean;
+  /** Whether photos of a signed fire permission are kept, encrypted (BC61, ADR 0189). */
+  readonly signedPaperPhotos: boolean;
   /** Whether supervisors record events on public works from the site (BC43, ADR 0097). */
   readonly publicSiteEvents: boolean;
   /** Whether workers see their own catch-up rest on Today (BC22, ADR 0044). */
@@ -478,6 +480,7 @@ export type ChoiceCard =
   | 'signRounds'
   | 'pumpingLog'
   | 'signalChecklist'
+  | 'signedPaperPhotos'
   | 'publicSiteEvents'
   | 'workerCatchUp'
   | 'recoveryYear';
@@ -532,6 +535,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'signRounds',
   'pumpingLog',
   'signalChecklist',
+  'signedPaperPhotos',
   'publicSiteEvents',
   'workerCatchUp',
   'recoveryYear',
@@ -649,6 +653,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   signRoundYears: 5,
   pumpingLog: false,
   signalChecklist: false,
+  signedPaperPhotos: false,
   publicSiteEvents: false,
   workerCatchUp: false,
   recoveryYearJuly: false,
@@ -707,6 +712,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     signRounds: null,
     pumpingLog: null,
     signalChecklist: null,
+    signedPaperPhotos: null,
     publicSiteEvents: null,
     workerCatchUp: null,
     recoveryYear: null,
@@ -770,6 +776,7 @@ type Added = Pick<
   | 'inspectionVisitYears'
   | SiteLogField
   | 'signalChecklist'
+  | 'signedPaperPhotos'
   | 'publicSiteEvents'
   | 'workerCatchUp'
   | 'recoveryYearJuly'
@@ -859,6 +866,8 @@ function readAddedChoices(
   if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
   const signalChecklist = sent('signalChecklist');
   if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
+  const signedPaperPhotos = sent('signedPaperPhotos');
+  if (typeof signedPaperPhotos !== 'boolean') return { field: 'signedPaperPhotos' };
   const publicSiteEvents = sent('publicSiteEvents');
   if (typeof publicSiteEvents !== 'boolean') return { field: 'publicSiteEvents' };
   const workerCatchUp = sent('workerCatchUp');
@@ -896,6 +905,7 @@ function readAddedChoices(
       signRoundYears,
       pumpingLog,
       signalChecklist,
+      signedPaperPhotos,
       publicSiteEvents,
       workerCatchUp,
       recoveryYearJuly,
@@ -1271,6 +1281,7 @@ export function changedCards(
   if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
   if (differs('pumpingLog')) changed.push('pumpingLog');
   if (differs('signalChecklist')) changed.push('signalChecklist');
+  if (differs('signedPaperPhotos')) changed.push('signedPaperPhotos');
   if (differs('publicSiteEvents')) changed.push('publicSiteEvents');
   if (differs('workerCatchUp')) changed.push('workerCatchUp');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');

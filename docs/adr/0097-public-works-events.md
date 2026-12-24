@@ -61,3 +61,7 @@ Accepted by the agent on 24 December 2026 within the ticket; no migration.
 
 - **Three working days to refute.** Once an oral order was confirmed in time, the page says until when the authority can refute it: three working days after it received the letter (art. 80, § 1). Flie knows only the day it was sent, so it counts from that day and says that the period ends later when the letter arrived later. Saturdays, Sundays and public holidays are not counted.
 - **Letters still to send are counted** on the administrators' Overview and in the weekly office e-mail ([ADR 0137](0137-office-registers.md)): events without a sending day, from a week before the last day until 30 days after it, in projects that are not archived. A count only, never what happened or where. The database works out the day for the count; it is still not stored. For an order without an hour the count takes the later day, while the page shows the earlier one.
+
+## Amendment: photos with an event (24 December 2026)
+
+Built with [ADR 0189](0189-photos-of-events-and-signed-papers.md): up to ten per event, from the office or the site, also without a signal, stored encrypted.

@@ -94,6 +94,7 @@ export async function resetDatabase(): Promise<void> {
       'weather_stop_changes',
       'weather_stop_workers',
       'weather_stops',
+      'attached_files',
       'economic_unemployment_notice_workers',
       'economic_unemployment_notices',
       'purchase_delivery_lines',

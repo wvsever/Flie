@@ -1483,7 +1483,7 @@ export const pagesFr: PageMessages = {
   'handover.changed': 'Avant : {before}. Maintenant : {now}',
   'handover.none': 'Rien d’enregistré.',
   'handover.notHeld':
-    'Absents de Flie : les plans et dessins as-built, les documents des produits et le dossier d’intervention ultérieure du coordinateur. Ajoutez-les vous-même.',
+    'Absents de Flie : le dossier d’intervention ultérieure du coordinateur, les plans que personne n’a ajoutés ci-dessus et tout ce qui n’a pas de fichier ici. Ajoutez-les vous-même.',
   'handover.open': 'Ouvrir le dossier de réception',
   'handover.photos': 'Photos : {count}',
   'handover.proofs': 'Livraisons, matériaux et photos liés : {count}',
@@ -1495,6 +1495,7 @@ export const pagesFr: PageMessages = {
   'handover.section.photos': 'Photos des travaux',
   'handover.section.materials': 'Matériaux utilisés',
   'handover.section.energy': 'Preuves pour la déclaration de performance énergétique',
+  'handover.section.documents': 'Documents des produits, as-built et d’entretien',
   'handover.section.snags': 'Réserves',
   'handover.state.present': 'Présent',
   'handover.state.not-applicable': 'Sans objet',
@@ -9079,7 +9080,7 @@ export const pagesFr: PageMessages = {
   'energy.notRecorded': 'non noté',
   'energy.noProduct': 'Produit non noté',
   'energy.sheetNote':
-    'Cette feuille reprend ce que l’entreprise a noté. Elle ne calcule pas de performance énergétique et ne prouve pas qu’une exigence est respectée. Les fiches techniques des produits sont jointes séparément.',
+    'Cette feuille reprend ce que l’entreprise a noté. Elle ne calcule pas de performance énergétique et ne prouve pas qu’une exigence est respectée. Les fiches techniques nommées ici sont des fichiers dans Flie ; envoyez-les séparément.',
   'energy.photoAlt': 'Photo de {name}, {date}',
   'energy.photoTip':
     'Conseil : photographiez l’isolation et son étiquette avant qu’elle soit recouverte. Aucune règle dans Flie ne le demande, mais après, plus personne ne la voit.',
@@ -12290,6 +12291,49 @@ export const pagesFr: PageMessages = {
   'choices.signalChecklist.what': 'Rien. La liste est un texte à lire ; il n’y a rien à cocher.',
   'choices.signalChecklist.law':
     'Le code de la route permet au surveillant de chantier d’arrêter la circulation avec un disque. De nouvelles règles régionales commencent le 1er juin 2027 ; la liste suit la Région du chantier et la date. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'attached.noKey':
+    'Votre administrateur doit d’abord configurer la clé qui chiffre les fichiers. D’ici là, rien ne peut être ajouté ici.',
+  'documents.none': 'Pas encore de documents.',
+  'documents.hint':
+    'Fiches techniques des produits, plans as-built et notices d’entretien. Seuls les administrateurs les voient, et un client seulement ceux que vous partagez.',
+  'documents.kind': 'De quoi il s’agit',
+  'documents.kind.product': 'Document de produit',
+  'documents.kind.as-built': 'Document as-built',
+  'documents.kind.manual': 'Document d’entretien',
+  'documents.kind.other': 'Autre document',
+  'documents.part': 'Pour quelle partie',
+  'documents.noPart': 'Aucune partie précise',
+  'documents.name': 'Nom du document',
+  'documents.nameHint': 'Par exemple le produit, ou ce que montre le plan.',
+  'documents.file': 'Fichier',
+  'documents.fileHint': 'Un PDF ou une photo, 5 Mo au plus. Il est conservé chiffré.',
+  'documents.photo': 'Photo',
+  'documents.add': 'Ajouter un document',
+  'documents.added': 'Document ajouté.',
+  'documents.wrongType': 'Choisissez un PDF ou une photo.',
+  'documents.confirmRemove':
+    'Retirer « {name} » ? Le fichier est supprimé pour de bon, aussi pour un client avec qui vous l’avez partagé.',
+  'documents.choose': 'Documents à partager',
+  'documents.shareHint':
+    'Le client peut ouvrir ces fichiers. Vérifiez d’abord s’ils contiennent des prix ou des noms de personnes.',
+  'documents.gone': 'N’est plus disponible. Demandez-le à l’entreprise.',
+  'energy.documents': 'Fiches techniques des produits',
+  'energy.documentsHint':
+    'Gardez la fiche technique de ce qui a été utilisé. Elles figurent aussi dans le dossier de réception.',
+  'energy.dataSheet': 'Fiche technique : {name}',
+  'fire.copy.title': 'Photo du document signé',
+  'fire.copy.hint':
+    'Pour le bureau et le responsable du chantier. Elle est conservée chiffrée et supprimée plus tard avec les anciennes données de l’entreprise, ou après cinq ans.',
+  'fire.copy.saveFirst':
+    'Enregistrez d’abord le permis de feu. Vous pourrez ensuite ajouter une photo.',
+  'choices.signedPaperPhotos.title': 'Photos d’un permis de feu signé',
+  'choices.signedPaperPhotos.question': 'Gardez-vous une photo du document signé dans Flie ?',
+  'choices.signedPaperPhotos.on':
+    'Oui, quatre au plus par bon de travail, pour le bureau et le responsable du chantier.',
+  'choices.signedPaperPhotos.what':
+    'Les photos, avec le nom et la signature du document. Elles sont conservées chiffrées, et supprimées avec vos anciennes données ou après cinq ans. Si vous désactivez ceci, personne ne peut plus les ouvrir et elles ne disparaissent qu’après ce délai. Retirez-les d’abord si elles doivent partir plus tôt.',
+  'choices.signedPaperPhotos.law':
+    'Le Code du bien-être au travail demande un permis de feu écrit, pas une photo de celui-ci. Gardez aussi le document. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.publicSiteEvents.title': 'Événements des marchés publics, notés sur le chantier',
   'choices.publicSiteEvents.question':
     'Les chefs d’équipe peuvent-ils noter sur place ce qui peut coûter du temps ou de l’argent dans un marché public ?',

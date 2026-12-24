@@ -1463,7 +1463,7 @@ export const pagesNl: PageMessages = {
   'handover.changed': 'Voordien: {before}. Nu: {now}',
   'handover.none': 'Niets vastgelegd.',
   'handover.notHeld':
-    'Niet in Flie: plannen en as-builttekeningen, productdocumenten van de materialen en het postinterventiedossier van de coördinator. Voeg die zelf toe.',
+    'Niet in Flie: het postinterventiedossier van de coördinator, plannen die niemand hierboven toevoegde en alles waarvan hier geen bestand is. Voeg die zelf toe.',
   'handover.open': 'Opleverdossier openen',
   'handover.photos': 'Foto’s: {count}',
   'handover.proofs': 'Gekoppelde leveringen, materiaal en foto’s: {count}',
@@ -1475,6 +1475,7 @@ export const pagesNl: PageMessages = {
   'handover.section.photos': 'Foto’s van het werk',
   'handover.section.materials': 'Gebruikte materialen',
   'handover.section.energy': 'Bewijzen voor de energieprestatieaangifte',
+  'handover.section.documents': 'Product-, as-built- en onderhoudsdocumenten',
   'handover.section.snags': 'Opleverpunten',
   'handover.state.present': 'Aanwezig',
   'handover.state.not-applicable': 'Niet van toepassing',
@@ -9000,7 +9001,7 @@ export const pagesNl: PageMessages = {
   'energy.notRecorded': 'niet genoteerd',
   'energy.noProduct': 'Product niet genoteerd',
   'energy.sheetNote':
-    'Dit blad geeft weer wat het bedrijf noteerde. Het berekent geen energieprestatie en bewijst niet dat aan een eis voldaan is. Technische fiches van de producten worden apart bijgevoegd.',
+    'Dit blad geeft weer wat het bedrijf noteerde. Het berekent geen energieprestatie en bewijst niet dat aan een eis voldaan is. De technische fiches die hier staan, zijn bestanden in Flie; stuur ze apart mee.',
   'energy.photoAlt': 'Foto van {name}, {date}',
   'energy.photoTip':
     'Tip: fotografeer isolatie en het etiket voor ze bedekt wordt. Geen regel in Flie vraagt het, maar nadien ziet niemand het nog.',
@@ -12175,6 +12176,48 @@ export const pagesNl: PageMessages = {
     'Niets. De checklist is tekst om te lezen; er valt niets aan te vinken.',
   'choices.signalChecklist.law':
     'De wegcode laat de werfopzichter het verkeer stilleggen met een schijf. Op 1 juni 2027 beginnen nieuwe regionale regels; de checklist volgt het gewest van de werf en de datum. Een AI-lezing; geen jurist keek ze na.',
+  'attached.noKey':
+    'Je beheerder moet eerst de sleutel instellen die bestanden versleutelt. Tot dan kan hier niets bij.',
+  'documents.none': 'Nog geen documenten.',
+  'documents.hint':
+    'Technische fiches van producten, as-builtplannen en onderhoudshandleidingen. Alleen beheerders zien ze, en een klant alleen wat je deelt.',
+  'documents.kind': 'Wat het is',
+  'documents.kind.product': 'Productdocument',
+  'documents.kind.as-built': 'As-builtdocument',
+  'documents.kind.manual': 'Onderhoudsdocument',
+  'documents.kind.other': 'Ander document',
+  'documents.part': 'Voor welk onderdeel',
+  'documents.noPart': 'Geen bepaald onderdeel',
+  'documents.name': 'Naam van het document',
+  'documents.nameHint': 'Bijvoorbeeld het product, of wat het plan toont.',
+  'documents.file': 'Bestand',
+  'documents.fileHint': 'Een pdf of een foto, hoogstens 5 MB. Het wordt versleuteld bewaard.',
+  'documents.photo': 'Foto',
+  'documents.add': 'Document toevoegen',
+  'documents.added': 'Document toegevoegd.',
+  'documents.wrongType': 'Kies een pdf of een foto.',
+  'documents.confirmRemove':
+    '“{name}” verwijderen? Het bestand is dan definitief weg, ook voor een klant met wie je het deelde.',
+  'documents.choose': 'Documenten om te delen',
+  'documents.shareHint':
+    'De klant kan deze bestanden openen. Kijk ze eerst na op prijzen en namen van personen.',
+  'documents.gone': 'Niet meer beschikbaar. Vraag het aan het bedrijf.',
+  'energy.documents': 'Technische fiches van de producten',
+  'energy.documentsHint':
+    'Bewaar de technische fiche van wat gebruikt is. Ze staan ook in het opleverdossier.',
+  'energy.dataSheet': 'Technische fiche: {name}',
+  'fire.copy.title': 'Foto van het getekende blad',
+  'fire.copy.hint':
+    'Voor het kantoor en de werfleider. De foto wordt versleuteld bewaard en later verwijderd met de oude gegevens van het bedrijf, of na vijf jaar.',
+  'fire.copy.saveFirst': 'Bewaar eerst de vuurvergunning. Daarna kun je een foto toevoegen.',
+  'choices.signedPaperPhotos.title': 'Foto’s van een getekende vuurvergunning',
+  'choices.signedPaperPhotos.question': 'Bewaar je een foto van het getekende blad in Flie?',
+  'choices.signedPaperPhotos.on':
+    'Ja, hoogstens vier per werkbon, voor het kantoor en de werfleider.',
+  'choices.signedPaperPhotos.what':
+    'De foto’s, met de naam en de handtekening op het blad. Ze worden versleuteld bewaard en verwijderd met je oude gegevens of na vijf jaar. Zet je dit uit, dan kan niemand ze nog openen en verdwijnen ze pas na die termijn. Verwijder ze eerst als ze vroeger weg moeten.',
+  'choices.signedPaperPhotos.law':
+    'De Codex over het welzijn op het werk vraagt een schriftelijke vuurvergunning, geen foto ervan. Bewaar ook het blad. Een AI-lezing; geen jurist keek ze na.',
   'choices.publicSiteEvents.title': 'Gebeurtenissen bij overheidsopdrachten, genoteerd op de werf',
   'choices.publicSiteEvents.question':
     'Mogen ploegleiders op de werf noteren wat tijd of geld kan kosten bij een overheidsopdracht?',

@@ -1440,7 +1440,7 @@ export const pagesEn = {
   'handover.changed': 'Before: {before}. Now: {now}',
   'handover.none': 'Nothing recorded.',
   'handover.notHeld':
-    'Not held in Flie: plans and as-built drawings, product documents of the materials, and the coordinator’s post-intervention file. Add those yourself.',
+    'Not held in Flie: the coordinator’s post-intervention file, plans nobody added above, and whatever has no file here. Add those yourself.',
   'handover.open': 'Open the handover dossier',
   'handover.photos': 'Photos: {count}',
   'handover.proofs': 'Deliveries, material and photos linked: {count}',
@@ -1452,6 +1452,7 @@ export const pagesEn = {
   'handover.section.photos': 'Photos of the work',
   'handover.section.materials': 'Materials used',
   'handover.section.energy': 'Evidence for the energy performance declaration',
+  'handover.section.documents': 'Product, as-built and maintenance documents',
   'handover.section.snags': 'Snags',
   'handover.state.present': 'Present',
   'handover.state.not-applicable': 'Not applicable',
@@ -8845,7 +8846,7 @@ export const pagesEn = {
   'energy.notRecorded': 'not recorded',
   'energy.noProduct': 'Product not recorded',
   'energy.sheetNote':
-    'This sheet lists what the company recorded. It calculates no energy performance and does not prove that a requirement is met. Technical data sheets of the products are added separately.',
+    'This sheet lists what the company recorded. It calculates no energy performance and does not prove that a requirement is met. The data sheets named here are files in Flie; send them along separately.',
   'energy.photoAlt': 'Photo of {name}, {date}',
   'energy.photoTip':
     'Tip: photograph insulation and its label before it is covered. No rule in Flie asks for it, but afterwards nobody can see it.',
@@ -11968,6 +11969,48 @@ export const pagesEn = {
     'Nothing. The checklist is text to read; there is nothing to tick.',
   'choices.signalChecklist.law':
     'The Road Code lets the works supervisor stop traffic with a disc. New regional rules start on 1 June 2027, and the checklist follows the site’s region and the date. An AI reading; no lawyer checked it.',
+  'attached.noKey':
+    'Your administrator must first set the key that encrypts files. Until then nothing can be added here.',
+  'documents.none': 'No documents yet.',
+  'documents.hint':
+    'Data sheets of products, plans as built and maintenance manuals. Only administrators see them, and a customer only the ones you share.',
+  'documents.kind': 'What it is',
+  'documents.kind.product': 'Product document',
+  'documents.kind.as-built': 'As-built document',
+  'documents.kind.manual': 'Maintenance document',
+  'documents.kind.other': 'Other document',
+  'documents.part': 'For which part',
+  'documents.noPart': 'No particular part',
+  'documents.name': 'Name of the document',
+  'documents.nameHint': 'For example the product, or what the plan shows.',
+  'documents.file': 'File',
+  'documents.fileHint': 'A PDF or a photo, at most 5 MB. It is stored encrypted.',
+  'documents.photo': 'Photo',
+  'documents.add': 'Add document',
+  'documents.added': 'Document added.',
+  'documents.wrongType': 'Choose a PDF or a photo.',
+  'documents.confirmRemove':
+    'Remove “{name}”? The file is deleted for good, also for a customer you shared it with.',
+  'documents.choose': 'Documents to share',
+  'documents.shareHint':
+    'The customer can open these files. Check them first for prices and names of people.',
+  'documents.gone': 'No longer available. Ask the company for it.',
+  'energy.documents': 'Data sheets of the products',
+  'energy.documentsHint':
+    'Keep the technical data sheet of what was used. They are in the handover dossier too.',
+  'energy.dataSheet': 'Data sheet: {name}',
+  'fire.copy.title': 'Photo of the signed paper',
+  'fire.copy.hint':
+    'For the office and the site’s supervisor. It is stored encrypted and deleted later with the company’s old records, or after five years.',
+  'fire.copy.saveFirst': 'Save the fire permission first. Then you can add a photo.',
+  'choices.signedPaperPhotos.title': 'Photos of a signed fire permission',
+  'choices.signedPaperPhotos.question': 'Do you keep a photo of the signed paper in Flie?',
+  'choices.signedPaperPhotos.on':
+    'Yes, up to four per work order, for the office and the site’s supervisor.',
+  'choices.signedPaperPhotos.what':
+    'The photos, with the name and signature on the paper. They are stored encrypted, and deleted with your old records or after five years. If you switch this off, nobody can open them any more and they go only after that time. Remove them first if they must go sooner.',
+  'choices.signedPaperPhotos.law':
+    'The Code on well-being at work asks for a written fire permission, not for a photo of it. Keep the paper as well. An AI reading; no lawyer checked it.',
   'choices.publicSiteEvents.title': 'Events on public works, recorded on site',
   'choices.publicSiteEvents.question':
     'May supervisors record on site what may cost time or money on public works?',
