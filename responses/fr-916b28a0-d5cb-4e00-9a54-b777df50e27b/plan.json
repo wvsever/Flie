@@ -1,0 +1,91 @@
+{
+ "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+ "counts": {
+  "EXCLUDED": 0,
+  "IMPROVE": 0,
+  "NO_EDIT": 0,
+  "RECHECK": 2,
+  "REMARKS": 1
+ },
+ "items": [
+  {
+   "currentDigest": "de56d66b8e6605e4a7c8ffee6ac534cea90bd850b67e770d015f5226997497a5",
+   "id": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+   "pinnedDigest": "de56d66b8e6605e4a7c8ffee6ac534cea90bd850b67e770d015f5226997497a5",
+   "readinessReasons": [],
+   "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-fc6aa7e92eb242fc8a372f77-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-fc6aa7e92eb242fc8a372f77-FINAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "REMARKS"
+  },
+  {
+   "currentDigest": "71662030e830587749b9508e637a3e886c799ad1b6488b7ccc1a49804faeade4",
+   "id": "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+   "pinnedDigest": "71662030e830587749b9508e637a3e886c799ad1b6488b7ccc1a49804faeade4",
+   "readinessReasons": [
+    "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+    "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+    "Opus claude-w25-rev-a: stale: dependency lk-b35272e3-2f28-42e6-9992-e1d41796d4b3 changed",
+    "Opus claude-w25-rev-b: stale: dependency lk-b35272e3-2f28-42e6-9992-e1d41796d4b3 changed"
+   ],
+   "reason": "not a clean, independently reviewed current revision",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-fc6aa7e92eb242fc8a372f77-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-fc6aa7e92eb242fc8a372f77-FINAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "RECHECK"
+  },
+  {
+   "currentDigest": "4c7f47874685c65b5dc4bd2396d473dcaf078c4fa4852eea158acd6ddca417c5",
+   "id": "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+   "pinnedDigest": "4c7f47874685c65b5dc4bd2396d473dcaf078c4fa4852eea158acd6ddca417c5",
+   "readinessReasons": [
+    "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+    "needs an independent audit PASS from Opus on this digest",
+    "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+    "Opus claude-w25-rev-a: stale: dependency lk-b35272e3-2f28-42e6-9992-e1d41796d4b3 changed",
+    "Opus claude-w25-rev-b: stale: dependency lk-b35272e3-2f28-42e6-9992-e1d41796d4b3 changed"
+   ],
+   "reason": "not a clean, independently reviewed current revision",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-fc6aa7e92eb242fc8a372f77-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-fc6aa7e92eb242fc8a372f77-FINAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "RECHECK"
+  }
+ ],
+ "packages": [],
+ "parentPackageId": "lp-fc6aa7e92eb242fc8a372f77",
+ "schemaVersion": "1.0.0"
+}
