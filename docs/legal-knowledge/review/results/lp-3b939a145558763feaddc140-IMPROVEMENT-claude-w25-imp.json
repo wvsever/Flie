@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3b939a145558763feaddc140",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7ed1b8e757557f16983bd020595135628c85bba8",
+  "startedAt": "2026-12-24T22:13:24Z",
+  "completedAt": "2026-12-24T22:29:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+    "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+    "lk-4840d547-abd7-4423-a4f6-516a830ed56d",
+    "lk-49c28c76-fae4-4862-aa8d-89324d7898d5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+      "inputSha256": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed",
+      "outputSha256": "9b4546e791c68c0d130315277898056283e57c2f5855127c48ecf01e1ba20e78",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Express the conditional additional obligation and separate the original remaining deadline from the new stricter target deadline. Preserve the exact succession transaction scope, including the distinction between establishment and transfer of rights in the statutory wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 11.2/2.1 §1 second paragraph 2° says the new owner, erfpachter or opstalhouder has an ADDITIONAL obligation if the minimum target has been tightened in the specified transfer scenario; 'may create' understates the conditional legal consequence.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.2/2.1, § 1, second paragraph, 2° reads 'rust bijkomend op de nieuwe eigenaar, erfpachter of de opstalhouder de verplichting om binnen een gestelde termijn ... aan dat verstrengde minimaal energieprestatieniveau te voldoen'. Successor lk-c5e3b566-26f9-47e7-bc26-42472b19ecb2 states the additional duty as binding, separates the remaining original term from the new set term, and records that 2° names only the creation ('wordt erop gevestigd') of a building right or long lease as the later transaction while the introductory words name creation and transfer; the transfer of an existing right during the term stays UNKNOWN.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0", "e4", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e6", "e7", "e8", "e9"],
+          "proposedCorrection": "State exact distinct statutory exceptions or cross-reference atomic propositions with verified digest-bound dependencies. Do not extend residential exceptions to non-residential properties.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] The summary's generic co-owner, relationship and expropriation exceptions omit decisive predicates: specified residential partial transfers, natural persons and continued main residence, both spouses/legal cohabitants retaining main residence in the third case, and the named expropriation authorities.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Each no-obligation case is now its own exception record with its full predicates from the archived text: lk-601a2da3 (divorce or end of cohabitation, part of full ownership, natural persons who all already own the residential building, one keeps the main residence), lk-7812c760 (existing co-owners of one residential building, one keeps the main residence), lk-2a3ab99c (sale, exchange or gift between spouses or legal cohabitants who both keep their main residence; contribution to a legal person not named) and lk-751591f6 (expropriation by the federal purchase committee or the Vlaamse Belastingdienst service). The three relationship cases are limited to residential buildings as the text is.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0", "e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Reconcile the current canonical successor and use dependency/exception relations where appropriate. Preserve group compliance enabling power and residential-specific exceptions; avoid duplicate operative claims.",
+          "rootCause": "COMPOUND",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f3] This enabling and succession reference overlaps the corrected non-residential renovation transfer record lk-4160b06e-7988-43dd-a4b5-86e905631c13. The reference spans both residential and non-residential scopes, so a wholesale merge would risk losing unique material.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-4160b06e-7988-43dd-a4b5-86e905631c13 (read) states the Energiebesluit arts. 9.3.1-9.3.3 non-residential rules and agency guidance, not the decree power or the residential-specific cases; it is not a duplicate, so no merge. The split leaves one decree rule per successor, and lk-bd27c8b2 names lk-4160b06e as holding the non-residential implementing rules; the successors state no implementing obligation themselves.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0", "p-d16733db86b5d91cd6bb3562"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Keep this record as SPLIT history and create atomic successors: (1) Government enabling power (§ 1, first paragraph); (2) duty-bearer allocation and transfer of a running duty to heir/legatee (1°) and to a new owner or right holder, including the additional duty after tightening (2°), split further if the improver judges 1° and 2° independently amendable; (3) legal-person split/merger/takeover rule; (4) each no-duty case as an EXCEPTION_TO record linked to the relevant successor. Re-point the DEPENDS_ON edges of lk-4c18fbe1, lk-d22ccca8 and lk-d8bb8f66 to the successor for the § 1 obligations.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins at least five independently amendable rules of art. 11.2/2.1 § 1 (Codex version 1540861, from 1 September 2026) with different actors and triggers: (a) the Flemish Government's enabling power to set a minimum energy-performance level, minimum renovation works and group compliance after a covered transaction (first paragraph); (b) the allocation of the duty to the owner, building-right holder or long lessee (second paragraph, first sentence); (c) the passing of a running duty to the heir or legatee on inheritance (1°) and to the new owner/lessee/building-right holder on a further transfer, with an additional duty if the level was tightened (2°); (d) the rule that a split, merger or takeover of a legal person creates no new duty but the legal successor carries an existing one (third paragraph); (e) four separate no-duty cases (divorce/end of cohabitation between existing co-owners, transfers between existing co-owners of one residential building, transfers between spouses/legal cohabitants of a shared main residence, expropriation by the named services). Kind 'reference' does not justify joining distinct actors, triggers and exceptions in one record, and the record gives no reason for not splitting.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.2/2.1, § 1 (version 1540861 from 1 September 2026, the only archived version) holds a Government power ('De Vlaamse Regering kan bepalen'), the allocation of the obligation ('wordt opgelegd aan respectievelijk de eigenaar, de opstalhouder, of de erfpachter'), its passing on inheritance (1°) and on a later transaction (2°), the legal-person rule and four 'geen verplichting' cases. The record is marked SPLIT into lk-bd27c8b2 (power), lk-e8fb37cd (duty-bearer), lk-2b4bb183 (heir or legatee), lk-c5e3b566 (later transaction and tightened level), lk-12614894 (split, merger or takeover) and lk-601a2da3, lk-7812c760, lk-2a3ab99c and lk-751591f6 (one no-obligation case each, EXCEPTION_TO lk-bd27c8b2), each with its own actor, evidence and SPLIT_FROM edge. The DEPENDS_ON edges of the unassigned lk-4c18fbe1, lk-d22ccca8 and lk-d8bb8f66 still point to the original and are reported for re-pointing to lk-bd27c8b2; they were not edited (outside the package).",
+          "resolutionEvidence": [
+            "p-1efe61c28f2d8c5a7b11cbe0",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Give each successor its own actor (Flemish Government; owner/opstalhouder/erfpachter; heir or legatee; new owner or right holder; legal successor).",
+          "explanation": "[Opus claude-w25-rev-a f2] The actor names only owners, building-right holders and long lessees, but the action also binds heirs/legatees, new owners and legal successors, and the first paragraph is a power of the Flemish Government.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor has its own actor: Flemish Government (lk-bd27c8b2), owner/opstalhouder/erfpachter (lk-e8fb37cd), heir or legatee (lk-2b4bb183), new owner, erfpachter or opstalhouder (lk-c5e3b566), legal successor (lk-12614894) and the parties of each no-obligation case.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Retain this record as SPLIT and create atomic successors citing p-1efe61c28f2d8c5a7b11cbe0: (a) Government power (§ 1, first paragraph, incl. group-of-buildings option); (b) duty-bearer (owner, opstalhouder, erfpachter); (c) transfer on inheritance to heir/legatee within the remaining term; (d) transfer on a further transaction to the new owner/lessee within the remaining term plus the additional duty for a tightened level; (e) split/merger/takeover: no new duty, successor completes a running one; (f) the statutory no-obligation cases (either one exception record or one per case, linked EXCEPTION_TO the trigger record). Repoint the DEPENDS_ON edges of lk-d8bb8f66, lk-4c18fbe1 and lk-d22ccca8 to the successor stating the § 1 power.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins several rules of Energiedecreet art. 11.2/2.1 § 1 (version 1540861 from 1 September 2026) with different actors, triggers and consequences: the Government power to impose a minimum energy-performance level and renovation measures after a qualifying transaction (incl. group compliance, first paragraph); the assignment of the duty to the owner, building-right holder or long-lessee (second paragraph); the transfer of a running duty to the heir or legatee on inheritance (1°); its transfer to the new owner, long-lessee or building-right holder on a further transaction, with an additional duty with its own term when the level was tightened (2°); the rule that a split, merger or takeover of a legal person creates no new duty while the legal successor completes a running one (third paragraph); and four separate no-obligation cases (divorce/end of cohabitation, transfers between existing co-owners with a main residence, spouses/legal cohabitants, expropriation by the named services). Each is independently amendable and has its own actor or trigger, so the record fails the one-actor/one-trigger/one-consequence test.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.2/2.1, § 1 (version 1540861 from 1 September 2026, the only archived version) holds a Government power ('De Vlaamse Regering kan bepalen'), the allocation of the obligation ('wordt opgelegd aan respectievelijk de eigenaar, de opstalhouder, of de erfpachter'), its passing on inheritance (1°) and on a later transaction (2°), the legal-person rule and four 'geen verplichting' cases. The record is marked SPLIT into lk-bd27c8b2 (power), lk-e8fb37cd (duty-bearer), lk-2b4bb183 (heir or legatee), lk-c5e3b566 (later transaction and tightened level), lk-12614894 (split, merger or takeover) and lk-601a2da3, lk-7812c760, lk-2a3ab99c and lk-751591f6 (one no-obligation case each, EXCEPTION_TO lk-bd27c8b2), each with its own actor, evidence and SPLIT_FROM edge. The DEPENDS_ON edges of the unassigned lk-4c18fbe1, lk-d22ccca8 and lk-d8bb8f66 still point to the original and are reported for re-pointing to lk-bd27c8b2; they were not edited (outside the package).",
+          "resolutionEvidence": [
+            "p-1efe61c28f2d8c5a7b11cbe0",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind the actor to e2 in the successor records.",
+          "explanation": "[Opus claude-w25-rev-b f2] The actor (owner, building-right holder, long-lessee) is stated in the second paragraph of § 1 (quote e2), not in e1, which only gives the Government power.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "In lk-e8fb37cd the actor binds the second-paragraph quotation 'De uitvoering van de verplichting, vermeld in het eerste lid, wordt opgelegd aan respectievelijk de eigenaar, de opstalhouder, of de erfpachter.'; the first-paragraph quotation binds only the Government actor of lk-bd27c8b2.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 11.2/2.1 § 1 read in full, version 1540861 from 1 September 2026, the only archived version"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties, held in lk-d8bb8f66, lk-4c18fbe1, lk-d22ccca8"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 9.3.3: several holders each bear the art. 9.3.1 obligation; quoted in lk-e8fb37cd"
+        },
+        {
+          "passageId": "p-ff5763e6b81d210559a1a562",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.9/1 sanction, held in lk-c5af2f61"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d",
+        "lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f",
+        "lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b",
+        "lk-c5e3b566-26f9-47e7-bc26-42472b19ecb2",
+        "lk-12614894-70fe-418c-9987-c4ed10580a42",
+        "lk-601a2da3-a732-4ab4-a241-11732c6c6eda",
+        "lk-7812c760-17a2-479d-919d-3921be09d27c",
+        "lk-2a3ab99c-441c-4158-81d6-2bc7789fba9f",
+        "lk-751591f6-c194-4360-91d9-d0f6760f6706"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of art. 11.2/2.1: not read; earlier versions are not archived.",
+        "Residential Energiebesluit rules on several co-holders and the full exemption and transitional rules of Energiebesluit arts. 9.3.1-9.3.7: not read in full."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into nine successors (power, duty-bearer, inheritance, later transaction, legal-person rule, four no-obligation cases); original marked SPLIT. Typed edges to the original: DEPENDS_ON from lk-4c18fbe1, lk-d22ccca8 and lk-d8bb8f66 (unassigned, not edited; should point to lk-bd27c8b2)."
+    },
+    {
+      "propositionId": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+      "inputSha256": "4f4c16429b88b842ec6a99a7781045691e804f90efa910c8cf5fb4b852b143ce",
+      "outputSha256": "f144a17752a1ba6022d16e17391ac8732e4cbd297acc24ee4b62091c7ce4532e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Specify the exact purpose, both actor groups and the authorization boundary; add evidence from §1 and exact applicable implementing provisions. Do not infer access for every contractor or an unconditional API entitlement.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] The §1 second paragraph 8°/1 purpose is not identified: monitoring and enforcing obligations by or under art. 7.7.3. The narrower permitted access group is VEKA, Vlaamse Belastingdienst, building owner and relevant real-right holder; the general group includes Flemish government services and the relevant municipality. A vague reference makes the access boundary unusable.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-eb12cca9-ef51-4520-bbe0-22c989c3a8fb now quotes § 1, second paragraph, 8°/1 ('het volgen en handhaven van verplichtingen die aan afnemers, gebouweigenaars, erfpachters of opstalhouders worden opgelegd door of krachtens artikel 7.7.3') and lists VEKA, the Vlaamse Belastingdienst, the building owner and the real-right holder; lk-29509f3e states the general list (Flemish government services, the municipality concerned, the owner, the real-right holder). No access is inferred for contractors: lk-dc6db03b says a third party has access only if authorised and within the Government's conditions. The implementing access conditions were not located and stay UNKNOWN (lk-f5e4498b).",
+          "resolutionEvidence": [
+            "p-915fff20ce85f1ea509c6954",
+            "p-7cf65eddd6ef23384d538859",
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Separate access and anonymised-release claims, or make a clearly bounded contextual reference with linked canonical records, preserving privacy and purpose restrictions.",
+          "rootCause": "COMPOUND",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Ordinary and exceptional personal-data access, third-party authorisation, government safeguards and release of anonymised data for statistical/scientific purposes are distinct legal effects.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 12.5.1 (version 1540864 from 21 March 2026, the only archived version) holds in § 2 a closed access list, a different list 'in afwijking van het eerste lid' for purpose 8°/1 data, the real-right holder's power to authorise a third party ('Elke houder van een zakelijk recht kan een derde machtigen'), Government powers ('kan nadere voorwaarden bepalen', 'bepaalt de voorwaarden', 'bepaalt de categorieën van persoonsgegevens'), VEKA's designation as controller, and in § 3 VEKA's release of anonymised data 'in afwijking van paragraaf 2'. The record is marked SPLIT into lk-29509f3e (access list), lk-eb12cca9 (8°/1 list, EXCEPTION_TO lk-29509f3e), lk-dc6db03b (third-party authorisation, DEPENDS_ON lk-29509f3e), lk-f5e4498b (Government powers), lk-148136ce (controller) and lk-3d2f7bed (§ 3, EXCEPTION_TO lk-29509f3e), each with its own actor and evidence. The authorisation sentence repeated in both paragraphs is one rule and is kept in one record. No typed edge in the corpus points to the original.",
+          "resolutionEvidence": [
+            "p-915fff20ce85f1ea509c6954",
+            "p-eb020533096177daaadc3140",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Keep as SPLIT history; create successors for (1) the § 2 first-paragraph access restriction, (2) the 8°/1 derogating access list, (3) the real-right holder's third-party authorisation entitlement, (4) the Government's enabling powers on access conditions, safeguards and data categories, (5) VEKA's controller designation, (6) VEKA's § 3 anonymised-data release power. Merge (1) and (3) only if the improver gives a reason.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins separately amendable rules of art. 12.5.1 (Codex version 1540864, from 21 March 2026) with different actors: the general access list (§ 2, first paragraph); the different access list for data processed for the 8°/1 purpose (VEKA, Vlaamse Belastingdienst, owner, real-right holder; second paragraph); a real-right holder's power to authorise a third party to consult and supplement data; the Government's powers on access conditions, safeguards and personal-data categories (third and fourth paragraphs); VEKA as GDPR controller (fifth paragraph); and VEKA's § 3 power to release anonymised data for statistical and scientific purposes. These are distinct actors and consequences, so they need separate records.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 12.5.1 (version 1540864 from 21 March 2026, the only archived version) holds in § 2 a closed access list, a different list 'in afwijking van het eerste lid' for purpose 8°/1 data, the real-right holder's power to authorise a third party ('Elke houder van een zakelijk recht kan een derde machtigen'), Government powers ('kan nadere voorwaarden bepalen', 'bepaalt de voorwaarden', 'bepaalt de categorieën van persoonsgegevens'), VEKA's designation as controller, and in § 3 VEKA's release of anonymised data 'in afwijking van paragraaf 2'. The record is marked SPLIT into lk-29509f3e (access list), lk-eb12cca9 (8°/1 list, EXCEPTION_TO lk-29509f3e), lk-dc6db03b (third-party authorisation, DEPENDS_ON lk-29509f3e), lk-f5e4498b (Government powers), lk-148136ce (controller) and lk-3d2f7bed (§ 3, EXCEPTION_TO lk-29509f3e), each with its own actor and evidence. The authorisation sentence repeated in both paragraphs is one rule and is kept in one record. No typed edge in the corpus points to the original.",
+          "resolutionEvidence": [
+            "p-915fff20ce85f1ea509c6954",
+            "p-eb020533096177daaadc3140",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "State the article's own archived version and start date (12.5.1, version 1540864, from 21 March 2026).",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation asks to verify commencement 'including 1 September 2026 for article 11.2/2.1', which concerns a different article. Art. 12.5.1 is archived in version 1540864 from 21 March 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The successors state art. 12.5.1's own archived version (1540864 from 21 March 2026); the original's dated limitation notes that its 1 September 2026 reference concerns art. 11.2/2.1.",
+          "resolutionEvidence": ["p-915fff20ce85f1ea509c6954"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "List the 8°/1 access group as the text does instead of calling it narrower.",
+          "explanation": "[Opus claude-w25-rev-a f3] Calling the 8°/1 group 'narrower' is inexact: it adds the Vlaamse Belastingdienst and names VEKA, and it drops the municipality and the Flemish government services in general.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-eb12cca9 lists the 8°/1 group as the text does and records that it names VEKA and the Vlaamse Belastingdienst and does not name the municipality or the Flemish government services in general; it no longer calls the group narrower.",
+          "resolutionEvidence": ["p-915fff20ce85f1ea509c6954", "e1", "e2"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Retain as SPLIT with successors citing p-915fff20ce85f1ea509c6954 / p-eb020533096177daaadc3140: (a) access restriction (§ 2 first paragraph) with the 8°/1 derogation as EXCEPTION_TO record or condition; (b) real-right holder may authorise a third party to consult and supplement the data; (c) Government powers on access conditions, safeguards and personal-data categories; (d) VEKA is controller; (e) § 3 anonymised data release by VEKA (EXCEPTION_TO the access restriction). Bind each actor to its own quote (the current actor binds only e1).",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins distinct rules of Energiedecreet art. 12.5.1 (version 1540864 from 21 March 2026) with different actors and consequences: the closed list of persons with access to the database (§ 2, first paragraph) and the narrower list for data processed for purpose 8°/1 (§ 2, second paragraph); the entitlement of each real-right holder to authorise a third party to consult and supplement the data; the Government powers on access conditions, safeguards and personal-data categories (§ 2, third and fourth paragraphs); the designation of VEKA as GDPR controller (§ 2, fifth paragraph); and VEKA's power to release anonymised data to interested bodies for statistical and scientific purposes under its own conditions (§ 3, stated 'in afwijking van paragraaf 2'). These have different actors (listed bodies, real-right holder, Flemish Government, VEKA) and are independently amendable.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 12.5.1 (version 1540864 from 21 March 2026, the only archived version) holds in § 2 a closed access list, a different list 'in afwijking van het eerste lid' for purpose 8°/1 data, the real-right holder's power to authorise a third party ('Elke houder van een zakelijk recht kan een derde machtigen'), Government powers ('kan nadere voorwaarden bepalen', 'bepaalt de voorwaarden', 'bepaalt de categorieën van persoonsgegevens'), VEKA's designation as controller, and in § 3 VEKA's release of anonymised data 'in afwijking van paragraaf 2'. The record is marked SPLIT into lk-29509f3e (access list), lk-eb12cca9 (8°/1 list, EXCEPTION_TO lk-29509f3e), lk-dc6db03b (third-party authorisation, DEPENDS_ON lk-29509f3e), lk-f5e4498b (Government powers), lk-148136ce (controller) and lk-3d2f7bed (§ 3, EXCEPTION_TO lk-29509f3e), each with its own actor and evidence. The authorisation sentence repeated in both paragraphs is one rule and is kept in one record. No typed edge in the corpus points to the original.",
+          "resolutionEvidence": [
+            "p-915fff20ce85f1ea509c6954",
+            "p-eb020533096177daaadc3140",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-915fff20ce85f1ea509c6954",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 12.5.1 § 2, version 1540864 from 21 March 2026, the only archived version"
+        },
+        {
+          "passageId": "p-eb020533096177daaadc3140",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 3 anonymised data"
+        },
+        {
+          "passageId": "p-7cf65eddd6ef23384d538859",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 1 database and purpose 8°/1 quoted as context"
+        },
+        {
+          "passageId": "p-7aa588bc5ffbf8b49bffbcea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4 retention, held in lk-b4597a03"
+        },
+        {
+          "passageId": "p-35aa759fca39a15e48f17e38",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 5 linkage, not part of the original record"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-29509f3e-b1ae-4902-b79d-996a23c66c11",
+        "lk-eb12cca9-ef51-4520-bbe0-22c989c3a8fb",
+        "lk-dc6db03b-fc46-4ffe-8fb3-3cc5788dde43",
+        "lk-f5e4498b-7b72-44ae-af21-8c5942dd5dd2",
+        "lk-148136ce-bab4-4df2-ac4d-107197de7fc2",
+        "lk-3d2f7bed-768b-4789-bf2b-48925229b4c3"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of art. 12.5.1: not read; earlier versions are not archived.",
+        "Implementing Flemish Government rules on access conditions, safeguards and personal-data categories for the database: not located in the archive.",
+        "Art. 7.7.3 (content of the 8°/1 obligations): not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into six successors (access list, 8°/1 list, third-party authorisation, Government powers, controller, § 3 anonymised data); original marked SPLIT. No typed edge in the corpus points to lk-3d7e5b10."
+    },
+    {
+      "propositionId": "lk-4840d547-abd7-4423-a4f6-516a830ed56d",
+      "inputSha256": "22dafa8ac03a11fd4e80bd340b1cd5af79d7afdb6ba1a0cc5ec7377dfbf4c751",
+      "outputSha256": "7ab8090951c74fd0c2a1e0518ef02466342dcc3a22017af3a2866e00765c3997",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add binding evidence for art. 12.3.1 §§0–1 and the relevant reporting timetable, shared-meter rule and scope of responsible administration; link to existing reporting proposition if present.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 12.3.1 applies to public administrations with legal personality and buildings with usable floor area at least 250 m², subject to statutory scope, including the special definition of user paying energy invoice or recharged consumption. The sanction reference omits these predicates.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Added with quotations from art. 12.3.1 (version 1542375 from 7 May 2026): § 0 'van toepassing op de openbare besturen die rechtspersoonlijkheid hebben'; § 1 buildings 'met een bruikbare vloerop-pervlakte van minstens 250 m2 waarvan ze gebruiker, eigenaar, erfpachter of opstalhouder is', open data and entry 'tegen 31 maart 2025 en nadien jaarlijks' in the designated database; the user definition ('als het de energiefac-tuur of een doorgefactureerd energieverbruik ... betaalt'). The shared-meter rule and data transfer by the network user are named in a limitation. No existing record holds art. 12.3.1, so none is linked. The text's tension between 'door de Vlaamse Regering vastgestelde verplichting' and the decree-level duty is recorded as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-c62be3865430a1f96ce48a88",
+            "p-2bdfbaa841034f5436d26e42",
+            "p-ffd5e17fccb6a2d4a2a3e87f",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Preserve the exact exceptions and distinguish the discretionary fine/new deadline/daily penalty from the underlying reporting duty. Include the cross-referenced procedure.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Art. 12.3.1 §2 excludes Defence administrations except residential units or offices and authorises government exemptions/deviations for industrial or commercial activities. Art. 13.4.16 §2 applies art. 13.4.8 procedure by analogy.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Exceptions added from art. 12.3.1, § 2: the Defence exclusion 'met uitzondering van hun residentiële gebouweenheden of kantoorgebouwen' and the Government's power to exempt administrations 'die industriële of commerciële activiteiten uitoefenen'. Art. 13.4.16, § 2 ('De procedure, vermeld in artikel 13.4.8, is van overeenkomstige toepassing') is quoted as a condition and the art. 13.4.8 steps are summarised in a limitation. The fine, new term and EUR 50 daily penalty are stated as discretionary ('kan'), separate from the underlying duty.",
+          "resolutionEvidence": [
+            "p-c62be3865430a1f96ce48a88",
+            "p-94f926abe4b314aba9204deb",
+            "p-f8e4841e26f61d692e7076e2",
+            "e9",
+            "e10",
+            "e4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "proposedCorrection": "Add to the limitations that art. 12.3.1 (version 1542375 from 7 May 2026) applies to public administrations with legal personality for buildings of at least 250 m2, with the Defence exclusion and possible exemptions.",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 12.3.1 itself sets the annual open-data and database-entry duty (§ 0: public administrations with legal personality; buildings of at least 250 m2; Defence exclusion in § 2), while art. 13.4.16 refers to the duty 'set by the Flemish Government'. The record could state this scope.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Done as proposed: the art. 12.3.1 scope (version 1542375 from 7 May 2026), 250 m² threshold, Defence exclusion and exemption power are now stated with quotations in conditions and exceptions.",
+          "resolutionEvidence": [
+            "p-2bdfbaa841034f5436d26e42",
+            "p-ffd5e17fccb6a2d4a2a3e87f",
+            "p-94f926abe4b314aba9204deb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c62be3865430a1f96ce48a88",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 13.4.16 § 1, version 1540886 from 21 March 2026"
+        },
+        {
+          "passageId": "p-f8e4841e26f61d692e7076e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 2 procedure"
+        },
+        {
+          "passageId": "p-2bdfbaa841034f5436d26e42",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 12.3.1 § 0, version 1542375 from 7 May 2026"
+        },
+        {
+          "passageId": "p-ffd5e17fccb6a2d4a2a3e87f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 12.3.1 § 1"
+        },
+        {
+          "passageId": "p-94f926abe4b314aba9204deb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 12.3.1 § 2"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.8 procedure, summarised in a limitation"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of arts. 13.4.16 and 12.3.1: not read; earlier versions are not archived.",
+        "Government decisions designating the database, setting technical conditions or exemptions under art. 12.3.1: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 12.3.1 scope, user definition, Defence exclusion, exemption power and art. 13.4.8 procedure added with quotations; amounts unchanged."
+    },
+    {
+      "propositionId": "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+      "inputSha256": "a77356e4b59cfd1df869d4b57d7d61b0bedb36e2512b461b8e109197f420adb3",
+      "outputSha256": "0f2184b5b98e666eba742af67422c038b8b18889b472958f99f33cb5a30b24fa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Cite e6/e7 for the actor and hearing/summons condition. Preserve the wording difference: first sentence includes real-right holder, while hearing and new deadline clauses name owner or user. Do not resolve that distinction by inference.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261212 f1] Actor cites e1, the owner transfer/availability sanction in §3, rather than e6–e7, the minimum-label rule in §3/1/1. This is a semantic evidence mismatch although exact quotations validate.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The actor now binds e6 and e7 ('§3/1/1. Als zou blijken dat de eigenaar, de houder van een zakelijk recht of de gebruiker van een gebouw ...'); the former e1 (§ 3) is removed. The wording difference is preserved: the first sentence names owner, real-right holder or user, the hearing condition and new term name only 'de eigenaar of gebruiker', the repeat fine names 'de natuurlijke persoon of de rechtspersoon'; how this applies to a real-right holder who is neither stays UNKNOWN.",
+          "resolutionEvidence": ["p-98d31684e3ee09b60910b22c", "e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/evidenceIds",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e11"],
+          "proposedCorrection": "Retain only e6–e10 as direct evidence for this action; move other rules to contextual links to existing records, including lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a, without creating duplicates. Keep prior review history.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261212 f2] Transfer, advertising, mandate and notary sanctions are unrelated to the scoped minimum-label action. Their quotations are attached indiscriminately; they do not prove the minimum-label sanction.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The § 3, § 3/1 and § 3/2 quotations (former e1-e5, e11) are removed; the action cites e6-e9 only and a limitation points to lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a (§§ 3-3/2) and lk-93e64d05-e69e-4eab-bc84-10c85051a9be (§ 2). Review history is untouched.",
+          "resolutionEvidence": ["p-98d31684e3ee09b60910b22c", "e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Explicitly link applicable label requirements, differentiate initial mandatory sanction and discretionary renewed fines, add actual non-cumulation constraints with §2 and 13.4.9/1, and retain unknowns where the liable person, building category or operative date is not verified. Do not use the EUR 200,000 maximum for all residential renovation infringements.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261212 f3] General EPC possession, minimum-label obligations under art. 11.2.1 §1 fourth paragraph, and transaction-triggered renovation under art. 11.2/2.1 are distinct. The decree delegates actual scope; the Energiebesluit distinguishes building types and phased dates (e.g. small non-residential art. 9.2.7/3). The current text lacks links to the operative obligation and non-cumulation scope.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The operative obligation is linked: art. 11.2.1, § 1, fourth paragraph is quoted ('De Vlaamse Regering kan daarbij bepalen dat gebouwen, gebouweenheden of groepen van gebouwen of gebouweenheden een minimaal energieprestatielabel behalen') with DEPENDS_ON lk-17409cbc-bcd5-4593-9c52-12a12ea69016. The mandatory first fine and term are distinguished from the discretionary repeat fine, and the non-cumulation with § 2 and art. 13.4.9/1 is stated as an exception. A limitation says the EUR 200,000 maximum is not the art. 13.4.9/1 renovation fine (EUR 500-200,000 per non-residential unit, EUR 500-5,000 per residential unit, EUR 10,000 on repetition). Which buildings must reach which label under the implementing rules was not read and stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-98d31684e3ee09b60910b22c",
+            "p-447b7af81a86b2a8b60d5abe",
+            "p-ff5763e6b81d210559a1a562",
+            "e13",
+            "e10"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Preserve the precise mandatory/discretionary distinctions and quote the hearing condition without silently substituting actors. Flag any unresolved right-holder interpretation.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.4.10 §3/1/1 mandates initial fine when statutory conditions are met and mandates setting a new deadline; additional fine after default is discretionary. Actor wording and hearing condition in the source differ (owner/right-holder/user as predicate; owner or user heard or properly summoned).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The action now states that VEKA 'legt ... op' the first fine after hearing or proper summons and 'legt ook een nieuwe termijn vast', and 'kan' impose a new fine on continued default, repeated until compliance; the actor wording of the hearing condition is quoted without substitution and the unresolved real-right-holder point is flagged UNKNOWN.",
+          "resolutionEvidence": ["p-98d31684e3ee09b60910b22c", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e11"],
+          "proposedCorrection": "Keep e6–e10 for the narrow proposition; retain other evidence in its canonical related records and immutable history. Add art. 11.2.1 §1 fourth paragraph and the relevant implementing label regime evidence; distinguish art. 13.4.9/1.",
+          "rootCause": "COMPOUND",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Evidence e1–e5 and e11 concern separate EPC transfer, advertisement and instrumenting official sanctions, not the minimum-label sanction. They overlap lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a and weaken provenance.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. e1-e5 and e11 removed, e6-e10 kept; art. 11.2.1, § 1, fourth paragraph (e13) and § 4 (e12) added; art. 13.4.9/1 is distinguished in the exception and a limitation.",
+          "resolutionEvidence": [
+            "p-98d31684e3ee09b60910b22c",
+            "p-447b7af81a86b2a8b60d5abe",
+            "p-11dcd52568b9b8585b8b35a9",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e11"],
+          "proposedCorrection": "Bind the actor to e6/e7 and limit the action evidence to e6-e10, or drop the unrelated quotations.",
+          "explanation": "[Opus claude-w25-rev-a f1] The actor cites e1 (§ 3, failure to transfer an EPC to a buyer), which does not support the § 3/1/1 actor; the supporting quotations are e6-e7. The action also cites e1-e5 and e11 (§§ 3, 3/1, 3/2), which belong to lk-59d74758, not to the § 3/1/1 claim.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Done: actor bound to e6/e7, action limited to e6-e9, exception to e10; unrelated quotations dropped.",
+          "resolutionEvidence": ["p-98d31684e3ee09b60910b22c", "e6", "e7"]
+        },
+        {
+          "id": "f7",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "State that VEKA imposes the first fine (EUR 500-200,000, after hearing or proper summons) and sets a new term, and may impose repeat fines until compliance; add that the procedure of art. 13.4.8 applies (§ 4).",
+          "explanation": "[Opus claude-w25-rev-a f2] The first fine is mandatory ('legt het VEKA ... op'); repeat fines after the new deadline are discretionary ('kan'). The action says 'specifies' and does not show the difference.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Done: the mandatory first fine and new term and the discretionary repeat fine are stated, and § 4 ('De procedure in artikel 13.4.8 is van overeenkomstige toepassing') is added as a condition.",
+          "resolutionEvidence": [
+            "p-98d31684e3ee09b60910b22c",
+            "p-11dcd52568b9b8585b8b35a9",
+            "e9",
+            "e12"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Bind the actor to e6-e7 and the action to e6-e10; drop or mark as context the quotes e1-e5 and e11.",
+          "explanation": "[Opus claude-w25-rev-b f1] The actor (owner, real-right holder or user of a building that must reach a minimum label) is stated in § 3/1/1 (quotes e6-e7), but the actor binds e1, which is § 3 (failure to transfer an EPC to a buyer). The action also binds e1-e5 and e11 (§§ 3, 3/1 and 3/2, held in lk-59d74758), which do not support the § 3/1/1 claim.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Done: actor bound to e6-e7, action to e6-e9; e1-e5 and e11 removed.",
+          "resolutionEvidence": ["p-98d31684e3ee09b60910b22c", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 13.4.10 § 3/1/1, version 1540880 from 21 March 2026; §§ 3, 3/1, 3/2 held in lk-59d74758"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 4 procedure"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 11.2.1 § 1 fourth paragraph, version 1540860"
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 sanction, held in lk-93e64d05"
+        },
+        {
+          "passageId": "p-ff5763e6b81d210559a1a562",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.9/1 amounts, held in lk-c5af2f61"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-17409cbc-bcd5-4593-9c52-12a12ea69016": "49c4af4ffa3e27b0166fe30fcb692dc3c3ca1b762ede4007d4a2ced8ccd95136"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of arts. 13.4.10 and 11.2.1: not read; earlier versions are not archived.",
+        "Implementing Energiebesluit rules setting which buildings must reach a minimum EPC label under art. 11.2.1, § 1, fourth paragraph: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: actor and action rebound to § 3/1/1 quotations, unrelated quotations removed, modality distinguished, art. 11.2.1 § 1 fourth paragraph and § 4 added with DEPENDS_ON lk-17409cbc."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9808 propositions, worktree at main 53460f639680 with four corrections and fifteen new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9808 records, 4061 edges, 0 errors, 0 dependency cycles, 51 warnings; on these records only DEPENDENCY_ON_INACTIVE for the unassigned lk-4c18fbe1, lk-d22ccca8 and lk-d8bb8f66, which still depend on the split lk-37c6c3a9"
+    },
+    {
+      "command": "Factory validate.proposition fr-b7784535-479b-4e96-8549-6fc805426596 and validate.history fr-3d62272a-feee-476c-8f21-58313f49c705",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 19 records at main f8fae55dc4b5; only DIFFERS_FROM_MAIN/NEW_RECORD info and IMPROVEMENT_CHAIN_REQUIRED; expectedDigests matched; digests equal the local ones"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-3b939a145558763feaddc140, fence 2350 (scope improvement:lp-b88f2eb9394531726e861e5c), routed by improvement.plan fr-9de1c12b-5c74-4443-b8ef-fbb0098d6b3e. Findings handled: the published initial reviews named in the plan (blind Opus claude-w25-rev-a and claude-w25-rev-b of lp-b88f2eb9394531726e861e5c; GPT-6.2 chatgpt-p1-011-20261214-review of lp-8d57a4f8e615a97c7eaed0f2; GPT-6.2 chatgpt-p1-011-20261212 of lp-2a1eca15a3c4284dfb298763); no unpublished review this round. All MAJOR findings resolved or bounded, none dismissed. lk-37c6c3a9 split into lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d, lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f, lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b, lk-c5e3b566-26f9-47e7-bc26-42472b19ecb2, lk-12614894-70fe-418c-9987-c4ed10580a42, lk-601a2da3-a732-4ab4-a241-11732c6c6eda, lk-7812c760-17a2-479d-919d-3921be09d27c, lk-2a3ab99c-441c-4158-81d6-2bc7789fba9f, lk-751591f6-c194-4360-91d9-d0f6760f6706; lk-3d7e5b10 split into lk-29509f3e-b1ae-4902-b79d-996a23c66c11, lk-eb12cca9-ef51-4520-bbe0-22c989c3a8fb, lk-dc6db03b-fc46-4ffe-8fb3-3cc5788dde43, lk-f5e4498b-7b72-44ae-af21-8c5942dd5dd2, lk-148136ce-bab4-4df2-ac4d-107197de7fc2, lk-3d2f7bed-768b-4789-bf2b-48925229b4c3 (review null, no secondOpinions). Typed edges to a split original: DEPENDS_ON lk-37c6c3a9 from the unassigned lk-4c18fbe1-300a-40b7-a59f-87df4672f489, lk-d22ccca8-cf49-43d4-b073-6b73af54f764 and lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171 (not edited; should point to lk-bd27c8b2); none to lk-3d7e5b10. Twins not edited: lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a cites the § 3/1/1 quotations e6-e10 in its action (mirror of the defect fixed in lk-49c28c76); the stale 'including 1 September 2026 for article 11.2/2.1' limitation also stands in ACTIVE lk-12f97244, lk-17409cbc, lk-1c626cd1, lk-801c2377, lk-b17a0795, lk-b4597a03, lk-c8046554, lk-cec8c0bc, lk-d2a8b12e, lk-d43ad322 and lk-e7248871."
+}

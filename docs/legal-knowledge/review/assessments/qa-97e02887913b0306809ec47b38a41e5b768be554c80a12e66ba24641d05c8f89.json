@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-3f3c1f25-1957-4e27-acfc-185fdd62bf69",
+  "propositionDigest": "ec24e2750bc4c4e27301e36213591906e4e23b53ebec2defca4d4af5eb407997",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365a",
+  "lifecycleStage": "REASSESSMENT",
+  "resultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+  "resultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "The record repeats the one sentence of article 4.1.22/4: control over personal data from the three meter types, in line with the rights and duties in the law, except in the cases and under the conditions and safeguards set by or under law or decree.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-4401169bac2bcbdf9ef1d677"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The articles on access to meter data (4.1.22/5), on the operator as controller and on compensation were read; they do not change this principle. The record warns against reading it as ownership or as consent only.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": [
+        "p-4401169bac2bcbdf9ef1d677",
+        "p-c867e7873f042048fe7b4aaa",
+        "p-0685277ae76d36fe52e451f7",
+        "p-e96015cebe287db853db2588"
+      ],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The whole article is quoted.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-4401169bac2bcbdf9ef1d677"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The archived consolidated text shows a version from 21 June 2019 without an end date or a later version. This is publisher metadata, the amending act was not read and the record has no verified validity dates.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["p-4401169bac2bcbdf9ef1d677"],
+      "missingSources": ["The act that set the version of 21 June 2019 (not found in the archive)"]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "It applies to a natural person whose personal data come from a meter.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-4401169bac2bcbdf9ef1d677"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Natural person whose meter data are personal data",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "The data come from a digital, electronic or analogue meter",
+          "Assessed on 24 December 2026"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One principle.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-4401169bac2bcbdf9ef1d677"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record found with this rule. Related records on the same articles cover other paragraphs or duties.",
+      "reviewedScope": "Records that the Factory context lists for the same articles, and their operative claims",
+      "evidenceRefs": ["e1", "p-4401169bac2bcbdf9ef1d677"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The exception is stated as in the text.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": [
+        "e1",
+        "p-4401169bac2bcbdf9ef1d677",
+        "p-c867e7873f042048fe7b4aaa",
+        "p-0685277ae76d36fe52e451f7",
+        "p-e96015cebe287db853db2588"
+      ],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "General data protection principle for meter data; not about construction work.",
+      "reviewedScope": "Belgian construction company working in the Flemish Region",
+      "evidenceRefs": ["e1", "p-4401169bac2bcbdf9ef1d677"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": []
+}

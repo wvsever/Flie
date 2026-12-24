@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+  "propositionDigest": "14bf41779ab78af55871092b6e6d9474c797b3c7512cecdb4eaef49421cebe57",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365a",
+  "lifecycleStage": "REASSESSMENT",
+  "resultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+  "resultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The decree text is rendered correctly, but the percentages were adapted by Energy Decision article 7.1.1, so they are not the applicable ceilings for building works.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-ae08539b4afa946bf68373d8"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The implementing article with the adapted maxima and the cumulation rule are missing.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": [
+        "p-ae08539b4afa946bf68373d8",
+        "p-1d66bafffb7190909ca0425c",
+        "p-9f124988ab0396b28cfffa2f",
+        "p-7f2ee419e93a2262a686f4fa",
+        "p-a1227713a1370f5d9372cfe3",
+        "p-0adcc1c07d759bae56b9c51c",
+        "p-a1aa2e84f527437f3e7728db",
+        "p-f160816f90d0a736ae0cac30"
+      ],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The decree paragraph is quoted; the archived implementing article is not cited.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-ae08539b4afa946bf68373d8"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The archived consolidated text shows a version from 10 December 2015 without an end date or a later version. This is publisher metadata, the amending act was not read and the record has no verified validity dates.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["p-ae08539b4afa946bf68373d8"],
+      "missingSources": [
+        "The act that set the version of 10 December 2015 (not found in the archive)"
+      ]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "It applies to enterprises that receive support under title VIII; the ceiling depends on the type of investment.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-ae08539b4afa946bf68373d8"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Enterprise applying for support under title VIII of the Energy Decree",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "The support is for the energy performance of a building",
+          "The size of the enterprise and the type of investment decide the ceiling",
+          "Assessed on 24 December 2026"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One set of ceilings with its cost basis.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-ae08539b4afa946bf68373d8"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record found with this rule. Related records on the same articles cover other paragraphs or duties.",
+      "reviewedScope": "Records that the Factory context lists for the same articles, and their operative claims",
+      "evidenceRefs": ["e1", "p-ae08539b4afa946bf68373d8"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "AMBIGUOUS",
+      "rationale": "The period of five years can be read as applying to all exclusions.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": [
+        "e1",
+        "p-ae08539b4afa946bf68373d8",
+        "p-1d66bafffb7190909ca0425c",
+        "p-9f124988ab0396b28cfffa2f",
+        "p-7f2ee419e93a2262a686f4fa",
+        "p-a1227713a1370f5d9372cfe3",
+        "p-0adcc1c07d759bae56b9c51c",
+        "p-a1aa2e84f527437f3e7728db",
+        "p-f160816f90d0a736ae0cac30"
+      ],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONDITIONAL",
+      "rationale": "Relevant when a construction company or its business client applies for energy support as an enterprise.",
+      "reviewedScope": "Belgian construction company working in the Flemish Region",
+      "evidenceRefs": ["e1", "p-ae08539b4afa946bf68373d8"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "OUTDATED_LEGISLATION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "AMBIGUOUS_LOGIC"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ]
+}
