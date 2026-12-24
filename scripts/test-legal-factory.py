@@ -1647,6 +1647,72 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         self.assertFalse(eligible["recheckPackages"])
         self.assertEqual(old["items"][0]["unreadSources"], [source])
 
+    def test_recheck_covers_blockers_named_only_in_the_old_assessment(self):
+        import copy
+        from legalfactory import improvement, source_recheck, quality, queue
+        args = list(self.make())
+        snap, _, selected, projection, _, read, _, _ = args
+        q = projection["records"][0]
+        old_ref = q["assessments"][0]["resultReference"]
+        source, extra, passage = "act-2025", "Corpus-wide duplicate check.", "p-" + "0" * 24
+        old = copy.deepcopy(read(old_ref))
+        old["actor"] = {"sessionId": "prior-reviewer"}
+        old["completedAt"] = "2026-12-13T10:00:00Z"
+        old["items"][0].update({"disposition": "INCOMPLETE", "unreadSources": [source]})
+        old["items"][0]["findings"][0]["path"] = "/action"
+        old_sidecar = copy.deepcopy(read(quality.ASSESSMENTS + "/" + q["assessments"][0]["id"] + ".json"))
+        old_sidecar["resultSha256"] = queue.sha(old)
+        old_sidecar["productRelevance"]["construction"] = {"value": "DIRECT", "missingSources": [extra]}
+        new_ref = "review/recheck.json"
+        new = copy.deepcopy(old)
+        new["actor"]["sessionId"] = "independent-recheck"
+        new["completedAt"] = "2026-12-14T10:00:00Z"
+        new["sourceSnapshot"] = [{"sourceId": source, "sourceSha256": "b" * 64}]
+        item = new["items"][0]
+        item["disposition"] = "CORRECT"
+        item.pop("unreadSources")
+        item["passages"] = [{"passageId": passage, "outcome": "YIELDED_CLAIMS"}]
+        new_sidecar = copy.deepcopy(old_sidecar)
+        new_sidecar["productRelevance"]["construction"]["missingSources"] = []
+        new_sidecar.update({"resultReference": new_ref, "resultSha256": queue.sha(new),
+                            "sourceDigests": {source: "b" * 64},
+                            "findingSubcodes": [{"findingId": "f1", "subcode": "INCORRECT_INTERPRETATION"}]})
+        old_id = quality.assessment_id(old_sidecar)
+        snap["results"] = [(old_ref, old), (new_ref, new)]
+        original = dict(q["assessments"][0], id=old_id)
+
+        def sidecar(labels):
+            return dict(new_sidecar, sourceRechecks=[{
+                "resultReference": old_ref, "resultSha256": queue.sha(old), "sourceIds": [source],
+                "reviewedBlockers": labels, "findingMap": {"f1": "f1"}, "rationale": "Read the source."}])
+
+        def validate(labels, assessment=None):
+            return source_recheck.validate_links(assessment or sidecar(labels), new, item, {old_ref: old},
+                                                 {passage: source}, snap["raw"])
+
+        def plan(labels):
+            a = sidecar(labels)
+            new_id = quality.assessment_id(a)
+            args[5] = {old_ref: old, new_ref: new, quality.ASSESSMENTS + "/" + old_id + ".json": old_sidecar,
+                       quality.ASSESSMENTS + "/" + new_id + ".json": a}.__getitem__
+            q["assessments"] = [original, dict(original, id=new_id, resultReference=new_ref)]
+            return improvement.remediation_plan(*args, indexed_sources={source: "c" * 64})["items"][0]["route"]
+
+        # One link can satisfy both the submission check and the remediation plan.
+        self.assertFalse(validate([source, extra]))
+        self.assertEqual(plan([source, extra]), "IMPROVE")
+        # Leaving out the assessment's own blocker is valid history, but clears nothing.
+        self.assertFalse(validate([source]))
+        self.assertEqual(plan([source]), "RECHECK")
+        # A review blocker can never be left out, and the recheck may not carry a gap itself.
+        with self.assertRaises(ValueError):
+            validate([extra])
+        incomplete = sidecar([source, extra])
+        incomplete["productRelevance"] = {"construction": dict(
+            new_sidecar["productRelevance"]["construction"], missingSources=[extra])}
+        with self.assertRaises(ValueError):
+            validate(None, incomplete)
+
     def test_stale_rejected_assessment_keeps_source_recheck_but_never_edit(self):
         # Reproduce the stale-but-digest-matching LR7-D handoff boundary:
         # newly indexed source evidence is a review target, not a correction.
