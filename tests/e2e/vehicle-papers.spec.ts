@@ -134,9 +134,7 @@ test('a worker reads no vehicle papers', async ({ page }) => {
 
 // ADR 0049 amendment of 7 December 2026: the Walloon on-board line as help text on an
 // exceptional-transport authorisation; nothing is checked or blocked.
-test('an exceptional-transport authorisation carries the on-board help text', async ({
-  page,
-}) => {
+test('an exceptional-transport authorisation carries the on-board help text', async ({ page }) => {
   const label = `On-board van ${String(Date.now()).slice(-6)} (demo)`;
   await signInAs(page, /Alex Admin/);
   const van = await send(page, 'POST', '/api/v1/vehicles', { label, unit: 'km' });
