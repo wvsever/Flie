@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+  "kind": "obligation",
+  "title": "Soil Decree art. 7, § 1, first sentence (version from 23 February 2017): each municipality manages an inventory of the risk land situated on its territory",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-f9de2e42bd7975cfad06ed3b",
+      "versionId": "1256764",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "§ 1. Elke gemeente beheert een inventaris van de risicogronden die op haar grondgebied gelegen zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-91b257234afbfd0f06fd8b1a",
+      "versionId": "1505113",
+      "versionStart": "2024-06-22",
+      "versionEnd": "",
+      "quote": "13° risicogrond : grond waarop een risico-inrichting gevestigd is of was;"
+    }
+  ],
+  "actor": {
+    "text": "Each municipality (gemeente) in the Flemish Region.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Manages an inventory of the risk land (land on which a risk installation is or was established, art. 2, 13°) situated on its territory.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Related rules not asserted here: the provincial deputation's duty to supply data on first request (art. 7, § 1, second sentence) is stated in lk-559556db-805e-4e65-980d-3c3041ca8258; § 2 (the municipality sends OVAM an extract without delay when land is added to or removed from the inventory, and OVAM enters it in the land information register) and § 3 (the Flemish Government sets rules on management and access and may add non-risk land) are separate rules; the implementing VLAREBO rules were not read here.",
+    "Version: art. 7 Codex version 1256764 (from 23 February 2017, no end date); no future version archived. Publisher dates are not a verified effective period.",
+    "Construction relevance: a duty of municipalities; no duty on a construction company. The inventory feeds the land information register that soil certificates draw on.",
+    "LR5 improvement 2026-12-16: split from the compound record lk-5b6da384-b538-41f2-9d98-b40f09410854, which blind Opus initial review run-lr5-opus-w17-77f3-b (package lp-77f381bf5224164c7432b2e9) found to join two duties of different actors (municipality and provincial deputation). Quotations re-checked against the archived text.",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-5b6da384-b538-41f2-9d98-b40f09410854",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: the municipal inventory of risk land (art. 7, § 1, first sentence)."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-06-22",
+      "evidenceIds": [
+        "e2"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 2, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
