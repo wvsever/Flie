@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-89564ca90667ed54e18c1ecc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-im8"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:46:32Z",
+  "completedAt": "2026-12-24T15:50:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    }
+  ],
+  "assigned": [
+    "lk-17bf4d0a-88da-48ed-ad26-c312a806d757",
+    "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17bf4d0a-88da-48ed-ad26-c312a806d757",
+      "inputSha256": "59a4540118d11ce344c309a2c85c3cac2b6ac191d92a4515cf8a3b68ab81aa75",
+      "outputSha256": "27bff57c81c80c966e8fa229c5ac8b9ed1881fcbd63ddb397146fccf43a145bf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The record says that Section 2 of Annex 31, Part B, covers only vehicles that require a driving licence of category C1, C1+E, C or C+E and cites 'Section 2, Article 1'. The quotation e19 (p-9ce0d04816372e7965362384) is Article 1 of Section 1, on the certificate of professional competence: the preceding passage p-c8a98df57ca69d5f1c43d881 ends with the heading of Section 1, and the next one (p-bb62079a0f861b4e6d377efb) exempts drivers from that certificate. Section 2 starts later (heading in p-d32df367b4c59817aa3c709f) and has its own Article 1 (p-91ef9306fc5b68509d78631d, p-44e38440c95a93735c4bd24d): it applies above 3.5 tonnes maximum permissible mass, trailers included, and from 1 July 2026 above 2.5 tonnes, with a list of excluded transport in paragraph 4. It has no driving licence criterion. The exception is therefore wrong for, for example, a van or van with trailer above 2.5 tonnes on an EU-UK journey since 1 July 2026. The earlier review finding (f5) that asked for this limit made the same mistake, and the correction took it over.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Delete the driving licence sentence and its quotation. State instead, with quotations from p-91ef9306fc5b68509d78631d and p-44e38440c95a93735c4bd24d: Section 2 (Article 1(3)) applies where the maximum permissible mass, trailers or semi-trailers included, is more than 3.5 tonnes or, from 1 July 2026, more than 2.5 tonnes; Article 1(4) excludes listed transport, including point (a) (not more than 7.5 tonnes, materials, equipment or machinery for the driver's work, or craft goods, within 100 km, driving not the main activity, not for third parties) and point (h) (own account, more than 2.5 but not more than 3.5 tonnes, driving not the main activity). Correct the evidence IDs.",
+          "evidenceIds": ["e19"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed in the archived text: the driving licence scope is Article 1 of Section 1 (certificate of professional competence), not of Section 2. The sentence and its quotation (e19) are removed. The exception now states Section 2, Article 1, from its own text: paragraph 2 (all road transport by the driver between the Parties and between Member States), paragraph 3 (more than 3.5 tonnes; from 1 July 2026 more than 2.5 tonnes; trailers included) and paragraph 4 (excluded transport, with points (a) and (h) as examples), each with a quotation (e22 to e30). No other content was changed.",
+          "resolutionEvidence": ["e22", "e23", "e24", "e25", "e26", "e27", "e28", "e29", "e30"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a98df57ca69d5f1c43d881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb62079a0f861b4e6d377efb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Agreement on the work of crews of vehicles engaged in international road transport (AETR): not found in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43",
+      "inputSha256": "9dc3cb7a8e3baa0c532e0d0aa062b7e6016e37928e010b6f7586755b520a2b14",
+      "outputSha256": "80a7e16634ddc1efdc0628f58825c237a55798be46f11043e231192dfc8a32e5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The record says that Section 2 of Annex 31, Part B, covers only vehicles that require a driving licence of category C1, C1+E, C or C+E and cites 'Section 2, Article 1'. The quotation e22 (p-9ce0d04816372e7965362384) is Article 1 of Section 1, on the certificate of professional competence: the preceding passage p-c8a98df57ca69d5f1c43d881 ends with the heading of Section 1, and the next one (p-bb62079a0f861b4e6d377efb) exempts drivers from that certificate. Section 2 starts later (heading in p-d32df367b4c59817aa3c709f) and has its own Article 1 (p-91ef9306fc5b68509d78631d, p-44e38440c95a93735c4bd24d): it applies above 3.5 tonnes maximum permissible mass, trailers included, and from 1 July 2026 above 2.5 tonnes, with a list of excluded transport in paragraph 4. It has no driving licence criterion. The exception is therefore wrong for, for example, a van or van with trailer above 2.5 tonnes on an EU-UK journey since 1 July 2026. The earlier review finding (f5) that asked for this limit made the same mistake, and the correction took it over.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Delete the driving licence sentence and its quotation. State instead, with quotations from p-91ef9306fc5b68509d78631d and p-44e38440c95a93735c4bd24d: Section 2 (Article 1(3)) applies where the maximum permissible mass, trailers or semi-trailers included, is more than 3.5 tonnes or, from 1 July 2026, more than 2.5 tonnes; Article 1(4) excludes listed transport, including point (a) (not more than 7.5 tonnes, materials, equipment or machinery for the driver's work, or craft goods, within 100 km, driving not the main activity, not for third parties) and point (h) (own account, more than 2.5 but not more than 3.5 tonnes, driving not the main activity). Correct the evidence IDs.",
+          "evidenceIds": ["e22"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed in the archived text: the driving licence scope is Article 1 of Section 1 (certificate of professional competence), not of Section 2. The sentence and its quotation (e22) are removed. The exception now states Section 2, Article 1, from its own text: paragraph 2 (all road transport by the driver between the Parties and between Member States), paragraph 3 (more than 3.5 tonnes; from 1 July 2026 more than 2.5 tonnes; trailers included) and paragraph 4 (excluded transport, with points (a) and (h) as examples), each with a quotation (e26 to e34). No other content was changed.",
+          "resolutionEvidence": ["e26", "e27", "e28", "e29", "e30", "e31", "e32", "e33", "e34"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a98df57ca69d5f1c43d881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb62079a0f861b4e6d377efb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Agreement on the work of crews of vehicles engaged in international road transport (AETR): not found in the archive."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-5c184a9d-354f-4da8-82ce-f8e9540ff0c7",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-5c184a9d-354f-4da8-82ce-f8e9540ff0c7",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-3031d23b-ddb5-45da-98f2-a5f0bdf84eac",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
