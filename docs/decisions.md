@@ -154,3 +154,5 @@
 | [D-1bfbf80b-1dd2-4dd8-970f-b28f698dc017](decisions/d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017.md#d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017) | Boilers and cooling in service, as a company choice (BC57) |
 | [D-893a0911-4651-4eba-821c-17be861549dc](decisions/d-893a0911-4651-4eba-821c-17be861549dc.md#d-893a0911-4651-4eba-821c-17be861549dc) | Energy performance evidence per project, as a company choice (BC62) |
 | [D-5773c983-aa2f-476d-ad49-356f6653f692](decisions/d-5773c983-aa2f-476d-ad49-356f6653f692.md#d-5773c983-aa2f-476d-ad49-356f6653f692) | BC50, BC55 and BC51: refund dates without storing anything, part-time notice and team-work lists as company choices, off by default |
+| [D-66e75aa4-ed2d-43e3-acaf-fcb84388ca39](decisions/d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39.md#d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39) | BC49: hazardous products per site, their safety data sheets and the diisocyanate training (ADR 0114) |
+| [D-89e333c7-c8f0-421a-8c9f-1c471a5cf456](decisions/d-89e333c7-c8f0-421a-8c9f-1c471a5cf456.md#d-89e333c7-c8f0-421a-8c9f-1c471a5cf456) | BC52: waste removals per site as a company choice, off by default (ADR 0115) |

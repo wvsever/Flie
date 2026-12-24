@@ -113,6 +113,7 @@ interface WithholdingLine {
         <p class="muted">{{ i18n.t('dossier.hint') }}</p>
         <p>
           <a routerLink="/withholding-checks">{{ i18n.t('withholding.title') }}</a>
+          · <a routerLink="/hazardous-products">{{ i18n.t('products.title') }}</a>
           @if (equipmentRegister()) {
             · <a routerLink="/equipment-inspections">{{ i18n.t('equipment.title') }}</a>
           }

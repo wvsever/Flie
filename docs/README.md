@@ -116,6 +116,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Sick-pay refund dates decision | [docs/adr/0123-sick-pay-refund-dates.md](adr/0123-sick-pay-refund-dates.md) |
 | Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
 | Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
+| Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |
+| Waste removals per site decision | [docs/adr/0115-waste-removals.md](adr/0115-waste-removals.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
 | Regional site rules as company choices decision | [docs/adr/0093-regional-rules-as-choices.md](adr/0093-regional-rules-as-choices.md) |

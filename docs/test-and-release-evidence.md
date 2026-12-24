@@ -104,3 +104,4 @@
 | [EV-395f39ff-34ea-4812-920c-99b64e63cbcd](evidence/ev-395f39ff-34ea-4812-920c-99b64e63cbcd.md#ev-395f39ff-34ea-4812-920c-99b64e63cbcd) | Boilers and cooling in service (BC57) |
 | [EV-d2574dc6-e996-4ca6-837d-00fc3718e179](evidence/ev-d2574dc6-e996-4ca6-837d-00fc3718e179.md#ev-d2574dc6-e996-4ca6-837d-00fc3718e179) | Energy performance evidence per project (BC62) |
 | [EV-b238b7a4-babb-49cc-bd80-f8ab38ca7495](evidence/ev-b238b7a4-babb-49cc-bd80-f8ab38ca7495.md#ev-b238b7a4-babb-49cc-bd80-f8ab38ca7495) | Sick-pay refund dates, part-time schedules and team-work lists (BC50, BC55, BC51) |
+| [EV-abf7da88-5db4-4095-a927-5a010fccd3ad](evidence/ev-abf7da88-5db4-4095-a927-5a010fccd3ad.md#ev-abf7da88-5db4-4095-a927-5a010fccd3ad) | Hazardous products and waste removals per site (BC49, BC52) |

@@ -38,6 +38,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'projects/:id/energy',
     loadComponent: () => import('./project-energy').then((m) => m.ProjectEnergy),
   },
+  // Hazardous products and their safety data sheets (BC49, ADR 0114).
+  {
+    path: 'hazardous-products',
+    loadComponent: () => import('./hazardous-products').then((m) => m.HazardousProducts),
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112).
   {
     path: 'accidents',

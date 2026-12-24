@@ -545,7 +545,8 @@ const SECTIONS: readonly {
     by: 'worker',
     sql: `SELECT id, kind, label, issuer, reference, obtained_on AS obtainedOn,
             valid_until AS validUntil, exemption_reason AS exemptionReason,
-            exemption_ground AS exemptionGround, withdrawn_on AS withdrawnOn
+            exemption_ground AS exemptionGround,
+            training_level AS trainingLevel, withdrawn_on AS withdrawnOn
           FROM safety_qualifications WHERE worker_id = ?1 ORDER BY obtained_on`,
   },
   {

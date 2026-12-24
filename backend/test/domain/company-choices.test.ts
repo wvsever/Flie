@@ -32,6 +32,7 @@ describe('company choices', () => {
       workerDeliveries: false,
       workerVehiclePapers: false,
       workerEnergyPhoto: false,
+      workerProductSheets: false,
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
@@ -53,6 +54,7 @@ describe('company choices', () => {
       payOwnTools: false,
       privacyLog: false,
       privacyLogYears: 5,
+      wasteRegister: false,
       regionalWalloonSoil: false,
       regionalBrusselsSoil: false,
       regionalFlemishSoil: false,

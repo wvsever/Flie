@@ -1024,3 +1024,62 @@ describe('readyCheck, the asbestos question (BC48)', () => {
     expect(check.readySites).toEqual([]);
   });
 });
+
+// BC49, ADR 0114: products with diisocyanates on a planned site, against the recorded trainings.
+describe('readyCheck for diisocyanates', () => {
+  const training = (validUntil: string | null) => ({
+    requirements: [],
+    qualifications: [
+      {
+        id: 'q1',
+        workerId: 'w1',
+        kind: 'diisocyanate-training' as const,
+        label: null,
+        issuer: null,
+        reference: null,
+        obtainedOn: '2022-01-10',
+        validUntil,
+        exemptionReason: null,
+        exemptionGround: null,
+        trainingLevel: 'general' as const,
+        withdrawnOn: null,
+        version: 1,
+      },
+    ],
+  });
+  const product = (name: string, diisocyanates: 'yes' | 'unknown', worksiteId = 's1') => ({
+    worksiteId,
+    name,
+    diisocyanates,
+  });
+
+  it('is an open note per worker without a training valid that day, never a gap', () => {
+    const products = [product('Foam', 'yes'), product('Glue', 'yes')];
+    const lacking = readyCheck(inputs({ products, safety: training('2026-01-09') }));
+    expect(lacking.items).toMatchObject([
+      {
+        code: 'diisocyanate-training',
+        kind: 'unknown',
+        subject: 'worker',
+        site: 'Harbour Lane',
+        label: 'Foam, Glue',
+      },
+    ]);
+    expect(readyCheck(inputs({ products, safety: training(null) })).items).toEqual([]);
+  });
+
+  it('says nothing for another site’s products, or without the safety records', () => {
+    const elsewhere = [product('Foam', 'yes', 's2')];
+    expect(
+      readyCheck(inputs({ products: elsewhere, safety: training('2026-01-09') })).items,
+    ).toEqual([]);
+    expect(readyCheck(inputs({ products: [product('Foam', 'yes')] })).items).toEqual([]);
+  });
+
+  it('names the products nobody answered the question for, once per site', () => {
+    const check = readyCheck(inputs({ products: [product('Glue', 'unknown')] }));
+    expect(check.items).toMatchObject([
+      { code: 'diisocyanates-unknown', kind: 'unknown', subject: 'site', label: 'Glue' },
+    ]);
+  });
+});

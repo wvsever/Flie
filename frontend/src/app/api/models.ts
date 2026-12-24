@@ -230,7 +230,16 @@ export type SiteDossierDocument = Pick<
 
 /** Safety qualifications (BC8, ADR 0039). */
 export type SafetyKind =
-  'basic-safety' | 'work-at-height' | 'scaffolding' | 'forklift' | 'crane' | 'first-aid' | 'other';
+  | 'basic-safety'
+  | 'work-at-height'
+  | 'scaffolding'
+  | 'forklift'
+  | 'crane'
+  | 'first-aid'
+  | 'diisocyanate-training'
+  | 'other';
+/** The level a diisocyanate training's certificate names (BC49, ADR 0114). */
+export type TrainingLevel = 'general' | 'intermediate' | 'advanced';
 
 /** What anyone who may see a record's validity sees: its kind and days. */
 export interface SafetyValidity {
@@ -264,6 +273,8 @@ export interface SafetyQualification extends SafetyValidity {
   readonly reference: string | null;
   readonly exemptionReason: string | null;
   readonly exemptionGround: ExemptionGround | null;
+  /** Absent from an older server. */
+  readonly trainingLevel?: TrainingLevel | null;
   readonly withdrawnOn: string | null;
   readonly version: number;
 }

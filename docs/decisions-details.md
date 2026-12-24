@@ -157,6 +157,8 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-95f0c843-acdb-4f1d-833b-f4830b14a1e8"></a>[The owner wants all sixteen proposed tickets, after-sales included](decisions/d-95f0c843-acdb-4f1d-833b-f4830b14a1e8.md)
 - <a id="d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017"></a>[Boilers and cooling in service, as a company choice (BC57)](decisions/d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017.md)
 - <a id="d-893a0911-4651-4eba-821c-17be861549dc"></a>[Energy performance evidence per project, as a company choice (BC62)](decisions/d-893a0911-4651-4eba-821c-17be861549dc.md)
+- <a id="d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39"></a>[BC49: hazardous products per site, their safety data sheets and the diisocyanate training](decisions/d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39.md)
+- <a id="d-89e333c7-c8f0-421a-8c9f-1c471a5cf456"></a>[BC52: waste removals per site as a company choice, off by default](decisions/d-89e333c7-c8f0-421a-8c9f-1c471a5cf456.md)
 
 ## D-81b38daf-017a-4081-88eb-6cad2d4b34a9
 

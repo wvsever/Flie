@@ -113,3 +113,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03"></a>[Draft privacy papers and the log of requests and incidents (BC63)](evidence/ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03.md)
 - <a id="ev-395f39ff-34ea-4812-920c-99b64e63cbcd"></a>[Boilers and cooling in service (BC57)](evidence/ev-395f39ff-34ea-4812-920c-99b64e63cbcd.md)
 - <a id="ev-d2574dc6-e996-4ca6-837d-00fc3718e179"></a>[Energy performance evidence per project (BC62)](evidence/ev-d2574dc6-e996-4ca6-837d-00fc3718e179.md)
+- <a id="ev-abf7da88-5db4-4095-a927-5a010fccd3ad"></a>[Hazardous products and waste removals per site (BC49, BC52)](evidence/ev-abf7da88-5db4-4095-a927-5a010fccd3ad.md)

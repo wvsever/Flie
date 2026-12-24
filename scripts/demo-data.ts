@@ -2861,6 +2861,8 @@ async function companyChoices(): Promise<{
     workerDeliveries: true,
     // And drivers read their vehicle's inspection certificate's last day (BC45).
     workerVehiclePapers: true,
+    // And workers open the safety data sheets of their sites of today (BC49).
+    workerProductSheets: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.
@@ -2890,6 +2892,8 @@ async function companyChoices(): Promise<{
     payShiftHours: true,
     payOwnTools: true,
     privacyLog: true,
+    // Waste removals per site (BC52, ADR 0115); off in a new installation.
+    wasteRegister: true,
     regionalWalloonSoil: true,
     regionalBrusselsSoil: true,
     regionalFlemishSoil: true,
@@ -4131,6 +4135,115 @@ async function energyEvidence(): Promise<boolean> {
 }
 
 /**
+ * Hazardous products (BC49, ADR 0114): a foam with diisocyanates and a primer nobody checked yet,
+ * both used in Mechelen, where one of the crew has the training. The names and links are invented.
+ */
+async function hazardousProducts(): Promise<number> {
+  const foam = randomUUID();
+  const primer = randomUUID();
+  await api('admin', 'POST', '/hazardous-products', {
+    id: foam,
+    name: text.products.foam,
+    supplier: text.products.supplier,
+    sheetUrl: 'https://supplier.example.invalid/pu-foam',
+    sheetOn: addDays(today, -200),
+    sheetLanguage: language,
+    diisocyanates: 'yes',
+  });
+  await api('admin', 'POST', '/hazardous-products', {
+    id: primer,
+    name: text.products.primer,
+    supplier: null,
+    sheetUrl: null,
+    sheetOn: null,
+    sheetLanguage: null,
+    diisocyanates: 'unknown',
+  });
+  for (const product of [foam, primer])
+    await api('admin', 'PUT', `/worksites/${siteIds.mechelen}/products/${product}`, {
+      workOrderId: null,
+      deliveryId: null,
+    });
+  await api('admin', 'POST', '/safety-qualifications', {
+    id: randomUUID(),
+    workerId: workerOf('e3'),
+    kind: 'diisocyanate-training',
+    trainingLevel: 'general',
+    issuer: text.safety.issuer,
+    reference: 'SYNTH-DI-E3',
+    obtainedOn: addDays(today, -300),
+    validUntil: addDays(today, 1500),
+  });
+  return (
+    await api<{ products: unknown[] }>('sup1', 'GET', `/worksites/${siteIds.mechelen}/products`)
+  ).products.length;
+}
+
+/**
+ * Waste removals in Mechelen (BC52, ADR 0115): a container of rubble with its receipt, and a van
+ * load of timber whose receipt has not come. Every company named is invented.
+ */
+async function wasteRemovals(): Promise<number> {
+  const missing = {
+    description: null,
+    wasteCode: null,
+    kilograms: null,
+    transportMode: null,
+    collectorRole: null,
+    collectorName: null,
+    collectorAddress: null,
+    collectorNumber: null,
+    destinationName: null,
+    destinationAddress: null,
+    destinationNumber: null,
+    processing: null,
+    documentKind: null,
+    documentNumber: null,
+    paperPlace: null,
+    supplierInvoiceId: null,
+  };
+  const record = (line: object): Promise<unknown> =>
+    api('sup1', 'POST', `/worksites/${siteIds.mechelen}/waste-removals`, {
+      id: randomUUID(),
+      ...missing,
+      ...line,
+    });
+  await record({
+    removedOn: addDays(today, -18),
+    stream: 'rubble',
+    description: text.waste.rubble,
+    wasteCode: '170107',
+    kilograms: 6400,
+    carrier: 'collector',
+    transportMode: 'road',
+    collectorRole: 'collector',
+    collectorName: text.waste.collector,
+    collectorAddress: text.waste.address,
+    destinationName: text.waste.destination,
+    destinationAddress: text.waste.address,
+    processing: 'recycling',
+    documentKind: 'receipt',
+    documentNumber: 'SYNTH-W-0001',
+    paperPlace: text.waste.paperPlace,
+  });
+  await record({
+    removedOn: addDays(today, -5),
+    stream: 'wood',
+    description: text.waste.timber,
+    kilograms: 350,
+    carrier: 'own',
+    destinationName: text.waste.destination,
+  });
+  return (
+    await api<{ removals: { documentKind: string | null }[] }>(
+      'admin',
+      'GET',
+      `/worksites/${siteIds.mechelen}/waste-removals`,
+    )
+  ).removals.filter((removal) => removal.documentKind === null).length;
+}
+
+/**
  * Whether the ready-to-start check reads Leuven's facts, so the browser shows its coordinator gap
  * (ADR 0046 amendment of 7 December 2026), on today or tomorrow, whichever plans the site; true
  * when neither does, as on a weekend.
@@ -4842,6 +4955,9 @@ const DATE_COLUMNS = new Set([
   // Equipment inspections (BC37).
   'inspected_on',
   'next_on',
+  // Safety data sheets (BC49) and waste removals (BC52).
+  'sheet_on',
+  'removed_on',
   // The accident and first-aid log (BC37).
   'happened_on',
   'told_on',
@@ -5156,6 +5272,8 @@ async function main(): Promise<void> {
     const coordinationGapShown = await coordinationGap();
     const mechelenSafety = await safetyRecords();
     const inspected = await equipmentRegister();
+    const products = await hazardousProducts();
+    const receiptsMissing = await wasteRemovals();
     const accidents = await accidentLog();
     const maintained = await appliances();
     const energyKept = await energyEvidence();
@@ -5519,6 +5637,8 @@ async function main(): Promise<void> {
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['two appliances in service, one with an unknown leak check', maintained === 2],
       ['energy evidence of the flats, linked to a delivery', energyKept],
+      ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
+      ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],
       ['an accident to declare and one with first aid only', accidents === 2],
       ['a part-time shift announced late', partTimeLate],
       ['one day of team work and one of separate tasks confirmed', teamDays === 2],

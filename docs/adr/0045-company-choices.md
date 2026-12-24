@@ -177,3 +177,7 @@ Accepted by the agent. `company_choices` has 81 columns, D1 allows at most 100 p
 ## Amendment: sick-pay refund, part-time work and team work (24 December 2026)
 
 Three more cards. The first holds facts about the company for the sick-pay refund page, all empty at first (migration 0174, [ADR 0123](0123-sick-pay-refund-dates.md)). The second decides whether administrators follow part-time schedules, with the days of notice the work rules state (migration 0175, [ADR 0124](0124-part-time-schedules.md)). The third decides whether they confirm team work on site (migration 0176, [ADR 0125](0125-team-work-list.md)). The last two are off by default and decide whether personal data is recorded, so the server refuses a new record while they are off. A body without the fields keeps the stored values.
+
+## Amendment: safety data sheets on the phone, and waste removals (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0114](0114-hazardous-products.md) and [ADR 0115](0115-waste-removals.md). The card on what a worker's phone shows gains one line, off by default: the safety data sheets of the sites a worker is assigned to today (`worker_product_sheets`, migration 0160). One more card, off by default, decides whether the company keeps its waste removals per site in Flie (`waste_register`, migration 0161); the server lists and accepts nothing while it is off.

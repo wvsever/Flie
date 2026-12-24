@@ -33,7 +33,9 @@ import { SitePublicContractCard } from './site-public-contract';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
+import { SiteProducts } from './site-products';
 import { SiteSafetyRecords } from './site-safety-records';
+import { SiteWasteRemovals } from './site-waste-removals';
 import { SiteZoneCard } from './site-zone';
 import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
@@ -56,7 +58,9 @@ import { localToday } from '../shared/today';
     SiteQr,
     SiteRegionCard,
     SiteSafetyCard,
+    SiteProducts,
     SiteSafetyRecords,
+    SiteWasteRemovals,
     SiteCoordinationCard,
     SiteZoneCard,
     SiteSnags,
@@ -163,6 +167,12 @@ import { localToday } from '../shared/today';
             [siteActive]="site.state === 'active'"
           />
 
+          <flie-site-products
+            [siteId]="site.id"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+          />
+
           <flie-site-coordination
             [siteId]="site.id"
             [address]="site.address"
@@ -173,6 +183,15 @@ import { localToday } from '../shared/today';
           <flie-site-public-contract [siteId]="site.id" [projectId]="site.projectId" />
 
           <flie-site-regional-rules [site]="site" (shownRules)="regionalRules.set($event)" />
+
+          <flie-site-waste-removals
+            [siteId]="site.id"
+            [siteLabel]="site.label"
+            [region]="site.region"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+            (shown)="wasteRegister.set($event)"
+          />
 
           <flie-site-dossier [siteId]="site.id" />
 
@@ -294,6 +313,8 @@ export class SiteDetail implements OnInit {
 
   /** The regional rules shown, as their card reports them once the server answered. */
   protected readonly regionalRules = signal<readonly string[]>([]);
+  /** Whether the company keeps waste removals here, as their card reports (BC52). */
+  protected readonly wasteRegister = signal(false);
 
   /** The cards of this page, in order, each by its heading's id; a card not shown is skipped. */
   protected readonly jumps = computed(() => {
@@ -304,6 +325,7 @@ export class SiteDetail implements OnInit {
       { id: 'site-messages-heading', label: 'crewMessages.siteTitle' },
       { id: 'site-safety-heading', label: 'siteSafety.title' },
       { id: 'safety-records-heading', label: 'safetyRecords.title' },
+      { id: 'site-products-heading', label: 'siteProducts.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
       ...(this.regionalRules().includes('asbestos')
         ? [{ id: 'site-asbestos-heading', label: 'siteAsbestos.jump' as const }]
@@ -325,6 +347,9 @@ export class SiteDetail implements OnInit {
         : []),
       ...(this.regionalRules().includes('finds')
         ? [{ id: 'site-finds-heading', label: 'siteFinds.jump' as const }]
+        : []),
+      ...(this.wasteRegister()
+        ? [{ id: 'waste-removals-heading', label: 'waste.title' as const }]
         : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },

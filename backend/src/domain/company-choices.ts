@@ -94,6 +94,8 @@ export interface CompanyChoiceValues {
   readonly workerDeliveries: boolean;
   /** Drivers read until when their vehicle's inspection certificate is valid (ADR 0049). */
   readonly workerVehiclePapers: boolean;
+  /** Workers open the safety data sheets of their sites of today (BC49, ADR 0114). */
+  readonly workerProductSheets: boolean;
   /**
    * A work order asks for a photo of the insulation before it is covered, on a project whose energy
    * evidence names insulation (BC62, ADR 0117).
@@ -165,6 +167,11 @@ export interface CompanyChoiceValues {
   readonly privacyLog: boolean;
   /** Years a closed line of that log is kept, also while it is off; the company's own choice. */
   readonly privacyLogYears: number;
+  /**
+   * Whether the company keeps its waste removals per site in Flie (BC52, ADR 0115). Off by default;
+   * while off the server lists, adds and changes none, and what is there stays.
+   */
+  readonly wasteRegister: boolean;
   readonly regionalWalloonSoil: boolean;
   readonly regionalBrusselsSoil: boolean;
   readonly regionalFlemishSoil: boolean;
@@ -240,6 +247,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerDeliveries',
   'workerVehiclePapers',
   'workerEnergyPhoto',
+  'workerProductSheets',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
@@ -298,7 +306,8 @@ export type ChoiceCard =
   | 'energyEvidence'
   | 'sickPay'
   | 'partTime'
-  | 'teamWork';
+  | 'teamWork'
+  | 'wasteRegister';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -326,6 +335,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'sickPay',
   'partTime',
   'teamWork',
+  'wasteRegister',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -359,6 +369,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerDeliveries: false,
   workerVehiclePapers: false,
   workerEnergyPhoto: false,
+  workerProductSheets: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
@@ -378,6 +389,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   payOwnTools: false,
   privacyLog: false,
   privacyLogYears: 5,
+  wasteRegister: false,
   regionalWalloonSoil: false,
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
@@ -435,6 +447,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     sickPay: null,
     partTime: null,
     teamWork: null,
+    wasteRegister: null,
   },
   version: 0,
 };
@@ -530,7 +543,8 @@ function readAddedChoices(
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
- * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, `asbestosCheck`, the pay records, the
+ * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
+ * `asbestosCheck`, `wasteRegister`, the pay records, the
  * privacy log or its years, `maintenanceRegister`, `energyEvidence`, the equipment register, the
  * accident log or its years, the weather-list answer or a choice of BC50, BC51 or BC55, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
@@ -633,6 +647,8 @@ export function readChoiceValues(
     privacyLogYears > WITHHOLDING_YEARS_MAX
   )
     return { ok: false, field: 'privacyLogYears' };
+  const wasteRegister = body['wasteRegister'] ?? current.wasteRegister;
+  if (typeof wasteRegister !== 'boolean') return { ok: false, field: 'wasteRegister' };
   const walloonSoil = body['regionalWalloonSoil'] ?? current.regionalWalloonSoil;
   if (typeof walloonSoil !== 'boolean') return { ok: false, field: 'regionalWalloonSoil' };
   const brusselsSoil = body['regionalBrusselsSoil'] ?? current.regionalBrusselsSoil;
@@ -697,6 +713,7 @@ export function readChoiceValues(
       payOwnTools,
       privacyLog,
       privacyLogYears,
+      wasteRegister,
       regionalWalloonSoil: walloonSoil,
       regionalBrusselsSoil: brusselsSoil,
       regionalFlemishSoil: flemishSoil,
@@ -777,6 +794,7 @@ export function changedCards(
   if (differs('partTime', 'partTimeNoticeDays', 'partTimeAgreement', 'partTimeAppNotice'))
     changed.push('partTime');
   if (differs('teamWork')) changed.push('teamWork');
+  if (before.wasteRegister !== after.wasteRegister) changed.push('wasteRegister');
   return changed;
 }
 
