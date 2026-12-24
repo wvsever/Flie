@@ -239565,7 +239565,7 @@
    "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
    "claimedAt": "2026-12-24T15:37:18Z",
    "completion": null,
-   "expiresAt": "2026-12-24T19:37:18Z",
+   "expiresAt": null,
    "fence": 2040,
    "heartbeatAt": "2026-12-24T15:37:18Z",
    "history": [
@@ -239578,6 +239578,14 @@
      "requestDigest": "835e514f6a8695e94a6cccfae37ee21316932cc8114ee2e7bd93ac95cd0d9258",
      "requestId": "fr-4955a8f6-e02a-4347-a1d4-10e8c3e425a9",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "ledger",
+     "at": "2026-12-24T19:38:00Z",
+     "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+     "from": "CLAIMED",
+     "reason": "lease expired",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -239589,7 +239597,7 @@
    "packageId": "lp-4b5836ce0b75b1a661e7f655",
    "role": "IMPROVER",
    "session": "claude-w25-imp",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -255803,5 +255811,5 @@
  },
  "fence": 2184,
  "ledgerVersion": "1.0.0",
- "revision": 4019
+ "revision": 4020
 }
