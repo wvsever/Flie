@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-f34802f2-8aaf-4cf9-80d4-c544897ed7fc",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1855,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-9b74450fb93f9247b0b5cb45",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+      "startedAt": "2026-12-24T10:57:40Z",
+      "completedAt": "2026-12-24T11:08:02Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+          "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        }
+      ],
+      "assigned": [
+        "lk-7016b71a-2f4a-42a2-af92-000000000123",
+        "lk-7016b71a-2f4a-42a2-af92-000000000124",
+        "lk-7016b71a-2f4a-42a2-af92-000000000125",
+        "lk-7016b71a-2f4a-42a2-af92-000000000126",
+        "lk-7016b71a-2f4a-42a2-af92-000000000131",
+        "lk-7016b71a-2f4a-42a2-af92-000000000132",
+        "lk-7016b71a-2f4a-42a2-af92-000000000133",
+        "lk-7016b71a-2f4a-42a2-af92-000000000134",
+        "lk-7016b71a-2f4a-42a2-af92-000000000135",
+        "lk-7016b71a-2f4a-42a2-af92-000000000136"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000123",
+          "inputSha256": "9768799b2d0aed02cf6d7df5a3c81569a71a1a70cb2e43e23996e93fac3d6d17",
+          "outputSha256": "9aeab7696d81c3121d6cec5e970af3049e4eb6cea4ade3695abe6cca80064a48",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (\"VLAREBO Annex I: historical rubric 15.2. category A\") states the same rule (Annex I rubric 15.2 workshops other than 15.3 and 15.5 are category A) from the same instrument; its consolidated-version evidence and art. 21 context are fuller. Two ACTIVE records for one classification row double-count the rule.",
+              "proposedCorrection": "Merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep that record); carry over only the legalValidity metadata if useful, then mark this record MERGED with that successor.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Verified, not merged. lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (ACTIVE, not assigned to this package) states the same Annex I row and category A from Codex item version 1356683, with the art. 21 conditions and exclusions, and the row reads word for word as in version 1540305 quoted here. A MERGED record needs a MERGED_FROM back-edge on its survivor (graph LIFECYCLE_MISMATCH otherwise), and lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 may not be edited here, so the merge is left to a claim that covers lk-3ddbbc43-882d-403f-af80-dec29ca41aa3. A dated limitation now points to lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and says not to count both records.",
+              "resolutionEvidence": [
+                "e1",
+                "p-8321c7c4196dfeb5727f7fc3",
+                "p-5f83ff6dde1a5a1aef8be61f",
+                "p-73f4066aabe0c68c1915ab42"
+              ],
+              "id": "f1"
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f2] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 15 with the single version 1540305 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-8321c7c4196dfeb5727f7fc3",
+                "p-5f83ff6dde1a5a1aef8be61f",
+                "p-73f4066aabe0c68c1915ab42",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f2"
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same rule (VLAREBO Annex I historical rubric 15.2, category A, for operations begun before 1 June 2015) from the same instrument, citing the whole-annex Codex version 1356683 whose rubric 15.2 wording is identical to version 1540305 cited here.",
+              "proposedCorrection": "MERGE into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3); carry over this record's art. 21 applicability guard and legalValidity if missing there, and record the merge edge.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Verified, not merged. lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (ACTIVE, not assigned to this package) states the same Annex I row and category A from Codex item version 1356683, with the art. 21 conditions and exclusions, and the row reads word for word as in version 1540305 quoted here. A MERGED record needs a MERGED_FROM back-edge on its survivor (graph LIFECYCLE_MISMATCH otherwise), and lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 may not be edited here, so the merge is left to a claim that covers lk-3ddbbc43-882d-403f-af80-dec29ca41aa3. A dated limitation now points to lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and says not to count both records.",
+              "resolutionEvidence": [
+                "e1",
+                "p-8321c7c4196dfeb5727f7fc3",
+                "p-5f83ff6dde1a5a1aef8be61f",
+                "p-73f4066aabe0c68c1915ab42"
+              ],
+              "id": "f3"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8321c7c4196dfeb5727f7fc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73f4066aabe0c68c1915ab42",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "MERGE into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 not carried out: that survivor is not assigned and would need a MERGED_FROM back-edge; reported to the orchestrator. Currency note updated."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000124",
+          "inputSha256": "7de6379b8db9a0734b3bec002b410baf9527b56c15e141906f14aa203d2c9562",
+          "outputSha256": "368d649f7f467eccb982a0ffddaa1b9a86b36cd47768b1b6462a5a4b9b71da93",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f1] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 15 with the single version 1540305 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-8321c7c4196dfeb5727f7fc3",
+                "p-73f4066aabe0c68c1915ab42",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8321c7c4196dfeb5727f7fc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-73f4066aabe0c68c1915ab42",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "Currency note of applicationUntil updated from the archived Codex table of contents and consolidated Annex I."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+          "inputSha256": "0ef468078b5c2c95bc8bdcd2e1e72164e3bd78b6ca43d9bfae0711b21facb823",
+          "outputSha256": "7b691ed6c5a83672896b372ec68b90d62c295efb3948b7996d3c4e51780b932f",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe (\"VLAREBO Annex I: historical rubric 15.5. category A\") states the same rule (Annex I rubric 15.5 standard garages and body shops are category A) from the same instrument, with art. 21 exclusions spelled out.",
+              "proposedCorrection": "Merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep that record); carry over only the legalValidity metadata if useful, then mark this record MERGED with that successor.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Verified, not merged. lk-1241ac74-12bd-45b8-9241-925e1d39cefe (ACTIVE, not assigned to this package) states the same Annex I row and category A from Codex item version 1356683, with the art. 21 conditions and exclusions, and the row reads word for word as in version 1540305 quoted here. A MERGED record needs a MERGED_FROM back-edge on its survivor (graph LIFECYCLE_MISMATCH otherwise), and lk-1241ac74-12bd-45b8-9241-925e1d39cefe may not be edited here, so the merge is left to a claim that covers lk-1241ac74-12bd-45b8-9241-925e1d39cefe. A dated limitation now points to lk-1241ac74-12bd-45b8-9241-925e1d39cefe and says not to count both records.",
+              "resolutionEvidence": [
+                "e1",
+                "p-8321c7c4196dfeb5727f7fc3",
+                "p-73f4066aabe0c68c1915ab42"
+              ],
+              "id": "f1"
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f2] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 15 with the single version 1540305 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-8321c7c4196dfeb5727f7fc3",
+                "p-73f4066aabe0c68c1915ab42",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f2"
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same rule (VLAREBO Annex I historical rubric 15.5, category A, for operations begun before 1 June 2015) from the same instrument, citing the whole-annex Codex version 1356683 whose rubric 15.5 wording is identical to version 1540305 cited here.",
+              "proposedCorrection": "MERGE into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe); carry over this record's art. 21 applicability guard and legalValidity if missing there, and record the merge edge.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Verified, not merged. lk-1241ac74-12bd-45b8-9241-925e1d39cefe (ACTIVE, not assigned to this package) states the same Annex I row and category A from Codex item version 1356683, with the art. 21 conditions and exclusions, and the row reads word for word as in version 1540305 quoted here. A MERGED record needs a MERGED_FROM back-edge on its survivor (graph LIFECYCLE_MISMATCH otherwise), and lk-1241ac74-12bd-45b8-9241-925e1d39cefe may not be edited here, so the merge is left to a claim that covers lk-1241ac74-12bd-45b8-9241-925e1d39cefe. A dated limitation now points to lk-1241ac74-12bd-45b8-9241-925e1d39cefe and says not to count both records.",
+              "resolutionEvidence": [
+                "e1",
+                "p-8321c7c4196dfeb5727f7fc3",
+                "p-73f4066aabe0c68c1915ab42"
+              ],
+              "id": "f3"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8321c7c4196dfeb5727f7fc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-73f4066aabe0c68c1915ab42",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "MERGE into lk-1241ac74-12bd-45b8-9241-925e1d39cefe not carried out: that survivor is not assigned and would need a MERGED_FROM back-edge; reported to the orchestrator. Currency note updated."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000126",
+          "inputSha256": "0f5940ef669be6fe34abacbdb33f146bccf877db6abd178999c00cfe63502841",
+          "outputSha256": "1bedaf208eef184b4d2ed408d9321e725f1763744807b261f3185fc14068d08e",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f1] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 15 with the single version 1540305 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-8321c7c4196dfeb5727f7fc3",
+                "p-73f4066aabe0c68c1915ab42",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8321c7c4196dfeb5727f7fc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-73f4066aabe0c68c1915ab42",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "Currency note of applicationUntil updated from the archived Codex table of contents and consolidated Annex I."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000131",
+          "inputSha256": "4e112f3f3e9cfdd4476f3dfbf851cf8bb96868d88a267d6c3bb60daca6ee589e",
+          "outputSha256": "3dcb911e0235589bea58d4e4e9acb3ca4918642cd7315fc01e50eceec7eb3459",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f1] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 19 with the single version 1540308 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-c8512dfdf7493305c2d91025",
+                "p-84cef939c83387c85a360f5c",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c8512dfdf7493305c2d91025",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-84cef939c83387c85a360f5c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "Currency note of applicationUntil updated from the archived Codex table of contents and consolidated Annex I."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000132",
+          "inputSha256": "da30d6b62e7464fa0a1bf0a772385b5e638425e671b084aba0ff326bef11d145",
+          "outputSha256": "9efab29cbcb68a9e9f493eb7fb3e6a7831657790e8d3a62885a6ecb70b95e1fe",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f1] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 19 with the single version 1540308 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-c8512dfdf7493305c2d91025",
+                "p-7adf212f30f4a68d9e49bf6c",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c8512dfdf7493305c2d91025",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7adf212f30f4a68d9e49bf6c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "Currency note of applicationUntil updated from the archived Codex table of contents and consolidated Annex I."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000133",
+          "inputSha256": "e524c20aefa92759b4a9809d0c905c389df13362b126443b3540e741a7e64815",
+          "outputSha256": "17f92054ea327d81fef65373680a6cef3ba8563ba82b7d11ad0e40391a4a9b14",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f1] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 19 with the single version 1540308 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-c8512dfdf7493305c2d91025",
+                "p-a5dfdf7562ff4c08163c0df3",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c8512dfdf7493305c2d91025",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a5dfdf7562ff4c08163c0df3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "Currency note of applicationUntil updated from the archived Codex table of contents and consolidated Annex I."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000134",
+          "inputSha256": "d6f008a11c85b37524f3b1dbc7a5e5c5e6b6236cabc67248f1042904d2db15cf",
+          "outputSha256": "461345554d39c5aa3eb274090a6215721e816c22703aa191e57a4939f0badedf",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f1] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 19 with the single version 1540308 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-c8512dfdf7493305c2d91025",
+                "p-a5dfdf7562ff4c08163c0df3",
+                "p-42c76697d5a57ad55e198e42",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f1"
+            },
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f2] Subentry 4\u00b0 (B, more than 75 m3/day) concerns \"de conservering van hout en houtproducten met behulp van chemische stoffen\" and is not limited to \"industri\u00eble installaties\" like 3\u00b0; the actor text \"Industrial chemical wood preservation installations\" narrows 4\u00b0.",
+              "proposedCorrection": "Actor: \"Industrial installations preserving wood with chemicals (3\u00b0) and any chemical wood preservation (4\u00b0) at the listed capacities.\"",
+              "rootCause": "MISREAD_TEXT",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Subentry 4\u00b0 reads 'de conservering van hout en houtproducten met behulp van chemische stoffen' without the word 'Industri\u00eble' of 3\u00b0. The actor and title now name the 19.4 installations for the chemical treatment of wood, with industrial installations (3\u00b0) and any chemical wood preservation (4\u00b0) at the listed capacities.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "p-37ad69e8b5ac60c04ea82547"
+              ],
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c8512dfdf7493305c2d91025",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37ad69e8b5ac60c04ea82547",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a5dfdf7562ff4c08163c0df3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-42c76697d5a57ad55e198e42",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "Actor and title widened to subentry 4\u00b0 as the text reads; currency note updated."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000135",
+          "inputSha256": "7b39ac7f1baa028001b88ee5d1f68a49c4bb5256b65ecd111ff6cf8b85da5a5b",
+          "outputSha256": "3ee1945db601beaba7d9e1ba907de07c52943717a89804011f747f235bf6053a",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f1] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 23 with the single version 1540319 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-df6411187ab56f696a4bb066",
+                "p-08a80533ee5bb5e521e79488",
+                "p-c5008ff297c37984ee8c9a87",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-df6411187ab56f696a4bb066",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-08a80533ee5bb5e521e79488",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c5008ff297c37984ee8c9a87",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "Currency note of applicationUntil updated from the archived Codex table of contents and consolidated Annex I."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000136",
+          "inputSha256": "5bd9cd7150efc1159fe0dd65b55bece91e937430b1950a8c1949c2503eaaa391",
+          "outputSha256": "bde3cb9f4551ccb468f3bf7b7e25315a272d1dde536ab363dfe5ec43cf7b0ce0",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "[Opus claude-w25-rev-a f1] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+              "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I rubric 23 with the single version 1540319 (04/10/2014 - ...), no end date and no later or future version; the archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends other VLAREBO articles, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+              "resolutionEvidence": [
+                "p-df6411187ab56f696a4bb066",
+                "p-c5008ff297c37984ee8c9a87",
+                "p-d3dd41999c4ea68c3bfe54d5"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-df6411187ab56f696a4bb066",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5008ff297c37984ee8c9a87",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "chapter 5 amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "Currency note of applicationUntil updated from the archived Codex table of contents and consolidated Annex I."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 114,
+          "detail": "exit 0; 9482 propositions, worktree at main 24b6e76e8961 with the ten corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 9.8,
+          "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-0029daf5-1104-4403-a720-f523be7e72c0 and validate.history fr-b13db8df-3b5a-4921-8a19-92f8a72b3734",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 10 records at main 24b6e76e8961, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-9b74450fb93f9247b0b5cb45, fence 1855 (scope improvement:lp-a82fac0b4acc4985a3493335), routed by improvement.plan fr-cdbb4b83-1c5e-467b-9265-2252af2275a5. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b. All CURRENCY and ACTOR findings resolved. The MAJOR GRAPH (MERGE) findings on lk-7016b71a-2f4a-42a2-af92-000000000123 (duplicate of lk-3ddbbc43-882d-403f-af80-dec29ca41aa3) and lk-7016b71a-2f4a-42a2-af92-000000000125 (duplicate of lk-1241ac74-12bd-45b8-9241-925e1d39cefe) stay OPEN: the survivors are unassigned ACTIVE records and a merge needs a MERGED_FROM back-edge on them. Same-defect twins seen, not edited: lk-7016b71a-2f4a-42a2-af92-000000000151 / lk-22b74778-e2a3-425f-87ce-714a2eecdfad (rubric 4.5) and lk-7016b71a-2f4a-42a2-af92-000000000155 / lk-889cc951-4068-4c77-9e38-0c8090998d9d (rubric 20.3.8), titles only compared. No split; no record has a typed edge to lk-7016b71a-2f4a-42a2-af92-000000000123 or -125."
+    },
+    "propositions": {
+      "lk-7016b71a-2f4a-42a2-af92-000000000123": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000123",
+        "kind": "reference",
+        "title": "VLAREBO Annex I (pre-June 2015) 15.2 motor vehicle workshop",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-8321c7c4196dfeb5727f7fc3",
+            "versionId": "1540305",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "15.2. Werkplaatsen voor het nazicht, het herstellen en het onderhouden van motorvoertuigen (met inbegrip van carrosseriewerkzaamheden), andere dan deze bedoeld in rubriek 15.3 en 15.5 A"
+          }
+        ],
+        "actor": {
+          "text": "Motor vehicle maintenance, repair and inspection workshops including bodywork, other than rubrics 15.3 and 15.5.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Category A.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+          "LR5 improvement 2026-12-24: two blind Opus reviews (claude-w25-rev-a f1, claude-w25-rev-b f1) found that ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same Annex I rubric 15.2 category A row from Codex item version 1356683, with the art. 21 conditions and exclusions. That row reads word for word as quoted here. A merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 needs a MERGED_FROM back-edge on that record, which this improvement could not add; until the merge, use lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 for the rule and do not count both records."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 15 (04/10/2014 - ..., version 1540305) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000124": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000124",
+        "kind": "threshold",
+        "title": "VLAREBO Annex I (pre-June 2015) 15.3 vehicle inspection pits and lifts",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-8321c7c4196dfeb5727f7fc3",
+            "versionId": "1540305",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "15.3. Werkplaatsen voor het nazicht, het herstellen en het onderhouden van motorvoertuigen (met inbegrip van carrosseriewerkzaamheden), andere dan deze bedoeld in rubriek 15.5, met gebruik van meer dan:\n1\u00b0 10 schouwputten of hefbruggen, wanneer de inrichting volledig is gelegen in een industriegebied A\n2\u00b0 4 schouwputten of hefbruggen, wanneer de inrichting volledig of gedeeltelijk is gelegen in een gebied ander dan het sub 1\u00b0 vermelde industriegebied A"
+          }
+        ],
+        "actor": {
+          "text": "Motor vehicle workshops other than rubric 15.5.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Category A above the relevant count of inspection pits or lifts.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "More than 10 if entirely industrial; more than 4 if wholly or partly outside industrial area.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 15 (04/10/2014 - ..., version 1540305) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000125": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+        "kind": "reference",
+        "title": "VLAREBO Annex I (pre-June 2015) 15.5 standard garages and body shops",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-8321c7c4196dfeb5727f7fc3",
+            "versionId": "1540305",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "15.5. STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN A"
+          }
+        ],
+        "actor": {
+          "text": "Standard garages and vehicle body shops.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Category A.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+          "LR5 improvement 2026-12-24: two blind Opus reviews (claude-w25-rev-a f1, claude-w25-rev-b f1) found that ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same Annex I rubric 15.5 category A row from Codex item version 1356683, with the art. 21 conditions and exclusions. That row reads word for word as quoted here. A merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe needs a MERGED_FROM back-edge on that record, which this improvement could not add; until the merge, use lk-1241ac74-12bd-45b8-9241-925e1d39cefe for the rule and do not count both records."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 15 (04/10/2014 - ..., version 1540305) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000126": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000126",
+        "kind": "threshold",
+        "title": "VLAREBO Annex I (pre-June 2015) 15.6 storage of accident-damaged vehicles",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-8321c7c4196dfeb5727f7fc3",
+            "versionId": "1540305",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "15.6. Het al dan niet overdekt stallen van geaccidenteerde voertuigen van:\n1\u00b0 maximaal 25 geaccidenteerde voertuigen A\n2\u00b0 meer dan 25 geaccidenteerde voertuigen B"
+          }
+        ],
+        "actor": {
+          "text": "Covered or uncovered storage of accident-damaged vehicles.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Listed number determines category A or B.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Up to 25 vehicles A; more than 25 B.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 15 (04/10/2014 - ..., version 1540305) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000131": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000131",
+        "kind": "threshold",
+        "title": "VLAREBO Annex I (pre-June 2015) 19.1 wood panel factories",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-c8512dfdf7493305c2d91025",
+            "versionId": "1540308",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "19.1. Fineer-, triplex-, houtvezel- en spaanderplaatfabrieken, van hout e.d., andere dan deze bedoeld in rubriek 19.2, met een ge\u00efnstalleerde totale drijfkracht van:\n2\u00b0 a) meer dan 200 kW tot en met 1.000 kW, wanneer de inrichting volledig is gelegen in een industriegebied O\nb) meer dan 100 kW tot en met 500 kW, wanneer de inrichting volledig of gedeeltelijk is gelegen in een gebied ander dan industriegebied O\n3\u00b0 a) meer dan 1.000 kW, wanneer de inrichting volledig is gelegen in een industriegebied O\nb) meer dan 500 kW, wanneer de inrichting volledig of gedeeltelijk is gelegen in een gebied ander dan industriegebied O"
+          }
+        ],
+        "actor": {
+          "text": "Veneer, plywood, fibreboard and particle board production other than rubric 19.2.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Category O for listed installed power bands.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Entirely industrial >200 kW; elsewhere wholly or partly >100 kW.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 19 (04/10/2014 - ..., version 1540308) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000132": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000132",
+        "kind": "threshold",
+        "title": "VLAREBO Annex I (pre-June 2015) 19.2 wet-process wood panel manufacture",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-c8512dfdf7493305c2d91025",
+            "versionId": "1540308",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "19.2. Vervaardiging van houtvezelplaten en andere platen hoofdzakelijk samengesteld van hout e.d. gefabriceerd volgens een nat proc\u00e9d\u00e9 met een ge\u00efnstalleerde totale drijfkracht van:\n2\u00b0 a) meer dan 200 kW tot en met 1.000 kW, wanneer de inrichting volledig is gelegen in een industriegebied O\nb) meer dan 100 kW tot en met 500 kW, wanneer de inrichting volledig of gedeeltelijk is gelegen in een gebied ander dan industriegebied O\n3\u00b0 a) meer dan 1.000 kW, wanneer de inrichting volledig is gelegen in een industriegebied O\nb) meer dan 500 kW, wanneer de inrichting volledig of gedeeltelijk is gelegen in een gebied ander dan industriegebied O"
+          }
+        ],
+        "actor": {
+          "text": "Manufacture of mainly wood fibreboards or panels by wet process.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Category O for listed installed power bands.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Entirely industrial >200 kW; elsewhere wholly or partly >100 kW.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 19 (04/10/2014 - ..., version 1540308) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000133": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000133",
+        "kind": "threshold",
+        "title": "VLAREBO Annex I (pre-June 2015) 19.4 wood preservation low VOC and other installations",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-c8512dfdf7493305c2d91025",
+            "versionId": "1540308",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "19.4. Inrichtingen voor het chemisch behandelen van hout en soortgelijke producten, andere dan deze bedoeld in rubriek 19.8:\n1\u00b0 installaties voor houtverduurzaming met een jaarlijks oplosmiddelenverbruik van maximum 25 ton met:\nproducten met minder dan 150 g VOS/l op emulsie- of dispersiebasis door instrijken/indompeling of drenking in een bad toegepast in een houtverduurzamingsstation waaraan de technische goedkeuring ATG van de Belgische Unie voor de technische goedkeuring in de bouw (BUtgb) is toegekend O\n2\u00b0 andere installaties voor houtverduurzaming A"
+          }
+        ],
+        "actor": {
+          "text": "Chemical treatment of wood and similar products excluding rubric 19.8.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The specified low-VOC certified process falls in O; other wood-preservation installations fall in A under the cited subentries. Separately test industrial capacity rows in rubric 19.4.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "For category O: annual solvent consumption at most 25 t; products below 150 g VOC/L on an emulsion or dispersion basis; application by brushing, dipping or soaking in a bath at a wood-preservation station with the specified BUtgb ATG approval.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Rubric 19.8 is excluded from the parent entry.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Specified process: annual solvent use maximum 25 t; products below 150 g VOC/L; other conditions including ATG certification apply.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 19 (04/10/2014 - ..., version 1540308) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000134": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000134",
+        "kind": "threshold",
+        "title": "VLAREBO Annex I (pre-June 2015) 19.4 chemical wood preservation capacities (3\u00b0 and 4\u00b0)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-c8512dfdf7493305c2d91025",
+            "versionId": "1540308",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "19.4. Inrichtingen voor het chemisch behandelen van hout en soortgelijke producten, andere dan deze bedoeld in rubriek 19.8:\n1\u00b0 installaties voor houtverduurzaming met een jaarlijks oplosmiddelenverbruik van maximum 25 ton met:\nproducten met minder dan 150 g VOS/l op emulsie- of dispersiebasis door instrijken/indompeling of drenking in een bad toegepast in een houtverduurzamingsstation waaraan de technische goedkeuring ATG van de Belgische Unie voor de technische goedkeuring in de bouw (BUtgb) is toegekend O\n2\u00b0 andere installaties voor houtverduurzaming A"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-37ad69e8b5ac60c04ea82547",
+            "versionId": "1540308",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "3\u00b0 Industri\u00eble installaties voor de conservering van hout en houtproducten met chemicali\u00ebn met een productiecapaciteit van 50 m3 per dag of meer. A\n4\u00b0 de conservering van hout en houtproducten met behulp van chemische stoffen met een productiecapaciteit van meer dan 75 m\u00b3 per dag, met uitzondering van de behandeling die uitsluitend gericht is op het voorkomen van sapvlekken B"
+          }
+        ],
+        "actor": {
+          "text": "Installations for the chemical treatment of wood (rubric 19.4): industrial installations preserving wood and wood products with chemicals (3\u00b0) and the preservation of wood and wood products with chemical substances (4\u00b0), at the listed capacities.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "The listed higher capacity entry is B and the other specified industrial entry is A; potential overlap requires resolving scope and exceptions.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The parent entry excludes rubric 19.8. The 50 m\u00b3/day threshold is inclusive, whereas the 75 m\u00b3/day threshold is strictly exceeded.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Treatment exclusively aimed at preventing sapstain is excluded from the B subentry, not automatically from the A subentry.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "50 m\u00b3/day or more A; more than 75 m\u00b3/day B except treatment solely to prevent sapstain.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Above 75 m\u00b3/day the A and B subentries may overlap; do not infer that the B exception eliminates any applicable A classification.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+          "LR5 improvement 2026-12-24: the actor no longer limits subentry 4\u00b0 to industrial installations; 4\u00b0 reads \"de conservering van hout en houtproducten met behulp van chemische stoffen\" without the word \"industri\u00eble\" used in 3\u00b0 (claude-w25-rev-a f2)."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 19 (04/10/2014 - ..., version 1540308) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000135": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000135",
+        "kind": "threshold",
+        "title": "VLAREBO Annex I (pre-June 2015) 23.1 plastics and artificial fibres production",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-df6411187ab56f696a4bb066",
+            "versionId": "1540319",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "23.1. Inrichtingen voor het vervaardigen van kunststoffen en van kunstmatige vezels:\n1\u00b0 Inrichtingen voor het vervaardigen van kunststoffen en van kunstmatige vezels met een ge\u00efnstalleerde totale drijfkracht van:\nb) meer dan 10 kW tot en met 200 kW A\nc) meer dan 200 kW B\n2\u00b0 Installaties voor het vervaardigen van kunstmatige minerale vezels met een productiecapaciteit van 100.000 ton per jaar of meer. B"
+          }
+        ],
+        "actor": {
+          "text": "Production of plastics and artificial fibres, including specified mineral fibre facilities.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Categories A and B according to installed power and mineral fibre production capacity.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Above 10 through 200 kW A; above 200 kW B; artificial mineral fibres capacity at least 100,000 t/year B.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 23 (04/10/2014 - ..., version 1540319) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000136": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000136",
+        "kind": "threshold",
+        "title": "VLAREBO Annex I (pre-June 2015) 23.2 plastics processing",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-df6411187ab56f696a4bb066",
+            "versionId": "1540319",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "23.2. Inrichtingen voor het behandelen van kunststoffen en het vervaardigen van voorwerpen uit kunststoffen, met uitzondering van deze bedoeld onder rubriek 41, met een ge\u00efnstalleerde totale drijfkracht van:\n2\u00b0 a) meer dan 200 kW tot en met 1.000 kW, wanneer de inrichting volledig is gelegen in een industriegebied O\nb) meer dan 100 kW tot en met 500 kW, wanneer de inrichting volledig of gedeeltelijk is gelegen in een gebied ander dan industriegebied O\n3\u00b0 a) meer dan 1.000 kW, wanneer de inrichting volledig is gelegen in een industriegebied O\nb) meer dan 500 kW, wanneer de inrichting volledig of gedeeltelijk is gelegen in een gebied ander dan industriegebied O"
+          }
+        ],
+        "actor": {
+          "text": "Plastics processing and manufacture of plastic products excluding rubric 41.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Category O for the listed installed-power thresholds.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Entirely industrial >200 kW; wholly or partly outside >100 kW.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+          "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+          "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+          "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-10-04",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Unnumbered Codex item, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex table of contents lists a single version of Annex I rubric 23 (04/10/2014 - ..., version 1540319) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the whole Annex I table, gives the quoted row word for word. The archived decree of 16 October 2026 (chapter 5, arts. 22 to 29) amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    }
+  },
+  "baseCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+  "createdAt": "2026-12-24T11:08:16Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
