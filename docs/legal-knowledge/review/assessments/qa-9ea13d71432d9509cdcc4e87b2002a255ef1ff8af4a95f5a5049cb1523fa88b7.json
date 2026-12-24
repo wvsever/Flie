@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-07a7556d-223a-4b79-9d17-0d9b8cb39286",
+  "propositionDigest": "495d99ecd14ac5cc29e9ba834c340bbad7d49769856d8ec6581d83d0c240d3da",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365a",
+  "lifecycleStage": "REASSESSMENT",
+  "resultReference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json",
+  "resultSha256": "30924186772ef740a92c554e2e963096e8b1674b976d75206622ac82f86b3397",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "§6 says exactly this: the data of §§2 to 5/1 go into the database of article 12.5.1, and only the personal data of §5/1 are kept for ten years, as a derogation. The decree does not say when the ten years start, and the record leaves that open.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-65df673ccc6e6f9118963d39"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The general retention rule and the list in §5/1 are read, but the record does not state them.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": [
+        "p-65df673ccc6e6f9118963d39",
+        "p-001705590680ba886ce2c417",
+        "p-3684105e16f48011aa3ed40a",
+        "p-119771e54b8b65bab1cd841a",
+        "p-5f55b0278c70c54f2d7909d7",
+        "p-e7475cc176ed6a07fe00ca6e",
+        "p-7cf65eddd6ef23384d538859",
+        "p-915fff20ce85f1ea509c6954",
+        "p-7aa588bc5ffbf8b49bffbcea"
+      ],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The two rules are quoted; the actor and the derogation wording are not.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-65df673ccc6e6f9118963d39"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The archived consolidated text shows a version from 21 March 2026 without an end date or a later version. This is publisher metadata, the amending act was not read and the record has no verified validity dates.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["p-65df673ccc6e6f9118963d39"],
+      "missingSources": ["The act that set the version of 21 March 2026 (not found in the archive)"]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The rule binds VEKA for data on owners, emphyteutic lessees and holders of a building right under the rooftop PV duty.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-65df673ccc6e6f9118963d39"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "VEKA as controller of the energy database",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "The data are personal data listed in article 7.7.3 §5/1",
+          "They were processed to monitor or enforce the rooftop PV duty",
+          "Assessed on 24 December 2026"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "The storage in the database is the setting of the one retention rule.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": ["e1", "p-65df673ccc6e6f9118963d39"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record found with this rule. Related records on the same articles cover other paragraphs or duties.",
+      "reviewedScope": "Records that the Factory context lists for the same articles, and their operative claims",
+      "evidenceRefs": ["e1", "p-65df673ccc6e6f9118963d39"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The start of the ten years is not fixed in the text and the general rule is not stated.",
+      "reviewedScope": "The cited article of the Flemish Energy Decree (archived Codex copy), the articles it refers to or that refer to it, and the related articles of the Energy Decision",
+      "evidenceRefs": [
+        "e1",
+        "p-65df673ccc6e6f9118963d39",
+        "p-001705590680ba886ce2c417",
+        "p-3684105e16f48011aa3ed40a",
+        "p-119771e54b8b65bab1cd841a",
+        "p-5f55b0278c70c54f2d7909d7",
+        "p-e7475cc176ed6a07fe00ca6e",
+        "p-7cf65eddd6ef23384d538859",
+        "p-915fff20ce85f1ea509c6954",
+        "p-7aa588bc5ffbf8b49bffbcea"
+      ],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "It concerns how long an authority keeps data. It gives a construction company no duty.",
+      "reviewedScope": "Belgian construction company working in the Flemish Region",
+      "evidenceRefs": ["e1", "p-65df673ccc6e6f9118963d39"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_EXCEPTION"
+    }
+  ]
+}
