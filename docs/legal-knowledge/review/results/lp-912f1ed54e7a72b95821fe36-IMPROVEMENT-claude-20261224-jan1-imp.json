@@ -1,0 +1,930 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-912f1ed54e7a72b95821fe36",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "startedAt": "2026-12-24T07:54:38Z",
+  "completedAt": "2026-12-24T08:06:42Z",
+  "assigned": [
+    "lk-11769f61-fe07-4775-bbb1-9f240afa38a9",
+    "lk-46bd2fb9-cc2f-499e-8288-ba324f5a0594",
+    "lk-6cbe5857-93d6-42ca-bf0d-65b8c3243587",
+    "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e",
+    "lk-b654bd6b-3a55-4f3d-b5df-b4513742f7fd",
+    "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+    "lk-c00bdeb2-ea83-4b1d-90bb-2209bd34d4ae",
+    "lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9",
+    "lk-c8c22825-c590-4228-a000-13bbc3d4e5f6",
+    "lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11769f61-fe07-4775-bbb1-9f240afa38a9",
+      "inputSha256": "8693f582c9978491c702306cb223a30e5e7282d5dc5d20589fc122488ba40248",
+      "outputSha256": "bd3628d4000b4ee8c37724b5542ab41ce2f9d883b1bbc922ffecf1bcba6d7a4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All quotes came from the version that ends on 31 December 2026, although § 3 continues.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "2027 passages added for the main rules, §§ 5 and 6; full comparison of § 3 shows the same text.",
+          "resolutionEvidence": [
+            "p-7c2021450c2127cb06af7d50",
+            "p-7e977e0d0df80eaa28381df0",
+            "p-edad1bc0abe1444ce5601f50",
+            "p-fa7ad6633199bd06ae42b8c3",
+            "p-79d80464e114215e0b3a2445",
+            "p-dbd6f3990481919f45e4e41a",
+            "p-173c14482993b6a451eb5ed6",
+            "p-216624c407b1becb7932774f",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-88287c8ca7f8844a161b441e",
+            "p-c1bd7ff91e1e6804818b7f0f",
+            "p-548792c22869b91fb5037903",
+            "p-7369de9097f82bead196f68d",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The definition of \"building\" for § 3 (no building-bound heat-emission device) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from art. 1.1.1, § 2, 44°, b), both versions.",
+          "resolutionEvidence": [
+            "p-7c2021450c2127cb06af7d50",
+            "p-7e977e0d0df80eaa28381df0",
+            "p-edad1bc0abe1444ce5601f50",
+            "p-fa7ad6633199bd06ae42b8c3",
+            "p-79d80464e114215e0b3a2445",
+            "p-dbd6f3990481919f45e4e41a",
+            "p-173c14482993b6a451eb5ed6",
+            "p-216624c407b1becb7932774f",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-88287c8ca7f8844a161b441e",
+            "p-c1bd7ff91e1e6804818b7f0f",
+            "p-548792c22869b91fb5037903",
+            "p-7369de9097f82bead196f68d",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Buildings on closed and private distribution networks also qualify.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from art. 6.4.1/6, § 4, both versions.",
+          "resolutionEvidence": [
+            "p-7c2021450c2127cb06af7d50",
+            "p-7e977e0d0df80eaa28381df0",
+            "p-edad1bc0abe1444ce5601f50",
+            "p-fa7ad6633199bd06ae42b8c3",
+            "p-79d80464e114215e0b3a2445",
+            "p-dbd6f3990481919f45e4e41a",
+            "p-173c14482993b6a451eb5ed6",
+            "p-216624c407b1becb7932774f",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-88287c8ca7f8844a161b441e",
+            "p-c1bd7ff91e1e6804818b7f0f",
+            "p-548792c22869b91fb5037903",
+            "p-7369de9097f82bead196f68d",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c2021450c2127cb06af7d50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e977e0d0df80eaa28381df0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edad1bc0abe1444ce5601f50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7ad6633199bd06ae42b8c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79d80464e114215e0b3a2445",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd6f3990481919f45e4e41a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-173c14482993b6a451eb5ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216624c407b1becb7932774f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-46bd2fb9-cc2f-499e-8288-ba324f5a0594",
+      "inputSha256": "7ae77c4cc4a9e293a890ae24fc1eaf7acaccbc1d0d4bf420083df19bc9a82743",
+      "outputSha256": "5068080f2d3bed133b191ea0d70cf25c8f8a23b7f07bb3fc72870f1b6e565f14",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/lifecycle",
+          "explanation": "From 1 January 2027 the trigger, the power limits and the calculation differ, and no record stated that wording.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split: lk-5f556457-747f-4095-b871-2f47c6a22c5c (until 31 December 2026) and lk-67681ac8-7140-410f-83d1-85c52ec9e465 (from 1 January 2027). No existing record cites the 2027 passage as evidence.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633",
+            "p-45ebfb52dac74f3e4ba5991a",
+            "p-fb6c9cafc75113798a9697da"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The remark on the 2027 text left out one case for the estimate: the certificate holder supplies the metering data directly.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "All three cases are stated in the 2027 successor.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633",
+            "p-45ebfb52dac74f3e4ba5991a",
+            "p-fb6c9cafc75113798a9697da"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6c9cafc75113798a9697da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+        "lk-67681ac8-7140-410f-83d1-85c52ec9e465"
+      ]
+    },
+    {
+      "propositionId": "lk-6cbe5857-93d6-42ca-bf0d-65b8c3243587",
+      "inputSha256": "2cdcb5742368f97e4ab854272cb9abc155fcb23026fddd251fd1244317e21e1e",
+      "outputSha256": "fa2c553ea4b5dd059a17bf4c9943853b6456fd21d529cbf072ce99d4d1364333",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "No legal validity: the repeal of § 2 on 1 January 2027 was only a remark in the timing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil and repeal set to 2027-01-01 (exclusive) from arts. 17, 2° and 69 of the decree of 29 May 2026; art. 66 recorded as transitional rule for applications made before that date.",
+          "resolutionEvidence": [
+            "p-1a0a3b769c70f93de90eae32",
+            "p-edad1bc0abe1444ce5601f50",
+            "p-51a7f25739acf1e86d9de853",
+            "p-7369de9097f82bead196f68d",
+            "p-1ba85ef08a11d2f6708239f4",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The pointer to the 2022 wording named lk-6b97a075, which has been split.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Points to lk-a634ac50, the record for the 2022 wording of § 2.",
+          "resolutionEvidence": [
+            "p-1a0a3b769c70f93de90eae32",
+            "p-edad1bc0abe1444ce5601f50",
+            "p-51a7f25739acf1e86d9de853",
+            "p-7369de9097f82bead196f68d",
+            "p-1ba85ef08a11d2f6708239f4",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a0a3b769c70f93de90eae32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edad1bc0abe1444ce5601f50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a7f25739acf1e86d9de853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e",
+      "inputSha256": "6f2eaa79759f631be086527bac0867b11b08468e6b63770e84080adecb0d4762",
+      "outputSha256": "16d7a8fd9c86c62d6a62b55faa6485fd8661972955740e7002e89bce0f955e04",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "No legal validity: the repeal of § 2 on 1 January 2027 was only a remark in the timing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil and repeal set to 2027-01-01 (exclusive) from arts. 17, 2° and 69 of the decree of 29 May 2026; art. 66 recorded as transitional rule for applications made before that date.",
+          "resolutionEvidence": [
+            "p-1a0a3b769c70f93de90eae32",
+            "p-edad1bc0abe1444ce5601f50",
+            "p-fa7ad6633199bd06ae42b8c3",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-13a618f326bae84e2b8c23e0",
+            "p-51a7f25739acf1e86d9de853",
+            "p-7369de9097f82bead196f68d",
+            "p-1ba85ef08a11d2f6708239f4",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The pointer to the 2022 wording named lk-6b97a075, which has been split.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Points to lk-a634ac50, the record for the 2022 wording of § 2.",
+          "resolutionEvidence": [
+            "p-1a0a3b769c70f93de90eae32",
+            "p-edad1bc0abe1444ce5601f50",
+            "p-fa7ad6633199bd06ae42b8c3",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-13a618f326bae84e2b8c23e0",
+            "p-51a7f25739acf1e86d9de853",
+            "p-7369de9097f82bead196f68d",
+            "p-1ba85ef08a11d2f6708239f4",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a0a3b769c70f93de90eae32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edad1bc0abe1444ce5601f50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7ad6633199bd06ae42b8c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a7f25739acf1e86d9de853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b654bd6b-3a55-4f3d-b5df-b4513742f7fd",
+      "inputSha256": "f1ef7aa3d9d1db0cf82dce122e64d2d1af328f04d72e4c92faca01c69243ef2f",
+      "outputSha256": "0546d52e3e7f0d3d8abcce828b8f91d3ee5f281a98deb739361daf871b78f1d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "No legal validity: the repeal of § 2 on 1 January 2027 was only a remark in the timing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil and repeal set to 2027-01-01 (exclusive) from arts. 17, 2° and 69 of the decree of 29 May 2026; art. 66 recorded as transitional rule for applications made before that date.",
+          "resolutionEvidence": [
+            "p-1a0a3b769c70f93de90eae32",
+            "p-51a7f25739acf1e86d9de853",
+            "p-7369de9097f82bead196f68d",
+            "p-1ba85ef08a11d2f6708239f4",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The pointer to the 2022 wording named lk-6b97a075, which has been split.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Points to lk-a634ac50, the record for the 2022 wording of § 2.",
+          "resolutionEvidence": [
+            "p-1a0a3b769c70f93de90eae32",
+            "p-51a7f25739acf1e86d9de853",
+            "p-7369de9097f82bead196f68d",
+            "p-1ba85ef08a11d2f6708239f4",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a0a3b769c70f93de90eae32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a7f25739acf1e86d9de853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+      "inputSha256": "9edc126f1e67ed69ec064e6350bb9fedf654e670ecf822ce8482dd2471c55150",
+      "outputSha256": "787e3f3cfaeb7e8acf64a75eb26947cb3ef7539d0ce58791b6127977819684ca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record covered only the wording until 31 December 2026, although the duty continues.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both wordings are stated with dates. Actor, duty and deadline are the same; only the length of the price period and the power limits change, so no new record was made.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c00bdeb2-ea83-4b1d-90bb-2209bd34d4ae",
+      "inputSha256": "741aa76f35343b4d1dee5141f87d12e2582fe974aec53ae4e09bf233e46f3c6b",
+      "outputSha256": "f93af39cf6e65118cdd79db9e8b8decc14a0ff02f3539de1949b6495dc94493f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The wording ended on 5 December 2026 but the record read as current.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-06 (exclusive) from art. 22 of the decree of 16 October 2026; lifecycle HISTORICAL. The duty itself goes on in the existing record lk-7f3e39cc.",
+          "resolutionEvidence": [
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1612002cee4a8046ecec32ac",
+            "p-1c39761fa44d1b10bf4d56bf",
+            "p-1fa46494327cc1183e91413e",
+            "p-b2fec9a6ae9ef50980dfefdd",
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The schedule was only described as dependent on commencement and previous investigation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The four cases with their dates and periods are stated, with 1 June 2008 as entry into force of VLAREBO (art. 236).",
+          "resolutionEvidence": [
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1612002cee4a8046ecec32ac",
+            "p-1c39761fa44d1b10bf4d56bf",
+            "p-1fa46494327cc1183e91413e",
+            "p-b2fec9a6ae9ef50980dfefdd",
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The installations that art. 21 excludes were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from art. 21, second paragraph (version from 12 February 2024).",
+          "resolutionEvidence": [
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1612002cee4a8046ecec32ac",
+            "p-1c39761fa44d1b10bf4d56bf",
+            "p-1fa46494327cc1183e91413e",
+            "p-b2fec9a6ae9ef50980dfefdd",
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A limitation named the reviewing model.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed.",
+          "resolutionEvidence": [
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1612002cee4a8046ecec32ac",
+            "p-1c39761fa44d1b10bf4d56bf",
+            "p-1fa46494327cc1183e91413e",
+            "p-b2fec9a6ae9ef50980dfefdd",
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1612002cee4a8046ecec32ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9",
+      "inputSha256": "8bf6931eac3f5ff4f2ba0d92c8aa3810491d8b1d78dbedc6e479aaf82c6ce248",
+      "outputSha256": "651284c18b0abb78e3ab7364089327321370c43e274a038a58727cafd2c6e231",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All quotes came from the version that ends on 31 December 2026, although § 4 continues.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "2027 passages added; § 4 has the same text.",
+          "resolutionEvidence": [
+            "p-24f323d9f76b3516c90d3851",
+            "p-4d081d0bea5726fed372247b",
+            "p-f4ef2c8109a2f8c266326039",
+            "p-8e55be03def2acda0a1ddee4",
+            "p-db06daf4ebb5fdc9dc731857",
+            "p-3f51cda80debefbb7ace5494",
+            "p-10bd269bc9ac16cce5d469ad"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The 70% advance, the 30% balance and the quarterly payment were not supported by the quotes.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotes added.",
+          "resolutionEvidence": [
+            "p-24f323d9f76b3516c90d3851",
+            "p-4d081d0bea5726fed372247b",
+            "p-f4ef2c8109a2f8c266326039",
+            "p-8e55be03def2acda0a1ddee4",
+            "p-db06daf4ebb5fdc9dc731857",
+            "p-3f51cda80debefbb7ace5494",
+            "p-10bd269bc9ac16cce5d469ad"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The cooperation agreement was said to be with the Flemish Region.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 7.9.1, § 1 names the minister.",
+          "resolutionEvidence": [
+            "p-24f323d9f76b3516c90d3851",
+            "p-4d081d0bea5726fed372247b",
+            "p-f4ef2c8109a2f8c266326039",
+            "p-8e55be03def2acda0a1ddee4",
+            "p-db06daf4ebb5fdc9dc731857",
+            "p-3f51cda80debefbb7ace5494",
+            "p-10bd269bc9ac16cce5d469ad"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The dependence of the compensation on targets (§ 3) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-24f323d9f76b3516c90d3851",
+            "p-4d081d0bea5726fed372247b",
+            "p-f4ef2c8109a2f8c266326039",
+            "p-8e55be03def2acda0a1ddee4",
+            "p-db06daf4ebb5fdc9dc731857",
+            "p-3f51cda80debefbb7ace5494",
+            "p-10bd269bc9ac16cce5d469ad"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24f323d9f76b3516c90d3851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d081d0bea5726fed372247b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ef2c8109a2f8c266326039",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e55be03def2acda0a1ddee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db06daf4ebb5fdc9dc731857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f51cda80debefbb7ace5494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10bd269bc9ac16cce5d469ad",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c8c22825-c590-4228-a000-13bbc3d4e5f6",
+      "inputSha256": "b0fba57c40b4b7bd535c05663a973a0b26f3031abee611671fb9b34d5640f764",
+      "outputSha256": "2c72d8f0bc6b7efc2db3269af2fc633cf91627d04dbd49979b76855fcedaff79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Three supporting quotes come from a version of art. 6.4.1/6 that ends on 31 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotes from the 2027 version added; the rules used here do not change (only the list of premiums in § 5 is narrowed, and it still covers art. 6.4.1/1/5).",
+          "resolutionEvidence": [
+            "p-c8c22825c5901228700013bb",
+            "p-e330c2f301946885529868c7",
+            "p-4577b1a19432b7e0c57f1fbb",
+            "p-2a1acc49ff737f3dd350cc60",
+            "p-340f1787b5a6bce02506ad24",
+            "p-e750025e269678049f07e8e4",
+            "p-5cf67ef2fa6c30d992eaa375"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "No legal validity.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start recorded. The end is UNKNOWN: the article has no end date and the text does not say how the 24 months are counted.",
+          "resolutionEvidence": [
+            "p-c8c22825c5901228700013bb",
+            "p-e330c2f301946885529868c7",
+            "p-4577b1a19432b7e0c57f1fbb",
+            "p-2a1acc49ff737f3dd350cc60",
+            "p-340f1787b5a6bce02506ad24",
+            "p-e750025e269678049f07e8e4",
+            "p-5cf67ef2fa6c30d992eaa375"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The minister's technical requirements were only a remark.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated as a condition, with the ministerial decree of 23 May 2022.",
+          "resolutionEvidence": [
+            "p-c8c22825c5901228700013bb",
+            "p-e330c2f301946885529868c7",
+            "p-4577b1a19432b7e0c57f1fbb",
+            "p-2a1acc49ff737f3dd350cc60",
+            "p-340f1787b5a6bce02506ad24",
+            "p-e750025e269678049f07e8e4",
+            "p-5cf67ef2fa6c30d992eaa375"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf67ef2fa6c30d992eaa375",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d",
+      "inputSha256": "edc323cb77d546002ca4d3e532c0cf84b1ff423405361d07f3ffb13ed83c0401",
+      "outputSha256": "91158e5c53159adaca49ab6f90a6df302c982bcc0b56fbbe7d3270da893d07fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The end of this wording and the transitional rule were only remarks without evidence.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2027-01-01 (exclusive) from arts. 18 and 69 of the decree of 29 May 2026 and the 2027 text; art. 66 as transitional rule. The 2027 wording is in the existing record lk-51506d46.",
+          "resolutionEvidence": [
+            "p-2a1acc49ff737f3dd350cc60",
+            "p-340f1787b5a6bce02506ad24",
+            "p-cb907779d5159db7e3920032",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-1ba85ef08a11d2f6708239f4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title and actor did not name the premiums concerned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "They name arts. 6.4.1/1 to 6.4.1/5/2, § 1.",
+          "resolutionEvidence": [
+            "p-2a1acc49ff737f3dd350cc60",
+            "p-340f1787b5a6bce02506ad24",
+            "p-cb907779d5159db7e3920032",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-1ba85ef08a11d2f6708239f4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The remark that lk-51506d46 lacks the limit of the § 5/1 derogation is outdated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed; that record states the limit.",
+          "resolutionEvidence": [
+            "p-2a1acc49ff737f3dd350cc60",
+            "p-340f1787b5a6bce02506ad24",
+            "p-cb907779d5159db7e3920032",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-1ba85ef08a11d2f6708239f4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-21be1200-c028-4dbe-9c71-e839fe4be59f and validate.history fr-f7c5ac61-83d2-4f6d-a059-2b5b7d18f2ac",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+  "kind": "financial",
+  "title": "Flemish Energiebesluit art. 6.2.3/1 (wording until 31 December 2026): no CHP certificates for periods of at least six consecutive hours of negative Belgian day-ahead prices; the monthly number of certificates is reduced by a factor; not for installations below 500 kW",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "versionId": "1414450",
+      "versionStart": "2021-01-01",
+      "versionEnd": "2026-12-31",
+      "quote": "Er worden geen warmtekrachtcertificaten toegekend voor de warmtekrachtbesparing gedurende de periodes waarin de day-ahead prijzen op de Belgische spotmarkt negatief zijn gedurende minstens 6 opeenvolgende uren."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "versionId": "1414450",
+      "versionStart": "2021-01-01",
+      "versionEnd": "2026-12-31",
+      "quote": "Het aantal warmtekrachtcertificaten voor de betreffende kalendermaand zal in dit geval vermenigvuldigd worden met een factor die berekend wordt als 1 verminderd met de verhouding tussen de hoeveelheid elektriciteit geproduceerd door de betreffende installatie gedurende de periode waarin de day-ahead prijzen op de Belgische spotmarkt negatief waren gedurende minstens 6 opeenvolgende uren en de totale elektriciteitsproductie van de installatie gedurende deze kalendermaand."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "versionId": "1414450",
+      "versionStart": "2021-01-01",
+      "versionEnd": "2026-12-31",
+      "quote": "De regeling, vermeld in het eerste tot en met derde lid, is niet van toepassing op installaties met een bruto nominaal elektrisch vermogen lager dan 500 kW zoals bepaald in de beslissing van het VEKA, vermeld in artikel 6.2.2, § 2."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-979efdf8ebc0919ef15bd0f7",
+      "versionId": "1414449",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "Warmtekrachtcertificaten worden enkel toegekend voor de warmtekrachtbesparing die gerealiseerd werd door gebruik te maken van een warmtekrachtinstallatie die gelegen is in het Vlaamse Gewest, die voldoet aan de voorwaarden voor kwalitatieve warmtekrachtinstallaties, vermeld in bijlage I, die bij dit besluit is gevoegd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "versionId": "1551288",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "Er worden geen warmtekrachtcertificaten toegekend voor de warmtekrachtbesparing gedurende de periodes waarin de day-ahead prijzen op de Belgische spotmarkt negatief zijn gedurende minstens een kwartier."
+    }
+  ],
+  "actor": {
+    "text": "Impersonal allocation rule of the CHP certificate scheme (Energiebesluit title VI, chapter II); it affects the certificate holder (certificaatgerechtigde) of a qualitative CHP installation located in the Flemish Region.",
+    "evidenceIds": ["e1", "e4"]
+  },
+  "action": {
+    "text": "No CHP certificates are granted for the CHP savings achieved during periods in which the day-ahead prices on the Belgian spot market are negative for at least six consecutive hours; when such a period occurs in a calendar month, the number of CHP certificates for that month is multiplied by 1 minus the ratio between the electricity produced by the installation during those periods and its total electricity production in that month.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Scope: CHP certificates are granted only for CHP savings achieved with a CHP installation located in the Flemish Region that meets the conditions for qualitative CHP installations in Annex I (art. 6.2.3, first paragraph).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "The day-ahead prices on the Belgian spot market are negative for at least six consecutive hours.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The rule of the first to third paragraphs does not apply to installations with a gross nominal electrical power below 500 kW as determined in the VEKA decision referred to in art. 6.2.2, § 2.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Applied per calendar month: the reduction factor is calculated for the calendar month in which the negative-price period occurs.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "This wording ends on 31 December 2026. From 1 January 2027 the trigger is a negative price for at least a quarter of an hour.",
+      "evidenceIds": ["e1", "e5"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Trigger: at least 6 consecutive hours of negative day-ahead prices; reduction factor = 1 − (production during those periods ÷ total production in the month); exclusion threshold: gross nominal electrical power below 500 kW.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Codex Vlaanderen version 1414450 of art. 6.2.3/1 (1 January 2021 to 31 December 2026). The dates are the publisher's; earlier versions were not checked.",
+    "The text excludes installations 'lager dan 500 kW', so an installation of exactly 500 kW falls under the rule.",
+    "The wording from 1 January 2027 is in lk-67681ac8-7140-410f-83d1-85c52ec9e465. The grid operator's duty to report production to VEKA (second paragraph) is in lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778.",
+    "The act that amends art. 6.2.3/1 from 1 January 2027 is not archived (the decree of 29 May 2026 does not amend this article). Whether it has a transitional rule, for example for certificates or data about months before 2027 that are handled after 31 December 2026, is UNKNOWN.",
+    "No executable rule or entitlement.",
+    "LR7 improvement 2026-12-24: created from lk-46bd2fb9-cc2f-499e-8288-ba324f5a0594 to state the wording that ends on 31 December 2026 separately from the wording that follows."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-46bd2fb9-cc2f-499e-8288-ba324f5a0594",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "States the wording that applies until 31 December 2026."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 6.2.3/1 (1 January 2021). An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e5"],
+      "note": "Exclusive. The archived version from 1 January 2027 replaces the six-hour wording."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

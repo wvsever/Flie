@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-cd3f6f9a-0386-47de-affa-2a8cda391dfc",
   "kind": "obligation",
-  "title": "PC 124 home-work travel: workers travel by own means unless the employer provides a vehicle; employer pays rail-based travel reimbursement plus mobility allowance (also with an employer vehicle); bicycle allowance instead for cyclists",
+  "title": "PC 124 home-work travel: workers travel by own means unless the employer provides a vehicle; employer pays rail-based travel reimbursement plus, from 10 km actually travelled per day, a mobility allowance (also with an employer vehicle); bicycle allowance instead for cyclists",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -115,6 +115,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 8. Payment of the mobility allowance shall be made at the same time as the reimbursement of"
+    },
+    {
+      "id": "e12",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "sourceSha256": "3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072",
+      "passageId": "p-b32d54becb6ec94b15037052",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 5. §1. Provided that the actual total distance travelled per day is at least 10 km, the mobility\nallowance is due for all kilometres actually travelled."
+    },
+    {
+      "id": "e13",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-64c733c503a868bb4f127292",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor zover de werkelijke totale afstand die per dag wordt afgelegd minstens 10 kilometers bedraagt, is de mobiliteitsvergoeding verschuldigd voor alle werkelijk afgelegde kilometers."
+    },
+    {
+      "id": "e14",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "sourceSha256": "3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072",
+      "passageId": "p-73b71d22e5786f312ac47f5b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 4. The reimbursement of travel expenses is effective from the first kilometre."
+    },
+    {
+      "id": "e15",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-85a59317d3973ab6969be3e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De terugbetaling van de reiskosten gebeurt vanaf de eerste kilometer."
+    },
+    {
+      "id": "e16",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-4aea565dda6372420894a8dd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze is gelijk aan 0,1579 EUR per werkelijk afgelegde kilometer vanaf de eerste kilometer."
     }
   ],
   "actor": {
@@ -122,13 +172,17 @@
     "evidenceIds": ["e1", "e2", "e8"]
   },
   "action": {
-    "text": "Must contribute to travel costs: reimbursement of travel expenses based on railway fares when the worker travels by own means, supplemented by a mobility allowance which is also due when the worker travels in an employer-provided vehicle.",
-    "evidenceIds": ["e2", "e3", "e7"]
+    "text": "Must contribute to travel costs: reimbursement of travel expenses based on railway fares when the worker travels by own means, supplemented, if at least 10 km is actually travelled per day, by a mobility allowance which is also due when the worker travels in an employer-provided vehicle.",
+    "evidenceIds": ["e2", "e3", "e7", "e12", "e13"]
   },
   "conditions": [
     {
-      "text": "With an employer vehicle, the worker gets travel reimbursement for home to the agreed collection point and the mobility allowance for the entire journey.",
-      "evidenceIds": ["e5", "e6"]
+      "text": "The mobility allowance is due only if the actual total distance travelled per day is at least 10 km, and then for all kilometres actually travelled (art. 5 § 1). The travel reimbursement has no such minimum: it is due from the first kilometre (art. 4).",
+      "evidenceIds": ["e12", "e13", "e14", "e15"]
+    },
+    {
+      "text": "With an employer vehicle, the worker gets travel reimbursement for home to the agreed collection point and the mobility allowance for the entire journey (subject to the 10 km minimum).",
+      "evidenceIds": ["e5", "e6", "e12"]
     },
     {
       "text": "The mobility allowance provisions also apply to young people in dual learning.",
@@ -143,6 +197,10 @@
     {
       "text": "A worker travelling by bicycle receives a bicycle allowance instead of travel reimbursement and mobility allowance.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "A worker who drives staff to and from the workplace outside working hours in an employer vehicle has a separate allowance, which art. 5 § 5 sets per kilometre actually travelled from the first kilometre; recorded in lk-5c6e3d64-05e7-47b7-a494-1af97f74784c.",
+      "evidenceIds": ["e16"]
     }
   ],
   "timing": [
@@ -155,20 +213,11 @@
   "limitations": [
     "Research packages rq-45a441b61022837d9bd4a1968a2d0d57, rq-835b074f5a2367847f413d16aacefef8 (batch P1-034). Passages cited as surrounding context or as the parallel language version, outside these packages: p-0acba0b2675f2f3d92ec3fa7, p-d57489d508777f0bd7cf10da.",
     "Source: FPS Employment (FOD WASO) posting information sheet for joint committee 124, English version (latest modification 13/10/2026) and FPS Employment (SPF ETCS) posting information sheet for joint committee 124, French version (dernière adaptation 13/10/2026). Official guidance (INSTRUCTION), not law: it summarises collective labour agreements (CLAs) and royal decrees of joint committee 124. Check the underlying CLA text, the royal decree declaring it generally binding, its Gazette publication and later amendments before relying on this reading.",
-    "Travel CLA of 30 September 2019 (156421), amended by CLA of 26 June 2023 (181686) and by CLA of 5 February 2026 (198496, binding force requested), as summarised on the sheet. The register entry REG-f8914123 records readings of the underlying travel agreements; compare this summary with them.",
+    "Travel CLA of 30 September 2019 (156421), amended by CLA of 26 June 2023 (181686) and by CLA of 5 February 2026 (198496, binding force requested), as summarised on the sheet. The 2019 agreement was made generally binding by the royal decree of 6 September 2020 (Gazette of 7 October 2020); its annex (pc124-travel-cao-2019-binding-2020-09-06) is cited for art. 4 and art. 5 §§ 1 and 5. The register entry REG-f8914123 records readings of the underlying travel agreements; compare this summary with them.",
     "EN p-d57489d508777f0bd7cf10da (art. 1) and p-0acba0b2675f2f3d92ec3fa7 (art. 7) are context outside the packages. Pay-slip display and the monthly kilometre breakdown (art. 9) are covered by lk-cf42c986-9290-4051-91f4-b93612c09288 (batch P1-035, FR) and not repeated here.",
     "Current applicability and effective period are unverified unless stated otherwise above. No executable rule; empty collections do not imply absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "0f64f8996c6fe1ee05de08dd204131d8bd76ba012360265ed8d40df585be7c26",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the claims match the quoted passages of the FPS Employment posting sheet for PC 124, which is official guidance and not law."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
