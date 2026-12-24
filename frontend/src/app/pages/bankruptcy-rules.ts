@@ -1,7 +1,8 @@
 /**
  * The file for a claim in a bankruptcy (BC77, ADR 0136), arranged in the browser. The last day to
  * enter the claim is typed from the judgment (art. XX.155 of the Economic Law Code); Flie works
- * out only the year of art. XX.165, § 1. Pure functions.
+ * out only the year of art. XX.165, third paragraph. Own goods on site are reclaimed in court, not
+ * with the claim, and earlier (art. XX.194): the page says so, without a day. Pure functions.
  */
 import { shiftDays } from '../shared/today';
 
@@ -43,7 +44,11 @@ export function claimState(file: BankruptcyFile, today: string): ClaimState {
   return file.claimBy <= shiftDays(today, 30) ? 'soon' : 'open';
 }
 
-/** One year after the judgment, when the right to have a late claim admitted ends. */
+/**
+ * One year after the judgment, when the right to have a late claim admitted ends at the latest. The
+ * call for the closing meeting can end it sooner; claims that another court fixed can have longer
+ * (art. XX.165).
+ */
 export function lateUntil(judgmentOn: string): string {
   const year = String(Number(judgmentOn.slice(0, 4)) + 1);
   return judgmentOn.endsWith('-02-29') ? `${year}-02-28` : `${year}${judgmentOn.slice(4)}`;

@@ -7045,6 +7045,7 @@ export const pagesEn = {
   'invoices.sellerBank': 'Bank account for payment',
   'invoices.saveSeller': 'Save your details',
   'invoices.taxOn': '{label} ({rate}) on {net}',
+  'invoices.taxShifted': '{statement}: {net}',
   'invoices.notSent':
     'Flie does not send invoices and does not say whether one meets the rules for your customer. Check with your accountant how it must reach them.',
   'invoices.invoice': 'Invoice',
@@ -7293,13 +7294,13 @@ export const pagesEn = {
   'invoices.particular.zero-rate':
     'A line at 0% has no statement that says why no VAT is charged. Add it to the tax code',
   'invoices.particular.zero-rate-wording':
-    'The words for the 0% lines: “Btw verlegd” when the customer owes the VAT, “Bijzondere vrijstellingsregeling van belasting” for the small-business scheme, or the ground of the exemption',
+    'The words for the 0% lines: “Btw verlegd” (French “Autoliquidation”) when the customer owes the VAT, “Bijzondere vrijstellingsregeling van belasting” (French “Régime particulier de la franchise de taxe”) for the small-business scheme, or the ground of the exemption',
   'invoices.particular.earlier-documents':
     'The number of the earlier invoice or invoices for the same work',
   'invoices.particular.earlier-documents-unknown':
     'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
   'invoices.particular.other-statements':
-    'Statements that other VAT rules ask for, such as for the reduced rate for renovation',
+    'Statements that other VAT rules ask for, such as for reverse charge on construction work and the 6% rate for renovation',
   'eInvoice.title': 'Structured e-invoice',
   'eInvoice.noVatNumber':
     'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',
@@ -7344,7 +7345,20 @@ export const pagesEn = {
   'eInvoice.about': 'About this file',
   'eInvoice.hint':
     'The file follows Peppol BIS Billing 3.0 as read by Flie. Your Peppol provider checks it against all the rules before sending; Flie does not. It states Belgium as the country of both addresses and uses both company numbers as Peppol addresses. The default comes from royal decree no. 1 on VAT, art. 13ter; exceptions exist, so ask your accountant.',
-  'invoices.advice.no-due-date': 'There is no payment term, so no due date is printed.',
+  'invoices.advice.no-due-date':
+    'There is no payment term, so no due date is printed. Between businesses it is 30 days from receipt of the invoice when nothing was agreed (Act of 2 August 2002, art. 4).',
+  'invoices.advice.long-term':
+    'Between businesses you can agree at most 60 days, unless a royal decree allows more in your sector. A longer term does not count (Act of 2 August 2002, art. 4).',
+  'invoices.advice.issue-by':
+    'Issue the invoice by the 15th of the month after the one in which the work was finished or an advance was paid. If you invoice in stages, it is the month after each period (royal decree no. 1, art. 4).',
+  'invoices.advice.register':
+    'Enter this credit note in the register of correcting documents. If you cannot produce that register, you pay the refunded VAT back (royal decree no. 4, art. 4). Flie does not keep it; ask your accountant.',
+  'invoices.statement.reverse-charge':
+    'Construction work under reverse charge: also put these words on the invoice if the customer did not tell you that they file no periodic VAT return (royal decree no. 1, art. 20, § 3). If they do not contest them in writing within a month, you are not liable if it turns out they need not file one, except in case of collusion.',
+  'invoices.statement.renovation':
+    'Renovation of a home at 6%: these words on the invoice are a condition of the rate (royal decree no. 20, table A, heading XXXI, § 1, 5°). Also state why the rate applies. Other rules apply to other work at 6%.',
+  'invoices.statement.copy':
+    'Copy the text to the note on the invoice. When in doubt, ask your accountant.',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',
   'invoices.noLines': 'No lines yet.',
@@ -8585,6 +8599,8 @@ export const pagesEn = {
   'customerPayments.group.disputed': 'Disputed by the customer',
   'customerPayments.group.overpaid': 'Paid too much',
   'customerPayments.group.settled': 'Paid',
+  'customerPayments.noDayHint':
+    'A business pays within 30 days of receiving the invoice when you agreed nothing, or of the delivery or work if that came later. You can agree up to 60 days (Act of 2 August 2002, art. 4).',
   'customerPayments.total': '{amount} in all',
   'customerPayments.stillOpen': '{amount} open',
   'customerPayments.over': '{amount} too much',
@@ -8629,6 +8645,9 @@ export const pagesEn = {
   'customerPayments.letter': 'Text of the reminder',
   'customerPayments.letterHint':
     'Check the text and send it yourself. The term assumes a letter posted today. Then record above that the reminder was sent.',
+  'customerPayments.clause': 'Penalty clause in your terms: amount and interest (optional)',
+  'customerPayments.clauseHint':
+    'If your terms have a penalty clause, the first reminder to a private person is complete only with the amount you will claim if they do not pay in time. It also names the work and the due day: add what is missing (art. XIX.2, § 3). Art. XIX.4 limits the amount; when in doubt, ask your adviser. Flie does not keep what you type here.',
   'customerPayments.letterUnknown':
     'Choose the kind of customer first. Until then the text follows the rules for a private person.',
   'customerPayments.letterDisputed':
@@ -8637,7 +8656,7 @@ export const pagesEn = {
   'customerPayments.kept':
     'Payments and reminders go {years} years after the invoice and the last entry. The invoice itself stays.',
   'customerPayments.source':
-    'Economic Law Code, arts. I.1, 9° and XIX.2. Not checked by a specialist.',
+    'Economic Law Code, arts. I.1, 9° and XIX.2 to XIX.4; Act of 2 August 2002, art. 4. Not checked by a specialist.',
   'customerPayments.failed': 'That did not work. Try again.',
   'customerPayments.error.switched-off':
     'Payments by customers are switched off under Company choices.',
@@ -8659,6 +8678,8 @@ export const pagesEn = {
   'customerPayments.doc.reference': 'Your reference: {reference}',
   'customerPayments.doc.earlier': 'Earlier reminder: {days}.',
   'customerPayments.doc.term': 'You have up to and including {day} to pay.',
+  'customerPayments.doc.clause':
+    'If you do not pay within that term, we will also claim, under our terms: {clause}. Before that term ends we claim no costs, interest or compensation.',
   'customerPayments.doc.now': 'We ask you to pay this amount now.',
   'customerPayments.doc.account': 'Account: {account}, naming {number}.',
   'customerPayments.doc.noCosts': 'This reminder is free. We ask no interest and no costs in it.',
@@ -8716,6 +8737,8 @@ export const pagesEn = {
   'toPay.group.no-day': 'Without a due day',
   'toPay.group.credit': 'Credit notes to set off',
   'toPay.group.settled': 'Paid',
+  'toPay.noDayHint':
+    'No agreement on payment? Between businesses you then pay within 30 days of receiving the invoice, or of the delivery or work if that came later. If you pay later, the supplier can ask for interest and €40, even without a reminder (Act of 2 August 2002, arts. 4 to 6).',
   'toPay.total': '{amount} in all',
   'toPay.stillOpen': '{amount} open',
   'toPay.gross': '{amount} with VAT',
@@ -8780,6 +8803,8 @@ export const pagesEn = {
   'bankruptcy.kind.work': 'Work not invoiced',
   'bankruptcy.kind.material': 'Our material on site',
   'bankruptcy.kind.other': 'Something else',
+  'bankruptcy.ownGoods':
+    'Is this material still yours? Entering a claim does not get it back. A court action to reclaim it must be started before the trustee files the first report verifying the claims, or that right is lost (art. XX.194). That day is in the judgment and can come soon after the claim. Call your lawyer now.',
   'bankruptcy.description': 'Description',
   'bankruptcy.amount': 'Amount in euro',
   'bankruptcy.removeLine': 'Remove line',
@@ -8807,15 +8832,22 @@ export const pagesEn = {
   'bankruptcy.totalWithout': '{amount} in all, lines without an amount: {count}',
   'bankruptcy.noAmount': 'no amount yet',
   'bankruptcy.late':
-    'A late claim shares only in what was not paid out yet, at your own cost. That right ends one year after the judgment, around {day}. Call your lawyer.',
+    'A late claim shares only in what was not paid out yet, at your own cost. That right ends as soon as the creditors are called to the closing meeting, and as a rule at the latest one year after the judgment, around {day}. Call your lawyer now.',
   'bankruptcy.lateOver':
-    'The right to a late claim ends one year after the judgment. That was around {day}. Call your lawyer.',
+    'As a rule the right to a late claim ends one year after the judgment. That was around {day}. There are a few exceptions, for example if another court decided on your claim. Call your lawyer.',
   'bankruptcy.source':
-    'Economic Law Code, arts. XX.155, § 1 and XX.165, § 1. Not checked by a specialist.',
+    'Economic Law Code, arts. XX.155, § 1, XX.156, XX.165, second to fourth paragraphs, and XX.194. Not checked by a specialist.',
+  'bankruptcy.vat':
+    'You can sometimes get back the VAT on an invoice your customer will no longer pay. In a bankruptcy that right arises on the day of the judgment (royal decree no. 4, art. 3). Ask your accountant what to do.',
   'bankruptcy.doc.title': 'Claim in the bankruptcy of {name}',
   'bankruptcy.doc.creditor': 'Creditor',
+  'bankruptcy.doc.ownNumber': 'Company number of the creditor',
+  'bankruptcy.doc.partyNumber': 'Company number of the bankrupt party',
+  'bankruptcy.doc.toComplete': '[to complete]',
   'bankruptcy.doc.attach':
     'To attach to the claim: the invoices, the order or quotation, and proof of the work and deliveries.',
+  'bankruptcy.doc.state':
+    'Also state in the claim your seat or home address, and any priority, mortgage or security. Without them the trustee can reject the claim or treat it as an ordinary one (art. XX.156). If a private person gave a personal guarantee, name them and their address in the claim or within three months of the judgment, or they are released.',
   'bankruptcy.failed': 'That did not work. Check the fields and try again.',
   'bankruptcy.error.switched-off': 'Files for a bankruptcy are switched off under Company choices.',
   'bankruptcy.error.stale-version':

@@ -7172,6 +7172,7 @@ export const pagesNl: PageMessages = {
   'invoices.sellerBank': 'Bankrekening voor betaling',
   'invoices.saveSeller': 'Gegevens bewaren',
   'invoices.taxOn': '{label} ({rate}) op {net}',
+  'invoices.taxShifted': '{statement}: {net}',
   'invoices.notSent':
     'Flie verstuurt geen facturen en zegt niet of een factuur aan de regels voor je klant voldoet. Vraag je boekhouder hoe ze bij de klant moet komen.',
   'invoices.invoice': 'Factuur',
@@ -7428,7 +7429,7 @@ export const pagesNl: PageMessages = {
   'invoices.particular.earlier-documents-unknown':
     'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
   'invoices.particular.other-statements':
-    'Vermeldingen die andere btw-regels vragen, zoals bij het verlaagde tarief voor renovatie',
+    'Vermeldingen die andere btw-regels vragen, zoals bij btw verlegd op bouwwerk en bij 6% voor renovatie',
   'eInvoice.title': 'Gestructureerde e-factuur',
   'eInvoice.noVatNumber':
     'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',
@@ -7474,7 +7475,19 @@ export const pagesNl: PageMessages = {
   'eInvoice.hint':
     'Het bestand volgt Peppol BIS Billing 3.0 zoals Flie het las. Je Peppol-aanbieder controleert het vóór verzending op alle regels; Flie doet dat niet. Het vermeldt België als land van beide adressen en gebruikt beide ondernemingsnummers als Peppol-adres. De standaard komt uit koninklijk besluit nr. 1 over de btw, art. 13ter; er zijn uitzonderingen, dus vraag het aan je boekhouder.',
   'invoices.advice.no-due-date':
-    'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt.',
+    'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt. Tussen ondernemingen geldt zonder afspraak 30 dagen na ontvangst van de factuur (wet van 2 augustus 2002, art. 4).',
+  'invoices.advice.long-term':
+    'Tussen ondernemingen kun je hoogstens 60 dagen afspreken, tenzij een koninklijk besluit voor je sector meer toelaat. Een langere termijn telt niet (wet van 2 augustus 2002, art. 4).',
+  'invoices.advice.issue-by':
+    'Reik de factuur uit ten laatste op de 15de dag van de maand na die waarin het werk klaar was of een voorschot betaald werd. Vorder je in schijven, dan telt de maand na elke periode (koninklijk besluit nr. 1, art. 4).',
+  'invoices.advice.register':
+    'Schrijf deze creditnota in het register van verbeterende stukken. Kun je dat register niet tonen, dan betaal je de teruggekregen btw terug (koninklijk besluit nr. 4, art. 4). Flie houdt het niet bij; vraag je boekhouder.',
+  'invoices.statement.reverse-charge':
+    'Werk in onroerende staat met btw verlegd: zet ook deze woorden op de factuur als de klant je niet meldde dat hij geen periodieke btw-aangifte doet (koninklijk besluit nr. 1, art. 20, § 3). Betwist hij ze niet schriftelijk binnen een maand, dan ben jij niet aansprakelijk als hij toch geen periodieke aangifte moet doen, behalve bij samenspanning.',
+  'invoices.statement.renovation':
+    'Renovatie van een woning aan 6%: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, tabel A, rubriek XXXI, § 1, 5°). Vermeld ook waarom het tarief geldt. Voor ander werk aan 6% gelden andere regels.',
+  'invoices.statement.copy':
+    'Kopieer de tekst naar de opmerking op de factuur. Vraag bij twijfel je boekhouder.',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
   'invoices.lines': 'Lijnen',
   'invoices.noLines': 'Nog geen lijnen.',
@@ -8733,6 +8746,8 @@ export const pagesNl: PageMessages = {
   'customerPayments.group.disputed': 'Betwist door de klant',
   'customerPayments.group.overpaid': 'Te veel betaald',
   'customerPayments.group.settled': 'Betaald',
+  'customerPayments.noDayHint':
+    'Een onderneming betaalt binnen 30 dagen na ontvangst van de factuur als jullie niets afspraken, of na de levering of het werk als dat later kwam. Afspreken kan tot 60 dagen (wet van 2 augustus 2002, art. 4).',
   'customerPayments.total': 'Samen {amount}',
   'customerPayments.stillOpen': '{amount} open',
   'customerPayments.over': '{amount} te veel',
@@ -8777,6 +8792,9 @@ export const pagesNl: PageMessages = {
   'customerPayments.letter': 'Tekst van de herinnering',
   'customerPayments.letterHint':
     'Kijk de tekst na en verstuur hem zelf. De termijn rekent met een brief die vandaag gepost wordt. Noteer daarna hierboven dat je de herinnering verstuurde.',
+  'customerPayments.clause': 'Schadebeding in je voorwaarden: bedrag en rente (optioneel)',
+  'customerPayments.clauseHint':
+    'Hebben je voorwaarden een schadebeding, dan is de eerste herinnering aan een particulier pas volledig met het bedrag dat je eist als hij niet op tijd betaalt. Ze noemt ook het werk en de vervaldag: vul aan wat ontbreekt (art. XIX.2, § 3). Art. XIX.4 beperkt het bedrag; vraag bij twijfel je adviseur. Flie bewaart niet wat je hier typt.',
   'customerPayments.letterUnknown':
     'Kies eerst het soort klant. Tot dan volgt de tekst de regels voor een particulier.',
   'customerPayments.letterDisputed':
@@ -8785,7 +8803,7 @@ export const pagesNl: PageMessages = {
   'customerPayments.kept':
     'Betalingen en herinneringen verdwijnen {years} jaar na de factuur en de laatste notitie. De factuur zelf blijft.',
   'customerPayments.source':
-    'Wetboek van economisch recht, art. I.1, 9° en XIX.2. Niet nagekeken door een specialist.',
+    'Wetboek van economisch recht, art. I.1, 9° en XIX.2 tot XIX.4; wet van 2 augustus 2002, art. 4. Niet nagekeken door een specialist.',
   'customerPayments.failed': 'Dat lukte niet. Probeer opnieuw.',
   'customerPayments.error.switched-off': 'Betalingen van klanten staan uit bij Bedrijfskeuzes.',
   'customerPayments.error.stale-version':
@@ -8806,6 +8824,8 @@ export const pagesNl: PageMessages = {
   'customerPayments.doc.reference': 'Je referentie: {reference}',
   'customerPayments.doc.earlier': 'Eerdere herinnering: {days}.',
   'customerPayments.doc.term': 'Je hebt tot en met {day} om te betalen.',
+  'customerPayments.doc.clause':
+    'Betaal je niet binnen die termijn, dan vragen we volgens onze voorwaarden ook: {clause}. Voor het einde van die termijn vragen we geen kosten, rente of vergoeding.',
   'customerPayments.doc.now': 'We vragen je dit bedrag nu te betalen.',
   'customerPayments.doc.account': 'Rekening: {account}, met vermelding van {number}.',
   'customerPayments.doc.noCosts':
@@ -8864,6 +8884,8 @@ export const pagesNl: PageMessages = {
   'toPay.group.no-day': 'Zonder vervaldag',
   'toPay.group.credit': 'Creditnota’s om te verrekenen',
   'toPay.group.settled': 'Betaald',
+  'toPay.noDayHint':
+    'Geen afspraak over de betaling? Tussen ondernemingen betaal je dan binnen 30 dagen na ontvangst van de factuur, of na de levering of het werk als dat later kwam. Betaal je later, dan kan de leverancier rente en € 40 vragen, ook zonder aanmaning (wet van 2 augustus 2002, art. 4 tot 6).',
   'toPay.total': 'Samen {amount}',
   'toPay.stillOpen': '{amount} open',
   'toPay.gross': '{amount} met btw',
@@ -8929,6 +8951,8 @@ export const pagesNl: PageMessages = {
   'bankruptcy.kind.work': 'Werk zonder factuur',
   'bankruptcy.kind.material': 'Materiaal van ons op de werf',
   'bankruptcy.kind.other': 'Iets anders',
+  'bankruptcy.ownGoods':
+    'Is dit materiaal nog van jou? Met een aangifte krijg je het niet terug. Een rechtsvordering om het terug te vorderen moet ingesteld zijn voor de curator het eerste proces-verbaal van verificatie van de schuldvorderingen neerlegt, anders vervalt dat recht (art. XX.194). Die dag staat in het vonnis en kan kort na de aangifte vallen. Bel nu je advocaat.',
   'bankruptcy.description': 'Omschrijving',
   'bankruptcy.amount': 'Bedrag in euro',
   'bankruptcy.removeLine': 'Regel verwijderen',
@@ -8956,15 +8980,22 @@ export const pagesNl: PageMessages = {
   'bankruptcy.totalWithout': 'Samen {amount}, regels zonder bedrag: {count}',
   'bankruptcy.noAmount': 'nog geen bedrag',
   'bankruptcy.late':
-    'Een late aangifte deelt alleen nog in wat niet verdeeld is, op eigen kosten. Dat recht eindigt één jaar na het vonnis, rond {day}. Bel je advocaat.',
+    'Een late aangifte deelt alleen nog in wat niet verdeeld is, op eigen kosten. Dat recht eindigt zodra de schuldeisers opgeroepen worden voor de slotvergadering, en in de regel ten laatste één jaar na het vonnis, rond {day}. Bel je advocaat nu.',
   'bankruptcy.lateOver':
-    'Eén jaar na het vonnis eindigt het recht op een late aangifte. Dat was rond {day}. Bel je advocaat.',
+    'Eén jaar na het vonnis eindigt in de regel het recht op een late aangifte. Dat was rond {day}. Er zijn enkele uitzonderingen, bijvoorbeeld als een andere rechtbank over je vordering besliste. Bel je advocaat.',
   'bankruptcy.source':
-    'Wetboek van economisch recht, art. XX.155, § 1 en XX.165, § 1. Niet nagekeken door een specialist.',
+    'Wetboek van economisch recht, art. XX.155, § 1, XX.156, XX.165, tweede tot vierde lid, en XX.194. Niet nagekeken door een specialist.',
+  'bankruptcy.vat':
+    'Btw op een factuur die je klant niet meer betaalt, kun je soms terugvragen. Bij een faillissement ontstaat dat recht op de dag van het vonnis (koninklijk besluit nr. 4, art. 3). Vraag je boekhouder wat je daarvoor moet doen.',
   'bankruptcy.doc.title': 'Schuldvordering in het faillissement van {name}',
   'bankruptcy.doc.creditor': 'Schuldeiser',
+  'bankruptcy.doc.ownNumber': 'Ondernemingsnummer van de schuldeiser',
+  'bankruptcy.doc.partyNumber': 'Ondernemingsnummer van de gefailleerde',
+  'bankruptcy.doc.toComplete': '[aan te vullen]',
   'bankruptcy.doc.attach':
     'Voeg bij de aangifte: de facturen, de bestelling of offerte, en bewijs van het werk en de leveringen.',
+  'bankruptcy.doc.state':
+    'Vermeld in de aangifte ook je zetel of woonplaats, en elk voorrecht, elke hypotheek of zekerheid. Zonder die gegevens kan de curator de vordering verwerpen of als gewone vordering behandelen (art. XX.156). Staat een particulier persoonlijk borg, noem dan naam en adres in de aangifte of binnen drie maanden na het vonnis, anders is die bevrijd.',
   'bankruptcy.failed': 'Dat lukte niet. Kijk de velden na en probeer opnieuw.',
   'bankruptcy.error.switched-off': 'Dossiers bij een faillissement staan uit bij Bedrijfskeuzes.',
   'bankruptcy.error.stale-version':

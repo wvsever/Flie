@@ -7243,6 +7243,7 @@ export const pagesFr: PageMessages = {
   'invoices.sellerBank': 'Compte bancaire pour le paiement',
   'invoices.saveSeller': 'Enregistrer vos coordonnées',
   'invoices.taxOn': '{label} ({rate}) sur {net}',
+  'invoices.taxShifted': '{statement} : {net}',
   'invoices.notSent':
     'Flie n’envoie pas de factures et ne dit pas si une facture respecte les règles applicables à votre client. Demandez à votre comptable comment elle doit lui parvenir.',
   'invoices.invoice': 'Facture',
@@ -7490,13 +7491,13 @@ export const pagesFr: PageMessages = {
   'invoices.particular.zero-rate':
     'Une ligne à 0 % n’a pas de mention expliquant pourquoi aucune TVA n’est facturée. Ajoutez-la au code TVA',
   'invoices.particular.zero-rate-wording':
-    'La mention pour les lignes à 0 % : « Btw verlegd » (en néerlandais) si le client doit la TVA, « Bijzondere vrijstellingsregeling van belasting » (en néerlandais) pour le régime des petites entreprises, ou le motif de l’exemption. Demandez la mention française à votre comptable',
+    'La mention pour les lignes à 0 % : « Autoliquidation » si le client doit la TVA, « Régime particulier de la franchise de taxe » pour le régime des petites entreprises, ou le motif de l’exemption',
   'invoices.particular.earlier-documents':
     'Le numéro de la ou des factures antérieures pour les mêmes travaux',
   'invoices.particular.earlier-documents-unknown':
     'Les factures antérieures pour les mêmes travaux, s’il y en a : Flie ne trouve que les états d’avancement antérieurs',
   'invoices.particular.other-statements':
-    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour le taux réduit de rénovation',
+    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour l’autoliquidation de travaux immobiliers et le taux de 6 % pour la rénovation',
   'eInvoice.title': 'Facture électronique structurée',
   'eInvoice.noVatNumber':
     'Cette facture n’indique pas de numéro de TVA du client, donc Flie ne propose pas de fichier structuré. Le numéro de TVA d’un client professionnel s’ajoute aux données du client avant l’émission de la facture.',
@@ -7541,7 +7542,19 @@ export const pagesFr: PageMessages = {
   'eInvoice.hint':
     'Le fichier suit Peppol BIS Billing 3.0 tel que lu par Flie. Votre fournisseur Peppol le contrôle selon toutes les règles avant l’envoi ; Flie ne le fait pas. Il indique la Belgique comme pays des deux adresses et utilise les deux numéros d’entreprise comme adresses Peppol. La règle par défaut vient de l’arrêté royal n° 1 sur la TVA, art. 13ter ; il existe des exceptions, demandez donc à votre comptable.',
   'invoices.advice.no-due-date':
-    'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée.',
+    'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée. Entre entreprises, sans accord, c’est 30 jours après la réception de la facture (loi du 2 août 2002, art. 4).',
+  'invoices.advice.long-term':
+    'Entre entreprises, vous pouvez convenir de 60 jours au plus, sauf si un arrêté royal en permet davantage dans votre secteur. Un délai plus long ne compte pas (loi du 2 août 2002, art. 4).',
+  'invoices.advice.issue-by':
+    'Émettez la facture au plus tard le 15 du mois qui suit celui où les travaux ont été terminés ou un acompte payé. Si vous facturez par états d’avancement, c’est le mois qui suit chaque période (arrêté royal n° 1, art. 4).',
+  'invoices.advice.register':
+    'Inscrivez cette note de crédit dans le registre des documents rectificatifs. Si vous ne pouvez pas produire ce registre, vous reversez la TVA récupérée (arrêté royal n° 4, art. 4). Flie ne le tient pas ; demandez à votre comptable.',
+  'invoices.statement.reverse-charge':
+    'Travaux immobiliers en autoliquidation : ajoutez aussi ce texte à la facture si le client ne vous a pas signalé qu’il ne dépose pas de déclaration périodique à la TVA (arrêté royal n° 1, art. 20, § 3). S’il ne le conteste pas par écrit dans le mois, vous n’êtes pas responsable s’il ne devait finalement pas déposer de déclaration périodique, sauf collusion.',
+  'invoices.statement.renovation':
+    'Rénovation d’un logement à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXI, § 1er, 5°). Indiquez aussi pourquoi le taux s’applique. D’autres règles valent pour d’autres travaux à 6 %.',
+  'invoices.statement.copy':
+    'Copiez le texte dans la remarque de la facture. En cas de doute, demandez à votre comptable.',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',
@@ -8819,6 +8832,8 @@ export const pagesFr: PageMessages = {
   'customerPayments.group.disputed': 'Contestées par le client',
   'customerPayments.group.overpaid': 'Trop payées',
   'customerPayments.group.settled': 'Payées',
+  'customerPayments.noDayHint':
+    'Sans accord entre vous, une entreprise paie dans les 30 jours de la réception de la facture, ou de la livraison ou des travaux s’ils sont venus après. Un accord peut aller jusqu’à 60 jours (loi du 2 août 2002, art. 4).',
   'customerPayments.total': 'Total {amount}',
   'customerPayments.stillOpen': '{amount} à payer',
   'customerPayments.over': '{amount} en trop',
@@ -8863,6 +8878,9 @@ export const pagesFr: PageMessages = {
   'customerPayments.letter': 'Texte du rappel',
   'customerPayments.letterHint':
     'Relisez le texte et envoyez-le vous-même. Le délai suppose une lettre postée aujourd’hui. Notez ensuite ci-dessus que le rappel est envoyé.',
+  'customerPayments.clause': 'Clause pénale de vos conditions : montant et intérêts (facultatif)',
+  'customerPayments.clauseHint':
+    'Si vos conditions contiennent une clause pénale, le premier rappel à un particulier n’est complet qu’avec le montant que vous exigerez s’il ne paie pas à temps. Il décrit aussi les travaux et indique l’échéance : complétez ce qui manque (art. XIX.2, § 3). L’art. XIX.4 limite le montant ; en cas de doute, demandez à votre conseiller. Flie ne conserve pas ce que vous saisissez ici.',
   'customerPayments.letterUnknown':
     'Choisissez d’abord le type de client. D’ici là, le texte suit les règles pour un particulier.',
   'customerPayments.letterDisputed':
@@ -8871,7 +8889,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.kept':
     'Les paiements et rappels disparaissent {years} ans après la facture et la dernière note. La facture elle-même reste.',
   'customerPayments.source':
-    'Code de droit économique, art. I.1, 9° et XIX.2. Non relu par un spécialiste.',
+    'Code de droit économique, art. I.1, 9° et XIX.2 à XIX.4 ; loi du 2 août 2002, art. 4. Non relu par un spécialiste.',
   'customerPayments.failed': 'Cela n’a pas fonctionné. Réessayez.',
   'customerPayments.error.switched-off':
     'Les paiements des clients sont désactivés dans les choix de l’entreprise.',
@@ -8893,6 +8911,8 @@ export const pagesFr: PageMessages = {
   'customerPayments.doc.reference': 'Votre référence : {reference}',
   'customerPayments.doc.earlier': 'Rappel précédent : {days}.',
   'customerPayments.doc.term': 'Vous avez jusqu’au {day} inclus pour payer.',
+  'customerPayments.doc.clause':
+    'Si vous ne payez pas dans ce délai, nous demanderons aussi, selon nos conditions : {clause}. Avant la fin de ce délai, nous ne réclamons ni frais, ni intérêts, ni indemnité.',
   'customerPayments.doc.now': 'Nous vous demandons de payer ce montant maintenant.',
   'customerPayments.doc.account': 'Compte : {account}, avec la mention {number}.',
   'customerPayments.doc.noCosts': 'Ce rappel est gratuit. Nous n’y réclamons ni intérêts ni frais.',
@@ -8950,6 +8970,8 @@ export const pagesFr: PageMessages = {
   'toPay.group.no-day': 'Sans échéance',
   'toPay.group.credit': 'Notes de crédit à imputer',
   'toPay.group.settled': 'Payées',
+  'toPay.noDayHint':
+    'Pas d’accord sur le paiement ? Entre entreprises, vous payez alors dans les 30 jours de la réception de la facture, ou de la livraison ou des travaux s’ils sont venus après. Si vous payez plus tard, le fournisseur peut demander des intérêts et 40 €, même sans mise en demeure (loi du 2 août 2002, art. 4 à 6).',
   'toPay.total': 'Total {amount}',
   'toPay.stillOpen': '{amount} à payer',
   'toPay.gross': '{amount} TVA comprise',
@@ -9014,6 +9036,8 @@ export const pagesFr: PageMessages = {
   'bankruptcy.kind.work': 'Travaux non facturés',
   'bankruptcy.kind.material': 'Matériel à nous sur le chantier',
   'bankruptcy.kind.other': 'Autre chose',
+  'bankruptcy.ownGoods':
+    'Ce matériel est-il encore à vous ? Une déclaration de créance ne le fait pas revenir. L’action en revendication doit être intentée avant que le curateur dépose le premier procès-verbal de vérification des créances, sinon ce droit est perdu (art. XX.194). Ce jour figure dans le jugement et peut suivre de près la déclaration. Appelez votre avocat maintenant.',
   'bankruptcy.description': 'Description',
   'bankruptcy.amount': 'Montant en euros',
   'bankruptcy.removeLine': 'Supprimer la ligne',
@@ -9041,15 +9065,22 @@ export const pagesFr: PageMessages = {
   'bankruptcy.totalWithout': 'Total {amount}, lignes sans montant : {count}',
   'bankruptcy.noAmount': 'pas encore de montant',
   'bankruptcy.late':
-    'Une déclaration tardive ne donne droit qu’à ce qui n’est pas encore réparti, à vos frais. Ce droit prend fin un an après le jugement, vers le {day}. Appelez votre avocat.',
+    'Une déclaration tardive ne donne droit qu’à ce qui n’est pas encore réparti, à vos frais. Ce droit prend fin dès que les créanciers sont convoqués à l’assemblée de clôture, et en règle générale au plus tard un an après le jugement, vers le {day}. Appelez votre avocat maintenant.',
   'bankruptcy.lateOver':
-    'Le droit à une déclaration tardive prend fin un an après le jugement. C’était vers le {day}. Appelez votre avocat.',
+    'En règle générale, le droit à une déclaration tardive prend fin un an après le jugement. C’était vers le {day}. Il existe quelques exceptions, par exemple si un autre tribunal a statué sur votre créance. Appelez votre avocat.',
   'bankruptcy.source':
-    'Code de droit économique, art. XX.155, § 1er et XX.165, § 1er. Non relu par un spécialiste.',
+    'Code de droit économique, art. XX.155, § 1er, XX.156, XX.165, alinéas 2 à 4, et XX.194. Non relu par un spécialiste.',
+  'bankruptcy.vat':
+    'Vous pouvez parfois récupérer la TVA d’une facture que votre client ne paiera plus. En cas de faillite, ce droit naît le jour du jugement (arrêté royal n° 4, art. 3). Demandez à votre comptable ce qu’il faut faire.',
   'bankruptcy.doc.title': 'Créance dans la faillite de {name}',
   'bankruptcy.doc.creditor': 'Créancier',
+  'bankruptcy.doc.ownNumber': 'Numéro d’entreprise du créancier',
+  'bankruptcy.doc.partyNumber': 'Numéro d’entreprise du failli',
+  'bankruptcy.doc.toComplete': '[à compléter]',
   'bankruptcy.doc.attach':
     'À joindre à la déclaration : les factures, la commande ou le devis, et la preuve des travaux et livraisons.',
+  'bankruptcy.doc.state':
+    'Indiquez aussi dans la déclaration votre siège ou domicile, et tout privilège, hypothèque ou sûreté. Sans ces données, le curateur peut rejeter la créance ou la traiter comme ordinaire (art. XX.156). Si un particulier s’est porté garant, indiquez son nom et son adresse dans la déclaration ou dans les trois mois du jugement, sinon il est libéré.',
   'bankruptcy.failed': 'Cela n’a pas fonctionné. Vérifiez les champs et réessayez.',
   'bankruptcy.error.switched-off':
     'Les dossiers de faillite sont désactivés dans les choix de l’entreprise.',
