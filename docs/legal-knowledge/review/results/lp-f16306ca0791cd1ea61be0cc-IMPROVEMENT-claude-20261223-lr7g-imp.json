@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f16306ca0791cd1ea61be0cc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+  "startedAt": "2026-12-24T19:12:05Z",
+  "completedAt": "2026-12-24T19:12:05Z",
+  "assigned": [
+    "lk-1382e93c-dd6f-4dc1-99cc-35f5827219c2",
+    "lk-23bf0453-8653-4058-b393-280b2ea1fd70",
+    "lk-3a59ab79-4eb5-4a28-91fa-f130da600156",
+    "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+    "lk-61a6f066-cbbd-4876-9667-c2b5cd6088bf",
+    "lk-68e8d040-21b7-464c-b9c0-e6c40f7a9f58",
+    "lk-7fd207e3-a390-4eb1-ae76-70f527cf98db",
+    "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+    "lk-b00f1931-0547-4f75-9e3d-87eb37df6710",
+    "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+    "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+    "lk-da1c7f15-97b6-408d-a08e-3f3eb7b91607",
+    "lk-db6b17e0-81f9-4adc-a93c-88399df6ad37",
+    "lk-df0a6604-138b-4fbf-a41b-a28bf468b24a",
+    "lk-e3751165-e778-47a2-9358-f6c71dd9d46f",
+    "lk-e6892a74-cf9c-4af4-9c51-c437de297369",
+    "lk-e6a09da7-a76e-4528-8dad-bca538588773",
+    "lk-e6afc984-3f46-48ac-b91a-aa98793280b5",
+    "lk-e723b887-29ed-403b-a23e-b5db1349fd5f",
+    "lk-f17070ca-a6af-4c75-80d4-8355a94c6d34",
+    "lk-f2fc2792-cd1c-4de6-9a52-138532668e7b",
+    "lk-f3a2e667-6616-4dfa-9879-69300bb46639",
+    "lk-f84bd07f-425d-4b4d-b865-02c48614bf3c",
+    "lk-fe67b449-e9ee-426a-8b0c-4581ce95657b",
+    "lk-ffc5337b-3612-4f00-8eb2-2aa566cb0c14"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1382e93c-dd6f-4dc1-99cc-35f5827219c2",
+      "inputSha256": "a30206327755d985f17b2e48198ae718f60d0cf4c81b0cdde4a7388c8f61dd23",
+      "outputSha256": "cc500f3caba0a471feb293d0141d1688297c927cfba0a02b8a6f958a81d81b9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2026-01-01. The record states the wage threshold of EUR 4,284, which the FPS Employment notice (guidance) gives from 1 January 2026; that is the latest start among the parts stated. Art. 29 of the Act of 3 July 1978 itself applies from 1 January 2024, with lower thresholds in 2024 and 2025.",
+          "resolutionEvidence": [
+            "p-bd059509e72943d64bc8bb43",
+            "p-eca1716041c4fb19970a9bd4",
+            "p-64839e5c2bc0c718cd0ff6dd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23bf0453-8653-4058-b393-280b2ea1fd70",
+      "inputSha256": "12715b93708d1420dd41c705228fae388b607a1239e12f0f302179242fa35e63",
+      "outputSha256": "ed354d6489531b84ad19a6de7ca8a8105cd9bc2b8b6ffc9254f38cef6137b6b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2018-02-15. Art. 77/4, § 1, of the Act of 3 July 1978: the commitment in item 4 comes from art. 10 of the Act of 15 January 2018, in force 15 February 2018. That is the latest start among the parts stated. The rest of art. 77/4 applies from 1 January 2012 and the RVA channel names it from 1 August 2016. The criteria of art. 77/1, § 4, to which the record only refers, changed later (last on 3 December 2023).",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108", "p-3f6f20f1d4d1cabc6038cdb5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3a59ab79-4eb5-4a28-91fa-f130da600156",
+      "inputSha256": "b66d3d3b7f91789e70ca129a9fcd8b056e214f6e4cbcfb491e6ebe894140eb55",
+      "outputSha256": "f0401f751b9dce1fa6146d6f89c0660c15c216c15701ca217eb121ccaf7b4909",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2016-08-01. Art. 2 of the Royal Decree of 14 November 2011 names art. 77/4 and art. 51, § 3quater, only since art. 5 of the Royal Decree of 12 July 2016, in force 1 August 2016. That is the latest start among the binding parts stated. The electronic duties in the Act of 3 July 1978 are older (1 October 2011 and 1 October 2012). The RVA page cited as guidance is the version of 20 September 2024; the start of that practice is not shown.",
+          "resolutionEvidence": ["p-3f6f20f1d4d1cabc6038cdb5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+      "inputSha256": "dd5c241843ab55670f747fd6f10a46ae152be3ae07ce40207a05571b082e1db8",
+      "outputSha256": "e51b0ec6c6e214fb6ab6d33e10c90d51564ae31035be6de86f9a425f1229b953",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2012-01-01. Art. 77/4, § 7, of the Act of 3 July 1978 was inserted by art. 21 of the Act of 12 April 2011, in force 1 January 2012, and the parts stated show no later amendment in the archived text. The sixth paragraph (double supplement) has an undetermined start and is stated in the record as not in force.",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-61a6f066-cbbd-4876-9667-c2b5cd6088bf",
+      "inputSha256": "24c6bd3f619ff0e3bfa3e80d18e39a8b0f51f2af39f40e3f85e0649d72f4838a",
+      "outputSha256": "237165f3cdc563c304c41bb8dda3281ad676bb4eec214c5a9b09bb03e3eec1b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2006-08-01. The record also states art. 46, § 2, of the Royal Decree of 25 November 1991, whose current text comes from art. 3 of the Royal Decree of 28 July 2006, in force 1 August 2006. That is the latest start among the binding parts stated. Art. 51bis of the Act of 3 July 1978 is older (introduced in 1983, extended in 1985, last amended on 13 May 2003). The RVA leaflet cited as guidance is from 2025; the start of that practice is not shown.",
+          "resolutionEvidence": ["p-754a243ed6ab447205274a03", "p-1480a7883b2375ca735b67a7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-68e8d040-21b7-464c-b9c0-e6c40f7a9f58",
+      "inputSha256": "e7d51e4af3a401c10e9ae1c5596ab29e9541e1b70401b6fe827e12f4f2a4dd77",
+      "outputSha256": "c0c6f9edafaa668f4a2e02dc76ff0426647511d0ad0d7462f12dfefd313e9c34",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2012-01-01. Art. 77/4, § 2, of the Act of 3 July 1978 was inserted by art. 21 of the Act of 12 April 2011, in force 1 January 2012, and the parts stated show no later amendment in the archived text. The criteria of art. 77/1, § 4, to which the record only refers, changed later (last on 3 December 2023).",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7fd207e3-a390-4eb1-ae76-70f527cf98db",
+      "inputSha256": "e3176fe3a21917c608e434afebac024cf460e052b9d174983e9afa9174a59169",
+      "outputSha256": "865787ef09549d3ce62d9e034a20eacc5e6979638b8cabe0564d89b182a96ea9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2011-10-01. Art. 51 of the Act of 3 July 1978: the electronic form in § 2, fifth paragraph, to which § 6 refers, comes from art. 7 of the Act of 4 July 2011, in force 1 October 2011. That is the latest start among the binding parts stated. Paragraph 6 is older (wording of 18 November 2002) and the PC 124 Royal Decree of 30 July 2010 applies from 3 September 2010. The RVA leaflet cited as guidance is from 2025; the start of that practice is not shown.",
+          "resolutionEvidence": ["p-1b253d1764db47c90e70bbce", "p-68f45fba816c17bac0bfe17e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+      "inputSha256": "75670ce9a52f23b3d8800cd9e01038c7583d437af124eae7b497222f9848d1c6",
+      "outputSha256": "5961d8f3faea93c6b3593bf43f93c955724df7e4771247a6a014ed94b371ba95",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2012-01-01. Art. 77/5 of the Act of 3 July 1978 was inserted by art. 22 of the Act of 12 April 2011, in force 1 January 2012, and the parts stated show no later amendment in the archived text.",
+          "resolutionEvidence": ["p-686e0d4654cc8d01c4c7e3dc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b00f1931-0547-4f75-9e3d-87eb37df6710",
+      "inputSha256": "26a15686f5ad8982759fe6ad01ac5bec7af5f2074d7e59e6309401ed153f4515",
+      "outputSha256": "0749fdd09392b4890a3482ace5b1dc00d554a5788bc092cd96e19e50cc58d071",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2014-03-23. Art. 1bis, first paragraph, of the Royal Decree of 14 November 2011 has its current wording from art. 2 of the Royal Decree of 3 February 2014, in force 23 March 2014. That is the latest start among the binding parts stated. The wage duty in art. 50 of the Act of 3 July 1978 and the Royal Decree of 3 May 1999 apply from 1 January 1999, and the exemption has its wording from 1 October 2012. The RVA sheet E29 cited as guidance is from 2026; the start of that practice is not shown.",
+          "resolutionEvidence": [
+            "p-4dca780e033145e94c78620e",
+            "p-f9a720149dbb3562e262ba60",
+            "p-14098c14dd502a9c0e98ccc2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+      "inputSha256": "816ed985cf18fb0260b9d7b3889de3276c59b8b22953f3045c87d9871dc24623",
+      "outputSha256": "952833730e1ef442e58c5f84c0ac86f8250b6854c31d97600e2b68d93d46fe81",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2012-01-01. Art. 77/7 of the Act of 3 July 1978 was inserted by art. 24 of the Act of 12 April 2011, in force 1 January 2012, and the parts stated show no later amendment in the archived text. The same holds for art. 77/4, § 5 (art. 21 of that Act).",
+          "resolutionEvidence": ["p-ec8dff3b18adb7a8e4c803ab", "p-1ea0384af18cd8360f326108"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+      "inputSha256": "273b59e5f59213d3f6e489e0bb7e1168750ca5c62c75e3b8c30de93eabf09f0e",
+      "outputSha256": "50440c00c1f1f75381e0e37eacec9f60f119588c3a114f76cdcc688a165f6003",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2016-08-01. Art. 2 of the Royal Decree of 14 November 2011 names art. 77/4, § 1/1, only since art. 5 of the Royal Decree of 12 July 2016, in force 1 August 2016. That is the latest start among the parts stated. The duty itself in art. 77/4, § 1/1, of the Act of 3 July 1978 applies from 1 October 2012.",
+          "resolutionEvidence": ["p-3f6f20f1d4d1cabc6038cdb5", "p-1ea0384af18cd8360f326108"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-da1c7f15-97b6-408d-a08e-3f3eb7b91607",
+      "inputSha256": "f1039b37cb24568f4831e642064e96e9d202d86dab90a1b1ab32eaad688c23f9",
+      "outputSha256": "902938d0420dcdd89525587c3d12b38e99cc608d7b7dc631c9a94d2ecccdd4b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts used. Art. XII.28 of the Code of Economic Law has applied since 28 September 2016, but the record also states Regulation (EU) No 910/2014 (eIDAS) as amended in 2024. 20 May 2024 is the date of the archived consolidated version of that Regulation. The amending Regulation (EU) 2024/1183 and its own entry-into-force article are not archived, so this date rests on the consolidation header. An earlier wording applied before.",
+          "resolutionEvidence": ["p-6669363459f4dba858ecf99e", "p-9e32052aad257e1c941c1a8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e32052aad257e1c941c1a8e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-db6b17e0-81f9-4adc-a93c-88399df6ad37",
+      "inputSha256": "df2ca6fe7794a5eaeefc1b3034a30061579b9d5cdac75aea8cf744360579acd8",
+      "outputSha256": "16229b44d375bd95be2ba269fdb19d0661385ff8a552872f8591bbce1e62ccd8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. XII.25 of the Code of Economic Law was inserted by art. 7 of the Act of 21 July 2016, in force 28 September 2016. § 4, which the record states, carries no later amendment mark; the later marks concern other paragraphs.",
+          "resolutionEvidence": ["p-b49010060ccb2e281a2222a5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-df0a6604-138b-4fbf-a41b-a28bf468b24a",
+      "inputSha256": "988f12265baa66c5bf96f14828870449c43c063047f0f084f8b20d850dbae290",
+      "outputSha256": "b17c1d4edd9b1bde89d8bb118d666fb878d2bf2c02a6f4d0f8f57a87db338b2b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "The current wording of art. XII.16 of the Code of Economic Law follows art. 9 of the Act of 20 September 2018, in force 20 October 2018. An earlier wording applied from 31 May 2014.",
+          "resolutionEvidence": ["p-d18bd77c288a51ce7263d90d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d18bd77c288a51ce7263d90d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e3751165-e778-47a2-9358-f6c71dd9d46f",
+      "inputSha256": "29692d990ebf634a12286d52f7b4c506ac4c28e286573d5acf1999b299fe9611",
+      "outputSha256": "1c93c547c355502737e238d5179003e2d95c7978bbb9c55b1f9b9e3c403d97f9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2014-03-23. Art. 1bis, first paragraph, of the Royal Decree of 14 November 2011 has its current wording from art. 2 of the Royal Decree of 3 February 2014, in force 23 March 2014. That is the latest start among the binding parts stated. Art. 50, third paragraph, of the Act of 3 July 1978 has its wording from 1 October 2011. An earlier version of art. 1bis applied from 1 October 2012. The RVA sheet E29 cited as guidance is from 2026; the start of that practice is not shown.",
+          "resolutionEvidence": ["p-4dca780e033145e94c78620e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e6892a74-cf9c-4af4-9c51-c437de297369",
+      "inputSha256": "341cb571e0714a188f392e52f4174d7179d3061c5a661839965f026de55bf3bf",
+      "outputSha256": "3fb43583279b20c7e2b2445b2f81e0fdff7be8af7b83972fae9c8e324f6ad256",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts used: the current definition of a linked credit agreement in Book I of the Code of Economic Law, amended by art. 2 of the Act of 20 July 2026, applies from 20 November 2026. Art. VII.91 in its current wording applies from 14 August 2026; the other parts are older. An earlier wording applied before. The transitional rules of the 2026 Act are not archived, so older credit agreements were not checked.",
+          "resolutionEvidence": ["p-6bbe870f3da63c332a2f77da", "p-a6b668e6e5f1c4a9e0eb9c6c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bbe870f3da63c332a2f77da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b668e6e5f1c4a9e0eb9c6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e6a09da7-a76e-4528-8dad-bca538588773",
+      "inputSha256": "6feb46e4a8a7a1932a5ba3cde6ce8f9de1fa5d83b15f86d2ca9a47a6db44b53d",
+      "outputSha256": "8bc2397c7e673c12cc42b1995889b8a012fe8589281bb757bb00c7af1e07f985",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. XX.138 of the Code of Economic Law was inserted by art. 3 of the Act of 11 August 2017, in force 1 May 2018. The change of 1 September 2023 only affects a word in the third paragraph, which the record does not use.",
+          "resolutionEvidence": ["p-d7d9d5b98ed5854b2e0029a9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7d9d5b98ed5854b2e0029a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e6afc984-3f46-48ac-b91a-aa98793280b5",
+      "inputSha256": "1e3c0b183bc4997974c8716bee0cabc30ec9727c7d771c8a2e5f730c72521e2d",
+      "outputSha256": "9df4b83722f567f4da1ebfec84e75fc62a1c32ac5adc050ed656cf2ea3e2bf48",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts used: the rounding rule of art. VI.7/1 of the Code of Economic Law, stated as an exception, applies in its current wording from 1 December 2019. The main rule of art. VI.4 has applied in its current wording since 1 October 2014, so it applied earlier without this rounding wording.",
+          "resolutionEvidence": ["p-3207ce69490222401948bf65", "p-e3ea0e57fdfac00bb020675f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3207ce69490222401948bf65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ea0e57fdfac00bb020675f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e723b887-29ed-403b-a23e-b5db1349fd5f",
+      "inputSha256": "9e0165bc76645580e9ef106e5ef7dae378c10f20be4c79e668494689cf6da23c",
+      "outputSha256": "e84e7d83e89429bc87bb724afcac037692a131a8e658fdd036b6630ed7bd704c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2012-10-01. Art. 77/4, § 6, of the Act of 3 July 1978: the sanctions for a missing monthly report and for combined failures come from art. 13 of the Act of 22 June 2012, in force 1 October 2012. That is the latest start among the parts stated. The sanctions on notice and duration apply from 1 January 2012.",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f17070ca-a6af-4c75-80d4-8355a94c6d34",
+      "inputSha256": "6e5b8b7e1d98ac7a4589c39881f60b10e469359e079380ca2b304de95c91722e",
+      "outputSha256": "e6964845749be4c13bd175e6709e8a6bdbc4d0a60cd991329c9ea12747b35576",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2014-03-23. Art. 1bis, first paragraph, of the Royal Decree of 14 November 2011 has its current wording from art. 2 of the Royal Decree of 3 February 2014, in force 23 March 2014. That is the latest start among the binding parts stated. Art. 50 of the Act of 3 July 1978 has its wording from 1 October 2011 (third paragraph) and 1 October 2012 (exemption). An earlier version of art. 1bis applied from 1 October 2012. The RVA sheet E29 cited as guidance is from 2026; the start of that practice is not shown.",
+          "resolutionEvidence": ["p-4dca780e033145e94c78620e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f2fc2792-cd1c-4de6-9a52-138532668e7b",
+      "inputSha256": "999f586a290b1c4352b20d76ecee72e42338773dd58c1a2712a8518bcd9f53ed",
+      "outputSha256": "4fdc42d40e8ef275112afef97d72ccff085c8351740e3f8f6dcb863fb76cb9f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts used. The confirmation under art. VI.46 § 7 of the Code of Economic Law must contain the information of art. VI.45 § 1, and that list was amended by art. 8 of the Act of 22 July 2026, in force 27 September 2026. § 7 itself has applied since 31 May 2014, so the duty applied earlier with a shorter list. The transitional rules of the 2026 Act are not archived.",
+          "resolutionEvidence": ["p-048ca0d4969ab32f1fcc952e", "p-9794f1b7686cf48995297390"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-048ca0d4969ab32f1fcc952e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9794f1b7686cf48995297390",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f3a2e667-6616-4dfa-9879-69300bb46639",
+      "inputSha256": "16c937f5538f4285eef4016e57f83d2e81ecbb1fb3cd94fbbe4c23cdb0753bcd",
+      "outputSha256": "e9db3cd4e9495ebca09c3a1eedbac590537a6201a48ed419859c89048d4bc092",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "The current wording of art. VI.91/1 of the Code of Economic Law follows art. 22 of the Act of 9 February 2024, in force 31 March 2024. An earlier wording applied before.",
+          "resolutionEvidence": ["p-33928fffd760cb8a5204a764"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f84bd07f-425d-4b4d-b865-02c48614bf3c",
+      "inputSha256": "1bc4246b0e16068083ca85673ea564d69207ab33de32f39776e3211e2e29de80",
+      "outputSha256": "986851cba4910a65ed5b0c1feb35dc8cc8fc37580957a6f8fd63960372127605",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts used: the definition of undertaking in the Code of Economic Law, amended by art. 45 of the Act of 15 April 2018, applies from 1 November 2018. The duties themselves are older (parts from 9 November 2015 and 4 May 2017), so an earlier wording applied before.",
+          "resolutionEvidence": ["p-6665efdb0307821166abeb74"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6665efdb0307821166abeb74",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fe67b449-e9ee-426a-8b0c-4581ce95657b",
+      "inputSha256": "618771bd1c6517f0b1d6037f6d440f8b80e05b3f75a621f2c23ca05463d2c4ba",
+      "outputSha256": "7fd6a03678e1dc74d0b556c363896a00053e372db0e7bb0b16c8a37dc52d1e3b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "The current wording of art. XVII.12 of the Code of Economic Law follows art. 37 of the Act of 4 April 2019 and applies from 1 December 2020 according to the consolidation. Transitional rules for older contracts were not checked.",
+          "resolutionEvidence": ["p-590e22e59a606ad65bc2e0cd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-590e22e59a606ad65bc2e0cd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ffc5337b-3612-4f00-8eb2-2aa566cb0c14",
+      "inputSha256": "45693e04915621948417166d660062ac1beb4101d0c06ea16f5886a52767af33",
+      "outputSha256": "cea01981e7466bb007df14d1571c61ba1daf064217e477ddc029311cd3805d09",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. XII.6 was inserted in Book XII of the Code of Economic Law by art. 3 of the Act of 15 December 2013, in force 31 May 2014. The scope rule and the definitions used started the same day.",
+          "resolutionEvidence": ["p-be812b72efb768f28ca6592f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be812b72efb768f28ca6592f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-31dc2844-cc82-424e-85a0-7eeb33574101 and validate.history fr-ccd6861d-6b28-4501-b590-5dbea0f85f70",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}
