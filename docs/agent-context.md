@@ -16,7 +16,7 @@ Do not automatically load all of STATUS, ROADMAP, the implementation plan, decis
 
 ## Application development
 
-- Select the assigned ticket in [the implementation plan](implementation-plan.md) or, if unassigned, consult [the roadmap](../ROADMAP.md) and current status in [STATUS](../STATUS.md). Read the relevant ticket only; a BC ticket has its own page, linked from [the BC queue](belgian-construction-plan.md).
+- Select the assigned ticket in [the implementation plan](implementation-plan.md) or, if unassigned, consult [the roadmap](../ROADMAP.md) and current status in [STATUS](../STATUS.md). Read the relevant ticket only; each ticket has its own page, linked from the plan or, for a BC ticket, from [the BC queue](belgian-construction-plan.md).
 - Read [detailed workflow](agent-guidance.md#workflow), [test expectations](agent-guidance.md#test-expectations) and affected architecture, security and feature sections via the [documentation directory](README.md).
 - Read the applicable ADR, API contract, data model or deployment instructions when the change affects them. Update the owning documents and evidence as required.
 

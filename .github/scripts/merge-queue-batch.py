@@ -453,7 +453,7 @@ APPLICATION_EXACT = {"contracts/openapi.yaml", "database/seed/demo-company.sql",
 def application_code(path):
     """Application source, its tests, contract, migrations and demo data; never CI, dependencies or deployment."""
     return bool(path in APPLICATION_EXACT or MIGRATION.fullmatch(path) or re.fullmatch(
-        r"(?:(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)"
+        r"docs/demo-guide/[a-z-]+\.md|(?:(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)"
         r"|(?:backend/test|tests/e2e)/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.ts)", path))
 
 

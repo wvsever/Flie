@@ -37,7 +37,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
 | What works today and what is next, with one page per area in `docs/status/` | [STATUS.md](../STATUS.md); superseded notes in the [status history](status-history.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
-| Implementation tickets, dependencies and release gates | [docs/implementation-plan.md](implementation-plan.md); earlier tasks and notes in the [plan history](implementation-plan-history.md) |
+| Implementation tickets, dependencies and release gates, with one page per ticket in `docs/implementation-plan/` | [docs/implementation-plan.md](implementation-plan.md); earlier tasks and notes in the [plan history](implementation-plan-history.md) |
 | Architecture and runtime boundaries | [ARCHITECTURE.md](../ARCHITECTURE.md) |
 | Project decisions and their status, with one page per decision in `docs/decisions/` | [docs/decisions.md](decisions.md) |
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
@@ -47,7 +47,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Legal texts saved on 5 December 2026: what they say and what Flie should do | [docs/legal-analysis-2026-12-05.md](legal-analysis-2026-12-05.md) |
 | Legal texts read on 6 December 2026: second reading, what they say and what Flie should do | [docs/legal-analysis-2026-12-06.md](legal-analysis-2026-12-06.md) |
 | Legal reading of 23 December 2026: new business cases BC48 to BC63 and what was left out | [docs/legal-analysis-2026-12-23.md](legal-analysis-2026-12-23.md) |
-| Decisions awaiting the owner: one checklist | [docs/owner-decisions.md](owner-decisions.md) |
+| Decisions awaiting the owner: what is open now, with the full items in `docs/owner-decisions/` | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
 | Delivery and operational risks | [docs/risks.md](risks.md) |
@@ -133,7 +133,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |
-| Try Flie with the demo company, by role (for evaluators) | [docs/demo-guide.md](demo-guide.md) |
+| Try Flie with the demo company, with one page per role (for evaluators) | [docs/demo-guide.md](demo-guide.md) |
 | Connecting a company's own AI agent, with invented test papers | [docs/agent-connector.md](agent-connector.md) |
 | Company deployment with an AI agent | [docs/company-deployment.md](company-deployment.md) |
 | Local development and deployment engineering | [docs/deployment.md](deployment.md) |
