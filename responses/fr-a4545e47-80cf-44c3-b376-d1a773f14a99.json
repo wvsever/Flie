@@ -1,0 +1,366 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T11:56:28Z",
+  "executorCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "requestCommit": "0de1689eb6a0b803f85606272d694685d84b09a0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 353937957,
+   "processPeakRssBytes": 813178880,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 353937730,
+   "waitedChildCpuNanoseconds": 3085000,
+   "waitedChildPeakRssBytes": 813178880
+  },
+  "runAttempt": "1",
+  "runId": "51579658105",
+  "startedAt": "2026-12-24T11:56:27Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-a4545e47-80cf-44c3-b376-d1a773f14a99",
+ "requestSha256": "d0f6cd14f3ce6804d82f99dc7a3f40054e11a24c6756daa5d9782efd8e16f54b",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "6e7efef9e76adcd9578aa7ab7c5179a819ac1d6d0e3f60c5bfe7632d2992c7c7",
+   "digestVersion": "2",
+   "executorCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+   "mainCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+   "propositionDigests": {
+    "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc": "bc131821ace24a8f4a39a31954412fd367a293629cbdd71005977917211a8550",
+    "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad": "d81a54a29cb5b3f834fdc362e5e7ce686247283f8e06a112af30d1864e0f76ce",
+    "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40": "449e2a749e12a07860ee01899abba712e41f3a5472680960da4c76e99163b1df"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "07e2667a5bd327781ad43ce0100293a546eb580165c0b20d0e73ee38bf300ba1",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "aa5bda27faeb219b6053efcac0b31024b5fe5d041bec6b813b5723172d9d0933",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest aa5bda27faeb; this record has bc131821ace2",
+      "propositionId": "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "bc131821ace24a8f4a39a31954412fd367a293629cbdd71005977917211a8550",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6bbb3682fb737d549841ac50",
+      "sourceId": "klip-delegation-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6bbb3682fb737d549841ac50",
+      "sourceId": "klip-delegation-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8879b82f31bdca30659dc886",
+      "sourceId": "klip-delegation-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0e11d027dbcbdd76896ee526",
+      "sourceId": "klip-amendment-decree-2014-01-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ab9a8a2c2f9c0a34f8dbf1f1",
+      "sourceId": "klip-amendment-decree-2014-01-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc",
+    "valid": true
+   },
+   {
+    "currentDigest": "3dfe04aa6ea294c1499f1a909f42054baf4df22b94077ca8f4f4df12d7a159cb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3dfe04aa6ea2; this record has d81a54a29cb5",
+      "propositionId": "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d81a54a29cb5b3f834fdc362e5e7ce686247283f8e06a112af30d1864e0f76ce",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7ba42d4895f00703105b50d7",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7ba42d4895f00703105b50d7",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7ba42d4895f00703105b50d7",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7ba42d4895f00703105b50d7",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7ba42d4895f00703105b50d7",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7ba42d4895f00703105b50d7",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ebd31c70529b645641435535",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a6bff9ea39f2525e70793d32",
+      "sourceId": "flemish-klip-decree-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a6bff9ea39f2525e70793d32",
+      "sourceId": "flemish-klip-decree-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bc299b641db6edae23fe7011",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-73baaf9b2eb23a05f9a4aa21",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1b96f3a95dd53294d54c5f8f",
+      "sourceId": "klip-amendment-decree-2014-01-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b81d32dcfc1e1ced4e7cf3f8",
+      "sourceId": "flemish-gipod-klip-amendment-decree-2026-01-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b14677bf6c033592689fcdd9",
+      "sourceId": "flemish-gipod-klip-amendment-decree-2026-01-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-fc37b7b2fbb6a624608a8adb",
+      "sourceId": "flemish-gipod-klip-amendment-decree-2026-01-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-bc299b641db6edae23fe7011",
+      "sourceId": "klip-fee-decree-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
+    "valid": true
+   },
+   {
+    "currentDigest": "097520c868215fd9193001c3078807de59b485c9ff2b2ac3e68ac8cb11aa2390",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 097520c86821; this record has 449e2a749e12",
+      "propositionId": "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "449e2a749e12a07860ee01899abba712e41f3a5472680960da4c76e99163b1df",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+      "sourceId": "klip-gigabit-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+      "sourceId": "klip-gigabit-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+      "sourceId": "klip-gigabit-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+      "sourceId": "klip-gigabit-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+      "sourceId": "klip-gigabit-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+      "sourceId": "klip-gigabit-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-94286962816dcaecb6dc3571",
+      "sourceId": "klip-gigabit-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b8cf56478a2a57a4e7910082",
+      "sourceId": "klip-gigabit-decree-2026-justel",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b8cf56478a2a57a4e7910082",
+      "sourceId": "klip-gigabit-decree-2026-justel",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2a014a8e397da066df025d96",
+      "sourceId": "eu-gigabit-infrastructure-act-2024-1309",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3b09cc7daff7fd3d0fc3eb3c",
+      "sourceId": "eu-gigabit-infrastructure-act-2024-1309",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-0d424b20f8ea420e5675c2cf",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0d424b20f8ea420e5675c2cf",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-7d579b744db4614b87bbfe93",
+      "sourceId": "flemish-gipod-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
