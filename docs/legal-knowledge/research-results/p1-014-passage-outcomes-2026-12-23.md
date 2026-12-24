@@ -107,6 +107,14 @@ Every gap in the table above was researched on 24 December 2026. The table keeps
 
 Also recorded: the limits of art. 9.1.17 §§ 1 and 2 ([lk-e4b5e814](../propositions/lk-e4b5e814-a666-47cb-b1b4-16cd0cd5eb04.json), [lk-ea47034f](../propositions/lk-ea47034f-ad3d-4f73-a6e7-cc77c9b01b6f.json), [lk-f970e550](../propositions/lk-f970e550-2c07-4677-98cf-aec49f1adb0b.json), [lk-af6826f7](../propositions/lk-af6826f7-16a4-474f-9631-0c23d0c4fd55.json)), named as unrecorded in the P1-012 report, and art. 9.2.3 § 2 ([lk-4e0d1629](../propositions/lk-4e0d1629-b9aa-44da-968e-5122652139d1.json)), named as unrecorded below.
 
+## Closing state, 24 December 2026
+
+At main `533b3c5160`, 116 of the 200 assigned passages are cited by at least one record and the other 84 have an outcome in this report without a record of their own. All 34 gap passages now have a record.
+
+135 active records cite an assigned passage. For 113 of them the latest published review of the current text passes. The other 22 have no published review of their current text yet, or one that asks for a change. They are older records from other work, or records that other work changed after their review; they stay in the Factory's review queue. A passing review is not a RESEARCH_REVIEWED status, and policy can ask for a second review.
+
+Not established: whether every claim in a passage that a record cites is recorded.
+
 ## Notes and unknowns
 
 - The 157 drafts deferred on 12 December stay deferred. None was copied; a deferred draft never counted as coverage.
