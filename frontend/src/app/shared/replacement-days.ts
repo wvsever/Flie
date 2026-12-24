@@ -177,28 +177,61 @@ export function noticeDeadline(year: number): string {
 }
 
 /**
- * Rest days of blue-collar workers of PC 124 (construction) under royal decree no. 213, set by the
- * royal decree of 4 October 2026 (Gazette 13 October 2026, in force 23 October 2026), arts. 2 and
- * 3, saved as `pc124-rest-days-royal-decree-2026-10-04` in legal-sources/. Offered as a suggestion
- * with that decree as source.
+ * Rest days of blue-collar workers of PC 124 (construction) under royal decree no. 213. For 2026:
+ * the royal decree of 18 May 2022, art. 5, as replaced by the royal decree of 19 December 2025
+ * (`pc124-rest-days-royal-decree-2025-12-19`). For 2027 and 2028: the royal decree of 4 October 2026
+ * (Gazette 13 October 2026, in force 23 October 2026), arts. 2 and 3
+ * (`pc124-rest-days-royal-decree-2026-10-04`). Offered as a suggestion with that decree as source.
  */
 export const DECREE_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
+  2026: ['2026-01-02', '2026-05-15', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24'],
   2027: ['2027-11-02', '2027-11-03', '2027-11-04', '2027-11-05', '2027-11-12', '2027-12-24'],
   2028: ['2028-01-04', '2028-01-05', '2028-01-06', '2028-01-07', '2028-05-26', '2028-10-30'],
 };
 
 /**
- * Further rest days of the PC 124 collective agreement of 2 July 2026 on rest days
- * (no. 200903/CO/124), art. 6: one list for 2028. No royal decree making this agreement binding
+ * Further rest days in the PC 124 collective agreements, the same for every company; the two days
+ * of 2026 and of 2027 that depend on the regime are in `REGIME_REST_DAYS`.
+ *
+ * 2026: agreement of 10 February 2022 (172954/CO/124), art. 2, as changed by the agreement of
+ * 28 October 2025 (196413/CO/124, `pc124-cao-2025-10-28-rest-days-2026`), generally binding by the
+ * royal decree of 5 March 2026 (`pc124-rest-days-cao-binding-2026-03-05`).
+ *
+ * 2027 and 2028: agreement of 2 July 2026 (200903/CO/124), arts. 3 and 6. No royal decree making this agreement binding
  * was found, so they are offered with when the agreement binds (Act of 5 December 1968, arts. 25
  * and 26): its notice appeared in the Gazette of 17 August 2026 (`cao-deposit-notice-2026-08-17`,
  * "geldigheidsduur : van 01/11/2026") and the agreement enters into force on 1 November 2026 (its
  * art. 19, `pc124-cao-2026-07-02-rest-days`), so it binds the other PC 124 employers from 1 November
- * 2026; the fifteen days of art. 26 had run by then. The 2027 days
- * depend on the company's regime (art. 3) and are not suggested.
+ * 2026; the fifteen days of art. 26 had run by then.
  */
 export const AGREEMENT_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
+  2026: ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'],
+  2027: ['2027-12-28', '2027-12-29', '2027-12-30', '2027-12-31'],
   2028: ['2028-10-31', '2028-11-02', '2028-11-03', '2028-12-27', '2028-12-28', '2028-12-29'],
+};
+
+export type RestDayRegime = 'A' | 'B';
+export interface RegimeRestDays {
+  readonly regime: RestDayRegime;
+  readonly dates: readonly string[];
+}
+
+/**
+ * The two rest days that depend on the regime (same agreements: art. 2 of 172954 for 2026, art. 3
+ * of 200903 for 2027; 2028 has none). A is the default for establishments in the Flemish Region and
+ * the municipalities of the German-speaking Community, B for the rest of the Walloon Region; a
+ * company could choose the other one, and chooses itself for Brussels (arts. 2/1 and 2/2 of 172954,
+ * arts. 4 and 5 of 200903). Flie does not know the choice, so the administrator picks one.
+ */
+export const REGIME_REST_DAYS: Readonly<Record<number, readonly RegimeRestDays[]>> = {
+  2026: [
+    { regime: 'A', dates: ['2026-04-07', '2026-04-08'] },
+    { regime: 'B', dates: ['2026-04-29', '2026-04-30'] },
+  ],
+  2027: [
+    { regime: 'A', dates: ['2027-03-30', '2027-03-31'] },
+    { regime: 'B', dates: ['2027-05-04', '2027-05-05'] },
+  ],
 };
 
 function uncovered(dates: readonly string[], entries: readonly CalendarEntry[]): string[] {
@@ -228,6 +261,21 @@ export function missingAgreementRestDays(
     (AGREEMENT_REST_DAYS[year] ?? []).filter((date) => !decree.includes(date)),
     entries,
   );
+}
+
+/**
+ * The regimes of `year` to choose from, each with its days that no rest-day entry covers yet. Once a
+ * day of one regime is entered, that is the company's regime and the other is no longer offered.
+ */
+export function missingRegimeRestDays(
+  year: number,
+  entries: readonly CalendarEntry[],
+): readonly RegimeRestDays[] {
+  const regimes = REGIME_REST_DAYS[year] ?? [];
+  const chosen = regimes.filter(({ dates }) => uncovered(dates, entries).length < dates.length);
+  return (chosen.length > 0 ? chosen : regimes)
+    .map(({ regime, dates }) => ({ regime, dates: uncovered(dates, entries) }))
+    .filter(({ dates }) => dates.length > 0);
 }
 
 const STORAGE_KEY = 'flie.calendar.usualDaysOff';

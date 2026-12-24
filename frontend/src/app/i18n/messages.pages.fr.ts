@@ -316,11 +316,11 @@ export const pagesFr: PageMessages = {
   'catchUp.owedSundayFull':
     'Si le travail du dimanche était permis, une journée entière de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
   'catchUp.owedSundayHalf':
-    'Si le travail du dimanche était permis, au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
+    'Si le travail du dimanche était permis, au moins une demi-journée de repos compensatoire au plus tard le {date}, avant ou après 13 heures, avec au plus cinq heures de travail ce jour-là (loi sur le travail, art. 16).',
   'catchUp.owedHolidayFull':
     'Si le travail du jour férié était permis, une journée entière de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
   'catchUp.owedHolidayHalf':
-    'Si le travail du jour férié était permis, au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
+    'Si le travail du jour férié était permis, au moins une demi-journée de repos compensatoire au plus tard le {date}, avant ou après 13 heures, avec au plus cinq heures de travail ce jour-là (loi sur les jours fériés, art. 11).',
   'catchUp.next':
     'Planifiez une absence sur la page Planning et cochez Jour de repos compensatoire, ou approuvez la demande de repos compensatoire du travailleur.',
   'catchUp.open': 'Ouvert',
@@ -400,7 +400,7 @@ export const pagesFr: PageMessages = {
   'workingTime.next.sundayFull':
     'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, une journée entière de repos compensatoire est due au plus tard le {date} (art. 16).',
   'workingTime.next.sundayHalf':
-    'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, au moins une demi-journée de repos compensatoire est due au plus tard le {date} (art. 16).',
+    'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, au moins une demi-journée de repos compensatoire est due au plus tard le {date}, avant ou après 13 heures, avec au plus cinq heures de travail ce jour-là (art. 16).',
   'workingTime.next.holiday':
     'Le travail un jour férié n’est permis que là où le travail du dimanche l’est (loi sur les jours fériés, art. 4 et 10) ; si c’était le cas, un repos compensatoire est dû dans les six semaines, au plus tard le {date} (art. 11). L’employeur avertit le fonctionnaire désigné par le Roi au plus tard huit jours après le jour férié, et avant que le repos soit accordé (art. 13 § 3).',
   'workingTime.next.holidayReplaced':
@@ -2486,6 +2486,8 @@ export const pagesFr: PageMessages = {
     "Postes de cette semaine sur un jour de congé de l'entreprise : {n}. Ils restent planifiés ; vérifiez que chacun est voulu.",
   'plan.dayOffWarning':
     "Le {date} est un jour de congé de l'entreprise ({names}). Vous pouvez quand même planifier un poste.",
+  'plan.restDayWarning':
+    'Est-ce un jour de repos de la construction (commission paritaire 124) ? Alors les ouvriers ne peuvent travailler que dans quelques cas, avec un repos compensatoire dans les six semaines, ou sept mois si la CCT admet une période d’intense activité habituelle. La page Jours de congé cite ces cas ; Flie ne suit pas ce repos.',
   'plan.dayOffReason': 'Motif pour travailler le jour de congé (facultatif)',
   'plan.dayOffShift': 'Jour de congé : {reason}',
   'plan.dayOffNoReason': 'Un jour de congé ({names})',
@@ -2517,18 +2519,34 @@ export const pagesFr: PageMessages = {
     'Jours de repos de la construction en {year} selon l’arrêté royal n° 213, pas encore encodés : {dates}.',
   'calendar.restDays.decree.hint':
     'Pour les ouvriers de la commission paritaire 124 (construction), fixés par l’arrêté royal du 4 octobre 2026. Vérifiez qu’ils s’appliquent à votre entreprise avant de les ajouter.',
+  'calendar.restDays.decree.hint2026':
+    'Pour les ouvriers de la commission paritaire 124 (construction), fixés par l’arrêté royal du 18 mai 2022, art. 5, remplacé par l’arrêté royal du 19 décembre 2025. Vérifiez qu’ils s’appliquent à votre entreprise avant de les ajouter.',
   'calendar.restDays.decree.add': 'Ajouter les {n} jours de repos de {year} (arrêté royal)',
   'calendar.restDays.decree.source':
     'Arrêté royal du 4 octobre 2026 fixant les jours de repos des ouvriers de la commission paritaire 124 en vertu de l’arrêté royal n° 213 (Moniteur belge 13 octobre 2026), art. 2 et 3',
+  'calendar.restDays.decree.source2026':
+    'Arrêté royal du 18 mai 2022 sur les jours de repos de la commission paritaire 124, art. 5, remplacé par l’arrêté royal du 19 décembre 2025 (Moniteur belge 31 décembre 2025)',
   'calendar.restDays.decree.name': 'Jour de repos (arrêté royal n° 213)',
   'calendar.restDays.agreement.offer':
-    'Jours de repos supplémentaires de {year} dans la CCT du 2 juillet 2026 du secteur, pas encore encodés : {dates}.',
+    'Jours de repos supplémentaires de {year} dans la CCT du secteur, pas encore encodés : {dates}.',
   'calendar.restDays.agreement.hint':
     'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs membres d’une organisation signataire dès son entrée en vigueur (loi du 5 décembre 1968, art. 19). Elle lie les autres employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (art. 25 et 26). L’avis de la CCT du 2 juillet 2026 a paru au Moniteur du 17 août 2026 et la CCT entre en vigueur le 1er novembre 2026 (son art. 19) ; elle les lie donc depuis le 1er novembre 2026. Aucun arrêté royal la rendant obligatoire n’est conservé.',
+  'calendar.restDays.agreement.hint2026':
+    'CCT du 10 février 2022 (n° 172954/CO/124), art. 2, modifiée par la CCT du 28 octobre 2025 (n° 196413/CO/124). L’arrêté royal du 5 mars 2026 rend cette modification obligatoire : elle vaut pour tous les employeurs de la commission paritaire 124.',
   'calendar.restDays.agreement.add': 'Ajouter les {n} jours de repos de la CCT en {year}',
   'calendar.restDays.agreement.source':
-    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; avis au Moniteur du 17 août 2026, en vigueur le 1er novembre 2026',
+    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 3 et 6 ; avis au Moniteur du 17 août 2026, en vigueur le 1er novembre 2026',
+  'calendar.restDays.agreement.source2026':
+    'CCT du 10 février 2022 sur les jours de repos (n° 172954/CO/124), art. 2, modifiée par la CCT n° 196413/CO/124, rendue obligatoire par l’arrêté royal du 5 mars 2026 (Moniteur belge 17 mars 2026)',
   'calendar.restDays.agreement.name': 'Jour de repos (CCT du 2 juillet 2026)',
+  'calendar.restDays.agreement.name2026': 'Jour de repos (CCT du 28 octobre 2025)',
+  'calendar.restDays.regime.hint':
+    'La CCT donne en plus deux jours de repos en {year} selon un régime. A vaut pour les unités d’établissement en Région flamande et dans les communes de la Communauté germanophone, B pour les autres unités en Région wallonne. L’entreprise pouvait choisir l’autre régime avant le 1er décembre {before}. Pour une unité à Bruxelles, l’entreprise devait choisir elle-même A ou B, avant le 15 décembre {before} (CCT, art. {articles}). Si aucun choix n’a été fait, demandez conseil à votre secrétariat social.',
+  'calendar.restDays.regime.one':
+    'Ajoutez seulement le régime qui vaut pour votre entreprise. Si vos unités suivent des régimes différents, n’ajoutez pas les jours ici : ils vaudraient pour toute l’entreprise.',
+  'calendar.restDays.regime.add': 'Ajouter le régime {regime} : {dates}',
+  'calendar.restDays.work':
+    'Les ouvriers ne peuvent pas travailler ces jours-là. Exceptions : là où le travail du dimanche est permis (loi sur le travail, art. 12), le service à la clientèle chez les négociants en matériaux et, seulement pour les jours de la CCT, une période d’intense activité habituelle. Celui qui travaille reçoit un repos compensatoire dans les six semaines, ou dans les sept mois pour une telle période (arrêté royal n° 213, art. 3 et 4 ; CCT 172954, art. 3 et 4, pour 2026 ; CCT 200903, art. 7 et 8, dès 2027).',
   'calendar.restDaysAdded': 'Jours de repos ajoutés : {n}.',
   'replacement.jointCommittee':
     'Une commission paritaire peut fixer les jours de remplacement ; ils s’appliquent dès qu’un arrêté royal les rend obligatoires (art. 7), et priment alors sur le premier jour habituel d’activité après le jour férié. Pour la construction (CP 124), l’arrêté royal du 7 septembre 2026 fixe les jours de 2027 et 2028. Flie ne connaît pas de tel arrêté pour d’autres secteurs.',
@@ -5723,6 +5741,8 @@ export const pagesFr: PageMessages = {
   'wageCategories.none': 'Aucune catégorie indiquée',
   'wageCategories.crewLeader':
     'Est chef d’équipe : aidé de plusieurs ouvriers, il participe au travail',
+  'wageCategories.crewLeaderPay':
+    'Le chef d’équipe a droit à au moins 10 % de plus que le salaire horaire de sa propre qualification. Si les ouvriers de l’équipe ont des qualifications différentes, il a aussi droit au moins au salaire conventionnel de l’ouvrier le plus qualifié, plus 10 % (art. 14).',
   'wageCategories.from': 'À partir du',
   'wageCategories.add': 'Enregistrer',
   'wageCategories.listTitle': 'Enregistré',
@@ -5757,9 +5777,9 @@ export const pagesFr: PageMessages = {
   'wageCategories.hint.II':
     'Connaissance incomplète d’un des métiers des catégories III et IV, ou une certaine habileté dans le travail habituel (art. 6).',
   'wageCategories.hint.II-A':
-    'Travail de catégorie II avec une aptitude supérieure à la moyenne ; aussi les chauffeurs de véhicules de moins de 18 tonnes de charge utile (art. 7).',
+    'Travail de catégorie II avec une aptitude supérieure à la moyenne ; aussi les chauffeurs de véhicules de moins de 18 tonnes de charge utile (art. 7), sauf les chauffeurs de camion qui ont au moins trois ans d’expérience : ils relèvent de la catégorie III (art. 8).',
   'wageCategories.hint.III':
-    'Connaissance approfondie d’un métier, exercé depuis au moins trois ans avec une habileté et un rendement normaux (art. 8).',
+    'Connaissance approfondie d’un métier, exercé depuis au moins trois ans avec une habileté et un rendement normaux ; aussi les chauffeurs de véhicules de 18 tonnes et plus de charge utile, et les autres chauffeurs de camion ayant au moins trois ans d’expérience (art. 8).',
   'wageCategories.hint.IV':
     'Aptitudes nettement supérieures à la catégorie III ; aussi certains conducteurs d’engins avec deux ans de pratique (art. 9).',
   'wageCategories.hint.foreman':
@@ -5801,7 +5821,7 @@ export const pagesFr: PageMessages = {
     'Selon ces kilomètres, l’ouvrier a droit à un jour de mobilité, à prendre en accord avec vous au plus tard le 31 mars {next}.',
   'travelYear.empty': 'Aucun kilomètre qui compte cette année.',
   'travelYear.limits':
-    'Seuls les jours enregistrés dans Flie et encore conservés comptent : les jours de transport de personnel en entier, les autres à partir de 10 km, le vélo jamais. Source : CCT de la CP 124 du 5 février 2026 (201204/CO/124), art. 5, et du 30 septembre 2019, art. 10. Flie ne sait pas si la CCT de 2026 est rendue obligatoire, et aucun spécialiste n’a vérifié ceci.',
+    'Seuls les jours enregistrés dans Flie et encore conservés comptent : les jours de transport de personnel en entier, les autres à partir de 10 km, le vélo jamais. Source : CCT de la CP 124 du 5 février 2026 (198496/CO/124), art. 5, et du 30 septembre 2019, art. 10. Selon le registre du SPF Emploi du 24 décembre 2026, aucun arrêté royal ne rend la CCT de 2026 obligatoire. Elle lie les membres des organisations signataires et, depuis le 16 avril 2026, les autres employeurs de la CP 124, sauf si un contrat individuel écrit y déroge (loi du 5 décembre 1968, art. 19 et 26). Aucun spécialiste n’a vérifié ceci.',
   'travelDays.role.passenger': 'Passager d’un véhicule de l’entreprise',
   'travelDays.role.driver-staff': 'A conduit du personnel avec un véhicule de l’entreprise',
   'travelDays.role.driver-alone': 'A conduit seul à la demande de l’employeur',
@@ -6501,7 +6521,7 @@ export const pagesFr: PageMessages = {
   'allowances.meals.employer':
     'Si l’entreprise n’accordait pas de chèques avant le 1er avril 2026 : l’employeur paie 1,50 € par chèque dès ce jour et 2,00 € dès le 1er juillet 2026 ; l’ouvrier au moins 1,09 €.',
   'allowances.meals.already':
-    'Si elle en accordait déjà : la part patronale augmente des mêmes montants, jusqu’au maximum légal. Il existe des exceptions pour les entreprises qui les ont instaurés ou augmentés en 2026 ou qui avaient remplacé les écochèques.',
+    'Si elle en accordait déjà : la part patronale augmente des mêmes montants, jusqu’au maximum légal. Des exceptions valent pour les entreprises qui les ont instaurés ou augmentés en 2026 avant le 1er avril (art. 10). Celle qui avait converti les écochèques en un avantage équivalent et le maintient intégralement peut limiter l’instauration ou l’augmentation du 1er avril 2026 à 1,00 € par chèque (art. 20).',
   'allowances.meals.when':
     'Crédités chaque mois. Le nombre est corrigé au plus tard le dernier jour du mois qui suit le trimestre.',
   'allowances.meals.note':
@@ -6518,9 +6538,9 @@ export const pagesFr: PageMessages = {
   'allowances.kit.clothing':
     'L’employeur fournit des vêtements contre la pluie et le froid aux ouvriers qui y sont exposés.',
   'allowances.kit.lodging':
-    'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 16,9503 € pour le logement et 35,4838 € pour la nourriture (montants dès le 1er octobre 2026, indexés chaque trimestre).',
+    'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 16,9503 € pour le logement et 35,4838 € pour la nourriture. Ce sont les montants d’octobre à décembre 2026, adaptés au début de chaque trimestre. Pour 2027, consultez minimumlonen.be.',
   'allowances.kit.note':
-    'Convention du 12 juin 2014. Les montants pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi, modifiée le 8 octobre 2026. Les listes d’outils du secteur et l’arrêté royal de cette convention n’ont pas été lus. Lu le 23 décembre 2026.',
+    'Convention du 12 juin 2014, rendue obligatoire par l’arrêté royal du 10 avril 2015. Les montants pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi, modifiée le 8 octobre 2026. Les listes d’outils du secteur n’ont pas été lues. Lu le 23 décembre 2026.',
   'payRecords.hoursLink': 'Heures avec supplément',
   'payRecords.toolsLink': 'Outils personnels',
   'payRecords.hoursTitle': 'Heures avec un supplément sectoriel',
@@ -8749,7 +8769,7 @@ export const pagesFr: PageMessages = {
   'teamWork.noTime': 'Un travailleur n’a pas de temps approuvé sur ce chantier ce jour-là.',
   'teamWork.list': 'La liste du mois',
   'teamWork.listHint':
-    'Seules les heures d’équipe confirmées comptent. Le critère : au moins un tiers du temps de travail du mois en équipe sur chantier.',
+    'Seules les heures d’équipe confirmées comptent. Le critère : au moins un tiers du temps de travail du mois en équipe sur chantier. La loi compte aussi les heures non travaillées dont vous payez le salaire ; Flie ne les connaît pas, et elles peuvent changer le résultat.',
   'teamWork.hours': 'Équipe sur chantier : {team} heures sur {total} heures enregistrées',
   'teamWork.third': 'Au moins un tiers des heures enregistrées.',
   'teamWork.belowThird': 'Moins d’un tiers des heures enregistrées.',
@@ -8760,7 +8780,7 @@ export const pagesFr: PageMessages = {
   'teamWork.noTimeMonth': 'Aucune heure enregistrée ce mois-ci.',
   'teamWork.download': 'Télécharger le projet de liste (CSV)',
   'teamWork.downloadNote':
-    'Les colonnes des heures payées sans travail, du salaire, du précompte et du salaire horaire restent vides pour votre service de paie.',
+    'Les colonnes des heures payées non travaillées, de la rémunération, du précompte et du salaire horaire sont vides pour votre secrétariat social. Les heures payées non travaillées ont deux colonnes : celles où le travailleur aurait travaillé sur un chantier, et le total. La liste demande aussi l’identité complète de chaque travailleur.',
   'teamWork.sites': 'Preuve par chantier',
   'teamWork.proof.declared': 'Déclaration de travaux : {reference}',
   'teamWork.proof.notRequired': 'Noté comme non requis : {reason}',
@@ -8768,7 +8788,7 @@ export const pagesFr: PageMessages = {
   'teamWork.agency':
     'Pour les intérimaires, c’est l’agence qui demande la dispense. Ils ne figurent pas dans cette liste.',
   'teamWork.source':
-    'CIR 92, art. 275/5, § 5 ; AR/CIR 92, annexe IIIter, V/3 ; cour d’appel d’Anvers, 6 mai 2025, 2023/AR/1570. Non vérifié par un spécialiste. Le salaire horaire minimum pour 2027 n’est pas encore publié.',
+    'CIR 92, art. 275/5, § 5 ; AR/CIR 92, annexe IIIter, V/3 ; cour d’appel d’Anvers, 6 mai 2025, 2023/AR/1570. Non vérifié par un spécialiste. Le salaire horaire minimum de 17,64 € vaut pour 2026 et ne peut pas servir pour 2027 : ce montant est adapté le 1er janvier à l’indice santé de septembre et n’est pas encore publié.',
   'choices.customerPayments.title': 'Paiements des clients',
   'choices.customerPayments.question':
     'L’entreprise suit-elle dans Flie ce que les clients ont payé et les rappels envoyés ?',

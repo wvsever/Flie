@@ -308,11 +308,11 @@ export const pagesEn = {
   'catchUp.owedSundayFull':
     'If the Sunday work was allowed, a full day of catch-up rest by {date} (Labour Act, art. 16).',
   'catchUp.owedSundayHalf':
-    'If the Sunday work was allowed, at least half a day of catch-up rest by {date} (Labour Act, art. 16).',
+    'If the Sunday work was allowed, at least half a day of catch-up rest by {date}, before or after 13:00, with at most five hours of work that day (Labour Act, art. 16).',
   'catchUp.owedHolidayFull':
     'If the holiday work was allowed, a full day of catch-up rest by {date} (Public Holidays Act, art. 11).',
   'catchUp.owedHolidayHalf':
-    'If the holiday work was allowed, at least half a day of catch-up rest by {date} (Public Holidays Act, art. 11).',
+    'If the holiday work was allowed, at least half a day of catch-up rest by {date}, before or after 13:00, with at most five hours of work that day (Public Holidays Act, art. 11).',
   'catchUp.next':
     'Plan an absence on the Plan page and tick Catch-up rest day, or approve the worker’s request for compensatory rest.',
   'catchUp.open': 'Open',
@@ -388,7 +388,7 @@ export const pagesEn = {
   'workingTime.next.sundayFull':
     'Sunday work is allowed only in the cases the Act lists; if one applies, a full day of catch-up rest is due by {date} (art. 16).',
   'workingTime.next.sundayHalf':
-    'Sunday work is allowed only in the cases the Act lists; if one applies, at least half a day of catch-up rest is due by {date} (art. 16).',
+    'Sunday work is allowed only in the cases the Act lists; if one applies, at least half a day of catch-up rest is due by {date}, before or after 13:00, with at most five hours of work that day (art. 16).',
   'workingTime.next.holiday':
     'Work on a public holiday is allowed only where Sunday work is (Public Holidays Act, arts. 4 and 10); if it was, catch-up rest is due within six weeks, by {date} (art. 11). The employer tells the official the King designates within eight days after the holiday, and before the rest is given (art. 13 § 3).',
   'workingTime.next.holidayReplaced':
@@ -2416,6 +2416,8 @@ export const pagesEn = {
   'plan.dayOffWarnings':
     'Shifts this week on a company day off: {n}. They stay planned; check that each one is meant.',
   'plan.dayOffWarning': '{date} is a company day off ({names}). You can still plan a shift.',
+  'plan.restDayWarning':
+    'Is this a construction rest day (joint committee 124)? Then blue-collar workers may work only in a few cases, with catch-up rest within six weeks, or seven months where the agreement allows a usually busy period. The Days off page lists the cases; Flie does not keep track of this rest.',
   'plan.dayOffReason': 'Reason for working on the day off (optional)',
   'plan.dayOffShift': 'Day off: {reason}',
   'plan.dayOffNoReason': 'On a day off ({names})',
@@ -2447,18 +2449,34 @@ export const pagesEn = {
     'Rest days of the construction sector in {year} under royal decree no. 213, not yet entered: {dates}.',
   'calendar.restDays.decree.hint':
     'For blue-collar workers of joint committee 124 (construction), set by the royal decree of 4 October 2026. Check that it applies to your company before adding them.',
+  'calendar.restDays.decree.hint2026':
+    'For blue-collar workers of joint committee 124 (construction), set by the royal decree of 18 May 2022, art. 5, as replaced by the royal decree of 19 December 2025. Check that they apply to your company before adding them.',
   'calendar.restDays.decree.add': 'Add the {n} rest days of {year} (royal decree)',
   'calendar.restDays.decree.source':
     'Royal decree of 4 October 2026 setting the rest days of blue-collar workers of joint committee 124 under royal decree no. 213 (Gazette 13 October 2026), arts. 2 and 3',
+  'calendar.restDays.decree.source2026':
+    'Royal decree of 18 May 2022 on the rest days of joint committee 124, art. 5, as replaced by the royal decree of 19 December 2025 (Gazette 31 December 2025)',
   'calendar.restDays.decree.name': 'Rest day (royal decree no. 213)',
   'calendar.restDays.agreement.offer':
-    "Further rest days of {year} in the sector's collective agreement of 2 July 2026, not yet entered: {dates}.",
+    "Further rest days of {year} in the sector's collective agreement, not yet entered: {dates}.",
   'calendar.restDays.agreement.hint':
     'An agreement made in joint committee 124 binds employers who are members of a signatory organisation from its start (Act of 5 December 1968, art. 19). It binds the other PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (arts. 25 and 26). The notice of the agreement of 2 July 2026 appeared in the Gazette of 17 August 2026 and the agreement enters into force on 1 November 2026 (its art. 19), so it binds them from 1 November 2026; no royal decree making it generally binding is saved.',
+  'calendar.restDays.agreement.hint2026':
+    'Agreement of 10 February 2022 (no. 172954/CO/124), art. 2, as changed by the agreement of 28 October 2025 (no. 196413/CO/124). The royal decree of 5 March 2026 makes that change generally binding: it applies to every employer of joint committee 124.',
   'calendar.restDays.agreement.add': 'Add the {n} agreement rest days of {year}',
   'calendar.restDays.agreement.source':
-    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; Gazette notice of 17 August 2026, in force 1 November 2026',
+    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), arts. 3 and 6; Gazette notice of 17 August 2026, in force 1 November 2026',
+  'calendar.restDays.agreement.source2026':
+    'Agreement of 10 February 2022 on rest days (no. 172954/CO/124), art. 2, changed by no. 196413/CO/124, made binding by the royal decree of 5 March 2026 (Gazette 17 March 2026)',
   'calendar.restDays.agreement.name': 'Rest day (agreement of 2 July 2026)',
+  'calendar.restDays.agreement.name2026': 'Rest day (agreement of 28 October 2025)',
+  'calendar.restDays.regime.hint':
+    'The agreement also gives two rest days in {year} under a regime. A applies to establishments in the Flemish Region and the municipalities of the German-speaking Community, B to the other establishments in the Walloon Region. A company could choose the other regime before 1 December {before}. For an establishment in Brussels the company had to choose A or B itself, before 15 December {before} (agreement, arts. {articles}). If no choice was made, ask your payroll office.',
+  'calendar.restDays.regime.one':
+    'Add only the regime that applies to your company. If your establishments follow different regimes, do not add the days here: they would count for the whole company.',
+  'calendar.restDays.regime.add': 'Add regime {regime}: {dates}',
+  'calendar.restDays.work':
+    "Blue-collar workers may not work on these days. Exceptions: where Sunday work is allowed (Labour Act, art. 12), customer service at building-material dealers and, only on the agreement's days, a period that is usually busy. Whoever works gets catch-up rest within six weeks, or within seven months for such a busy period (royal decree no. 213, arts. 3 and 4; agreement 172954, arts. 3 and 4, for 2026; agreement 200903, arts. 7 and 8, from 2027).",
   'calendar.restDaysAdded': 'Rest days added: {n}.',
   'replacement.jointCommittee':
     'A joint committee may set the replacement days; they take effect once a royal decree makes them binding (art. 7), and then come before the first working day after the holiday. For the construction sector (PC 124) the royal decree of 7 September 2026 sets the days for 2027 and 2028. Flie has no such decree for other sectors.',
@@ -5573,6 +5591,8 @@ export const pagesEn = {
   'wageCategories.none': 'No category stated',
   'wageCategories.crewLeader':
     'Leads a crew (ploegbaas): helped by several workers, and works along',
+  'wageCategories.crewLeaderPay':
+    'A crew leader has a right to at least 10% more than the hourly wage for their own skill. If the workers in the crew have different skills, also to at least the agreed wage of the most skilled worker plus 10% (art. 14).',
   'wageCategories.from': 'From',
   'wageCategories.add': 'Record',
   'wageCategories.listTitle': 'Recorded',
@@ -5607,9 +5627,9 @@ export const pagesEn = {
   'wageCategories.hint.II':
     'Not fully familiar with one of the trades of categories III and IV, or some skill in the usual work (art. 6).',
   'wageCategories.hint.II-A':
-    'Category II work with more than average ability; also drivers of vehicles with a payload under 18 tonnes (art. 7).',
+    'Category II work with more than average ability; also drivers of vehicles with a payload under 18 tonnes (art. 7), except lorry drivers with at least three years of experience: they belong in category III (art. 8).',
   'wageCategories.hint.III':
-    'Thorough knowledge of a trade, practised for at least three years with normal skill and output (art. 8).',
+    'Thorough knowledge of a trade, practised for at least three years with normal skill and output; also drivers of vehicles with a payload of 18 tonnes or more, and other lorry drivers with at least three years of experience (art. 8).',
   'wageCategories.hint.IV':
     'Clearly more skilled than category III; also certain machine operators with two years of practice (art. 9).',
   'wageCategories.hint.foreman':
@@ -5649,7 +5669,7 @@ export const pagesEn = {
     'By these kilometres the worker has a right to a mobility day, taken in agreement with you by 31 March {next}.',
   'travelYear.empty': 'No kilometres that count this year.',
   'travelYear.limits':
-    'Only days recorded in Flie and still kept are counted: days driving staff in full, other days from 10 km, the bicycle not at all. Source: PC 124 agreement of 5 February 2026 (201204/CO/124), art. 5, and of 30 September 2019, art. 10. Whether the 2026 agreement is generally binding is not known in Flie, and no specialist has checked this.',
+    'Only days recorded in Flie and still kept are counted: days driving staff in full, other days from 10 km, the bicycle not at all. Source: PC 124 agreement of 5 February 2026 (198496/CO/124), art. 5, and of 30 September 2019, art. 10. The federal labour service’s register of 24 December 2026 shows no royal decree making the 2026 agreement generally binding. It binds members of the signatory organisations and, since 16 April 2026, the other PC 124 employers unless a written individual contract departs from it (Act of 5 December 1968, arts. 19 and 26). No specialist has checked this.',
   'travelDays.role.passenger': 'Passenger in a company vehicle',
   'travelDays.role.driver-staff': 'Drove staff in a company vehicle',
   'travelDays.role.driver-alone': 'Drove alone at the employer’s request',
@@ -6325,7 +6345,7 @@ export const pagesEn = {
   'allowances.meals.employer':
     'If the company gave no vouchers before 1 April 2026: the employer pays €1.50 per voucher from that day and €2.00 from 1 July 2026; the worker at least €1.09.',
   'allowances.meals.already':
-    'If it already gave vouchers: the employer’s share rises by the same amounts, up to the legal maximum. Exceptions exist for companies that started or raised them during 2026 or that replaced the eco-vouchers.',
+    'If it already gave vouchers: the employer’s share rises by the same amounts, up to the legal maximum. Exceptions apply to companies that started or raised them in 2026 before 1 April (art. 10). A company that had turned the eco-vouchers into an equivalent benefit and keeps it in full may limit the start or rise on 1 April 2026 to €1.00 per voucher (art. 20).',
   'allowances.meals.when':
     'Credited every month. The number is corrected by the last day of the month after the quarter.',
   'allowances.meals.note':
@@ -6342,9 +6362,9 @@ export const pagesEn = {
   'allowances.kit.clothing':
     'The employer provides clothing against rain and cold to workers exposed to it.',
   'allowances.kit.lodging':
-    'A worker who cannot go home every day gets board and lodging, or per working day €16.9503 for lodging and €35.4838 for meals (amounts from 1 October 2026, indexed each quarter).',
+    'A worker who cannot go home every day gets board and lodging, or per working day €16.9503 for lodging and €35.4838 for meals. These are the amounts of October to December 2026; they are adjusted at the start of every quarter. For 2027, look at minimumlonen.be.',
   'allowances.kit.note':
-    'Agreement of 12 June 2014. The amounts for board and lodging come from the federal labour service’s wage database, as changed on 8 October 2026. The sector’s tool lists and the royal decree for this agreement were not read. Read on 23 December 2026.',
+    'Agreement of 12 June 2014, made generally binding by the royal decree of 10 April 2015. The amounts for board and lodging come from the federal labour service’s wage database, as changed on 8 October 2026. The sector’s tool lists were not read. Read on 23 December 2026.',
   'payRecords.hoursLink': 'Hours with a supplement',
   'payRecords.toolsLink': 'Own tools',
   'payRecords.hoursTitle': 'Hours with a sector supplement',
@@ -8518,7 +8538,7 @@ export const pagesEn = {
   'teamWork.noTime': 'A worker has no approved time at this site on this day.',
   'teamWork.list': 'The month’s list',
   'teamWork.listHint':
-    'Only confirmed team hours count. The test: at least one third of the month’s working time in a team on site.',
+    'Only confirmed team hours count. The test: at least one third of the month’s working time in a team on site. The law also counts hours not worked for which you pay wages; Flie does not know them, and they can change the result.',
   'teamWork.hours': 'Team on site: {team} hours of {total} recorded hours',
   'teamWork.third': 'At least one third of the recorded hours.',
   'teamWork.belowThird': 'Below one third of the recorded hours.',
@@ -8528,7 +8548,7 @@ export const pagesEn = {
   'teamWork.noTimeMonth': 'No recorded hours in this month.',
   'teamWork.download': 'Download the draft list (CSV)',
   'teamWork.downloadNote':
-    'The columns for paid hours without work, pay, tax and hourly wage are empty for your payroll office.',
+    'The columns for paid hours without work, pay, wage tax and hourly wage are empty for your payroll office. Paid hours without work have two columns: those in which the worker would have worked on a site, and the total. The list also asks for each worker’s full identity.',
   'teamWork.sites': 'Proof per site',
   'teamWork.proof.declared': 'Declaration of works: {reference}',
   'teamWork.proof.notRequired': 'Recorded as not required: {reason}',
@@ -8536,7 +8556,7 @@ export const pagesEn = {
   'teamWork.agency':
     'For agency workers, the agency asks for the exemption. They are not in this list.',
   'teamWork.source':
-    'Income Tax Code 1992, art. 275/5, § 5; royal decree implementing the Code, annex IIIter, V/3; Antwerp Court of Appeal, 6 May 2025, 2023/AR/1570. Not checked by a specialist. The minimum hourly wage for 2027 is not published yet.',
+    'Income Tax Code 1992, art. 275/5, § 5; royal decree implementing the Code, annex IIIter, V/3; Antwerp Court of Appeal, 6 May 2025, 2023/AR/1570. Not checked by a specialist. The minimum hourly wage of €17.64 is for 2026 and must not be used for 2027: that amount is adjusted on 1 January to the September health index and is not published yet.',
   'choices.customerPayments.title': 'Payments by customers',
   'choices.customerPayments.question':
     'Does the company follow in Flie what customers paid and which reminders were sent?',
