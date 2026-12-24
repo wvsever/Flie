@@ -1504,6 +1504,15 @@ export const pagesNl: PageMessages = {
   'claimStatement.quantity': 'Hoeveelheid in deze schuldvordering ({unit})',
   'claimStatement.toDate': 'Tot nu toe: {quantity} · deze schuldvordering: {amount}',
   'claimStatement.above': 'Boven de vermoedelijke hoeveelheid: {quantity}',
+  'claimStatement.recorded': 'Geregistreerd op werkbonnen',
+  'claimStatement.recordedNone': 'Kies een materiaal',
+  'claimStatement.recordedLeft':
+    'Geregistreerd tot nu: {total}. Niet in eerdere schuldvorderingen: {left}.',
+  'claimStatement.recordedUse': 'Neem {quantity} over',
+  'claimStatement.recordedHint':
+    'Je ploegen registreerden materiaal op de werkbonnen van dit project. Wat ze gebruikten, is niet altijd wat uitgevoerd is: controleer een hoeveelheid voor je ze overneemt.',
+  'claimStatement.recordedCut':
+    'Alleen de nieuwste 500 registraties tellen hier mee. Voeg oudere zelf toe.',
   'claimStatement.others': 'Andere regels',
   'claimStatement.kind': 'Soort regel',
   'claimStatement.kind.item': 'Post van de opmetingsstaat',

@@ -1480,6 +1480,13 @@ export const pagesEn = {
   'claimStatement.quantity': 'Quantity in this claim ({unit})',
   'claimStatement.toDate': 'To date: {quantity} · this claim: {amount}',
   'claimStatement.above': 'Above the listed quantity: {quantity}',
+  'claimStatement.recorded': 'Recorded on work orders',
+  'claimStatement.recordedNone': 'Choose a material',
+  'claimStatement.recordedLeft': 'Recorded to date: {total}. Not in earlier claims: {left}.',
+  'claimStatement.recordedUse': 'Use {quantity}',
+  'claimStatement.recordedHint':
+    'Your crews recorded material on this project’s work orders. What they used is not always what was carried out: check a quantity before you use it.',
+  'claimStatement.recordedCut': 'Only the newest 500 records count here. Add older ones yourself.',
   'claimStatement.others': 'Other lines',
   'claimStatement.kind': 'Kind of line',
   'claimStatement.kind.item': 'Item of the priced list',

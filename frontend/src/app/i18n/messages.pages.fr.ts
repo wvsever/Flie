@@ -1522,6 +1522,15 @@ export const pagesFr: PageMessages = {
   'claimStatement.quantity': 'Quantité dans cette déclaration ({unit})',
   'claimStatement.toDate': 'À ce jour : {quantity} · cette déclaration : {amount}',
   'claimStatement.above': 'Au-delà de la quantité présumée : {quantity}',
+  'claimStatement.recorded': 'Enregistré sur les bons de travail',
+  'claimStatement.recordedNone': 'Choisissez un matériau',
+  'claimStatement.recordedLeft':
+    'Enregistré à ce jour : {total}. Pas dans les déclarations précédentes : {left}.',
+  'claimStatement.recordedUse': 'Reprendre {quantity}',
+  'claimStatement.recordedHint':
+    'Vos équipes ont enregistré des matériaux sur les bons de travail de ce projet. Ce qu’elles ont utilisé n’est pas toujours ce qui a été exécuté : vérifiez une quantité avant de la reprendre.',
+  'claimStatement.recordedCut':
+    'Seuls les 500 enregistrements les plus récents comptent ici. Ajoutez vous-même les plus anciens.',
   'claimStatement.others': 'Autres lignes',
   'claimStatement.kind': 'Type de ligne',
   'claimStatement.kind.item': 'Poste du métré',
