@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-e7be0308-f2fe-4804-9439-681f481e2220",
+  "kind": "obligation",
+  "title": "Flemish research premium (Government decree Article 11.3.12, second and fourth paragraphs): the heritage agency pays after the management plan is approved or the prior research is found to be correctly carried out, and gives reasons for a refusal",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-1a8ad461cfc3f39bb19ef64e",
+      "versionId": "1456020",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "Als het beheersplan wordt goedgekeurd, of als vastgesteld wordt dat het voorafgaand onderzoek correct is uitgevoerd, gaat het agentschap over tot de uitbetaling van de onderzoekspremie."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-1a8ad461cfc3f39bb19ef64e",
+      "versionId": "1456020",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "Als de uitgevoerde werken of diensten niet worden aanvaard, wordt gemeld waarom de uitbetaling wordt geweigerd. Het agentschap brengt de aanvrager schriftelijk of via het daarvoor voorziene digitale platform op de hoogte van de beslissing."
+    }
+  ],
+  "actor": {
+    "text": "The heritage agency",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "Pays the research premium.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The management plan is approved, or it is established that the prior research was correctly carried out.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "If the works or services carried out are not accepted, payment is refused with reasons, and the agency informs the applicant of the decision in writing or through the designated digital platform.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Read in the archived Codex Vlaanderen consolidation: Article 11.3.12, version 1456020 (publisher start 2023-01-01, no end date). The publisher dates are not a verified effective period; the Official Gazette text was not compared.",
+    "The management plan alternative still stands in Article 11.3.12, but Article 11.3.1 covers only necessary prior research, and category 1° of Article 11.3.5 is deleted in the version with publisher start 1 January 2025. The deleted text and its transitional rules are not archived, so whether new research premiums for a management plan are still possible is UNKNOWN; the alternative may matter only for earlier premiums.",
+    "The article sets no term for the payment. Article 11.3.13 limits the works and services that count for the payment.",
+    "Two other rules can also stop or lower the payment. An incomplete payment request that is not completed in time is deemed refused: see lk-7e3920f6-021e-4191-ba28-47ac69251e36 (Article 11.3.12, third paragraph). If all public contributions together exceed 100% of the demonstrated cost, the premium is reduced: see lk-fe8546b7-f787-439d-8ec8-772d3e421692 (Article 11.1.2, second paragraph).",
+    "Negative scenario: filing the final report alone does not lead to payment; the agency must first find that the research was correctly carried out.",
+    "LR5 improvement 2026-12-23: split from lk-98744cf4-4fa4-47c3-b7b9-264b4a74ef15 (review claude-20261223-rv2a, package lp-2d95b02d727979f345a396ac).",
+    "LR5 improvement 2026-12-23: the dependency on lk-f9149052-00b4-425c-b648-9fc8858ee43c, which was split, now names its successor lk-2b1b9f42-439c-41db-a833-f971c3e329b2 (filing and payment request); references to the deemed refusal and to the reduction above 100% public contributions were added (review claude-20261223-fr5, package lp-73081c44e1cc02f2880324bd).",
+    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-98744cf4-4fa4-47c3-b7b9-264b4a74ef15",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Payment by the agency; e1 repeats its e2."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-2b1b9f42-439c-41db-a833-f971c3e329b2",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "The agency pays on the documents and the payment request stated in that record."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-01-01",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 11.3.12, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
