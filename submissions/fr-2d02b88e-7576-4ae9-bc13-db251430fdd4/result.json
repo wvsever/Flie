@@ -1,0 +1,439 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d38dfb36fd6919655b07fe35",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1371a"
+  },
+  "baseCommit": "ee22c7d9d2736c244249d4459c530e94af246613",
+  "startedAt": "2026-12-24T01:10:00Z",
+  "completedAt": "2026-12-24T01:22:54Z",
+  "assigned": [
+    "lk-026e9e28-16e2-4973-8b2a-273651abb59b",
+    "lk-03a78cf4-b271-424c-9683-49618fb10038",
+    "lk-065515d3-a445-424e-adf6-a3a6a91d0a0c",
+    "lk-1ffca29b-f2e2-49b8-9377-13d7d40aad4c",
+    "lk-209aa1f8-6c41-4eeb-b995-3de354e8ee61",
+    "lk-20aaa784-4c56-4d8b-8a29-425ab9c43198",
+    "lk-2e6be696-826e-4a39-b1de-7fe8ab1d27b5",
+    "lk-3aeb6ebf-2704-42e4-b0fa-a62cb2f41610",
+    "lk-3d88b035-606b-49cb-a6c0-e8ce36e46faf",
+    "lk-40338159-1222-471d-9b9e-492136f5ed9d",
+    "lk-51026e9c-1c88-4d33-8da9-085087ca8ca5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-026e9e28-16e2-4973-8b2a-273651abb59b",
+      "inputSha256": "b6156b2f9b09b8b2d9ecdacda38c7f297e477ab5cb08adb52bc24e43b18bea0f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The expert's duty to keep documents has another duty-bearer than the main duty; it stands in the same record. The content is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider a separate record for the document-keeping duty.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-daf1d9468df417740f8d87f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78a0d187cd956a6a0405c235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e36f739df380ac4fccb6c14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b6156b2f9b09b8b2d9ecdacda38c7f297e477ab5cb08adb52bc24e43b18bea0f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-03a78cf4-b271-424c-9683-49618fb10038",
+      "inputSha256": "bfe3552dbd937025aaca8520c628bdfd1425e936065add0dff28b55460e0628f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The advertiser's duty and the holder's duty stand together in one record. They concern one transaction and both are right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider separate records per duty-bearer.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a4204438725e90e66907948",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-031f6ebc06af6d04962d24bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bfe3552dbd937025aaca8520c628bdfd1425e936065add0dff28b55460e0628f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-065515d3-a445-424e-adf6-a3a6a91d0a0c",
+      "inputSha256": "931d17c0583218a660ec1ead5919a18b1604128265f2e76a7aa121d578f52893",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "931d17c0583218a660ec1ead5919a18b1604128265f2e76a7aa121d578f52893",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1ffca29b-f2e2-49b8-9377-13d7d40aad4c",
+      "inputSha256": "0a3ee8a20e25ce2bab5b1eead3bd3f0eb47faba44bd462fcffc4ba8ac1ed73c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0a3ee8a20e25ce2bab5b1eead3bd3f0eb47faba44bd462fcffc4ba8ac1ed73c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-209aa1f8-6c41-4eeb-b995-3de354e8ee61",
+      "inputSha256": "6fd26c97d54422cf1d70858115df6136784a51e304b27e45fe06b81cc5e6a5d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Against a fine, the objection of art. 3.2.23 is directed at the amount of the fine; the title says only 'against a fine'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the objection concerns the amount of the fine.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The time limit for the court action is a separate deadline from the objection period.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa20eea70a592a6059ac9fba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d29ee0bf7de0bbc1e997d09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6fd26c97d54422cf1d70858115df6136784a51e304b27e45fe06b81cc5e6a5d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-20aaa784-4c56-4d8b-8a29-425ab9c43198",
+      "inputSha256": "f35b695ad6c3a571c3b69957f457e7eaaaf6941ce4add7d0bae324c16b26c255",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0280702f5aae16dae6e8638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4aeea2df51ca56fb27ee22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-904f02300d0dac2ec4af7a4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f35b695ad6c3a571c3b69957f457e7eaaaf6941ce4add7d0bae324c16b26c255",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2e6be696-826e-4a39-b1de-7fe8ab1d27b5",
+      "inputSha256": "1af0408fd46ad6ae223527772f290426afeaea95692a4da1c2e6e8d9ffd0ad6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "The French consolidated text of art. 2.2.9 already names the 'expert PEB', with a footnote dating it 1 April 2024. The meaning of the record does not change.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8370bc61bc79b883f4bbefa9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1af0408fd46ad6ae223527772f290426afeaea95692a4da1c2e6e8d9ffd0ad6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3aeb6ebf-2704-42e4-b0fa-a62cb2f41610",
+      "inputSha256": "d2c6cfacb96897aaa702489992829ef55a03ae391da8e8055d99035181b2a2a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "The French consolidated text of art. 2.2.9 already names the 'expert PEB', with a footnote dating it 1 April 2024. The meaning of the record does not change.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8370bc61bc79b883f4bbefa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d2c6cfacb96897aaa702489992829ef55a03ae391da8e8055d99035181b2a2a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3d88b035-606b-49cb-a6c0-e8ce36e46faf",
+      "inputSha256": "0050244c7987e04ea758c847e87540ba586a5630895c956d1eb4056b79eb09d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a4204438725e90e66907948",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0050244c7987e04ea758c847e87540ba586a5630895c956d1eb4056b79eb09d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-40338159-1222-471d-9b9e-492136f5ed9d",
+      "inputSha256": "04df5841a9f080019f9066da6a7a26d2e09b447771726fb7c9f6752c814a589b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "04df5841a9f080019f9066da6a7a26d2e09b447771726fb7c9f6752c814a589b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-51026e9c-1c88-4d33-8da9-085087ca8ca5",
+      "inputSha256": "a0b6322fed8eba2b23a35eb143fc9ab4304a07344ccf99179b0ce1f4c07dd107",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a0b6322fed8eba2b23a35eb143fc9ab4304a07344ccf99179b0ce1f4c07dd107",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5a72f4bb713551d65060a460020d11c81f8ea6be",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5a72f4bb713551d65060a460020d11c81f8ea6be",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    }
+  ]
+}
