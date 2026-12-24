@@ -1,0 +1,122 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T11:49:26Z",
+  "executorCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "requestCommit": "cb47d8f9b84617f719366cf5a960371031339b96",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8699664227,
+   "processPeakRssBytes": 783441920,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8699664678,
+   "waitedChildCpuNanoseconds": 1910542000,
+   "waitedChildPeakRssBytes": 783441920
+  },
+  "runAttempt": "1",
+  "runId": "51578619552",
+  "startedAt": "2026-12-24T11:49:15Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-fecf1bf3-8f6f-4261-aa17-38cb3be2fffe",
+ "requestSha256": "28d1d2b3b9a5a0390c1bfed6dc6d47c4c552cebc0851374c2b1a34b39079f3a7",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "38542ff249ce11c714854a7b737d8cbc7fe3f348c8212041be4853fa0032c263",
+   "digestVersion": "2",
+   "executorCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+   "mainCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+   "propositionDigests": {
+    "lk-aa19facf-60a6-4907-87de-0c497303fbd5": "6a2e60cc32f5adaefd81e5c643be867524bfd6c53b1b1209fbe1a8acba499fe3"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "a30a1b99c47decb8463d5bd35d2941452cb44720fb010f9dbf5d84a8bb2db318",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "2f4b31bbe13e7bc2d860b3974582be287d6185d201700d4329fb4c281e4383d0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2f4b31bbe13e; this record has 6a2e60cc32f5",
+      "propositionId": "lk-aa19facf-60a6-4907-87de-0c497303fbd5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6a2e60cc32f5adaefd81e5c643be867524bfd6c53b1b1209fbe1a8acba499fe3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7c625551aba8685cd5784181",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7c625551aba8685cd5784181",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-335f73dac3e5810809d55969",
+      "sourceId": "ghent-public-road-occupation-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e49ee7b1d5cfaed702659469",
+      "sourceId": "ghent-public-road-occupation-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cb19bc4a7fae699348ae3d6c",
+      "sourceId": "ghent-public-road-occupation-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-62d0062aa4ea2d64879c3f65",
+      "sourceId": "ghent-public-road-occupation-police-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-aa19facf-60a6-4907-87de-0c497303fbd5",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
