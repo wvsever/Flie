@@ -1,0 +1,1054 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T20:37:01Z",
+  "executorCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+  "requestCommit": "53861dc99ba46068e7fffa7a2878146ad810518b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 221655328,
+   "processPeakRssBytes": 901246976,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 221655069,
+   "waitedChildCpuNanoseconds": 4194000,
+   "waitedChildPeakRssBytes": 901246976
+  },
+  "runAttempt": "1",
+  "runId": "51662593151",
+  "startedAt": "2026-12-24T20:37:00Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-08132672-5212-41cf-a9ce-cbaf0503df78",
+ "requestSha256": "4fa3b8ed8be4e1e371f6c82114a7b8a8c03c60977bc74b866a33afbdd64b909c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ae1846e8e52efa83c2fd8b4e13904b7b8068230153d60788c29db1066645e670",
+   "digestVersion": "2",
+   "executorCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+   "mainCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+   "propositionDigests": {
+    "lk-24408323-d8ea-4863-bf50-2b201af34679": "702bb65ddd369ed33bb94581083d6d9f6bb20de32557a864b7a50de56442e6b7",
+    "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba": "0a1a894f5eaea28b7d7d6bc041892ffc8df78323fbc9dd561a1cb0a4a022fc24",
+    "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8": "97691d01b6fd46596b401263c8fe5436721a4a5620e2ab2c3c00a71d53d14d4f",
+    "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3": "22fdb9b6250959bdcbdc3a84bd2a18bd57d127e39c4a03029e4da5e73827d8ef",
+    "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde": "57853ef73026bb59a78a9500e516a897ca4ff785619e0f99d3fe6f6dcae4e796"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "06235708f1271ea73620a9ba18a6712a7a2b807953cd23453ad1e40d107ca1b4",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "09fc3829eb336024ae92b368dddd56ff7cfe75e254d85ed3bc99b05e43e600fc",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 09fc3829eb33; this record has 702bb65ddd36",
+      "propositionId": "lk-24408323-d8ea-4863-bf50-2b201af34679",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "702bb65ddd369ed33bb94581083d6d9f6bb20de32557a864b7a50de56442e6b7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-756750023d19028d94712db4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-62176f84d4d93e814357c1a1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-71df9f8316b0b7b1d33e37b7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-71df9f8316b0b7b1d33e37b7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-71df9f8316b0b7b1d33e37b7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-71df9f8316b0b7b1d33e37b7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-71df9f8316b0b7b1d33e37b7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-71df9f8316b0b7b1d33e37b7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-99eee061294d1ca3cbfbc025",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-62176f84d4d93e814357c1a1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-bb19f0c489db9f3087b57d4d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-016aa41f3613553dd0a09e31",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-62176f84d4d93e814357c1a1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-56cafdfa486867570ea6d84a",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-a285b3ee1871242eaedecc3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-24408323-d8ea-4863-bf50-2b201af34679",
+    "valid": true
+   },
+   {
+    "currentDigest": "2237368724f43463b8aa13573d75bf5520fb1f023c586d716ff9f0e239852cfd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2237368724f4; this record has 0a1a894f5eae",
+      "propositionId": "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0a1a894f5eaea28b7d7d6bc041892ffc8df78323fbc9dd561a1cb0a4a022fc24",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-48a6757a7bf9ea857c74271e",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d7136951964ac595320683ee",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d7136951964ac595320683ee",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-c7941fd8be18b89d8707f501",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6570aad551552c3a6f6946f0",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-6570aad551552c3a6f6946f0",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-53e118b1a4f71c40a5cc9329",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-53e118b1a4f71c40a5cc9329",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-53e118b1a4f71c40a5cc9329",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-53e118b1a4f71c40a5cc9329",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-53e118b1a4f71c40a5cc9329",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-53e118b1a4f71c40a5cc9329",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-6ba13dbf3f90aa4f3e23ad1e",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-6ba13dbf3f90aa4f3e23ad1e",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-6ba13dbf3f90aa4f3e23ad1e",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-bbca4ea927b4351ad55967ff",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-f4ba973c8d0872ff68229ba0",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+    "valid": true
+   },
+   {
+    "currentDigest": "e544471d43f6bde7063711b250185d2b12b0383841217830dad8d48554f5865a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e544471d43f6; this record has 97691d01b6fd",
+      "propositionId": "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "97691d01b6fd46596b401263c8fe5436721a4a5620e2ab2c3c00a71d53d14d4f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8ad2e9a4d83318daac06f839",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8ad2e9a4d83318daac06f839",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8ad2e9a4d83318daac06f839",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8ad2e9a4d83318daac06f839",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8ad2e9a4d83318daac06f839",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8ad2e9a4d83318daac06f839",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b849f16b65bd55ee87954a50",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8ad2e9a4d83318daac06f839",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3544c67f2f558086927ae262",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-6ff3396d430c1d2b7d62871b",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-6ff3396d430c1d2b7d62871b",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-963fa7e66d09dced1b8bf5f7",
+      "sourceId": "posting-act-2002",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-c0aab8adae346513a98dcd85",
+      "sourceId": "posting-act-royal-decree-2007-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-c0aab8adae346513a98dcd85",
+      "sourceId": "posting-act-royal-decree-2007-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+      "sourceId": "posting-act-2002",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f249017e6f302403c854b228",
+      "sourceId": "posting-act-2002",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-963fa7e66d09dced1b8bf5f7",
+      "sourceId": "posting-act-2002",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+    "valid": true
+   },
+   {
+    "currentDigest": "a24cff6a27a866d42dbc7357dca106c01f2f7f58a550bbc65e3335fe347be87a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a24cff6a27a8; this record has 22fdb9b62509",
+      "propositionId": "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "22fdb9b6250959bdcbdc3a84bd2a18bd57d127e39c4a03029e4da5e73827d8ef",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-75a485429338605511a09961",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-75a485429338605511a09961",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-75a485429338605511a09961",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-75a485429338605511a09961",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-75a485429338605511a09961",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6a410b15810918ced20ab331",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5ba80df940dd8236e42b830c",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "sourceId": "royal-decree-213-1983",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-1457fc4996abf1e76d9c1b92",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+    "valid": true
+   },
+   {
+    "currentDigest": "c0bb893c04f7dd0c17bfe695220f7bcd0cdabb021353e553c2b73e71c6186dee",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c0bb893c04f7; this record has 57853ef73026",
+      "propositionId": "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "57853ef73026bb59a78a9500e516a897ca4ff785619e0f99d3fe6f6dcae4e796",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7fd53ed5abc9ae7491e10405",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-486dd6ab912ed2a5e57e6811",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-652c3ddbd48a1e971a078a4a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f7e82da32a5c0b51abd959f6",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f1b8c62efd02123abf4c32cf",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-652c3ddbd48a1e971a078a4a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-f1b8c62efd02123abf4c32cf",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-5159e3ed5a47f964ed97d39d",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-5159e3ed5a47f964ed97d39d",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-5159e3ed5a47f964ed97d39d",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-4c6755daf3ddabd1c4e30fa6",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-95efa71ecbf6996162f5d611",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-95efa71ecbf6996162f5d611",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-6ba13dbf3f90aa4f3e23ad1e",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-badb52f22fad658b3165838c",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-f4ba973c8d0872ff68229ba0",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 5
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 5,
+   "valid": 5
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g2-imp",
+ "status": "OK"
+}
