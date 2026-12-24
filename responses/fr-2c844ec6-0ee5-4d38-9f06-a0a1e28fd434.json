@@ -1,0 +1,877 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T09:30:34Z",
+  "executorCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "requestCommit": "cd7beb3b0b09372bc5756a99dae0d577ffb8c90f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 67472281429,
+   "processPeakRssBytes": 1462562816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 67472281118,
+   "waitedChildCpuNanoseconds": 18601922000,
+   "waitedChildPeakRssBytes": 1462562816
+  },
+  "runAttempt": "1",
+  "runId": "51555576252",
+  "startedAt": "2026-12-24T09:28:36Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 720388,
+   "path": "responses/fr-2c844ec6-0ee5-4d38-9f06-a0a1e28fd434/plan.json",
+   "sha256": "0acded1cc4042b1a36b24af34f8be4584bbe670efda7b1266bece227f84c66b3"
+  }
+ ],
+ "operation": "remediation.discover",
+ "requestId": "fr-2c844ec6-0ee5-4d38-9f06-a0a1e28fd434",
+ "requestSha256": "662d6aa1112607e511cfd873fc1416f5797bce5e64b6bdf2e1e4647cec07110e",
+ "result": {
+  "affectedPropositions": 28,
+  "allIndexedSources": true,
+  "dispatchablePropositions": 18,
+  "matchedSourceIds": [
+   "brussels-noise-measurement-commencement-decree-2023-09-14",
+   "brussels-noise-measurement-decree-2002-11-21",
+   "brussels-noise-measurement-decree-2022-12-01",
+   "covid-special-powers-confirmation-act-2020-12-24",
+   "dimona-royal-decree-2002",
+   "dimona-royal-decree-2002-recopy-2026-12",
+   "eu-32026r1310-nl-original",
+   "eu-clp-amending-regulation-2024-2865",
+   "eu-clp-application-dates-regulation-2025-2439",
+   "flemish-air-quality-decree-2026-10-01",
+   "pc10602-cao-2022-03-25-transport-costs-binding-royal-decree-2023-02-12",
+   "programme-act-2006-12-27-gazette",
+   "social-affairs-various-provisions-act-2018-12-21",
+   "surveyors-experts-act-2023-03-27",
+   "surveyors-experts-commencement-royal-decree-2024-04-25",
+   "various-provisions-act-2007-12-21-i",
+   "vat-import-royal-decree-7-amendment-2015-06-29",
+   "withholding-registration-royal-decree-2012-08-03"
+  ],
+  "nonDispatchablePropositions": 10,
+  "planningPackageCount": 2,
+  "recheckPackages": [
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "84c940b8fd3abdb68a37b55bfed232b0f689890f159de5fa1293c41f801df746",
+      "id": "lk-0513a29d-97ed-4dda-acbd-f8cf84db48a0"
+     }
+    ],
+    "packageId": "lp-733439f6fbfb203b7422a393",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-0513a29d-97ed-4dda-acbd-f8cf84db48a0",
+      "targets": [
+       {
+        "assessmentId": "qa-d9510bc81ac4a3831dd56159d59c4a67aea73723cf8f44fda6a019e19125fbbf",
+        "missingSourceLabels": [
+         "Complete Official Journal amendment/application/repeal chain and any relevant transitions as of 2026-12-17; not fully bound and verified.",
+         "Corpus-wide semantic duplicate review not performed.",
+         "Official Journal Regulation (EU) 2025/2439 and amended Article 2 of 2024/2865, not bound as archived evidence in this review; https://eur-lex.europa.eu/eli/reg/2025/2439/oj"
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-89b54d99ca18fd743937a08e-INITIAL_REVIEW-gpt62-20261217-clp-agent7.json",
+        "resultSha256": "6faaa2891a3eb0ad7faacbfc218e2e8612f759ece10986519b13bb13be4e8b6b",
+        "sources": [
+         {
+          "indexSha256": "3dd731a34b3c6494be8f08c81fcd0392ccd01fec0a2975c75a6d81b362145a8d",
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:f4ed0f79381fd43879830f7c97bd7120b62349d3b47974f7abd13170e8b6f875"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "f5ae213eb0d40d8ea2599ba4289995dca904068336c0675ac9ff39b7a029fd92",
+      "id": "lk-2865ad83-b079-4dd2-a617-bdb2add1c791"
+     }
+    ],
+    "packageId": "lp-06ca0deb85007d6ae1fc890e",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+      "targets": [
+       {
+        "assessmentId": "qa-31169e5d9e0b0af3a6ecc2767510bac4714409e6057e91026b629da9c28c9d63",
+        "missingSourceLabels": [
+         "Authentic Gazette decree (NUMAC 2026008291), complete current consolidation and cross-reference in annex 4.4.1.",
+         "Complete semantic corpus comparison including skipped bucket"
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+        "resultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+        "sources": [
+         {
+          "indexSha256": "af67b97cc819efe50fb609461e1cf18534424f320d8a6f37d890214ea9606a26",
+          "sourceId": "flemish-air-quality-decree-2026-10-01",
+          "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:ce8e12b5a490157430461c178e30367eb7756db1e580016fe6a8f0a74c882007"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "3ff9ec0ce72746f74e89541ca6d48d3debef249332a889e37905b3fb887f500c",
+      "id": "lk-2a960877-e99b-46c8-b072-c102f69a8bb4"
+     }
+    ],
+    "packageId": "lp-8c747b7d1086094666cb8632",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-2a960877-e99b-46c8-b072-c102f69a8bb4",
+      "targets": [
+       {
+        "assessmentId": "qa-d994ab1241de9caa37df428ea1a14b7e5243feab2fe24ce2c53e2fb672675424",
+        "missingSourceLabels": [
+         "Applicable product-family EAD/ETA or harmonised technical specification, relevant activation/withdrawal decisions, and full applicable assessment-system delegated legislation (including Regulation (EU) 2026/1310 where relevant). No actual product/request facts were supplied.",
+         "CELEX 32024R3110R(01); full archived CPR Articles 31, 33, 34 and 95; product-specific assessment-system/transition instruments where relevant",
+         "Corpus-wide semantic duplicate and successor comparison.",
+         "Full digest-bound archived Articles 31, 33 and 34 and full transition passage Article 95; the mechanical context misattributes Annex VI to Article 96 and truncates Article 95.",
+         "Official Dutch corrigendum OJ L 2026/90056 of 28 January 2026 (CELEX 32024R3110R(01)); its full wording and relevance to these passages have not been verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-78bdbd1e12ff804c97a314d2-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "5667981b008443f84368a3be487d12be044e5c11bdb40ea81974ba82d1dade8f",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:0f837557ed766d9cca68375aaaeac3f7dcc15fcfa10defb836bf8b1dd721c6fc"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+      "id": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583"
+     }
+    ],
+    "packageId": "lp-3e56ab8d017558a622e4c093",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+      "targets": [
+       {
+        "assessmentId": "qa-8505b0dd5f204e5cc3c0e01f71761294c816aaa31485ce05fe3d3eba57a88a7e",
+        "missingSourceLabels": [
+         "Exhaustive current semantic duplicate comparison not completed.",
+         "Official Gazette RD 29 June 2015 art. 2 (NUMAC 2015003199), current primary consolidated article 27 and later amendments; Fisconet collection is SECONDARY.",
+         "Official Gazette royal decree of 29 June 2015, art. 2 (NUMAC 2015003199), plus current primary consolidated article 27"
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+        "resultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+        "sources": [
+         {
+          "indexSha256": "4ad19a44684f15e000aa3b210637fc9edb36c3a39913cb46bfd56535fa363ea3",
+          "sourceId": "vat-import-royal-decree-7-amendment-2015-06-29",
+          "sourceSha256": "875dbd573bd5d2b9f10a260b2944e3956198843df8dc240cb95b752c315f3b52"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:af7ba4ac7f5bce0a2e05bab5afe6348f6218e9ff93116358417bbdfeb37f25a4"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+      "id": "lk-69ff8703-6f35-467e-831f-accd937bb11b"
+     }
+    ],
+    "packageId": "lp-7d17eeb88fa9026b849f0684",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+      "targets": [
+       {
+        "assessmentId": "qa-7bffd62adbd2a815aef50a7e848e0455a3be542245f9c777c486ca175d169ada",
+        "missingSourceLabels": [
+         "Act 27 March 2023 NUMAC 2023041904, RD 25 April 2024 NUMAC 2024005013, exact insurance article 13 successor/amendment and transitional instruments",
+         "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established.",
+         "Complete semantic corpus comparison"
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-1a4c07413ebfe8cf5248f4fe-INITIAL_REVIEW-chatgpt-lr7c-p1-insurance-20261219.json",
+        "resultSha256": "c8accf6f3204a3431ab95765f818aeafbb867ef88670dc467e53372b35bf51d9",
+        "sources": [
+         {
+          "indexSha256": "10fd27d9d28e2035e83ceee64169a5209137f4279dbd77bc717bb9352a250388",
+          "sourceId": "surveyors-experts-act-2023-03-27",
+          "sourceSha256": "3bd819cbbfcec9711b089d58b78242092a63955378ab69df34d17a217ad6b670"
+         },
+         {
+          "indexSha256": "c54420eff7260a3f117dd80730cb3b4677059821964be1260ce094939bc3910d",
+          "sourceId": "surveyors-experts-commencement-royal-decree-2024-04-25",
+          "sourceSha256": "872ad445f082148ec9c216ba1ec0ab7541ced0dbac1bb3ba7436cf44254cfc39"
+         }
+        ]
+       },
+       {
+        "assessmentId": "qa-b94aa7e3f4e98ab2b35374fc1238c8df327ecabd192f95e3ea835ff7dad47559",
+        "missingSourceLabels": [
+         "Authentic 27 March 2023 surveyor Order Act NUMAC 2023041904, current recipient/succession and complete 2019 Act amendments; verify source archive bindings for RD 25 April 2024 NUMAC 2024005013.",
+         "Corpus-wide semantic duplicate and overlap review.",
+         "Sector-specific statutory applicability and product scope review."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+        "resultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+        "sources": [
+         {
+          "indexSha256": "10fd27d9d28e2035e83ceee64169a5209137f4279dbd77bc717bb9352a250388",
+          "sourceId": "surveyors-experts-act-2023-03-27",
+          "sourceSha256": "3bd819cbbfcec9711b089d58b78242092a63955378ab69df34d17a217ad6b670"
+         },
+         {
+          "indexSha256": "c54420eff7260a3f117dd80730cb3b4677059821964be1260ce094939bc3910d",
+          "sourceId": "surveyors-experts-commencement-royal-decree-2024-04-25",
+          "sourceSha256": "872ad445f082148ec9c216ba1ec0ab7541ced0dbac1bb3ba7436cf44254cfc39"
+         }
+        ]
+       },
+       {
+        "assessmentId": "qa-cc54ceb6141f4ebae294e4283028b5fb20771f5e8d395a9ed68cde3a363845aa",
+        "missingSourceLabels": [
+         "2023-03-27 Order of surveyors-experts Act NUMAC 2023041904; 2024-04-25 implementing decree NUMAC 2024005013; current transitional and successor-recipient provisions.",
+         "Complete semantic corpus comparison including skipped bucket"
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+        "resultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+        "sources": [
+         {
+          "indexSha256": "10fd27d9d28e2035e83ceee64169a5209137f4279dbd77bc717bb9352a250388",
+          "sourceId": "surveyors-experts-act-2023-03-27",
+          "sourceSha256": "3bd819cbbfcec9711b089d58b78242092a63955378ab69df34d17a217ad6b670"
+         },
+         {
+          "indexSha256": "c54420eff7260a3f117dd80730cb3b4677059821964be1260ce094939bc3910d",
+          "sourceId": "surveyors-experts-commencement-royal-decree-2024-04-25",
+          "sourceSha256": "872ad445f082148ec9c216ba1ec0ab7541ced0dbac1bb3ba7436cf44254cfc39"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:5b8c10dd0a571ce0461f018ecc470230c8505f8fa11f4e86c3baab4050b985e0"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "id": "lk-738f76c4-b502-4347-bb4b-97fb92416140"
+     }
+    ],
+    "packageId": "lp-f563cc366471e213f60635b7",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "targets": [
+       {
+        "assessmentId": "qa-69bfebd007f445eb5f25bfb6ac05ce5993bb5292d87199d10ed135c23a92fa50",
+        "missingSourceLabels": [
+         "Act 21 December 2007 arts 13-14",
+         "Authentic Act 21 December 2007 NUMAC 2007021149 arts 13-14; old CIR92 arts 402-403; any activation instrument.",
+         "Corpus-wide semantic duplicate review."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-298fff955b4e193ba96d0fe3-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+        "resultSha256": "fb2126de7c3704d20c9b56f71909913ecc5a9852ba0a49ca3fa9b677297f59ac",
+        "sources": [
+         {
+          "indexSha256": "d1b2a1449f6f20ab6cb8444f7e0e55c7a924921261548675bc8ba125813c1d9a",
+          "sourceId": "various-provisions-act-2007-12-21-i",
+          "sourceSha256": "0250112d7a32a86eb42b6c4f1141aa68edeaf4f454c702390f6ca1aea6d5b662"
+         }
+        ]
+       },
+       {
+        "assessmentId": "qa-c6c08a1da245c677bb4dcd6a5a197b04af0f3375b1efc053d7622d240d00549c",
+        "missingSourceLabels": [
+         "Authentic Act 21 December 2007 NUMAC 2007021149 arts 13–14, any activation decree if adopted, and historical CIR92 arts 402–403.",
+         "Authentic official Act 21 December 2007 NUMAC 2007021149 arts 13–14 not retrieved from official endpoint; public Gazette reproduction independently read; actual activation decree if adopted and old CIR92 arts 402–403 not archived.",
+         "Corpus-wide semantic duplicate review.",
+         "Sector-specific statutory scope and product-use review."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-cfa9bda8e0675df2e96ec456-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+        "resultSha256": "cdea894633d6711e2d69ae7beb556ef6d471ca476ac2ef2638b2eb5dadf12023",
+        "sources": [
+         {
+          "indexSha256": "d1b2a1449f6f20ab6cb8444f7e0e55c7a924921261548675bc8ba125813c1d9a",
+          "sourceId": "various-provisions-act-2007-12-21-i",
+          "sourceSha256": "0250112d7a32a86eb42b6c4f1141aa68edeaf4f454c702390f6ca1aea6d5b662"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:4b112e8adce6db625486deb9933e387ba74fbe4cbd33aae42ef2b34c5e08890c"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+      "id": "lk-84de28ce-e750-4067-979b-662591f31b3c"
+     }
+    ],
+    "packageId": "lp-5c43728ea597579c538b5ff5",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-84de28ce-e750-4067-979b-662591f31b3c",
+      "targets": [
+       {
+        "assessmentId": "qa-3c6ae599a50cf45fb0946a9e4e945ea7cf41a4752360a5622efd5f7364701389",
+        "missingSourceLabels": [
+         "2023-03-27 Act NUMAC 2023041904, 2024-04-25 decree NUMAC 2024005013 and current transition/recipient provisions.",
+         "Complete semantic corpus comparison including skipped bucket"
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+        "resultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+        "sources": [
+         {
+          "indexSha256": "10fd27d9d28e2035e83ceee64169a5209137f4279dbd77bc717bb9352a250388",
+          "sourceId": "surveyors-experts-act-2023-03-27",
+          "sourceSha256": "3bd819cbbfcec9711b089d58b78242092a63955378ab69df34d17a217ad6b670"
+         },
+         {
+          "indexSha256": "c54420eff7260a3f117dd80730cb3b4677059821964be1260ce094939bc3910d",
+          "sourceId": "surveyors-experts-commencement-royal-decree-2024-04-25",
+          "sourceSha256": "872ad445f082148ec9c216ba1ec0ab7541ced0dbac1bb3ba7436cf44254cfc39"
+         }
+        ]
+       },
+       {
+        "assessmentId": "qa-4de430c84444660b0679fa570b4581045ab5dda6969f5264ff92c460aee9d60f",
+        "missingSourceLabels": [
+         "Act 27 March 2023 NUMAC 2023041904, RD 25 April 2024 NUMAC 2024005013, exact insurance article 13 successor/amendment and transition",
+         "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established.",
+         "Complete semantic corpus comparison"
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-1a4c07413ebfe8cf5248f4fe-INITIAL_REVIEW-chatgpt-lr7c-p1-insurance-20261219.json",
+        "resultSha256": "c8accf6f3204a3431ab95765f818aeafbb867ef88670dc467e53372b35bf51d9",
+        "sources": [
+         {
+          "indexSha256": "10fd27d9d28e2035e83ceee64169a5209137f4279dbd77bc717bb9352a250388",
+          "sourceId": "surveyors-experts-act-2023-03-27",
+          "sourceSha256": "3bd819cbbfcec9711b089d58b78242092a63955378ab69df34d17a217ad6b670"
+         },
+         {
+          "indexSha256": "c54420eff7260a3f117dd80730cb3b4677059821964be1260ce094939bc3910d",
+          "sourceId": "surveyors-experts-commencement-royal-decree-2024-04-25",
+          "sourceSha256": "872ad445f082148ec9c216ba1ec0ab7541ced0dbac1bb3ba7436cf44254cfc39"
+         }
+        ]
+       },
+       {
+        "assessmentId": "qa-a6d5c0bee83ddf4228a88a831b2d7ace9707ed0c550c962fa1ce2b0a10563bea",
+        "missingSourceLabels": [
+         "Authentic 27 March 2023 Order Act NUMAC 2023041904; current article 13 and successor-recipient provisions; archived binding of RD 25 April 2024 NUMAC 2024005013.",
+         "Corpus-wide semantic duplicate and overlap review.",
+         "Sector-specific statutory applicability and product scope review."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+        "resultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+        "sources": [
+         {
+          "indexSha256": "10fd27d9d28e2035e83ceee64169a5209137f4279dbd77bc717bb9352a250388",
+          "sourceId": "surveyors-experts-act-2023-03-27",
+          "sourceSha256": "3bd819cbbfcec9711b089d58b78242092a63955378ab69df34d17a217ad6b670"
+         },
+         {
+          "indexSha256": "c54420eff7260a3f117dd80730cb3b4677059821964be1260ce094939bc3910d",
+          "sourceId": "surveyors-experts-commencement-royal-decree-2024-04-25",
+          "sourceSha256": "872ad445f082148ec9c216ba1ec0ab7541ced0dbac1bb3ba7436cf44254cfc39"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:825542bf757bd0e312220a0c2cfc23ec9934c4d097440aa533f63583383c19d2"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "8ffbd0fc17bc2793c146b7111644c44ed8454096407deb7e8c9f3c8eac96ee74",
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000014"
+     }
+    ],
+    "packageId": "lp-6d545c4b74095053baeb9c4a",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000014",
+      "targets": [
+       {
+        "assessmentId": "qa-dc72ac258e25ce2f435297ac039d600d239e5460c58d3ad5e2a3b076450225c7",
+        "missingSourceLabels": [
+         "Applicable product-family EAD/ETA or harmonised technical specification, relevant activation/withdrawal decisions, and full applicable assessment-system delegated legislation (including Regulation (EU) 2026/1310 where relevant). No actual product/request facts were supplied.",
+         "CELEX 32024R3110R(01); full archived CPR Articles 31, 33, 34 and 95; product-specific assessment-system/transition instruments where relevant",
+         "Corpus-wide semantic duplicate and successor comparison.",
+         "Full digest-bound archived Articles 31, 33 and 34 and full transition passage Article 95; the mechanical context misattributes Annex VI to Article 96 and truncates Article 95.",
+         "Official Dutch corrigendum OJ L 2026/90056 of 28 January 2026 (CELEX 32024R3110R(01)); its full wording and relevance to these passages have not been verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-78bdbd1e12ff804c97a314d2-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "5667981b008443f84368a3be487d12be044e5c11bdb40ea81974ba82d1dade8f",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:843e41f508f5be7baa44527bd1d8cbdfc96d743f86689690a14e449dc83f83ed"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "2827f05d94a9853f5e953b05d5a20c6ab388db387011adcf1e7d37675e6f0c4f",
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000015"
+     }
+    ],
+    "packageId": "lp-f3bd57422126ff493ade161b",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000015",
+      "targets": [
+       {
+        "assessmentId": "qa-06052269d4d350c4088e65657c6be623a1093a13b08b60651aee1d990201c61f",
+        "missingSourceLabels": [
+         "Applicable product-family EAD/ETA or harmonised technical specification, relevant activation/withdrawal decisions, and full applicable assessment-system delegated legislation (including Regulation (EU) 2026/1310 where relevant). No actual product/request facts were supplied.",
+         "CELEX 32024R3110R(01); full archived CPR Articles 31, 33, 34 and 95; product-specific assessment-system/transition instruments where relevant",
+         "Corpus-wide semantic duplicate and successor comparison.",
+         "Full digest-bound archived Articles 31, 33 and 34 and full transition passage Article 95; the mechanical context misattributes Annex VI to Article 96 and truncates Article 95.",
+         "Official Dutch corrigendum OJ L 2026/90056 of 28 January 2026 (CELEX 32024R3110R(01)); its full wording and relevance to these passages have not been verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-78bdbd1e12ff804c97a314d2-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "5667981b008443f84368a3be487d12be044e5c11bdb40ea81974ba82d1dade8f",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:41ac6148e85259f2456b1520ba22ce525cbce871a1d1134945c2cefad00bd01a"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "44ccee906982fabb306f79f2a09f510b6a56464b3b269c9e7979850135755763",
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000016"
+     }
+    ],
+    "packageId": "lp-3bdd95d260163d5df4ef94be",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000016",
+      "targets": [
+       {
+        "assessmentId": "qa-f5e3aa7e717d42bddd705efe08647960522a53fb4b098330c1a2f89e954010b3",
+        "missingSourceLabels": [
+         "Applicable product-family EAD/ETA or harmonised technical specification, relevant activation/withdrawal decisions, and full applicable assessment-system delegated legislation (including Regulation (EU) 2026/1310 where relevant). No actual product/request facts were supplied.",
+         "CELEX 32024R3110R(01); full archived CPR Articles 31, 33, 34 and 95; product-specific assessment-system/transition instruments where relevant",
+         "Corpus-wide semantic duplicate and successor comparison.",
+         "Full digest-bound archived Articles 31, 33 and 34 and full transition passage Article 95; the mechanical context misattributes Annex VI to Article 96 and truncates Article 95.",
+         "Official Dutch corrigendum OJ L 2026/90056 of 28 January 2026 (CELEX 32024R3110R(01)); its full wording and relevance to these passages have not been verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-78bdbd1e12ff804c97a314d2-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "5667981b008443f84368a3be487d12be044e5c11bdb40ea81974ba82d1dade8f",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:c5a311c604e539fbdca38754d3d6c0a8916da63b8c80f4c5f4e4eb6d0c306d1f"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "38aaa1f9459d2a4bf7690e2b90a58ae7a57ba8e55b876264f1a46c580419e985",
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000017"
+     }
+    ],
+    "packageId": "lp-d38fefa62448a1794dd3ffbf",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000017",
+      "targets": [
+       {
+        "assessmentId": "qa-4ec37301e5a4fd349e6664181c4f5c722a696e9b5fb4afe7af586448d0478e71",
+        "missingSourceLabels": [
+         "Applicable product-family EAD/ETA or harmonised technical specification, relevant activation/withdrawal decisions, and full applicable assessment-system delegated legislation (including Regulation (EU) 2026/1310 where relevant). No actual product/request facts were supplied.",
+         "CELEX 32024R3110R(01); full archived CPR Articles 31, 33, 34 and 95; product-specific assessment-system/transition instruments where relevant",
+         "Corpus-wide semantic duplicate and successor comparison.",
+         "Full digest-bound archived Articles 31, 33 and 34 and full transition passage Article 95; the mechanical context misattributes Annex VI to Article 96 and truncates Article 95.",
+         "Official Dutch corrigendum OJ L 2026/90056 of 28 January 2026 (CELEX 32024R3110R(01)); its full wording and relevance to these passages have not been verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-78bdbd1e12ff804c97a314d2-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "5667981b008443f84368a3be487d12be044e5c11bdb40ea81974ba82d1dade8f",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:24a745d0272f3631b9a61767069884cb68c89b7d757adfc542cd5d55dfea7f52"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "831c0a841eb72794ca46ce54b6a68b6e61c2d0701bcccbe0de5d8c543246d2bd",
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000018"
+     }
+    ],
+    "packageId": "lp-c93d3e37a51b923d29068fbc",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000018",
+      "targets": [
+       {
+        "assessmentId": "qa-f815f1bf61272b40b1cd7121ce33638fe302da09515614ed60ce3ddcd317480f",
+        "missingSourceLabels": [
+         "Applicable product-family EAD/ETA or harmonised technical specification, relevant activation/withdrawal decisions, and full applicable assessment-system delegated legislation (including Regulation (EU) 2026/1310 where relevant). No actual product/request facts were supplied.",
+         "CELEX 32024R3110R(01); full archived CPR Articles 31, 33, 34 and 95; product-specific assessment-system/transition instruments where relevant",
+         "Corpus-wide semantic duplicate and successor comparison.",
+         "Full digest-bound archived Articles 31, 33 and 34 and full transition passage Article 95; the mechanical context misattributes Annex VI to Article 96 and truncates Article 95.",
+         "Official Dutch corrigendum OJ L 2026/90056 of 28 January 2026 (CELEX 32024R3110R(01)); its full wording and relevance to these passages have not been verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-78bdbd1e12ff804c97a314d2-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "5667981b008443f84368a3be487d12be044e5c11bdb40ea81974ba82d1dade8f",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:31cf666d04aa1ad29bb69c538025d900feb4784bd5521fcb20f8ef1969b7023d"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "da541613a8d1a485f51ae8e8e68ce6b8e4a2df503ac2ee342f77a7a80a875667",
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000019"
+     }
+    ],
+    "packageId": "lp-23d46e67148c79433d7bbae9",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-891cfb40-5a92-49f9-ae0c-000000000019",
+      "targets": [
+       {
+        "assessmentId": "qa-68f07e65e465dd534e254b695a84f83aeb83536564e99457ba28d112f4ae1994",
+        "missingSourceLabels": [
+         "Applicable product-family EAD/ETA or harmonised technical specification, relevant activation/withdrawal decisions, and full applicable assessment-system delegated legislation (including Regulation (EU) 2026/1310 where relevant). No actual product/request facts were supplied.",
+         "CELEX 32024R3110R(01); full archived CPR Articles 31, 33, 34 and 95; product-specific assessment-system/transition instruments where relevant",
+         "Corpus-wide semantic duplicate and successor comparison.",
+         "Full digest-bound archived Articles 31, 33 and 34 and full transition passage Article 95; the mechanical context misattributes Annex VI to Article 96 and truncates Article 95.",
+         "Official Dutch corrigendum OJ L 2026/90056 of 28 January 2026 (CELEX 32024R3110R(01)); its full wording and relevance to these passages have not been verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-78bdbd1e12ff804c97a314d2-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "5667981b008443f84368a3be487d12be044e5c11bdb40ea81974ba82d1dade8f",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:e7d247358e331231998a954b2391319d1b1beb9db2ee78f0bf2872dfd5ee2c50"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+      "id": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2"
+     }
+    ],
+    "packageId": "lp-36e323a520a1281d510ebb6a",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+      "targets": [
+       {
+        "assessmentId": "qa-3aebbb36e71bd4021efc2569bed126745096fbf6d3d5a81864b005e0382e0bb0",
+        "missingSourceLabels": [
+         "Article 29(3) and Article 25(8) full context not yet bound to the reviewed record.",
+         "Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, standalone indexed archive source not found; acquire and bind exact passages before correcting post-2026 applicability."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+        "resultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+        "sources": [
+         {
+          "indexSha256": "cbf27bdffa11a80a365c3b96ac252ee7f18854e5c5798c204d6d708929c18549",
+          "sourceId": "eu-clp-amending-regulation-2024-2865",
+          "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+         },
+         {
+          "indexSha256": "3dd731a34b3c6494be8f08c81fcd0392ccd01fec0a2975c75a6d81b362145a8d",
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:6ae1dfcaf65aad6a3252695d98518c15696603e308a2743ac20ad220d83dd182"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "582be5666387156970142df2e82f6c18dfc5e861394809d5fde54fe34536055f",
+      "id": "lk-b89e8da3-c7f3-4f78-9ac8-000000000011"
+     }
+    ],
+    "packageId": "lp-9f4b479ed169f72add910bd5",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-b89e8da3-c7f3-4f78-9ac8-000000000011",
+      "targets": [
+       {
+        "assessmentId": "qa-00f6bc1a65ae5d5ee5554e6654fd5a3bbe7d5aa524782b7077c9a7509d1aa697",
+        "missingSourceLabels": [
+         "CELEX 32024R3110R(01); current amendment and relevant product-specific transition/reference instruments",
+         "Complete current amendment and transition chain, including Article 95 legacy EAD treatment and relevant product-specific OJ reference, withdrawal or activation decisions. No actual product/request facts provided.",
+         "Corpus-wide semantic comparison.",
+         "Full current Article 16(2)(b), Annex IV and applicable Article 10(2) assessment-system acts including Regulation (EU) 2026/1310.",
+         "Official Dutch corrigendum CELEX 32024R3110R(01), OJ L 2026/90056: EUR-Lex access returned a browser challenge; complete corrected wording not independently verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-ffc2df38aa91e0d1aa1084ab-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "e33fd4f4a53b36a5397311b44cdcf5e40becfb393cb2690f07d4628cc9b155de",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:81026f396bbd7bb12e07c4b92ae85045d5d7549af9735de4c7d6a82b1a9d54bc"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+      "id": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92"
+     }
+    ],
+    "packageId": "lp-9a8da2fca30d07f966bf8c56",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+      "targets": [
+       {
+        "assessmentId": "qa-2be2ed458f8366dd7819100a7f48d32132d468b33e79ca6fcc406e9896427106",
+        "missingSourceLabels": [
+         "Part B 4.1 and Article 25(8) full operative cross-references require follow-up before complete correction.",
+         "Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, standalone indexed archive source not found; acquire and bind exact passages before correcting post-2026 applicability."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+        "resultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+        "sources": [
+         {
+          "indexSha256": "cbf27bdffa11a80a365c3b96ac252ee7f18854e5c5798c204d6d708929c18549",
+          "sourceId": "eu-clp-amending-regulation-2024-2865",
+          "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+         },
+         {
+          "indexSha256": "3dd731a34b3c6494be8f08c81fcd0392ccd01fec0a2975c75a6d81b362145a8d",
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:ffc3626f0ada1d48acbd2dff2caf9d696c182a8b4f53f82b477217004f7f2ff5"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "89a615919bd295f69778dd63744c78731468eaf0c6e9c1297181b6191911123d",
+      "id": "lk-c4e90f4d-6d10-44ad-99d8-dd62d47b4638"
+     }
+    ],
+    "packageId": "lp-faae2fd1bba8d829026f1cd6",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-c4e90f4d-6d10-44ad-99d8-dd62d47b4638",
+      "targets": [
+       {
+        "assessmentId": "qa-1dd7a8383967f1febc38b1b7fb6bb7634860cd6cdac0119e5c1239e039ec2f62",
+        "missingSourceLabels": [
+         "Applicable product-family EAD/ETA or harmonised technical specification, relevant activation/withdrawal decisions, and full applicable assessment-system delegated legislation (including Regulation (EU) 2026/1310 where relevant). No actual product/request facts were supplied.",
+         "CELEX 32024R3110R(01); full archived CPR Articles 31, 33, 34 and 95; product-specific assessment-system/transition instruments where relevant",
+         "Corpus-wide semantic duplicate and successor comparison.",
+         "Full digest-bound archived Articles 31, 33 and 34 and full transition passage Article 95; the mechanical context misattributes Annex VI to Article 96 and truncates Article 95.",
+         "Official Dutch corrigendum OJ L 2026/90056 of 28 January 2026 (CELEX 32024R3110R(01)); its full wording and relevance to these passages have not been verified.",
+         "Sector activity and product-role facts."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-78bdbd1e12ff804c97a314d2-INITIAL_REVIEW-chatgpt-lr7c-cpr-20261217-2319.json",
+        "resultSha256": "5667981b008443f84368a3be487d12be044e5c11bdb40ea81974ba82d1dade8f",
+        "sources": [
+         {
+          "indexSha256": "220d77398386264772f1d4fc44cc2b002fbf7ced53cad70312ecd0649e96252f",
+          "sourceId": "eu-32026r1310-nl-original",
+          "sourceSha256": "6121206b7c4f1fd54e85a2e0cd5df52f8ca982db93411327803be3b24257585b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:3ac8dd1ce67997d8f7d02a7ef181b8ed5cafcaef575206deb3e1a13dd54cf872"
+   },
+   {
+    "assessmentAsOf": "2026-12-24",
+    "members": [
+     {
+      "digest": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+      "id": "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29"
+     }
+    ],
+    "packageId": "lp-64c41bb1d4b6759e36010711",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29",
+      "targets": [
+       {
+        "assessmentId": "qa-bcb193260eb76683fed656a1e8d9086ca56296bf27cc6c399a4535f6547d99a5",
+        "missingSourceLabels": [
+         "pc10602-cao-2022-03-25-transport-costs-binding-royal-decree-2023-02-12 full text, agreement duration/termination clauses and successors."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-4a34bd09b46bccf442ff3a4d-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json",
+        "resultSha256": "c49a6a34f723bfa53f56ac27dfdd1f3904d54df44a1c6654fcde836482b40cc6",
+        "sources": [
+         {
+          "indexSha256": "4fd35966b1906a6358879b873a6dceb58dfdc464f5194f74fab2e9eb1dfd7635",
+          "sourceId": "pc10602-cao-2022-03-25-transport-costs-binding-royal-decree-2023-02-12",
+          "sourceSha256": "2fb735408b0f85cddabd8e61bf87c7d912652504e54830078cb82daf79ce1f97"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:5c36b04166c39edd77d9fece1e97252c578a53105ce3feffd739aedd1e3a5b07"
+   }
+  ],
+  "remediationCandidateCount": 15,
+  "sourceIds": [
+   "brussels-noise-measurement-commencement-decree-2023-09-14",
+   "brussels-noise-measurement-decree-2002-11-21",
+   "brussels-noise-measurement-decree-2022-12-01",
+   "covid-special-powers-confirmation-act-2020-12-24",
+   "dimona-royal-decree-2002",
+   "dimona-royal-decree-2002-recopy-2026-12",
+   "eu-32026r1310-nl-original",
+   "eu-clp-amending-regulation-2024-2865",
+   "eu-clp-application-dates-regulation-2025-2439",
+   "flemish-air-quality-decree-2026-10-01",
+   "pc10602-cao-2022-03-25-transport-costs-binding-royal-decree-2023-02-12",
+   "programme-act-2006-12-27-gazette",
+   "social-affairs-various-provisions-act-2018-12-21",
+   "surveyors-experts-act-2023-03-27",
+   "surveyors-experts-commencement-royal-decree-2024-04-25",
+   "various-provisions-act-2007-12-21-i",
+   "vat-import-royal-decree-7-amendment-2015-06-29",
+   "withholding-registration-royal-decree-2012-08-03"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b26-orch",
+ "status": "OK"
+}
