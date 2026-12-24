@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e73787bd294892930efb844b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+  "startedAt": "2026-12-24T11:14:24Z",
+  "completedAt": "2026-12-24T11:17:50Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": [
+    "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+    "lk-d38e2623-953b-4500-bf39-7752ef58bf61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+      "inputSha256": "6136d2a1a76f8b34ad709f8357ae2a7ed24e3d8d3964549c61bb16c5a7a75b69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.5.3.5/1 (version from 8 April 2024, p-f74ac3fa10fe68fa7a898b7d) makes a collector treat a non-transparent waste bag seen at the visual check as a non-conformity in the same way as observed waste under the sorting duty; the record does not say whether the refusal and acceptance options of art. 5.5.3.7 are thereby triggered for such bags. The literal trigger of arts. 5.5.3.6 and 5.5.3.7 is stated correctly, so this is a completeness note only.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add a limitation: art. 5.5.3.5/1 treats a non-transparent bag as a non-conformity like observed sorting-duty waste (see lk-fce8ee9a-2183-40f1-987d-baacb275bedd); whether the options of art. 5.5.3.7 then apply is not stated in the text and is left open.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20bf80a7d81f9007a355e5a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2066c36fb08e4da78d182688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56807515f260a3ab92c9b1ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-fce8ee9a-2183-40f1-987d-baacb275bedd": "f16370f615b8eeae2764df44eb7c8ea8151eb5e1c5fac3d4bcce459430133d56"
+      },
+      "unreadSources": [
+        "Content of art. 5.5.4.4 result requirements (versions to 31 December 2026 and from 1 January 2027) not reviewed in detail; the record only refers to them. Later Codex amendments after the archived consolidation not verifiable locally."
+      ],
+      "attestation": {
+        "propositionSha256": "6136d2a1a76f8b34ad709f8357ae2a7ed24e3d8d3964549c61bb16c5a7a75b69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company producing business residual waste collected in a mixed round is directly affected when its container is refused or a non-conformity is registered; the duties fall on the collector, dealer or broker.",
+        "blind": true
+      },
+      "notes": "Checked the full archived texts of arts. 5.5.1.1 (2024-07-01), 5.5.3.1, 5.5.3.2, 5.5.3.5/1 (2024-04-08), 5.5.3.3 to 5.5.3.9 and 5.5.6.1 and the heading of onderafdeling 5.5.3 in flemish-vlarema-2012 on main 220400b8 (source unchanged since the bundle base); arts. 5.5.3.6 to 5.5.3.8 have one version each without end date and no future version. The VLAREMA amendment decrees of 7 June 2024 and 5 June 2026 (archived) do not change these articles. Mandatory refusal for hazardous waste versus the three options for non-hazardous sorting-duty waste, the sole-trader exception in 2°, the next-working-day timing, the zero-tolerance wording (incineration or landfill under 1°, incineration under 2°) and the 5.5.6.1 fallback are rendered correctly. The refusal, acceptance-option and register-note rules form one decision at the visual check; acceptable atomicity. No other ACTIVE record states the same rule (split original lk-5dffd995 has lifecycle SPLIT). Dependency lk-fce8ee9a read at its current digest."
+    },
+    {
+      "propositionId": "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+      "inputSha256": "e852316d12c4c9b3d16bae6594419e3befa8d3a380d35cef3d2246191be9eb9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b55085cb1296314994b909",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7385820d021f903d5d89085b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f7911266-c211-4ef2-b246-36f2bcba1472": "015e56b554c588cd2aeb574f4fd8f36b6b16f6742acaba511612ec1db03ab155"
+      },
+      "unreadSources": [
+        "Later Codex amendments after the archived consolidation not verifiable locally."
+      ],
+      "attestation": {
+        "propositionSha256": "e852316d12c4c9b3d16bae6594419e3befa8d3a380d35cef3d2246191be9eb9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company whose business residual waste is collected individually may have refused waste left on its site and receive a non-conformity notice; the duties fall on the collector, dealer or broker.",
+        "blind": true
+      },
+      "notes": "Checked the full archived text of art. 5.5.4.5 (single version from 1 September 2021, no end date, no future version) against the record, with arts. 5.5.4.1, 5.5.4.2, 5.5.4.3, 5.5.4.3/1, 5.5.4.6, 5.5.5.1 (processor derogation, in lk-197725ac), 5.5.6.1, 5.5.1.1 and the heading of onderafdeling 5.5.4. The permissive refusal, the non-conformity and notice duties not tied to a refusal, and the sole-trader exception limited to the register note match the text. No duplicate ACTIVE record; dependency lk-f7911266 read at its current digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 24b6e76e8961b4a77335539d2386f88c3a6c980c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 24b6e76e8961b4a77335539d2386f88c3a6c980c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
