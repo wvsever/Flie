@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ba9b903c996d49203cec856d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4d9d48529667849e6af19d5f70baf5616283d6ae",
+  "startedAt": "2026-12-24T19:05:38Z",
+  "completedAt": "2026-12-24T19:13:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000123",
+    "lk-7016b71a-2f4a-42a2-af92-000000000125"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000123",
+      "inputSha256": "67fd9dc7b12c25037a96ae5a0c8cff5b74c207017f0e6833205a998b87178cb0",
+      "outputSha256": "67fd9dc7b12c25037a96ae5a0c8cff5b74c207017f0e6833205a998b87178cb0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same VLAREBO Annex I rubric 15.2 category A row (archived Codex item version 1356683, which reads word for word as version 1540305 quoted here), with the art. 21 scope and the category A meaning; both records are ACTIVE and no merge edge exists, so the rule is counted twice.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3, which carries the fuller evidence): mark this record MERGED with a MERGED_INTO edge and add the MERGED_FROM back-edge on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified, not merged; left OPEN. Both reviewers are right on the text: in the archived source flemish-vlarebo-2007 (sha256 a96a1f95...) Annex I rubric 15 item version 1540305 and the Annex I table in item version 1356683 both give the row 15.2 with category A, word for word, and lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (ACTIVE, no lifecycle, not assigned to this package) holds that row with the art. 21 conditions and exclusions, so this record adds no rule. A trial MERGED lifecycle on this record (successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3]) gave graph error LIFECYCLE_MISMATCH 'successor lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 lacks the MERGED_FROM back-edge to this record' (python3 scripts/legal-factory.py graph at main 4d9d48529667); the trial was reverted. lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 may not be edited under this claim, and narrowing has nothing left to keep, so the merge needs a claim that covers lk-3ddbbc43-882d-403f-af80-dec29ca41aa3. The record's dated LR5 limitation already says to use lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and not to count both; record unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "p-8321c7c4196dfeb5727f7fc3",
+            "p-5f83ff6dde1a5a1aef8be61f",
+            "p-73f4066aabe0c68c1915ab42"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: active record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same VLAREBO Annex I rubric 15.2 category A row (same archived Codex table, quoted word for word in both), with the art. 21 applicability conditions and exclusions as structured fields; this record repeats the rule with only a limitation-level guard and no merge edge, so the rule is counted twice.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3): record MERGED_FROM on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and a merged/superseded lifecycle on this record, keeping its text and history.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified, not merged; left OPEN. Both reviewers are right on the text: in the archived source flemish-vlarebo-2007 (sha256 a96a1f95...) Annex I rubric 15 item version 1540305 and the Annex I table in item version 1356683 both give the row 15.2 with category A, word for word, and lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (ACTIVE, no lifecycle, not assigned to this package) holds that row with the art. 21 conditions and exclusions, so this record adds no rule. A trial MERGED lifecycle on this record (successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3]) gave graph error LIFECYCLE_MISMATCH 'successor lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 lacks the MERGED_FROM back-edge to this record' (python3 scripts/legal-factory.py graph at main 4d9d48529667); the trial was reverted. lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 may not be edited under this claim, and narrowing has nothing left to keep, so the merge needs a claim that covers lk-3ddbbc43-882d-403f-af80-dec29ca41aa3. The record's dated LR5 limitation already says to use lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and not to count both; record unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "p-8321c7c4196dfeb5727f7fc3",
+            "p-5f83ff6dde1a5a1aef8be61f",
+            "p-73f4066aabe0c68c1915ab42"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE",
+          "note": "Annex I rubric 15 version 1540305; row 15.2 category A, word for word as in the Annex I table of version 1356683 used by lk-3ddbbc43-882d-403f-af80-dec29ca41aa3"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "version 1356683 table: rubric 15.5 row and category A cells"
+        },
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "version 1356683 table: rubric 15.2 row"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "No edit. MERGE into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 blocked: the survivor is unassigned and needs a MERGED_FROM back-edge. No record has a typed edge to this record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+      "inputSha256": "8e7db8be9f7e9337f5016e77d74c273a34b49a1e86fbad6f7468dd92283fba95",
+      "outputSha256": "8e7db8be9f7e9337f5016e77d74c273a34b49a1e86fbad6f7468dd92283fba95",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same VLAREBO Annex I rubric 15.5 category A row (archived Codex item version 1356683, which reads word for word as version 1540305 quoted here), with the art. 21 scope and the category A meaning; both records are ACTIVE and no merge edge exists, so the rule is counted twice.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe, which carries the fuller evidence): mark this record MERGED with a MERGED_INTO edge and add the MERGED_FROM back-edge on lk-1241ac74-12bd-45b8-9241-925e1d39cefe.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified, not merged; left OPEN. Both reviewers are right on the text: in the archived source flemish-vlarebo-2007 (sha256 a96a1f95...) Annex I rubric 15 item version 1540305 and the Annex I table in item version 1356683 both give the row 15.5 with category A, word for word, and lk-1241ac74-12bd-45b8-9241-925e1d39cefe (ACTIVE, no lifecycle, not assigned to this package) holds that row with the art. 21 conditions and exclusions, so this record adds no rule. A trial MERGED lifecycle on this record (successorIds [lk-1241ac74-12bd-45b8-9241-925e1d39cefe]) gave graph error LIFECYCLE_MISMATCH 'successor lk-1241ac74-12bd-45b8-9241-925e1d39cefe lacks the MERGED_FROM back-edge to this record' (python3 scripts/legal-factory.py graph at main 4d9d48529667); the trial was reverted. lk-1241ac74-12bd-45b8-9241-925e1d39cefe may not be edited under this claim, and narrowing has nothing left to keep, so the merge needs a claim that covers lk-1241ac74-12bd-45b8-9241-925e1d39cefe. The record's dated LR5 limitation already says to use lk-1241ac74-12bd-45b8-9241-925e1d39cefe and not to count both; record unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "p-8321c7c4196dfeb5727f7fc3",
+            "p-73f4066aabe0c68c1915ab42"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: active record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same VLAREBO Annex I rubric 15.5 category A row (same archived Codex table, quoted word for word in both), with the art. 21 applicability conditions and exclusions as structured fields; this record repeats the rule with only a limitation-level guard and no merge edge, so the rule is counted twice.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe): record MERGED_FROM on lk-1241ac74-12bd-45b8-9241-925e1d39cefe and a merged/superseded lifecycle on this record, keeping its text and history.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified, not merged; left OPEN. Both reviewers are right on the text: in the archived source flemish-vlarebo-2007 (sha256 a96a1f95...) Annex I rubric 15 item version 1540305 and the Annex I table in item version 1356683 both give the row 15.5 with category A, word for word, and lk-1241ac74-12bd-45b8-9241-925e1d39cefe (ACTIVE, no lifecycle, not assigned to this package) holds that row with the art. 21 conditions and exclusions, so this record adds no rule. A trial MERGED lifecycle on this record (successorIds [lk-1241ac74-12bd-45b8-9241-925e1d39cefe]) gave graph error LIFECYCLE_MISMATCH 'successor lk-1241ac74-12bd-45b8-9241-925e1d39cefe lacks the MERGED_FROM back-edge to this record' (python3 scripts/legal-factory.py graph at main 4d9d48529667); the trial was reverted. lk-1241ac74-12bd-45b8-9241-925e1d39cefe may not be edited under this claim, and narrowing has nothing left to keep, so the merge needs a claim that covers lk-1241ac74-12bd-45b8-9241-925e1d39cefe. The record's dated LR5 limitation already says to use lk-1241ac74-12bd-45b8-9241-925e1d39cefe and not to count both; record unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "p-8321c7c4196dfeb5727f7fc3",
+            "p-73f4066aabe0c68c1915ab42"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE",
+          "note": "Annex I rubric 15 version 1540305; row 15.5 category A, word for word as in the Annex I table of version 1356683 used by lk-1241ac74-12bd-45b8-9241-925e1d39cefe"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "version 1356683 table: rubric 15.5 row and category A cells"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "No edit. MERGE into lk-1241ac74-12bd-45b8-9241-925e1d39cefe blocked: the survivor is unassigned and needs a MERGED_FROM back-edge. No record has a typed edge to this record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.44,
+      "detail": "exit 0, 0 errors; 9755 propositions, worktree at main 4d9d48529667, records unchanged"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.52,
+      "detail": "9755 records, 3970 edges, 0 errors, 0 dependency cycles, 37 warnings (none on the assigned records); a trial MERGED lifecycle on -123 gave 1 error LIFECYCLE_MISMATCH and was reverted"
+    },
+    {
+      "command": "Factory validate.proposition fr-91cbdb1a-983e-4b36-8945-b6ecc61cc57b and validate.history fr-e250537e-ffa3-4333-9572-a8ba39a7a233",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main cd1e933ff922, no errors (INFO BASE_COMMIT_NOT_MAIN only); expectedDigests matched"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-ba9b903c996d49203cec856d, fence 2155 (scope improvement:lp-689aa27eeea4b1353ac9d2fd), plan fr-c736c919-15ae-4527-8cc9-eccdba0c76d7 (IMPROVE: -123 and -125). Findings handled: published FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (MERGE, one MAJOR GRAPH finding each per record). Both verified against the archived text and left OPEN: the survivors lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and lk-1241ac74-12bd-45b8-9241-925e1d39cefe are unassigned ACTIVE records and a merge needs a MERGED_FROM back-edge on them. No record changed. Same-defect twins (all ACTIVE, not edited): lk-7016b71a-2f4a-42a2-af92-000000000151 / lk-22b74778-e2a3-425f-87ce-714a2eecdfad (rubric 4.5) and lk-7016b71a-2f4a-42a2-af92-000000000155 / lk-889cc951-4068-4c77-9e38-0c8090998d9d (rubric 20.3.8). No split."
+}
