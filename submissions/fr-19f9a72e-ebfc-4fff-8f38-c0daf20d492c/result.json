@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-512ca039833eb2fcce092606",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "startedAt": "2026-12-24T12:09:59Z",
+  "completedAt": "2026-12-24T12:09:59Z",
+  "assigned": [
+    "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+    "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+      "inputSha256": "52499f11e1ed7e4fbc31344f846c96641315c9b00878734cc7735285cfaac1ca",
+      "outputSha256": "b413e12a3e36d3b822ebb1d250cd3506998d60df1bf3f833a0dab358ff919558",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 12 of the decree of 10 July 2020, which inserted art. 6.2.3/1, limits the first application: (1) representative project categories of art. 6.2/1.4 only for projects with a start date from 1 January 2021; (2) project categories of art. 6.2/1.7 only for projects for which no provisional or definitive project-specific banding factor had been set before 1 September 2020. Codex links that article to art. 6.2.3/1. The record presents the six-hour rule as applying to every qualitative CHP installation of 500 kW or more in Flanders, so it would wrongly show certificates as excluded for older projects until 31 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against the text of both decrees in the Codex Vlaanderen open data. Because they are not archived, the scope stands in the title, a pointer in the condition, the first limitation and an unresolved reference.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The record says that the act amending art. 6.2.3/1 is not archived and that a transitional rule is UNKNOWN. The act is published: decree of the Flemish Government of 11 September 2026 (Belgian Official Gazette 7 October 2026). Art. 3 applies the amended article from 1 January 2027 to all new and ongoing projects, whatever their start date; art. 4 sets entry into force on 1 January 2027. ",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The decree of 11 September 2026 and its arts. 3 and 4 are named instead of UNKNOWN.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+      "inputSha256": "787e3f3cfaeb7e8acf64a75eb26947cb3ef7539d0ce58791b6127977819684ca",
+      "outputSha256": "2597795dd9e65fb7e7d42d765311459c924d93972898605559c1b57698339471",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 12 of the decree of 10 July 2020, which inserted art. 6.2.3/1, limits the first application: (1) representative project categories of art. 6.2/1.4 only for projects with a start date from 1 January 2021; (2) project categories of art. 6.2/1.7 only for projects for which no provisional or definitive project-specific banding factor had been set before 1 September 2020. Codex links that article to art. 6.2.3/1. The reporting duty depends on the situation of the first paragraph of the same article, so until 31 December 2026 it did not cover older projects. The record gives it for every scheme installation of 500 kW or more. From 1 January 2027 art. 3 of the decree of 11 September 2026 extends the article to all new and ongoing projects, so the record also misses this change.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against the text of both decrees in the Codex Vlaanderen open data. Because they are not archived, the scope stands in the title, a pointer in the condition, the first limitation and an unresolved reference.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The record says that the act amending art. 6.2.3/1 is not archived and that a transitional rule is UNKNOWN. The act is published: decree of the Flemish Government of 11 September 2026 (Belgian Official Gazette 7 October 2026). Art. 3 applies the amended article from 1 January 2027 to all new and ongoing projects, whatever their start date; art. 4 sets entry into force on 1 January 2027. ",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The decree of 11 September 2026 and its arts. 3 and 4 are named instead of UNKNOWN.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-b7219bbe-b46b-46db-931f-260f0f3fb0bc and validate.history fr-81737944-3996-4258-abbd-82f551cef372",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}
