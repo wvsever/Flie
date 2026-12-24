@@ -677,7 +677,11 @@ export class D1InvoiceStore implements InvoiceStore {
   ): Promise<boolean> {
     const draft = `EXISTS (SELECT 1 FROM invoices WHERE id = ?1 AND version = ?2 AND state = 'draft')`;
     // A draft credit note's lines go too; the lines they named were never released by a draft.
-    const [, deleted] = await this.db.batch([
+    // So does a premium sheet started on the draft (BC17); statements exist for issued ones only.
+    const [, , deleted] = await this.db.batch([
+      this.db
+        .prepare(`DELETE FROM premium_sheets WHERE invoice_id = ?1 AND ${draft}`)
+        .bind(id, expectedVersion),
       this.db
         .prepare(`DELETE FROM invoice_lines WHERE invoice_id = ?1 AND ${draft}`)
         .bind(id, expectedVersion),

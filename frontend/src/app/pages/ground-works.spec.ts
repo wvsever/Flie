@@ -132,4 +132,43 @@ describe('GroundWorksPage', () => {
     expect(root.textContent).toContain('Gas pipe');
     expect(root.textContent).toContain('Waiting to send');
   });
+
+  // ADR 0090: near a transport pipeline and a gas pipe.
+  it('works out the pipeline dates for the office and saves the steps with the record', async () => {
+    await render(PAGE({ canEdit: true, canReport: true }));
+    expect(root.querySelector('#gw-operatorsNotifiedOn')).toBeNull();
+    const box = [...root.querySelectorAll('label')].find((label) =>
+      label.textContent.includes('transport pipeline'),
+    );
+    must(box?.querySelector('input')).click();
+    fixture.detectChanges();
+    const notified = must(root.querySelector<HTMLInputElement>('#gw-operatorsNotifiedOn'));
+    notified.value = '2026-11-16';
+    notified.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(root.textContent).toContain('fifteen working days to answer: until 7 Dec 2026');
+    expect(root.textContent).toContain('by phone by 2 Dec 2026 at the latest');
+    must(root.querySelector('form')).dispatchEvent(new Event('submit'));
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/work-orders/w1/ground-works' });
+    expect(request.request.body).toMatchObject({
+      nearPipeline: true,
+      operatorsNotifiedOn: '2026-11-16',
+      operatorsAnsweredOn: null,
+      nearGas: false,
+    });
+  });
+
+  it('shows the crew the steps on site only where the office ticked them', async () => {
+    const page = PAGE();
+    await render({ ...page, record: { ...must(page.record), nearPipeline: true, nearGas: true } });
+    expect(root.textContent).toContain('must be available on site at all times');
+    expect(root.textContent).toContain('dug with hand tools only (art. 42)');
+    expect(root.textContent).toContain('Findings document signed on');
+  });
+
+  it('shows none of it on a copy kept from before', async () => {
+    await render(PAGE());
+    expect(root.textContent).not.toContain('Near a');
+    expect(root.textContent).not.toContain('Findings document');
+  });
 });

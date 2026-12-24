@@ -1613,6 +1613,27 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual(plan["propositionCount"], 100)
         self.assertEqual(plan["overlappingSubmissions"], [ids[1]])
         self.assertNotIn(ids[2], plan["submissionRequestIds"])
+        # The independent A/B reviews of one package share a batch when their files differ.
+        for i, row in enumerate(rows):
+            row["reviewTargetPaths"] = [f"results/r{i}.json"]
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["overlappingSubmissions"], [])
+        self.assertEqual(plan["submissionRequestIds"][:2], ids[:2])
+        self.assertEqual(plan["propositionCount"], 100)
+        rows[1]["reviewTargetPaths"] = rows[0]["reviewTargetPaths"]
+        self.assertEqual(health.review_publication_plan(staged, now)["overlappingSubmissions"], [ids[1]])
+        rows[1]["reviewTargetPaths"] = ["results/r1.json"]
+        for row in rows[3:]:  # every submission counts against the publication record budget
+            row["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
+        with mock.patch.object(health.remote, "MAX_EXPANDED_PUBLICATION_RECORDS", 50):
+            budget = health.review_publication_plan(staged, now)
+        self.assertEqual(budget["submissionRequestIds"], [ids[0], ids[1], ids[3], ids[4], ids[5]])
+        self.assertEqual(budget["propositionCount"], 10)
+        self.assertEqual(budget["deferredSubmissions"], ids[6:12])
+        for i, row in enumerate(rows):
+            row["reviewPropositionIds"] = [pid(n) for n in range(i*10, (i+1)*10)]
+            row.pop("reviewTargetPaths")
+        rows[1]["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
         staged["rows"] = rows[:1]
         self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
         self.assertEqual(health.review_publication_plan(
@@ -2049,6 +2070,17 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual(row["publicationEligibility"], "NOT_EVALUATED")
         self.assertEqual(row["fence"], 3)
         self.assertEqual(row["laterClaimFences"], [4])
+        # A live claim of another session holds this review back, earlier or later (blindness).
+        self.assertEqual(row["otherLiveClaimFences"], [4])
+        ledger[1].update(state="COMPLETE")
+        self.assertEqual(run()["otherLiveClaimFences"], [])
+        ledger[1] = {"packageId": package, "session": SESSION_B, "fence": 2, "state": "CLAIMED",
+                     "role": "REVIEWER", "expiresAt": "2999-01-01T00:00:00Z"}
+        self.assertEqual(run()["otherLiveClaimFences"], [2])
+        self.assertNotIn("reviewPropositionIds", run())
+        ledger[1].update(expiresAt="2000-01-01T00:00:00Z")
+        self.assertEqual(run()["otherLiveClaimFences"], [])
+        ledger[1] = {"packageId": package, "session": SESSION_B, "fence": 4, "state": "CLAIMED", "role": "REVIEWER"}
         self.assertEqual(run(main=blob)["state"], "MAIN_PATH_OCCUPIED")
         self.assertEqual(run(history=[{"status": "UNANSWERED"}])["state"], "PREPARE_REQUEST_UNANSWERED")
         self.assertEqual(run(history=[{"status": "OK"}])["state"], "PREPARE_OK_WITHOUT_MARKER")
@@ -4797,6 +4829,70 @@ class AssessmentTest(Fixture):
         self.assertEqual(response["status"], "STALE", response)
         self.assertEqual(response["result"]["stage"], "publish.sync")
         self.assertEqual(git(self.origin, "rev-parse", branch), before)
+
+    def test_sync_withholds_only_the_assessment_of_a_changed_proposition(self):
+        ex = self.runner()
+        submitted = self.stage_review(ex)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]}, SESSION_B)
+        branch = published["result"]["branch"]
+        path = self.seed / queue.PROP_DIR / f"{pid(1)}.json"
+        row = json.loads(path.read_text())
+        row["title"] = "Corrected on main after the review (synthetic)"
+        write_json(path, row)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "concurrent correction")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        synced = self.ok(self.runner(), "publish.sync", {"publicationRequestId": published["requestId"]}, SESSION_B)
+        qa = f"{quality.ASSESSMENTS}/{submitted['result']['assessments'][0]}.json"
+        review = f"{queue.RESULTS}/{submitted['result']['resultFile']}"
+        withheld = synced["result"]["withheld"]
+        self.assertEqual([(w["assessmentPath"], w["resultPath"]) for w in withheld], [(qa, review)])
+        self.assertIn("PROPOSITION_DIGEST_CHANGED", {b["code"] for b in withheld[0]["blockers"]})
+        # The review itself, with its objection, is published unchanged; the assessment stays staged as evidence.
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), review)
+        self.assertIsNotNone(ex.store.read(f"submissions/{submitted['requestId']}/assessments/"
+                                           f"{submitted['result']['assessments'][0]}.json"))
+
+    def test_withholding_keeps_assessments_that_readiness_still_needs(self):
+        results = [f"{queue.RESULTS}/lp-{c * 24}-FINAL_REVIEW-{SESSION_B}.json" for c in "ab"]
+        sidecars = [f"{quality.ASSESSMENTS}/qa-{c * 64}.json" for c in "ab"]
+        dependency = "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"
+        changed = "PROPOSITION_DIGEST_CHANGED"
+        for name, owner in zip(sidecars, results):
+            write_json(self.seed / name, {"resultReference": owner})
+        for name in results:
+            write_json(self.seed / name, {"phase": "FINAL_REVIEW", "items": []})
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "synthetic publication")
+
+        def withheld(codes, paths=results + sidecars, objections=()):
+            blockers = [{"code": code, "propositionId": pid(1),
+                         "resultPath" if path in results else "assessmentPath": path}
+                        for path, found in codes.items() for code in found]
+            with mock.patch("legalfactory.quality.fresh_publication_blockers", return_value=blockers), \
+                    mock.patch.object(remote, "live_objections", return_value=list(objections)):
+                rows = remote.withhold_stale_reviews(self.runner(), self.seed, "origin/main", list(paths))
+            left = [p for p in results + sidecars if (self.seed / p).is_file()]
+            if rows:
+                git(self.seed, "reset", "--quiet", "--hard", "HEAD~1")
+            return sorted(set(results + sidecars) - set(left)), len(rows)
+
+        for refused in (
+                {sidecars[0]: ["SOURCE_DIGEST_CHANGED_OR_MISSING"]},  # the proposition itself is unchanged
+                {sidecars[0]: ["DEPENDENCY_DIGEST_CHANGED_OR_MISSING"]},
+                {sidecars[0]: [changed, "ASSESSMENT_INVALID"]},
+                {results[0]: [dependency]},  # its own assessment is still current
+                {results[0]: [dependency], sidecars[0]: [changed], sidecars[1]: ["PASSAGE_MISSING"]},
+                {results[0]: ["SOURCE_SNAPSHOT_DIGEST_CHANGED"], sidecars[0]: [changed]},
+                {results[0]: [dependency], results[1]: [dependency], sidecars[0]: [changed], sidecars[1]: [changed]}):
+            self.assertEqual(withheld(refused), ([], 0), refused)
+        self.assertEqual(withheld({sidecars[0]: [changed]}, objections=[pid(1)]), ([sidecars[0]], 1))
+        outdated = {results[0]: [dependency], sidecars[0]: ["DEPENDENCY_DIGEST_CHANGED_OR_MISSING"]}
+        self.assertEqual(withheld(outdated, objections=[pid(1)]), ([], 0))
+        self.assertEqual(withheld(outdated), (sorted([results[0], sidecars[0]]), 2))
+        # An assessment without its result, or any other kind of file, keeps the complete refusal.
+        self.assertEqual(withheld({sidecars[0]: [changed]}, [results[1], *sidecars]), ([], 0))
+        self.assertEqual(withheld({sidecars[0]: [changed]}, [*results, *sidecars, "other.json"]), ([], 0))
 
     def test_admission_reports_source_defect_without_refusing_review_claim(self):
         self.change_source_digest()
