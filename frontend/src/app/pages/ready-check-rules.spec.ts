@@ -1144,6 +1144,10 @@ describe('work planned while the customer can still withdraw (BC79)', () => {
     expect(
       readyCheck(inputs({ withdrawals: [{ ...contract, earlyStartAskedOn: DAY }] })).items,
     ).toEqual([]);
+    const uninformed = { ...contract, earlyStartAskedOn: DAY, withdrawalInfoOn: null };
+    expect(readyCheck(inputs({ withdrawals: [uninformed] })).items).toMatchObject([
+      { code: 'early-start-uninformed', quotationId: 'q1' },
+    ]);
   });
 });
 // BC80, ADR 0149: who gives first aid on a temporary or mobile site.

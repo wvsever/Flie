@@ -430,7 +430,8 @@ export class ReadyCheckSection {
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
       case 'early-start':
-        return this.i18n.t('ready.code.early-start', {
+      case 'early-start-uninformed':
+        return this.i18n.t(`ready.code.${item.code}`, {
           until: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
       case 'coordinator-missing':

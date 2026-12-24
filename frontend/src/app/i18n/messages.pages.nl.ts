@@ -1148,7 +1148,7 @@ export const pagesNl: PageMessages = {
     'Een woning bouwen of leveren waarvoor de klant betaalt voor ze klaar is. Verbouwen of uitbreiden alleen als het contract ook de eigendom overdraagt en de werken minstens 80% van de verkoopprijs en meer dan € 18.600 kosten (koninklijk besluit van 21 oktober 1971, art. 1, § 5).',
   'contract.fact.offPremises': 'Ondertekend buiten uw verkoopruimte',
   'contract.hint.offPremises':
-    'Bijvoorbeeld bij de klant thuis, of daar besproken en meteen daarna getekend.',
+    'Bijvoorbeeld bij de klant thuis, of daar besproken en meteen daarna getekend. Aanvaard per e-mail, telefoon of online? Kies dan “Vraag het de adviseur”: ook dan kan de klant 14 dagen hebben (Wetboek van economisch recht, art. VI.47).',
   'contract.fact.newOrConverted': 'Nieuw gebouw of ingrijpende verbouwing',
   'contract.hint.newOrConverted':
     'Het Wetboek zegt niet wanneer een verbouwing ingrijpend is. Vraag het bij twijfel aan uw adviseur.',
@@ -1252,7 +1252,7 @@ export const pagesNl: PageMessages = {
   'contract.note.premises-ask':
     'Niet bekend waar het contract wordt getekend, dus ook niet of de klant kan herroepen. Vraag het bij twijfel aan uw adviseur.',
   'contract.note.premises-no':
-    'Getekend in uw verkoopruimte: het herroepingsrecht voor contracten die elders worden getekend speelt niet.',
+    'Getekend in uw verkoopruimte: het herroepingsrecht voor contracten die elders worden getekend speelt niet. Aanvaard per e-mail, telefoon of online? Dan kan de klant toch 14 dagen hebben (art. VI.47): vraag uw adviseur.',
   'contract.note.withdrawal-ask':
     'Niet bekend of dit een nieuw gebouw of een ingrijpende verbouwing is, dus ook niet of de klant kan herroepen. Vraag het uw adviseur voor de ondertekening.',
   'contract.note.withdrawal-none':
@@ -7306,7 +7306,7 @@ export const pagesNl: PageMessages = {
   'premium.note.region-unknown':
     'Het gewest van deze werf is niet ingevuld, dus Flie toont geen premieregels. Vul het in op de pagina van de werf.',
   'premium.note.wallonia':
-    'Niet ondersteund: Flie heeft geen tekst van de Waalse regels die sinds 1 oktober 2026 gelden. Gebruik de formulieren van het gewest zelf.',
+    'Flie maakt geen premieblad voor Wallonië. Sinds 1 oktober 2026 geeft het gewest voor nieuwe dossiers leningen, geen premies. Bestelde de klant de werken vóór 14 februari 2025, met een gedateerde en getekende offerte of een ander bewijs van de bestelling? Dan is een oude premie misschien nog mogelijk: aanvragen tot en met 30 september 2027. In de regeling zonder audit moeten warmtepompen, verwarming op biomassa en zonneboilers uiterlijk op 31 december 2026 geplaatst en gefactureerd zijn. Vraag het aan het gewest.',
   'premium.note.no-lines': 'Er is nog geen factuurlijn voor een premie aangeduid.',
   'premium.note.applied-unknown':
     'De technische regels zijn op 1 maart 2026 gewijzigd. Zolang je niet invult wanneer de klant aanvraagt, gebruikt de fiche de regels vanaf die dag.',
@@ -7328,6 +7328,8 @@ export const pagesNl: PageMessages = {
     'De aannemer die het werk uitvoerde, vult het formulier van het gewest in en ondertekent het. Bij onderaanneming is dat de onderaannemer.',
   'premium.note.apply-by.flanders':
     'De factuur mag bij de aanvraag hoogstens twee jaar oud zijn: tot {date}.',
+  'premium.note.pump-apply-by':
+    'Voor warmtepompen en warmtepompboilers vragen investeerders en eigenaar-bewoners uit inkomenscategorie 1 of 2 de premie uiterlijk op 31 december 2027 aan, ook als de factuur nog geen twee jaar oud is. Vraag de klant tot welke groep die behoort.',
   'premium.note.apply-by.brussels':
     'Als dit de eindfactuur is, dient de klant de aanvraag binnen 12 maanden in: uiterlijk op {date}.',
   'premium.note.brussels-particulars': 'De factuur moet ook vermelden: {items}.',
@@ -7352,6 +7354,10 @@ export const pagesNl: PageMessages = {
     '{line}: het is niet bekend of de Vlaamse aanpassingspremie nog aanvragen aanvaardt. De fiche vermeldt alleen de werken.',
   'premium.note.pump-statement':
     '{line}: de regels vragen ook een verklaring dat de afgifte op hoogstens 55 °C gebeurt. Het formulier voor woningen heeft daar geen lijn voor, dus zet het op de factuur.',
+  'premium.note.pump-only-heating':
+    '{line}: voor een lucht-waterwarmtepomp vragen de regels ook een verklaring dat ze de enige centrale verwarming van het gebouw is.',
+  'premium.note.asbestos-cost':
+    '{line}: de regels vragen ook de kostprijs van de asbestverwijdering. Zet dat bedrag apart op de factuur.',
   'premium.note.together':
     '{line}: dit telt alleen samen met {kinds}, en op deze factuur is zo geen lijn aangeduid.',
   'premium.save': 'Fiche opslaan',
@@ -9180,7 +9186,7 @@ export const pagesNl: PageMessages = {
   'held.rule.contract': 'Zoals het contract zegt',
   'held.rule.breyne': 'Wet-Breyne: de helft bij elke oplevering',
   'held.ruleHint':
-    'De Breyne-regel is voor een erkende aannemer die een woning bouwt of verkoopt aan een particulier.',
+    'Voor een aannemer die voor deze werken aan de erkenningseisen voldoet en een woning bouwt of verkoopt aan een particulier (wet-Breyne, art. 12). Anders geldt een voltooiingswaarborg.',
   'held.condition': 'Voorwaarde in het contract',
   'held.conditionHint': 'Bijvoorbeeld: de helft bij de voorlopige oplevering.',
   'held.conditionIs': 'Voorwaarde: {text}',
@@ -9224,7 +9230,7 @@ export const pagesNl: PageMessages = {
   'held.doc.ask.final':
     'De definitieve oplevering vond plaats op {date}. We vragen je {amount} van de waarborg vrij te geven.',
   'held.doc.breyne':
-    'Volgens artikel 3 van het koninklijk besluit van 21 oktober 1971 doe je dat binnen vijftien dagen na deze aanvraag.',
+    'Volgens artikel 3 van het koninklijk besluit van 21 oktober 1971 geef je deze vrijgave door aan de Deposito- en Consignatiekas binnen vijftien dagen na deze aanvraag.',
   'held.doc.contract': 'Het contract zegt: {text}',
   'contracts.title': 'Onderhoudscontracten',
   'contracts.hint':
@@ -9239,7 +9245,8 @@ export const pagesNl: PageMessages = {
   'contracts.reference': 'Contractnummer',
   'contracts.customer': 'Klant',
   'contracts.kind': 'Soort klant',
-  'contracts.kindHint': 'De regels over stilzwijgende verlenging beschermen consumenten.',
+  'contracts.kindHint':
+    'De regels over herinnering en opzegging van art. VI.91 (Wetboek van economisch recht) beschermen consumenten. Tussen ondernemingen wordt een beding dat stilzwijgend verlengt zonder redelijke opzegtermijn vermoed onrechtmatig te zijn (art. VI.91/5, 2°). Vraag voor een vereniging van mede-eigenaars uw adviseur welke regels gelden.',
   'contracts.kind.consumer': 'Consument',
   'contracts.kind.business': 'Onderneming',
   'contracts.startsOn': 'Begint op',
@@ -10116,29 +10123,34 @@ export const pagesNl: PageMessages = {
   'choices.workerRequests.law':
     'Tijdskrediet, voorspelbaarder werk en de redenen van een ontslag hebben elk een eigen antwoorddag (cao’s nr. 103 en 109; wet van 7 oktober 2022).',
   'choices.workerRequests.link': 'Open de schriftelijke vragen',
-  'contract.fact.urgentRepair': 'Dringende herstelling waarvoor de klant u liet komen',
+  'contract.fact.urgentRepair':
+    'Dringende herstelling of dringend onderhoud waarvoor de klant u liet komen',
   'contract.hint.urgentRepair':
-    'Voor zo’n herstelling is er geen herroepingsrecht (Wetboek van economisch recht, art. VI.73, 8°). Voor ander werk dat bij hetzelfde bezoek besteld wordt, blijft het bestaan. Flie beoordeelt niet wat dringend is.',
+    'Voor zulk werk is er geen herroepingsrecht (Wetboek van economisch recht, art. VI.73, 8°). Voor ander werk van hetzelfde bezoek, en voor andere goederen dan de nodige onderdelen, blijft het bestaan. Flie beoordeelt niet wat dringend is.',
   'contract.fact.withdrawalInfoOn': 'Herroepingsinformatie overhandigd op',
   'contract.fact.earlyStartAskedOn': 'Klant vroeg schriftelijk om vroeger te starten op',
   'contract.fact.withdrawnOn': 'Klant meldde de herroeping op',
   'contract.fact.donePercent': 'Deel van het werk dat die dag klaar was (%)',
   'contract.hint.donePercent':
-    'Uw eigen schatting, vergeleken met de hele overeenkomst. Bewaar wat het aantoont, zoals foto’s en uren.',
+    'Uw eigen schatting, vergeleken met de hele overeenkomst. Bewaar wat het aantoont, zoals foto’s en uren. Begon het werk vóór de vraag van de klant? Vraag uw adviseur of dat deel meetelt.',
   'contract.note.withdrawal-urgent':
-    'Geregistreerd als dringende herstelling waarvoor de klant u liet komen: geen herroepingsrecht voor die herstelling. Ander werk dat bij hetzelfde bezoek besteld is, houdt dat recht.',
+    'Geregistreerd als dringende herstelling of dringend onderhoud waarvoor de klant u liet komen: geen herroepingsrecht voor dat werk. Voor ander werk van hetzelfde bezoek, en voor andere goederen dan de nodige onderdelen, blijft dat recht.',
   'contract.note.withdrawal-urgent-ask':
-    'Vraag uw adviseur of dit een dringende herstelling is. Behandel het tot dan als werk waarvoor de klant kan herroepen.',
+    'Vraag uw adviseur of dit een dringende herstelling of dringend onderhoud is. Behandel het tot dan als werk waarvoor de klant kan herroepen.',
   'contract.note.info-missing':
     'Er is geen dag geregistreerd voor de herroepingsinformatie. Kreeg de klant ze niet, dan kan die herroepen tot {until}, of tot 14 dagen nadat u ze overhandigt.',
   'contract.note.early-ask':
     'Wilt u starten voor het einde van {date}, laat de klant dat dan eerst schriftelijk vragen. Zonder die vraag betaalt een klant die herroept niets voor het uitgevoerde werk.',
   'contract.note.early-asked':
     'De klant vroeg op {asked} om te starten voor de termijn afloopt. Bewaar het getekende blad bij de overeenkomst.',
+  'contract.note.early-asked-uninformed':
+    'De klant vroeg op {asked} om te starten voor de termijn afloopt, maar er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor het werk binnen de termijn.',
   'contract.note.withdrawn':
     'De klant heeft herroepen op {date}. Betaal wat u ontving terug tegen {due}. Het blad hieronder berekent het deel voor het uitgevoerde werk.',
+  'contract.note.withdrawn-done':
+    'De klant heeft herroepen op {date}, toen het werk volledig klaar was na de eigen vraag om vroeger te starten. Het herroepingsrecht kan dan geëindigd zijn (art. VI.73, 1°). Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
   'contract.note.withdrawn-late':
-    'De herroeping van {date} kwam na de laatste dag. Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
+    'U vernam de herroeping op {date}, na de laatste dag. Een klant die ze verstuurde voor de termijn afliep, is op tijd (art. VI.69, § 2). Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
   'early.title': 'Starten terwijl de klant kan herroepen',
   'early.hint':
     'Druk dit blad af en laat de klant het samen met de overeenkomst tekenen, voor het werk start. Noteer daarna de dag bij de controles hierboven.',
@@ -10146,10 +10158,14 @@ export const pagesNl: PageMessages = {
   'early.open': 'Offerte openen',
   'early.planLine':
     '{site}, {days}: de klant kan herroepen tot {until} en er is geen schriftelijke vraag om te starten geregistreerd.',
+  'early.planLine.information':
+    '{site}, {days}: de klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk, ook na de vraag om vroeger te starten.',
   'early.planNote':
     'U kunt deze dagen plannen en werken. Herroept de klant zonder schriftelijk om de vroege start te hebben gevraagd, dan betaalt die niets voor dat werk. Het blad om te tekenen staat bij de offerte.',
   'ready.code.early-start':
     'De klant kan herroepen tot {until} en heeft niet schriftelijk gevraagd om te starten. Druk de vraag af (Wetboek van economisch recht, art. VI.65, § 2). Niet nagekeken door een specialist.',
+  'ready.code.early-start-uninformed':
+    'De klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk (Wetboek van economisch recht, art. VI.71, § 4). Niet nagekeken door een specialist.',
   'early.source':
     'Wetboek van economisch recht, art. VI.65, § 2, en VI.68 tot VI.73. Voor deze vraag bestaat geen officieel model en geen specialist heeft de tekst nagekeken.',
   'early.paper.title': 'Vraag om te starten tijdens de herroepingstermijn',
@@ -10166,6 +10182,10 @@ export const pagesNl: PageMessages = {
   'early.sheet.withdrawn': 'De klant meldde de herroeping aan de onderneming op {date}.',
   'early.sheet.refund':
     'Betaal terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
+  'early.sheet.doubt.late':
+    'Het bedrijf vernam dit na de laatste dag. Vraag eerst uw adviseur of de herroeping nog geldt. Zo ja, betaal dan terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
+  'early.sheet.doubt.done':
+    'Het werk was volledig klaar na de vraag van de klant om vroeger te starten. Vraag eerst uw adviseur of de klant nog kan herroepen (art. VI.73, 1°). Zo ja, betaal dan terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
   'early.sheet.price': 'Totale prijs in de offerte, btw inbegrepen: {price}.',
   'early.sheet.amount':
     'Uitgevoerd deel van het werk: {percent}%. Het evenredige bedrag is {amount}.',
@@ -10381,11 +10401,11 @@ export const pagesNl: PageMessages = {
   'loan.approvedOn': 'Project goedgekeurd door de kredietgever op',
   'loan.signedOn': 'Lening ondertekend op',
   'loan.rule.swcs':
-    'Bij de aanvraag is het werk niet begonnen, is niets aan de aannemer betaald en is geen contract gesloten. Al het werk is klaar binnen twee jaar na de ondertekening van de lening. Bron: algemeen kredietreglement SWCS, besluit van 8 oktober 2026, art. III-5, III-9 en IV-5.',
+    'De SWCS zegt op haar site: vóór de ondertekening van de lening mag het werk niet beginnen en mag geen voorschot betaald worden (30 september 2026; richtlijn, geen wet). Haar kredietreglement vraagt ook dat er geen contract gesloten is, zonder te zeggen tot welke dag: vraag de SWCS wanneer het aannemingscontract getekend mag worden. Al het werk is klaar binnen twee jaar na de ondertekening van de lening. Documenten bij de aanvraag zijn minder dan zes maanden oud. Bron: kredietreglementen SWCS, besluit van 8 oktober 2026: algemeen reglement, art. III-5, III-9 en IV-5; bijzonder reglement, art. III-7.',
   'loan.rule.flw':
-    'De klant vraagt de lening aan vóór het contract, en het werk begint pas nadat het Fonds het technisch project heeft goedgekeurd. Bron: Fonds du Logement de Wallonie, bijzonder kredietreglement van 8 oktober 2026, art. 3 en 22.',
+    'De klant vraagt de lening aan vóór het contract, en het werk begint pas nadat het Fonds het technisch project heeft goedgekeurd. Al het werk is klaar binnen twee jaar na de ondertekening van de lening; het Fonds kan een jaar toevoegen. Bron: Fonds du Logement de Wallonie, bijzonder kredietreglement van 8 oktober 2026, art. 3 en 22.',
   'loan.rule.flanders':
-    'De lening steunt op offertes die bij de aanvraag hoogstens 6 maanden oud zijn, of 12 maanden voor een vereniging van mede-eigenaars. Ze wordt uitbetaald op facturen die dateren vanaf de aanvraag. Bron: Energiebesluit van 19 november 2010, art. 7.9.2/0/15 en 7.9.2/0/16. Een wijziging van 12 december 2025 is niet gelezen.',
+    'De lening steunt op offertes die bij de aanvraag hoogstens 6 maanden oud zijn, of 12 maanden voor een vereniging van mede-eigenaars. Ze wordt uitbetaald op facturen die dateren vanaf de aanvraag, en opgenomen uiterlijk 36 maanden na de ondertekening. Bron: Energiebesluit van 19 november 2010, art. 7.9.2/0/15 en 7.9.2/0/16. Een wijziging van 12 december 2025 is niet gelezen.',
   'loan.rule.other':
     'Flie kent de regels van deze kredietgever niet. Vraag de kredietgever wat al getekend, betaald of begonnen mag zijn voor de lening is toegekend.',
   'loan.event.accepted': 'offerte aanvaard op {day}',
@@ -10396,6 +10416,8 @@ export const pagesNl: PageMessages = {
     'Getekend, gefactureerd of gepland vóór de aanvraag van de lening: {events}. Vraag de kredietgever wat dit betekent voor de lening voor u verdergaat.',
   'loan.note.before-approval':
     'Gepland vóór de kredietgever het project goedkeurde: {events}. Vraag de kredietgever wanneer het werk mag beginnen.',
+  'loan.note.before-signature':
+    'Gefactureerd of gepland vóór de ondertekening van de lening, of er is geen ondertekening genoteerd: {events}. De SWCS wil vóór die dag geen voorschot en geen werk. Vraag het de SWCS voor u verdergaat.',
   'loan.note.apply-first':
     'Er is nog geen dag van aanvraag genoteerd. Vraag de klant of de aanvraag ingediend is voor u laat tekenen, factureert of het werk plant.',
   'loan.note.old-6':

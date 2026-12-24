@@ -1135,7 +1135,7 @@ export const pagesEn = {
     'Building or supplying a home the customer starts paying before it is finished. Renovation or extension only when the contract also transfers ownership and the works cost at least 80% of the sale price and more than €18,600 (royal decree of 21 October 1971, art. 1, § 5).',
   'contract.fact.offPremises': 'Signed away from your premises',
   'contract.hint.offPremises':
-    'For example at the customer’s home, or agreed there and signed right after.',
+    'For example at the customer’s home, or agreed there and signed right after. Accepted by e-mail, telephone or online? Then choose “Ask the adviser”: the customer may have 14 days too (Economic Law Code, art. VI.47).',
   'contract.fact.newOrConverted': 'New building or substantial conversion',
   'contract.hint.newOrConverted':
     'The Code does not say when a conversion is substantial. When in doubt, ask your adviser.',
@@ -1232,7 +1232,7 @@ export const pagesEn = {
   'contract.note.premises-ask':
     'Not known where the contract is signed, so not known whether the customer can withdraw. Ask your adviser when in doubt.',
   'contract.note.premises-no':
-    'Signed at your premises: the withdrawal right for contracts signed elsewhere does not come in.',
+    'Signed at your premises: the withdrawal right for contracts signed elsewhere does not come in. Accepted by e-mail, telephone or online? Then the customer may still have 14 days (art. VI.47): ask your adviser.',
   'contract.note.withdrawal-ask':
     'Not known whether this is a new building or a substantial conversion, so not known whether the customer can withdraw. Ask your adviser before signing.',
   'contract.note.withdrawal-none':
@@ -7177,7 +7177,7 @@ export const pagesEn = {
   'premium.note.region-unknown':
     'The region of this site is not recorded, so Flie shows no premium rules. Record it on the site’s page.',
   'premium.note.wallonia':
-    'Not supported: Flie has no text of the Walloon rules that apply since 1 October 2026. Use the region’s own forms.',
+    'Flie makes no premium sheet for Wallonia. Since 1 October 2026 the region gives loans for new files, not premiums. Did the customer order the works before 14 February 2025, with a dated and signed quotation or other proof of the order? Then an old premium may still be possible: apply by 30 September 2027. Under the scheme without an audit, heat pumps, biomass heating and solar water heaters must be done and invoiced by 31 December 2026. Ask the region.',
   'premium.note.no-lines': 'No invoice line is marked for a premium yet.',
   'premium.note.applied-unknown':
     'The technical rules changed on 1 March 2026. Until you say when the customer applies, the sheet uses the rules from that day.',
@@ -7199,6 +7199,8 @@ export const pagesEn = {
     'The contractor who did the work fills in and signs the region’s form. For subcontracted work, that is the subcontractor.',
   'premium.note.apply-by.flanders':
     'The invoice may be at most two years old when the customer applies: until {date}.',
+  'premium.note.pump-apply-by':
+    'For heat pumps and heat pump boilers, investors and owner-occupiers in income category 1 or 2 apply by 31 December 2027 at the latest, even if the invoice is less than two years old. Ask the customer which group they are in.',
   'premium.note.apply-by.brussels':
     'If this is the final invoice, the customer applies within 12 months: by {date}.',
   'premium.note.brussels-particulars': 'The invoice must also show: {items}.',
@@ -7223,6 +7225,10 @@ export const pagesEn = {
     '{line}: whether the Flemish adaptation premium still takes applications is not known. The sheet only names the works.',
   'premium.note.pump-statement':
     '{line}: the rules also ask a statement that the heating runs at 55 °C at most. The region’s form for homes has no such line, so put it on the invoice.',
+  'premium.note.pump-only-heating':
+    '{line}: for an air-to-water heat pump the rules also ask a statement that it is the building’s only central heating.',
+  'premium.note.asbestos-cost':
+    '{line}: the rules also ask what the asbestos removal cost. Put that amount on the invoice as its own line.',
   'premium.note.together':
     '{line}: this counts only together with {kinds}, and no such line is marked on this invoice.',
   'premium.save': 'Save sheet',
@@ -9028,7 +9034,7 @@ export const pagesEn = {
   'held.rule.contract': 'As the contract says',
   'held.rule.breyne': 'Breyne Act: half at each acceptance',
   'held.ruleHint':
-    'The Breyne rule is for a recognised contractor who sells or builds a home for a private buyer.',
+    'For a contractor who meets the recognition requirements for these works and sells or builds a home for a private buyer (Breyne Act, art. 12). Otherwise a completion guarantee applies.',
   'held.condition': 'Condition in the contract',
   'held.conditionHint': 'For example: half at the provisional acceptance.',
   'held.conditionIs': 'Condition: {text}',
@@ -9071,7 +9077,7 @@ export const pagesEn = {
   'held.doc.ask.final':
     'The final acceptance took place on {date}. We ask you to release {amount} of the guarantee.',
   'held.doc.breyne':
-    'Under article 3 of the royal decree of 21 October 1971 you do so within fifteen days of this request.',
+    'Under article 3 of the royal decree of 21 October 1971 you give this release to the Deposit and Consignment Office within fifteen days of this request.',
   'held.doc.contract': 'The contract says: {text}',
   'contracts.title': 'Maintenance contracts',
   'contracts.hint':
@@ -9086,7 +9092,8 @@ export const pagesEn = {
   'contracts.reference': 'Contract number',
   'contracts.customer': 'Customer',
   'contracts.kind': 'Kind of customer',
-  'contracts.kindHint': 'The rules on tacit renewal protect consumers.',
+  'contracts.kindHint':
+    'The reminder and notice rules of art. VI.91 (Economic Law Code) protect consumers. Between businesses, a clause that renews by itself without a reasonable notice period is presumed unlawful (art. VI.91/5, 2°). For an association of co-owners, ask your adviser which rules apply.',
   'contracts.kind.consumer': 'Consumer',
   'contracts.kind.business': 'Business',
   'contracts.startsOn': 'Starts on',
@@ -9955,29 +9962,33 @@ export const pagesEn = {
   'choices.workerRequests.law':
     'Time credit, more predictable work and the reasons of a dismissal each have their own answer day (national agreements nos. 103 and 109; Act of 7 October 2022).',
   'choices.workerRequests.link': 'Open the written requests',
-  'contract.fact.urgentRepair': 'Urgent repair the customer called you for',
+  'contract.fact.urgentRepair': 'Urgent repair or maintenance the customer called you for',
   'contract.hint.urgentRepair':
-    'For such a repair there is no right of withdrawal (Economic Law Code, art. VI.73, 8°). The right stays for other work ordered at the same visit. Flie does not judge what is urgent.',
+    'For such work there is no right of withdrawal (Economic Law Code, art. VI.73, 8°). The right stays for other work from the same visit, and for goods other than the parts needed. Flie does not judge what is urgent.',
   'contract.fact.withdrawalInfoOn': 'Withdrawal information handed over on',
   'contract.fact.earlyStartAskedOn': 'Customer asked in writing to start early on',
   'contract.fact.withdrawnOn': 'Customer told you of the withdrawal on',
   'contract.fact.donePercent': 'Share of the work done that day (%)',
   'contract.hint.donePercent':
-    'Your own estimate, compared with the whole contract. Keep what shows it, such as photos and hours.',
+    'Your own estimate, compared with the whole contract. Keep what shows it, such as photos and hours. Did work start before the customer’s request? Ask your adviser whether that part counts.',
   'contract.note.withdrawal-urgent':
-    'Recorded as an urgent repair the customer called you for: no right of withdrawal for that repair. Other work ordered at the same visit keeps it.',
+    'Recorded as urgent repair or maintenance the customer called you for: no right of withdrawal for that work. Other work from the same visit, and goods other than the parts needed, keep it.',
   'contract.note.withdrawal-urgent-ask':
-    'Ask your adviser whether this counts as an urgent repair. Until then, treat it as work the customer can withdraw from.',
+    'Ask your adviser whether this counts as urgent repair or maintenance. Until then, treat it as work the customer can withdraw from.',
   'contract.note.info-missing':
     'No day is recorded for the withdrawal information. If the customer did not get it, they can withdraw until {until}, or 14 days after you hand it over.',
   'contract.note.early-ask':
     'To start before the end of {date}, have the customer ask for it in writing first. Without that request, a customer who withdraws pays nothing for the work done.',
   'contract.note.early-asked':
     'The customer asked on {asked} to start before the period ends. Keep the signed page with the contract.',
+  'contract.note.early-asked-uninformed':
+    'The customer asked on {asked} to start before the period ends, but no day is recorded for the withdrawal information. Without that information, a customer who withdraws pays nothing for the work done in the period.',
   'contract.note.withdrawn':
     'The customer withdrew on {date}. Pay back what you received by {due}. The sheet below works out the share for the work done.',
+  'contract.note.withdrawn-done':
+    'The customer withdrew on {date}, when the work was fully done after their own request to start early. The right to withdraw may have ended by then (art. VI.73, 1°). Ask your adviser before you refuse or pay back.',
   'contract.note.withdrawn-late':
-    'The withdrawal of {date} came after the last day. Ask your adviser before you refuse or pay back.',
+    'You heard of the withdrawal on {date}, after the last day. A customer who sent it before the period ended is in time (art. VI.69, § 2). Ask your adviser before you refuse or pay back.',
   'early.title': 'Starting while the customer can withdraw',
   'early.hint':
     'Print this page and have the customer sign it with the contract, before the work starts. Then record the day under the checks above.',
@@ -9985,10 +9996,14 @@ export const pagesEn = {
   'early.open': 'Open the quotation',
   'early.planLine':
     '{site}, {days}: the customer can withdraw until {until} and no written request to start is recorded.',
+  'early.planLine.information':
+    '{site}, {days}: the customer can withdraw until {until} or later, and no day is recorded for the withdrawal information. Without it, a customer who withdraws pays nothing for this work, even after asking to start early.',
   'early.planNote':
     'You can plan and work these days. If the customer withdraws without having asked for the early start in writing, they pay nothing for that work. The page to sign is on the quotation.',
   'ready.code.early-start':
     'The customer can withdraw until {until} and has not asked in writing to start. Print the request (Economic Law Code, art. VI.65, § 2). Not checked by a specialist.',
+  'ready.code.early-start-uninformed':
+    'The customer can withdraw until {until} or later, and no day is recorded for the withdrawal information. Without it, a customer who withdraws pays nothing for this work (Economic Law Code, art. VI.71, § 4). Not checked by a specialist.',
   'early.source':
     'Economic Law Code, arts. VI.65, § 2, and VI.68 to VI.73. There is no official model for this request, and no specialist has checked the wording.',
   'early.paper.title': 'Request to start during the withdrawal period',
@@ -10004,6 +10019,10 @@ export const pagesEn = {
   'early.sheet.title': 'After the withdrawal',
   'early.sheet.withdrawn': 'The customer told the company of the withdrawal on {date}.',
   'early.sheet.refund': 'Pay back what the customer paid by {due}, the same way they paid.',
+  'early.sheet.doubt.late':
+    'The company heard of it after the last day. Ask your adviser first whether the withdrawal still counts. If it does, pay back what the customer paid by {due}, the same way they paid.',
+  'early.sheet.doubt.done':
+    'The work was fully done after the customer’s request to start early. Ask your adviser first whether the customer can still withdraw (art. VI.73, 1°). If so, pay back what the customer paid by {due}, the same way they paid.',
   'early.sheet.price': 'Total price in the quotation, tax included: {price}.',
   'early.sheet.amount': 'Share of the work done: {percent}%. The proportionate amount is {amount}.',
   'early.sheet.without.request':
@@ -10211,11 +10230,11 @@ export const pagesEn = {
   'loan.approvedOn': 'Project approved by the lender on',
   'loan.signedOn': 'Loan signed on',
   'loan.rule.swcs':
-    'At the application the work has not begun, nothing was paid to the contractor and no contract was made. All work is done within two years after the loan is signed. Source: SWCS general credit rules, decree of 8 October 2026, arts. III-5, III-9 and IV-5.',
+    'SWCS says on its site: before the loan is signed, the work may not begin and no deposit may be paid (30 September 2026; guidance, not law). Its credit rules also ask that no contract was made, without saying until which day: ask SWCS when the works contract may be signed. All work is done within two years after the loan is signed. Documents given with the application are less than six months old. Source: SWCS credit rules, decree of 8 October 2026: general rules, arts. III-5, III-9 and IV-5; specific rules, art. III-7.',
   'loan.rule.flw':
-    'The customer applies before the contract, and the work does not start until the Fund has approved the technical project. Source: Walloon Housing Fund, specific credit rules of 8 October 2026, arts. 3 and 22.',
+    'The customer applies before the contract, and the work does not start until the Fund has approved the technical project. All work is done within two years after the loan is signed; the Fund can add one year. Source: Walloon Housing Fund, specific credit rules of 8 October 2026, arts. 3 and 22.',
   'loan.rule.flanders':
-    'The loan rests on quotations of at most 6 months old at the application, or 12 months for an association of co-owners. It is paid on invoices dated from the application. Source: Flemish Energy Decree of 19 November 2010, arts. 7.9.2/0/15 and 7.9.2/0/16. A change of 12 December 2025 has not been read.',
+    'The loan rests on quotations of at most 6 months old at the application, or 12 months for an association of co-owners. It is paid on invoices dated from the application, and the last payment comes at most 36 months after the loan is signed. Source: Flemish Energy Decree of 19 November 2010, arts. 7.9.2/0/15 and 7.9.2/0/16. A change of 12 December 2025 has not been read.',
   'loan.rule.other':
     'Flie does not know this lender’s rules. Ask the lender what may be signed, paid or started before the loan is granted.',
   'loan.event.accepted': 'quotation accepted on {day}',
@@ -10226,6 +10245,8 @@ export const pagesEn = {
     'Signed, invoiced or planned before the loan application: {events}. Ask the lender what this means for the loan before going on.',
   'loan.note.before-approval':
     'Planned before the lender approved the project: {events}. Ask the lender when work may start.',
+  'loan.note.before-signature':
+    'Invoiced or planned before the loan was signed, or no signature is recorded: {events}. SWCS wants no deposit and no work before that day. Ask SWCS before going on.',
   'loan.note.apply-first':
     'No day of application is recorded yet. Ask the customer whether the application is in before you let them sign, send an invoice or plan the work.',
   'loan.note.old-6':

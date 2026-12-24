@@ -1166,7 +1166,7 @@ export const pagesFr: PageMessages = {
     'Construire ou fournir une habitation que le client commence à payer avant l’achèvement. Transformation ou agrandissement seulement si le contrat transfère aussi la propriété et si les travaux coûtent au moins 80 % du prix de vente et plus de 18 600 € (arrêté royal du 21 octobre 1971, art. 1er, § 5).',
   'contract.fact.offPremises': 'Signé en dehors de votre établissement',
   'contract.hint.offPremises':
-    'Par exemple au domicile du client, ou convenu là et signé juste après.',
+    'Par exemple au domicile du client, ou convenu là et signé juste après. Accepté par e-mail, téléphone ou en ligne ? Choisissez alors « Demander au conseiller » : le client peut aussi avoir 14 jours (Code de droit économique, art. VI.47).',
   'contract.fact.newOrConverted': 'Construction neuve ou transformation importante',
   'contract.hint.newOrConverted':
     'Le Code ne dit pas quand une transformation est importante. En cas de doute, demandez à votre conseiller.',
@@ -1269,7 +1269,7 @@ export const pagesFr: PageMessages = {
   'contract.note.premises-ask':
     'On ne sait pas où le contrat est signé, ni donc si le client peut se rétracter. En cas de doute, demandez à votre conseiller.',
   'contract.note.premises-no':
-    'Signé dans votre établissement : le droit de rétractation des contrats signés ailleurs ne joue pas.',
+    'Signé dans votre établissement : le droit de rétractation des contrats signés ailleurs ne joue pas. Accepté par e-mail, téléphone ou en ligne ? Le client peut alors quand même avoir 14 jours (art. VI.47) : demandez à votre conseiller.',
   'contract.note.withdrawal-ask':
     'On ne sait pas s’il s’agit d’une construction neuve ou d’une transformation importante, ni donc si le client peut se rétracter. Demandez à votre conseiller avant la signature.',
   'contract.note.withdrawal-none':
@@ -7375,7 +7375,7 @@ export const pagesFr: PageMessages = {
   'premium.note.region-unknown':
     'La région de ce chantier n’est pas renseignée ; Flie n’affiche donc aucune règle de prime. Complétez-la sur la page du chantier.',
   'premium.note.wallonia':
-    'Non pris en charge : Flie ne dispose pas du texte des règles wallonnes applicables depuis le 1er octobre 2026. Utilisez les formulaires de la région.',
+    'Flie ne fait pas de fiche de prime pour la Wallonie. Depuis le 1er octobre 2026, la région accorde des prêts pour les nouveaux dossiers, plus des primes. Le client a-t-il commandé les travaux avant le 14 février 2025, avec un devis daté et signé ou une autre preuve de la commande ? Une ancienne prime reste alors peut-être possible : demande au plus tard le 30 septembre 2027. Dans le régime sans audit, les pompes à chaleur, le chauffage à la biomasse et les chauffe-eau solaires doivent être réalisés et facturés au plus tard le 31 décembre 2026. Demandez-le à la région.',
   'premium.note.no-lines': 'Aucune ligne de facture n’est encore indiquée pour une prime.',
   'premium.note.applied-unknown':
     'Les règles techniques ont changé le 1er mars 2026. Tant que vous n’indiquez pas quand le client introduit sa demande, la fiche applique les règles en vigueur depuis cette date.',
@@ -7397,6 +7397,8 @@ export const pagesFr: PageMessages = {
     'L’entrepreneur qui a réalisé les travaux complète et signe le formulaire de la région. En cas de sous-traitance, c’est le sous-traitant.',
   'premium.note.apply-by.flanders':
     'La facture peut avoir au maximum deux ans lors de la demande : jusqu’au {date}.',
+  'premium.note.pump-apply-by':
+    'Pour les pompes à chaleur et les chauffe-eau thermodynamiques, les investisseurs et les propriétaires occupants des catégories de revenus 1 et 2 demandent la prime au plus tard le 31 décembre 2027, même si la facture a moins de deux ans. Demandez au client à quel groupe il appartient.',
   'premium.note.apply-by.brussels':
     'S’il s’agit de la facture finale, le client introduit sa demande dans les 12 mois : au plus tard le {date}.',
   'premium.note.brussels-particulars': 'La facture doit aussi mentionner : {items}.',
@@ -7421,6 +7423,10 @@ export const pagesFr: PageMessages = {
     '{line} : on ne sait pas si la prime flamande d’adaptation accepte encore des demandes. La fiche mentionne seulement les travaux.',
   'premium.note.pump-statement':
     '{line} : les règles demandent aussi une déclaration que l’émission se fait à 55 °C au maximum. Le formulaire pour logements ne la prévoit pas ; mentionnez-la sur la facture.',
+  'premium.note.pump-only-heating':
+    '{line} : pour une pompe à chaleur air-eau, les règles demandent aussi une déclaration qu’elle est le seul chauffage central du bâtiment.',
+  'premium.note.asbestos-cost':
+    '{line} : les règles demandent aussi le coût de l’enlèvement de l’amiante. Indiquez ce montant séparément sur la facture.',
   'premium.note.together':
     '{line} : ceci ne compte qu’avec {kinds}, et aucune ligne de ce type n’est indiquée sur cette facture.',
   'premium.save': 'Enregistrer la fiche',
@@ -9266,7 +9272,7 @@ export const pagesFr: PageMessages = {
   'held.rule.contract': 'Comme le contrat le prévoit',
   'held.rule.breyne': 'Loi Breyne : la moitié à chaque réception',
   'held.ruleHint':
-    'La règle Breyne vaut pour un entrepreneur agréé qui construit ou vend un logement à un particulier.',
+    'Pour un entrepreneur qui répond aux exigences de l’agréation pour ces travaux et qui construit ou vend un logement à un particulier (loi Breyne, art. 12). Sinon, une garantie d’achèvement s’applique.',
   'held.condition': 'Condition du contrat',
   'held.conditionHint': 'Par exemple : la moitié à la réception provisoire.',
   'held.conditionIs': 'Condition : {text}',
@@ -9310,7 +9316,7 @@ export const pagesFr: PageMessages = {
   'held.doc.ask.final':
     'La réception définitive a eu lieu le {date}. Nous vous demandons de libérer {amount} de la garantie.',
   'held.doc.breyne':
-    'Selon l’article 3 de l’arrêté royal du 21 octobre 1971, vous le faites dans les quinze jours de cette demande.',
+    'Selon l’article 3 de l’arrêté royal du 21 octobre 1971, vous donnez cette mainlevée à la Caisse des Dépôts et Consignations dans les quinze jours de cette demande.',
   'held.doc.contract': 'Le contrat prévoit : {text}',
   'contracts.title': 'Contrats d’entretien',
   'contracts.hint':
@@ -9325,7 +9331,8 @@ export const pagesFr: PageMessages = {
   'contracts.reference': 'Numéro du contrat',
   'contracts.customer': 'Client',
   'contracts.kind': 'Type de client',
-  'contracts.kindHint': 'Les règles sur la reconduction tacite protègent les consommateurs.',
+  'contracts.kindHint':
+    'Les règles de rappel et de préavis de l’art. VI.91 (Code de droit économique) protègent les consommateurs. Entre entreprises, une clause de reconduction tacite sans préavis raisonnable est présumée abusive (art. VI.91/5, 2°). Pour une association de copropriétaires, demandez à votre conseiller quelles règles s’appliquent.',
   'contracts.kind.consumer': 'Consommateur',
   'contracts.kind.business': 'Entreprise',
   'contracts.startsOn': 'Commence le',
@@ -10216,29 +10223,34 @@ export const pagesFr: PageMessages = {
   'choices.workerRequests.law':
     'Le crédit-temps, un travail plus prévisible et les motifs d’un licenciement ont chacun leur propre délai de réponse (CCT n° 103 et 109 ; loi du 7 octobre 2022).',
   'choices.workerRequests.link': 'Ouvrir les demandes écrites',
-  'contract.fact.urgentRepair': 'Réparation urgente pour laquelle le client vous a appelé',
+  'contract.fact.urgentRepair':
+    'Réparation ou entretien urgent pour lequel le client vous a appelé',
   'contract.hint.urgentRepair':
-    'Pour une telle réparation, il n’y a pas de droit de rétractation (Code de droit économique, art. VI.73, 8°). Il subsiste pour les autres travaux commandés lors de la même visite. Flie ne juge pas ce qui est urgent.',
+    'Pour de tels travaux, il n’y a pas de droit de rétractation (Code de droit économique, art. VI.73, 8°). Il subsiste pour les autres travaux de la même visite et pour les biens autres que les pièces nécessaires. Flie ne juge pas ce qui est urgent.',
   'contract.fact.withdrawalInfoOn': 'Information sur la rétractation remise le',
   'contract.fact.earlyStartAskedOn': 'Le client a demandé par écrit de commencer plus tôt le',
   'contract.fact.withdrawnOn': 'Le client vous a communiqué sa rétractation le',
   'contract.fact.donePercent': 'Part des travaux réalisée ce jour-là (%)',
   'contract.hint.donePercent':
-    'Votre propre estimation, par rapport à l’ensemble du contrat. Gardez ce qui le montre, comme des photos et des heures.',
+    'Votre propre estimation, par rapport à l’ensemble du contrat. Gardez ce qui le montre, comme des photos et des heures. Les travaux ont-ils commencé avant la demande du client ? Demandez à votre conseiller si cette partie compte.',
   'contract.note.withdrawal-urgent':
-    'Enregistré comme réparation urgente demandée par le client : pas de droit de rétractation pour cette réparation. Les autres travaux commandés lors de la même visite le gardent.',
+    'Enregistré comme réparation ou entretien urgent demandé par le client : pas de droit de rétractation pour ces travaux. Il subsiste pour les autres travaux de la même visite et pour les biens autres que les pièces nécessaires.',
   'contract.note.withdrawal-urgent-ask':
-    'Demandez à votre conseiller si c’est une réparation urgente. D’ici là, traitez-la comme des travaux dont le client peut se rétracter.',
+    'Demandez à votre conseiller si c’est une réparation ou un entretien urgent. D’ici là, traitez-le comme des travaux dont le client peut se rétracter.',
   'contract.note.info-missing':
     'Aucun jour n’est enregistré pour l’information sur la rétractation. Si le client ne l’a pas reçue, il peut se rétracter jusqu’au {until}, ou 14 jours après que vous la remettez.',
   'contract.note.early-ask':
     'Pour commencer avant la fin du {date}, faites d’abord demander cela par écrit au client. Sans cette demande, un client qui se rétracte ne paie rien pour les travaux réalisés.',
   'contract.note.early-asked':
     'Le client a demandé le {asked} de commencer avant la fin du délai. Gardez la page signée avec le contrat.',
+  'contract.note.early-asked-uninformed':
+    'Le client a demandé le {asked} de commencer avant la fin du délai, mais aucun jour n’est enregistré pour l’information sur la rétractation. Sans cette information, un client qui se rétracte ne paie rien pour les travaux réalisés pendant le délai.',
   'contract.note.withdrawn':
     'Le client s’est rétracté le {date}. Remboursez ce que vous avez reçu pour le {due}. La feuille ci-dessous calcule la part des travaux réalisés.',
+  'contract.note.withdrawn-done':
+    'Le client s’est rétracté le {date}, alors que les travaux étaient entièrement réalisés après sa propre demande de commencer plus tôt. Le droit de rétractation peut alors avoir pris fin (art. VI.73, 1°). Demandez conseil avant de refuser ou de rembourser.',
   'contract.note.withdrawn-late':
-    'La rétractation du {date} est arrivée après le dernier jour. Demandez conseil avant de refuser ou de rembourser.',
+    'Vous avez appris la rétractation le {date}, après le dernier jour. Un client qui l’a envoyée avant la fin du délai est dans les temps (art. VI.69, § 2). Demandez conseil avant de refuser ou de rembourser.',
   'early.title': 'Commencer pendant que le client peut se rétracter',
   'early.hint':
     'Imprimez cette page et faites-la signer par le client avec le contrat, avant le début des travaux. Notez ensuite le jour dans les contrôles ci-dessus.',
@@ -10246,10 +10258,14 @@ export const pagesFr: PageMessages = {
   'early.open': 'Ouvrir le devis',
   'early.planLine':
     '{site}, {days} : le client peut se rétracter jusqu’au {until} et aucune demande écrite de commencer n’est enregistrée.',
+  'early.planLine.information':
+    '{site}, {days} : le client peut se rétracter jusqu’au {until} ou plus tard, et aucun jour n’est enregistré pour l’information sur la rétractation. Sans elle, un client qui se rétracte ne paie rien pour ces travaux, même après avoir demandé de commencer plus tôt.',
   'early.planNote':
     'Vous pouvez planifier et travailler ces jours-là. Si le client se rétracte sans avoir demandé par écrit de commencer plus tôt, il ne paie rien pour ces travaux. La page à signer se trouve dans le devis.',
   'ready.code.early-start':
     'Le client peut se rétracter jusqu’au {until} et n’a pas demandé par écrit de commencer. Imprimez la demande (Code de droit économique, art. VI.65, § 2). Non vérifié par un spécialiste.',
+  'ready.code.early-start-uninformed':
+    'Le client peut se rétracter jusqu’au {until} ou plus tard, et aucun jour n’est enregistré pour l’information sur la rétractation. Sans elle, un client qui se rétracte ne paie rien pour ces travaux (Code de droit économique, art. VI.71, § 4). Non vérifié par un spécialiste.',
   'early.source':
     'Code de droit économique, art. VI.65, § 2, et VI.68 à VI.73. Il n’existe pas de modèle officiel pour cette demande et aucun spécialiste n’a vérifié le texte.',
   'early.paper.title': 'Demande de commencer pendant le délai de rétractation',
@@ -10266,6 +10282,10 @@ export const pagesFr: PageMessages = {
   'early.sheet.withdrawn': 'Le client a communiqué sa rétractation à l’entreprise le {date}.',
   'early.sheet.refund':
     'Remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.doubt.late':
+    'L’entreprise l’a appris après le dernier jour. Demandez d’abord à votre conseiller si la rétractation est encore valable. Si oui, remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.doubt.done':
+    'Les travaux étaient entièrement réalisés après la demande du client de commencer plus tôt. Demandez d’abord à votre conseiller si le client peut encore se rétracter (art. VI.73, 1°). Si oui, remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
   'early.sheet.price': 'Prix total du devis, TVA comprise : {price}.',
   'early.sheet.amount':
     'Part des travaux réalisée : {percent} %. Le montant proportionnel est de {amount}.',
@@ -10485,11 +10505,11 @@ export const pagesFr: PageMessages = {
   'loan.approvedOn': 'Projet approuvé par le prêteur le',
   'loan.signedOn': 'Prêt signé le',
   'loan.rule.swcs':
-    'À la demande, les travaux n’ont pas commencé, rien n’a été versé à l’entrepreneur et aucun engagement contractuel n’a été pris. Tous les travaux sont réalisés dans les deux ans de la signature du prêt. Source : règlement général des crédits SWCS, arrêté du 8 octobre 2026, art. III-5, III-9 et IV-5.',
+    'La SWCS l’indique sur son site : avant la signature du prêt, les travaux ne peuvent pas débuter et aucun acompte ne peut être versé (30 septembre 2026 ; consigne du prêteur, pas une loi). Son règlement demande aussi qu’aucun engagement contractuel n’ait été pris, sans dire jusqu’à quel jour : demandez à la SWCS quand le contrat d’entreprise peut être signé. Tous les travaux sont réalisés dans les deux ans de la signature du prêt. Les documents fournis avec la demande datent de moins de six mois. Source : règlements des crédits SWCS, arrêté du 8 octobre 2026 : règlement général, art. III-5, III-9 et IV-5 ; règlement spécifique, art. III-7.',
   'loan.rule.flw':
-    'Le client introduit sa demande avant le contrat, et les travaux ne commencent pas tant que le Fonds n’a pas validé le projet technique. Source : Fonds du Logement de Wallonie, règlement spécifique des crédits du 8 octobre 2026, art. 3 et 22.',
+    'Le client introduit sa demande avant le contrat, et les travaux ne commencent pas tant que le Fonds n’a pas validé le projet technique. Tous les travaux sont réalisés dans les deux ans de la signature du prêt ; le Fonds peut ajouter un an. Source : Fonds du Logement de Wallonie, règlement spécifique des crédits du 8 octobre 2026, art. 3 et 22.',
   'loan.rule.flanders':
-    'Le prêt repose sur des devis de 6 mois au plus à la demande, ou de 12 mois pour une association de copropriétaires. Il est versé sur des factures datées à partir de la demande. Source : arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 7.9.2/0/15 et 7.9.2/0/16. Une modification du 12 décembre 2025 n’a pas été lue.',
+    'Le prêt repose sur des devis de 6 mois au plus à la demande, ou de 12 mois pour une association de copropriétaires. Il est versé sur des factures datées à partir de la demande, et prélevé au plus tard 36 mois après la signature. Source : arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 7.9.2/0/15 et 7.9.2/0/16. Une modification du 12 décembre 2025 n’a pas été lue.',
   'loan.rule.other':
     'Flie ne connaît pas les règles de ce prêteur. Demandez-lui ce qui peut être signé, payé ou commencé avant l’octroi du prêt.',
   'loan.event.accepted': 'devis accepté le {day}',
@@ -10500,6 +10520,8 @@ export const pagesFr: PageMessages = {
     'Signé, facturé ou planifié avant la demande de prêt : {events}. Demandez au prêteur ce que cela implique pour le prêt avant de continuer.',
   'loan.note.before-approval':
     'Planifié avant l’accord du prêteur sur le projet : {events}. Demandez au prêteur quand les travaux peuvent commencer.',
+  'loan.note.before-signature':
+    'Facturé ou planifié avant la signature du prêt, ou aucune signature n’est notée : {events}. La SWCS ne veut ni acompte ni travaux avant ce jour. Demandez à la SWCS avant de continuer.',
   'loan.note.apply-first':
     'Aucune date de demande n’est encore notée. Demandez au client si la demande est introduite avant de faire signer, de facturer ou de planifier les travaux.',
   'loan.note.old-6':

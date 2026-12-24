@@ -14,7 +14,7 @@ import { earlyStarts, type EarlyShift, type OpenWithdrawal } from './early-start
 
 /**
  * Beside the plan (BC79, ADR 0145): sites planned while the private customer can still withdraw and
- * no written request to start is recorded. Nothing shows when there is nothing to say. Advice
+ * no written request to start, or no withdrawal information, is recorded. Nothing shows when there is nothing to say. Advice
  * only: the plan still publishes.
  */
 @Component({
@@ -26,14 +26,17 @@ import { earlyStarts, type EarlyShift, type OpenWithdrawal } from './early-start
       <section class="card" aria-labelledby="plan-early-heading" data-early-starts>
         <h2 id="plan-early-heading">{{ i18n.t('early.title') }}</h2>
         <ul class="rows small">
-          @for (line of lines(); track line.quotationId + line.worksiteId) {
+          @for (line of lines(); track line.quotationId + line.worksiteId + line.missing) {
             <li class="row">
               <span class="row-title">{{
-                i18n.t('early.planLine', {
-                  site: line.worksiteLabel,
-                  days: days(line.days),
-                  until: i18n.formatLocalDate(line.until),
-                })
+                i18n.t(
+                  line.missing === 'request' ? 'early.planLine' : 'early.planLine.information',
+                  {
+                    site: line.worksiteLabel,
+                    days: days(line.days),
+                    until: i18n.formatLocalDate(line.until),
+                  }
+                )
               }}</span>
               <a [routerLink]="'/quotations/' + line.quotationId">{{ i18n.t('early.open') }}</a>
             </li>

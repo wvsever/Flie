@@ -10,7 +10,7 @@ A private customer who signs at home can withdraw for fourteen days. Work in tha
 
 - **Five more facts beside the contract checks of a quotation:** whether the customer called for an urgent repair (yes, no, ask the adviser), the day the withdrawal information was given, the day the customer asked to start early, the day the customer withdrew, and the share of the work done that day. They are facts about the contract, for administrators only, and go with the quotation.
 - **One page to print and sign:** the request to start, and that the right to withdraw ends once the work is fully done.
-- **One line in the plan and in the ready-to-start check** for a site planned inside the period without a recorded request. Nothing is blocked. A supervisor does not get it, because contracts are the office's.
+- **One line in the plan and in the ready-to-start check** for a site planned inside the period without a recorded request, or without a day for the withdrawal information. Nothing is blocked. A supervisor does not get it, because contracts are the office's.
 - **After a withdrawal, a sheet** with the last day to pay back and, only when the request and the information were recorded in time and the office typed the share, that share of the total price. Otherwise the sheet names no amount and says why.
 - **Flie classifies nothing.** Urgent repair and "new building or substantial conversion" are answered by the office; "ask the adviser" keeps the right to withdraw.
 - **Always on.** It asks for no new personal data beyond ADR 0087, so there is no company choice.
