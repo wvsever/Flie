@@ -1464,6 +1464,15 @@ export const pagesEn = {
   'certificates.kind.demolition': 'Demolition certificate',
   'certificates.kind.warranty': 'Warranty',
   'certificates.kind.other': 'Other document',
+  'worksCopy.title': 'Copy of the declaration of works',
+  'worksCopy.own':
+    'Your company declared the works. Keep a copy on the site, where staff and others concerned can easily read it, from the first to the last day.',
+  'worksCopy.other':
+    '{name} declared the works. If the declaration names your company as the first construction company (joint committee 124) at work here, you get a copy and keep it on the site, where staff and others concerned can easily read it.',
+  'worksCopy.reference': 'Reference: {reference}.',
+  'worksCopy.day': 'Declared on {day}.',
+  'worksCopy.source':
+    'Agreement of 4 December 2014 of joint committee 124, art. 4, binding by royal decree of 2 July 2015. For companies of that committee. An AI read this text; no lawyer checked it. Flie does not record whether the copy is there.',
   'claimStatement.open': 'Detailed statement',
   'claimStatement.openOne': 'Detailed statement of {name}',
   'claimStatement.back': 'Projects & sites',

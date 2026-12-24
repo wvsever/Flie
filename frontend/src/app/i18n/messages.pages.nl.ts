@@ -1487,6 +1487,15 @@ export const pagesNl: PageMessages = {
   'certificates.kind.demolition': 'Sloopattest',
   'certificates.kind.warranty': 'Waarborg',
   'certificates.kind.other': 'Ander document',
+  'worksCopy.title': 'Kopie van de aangifte van werken',
+  'worksCopy.own':
+    'Je bedrijf gaf de werken aan. Leg een kopie op de werf, waar personeel en andere betrokkenen ze makkelijk kunnen lezen, van de eerste tot de laatste dag.',
+  'worksCopy.other':
+    '{name} gaf de werken aan. Noemt de aangifte je bedrijf als eerste bouwbedrijf (paritair comité 124) dat hier werkt, dan krijg je een kopie en leg je die op de werf, waar personeel en andere betrokkenen ze makkelijk kunnen lezen.',
+  'worksCopy.reference': 'Referentie: {reference}.',
+  'worksCopy.day': 'Aangegeven op {day}.',
+  'worksCopy.source':
+    'Cao van 4 december 2014 van paritair comité 124, art. 4, bindend door het koninklijk besluit van 2 juli 2015. Voor bedrijven van dat comité. Een AI las deze tekst; geen jurist keek ze na. Flie houdt niet bij of de kopie er ligt.',
   'claimStatement.open': 'Gedetailleerde staat',
   'claimStatement.openOne': 'Gedetailleerde staat van {name}',
   'claimStatement.back': 'Projecten en werven',

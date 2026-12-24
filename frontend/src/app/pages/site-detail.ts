@@ -37,6 +37,7 @@ import { SiteInspectionRepairs } from './site-inspection-repairs';
 import { SiteProducts } from './site-products';
 import { SiteSafetyRecords } from './site-safety-records';
 import { SiteWasteRemovals } from './site-waste-removals';
+import { SiteWorksDeclarationCard } from './site-works-declaration';
 import { SiteZoneCard } from './site-zone';
 import { SiteConditionLink } from './site-condition-link';
 import { SiteLogLinks } from './site-log-links';
@@ -57,6 +58,7 @@ import { localToday } from '../shared/today';
     SiteDossierCard,
     SiteRegionalRules,
     SitePublicContractCard,
+    SiteWorksDeclarationCard,
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
@@ -195,6 +197,10 @@ import { localToday } from '../shared/today';
             [projectId]="site.projectId"
             [canManage]="admin() && site.state === 'active'"
           />
+
+          @if (site.state === 'active') {
+            <flie-site-works-declaration [siteId]="site.id" [projectId]="site.projectId" />
+          }
 
           <flie-site-public-contract [siteId]="site.id" [projectId]="site.projectId" />
 
