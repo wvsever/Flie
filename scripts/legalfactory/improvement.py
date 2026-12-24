@@ -6,6 +6,7 @@ from . import (claims, history_reconciliation, pilot, protocol, queue, quality, 
 # Dispositions of a completed review that ask for a correction, and those that leave the record unresolved.
 CORRECTING = frozenset({"CORRECT", "SPLIT", "MERGE", "SUPERSEDE"})
 UNRESOLVED = frozenset({"CONFLICT", "NEEDS_HUMAN", "INCOMPLETE", "REJECT"})
+REMARKS = frozenset({"MINOR", "INFO"})  # severities that do not block acceptance
 
 
 def superseding_corrections(blocked_at, corrections):
@@ -23,7 +24,7 @@ def superseding_corrections(blocked_at, corrections):
 
 
 def plan(snap, package, follow_up=()):
-    """Partition a pinned package into edit, no-edit, recheck and excluded records.
+    """Partition a pinned package into edit, remarks-only, no-edit, recheck and excluded records.
 
     Use a fully validated snapshot, not an agent's list of findings. A missing review,
     stale revision or invalid check can never be treated as a clean record.
@@ -73,6 +74,8 @@ def plan(snap, package, follow_up=()):
             observations.append(observation)
         observations.sort(key=lambda o: o["result"])
         findings = any(o["findingIds"] for o in observations)
+        # A finding without a severity is treated as material. A remark on a PASS asks for no edit by itself.
+        material = any(f.get("severity") not in REMARKS for _, item, _, _ in reviews for f in item.get("findings", []))
         blocked = any(o["disposition"] == "BLOCKED" and not o["supersededBy"] for o in observations)
         nonpass = any(o["disposition"] != "PASS" for o in observations)
         if rec is None or digest != pinned:
@@ -83,10 +86,13 @@ def plan(snap, package, follow_up=()):
             route, reason = "RECHECK", "evidence, graph or source validation needs attention"
         elif blocked:
             route, reason = "RECHECK", "review recorded a blocker; resolve or escalate"
-        elif findings or pid in follow_up:
+        elif material or (findings and nonpass) or pid in follow_up:
             route, reason = "IMPROVE", "review finding or explicit follow-up requires investigation"
         elif nonpass or not rec.get("ready") or not observations:
             route, reason = "RECHECK", "not a clean, independently reviewed current revision"
+        elif findings:
+            route, reason = "REMARKS", ("current gate met; only minor remarks. An edit needs new reviews, so name the "
+                                        "record as a follow-up only if a remark could mislead about a duty")
         else:
             route, reason = "NO_EDIT", "current gate met and no review findings or follow-ups"
         items.append({"id": pid, "pinnedDigest": pinned, "currentDigest": digest, "route": route,
@@ -101,7 +107,7 @@ def plan(snap, package, follow_up=()):
     return {"schemaVersion": "1.0.0", "parentPackageId": package["packageId"],
             "baseCommit": snap.get("baseCommit"), "items": items, "packages": packages,
             "counts": {route: sum(i["route"] == route for i in items)
-                       for route in ("IMPROVE", "NO_EDIT", "RECHECK", "EXCLUDED")}}
+                       for route in ("IMPROVE", "REMARKS", "NO_EDIT", "RECHECK", "EXCLUDED")}}
 
 
 def planning_values(sidecars, name):
