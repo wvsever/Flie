@@ -125,6 +125,26 @@
       "versionStart": "2026-12-11",
       "versionEnd": "",
       "quote": "Als er een risico bestaat dat de alarmdrempel voor ozon wordt overschreden, mag er worden beslist om geen kortetermijnactieplannen vast te stellen als er, rekening houdend met de geografische, meteorologische en economische omstandigheden, geen significant potentieel is om het risico, de duur of de ernst van een dergelijke overschrijding te verminderen."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+      "passageId": "p-36dbc07950e690083be5c090",
+      "versionId": "",
+      "versionStart": "2026-12-11",
+      "versionEnd": "",
+      "quote": "worden de noodmaatregelen, als dat toepasselijk is, die zijn vermeld in de kortetermijnactieplannen, vermeld in artikel 2.5.2.4.2, uitgevoerd zonder onnodige vertraging."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+      "passageId": "p-ab77e3acc6ab7d98fb1a54c2",
+      "versionId": "",
+      "versionStart": "2026-12-11",
+      "versionEnd": "",
+      "quote": "Meting gedurende 1 uur voor ozon. Voor de toepassing van artikel 2.5.2.4.2 wordt gedurende drie opeenvolgende uren een overschrijding van de drempelwaarde gemeten of voorspeld."
     }
   ],
   "actor": {
@@ -137,8 +157,8 @@
   },
   "conditions": [
     {
-      "text": "Triggered by a risk that the alert thresholds of annex 2.5.3.1, section 4 will be exceeded in a zone; for PM10 and PM2.5 measured as a daily average over three consecutive days or less at places representative of at least 100 km2 or a whole smaller zone.",
-      "evidenceIds": ["e2", "e7"]
+      "text": "Triggered by a risk that the alert thresholds of annex 2.5.3.1, section 4 will be exceeded in a zone; for PM10 and PM2.5 measured as a daily average over three consecutive days or less at places representative of at least 100 km2 or a whole smaller zone; for ozone measured over 1 hour, and for the application of art. 2.5.2.4.2 an exceedance of the threshold is measured or forecast over three consecutive hours.",
+      "evidenceIds": ["e2", "e7", "e14"]
     }
   ],
   "exceptions": [
@@ -155,6 +175,10 @@
     {
       "text": "Article 2.5.2.4.2 is replaced from 11 December 2026 (arts. 22 and 42).",
       "evidenceIds": ["e1", "e10", "e11"]
+    },
+    {
+      "text": "Where an alert threshold is exceeded or, where applicable, forecast on the basis of modelling or other forecasting tools, the emergency measures of the short-term action plans of art. 2.5.2.4.2 are, where applicable, carried out without undue delay (art. 2.5.2.3.4, third paragraph, as replaced by art. 16 of the decree, from 11 December 2026).",
+      "evidenceIds": ["e13", "e11"]
     }
   ],
   "quantities": [
@@ -164,11 +188,12 @@
     }
   ],
   "limitations": [
-    "Under the new art. 2.5.2.1.3 (passage p-110626bfcf463d37c64188e0, read, not cited) the VMM proposes and the Flemish Government adopts short-term action plans. The provision binds the authorities, not companies: it does not itself suspend any works. Whether a short-term action plan has been adopted, which zone it covers, and whether and how a suspension of construction works would be ordered and enforced (by whom, with what notice) were not researched; no such plan is archived.",
+    "Under the new art. 2.5.2.1.3 (passage p-110626bfcf463d37c64188e0, read, not cited) the VMM proposes short-term action plans to the Flemish minister, the minister submits them to the Flemish Government and the Flemish Government adopts them. The provision binds the authorities, not companies: it does not itself suspend any works. Whether a short-term action plan has been adopted, which zone it covers, and whether and how a suspension of construction works would be ordered and enforced (by whom, with what notice) were not researched; no such plan is archived.",
     "The previous text (VLAREM II art. 2.5.2.4.2 § 2, archived `flemish-vlarem-ii-1995`, version 24 February 2011 to 10 December 2026) already allowed action plans to cover construction works; the new text adds that such measures are to be considered and lists suspension of construction works in annex 2.5.3.9. Alert thresholds for PM10 and PM2.5 are new according to the report to the Government (explanatory text, passage p-8c54767d4a5e6cfeefeeaa06, not law).",
     "The extracted annex table is flattened; the information thresholds (afdeling 4, B) list the same PM values (passage p-856a70c54385dbc6e5cdc06f) and were not separately proposed. Read the official annex before using a value.",
     "Source: Flemish Government decree of 1 October 2026 (Belgian Official Gazette 1 December 2026, numac 2026008291) as archived from Codex Vlaanderen open data (SHA-256 2e85b545…6594c), plain text without version IDs. On the archive date (9 December 2026) Codex lists the operative articles under 'TOEKOMSTIGE ARTIKELVERSIES' with '(vanaf 2026-12-11)'; the authentic Gazette text and any correction or later amendment were not verified.",
     "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-46c47a0159f8ab28e887432d), the ozone opt-out of art. 2.5.2.4.2, § 1, second subparagraph (e12) was added as an exception.",
+    "LR5 improvement 2026-12-24: after two Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-14da58a7acf69818d5fa0959), added the duty of art. 2.5.2.3.4, third paragraph, to carry out the plans' emergency measures without undue delay when an alert threshold is exceeded or forecast (e13, art. 16 of the decree), and the ozone rule of annex 2.5.3.1, section 4 A, that for art. 2.5.2.4.2 an exceedance is measured or forecast over three consecutive hours (e14); the roles under art. 2.5.2.1.3 (VMM proposes to the minister, who submits to the Government, which adopts) were stated more precisely. Art. 2.5.2.3.4, third paragraph, refers to an alert threshold 'vermeld in afdeling 4, 1°, van bijlage 2.5.3.1', while afdeling 4 of the annex is divided into points A and B; quoted as written.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "review": null,

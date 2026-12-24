@@ -32,6 +32,10 @@ interface RevisionRow {
   sent_at: string | null;
   decided_by: string | null;
   decided_at: string | null;
+  safety_plan: number;
+  safety_plan_reference: string | null;
+  safety_plan_parts: string | null;
+  safety_plan_approach: string | null;
 }
 
 interface LineRow {
@@ -49,6 +53,7 @@ interface LineRow {
   tax_label: string;
   tax_rate_basis_points: number;
   net_cents: number;
+  prevention: number;
 }
 
 const toQuotation = (r: QuotationRow): Quotation => ({
@@ -70,6 +75,12 @@ const toRevision = (r: RevisionRow): StoredRevision => ({
   sentAt: r.sent_at,
   decidedAt: r.decided_at,
   decidedBy: r.decided_by,
+  safetyPlan: {
+    requested: r.safety_plan === 1,
+    reference: r.safety_plan_reference,
+    parts: r.safety_plan_parts,
+    approach: r.safety_plan_approach,
+  },
   totals:
     r.net_cents === null || r.tax_cents === null || r.gross_cents === null
       ? null
@@ -96,7 +107,18 @@ const toLine = (r: LineRow): QuotationLine => ({
   taxLabel: r.tax_label,
   taxRateBasisPoints: r.tax_rate_basis_points,
   netCents: r.net_cents,
+  prevention: r.prevention === 1,
 });
+
+/** The four safety plan columns, in the order the statements below name them. */
+const planValues = ({
+  safetyPlan,
+}: Pick<QuotationRevision, 'safetyPlan'>): (string | number | null)[] => [
+  safetyPlan.requested ? 1 : 0,
+  safetyPlan.reference,
+  safetyPlan.parts,
+  safetyPlan.approach,
+];
 
 const isDuplicate = (error: unknown): boolean =>
   error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message);
@@ -198,8 +220,9 @@ export class D1QuotationStore implements QuotationStore {
     return this.db
       .prepare(
         `INSERT INTO quotation_revisions (id, quotation_id, number, based_on_id, title, state,
-           version, created_by, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, 'draft', 1, ?, ?, ?)`,
+           version, created_by, created_at, updated_at, safety_plan, safety_plan_reference,
+           safety_plan_parts, safety_plan_approach)
+         VALUES (?, ?, ?, ?, ?, 'draft', 1, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(
         revision.id,
@@ -210,6 +233,7 @@ export class D1QuotationStore implements QuotationStore {
         revision.createdBy,
         revision.createdAt,
         revision.createdAt,
+        ...planValues(revision),
       );
   }
 
@@ -219,8 +243,8 @@ export class D1QuotationStore implements QuotationStore {
       .prepare(
         `INSERT INTO quotation_lines (id, revision_id, position, source_line_id, kind, description,
            quantity_thousandths, unit, unit_price_cents, unit_cost_cents, tax_code_id, tax_label,
-           tax_rate_basis_points, net_cents)
-         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+           tax_rate_basis_points, net_cents, prevention)
+         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
          WHERE EXISTS (SELECT 1 FROM quotation_revisions WHERE id = ? AND state = 'draft')`,
       )
       .bind(
@@ -238,6 +262,7 @@ export class D1QuotationStore implements QuotationStore {
         line.taxLabel,
         line.taxRateBasisPoints,
         line.netCents,
+        line.prevention ? 1 : 0,
         line.revisionId,
       );
   }
@@ -304,10 +329,12 @@ export class D1QuotationStore implements QuotationStore {
         ...mirrorTaxCodes(this.db),
         this.db
           .prepare(
-            `UPDATE quotation_revisions SET title = ?, version = version + 1, updated_at = ?
+            `UPDATE quotation_revisions SET title = ?, version = version + 1, updated_at = ?,
+               safety_plan = ?, safety_plan_reference = ?, safety_plan_parts = ?,
+               safety_plan_approach = ?
              WHERE id = ? AND version = ? AND state = 'draft'`,
           )
-          .bind(revision.title, now, revision.id, expectedVersion),
+          .bind(revision.title, now, ...planValues(revision), revision.id, expectedVersion),
         // When the version check changed nothing, this breaks the number's CHECK, so the whole
         // batch is rolled back and no line of another save is touched.
         this.db

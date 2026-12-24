@@ -15,34 +15,9 @@ Tick an item on its page when it is decided or done, and remove its row here.
 | 201 | Accept, change or decline the proposed tickets BC79 to BC93 | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 92 | BC5: agreement source, and a weather day the worker could not start marked for the payroll office | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 94 | BC8: safeguards for health data and a specialist's view on the accident declaration | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 195 | Accept, change or decline the proposed tickets BC48 to BC63 | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 196 | BC51: may Flie prepare the monthly team-work list as a draft? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 197 | BC60: may Flie keep a short record of a traffic or low-emission-zone letter? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
-| 198 | BC63: build the draft privacy papers first, and the log only after its ADR? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
+| 199 | Accept, change or decline the proposed tickets BC64 to BC78 | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
+| 200 | BC50: may Flie keep a list per worker of sick-pay certificates sent and refunds received? | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 79 | Optionally send question R6 (shared devices and badges) to RSZ | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 81 | BC12: the royal decree on the PC 124 rest days of 2026 | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 82 | BC5: texts on pay and travel time | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 84 | Limosa: RSVZ's instructions for the client's report | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 85 | Brussels low-emission zone: newer consolidated texts | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 87 | Walloon zone decisions, and the Council of State on the Flemish amendment | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 88 | Permits: other implementing decrees of the Brussels road-works ordinance | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 106 | BC12, BC30: royal decrees making two PC 124 agreements generally binding | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 107 | BC29: the joint committee for a construction company's white-collar staff | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 108 | BC8: Fedris's and the insurers' electronic models | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 110 | BC24: confirm that the saved copy of the 1971 royal decree is enough | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 111 | BC4: instructions of the Flemish Social Inspection on art. 79/2 | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 112 | BC27: confirm that nothing more is needed on plan requests | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 114 | BC17: newer Brussels premium annexes and the Walloon regime | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 117 | BC40: technical provisions on opening a gas meter | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 127 | BC30, BC5: royal decrees on the 2026 travel and rest-days agreements | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 130 | BC16: the Flemish ministerial decree on signalling works | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 132 | BC5: the royal decree that first raised the mobility-allowance ceiling to €0.1579 | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 133 | BC29, BC5, BC30: scales A and B as deposited, and the 2023 travel amendment | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 145 | BC8: FOD WASO's model with its code tables | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 148 | BC16: Brussels works-signalling rules from 1 June 2027 | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 160 | BC43: fresh copies of Civil Code Books 5 and 8 | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 162 | BC10: the rounding rules of Peppol BIS Billing and EN 16931 | [6. Things only the owner can do](owner-decisions/owner-only.md) |
-| 169 | BC30: what follows the training agreement from 1 January 2027 | [6. Things only the owner can do](owner-decisions/owner-only.md) |
 
 ## 1. Already built and tested (decided)
 

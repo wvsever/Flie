@@ -8,7 +8,10 @@ import {
   mulDivHalfUp,
   QUANTITY_MAX_THOUSANDTHS,
   quotationTotals,
+  NO_SAFETY_PLAN,
+  PLAN_APPROACH_MAX,
   readLines,
+  readSafetyPlan,
   REVISION_STATES,
   taxCents,
   UNIT_AMOUNT_MAX_CENTS,
@@ -209,9 +212,12 @@ describe('quotation lines and states', () => {
   };
 
   it('reads a line, trims its text and keeps a missing cost as unknown', () => {
-    expect(readLines([good])).toEqual([{ ...good, description: 'Mini excavator' }]);
+    expect(readLines([good])).toEqual([
+      { ...good, description: 'Mini excavator', prevention: null },
+    ]);
+    expect(readLines([{ ...good, prevention: true }])).toMatchObject([{ prevention: true }]);
     expect(readLines([{ ...good, unitCostCents: undefined }])).toEqual([
-      { ...good, description: 'Mini excavator', unitCostCents: null },
+      { ...good, description: 'Mini excavator', unitCostCents: null, prevention: null },
     ]);
   });
 
@@ -226,6 +232,7 @@ describe('quotation lines and states', () => {
     expect(at({ unitPriceCents: -1 })).toMatchObject({ field: 'lines[0].unitPriceCents' });
     expect(at({ unitCostCents: 12.5 })).toMatchObject({ field: 'lines[0].unitCostCents' });
     expect(at({ description: '   ' })).toMatchObject({ field: 'lines[0].description' });
+    expect(at({ prevention: 1 })).toEqual({ field: 'lines[0].prevention', reason: 'boolean' });
     expect(at({ taxCodeId: 'standard' })).toMatchObject({ field: 'lines[0].taxCodeId' });
     expect(
       at({ quantityThousandths: QUANTITY_MAX_THOUSANDTHS, unitPriceCents: UNIT_AMOUNT_MAX_CENTS }),
@@ -237,6 +244,36 @@ describe('quotation lines and states', () => {
       id: crypto.randomUUID(),
     }));
     expect(readLines(many)).toEqual({ field: 'lines', reason: 'too-many-lines' });
+  });
+
+  it('reads the safety plan, keeping what a request leaves out (BC59)', () => {
+    const plan = {
+      requested: true,
+      reference: 'VGP-3',
+      parts: null,
+      approach: 'Edge protection first.\nThen the roof.',
+    };
+    expect(readSafetyPlan(undefined, plan)).toBe(plan);
+    expect(
+      readSafetyPlan(
+        { ...plan, reference: ' VGP-3 ', approach: ` ${plan.approach}\r\n` },
+        NO_SAFETY_PLAN,
+      ),
+    ).toEqual(plan);
+    // Switched off: the texts stay for when it is switched on again.
+    expect(readSafetyPlan({ requested: false }, plan)).toEqual({ ...plan, requested: false });
+    expect(readSafetyPlan({ approach: '  ' }, plan)).toEqual({ ...plan, approach: null });
+    const refused = (raw: unknown) => readSafetyPlan(raw, plan);
+    expect(refused('yes')).toEqual({ field: 'safetyPlan', reason: 'object' });
+    expect(refused({ requested: 1 })).toMatchObject({ field: 'safetyPlan.requested' });
+    expect(refused({ reference: 'x'.repeat(61) })).toMatchObject({ field: 'safetyPlan.reference' });
+    expect(refused({ parts: 'x'.repeat(301) })).toMatchObject({ field: 'safetyPlan.parts' });
+    expect(readSafetyPlan({ approach: 'x'.repeat(PLAN_APPROACH_MAX) }, plan)).toMatchObject({
+      requested: true,
+    });
+    expect(refused({ approach: 'x'.repeat(PLAN_APPROACH_MAX + 1) })).toMatchObject({
+      field: 'safetyPlan.approach',
+    });
   });
 
   it('moves a draft to review, and a version in review to accepted or rejected, and no further', () => {

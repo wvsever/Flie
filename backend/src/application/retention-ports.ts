@@ -139,6 +139,17 @@ export interface DeletedAccidents {
   readonly auditEvents: number;
 }
 
+/** Closed lines of the privacy log past the company's years (BC63, ADR 0119), with their events. */
+export interface DeletedPrivacyLog {
+  readonly entries: number;
+  readonly auditEvents: number;
+}
+
+/** Installed devices past the company's years (BC56, ADR 0122); their audit goes with the order. */
+export interface DeletedInstalledDevices {
+  readonly devices: number;
+}
+
 /** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
 export interface DeletedLendingNotes {
   readonly notes: number;
@@ -165,11 +176,20 @@ export interface RecordsSweepRecord {
   readonly lendingNotes: DeletedLendingNotes;
   /** Accident log lines past the years chosen on Company choices; always looked at. */
   readonly accidentLog: DeletedAccidents;
-  readonly years: RecordYears & {
-    readonly withholdingCheckYears: number;
-    readonly counterpartyPaymentYears: number;
-    readonly accidentYears: number;
-  };
+  /** Closed privacy requests and incidents past the years on Company choices; always looked at. */
+  readonly privacyLog: DeletedPrivacyLog;
+  /** Installed devices past the years chosen on Company choices; always looked at. */
+  readonly installedDevices: DeletedInstalledDevices;
+  readonly years: RecordYears & ChoiceYears;
+}
+
+/** The numbers of years on Company choices that the nightly run applies. */
+export interface ChoiceYears {
+  readonly withholdingCheckYears: number;
+  readonly counterpartyPaymentYears: number;
+  readonly accidentYears: number;
+  readonly privacyLogYears: number;
+  readonly installedDeviceYears: number;
 }
 
 /** One worker's oldest records before the first kept week, read together. */
@@ -191,6 +211,10 @@ export interface DeletedTime {
   readonly agencyInvoiceLines: number;
   /** Daily travel of the weeks that went (BC35, ADR 0077). */
   readonly travelDays: number;
+  /** Hours with a supplement of the weeks that went (BC35, ADR 0118). */
+  readonly supplementHours: number;
+  /** Confirmed team work of the weeks that went, per member (BC51, ADR 0125). */
+  readonly teamWork: number;
   readonly auditEvents: number;
 }
 
@@ -299,20 +323,18 @@ export interface RetentionStore {
   deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips>;
   /** Deletes received and rejected submissions last changed before `beforeIso`, with their audit events. */
   deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions>;
-  /** How many years the company keeps withholding checks (Company choices, ADR 0045); 7 by default. */
-  withholdingCheckYears(): Promise<number>;
   /**
    * Deletes withholding checks consulted before `beforeIso`, oldest first, with their audit
    * events; the latest check of a company that names a project still active is kept, and so is a
    * check a payment still names.
    */
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
-  /** How many years the company keeps payments to counterparties (Company choices); 7 by default. */
-  counterpartyPaymentYears(): Promise<number>;
-  /** How many years the company keeps its accident log (Company choices); 10 by default. */
-  accidentYears(): Promise<number>;
   /** Deletes accidents before `beforeDay`, oldest first, also while the log is switched off. */
   deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents>;
+  /** Deletes lines closed before `beforeDay`, oldest first, also while the log is switched off. */
+  deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog>;
+  /** Deletes devices installed, or without a day recorded, before `beforeDay`, oldest first. */
+  deleteOldInstalledDevices(beforeDay: LocalDate, limit: number): Promise<DeletedInstalledDevices>;
   /**
    * Deletes payments whose every revision was paid before `beforeDay`, oldest first, at most
    * `limit` payments, with all their revisions and audit events (ADR 0053 amendment).

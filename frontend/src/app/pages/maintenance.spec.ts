@@ -1,0 +1,216 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { settle } from '../testing/settle';
+import { localToday, shiftDays } from '../shared/today';
+import { ApplianceDetail } from './appliance-detail';
+import { Maintenance } from './maintenance';
+import { addMonths, type Appliance, type ApplianceVisit } from './maintenance-rules';
+
+const URL = '/api/v1/maintained-appliances';
+const TODAY = localToday('Europe/Brussels');
+const visit = (over: Partial<ApplianceVisit>): ApplianceVisit => ({
+  id: 'v1',
+  applianceId: 'a1',
+  doneOn: shiftDays(TODAY, -10),
+  kind: 'full-service',
+  workerId: null,
+  workerName: null,
+  workerNumber: null,
+  companyNumber: null,
+  reference: null,
+  refrigerant: null,
+  quantityGrams: null,
+  reason: null,
+  gasOrigin: null,
+  gasSource: null,
+  findings: null,
+  reportedOn: null,
+  recordedAt: `${TODAY}T08:00:00Z`,
+  ...over,
+});
+const appliance = (over: Partial<Appliance> = {}): Appliance => ({
+  id: 'a1',
+  worksiteId: 's1',
+  kind: 'boiler',
+  label: 'Gas boiler',
+  identifier: null,
+  buildYear: null,
+  fuel: 'gas',
+  powerWatts: 24_000,
+  refrigerant: null,
+  gasGroup: null,
+  chargeGrams: null,
+  co2eKg: null,
+  sealed: null,
+  residential: null,
+  leakDetection: null,
+  endedOn: null,
+  version: 1,
+  visits: [],
+  ...over,
+});
+const WORKSITES = {
+  worksites: [
+    { id: 's1', label: 'Harbour', state: 'active', region: 'flanders' },
+    { id: 's2', label: 'Canal', state: 'active', region: 'brussels' },
+  ],
+};
+
+beforeEach(() => {
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+  });
+});
+async function list(enabled: boolean, appliances: readonly Appliance[] = []) {
+  const http = TestBed.inject(HttpTestingController);
+  const fixture = TestBed.createComponent(Maintenance);
+  fixture.detectChanges();
+  http.expectOne('/api/v1/worksites').flush(WORKSITES);
+  await settle(fixture);
+  http.expectOne(URL).flush({ enabled, appliances });
+  await settle(fixture);
+  return { http, fixture, root: fixture.nativeElement as HTMLElement };
+}
+async function detail(one: Appliance) {
+  const http = TestBed.inject(HttpTestingController);
+  const fixture = TestBed.createComponent(ApplianceDetail);
+  fixture.componentRef.setInput('id', 'a1');
+  fixture.detectChanges();
+  http.expectOne('/api/v1/worksites').flush(WORKSITES);
+  http.expectOne('/api/v1/workers').flush({ workers: [] });
+  await settle(fixture);
+  http.expectOne(URL).flush({ enabled: true, appliances: [one] });
+  await settle(fixture);
+  return { http, fixture, root: fixture.nativeElement as HTMLElement };
+}
+function type(root: HTMLElement, id: string, value: string, event = 'input'): void {
+  const field = root.querySelector<HTMLInputElement | HTMLSelectElement>(id);
+  if (field === null) throw new Error(id);
+  field.value = value;
+  field.dispatchEvent(new Event(event));
+}
+
+describe('Maintenance', () => {
+  it('says that the register is off, with where to switch it on', async () => {
+    const { root } = await list(false);
+    expect(root.querySelector('form')).toBeNull();
+    expect(root.querySelector('a')?.getAttribute('href')).toBe('/settings/choices');
+  });
+
+  it('lists what is to do, and an unknown day as unknown', async () => {
+    const { root } = await list(true, [
+      appliance({ visits: [visit({ doneOn: shiftDays(TODAY, -40) })] }),
+      appliance({ id: 'a2', worksiteId: 's2', label: 'Elsewhere' }),
+    ]);
+    const rows = [...root.querySelectorAll('[aria-labelledby="maintenance-todo"] li')].map(
+      (row) => row.textContent,
+    );
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toContain('Report the visit');
+    expect(rows[0]).toContain('Day passed');
+    expect(rows[1]).toContain('Full service');
+    expect(rows[2]).toContain('Next day not known');
+  });
+
+  it('sends typed amounts whole, unknown facts as null, and the same id again', async () => {
+    const { http, fixture, root } = await list(true);
+    type(root, '#appliance-label', ' Boiler ');
+    type(root, '#appliance-site', 's1', 'change');
+    type(root, '#appliance-power', 'much');
+    fixture.detectChanges();
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    http.expectNone({ method: 'POST', url: URL });
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain('Type a number');
+    type(root, '#appliance-power', '24,5');
+    const send = () => {
+      root.querySelector('form')?.dispatchEvent(new Event('submit'));
+      return http.expectOne({ method: 'POST', url: URL });
+    };
+    const first = send();
+    expect(first.request.body).toMatchObject({
+      label: 'Boiler',
+      powerWatts: 24_500,
+      fuel: null,
+      gasGroup: null,
+    });
+    first.flush(null, { status: 500, statusText: 'x' });
+    await settle(fixture);
+    expect(send().request.body).toEqual(first.request.body);
+  });
+});
+
+describe('ApplianceDetail', () => {
+  it('says when a boiler is due, and what to report until it is noted', async () => {
+    const done = shiftDays(TODAY, -10);
+    const { http, fixture, root } = await detail(appliance({ visits: [visit({})] }));
+    const text = root.querySelector('[aria-labelledby="appliance-next"]')?.textContent ?? '';
+    expect(text).toContain('every 24 months');
+    expect(root.querySelector<HTMLInputElement>('#appliance-plan')?.value).toBe(
+      addMonths(done, 24),
+    );
+    const report = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent.includes('Reported today'),
+    );
+    report?.click();
+    const sent = http.expectOne('/api/v1/appliance-visits/v1/report');
+    expect(sent.request.body).toEqual({ reportedOn: TODAY });
+    sent.flush({});
+    await settle(fixture);
+    http.expectOne(URL).flush({
+      enabled: true,
+      appliances: [appliance({ visits: [visit({ reportedOn: TODAY })] })],
+    });
+    await settle(fixture);
+    expect(root.textContent).toContain('Noted as reported');
+    expect(root.textContent).not.toContain('Reported today');
+  });
+
+  it('says that no rule is recorded for a boiler in Brussels', async () => {
+    const { root } = await detail(appliance({ worksiteId: 's2', visits: [visit({})] }));
+    expect(root.textContent).toContain('Flie does not hold a rule');
+    expect(root.textContent).not.toContain('energy agency by');
+  });
+
+  it('makes a work order in one tap', async () => {
+    const { http, fixture, root } = await detail(appliance());
+    root
+      .querySelector('[aria-labelledby="appliance-next"] form')
+      ?.dispatchEvent(new Event('submit'));
+    const sent = http.expectOne('/api/v1/worksites/s1/work-orders');
+    expect(sent.request.body).toMatchObject({
+      title: 'Full service: Gas boiler',
+      plannedOn: TODAY,
+    });
+    sent.flush({});
+    await settle(fixture);
+    http.expectOne(URL).flush({ enabled: true, appliances: [appliance()] });
+    await settle(fixture);
+    expect(root.querySelector('[role="status"] a')?.getAttribute('href')).toBe('/sites/s1');
+  });
+
+  it('prints the owner’s copy with what is missing marked', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    const topUp = visit({ kind: 'refrigerant-added', refrigerant: 'R-32', quantityGrams: 300 });
+    const { fixture, root } = await detail(
+      appliance({ kind: 'air-conditioner', fuel: null, powerWatts: null, visits: [topUp] }),
+    );
+    expect(root.textContent).toContain('cannot be said');
+    [...root.querySelectorAll('button')]
+      .find((button) => button.textContent.includes('Print the owner'))
+      ?.click();
+    await settle(fixture);
+    await vi.waitFor(() => {
+      expect(print).toHaveBeenCalledOnce();
+    });
+    expect(document.body.classList.contains('printing-appliance')).toBe(true);
+    window.dispatchEvent(new Event('afterprint'));
+    expect(document.body.classList.contains('printing-appliance')).toBe(false);
+    const copy = root.querySelector('.appliance-copy')?.textContent ?? '';
+    expect(copy).toContain('0.3 kg');
+    expect(copy.match(/fill in by hand/g)).toHaveLength(4);
+    print.mockRestore();
+  });
+});

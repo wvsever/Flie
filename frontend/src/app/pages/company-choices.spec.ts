@@ -21,13 +21,24 @@ const DEFAULTS: CompanyChoices = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerEnergyPhoto: false,
+  workerProductSheets: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   groundPlansNote: true,
   weatherListActivity: null,
   limosaSeen: false,
   chainCheck: false,
+  maintenanceRegister: false,
+  energyEvidence: false,
   weatherAbsences: false,
+  asbestosCheck: false,
+  paySpecialWork: false,
+  payShiftHours: false,
+  payOwnTools: false,
+  privacyLog: false,
+  privacyLogYears: 5,
+  wasteRegister: false,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -40,10 +51,19 @@ const DEFAULTS: CompanyChoices = {
     groundPlansNote: null,
     equipmentRegister: null,
     accidentLog: null,
+    installerNotices: null,
+    neighbourPhotos: null,
+    vehicleLetters: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
     weatherAbsences: null,
+    asbestosCheck: null,
+    payRecords: null,
+    privacyLog: null,
+    maintenanceRegister: null,
+    energyEvidence: null,
+    wasteRegister: null,
   },
   version: 0,
 };
@@ -118,10 +138,22 @@ describe('CompanyChoicesPage', () => {
       'Ground works without utility plans',
       'Equipment inspections',
       'Accidents and first aid',
+      'Installer notices',
+      'Street and neighbours before the work',
+      'Traffic fines of company vehicles',
       'Weather stops: is your work on the 1981 list?',
       'Limosa receipt seen',
       'Flemish subcontractors: statement and documents',
       'Weather: told not to come or could not start',
+      'Asbestos: ask before each job',
+      'Payroll office: extra records per worker',
+      'Log of privacy requests and incidents',
+      'Boilers and cooling in service',
+      'Evidence for the energy performance declaration',
+      'Sick-pay refund (PC 124)',
+      'Part-time workers: notice and deviations',
+      'Team work on site (wage-tax exemption)',
+      'Waste removals per site',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -154,6 +186,8 @@ describe('CompanyChoicesPage', () => {
       'workerFirstAid',
       'workerDeliveries',
       'workerVehiclePapers',
+      'workerEnergyPhoto',
+      'workerProductSheets',
       'diaryTemperature',
       'mobilityCount',
       'regionalDust',
@@ -170,6 +204,11 @@ describe('CompanyChoicesPage', () => {
       'regionalEnergyPapers',
       'federalAsbestos',
       'federalElectricalCheck',
+      'neighbourInteriors',
+      'paySpecialWork',
+      'payShiftHours',
+      'payOwnTools',
+      'privacyLog',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -183,6 +222,8 @@ describe('CompanyChoicesPage', () => {
       'Workers see a first-aid card',
       'Workers record deliveries of material',
       'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
+      'On sites with energy evidence, a work order asks to photograph insulation before it is covered',
+      'Workers open the safety data sheets of their sites of today',
       'A tick list of measures for a day marked as cold or hot',
       'Each worker’s kilometres of the year, towards the mobility day',
       'Flanders: dust from works in the open air',
@@ -199,6 +240,11 @@ describe('CompanyChoicesPage', () => {
       'Energy performance: what the contractor hands over',
       'Belgium: asbestos before and during works',
       'Belgium: check of an electrical installation before use',
+      'Also allow photos inside a neighbour’s home, when the neighbour agrees',
+      'Hours of special, unhealthy or heavy work',
+      'Hours in shifts, at night or with the tide',
+      'Whether the worker uses their own tools',
+      'Yes, keep the log',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -213,6 +259,9 @@ describe('CompanyChoicesPage', () => {
     radio('workerInvoiceFields', 'true').click();
     radio('equipmentRegister', 'true').click();
     radio('accidentLog', 'true').click();
+    radio('installerNotices', 'true').click();
+    radio('neighbourPhotos', 'true').click();
+    radio('vehicleLetters', 'true').click();
     for (const name of [
       'workerTimeOff',
       'workerSignature',
@@ -260,6 +309,8 @@ describe('CompanyChoicesPage', () => {
       workerFirstAid: false,
       workerDeliveries: false,
       workerVehiclePapers: false,
+      workerEnergyPhoto: false,
+      workerProductSheets: false,
       economicNoticeCount: null,
       economicNoticeAdvice: null,
       diaryTemperature: true,
@@ -270,9 +321,24 @@ describe('CompanyChoicesPage', () => {
       equipmentRegister: true,
       accidentLog: true,
       accidentYears: 10,
+      installerNotices: true,
+      installerNoticeYears: 5,
+      neighbourPhotos: true,
+      neighbourPhotoYears: 5,
+      neighbourInteriors: false,
+      vehicleLetters: true,
+      vehicleLetterDays: 90,
+      vehicleLetterYears: 3,
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,
+      asbestosCheck: false,
+      paySpecialWork: false,
+      payShiftHours: false,
+      payOwnTools: false,
+      privacyLog: false,
+      privacyLogYears: 5,
+      wasteRegister: false,
       regionalWalloonSoil: true,
       regionalBrusselsSoil: true,
       regionalFlemishSoil: true,
@@ -286,6 +352,18 @@ describe('CompanyChoicesPage', () => {
       federalAsbestos: true,
       federalElectricalCheck: true,
       chainCheck: false,
+      maintenanceRegister: false,
+      energyEvidence: false,
+      sickPaySize: null,
+      sickPaySizeOn: null,
+      sickPayOffice: null,
+      sickPayOfficeUrl: null,
+      sickPaySender: null,
+      partTime: false,
+      partTimeNoticeDays: 7,
+      partTimeAgreement: null,
+      partTimeAppNotice: null,
+      teamWork: false,
       version: 0,
     });
     request.flush({
@@ -419,6 +497,57 @@ describe('CompanyChoicesPage', () => {
     request.flush({ ...DEFAULTS, weatherAbsences: true, version: 1 });
     await settle(fixture);
     expect(radio('weatherAbsences', 'true').checked).toBe(true);
+  });
+
+  it('saves the choices of the sick-pay refund, part-time work and team work', async () => {
+    await render();
+    const input = (id: string, value: string): void => {
+      const field = root.querySelector<HTMLInputElement>(`#${id}`);
+      if (field === null) throw new Error(`no ${id}`);
+      field.value = value;
+      field.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    const submit = (): HTMLButtonElement | null =>
+      root.querySelector<HTMLButtonElement>('button[type="submit"]');
+    expect(radio('sickPaySize', 'unknown').checked).toBe(true);
+    expect(radio('partTime', 'false').checked).toBe(true);
+    expect(radio('teamWork', 'false').checked).toBe(true);
+    radio('sickPaySize', 'below-20').click();
+    fixture.detectChanges();
+    input('sick-pay-size-on', '2027-01-01');
+    input('sick-pay-url', 'http://office.example.invalid');
+    expect(submit()?.disabled).toBe(true);
+    input('sick-pay-url', 'https://office.example.invalid');
+    radio('partTime', 'true').click();
+    fixture.detectChanges();
+    input('part-time-days', '2');
+    expect(submit()?.disabled).toBe(true);
+    input('part-time-days', '3');
+    expect(root.querySelector('[data-short]')).not.toBeNull();
+    input('part-time-agreement', '999999/CO/124');
+    expect(root.querySelector('[data-short]')).toBeNull();
+    radio('teamWork', 'true').click();
+    submit()?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    const saved = {
+      sickPaySize: 'below-20',
+      sickPaySizeOn: '2027-01-01',
+      sickPayOffice: null,
+      sickPayOfficeUrl: 'https://office.example.invalid',
+      sickPaySender: null,
+      partTime: true,
+      partTimeNoticeDays: 3,
+      partTimeAgreement: '999999/CO/124',
+      partTimeAppNotice: null,
+      teamWork: true,
+    };
+    expect(request.request.body).toMatchObject(saved);
+    request.flush({ ...DEFAULTS, ...saved, version: 1 });
+    await settle(fixture);
+    expect(root.querySelector('a[href="/part-time"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/payroll/team-work"]')).not.toBeNull();
   });
 
   it('does not save a period outside 1 to 30 years', async () => {

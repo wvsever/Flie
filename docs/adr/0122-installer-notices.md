@@ -1,0 +1,34 @@
+# ADR 0122 — Installed equipment and the installer's notices
+
+Status: accepted by the agent on 24 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). The owner said "I want everything" about the proposed tickets BC48 to BC63 that day. Because it keeps customers' contact facts, it is a company choice that starts off. Register entry: [D-0efe550f-352e-48ae-9965-2aa8d6e8219a](../decisions-details.md#d-0efe550f-352e-48ae-9965-2aa8d6e8219a). Built locally with synthetic data; nothing is deployed. This is an AI reading of the saved texts and public pages, not legal advice, and no specialist has validated it.
+
+## Context
+
+In Flanders an installer tells the network operator every month which solar panels and batteries it placed (Energy Decree, art. 4.1.18/2), and the energy agency VEKA every quarter which oil boilers (art. 11.1/1.4). Fluvius has a portal and a file of fourteen columns, described for solar panels only; VEKA has a web form. In Brussels the installer and the network user share a notice. In Wallonia the customer declares, and no duty of the installer was found ([BC56](../belgian-construction/bc56.md), [report](../open-items-2026-12-24/2-sites.md)). The office rebuilds these lists from job sheets and photos, and customers often do not know that they must declare too.
+
+## Decision
+
+- **A company choice, off by default,** with the years a device is kept, 1 to 30 and 5 to start with. Off hides everything and refuses new devices; it deletes nothing.
+- **Installed equipment per work order,** several devices each: solar panels, battery, heat pump, charging point or oil boiler. The form shows only what fits the device, and every fact can follow later. An oil boiler keeps no customer, because its list asks the address only.
+- **Administrators only,** because of the customer's name, contact facts and EAN code. Supervisors and workers get 403 and see nothing new.
+- **Never the national register number.** Fluvius's file has a column for it. There is no field for it, the server refuses one, the file leaves the column empty, and the page says so.
+- **The EAN code is text.** One with fewer than 18 digits is saved and shown as a gap, so half-known facts are not lost.
+- **Two lists for Flanders,** made in the browser from the day of installation: per month for Fluvius and per quarter for VEKA, with what is missing, a copy button, the official page and "Mark as sent". The Overview names a month or quarter that is over and not marked. It never says "late", because no filing day was found.
+- **A file for Fluvius** with the open solar panels, except those declared in full in the customer's name. Fluvius publishes the fourteen columns but not the exact header names, date form or separator. Flie uses a semicolon, a decimal comma and dd/mm/yyyy, and tells the office to compare the file with the portal's example first.
+- **Marked as sent** all or none, against the versions the office saw. A fact that changes afterwards shows "changed after it was sent" until it is marked again. It records what the office did, not that anyone accepted it.
+- **A paper for the customer,** "What you still have to declare", in Dutch, French or English, with the facts filled in and a text per device and region. For Brussels it names both moments the regulation gives and picks neither. Where no rule was found or it is not known whether a rule applies, it says so.
+- **Kept** in `installed_devices` (migration 0172), deleted after the company's years, with its work order, or by hand. The audit names the kind of device, never the customer or the connection.
+
+## Consequences
+
+A device is not linked to a customer account, so an administrator removes it by hand when a customer asks for erasure.
+
+Not built: lists for Brussels and Wallonia, a note on the ready-to-start check, and advice on when an oil boiler may still be placed.
+
+Unknown: whether Fluvius accepts the file as it is, which only a real upload shows; whether VEKA takes a file; whether the new Walloon technical regulation applies; and how long the facts should be kept. The Dutch and French texts need a native speaker's review.
+
+## Alternatives considered
+
+- **Sending the lists from Flie.** No public interface was found, and a real filing needs the owner's yes.
+- **Asking the national register number only for the file.** The portal can ask the office directly; Flie would hold a sensitive number for one column.
+- **A mark on the work order instead of a record per device.** One job often places panels and a battery, which need different facts.

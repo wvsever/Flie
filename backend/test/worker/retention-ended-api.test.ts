@@ -232,10 +232,14 @@ describe('retention of ended and archived records', () => {
       env.DB.prepare(
         "INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?, ?, 'III', '2020-01-06', ?)",
       ).bind(category, old.worker, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'joinery', '2020-01-06', ?)",
+      ).bind(category, old.worker, on(cutoff())),
     ]);
     await runMaintenance();
     expect(await exists('working_time_arrangements', agreement)).toBe(false);
     expect(await exists('wage_categories', category)).toBe(false);
+    expect(await exists('own_tools', category)).toBe(false);
     expect(await exists('workers', old.worker)).toBe(false);
   });
 

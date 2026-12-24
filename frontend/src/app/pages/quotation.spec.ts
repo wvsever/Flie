@@ -28,6 +28,7 @@ const empty = {
   marginCents: 0,
   byRate: [],
 };
+const noPlan = { requested: false, reference: null, parts: null, approach: null };
 const revision = (patch: Record<string, unknown> = {}) => ({
   id: DRAFT,
   quotationId: QUOTATION,
@@ -40,6 +41,7 @@ const revision = (patch: Record<string, unknown> = {}) => ({
   sentAt: null,
   decidedAt: null,
   totals: null,
+  safetyPlan: noPlan,
   lines: [],
   computed: empty,
   ...patch,
@@ -75,6 +77,8 @@ describe('QuotationPage (B1)', () => {
     });
     await settle(fixture);
     http.expectOne(`/api/v1/quotations/${QUOTATION}/contract-checks`).flush(contract);
+    // The asbestos question for a Flemish site (BC48), off unless the company chose it.
+    http.expectOne('/api/v1/company-choices').flush({ asbestosCheck: false });
     await settle(fixture);
   };
 
@@ -116,6 +120,7 @@ describe('QuotationPage (B1)', () => {
     expect(request.request.body).toEqual({
       version: 1,
       title: 'Bathroom (synthetic)',
+      safetyPlan: noPlan,
       lines: [
         {
           id: expect.any(String) as string,
@@ -126,6 +131,7 @@ describe('QuotationPage (B1)', () => {
           unitPriceCents: 4500,
           unitCostCents: 3000,
           taxCodeId: CODE,
+          prevention: false,
         },
       ],
     });
@@ -234,6 +240,163 @@ describe('QuotationPage (B1)', () => {
     expect(copy).not.toContain('40.00');
     expect(root().querySelector('.quote-copy')?.textContent).not.toContain('150.00');
     expect(root().textContent).toContain('Amend into a new version');
+  });
+
+  const planLine = (position: number, netCents: number, prevention: boolean) => ({
+    id: `99999999-9999-4999-8999-99999999990${String(position)}`,
+    revisionId: DRAFT,
+    position,
+    sourceLineId: null,
+    kind: 'other',
+    description: `Line ${String(position)} (synthetic)`,
+    quantityThousandths: 1000,
+    unit: 'day',
+    unitPriceCents: netCents,
+    unitCostCents: 7777,
+    taxCodeId: CODE,
+    taxLabel: 'Company rate',
+    taxRateBasisPoints: 2100,
+    netCents,
+    prevention,
+  });
+  const plan = { requested: true, reference: 'VGP-3', parts: null, approach: null };
+  const gaps = (): string => root().querySelector('[data-plan-gaps]')?.textContent ?? '';
+  const sites = async (coordinatorCompany: string | null): Promise<void> => {
+    http.expectOne('/api/v1/worksites').flush({
+      worksites: [
+        { id: 'site-1', projectId: PROJECT, label: 'Roof', state: 'active' },
+        { id: 'site-2', projectId: 'other', label: 'Other', state: 'active' },
+      ],
+    });
+    await settle(fixture);
+    http.expectOne('/api/v1/worksites/site-1/coordination').flush({ coordinatorCompany });
+    await settle(fixture);
+  };
+
+  it('asks for the plan only once it is ticked, and saves the marked lines (BC59)', async () => {
+    await open([revision({ lines: [planLine(1, 10001, false), planLine(2, 20002, false)] })]);
+    expect(root().querySelector('#plan-reference')).toBeNull();
+    expect(root().querySelector('#line-prevention-0')).toBeNull();
+    root().querySelector<HTMLInputElement>('#plan-requested')?.click();
+    await settle(fixture);
+    expect(gaps()).toContain('No line is marked');
+    expect(gaps()).toContain('Approach not written');
+    root().querySelector<HTMLInputElement>('#line-prevention-1')?.click();
+    type('plan-reference', 'VGP-3');
+    await settle(fixture);
+    expect(gaps()).not.toContain('No line is marked');
+    expect(gaps()).toContain('You can send the quotation anyway');
+    expect(total('prevention')).toContain('200.02');
+    // Headings are added below what is typed.
+    type('plan-approach', 'Edge protection first.');
+    await settle(fixture);
+    [...root().querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent.trim() === 'Add headings')
+      ?.click();
+    await settle(fixture);
+    const text = root().querySelector<HTMLTextAreaElement>('#plan-approach')?.value ?? '';
+    expect(text).toMatch(/^Edge protection first\.\n\nOrder of the work:/);
+    expect(gaps()).toBe('');
+
+    root().querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    const request = http.expectOne(`/api/v1/quotation-revisions/${DRAFT}`);
+    expect(request.request.body).toMatchObject({
+      safetyPlan: { requested: true, reference: 'VGP-3', approach: text },
+      lines: [{ prevention: false }, { prevention: true }],
+    });
+    request.flush({}, { status: 500, statusText: 'x' });
+    await settle(fixture);
+    http.expectOne(`/api/v1/quotations/${QUOTATION}`).flush({
+      quotation: { id: QUOTATION, projectId: PROJECT },
+      budgetRevisionId: null,
+      revisions: [revision()],
+    });
+    http.expectOne('/api/v1/tax-codes').flush({ taxCodes: [code] });
+    http.expectOne('/api/v1/projects').flush({ projects: [] });
+    await settle(fixture);
+    // What was typed stays after a refused save.
+    expect(root().querySelector<HTMLInputElement>('#plan-reference')?.value).toBe('VGP-3');
+  });
+
+  it('copies an earlier text from another quotation (BC59)', async () => {
+    await open([revision({ safetyPlan: { ...plan, approach: 'Ours.' } })]);
+    const click = (name: string): void => {
+      [...root().querySelectorAll<HTMLButtonElement>('button')]
+        .find((button) => button.textContent.trim() === name)
+        ?.click();
+    };
+    click('Show earlier texts');
+    await settle(fixture);
+    http.expectOne('/api/v1/quotations').flush({
+      quotations: [
+        { id: QUOTATION, revisions: [{ title: 'This one', safetyPlanWritten: true }] },
+        { id: 'q2', revisions: [{ title: 'Earlier roof', safetyPlanWritten: true }] },
+        { id: 'q3', revisions: [{ title: 'No text', safetyPlanWritten: false }] },
+      ],
+    });
+    await settle(fixture);
+    const select = root().querySelector<HTMLSelectElement>('#plan-earlier');
+    expect([...(select?.options ?? [])].map((each) => each.text.trim())).toEqual([
+      'Choose a quotation',
+      'Earlier roof',
+    ]);
+    if (select === null) throw new Error('select');
+    select.value = 'q2';
+    select.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    click('Add this text');
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/quotations/q2')
+      .flush({ revisions: [revision({ safetyPlan: { ...plan, approach: 'Theirs.' } })] });
+    await settle(fixture);
+    expect(root().querySelector<HTMLTextAreaElement>('#plan-approach')?.value).toBe(
+      'Ours.\n\nTheirs.',
+    );
+  });
+
+  it('prints the separate price and the approach of a sent version, without costs (BC59)', async () => {
+    await open([
+      revision({
+        state: 'in-review',
+        version: 3,
+        safetyPlan: { ...plan, approach: 'Edge protection first.' },
+        lines: Array.from({ length: 12 }, (_, at) => planLine(at + 1, 10001 + at, at % 4 === 0)),
+      }),
+    ]);
+    await sites('Coordination Example (synthetic)');
+    const papers = root().querySelector('.plan-papers')?.textContent ?? '';
+    // Lines 1, 5 and 9: 100.01 + 100.05 + 100.09.
+    expect(root().querySelector('[data-plan-total]')?.textContent).toContain('300.15');
+    expect(papers).toContain('Line 5 (synthetic)');
+    expect(papers).not.toContain('Line 2 (synthetic)');
+    expect(papers).toContain('VGP-3');
+    expect(papers).toContain('Coordination Example (synthetic)');
+    expect(papers).toContain('Edge protection first.');
+    expect(papers).not.toContain('77.77');
+    expect(gaps()).toBe('');
+  });
+
+  it('says which paper is missing on a sent version, and shows nothing without the mark (BC59)', async () => {
+    await open([
+      revision({ state: 'in-review', version: 3, safetyPlan: plan, lines: [planLine(1, 1, true)] }),
+      revision({
+        id: '66666666-6666-4666-8666-666666666667',
+        number: 2,
+        state: 'rejected',
+        version: 3,
+        safetyPlan: { ...plan, requested: false },
+        lines: [planLine(1, 1, true)],
+      }),
+    ]);
+    await sites(null);
+    expect(gaps()).toContain('Approach not written');
+    expect(root().textContent).toContain('Customer accepted');
+    [...root().querySelectorAll<HTMLButtonElement>('.quote-versions button')].at(-1)?.click();
+    await settle(fixture);
+    expect(root().querySelector('.plan-papers')).toBeNull();
+    expect(root().querySelector('[data-quote-lines] .badge')).toBeNull();
   });
 
   const facts = {

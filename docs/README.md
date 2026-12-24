@@ -17,6 +17,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian government attendance adapters | [docs/belgium.md](belgium.md) |
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
+| Edited reference texts, not official sources and not citable | [docs/reference-texts/README.md](reference-texts/README.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
 | Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; LR7-E retrieval implemented; two LR7-G audits run; further phases open) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) · [Retrieval modes](legal-knowledge/review/lr7-e-retrieval.md) · [Scenario audit](legal-knowledge/review/lr7-g-scenario-audit.md) |
 | Custom merge queue (personal GitHub account) | [Merge queue](merge-queue.md) |
@@ -48,6 +49,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Legal texts read on 6 December 2026: second reading, what they say and what Flie should do | [docs/legal-analysis-2026-12-06.md](legal-analysis-2026-12-06.md) |
 | Second legal reading, 24 December 2026: more business cases, BC79 to BC93, and what was left out | [docs/legal-analysis-2026-12-24.md](legal-analysis-2026-12-24.md) |
 | Legal reading of 23 December 2026: new business cases BC48 to BC63 and what was left out | [docs/legal-analysis-2026-12-23.md](legal-analysis-2026-12-23.md) |
+| Analysis of the open items of 24 December 2026: how far Flie can go, and BC64 to BC78 | [docs/open-items-analysis-2026-12-24.md](open-items-analysis-2026-12-24.md) |
 | Decisions awaiting the owner: what is open now, with the full items in `docs/owner-decisions/` | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
@@ -111,12 +113,24 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Inspection dossier decision | [docs/adr/0110-inspection-dossier.md](adr/0110-inspection-dossier.md) |
 | Equipment inspection register decision | [docs/adr/0111-equipment-inspections.md](adr/0111-equipment-inspections.md) |
 | Accident and first-aid log decision | [docs/adr/0112-accident-log.md](adr/0112-accident-log.md) |
+| Boilers and cooling in service decision | [docs/adr/0116-maintenance-register.md](adr/0116-maintenance-register.md) |
+| Energy performance evidence decision | [docs/adr/0117-energy-evidence.md](adr/0117-energy-evidence.md) |
+| Sick-pay refund dates decision | [docs/adr/0123-sick-pay-refund-dates.md](adr/0123-sick-pay-refund-dates.md) |
+| Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
+| Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
+| Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |
+| Waste removals per site decision | [docs/adr/0115-waste-removals.md](adr/0115-waste-removals.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
 | Regional site rules as company choices decision | [docs/adr/0093-regional-rules-as-choices.md](adr/0093-regional-rules-as-choices.md) |
 | Wage categories in the payroll file decision | [docs/adr/0077-wage-categories.md](adr/0077-wage-categories.md) |
+| Hours with a supplement and own tools decision | [docs/adr/0118-pay-records-per-worker.md](adr/0118-pay-records-per-worker.md) |
+| Privacy papers and log of requests decision | [docs/adr/0119-privacy-papers.md](adr/0119-privacy-papers.md) |
 | Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
 | Public works contracts decision | [docs/adr/0082-public-works-contracts.md](adr/0082-public-works-contracts.md) |
+| Public tender dates decision | [docs/adr/0126-public-tender-dates.md](adr/0126-public-tender-dates.md) |
+| Street and neighbour photos decision | [docs/adr/0127-street-and-neighbour-photos.md](adr/0127-street-and-neighbour-photos.md) |
+| Vehicle fine letters decision | [docs/adr/0128-vehicle-fine-letters.md](adr/0128-vehicle-fine-letters.md) |
 | Detailed statement of a public claim decision | [docs/adr/0094-claim-detailed-statement.md](adr/0094-claim-detailed-statement.md) |
 | Contractor recognition decision | [docs/adr/0083-contractor-recognition.md](adr/0083-contractor-recognition.md) |
 | Prevention documents decision | [docs/adr/0084-prevention-documents.md](adr/0084-prevention-documents.md) |
@@ -131,6 +145,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |
+| Safety-plan papers with a quotation decision | [docs/adr/0120-quotation-safety-plan.md](adr/0120-quotation-safety-plan.md) |
+| Fire permission and safety information in a customer's business (BC61) | [docs/adr/0121-fire-permission.md](adr/0121-fire-permission.md) |
+| Installed equipment and the installer's notices (BC56) | [docs/adr/0122-installer-notices.md](adr/0122-installer-notices.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |
