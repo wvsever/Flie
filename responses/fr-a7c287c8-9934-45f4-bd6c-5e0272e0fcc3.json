@@ -1,0 +1,946 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T07:47:26Z",
+  "executorCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "requestCommit": "70443f62cf5b207b420548617987a798ebfd6a6e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 159571640,
+   "processPeakRssBytes": 856473600,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 159571104,
+   "waitedChildCpuNanoseconds": 3230000,
+   "waitedChildPeakRssBytes": 856473600
+  },
+  "runAttempt": "1",
+  "runId": "51538891297",
+  "startedAt": "2026-12-24T07:47:26Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-a7c287c8-9934-45f4-bd6c-5e0272e0fcc3",
+ "requestSha256": "a54f57c2342c70d49668d8843618d6e6d6eb48a70923493a168b072c1c790403",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1325a968d1b2976cd9a12959148e4cf472cd7193aefc8d3018a531eeecced96d",
+   "digestVersion": "2",
+   "executorCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+   "mainCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+   "propositionDigests": {
+    "lk-16ec04da-7077-49d3-aeb5-bc61a7c49b2e": "bd9088c712ef20df05cb0804f47732bb13e39c7fb78a700ab966db57a00ae58f",
+    "lk-5ba14699-20d4-469f-a63d-efc4c9e62d01": "43ee4dd7f7fd9694cb807a9e195412400b50e2ed54c13909c0148feac1719342",
+    "lk-625912cd-4b0b-4bbe-b714-0373543b2915": "f07ec7d3aae6224e99130eea36b9971f2538f8443d8a67868b8eb79694ce8604",
+    "lk-68a90e5b-d7b0-4406-b3a8-9a29b8d51c04": "6ca8fbede23b2f41cdc09e942975302c6b1bb4211540ecd6cfeb17f5ca2e3ac3",
+    "lk-73311c40-a167-4769-aec7-9d4ea7c49b2f": "ec3f8bdc1f24a651a645e9431fcd19ee268f6e8465a0fb9dd8b2701bedeb4696",
+    "lk-94f3d699-cff0-45df-a662-0277a7c49b2d": "c157d6e523d76cb7428cbd2d55a90a09b03cba2b88cba083575eddec473ce420",
+    "lk-9642efeb-90cb-4f3c-bad8-44b8b8d51c07": "561541eb9a25492aac193dfd701d7b03f0dddb5e391abc8fa94778c0a8dba850",
+    "lk-9b3b226d-d85f-4b82-b7c5-c31cb8d51c08": "cc0a0f85afa78b9424566091486571b7f9e1f05fdc5f45eaf54e01b224e1b769",
+    "lk-a9fd5158-164d-4a18-a035-893ac9e62d1a": "2ba51742c9338698163f3a53a9ed08776a1954f3c6c6a8886fe9fd360930bf61",
+    "lk-aa0e8d9d-038d-4a5b-afd1-f018f9518fb5": "ee8d021bad7bc72e778843be8b0eed700a33464ccc503dc908e5405ca44ba47b",
+    "lk-b1e126b2-7e67-4820-beeb-786fb8d51c06": "1a4b1f3890029fcec96d2f477fa82b0cba3edf38935b37c54ab626ab79841f9e",
+    "lk-c87ef202-e8b4-4b63-aa02-091bc9e62d1b": "12f88cb5a05914925f29d8ce7ebb2a41882f1c9d787a4ca2247d4716c3039bb0",
+    "lk-d2b6ca07-1fde-40c9-a50f-4e97c9e62d0f": "5f780826d856077fb6411b2d389f4461acdb2932b4da14448b0e2c2bd28ee65b",
+    "lk-e65287e7-ce3b-4225-b490-9e40b8d51c05": "6b6931ce5ac4cef48b9257366e04e5acf515bd597d421c27b0300551ad89af9a"
+   },
+   "sourcesDigest": "cefb378843dd4759d7f6eb0d9c8a981457488c541e9f1eb4aad6b25b1c5d1866",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "ae7270920ba133fc669b99d357da1ffe0334d0b672493001e059b8d91dd81118",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f2edc628ebe8402e1b502caa4c27311ed4eeffa55f4606a658200abe9ded8330"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "76167ac352859ae5d7018562eebc65e707bbc8ee5dc616f1a682493156ee7a73",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 76167ac35285; this record has ec3f8bdc1f24",
+      "propositionId": "lk-73311c40-a167-4769-aec7-9d4ea7c49b2f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ec3f8bdc1f24a651a645e9431fcd19ee268f6e8465a0fb9dd8b2701bedeb4696",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-73311c40a16757695ec79d4e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-73311c40a16757695ec79d4e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f9043ceaf177874cb2486cca",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-73311c40a16757695ec79d4e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-5f288998137460ca642d8ab5",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-11f6b2baf54f26195057cd46",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-73311c40-a167-4769-aec7-9d4ea7c49b2f",
+    "valid": true
+   },
+   {
+    "currentDigest": "9c8dc6384dd790efb61885e1a956f50ddda8410911303ca68dfdf7475ed08113",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9c8dc6384dd7; this record has 5f780826d856",
+      "propositionId": "lk-d2b6ca07-1fde-40c9-a50f-4e97c9e62d0f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5f780826d856077fb6411b2d389f4461acdb2932b4da14448b0e2c2bd28ee65b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d2b6ca07-1fde-40c9-a50f-4e97c9e62d0f",
+    "valid": true
+   },
+   {
+    "currentDigest": "58323d483221674eccb83730fa44de1d37956083fa9797d14bdc63fd36f998cb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 58323d483221; this record has 1a4b1f389002",
+      "propositionId": "lk-b1e126b2-7e67-4820-beeb-786fb8d51c06",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1a4b1f3890029fcec96d2f477fa82b0cba3edf38935b37c54ab626ab79841f9e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b1e126b27e67b820ceeb786f",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-77d979216466d4be5f7825f1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6b841231ef82b75dd3b26f5c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-567b2133b12a2204ce04e989",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-018674a62175db22b9194c5e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b1e126b2-7e67-4820-beeb-786fb8d51c06",
+    "valid": true
+   },
+   {
+    "currentDigest": "5f08e4001c361b7745dd3b62fe87c6e0efe4b2575bcacea08acf0c1bb2c84454",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5f08e4001c36; this record has 43ee4dd7f7fd",
+      "propositionId": "lk-5ba14699-20d4-469f-a63d-efc4c9e62d01",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "43ee4dd7f7fd9694cb807a9e195412400b50e2ed54c13909c0148feac1719342",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5ba1469920d4069f263defc4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5ba1469920d4069f263defc4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5ba1469920d4069f263defc4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5ba1469920d4069f263defc4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-77d979216466d4be5f7825f1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6b841231ef82b75dd3b26f5c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-567b2133b12a2204ce04e989",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-018674a62175db22b9194c5e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f8f47978db8b1af2bb3208cb",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f88ae51e03585023c3812fad",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-680388bc5760e080ee60e1e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5ba14699-20d4-469f-a63d-efc4c9e62d01",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "f07ec7d3aae6224e99130eea36b9971f2538f8443d8a67868b8eb79694ce8604",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-29ef62cf009e5fb0154e2a48",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d2b6ca071fde00c9550f4e97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a32bfc223e58beb42af41ae2",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-435db22208bd8b80c6a8ab43",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b7d0adeac1d8b24afb47b304",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a7197fdedc92d22b81146ef8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-625912cd-4b0b-4bbe-b714-0373543b2915",
+    "valid": true
+   },
+   {
+    "currentDigest": "c606a1c5674270b1b9d935793543979e9a9dbe2e7ecd7e22d6ecefd04fd97a34",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c606a1c56742; this record has 6b6931ce5ac4",
+      "propositionId": "lk-e65287e7-ce3b-4225-b490-9e40b8d51c05",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6b6931ce5ac4cef48b9257366e04e5acf515bd597d421c27b0300551ad89af9a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e65287e7ce3b922544909e40",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-77d979216466d4be5f7825f1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6b841231ef82b75dd3b26f5c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-567b2133b12a2204ce04e989",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-018674a62175db22b9194c5e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e65287e7-ce3b-4225-b490-9e40b8d51c05",
+    "valid": true
+   },
+   {
+    "currentDigest": "fd7106b1b3c9e0db1a6806116e4550fecbbc45a975ca08447b6e0513852e856d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fd7106b1b3c9; this record has 12f88cb5a059",
+      "propositionId": "lk-c87ef202-e8b4-4b63-aa02-091bc9e62d1b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "12f88cb5a05914925f29d8ce7ebb2a41882f1c9d787a4ca2247d4716c3039bb0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c87ef202e8b4fb634a02091b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c87ef202e8b4fb634a02091b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c87ef202e8b4fb634a02091b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c87ef202e8b4fb634a02091b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f9043ceaf177874cb2486cca",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cccafd86058eee5903f1e9c1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f4f1ec1aadccd6bc5dcb5270",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-41ec355d33c7820eb041c16b",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7e3dba5f1ec56301cf6cc11c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-34cb58e4732a81f60046268c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c87ef202-e8b4-4b63-aa02-091bc9e62d1b",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ee8d021bad7bc72e778843be8b0eed700a33464ccc503dc908e5405ca44ba47b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b7d0adeac1d8b24afb47b304",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b7d0adeac1d8b24afb47b304",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b7d0adeac1d8b24afb47b304",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-631a246605ee14657d65d85c",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a32bfc223e58beb42af41ae2",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-435db22208bd8b80c6a8ab43",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ceddcd0fffaebd3ffd7df75a",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ebf8ca9e3255148ce6f38907",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-aa0e8d9d-038d-4a5b-afd1-f018f9518fb5",
+    "valid": true
+   },
+   {
+    "currentDigest": "ed64852e13e17fe2e78b1d0c2326ac4b229011c9c3c1e5a93f6875b9a5d3d149",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ed64852e13e1; this record has cc0a0f85afa7",
+      "propositionId": "lk-9b3b226d-d85f-4b82-b7c5-c31cb8d51c08",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "cc0a0f85afa78b9424566091486571b7f9e1f05fdc5f45eaf54e01b224e1b769",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9b3b226dd85f0b82e7c5c31c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-77d979216466d4be5f7825f1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6b841231ef82b75dd3b26f5c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-567b2133b12a2204ce04e989",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-018674a62175db22b9194c5e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9642efeb90cb5f3c0ad844b8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9b3b226d-d85f-4b82-b7c5-c31cb8d51c08",
+    "valid": true
+   },
+   {
+    "currentDigest": "e2959bd058f4e8b92a5e350480a49b82f6fbe8f4f1651aa3749f381951a45137",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e2959bd058f4; this record has 561541eb9a25",
+      "propositionId": "lk-9642efeb-90cb-4f3c-bad8-44b8b8d51c07",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "561541eb9a25492aac193dfd701d7b03f0dddb5e391abc8fa94778c0a8dba850",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9642efeb90cb5f3c0ad844b8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-77d979216466d4be5f7825f1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6b841231ef82b75dd3b26f5c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-567b2133b12a2204ce04e989",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-018674a62175db22b9194c5e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9642efeb-90cb-4f3c-bad8-44b8b8d51c07",
+    "valid": true
+   },
+   {
+    "currentDigest": "e839242ad55dab1cbb08ac2542d34a475bfda1d2ec065a936e96ebbd50c7e936",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e839242ad55d; this record has bd9088c712ef",
+      "propositionId": "lk-16ec04da-7077-49d3-aeb5-bc61a7c49b2e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "bd9088c712ef20df05cb0804f47732bb13e39c7fb78a700ab966db57a00ae58f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-16ec04da7077d9d30eb5bc61",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-16ec04da7077d9d30eb5bc61",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f9043ceaf177874cb2486cca",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-16ec04da7077d9d30eb5bc61",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ccb5be770b50f645bfb711cf",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8d5df6f6945b2819d80efba0",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-16ec04da-7077-49d3-aeb5-bc61a7c49b2e",
+    "valid": true
+   },
+   {
+    "currentDigest": "e729400d59e665f7d99402259dd277b0619e81d8d739cdfd40cbdb165484c8c2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e729400d59e6; this record has 6ca8fbede23b",
+      "propositionId": "lk-68a90e5b-d7b0-4406-b3a8-9a29b8d51c04",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6ca8fbede23b2f41cdc09e942975302c6b1bb4211540ecd6cfeb17f5ca2e3ac3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-68a90e5bd7b0f406d3a89a29",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-77d979216466d4be5f7825f1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6b841231ef82b75dd3b26f5c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-567b2133b12a2204ce04e989",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-018674a62175db22b9194c5e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9642efeb90cb5f3c0ad844b8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5ba1469920d4069f263defc4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-68a90e5b-d7b0-4406-b3a8-9a29b8d51c04",
+    "valid": true
+   },
+   {
+    "currentDigest": "2c4bc3e0f6dddaa7a8689b69e4d060fe77ab6ed52412a2a33d62b15b56eee0ee",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2c4bc3e0f6dd; this record has c157d6e523d7",
+      "propositionId": "lk-94f3d699-cff0-45df-a662-0277a7c49b2d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c157d6e523d76cb7428cbd2d55a90a09b03cba2b88cba083575eddec473ce420",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-94f3d699cff0c5dff6620277",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f9043ceaf177874cb2486cca",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-94f3d699cff0c5dff6620277",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aa5ab41587dbf7185810b639",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b7d74fef301d46d7c72994e2",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-94f3d699-cff0-45df-a662-0277a7c49b2d",
+    "valid": true
+   },
+   {
+    "currentDigest": "1ebdc9e5c91003c5e71dec1c0596e51450bff2784ec877b2edd750534e56020b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1ebdc9e5c910; this record has 2ba51742c933",
+      "propositionId": "lk-a9fd5158-164d-4a18-a035-893ac9e62d1a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2ba51742c9338698163f3a53a9ed08776a1954f3c6c6a8886fe9fd360930bf61",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a9fd5158164d1a184035893a",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a9fd5158164d1a184035893a",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-91ed91276f3e9445e55e6270",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7d7251b4d8ee484d52e46315",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a9fd5158-164d-4a18-a035-893ac9e62d1a",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 12
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 12,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 14,
+   "valid": 14
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-jan1-imp",
+ "status": "OK"
+}
