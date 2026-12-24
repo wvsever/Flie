@@ -1,0 +1,195 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T12:05:22Z",
+  "executorCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "requestCommit": "f086605600a2e11dedfff1d9a0a0e8d544f7d5a1",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1219927396,
+   "processPeakRssBytes": 800878592,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1219927035,
+   "waitedChildCpuNanoseconds": 1363981000,
+   "waitedChildPeakRssBytes": 800878592
+  },
+  "runAttempt": "1",
+  "runId": "51581131590",
+  "startedAt": "2026-12-24T12:05:19Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-b7219bbe-b46b-46db-931f-260f0f3fb0bc",
+ "requestSha256": "c058efc81f848f7dc39e93224121360471e2d53ba2a99f1da0bb6feb64ac55f9",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "b1aa495adf133f7feed4fb85a9880e08b62d2f232a76632e6fe23f31c72b5c77",
+   "digestVersion": "2",
+   "executorCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+   "mainCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+   "propositionDigests": {
+    "lk-5f556457-747f-4095-b871-2f47c6a22c5c": "b413e12a3e36d3b822ebb1d250cd3506998d60df1bf3f833a0dab358ff919558",
+    "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778": "2597795dd9e65fb7e7d42d765311459c924d93972898605559c1b57698339471"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "ede75b881d60f1d23a9d16354201825d120e6befea014cb2af4858221b8657e0",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "787e3f3cfaeb7e8acf64a75eb26947cb3ef7539d0ce58791b6127977819684ca",
+    "diagnostics": [
+     {
+      "action": "review the relationship",
+      "check": "graph",
+      "code": "GRAPH_UNRESOLVED_REFERENCES",
+      "message": "2 unresolved reference(s) are research gaps",
+      "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+      "severity": "WARNING"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 787e3f3cfaeb; this record has 2597795dd9e6",
+      "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2597795dd9e65fb7e7d42d765311459c924d93972898605559c1b57698339471",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-979efdf8ebc0919ef15bd0f7",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+    "valid": true
+   },
+   {
+    "currentDigest": "52499f11e1ed7e4fbc31344f846c96641315c9b00878734cc7735285cfaac1ca",
+    "diagnostics": [
+     {
+      "action": "review the relationship",
+      "check": "graph",
+      "code": "GRAPH_UNRESOLVED_REFERENCES",
+      "message": "2 unresolved reference(s) are research gaps",
+      "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+      "severity": "WARNING"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 52499f11e1ed; this record has b413e12a3e36",
+      "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b413e12a3e36d3b822ebb1d250cd3506998d60df1bf3f833a0dab358ff919558",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-979efdf8ebc0919ef15bd0f7",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2,
+    "GRAPH_UNRESOLVED_REFERENCES": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 2
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-jan1-imp",
+ "status": "OK"
+}
