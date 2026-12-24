@@ -259,6 +259,10 @@ export const AUDIT_RECORD_TYPES = [
   'leave-allowance',
   'training',
   'apprentice',
+  // Encrypted records about workers (ADRs 0154 to 0156).
+  'flexi-job',
+  'student-contract',
+  'worker-request',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',

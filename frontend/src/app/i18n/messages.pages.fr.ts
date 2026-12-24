@@ -9989,4 +9989,222 @@ export const pagesFr: PageMessages = {
   'choices.apprentices.law':
     'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Flie avertit seulement et ne bloque rien.',
   'choices.apprentices.link': 'Ouvrir les apprentis et jeunes travailleurs',
+  'officeRecords.error.other-employer':
+    'Cette occupation concerne une autre entreprise. Seules celles de votre entreprise conviennent.',
+  'officeRecords.error.unknown':
+    'Ce travailleur ou cette occupation n’existe plus. Choisissez à nouveau.',
+  'officeRecords.error.hours': 'Indiquez des heures entières par trimestre, de 1 à 650.',
+  'officeRecords.error.before-request': 'La réponse est antérieure au jour de la demande.',
+  'officeRecords.error.personal-data-key-missing':
+    'Cette installation n’a pas encore de clé pour chiffrer ces données. Demandez à la personne qui a installé Flie de la configurer. Rien n’a été enregistré.',
+  'officeRecords.error.personal-data-unreadable':
+    'Flie ne peut pas déchiffrer cette liste : la clé de l’installation n’est pas celle utilisée à l’enregistrement. Demandez à la personne qui a installé Flie.',
+  'workerContracts.engagement': 'Travailleur et période',
+  'workerContracts.ownOnly':
+    'Seulement les personnes occupées par votre entreprise. Enregistrez d’abord l’occupation auprès du travailleur.',
+  'workerContracts.choose': 'Choisissez un travailleur et une période',
+  'workerContracts.since': '{name}, à partir du {from}',
+  'workerContracts.period': '{name}, du {from} au {to}',
+  'workerContracts.quarter': 'Trimestre {number} de {year}',
+  'flexiJobs.title': 'Travailleurs en flexi-job',
+  'flexiJobs.intro':
+    'Notez quels documents sont prêts. Le contrôle avant démarrage signale alors ce qui manque et qui n’a pas encore commencé.',
+  'flexiJobs.add': 'Ajouter un flexi-job',
+  'flexiJobs.change': 'Modifier les données',
+  'flexiJobs.signedOn': 'Contrat-cadre signé le',
+  'flexiJobs.quarters': 'Conditions vérifiées avec le secrétariat social pour',
+  'flexiJobs.pensioner': 'Cette personne est-elle pensionnée ?',
+  'flexiJobs.pensioner.yes': 'Oui',
+  'flexiJobs.pensioner.no': 'Non',
+  'flexiJobs.pensioner.unknown': 'Pas connu',
+  'flexiJobs.pensionerIs': 'Pensionné : {answer}',
+  'flexiJobs.list': 'Personnes enregistrées',
+  'flexiJobs.empty': 'Personne n’est encore enregistré.',
+  'flexiJobs.signed': 'Contrat-cadre du {date}',
+  'flexiJobs.notSigned': 'Aucun contrat-cadre indiqué',
+  'flexiJobs.checked': 'Conditions vérifiées : {quarters}',
+  'flexiJobs.note.agreement-missing':
+    'Aucun contrat-cadre indiqué. Il doit exister avant le premier travail.',
+  'flexiJobs.note.agreement-late':
+    'Le contrat-cadre est postérieur au premier service. Demandez à votre secrétariat social ce que cela implique.',
+  'flexiJobs.note.quarter-unchecked':
+    'Les conditions ne sont pas cochées comme vérifiées pour ce trimestre. Demandez à votre secrétariat social.',
+  'flexiJobs.note.sector-site':
+    'Prévu sur un chantier. La convention sectorielle réserve le travail sur chantier aux pensionnés ayant une formation de base à la sécurité. Demandez à votre conseiller.',
+  'flexiJobs.note.sector-ended':
+    'Prévu sur un chantier. La convention sectorielle sur les flexi-jobs que Flie connaît a pris fin le 30 juin 2027. Demandez à votre conseiller ce qui s’applique maintenant.',
+  'flexiJobs.note.no-start': 'Travailleur en flexi-job prévu, aucun début enregistré.',
+  'flexiJobs.dayFailed': 'Les remarques sur les travailleurs en flexi-job n’ont pas pu être lues.',
+  'flexiJobs.open': 'Ouvrir les travailleurs en flexi-job',
+  'flexiJobs.times': 'Heures de début et de fin pour le secrétariat social',
+  'flexiJobs.timesIntro':
+    'Seulement les semaines dont les heures sont approuvées. Imprimez la feuille et transmettez-la vous-même.',
+  'flexiJobs.from': 'Du',
+  'flexiJobs.to': 'Au',
+  'flexiJobs.toHint': 'Au plus 92 jours.',
+  'flexiJobs.tooLong': 'Choisissez une période de 1 à 92 jours.',
+  'flexiJobs.show': 'Afficher les heures',
+  'flexiJobs.notApproved': 'Omis parce que la semaine n’est pas approuvée : {count}.',
+  'flexiJobs.sheet': 'Heures de début et de fin, flexi-job',
+  'flexiJobs.period': 'Du {from} au {to}',
+  'flexiJobs.day': 'Jour',
+  'flexiJobs.start': 'Début',
+  'flexiJobs.stop': 'Fin',
+  'flexiJobs.break': 'Pause',
+  'flexiJobs.minutes': '{count} min',
+  'flexiJobs.noTimes': 'Aucune heure approuvée pendant cette période.',
+  'flexiJobs.corrected': '* Ajouté ou corrigé ensuite par le bureau.',
+  'flexiJobs.sheetNote':
+    'Tiré des heures enregistrées dans Flie. Ceci ne prouve pas que le système de temps répond à la loi sur les flexi-jobs.',
+  'flexiJobs.know': 'Bon à savoir',
+  'flexiJobs.sector':
+    'Le secteur de la construction a convenu que le travail de construction sur chantier ne se fait pas en flexi-job, sauf pour les pensionnés ayant une formation de base à la sécurité. Cela vaut jusqu’au 30 juin 2027. Flie n’a trouvé aucun arrêté qui le rende obligatoire pour toutes les entreprises.',
+  'flexiJobs.ended':
+    'La convention sectorielle sur les flexi-jobs que Flie connaît a pris fin le 30 juin 2027. Demandez à votre conseiller ce qui s’applique maintenant.',
+  'flexiJobs.know.record':
+    'La loi demande un système qui enregistre le début et la fin exacts pour chaque travailleur en flexi-job. Sans cela, un travail à temps plein est présumé. Demandez à votre secrétariat social si l’enregistrement du temps de Flie suffit.',
+  'flexiJobs.know.person':
+    'Vous établissez vous-même le contrat, la Dimona et le salaire, et vérifiez l’autre emploi.',
+  'flexiJobs.source':
+    'Loi du 16 novembre 2015, art. 6, 12, 24 et 25 ; loi du 28 juin 2026, art. 5 ; CCT CP 124 du 15 octobre 2026 (202768/CO/124). Non vérifié par un spécialiste.',
+  'studentWork.title': 'Contrats d’étudiant',
+  'studentWork.intro':
+    'Voyez si le contrat était à temps, combien d’heures déclarées sont utilisées et ce que demande un samedi.',
+  'studentWork.year': 'Année',
+  'studentWork.add': 'Ajouter un étudiant',
+  'studentWork.change': 'Modifier les données',
+  'studentWork.signedOn': 'Contrat signé le',
+  'studentWork.declared': 'Heures déclarées en Dimona pour {year}',
+  'studentWork.quarterHours': 'Trimestre {number}',
+  'studentWork.letterOn': 'Lettre envoyée au président de la commission paritaire le',
+  'studentWork.riskOn': 'Analyse des risques signée par l’étudiant le',
+  'studentWork.saturdayOnly': 'Nécessaire seulement si l’étudiant travaille le samedi.',
+  'studentWork.list': 'Étudiants',
+  'studentWork.empty': 'Aucun étudiant n’est encore enregistré.',
+  'studentWork.signed': 'Contrat signé le {date}',
+  'studentWork.notSigned': 'Aucun contrat indiqué',
+  'studentWork.note.contract-missing':
+    'Aucun contrat indiqué. Il doit être signé avant que l’étudiant commence.',
+  'studentWork.note.contract-late':
+    'Le contrat a été signé après le premier jour. Demandez à votre secrétariat social ce que cela implique.',
+  'studentWork.noHours': 'Aucune heure déclarée pour {year}.',
+  'studentWork.lineDeclared': 'Trimestre {number} : déclaré {declared}',
+  'studentWork.line':
+    'Trimestre {number} : déclaré {declared}, approuvé {approved}, prévu {planned}',
+  'studentWork.lineOver':
+    'Trimestre {number} : déclaré {declared}, approuvé {approved}, prévu {planned} : {over} de trop',
+  'studentWork.counted':
+    'En heures. L’approuvé est sans les pauses. Le prévu compte chaque service dont la semaine n’est pas encore approuvée, pauses comprises ; le chiffre réel est donc souvent un peu plus bas.',
+  'studentWork.know': 'Bon à savoir',
+  'studentWork.know.year':
+    'Ceci compte seulement les heures dans votre entreprise. L’attestation de l’étudiant montre combien des 650 heures par an il reste.',
+  'studentWork.know.saturday':
+    'Le samedi, le secteur demande une lettre au président de la commission paritaire et une analyse des risques signée avant le premier travail. Pas de travail le samedi en cas de chômage économique cette semaine-là ou la suivante.',
+  'studentWork.know.person':
+    'Vous établissez vous-même le contrat et la Dimona, envoyez la lettre et vérifiez l’attestation. N’indiquez nulle part une date de naissance ou une école.',
+  'studentWork.source':
+    'Loi du 3 juillet 1978, art. 123 ; arrêté royal du 28 novembre 1969, art. 17bis ; CCT CP 124 du 11 septembre 2014, art. 4, 6 et 7. Non vérifié par un spécialiste.',
+  'studentWork.planNote': 'Ceci est une aide. Vous pouvez publier le planning quand même.',
+  'studentWork.plan.contract-missing':
+    '{name} : aucun contrat d’étudiant indiqué, planning le {dates}.',
+  'studentWork.plan.contract-late':
+    '{name} : le contrat d’étudiant a été signé après le premier jour ; planning le {dates}.',
+  'studentWork.plan.saturday-letter':
+    '{name}, samedi {dates} : aucune lettre au président de la commission paritaire indiquée.',
+  'studentWork.plan.saturday-risk-talk':
+    '{name}, samedi {dates} : aucune analyse des risques signée indiquée.',
+  'studentWork.plan.saturday-safety':
+    '{name}, samedi {dates} : aucune formation de base à la sécurité valable vue.',
+  'studentWork.plan.saturday-unemployment':
+    '{name}, samedi {dates} : du chômage économique est enregistré cette semaine-là ou la suivante. Le secteur n’admet alors pas d’étudiant ce samedi.',
+  'workerRequests.title': 'Demandes écrites des travailleurs',
+  'workerRequests.intro':
+    'Une lettre sur le crédit-temps, un travail plus prévisible ou les motifs d’un licenciement demande une réponse avant un certain jour. Cette liste indique lequel.',
+  'workerRequests.add': 'Ajouter une demande',
+  'workerRequests.change': 'Modifier la demande',
+  'workerRequests.kind': 'Objet de la demande',
+  'workerRequests.kind.time-credit': 'Crédit-temps',
+  'workerRequests.kind.predictable-work': 'Travail plus prévisible',
+  'workerRequests.kind.dismissal-reasons': 'Motifs d’un licenciement',
+  'workerRequests.receivedOn': 'Reçue le',
+  'workerRequests.postedOn': 'Lettre recommandée postée le',
+  'workerRequests.size': 'Combien de travailleurs compte votre entreprise ?',
+  'workerRequests.sizeHint':
+    'Le jour en dépend. Si vous ne le savez pas, les deux jours s’affichent.',
+  'workerRequests.size.unknown': 'Pas connu',
+  'workerRequests.size.up-to-10': '10 ou moins',
+  'workerRequests.size.11-to-19': '11 à 19',
+  'workerRequests.size.20-plus': '20 ou plus',
+  'workerRequests.adviser':
+    'Notre conseiller a confirmé que cette règle s’applique à ce travailleur',
+  'workerRequests.given': 'Nous avons déjà donné les motifs par écrit',
+  'workerRequests.answeredOn': 'Répondue le',
+  'workerRequests.list': 'Demandes',
+  'workerRequests.empty': 'Aucune demande n’est enregistrée.',
+  'workerRequests.whatReceived': '{kind}, reçue le {date}',
+  'workerRequests.whatPosted': '{kind}, postée le {date}',
+  'workerRequests.answered': 'Répondue le {date}',
+  'workerRequests.givenLine': 'Clôturée : motifs déjà donnés par écrit',
+  'workerRequests.answerBy': 'Répondre au plus tard le {date}.',
+  'workerRequests.postponeBy': 'Reporter par écrit au plus tard le {date}.',
+  'workerRequests.past': 'Ce jour est passé. Demandez à votre conseiller que faire.',
+  'workerRequests.rule.credit-answer':
+    'Avec 10 travailleurs ou moins, vous devez accepter ou refuser : le dernier jour du mois qui suit la demande.',
+  'workerRequests.rule.credit-answer-small':
+    'Si vous avez 10 travailleurs ou moins : le dernier jour du mois qui suit la demande.',
+  'workerRequests.rule.credit-postpone':
+    'Seulement si vous voulez reporter le crédit-temps : dans le mois qui suit la demande.',
+  'workerRequests.rule.predictable':
+    'Avec les motifs, à partir du jour de réception : un mois, ou deux avec moins de 20 travailleurs.',
+  'workerRequests.rule.predictable-large':
+    'Si vous avez 20 travailleurs ou plus : un mois après la réception.',
+  'workerRequests.rule.predictable-small':
+    'Si vous avez moins de 20 travailleurs : deux mois après la réception.',
+  'workerRequests.rule.dismissal':
+    'Par lettre recommandée : deux mois à partir du troisième jour ouvrable après l’envoi. Flie compte du lundi au samedi sans les jours fériés.',
+  'workerRequests.askAdviser':
+    'Demandez dès maintenant à votre conseiller si le délai de réponse de la CCT n° 109 s’applique. Cochez-le ici une fois confirmé ; Flie affiche alors le jour.',
+  'workerRequests.know': 'Bon à savoir',
+  'workerRequests.know.motive':
+    'N’indiquez pas pourquoi une personne demande quelque chose ou pourquoi elle a été licenciée. Flie n’a pas de place pour cela, ni pour un scan.',
+  'workerRequests.know.credit':
+    'Flie n’affiche aucun nombre de mois de crédit-temps : la convention sectorielle prend fin le 31 décembre 2026 et aucune plus récente n’a été trouvée.',
+  'workerRequests.know.dismissal':
+    'Ne pas répondre à temps au sujet d’un licenciement peut coûter deux semaines de salaire.',
+  'workerRequests.know.other':
+    'Le congé parental, palliatif et les autres congés pour soins ont leurs propres règles, que Flie ne connaît pas. Demandez à votre secrétariat social.',
+  'workerRequests.source':
+    'CCT n° 103, art. 11 et 14 (texte coordonné plus ancien) ; loi du 7 octobre 2022, art. 23 ; CCT n° 109, art. 5 à 7. Non vérifié par un spécialiste.',
+  'workerRequests.reminder':
+    'Demandes écrites de travailleurs encore sans réponse : {count}. Le premier jour est le {date}.',
+  'workerRequests.reminderNoDate':
+    'Demandes écrites de travailleurs encore sans réponse : {count}. Demandez à votre conseiller avant quel jour.',
+  'workerRequests.open': 'Ouvrir les demandes',
+  'choices.flexiJobs.title': 'Travailleurs en flexi-job',
+  'choices.flexiJobs.question':
+    'Voulez-vous suivre les documents des travailleurs en flexi-job dans Flie et voir qui n’a pas encore commencé ?',
+  'choices.flexiJobs.on': 'Oui, par flexi-job',
+  'choices.flexiJobs.what':
+    'Le jour du contrat-cadre, les trimestres vérifiés et si la personne est pensionnée. Conservé chiffré. Seuls les administrateurs le voient.',
+  'choices.flexiJobs.law':
+    'Un contrat-cadre précède le premier travail, et chaque début et fin est enregistré (loi du 16 novembre 2015, art. 6 et 24). Flie avertit seulement et ne bloque rien.',
+  'choices.flexiJobs.link': 'Ouvrir les travailleurs en flexi-job',
+  'choices.studentContracts.title': 'Contrats d’étudiant',
+  'choices.studentContracts.question':
+    'Voulez-vous comparer les heures déclarées des étudiants avec les heures prestées et prévues ?',
+  'choices.studentContracts.on': 'Oui, par étudiant',
+  'choices.studentContracts.what':
+    'Le jour du contrat, les heures déclarées par trimestre et les jours de la lettre et de l’analyse des risques. Conservé chiffré. Ni date de naissance, ni école, ni attestation.',
+  'choices.studentContracts.law':
+    'Le contrat est signé avant que l’étudiant commence (loi du 3 juillet 1978, art. 123). Le secteur a ses propres règles pour les samedis. Flie avertit seulement et ne bloque rien.',
+  'choices.studentContracts.link': 'Ouvrir les contrats d’étudiant',
+  'choices.workerRequests.title': 'Demandes écrites des travailleurs',
+  'choices.workerRequests.question':
+    'Voulez-vous que Flie indique avant quel jour répondre à la lettre d’un travailleur ?',
+  'choices.workerRequests.on': 'Oui, une ligne par lettre',
+  'choices.workerRequests.what':
+    'Qui a demandé, lequel des trois types, le jour et quand vous avez répondu. Conservé chiffré. Ni motif, ni raison, ni scan. Seuls les administrateurs le voient et chaque consultation est notée.',
+  'choices.workerRequests.law':
+    'Le crédit-temps, un travail plus prévisible et les motifs d’un licenciement ont chacun leur propre délai de réponse (CCT n° 103 et 109 ; loi du 7 octobre 2022).',
+  'choices.workerRequests.link': 'Ouvrir les demandes écrites',
 };

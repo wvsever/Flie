@@ -173,6 +173,9 @@ describe('CompanyChoicesPage', () => {
       'Holiday days per worker',
       'Trainings',
       'Apprentices and young workers',
+      'Flexi-job workers',
+      'Student contracts',
+      'Written requests of workers',
       'Waste removals per site',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
@@ -274,7 +277,15 @@ describe('CompanyChoicesPage', () => {
 
   it('keeps the lists about workers off, and asks how long before the sick-pay list saves', async () => {
     await render();
-    for (const name of ['sickPayList', 'leaveBalance', 'trainingRecords', 'apprentices'])
+    for (const name of [
+      'sickPayList',
+      'leaveBalance',
+      'trainingRecords',
+      'apprentices',
+      'flexiJobs',
+      'studentContracts',
+      'workerRequests',
+    ])
       expect(radio(name, 'false').checked).toBe(true);
     expect(root.querySelector('#sick-pay-list-years')).toBeNull();
     radio('sickPayList', 'true').click();
@@ -424,6 +435,9 @@ describe('CompanyChoicesPage', () => {
       leaveBalance: false,
       trainingRecords: false,
       apprentices: false,
+      flexiJobs: false,
+      studentContracts: false,
+      workerRequests: false,
       teamWork: false,
       version: 0,
     });

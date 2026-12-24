@@ -112,6 +112,18 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO sick_pay_claims (id, worker_id, first_day, kind, created_at, updated_at) VALUES (?, ?, '2026-05-04', 'certificate', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // Encrypted records (ADR 0153); without the key the export says that each one is there.
+    ...(
+      [
+        ['flexi-job', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
+        ['student-contract', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
+        ['worker-request', null, '2026-12-31'],
+      ] as const
+    ).map(([register, engagement, keptFrom]) =>
+      env.DB.prepare(
+        "INSERT INTO sealed_worker_records (id, register, worker_id, engagement_id, kept_from, sealed, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, 'v1.demo.demo', ?6, ?6)",
+      ).bind(crypto.randomUUID(), register, ROBIN, engagement, keptFrom, at),
+    ),
     env.DB.prepare(
       'INSERT INTO leave_allowances (id, worker_id, year, half_days, created_at, updated_at) VALUES (?, ?, 2026, 40, ?, ?)',
     ).bind(crypto.randomUUID(), ROBIN, at, at),
@@ -416,6 +428,7 @@ describe('personal data export', () => {
         'sessions',
         'shifts',
         'siteDiaryEntries',
+        'studentContracts',
         'weatherStops',
         'weatherStopsRecorded',
         'weekendNoticesRecorded',
@@ -437,6 +450,7 @@ describe('personal data export', () => {
         'timesheets',
         'worker',
         'workOrders',
+        'workerRequests',
         'workingTimeAgreements',
         'wageCategories',
         'travelDays',
@@ -463,6 +477,7 @@ describe('personal data export', () => {
         'workstationSheets',
         'welcomesAccompanied',
         'firstAidCard',
+        'flexiJobs',
         'applianceVisits',
         'welcomesOrganised',
       ].sort(),

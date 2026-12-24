@@ -99,6 +99,9 @@ describe('company choices', () => {
       leaveBalance: false,
       trainingRecords: false,
       apprentices: false,
+      flexiJobs: false,
+      studentContracts: false,
+      workerRequests: false,
     });
   });
 

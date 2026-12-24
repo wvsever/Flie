@@ -107,6 +107,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'leave-allowance': 'SELECT 1 FROM leave_allowances r WHERE r.id = a.resource_id',
   training: 'SELECT 1 FROM trainings r WHERE r.id = a.resource_id',
   apprentice: 'SELECT 1 FROM apprentices r WHERE r.id = a.resource_id',
+  'flexi-job': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'student-contract': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'worker-request': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
@@ -186,6 +189,8 @@ const WORKER_REFERENCED = `(
   -- Things handed to them (BC72) go first, once returned or once they left before the cutoff.
   OR EXISTS (SELECT 1 FROM worker_items t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM sick_pay_claims t WHERE t.worker_id = w.id)
+  -- Encrypted records (ADR 0153) go with their engagement or by the year of the request.
+  OR EXISTS (SELECT 1 FROM sealed_worker_records t WHERE t.worker_id = w.id)
   -- A training goes whole, with everybody who followed it (BC74).
   OR EXISTS (SELECT 1 FROM training_attendance t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
@@ -323,12 +328,26 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
      LIMIT ?3)`,
   })),
+  // Encrypted records (ADR 0153): a flexi-job or student contract with its engagement, a written
+  // request by the end of its year; also while the choice is off.
+  {
+    sql: `DELETE FROM sealed_worker_records WHERE engagement_id IN (
+     SELECT e.id FROM engagements e
+     WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
+     LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM sealed_worker_records WHERE id IN (
+     SELECT r.id FROM sealed_worker_records r WHERE r.kept_from < ?1 AND ?2 IS NOT NULL
+     ORDER BY r.kept_from, r.id LIMIT ?3)`,
+  },
   {
     count: 'engagements',
     sql: `DELETE FROM engagements WHERE id IN (
      SELECT e.id FROM engagements e
      WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
-     LIMIT ?3)`,
+     LIMIT ?3) AND NOT EXISTS (
+       SELECT 1 FROM sealed_worker_records r WHERE r.engagement_id = engagements.id)`,
   },
   // Things handed to a worker (BC72, ADR 0138): returned before the cutoff day, or never returned
   // by somebody whose last engagement ended before it; also while the choice is off.

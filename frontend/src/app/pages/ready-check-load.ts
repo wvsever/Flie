@@ -16,6 +16,8 @@ export interface LoadedReadyCheck {
   readonly starts: readonly ComingStart[];
   /** The planned workers' engagements with their welcome (BC44, ADR 0065). */
   readonly welcome: readonly ReadyWelcome[];
+  /** Whether the notes about flexi-jobs are read too (BC89, ADR 0154). */
+  readonly flexiJobs: boolean;
   /** Everyone planned that day, by id and name, in planning order. */
   readonly planned: readonly { readonly id: string; readonly name: string }[];
 }
@@ -55,6 +57,7 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
     unpublished: answer.unpublished,
     starts: answer.starts ?? [],
     welcome: answer.welcome ?? [],
+    flexiJobs: answer.flexiJobs === true,
     planned: [
       ...new Map(answer.shifts.map((shift) => [shift.workerId, shift.workerName])).entries(),
     ].map(([id, name]) => ({ id, name })),

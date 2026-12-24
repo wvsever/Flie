@@ -120,6 +120,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Leave taken and left decision | [docs/adr/0142-leave-balances.md](adr/0142-leave-balances.md) |
 | Trainings and refunds decision | [docs/adr/0143-trainings.md](adr/0143-trainings.md) |
 | Apprentices and young workers decision | [docs/adr/0144-apprentices.md](adr/0144-apprentices.md) |
+| Encrypted personal records decision | [docs/adr/0153-encrypted-personal-records.md](adr/0153-encrypted-personal-records.md) |
+| Flexi-jobs decision | [docs/adr/0154-flexi-jobs.md](adr/0154-flexi-jobs.md) |
+| Student contracts decision | [docs/adr/0155-student-contracts.md](adr/0155-student-contracts.md) |
+| Written requests of workers decision | [docs/adr/0156-worker-requests.md](adr/0156-worker-requests.md) |
 | Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
 | Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
 | Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |

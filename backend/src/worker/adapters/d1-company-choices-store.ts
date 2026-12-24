@@ -136,6 +136,9 @@ const ROW_FLAGS = [
   'leaveBalance',
   'trainingRecords',
   'apprentices',
+  'flexiJobs',
+  'studentContracts',
+  'workerRequests',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
   'privacyLogYears',
@@ -180,6 +183,9 @@ const ROW_CARDS = [
   'leaveBalance',
   'trainingRecords',
   'apprentices',
+  'flexiJobs',
+  'studentContracts',
+  'workerRequests',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>

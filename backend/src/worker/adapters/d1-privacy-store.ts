@@ -5,7 +5,9 @@ import type {
   PersonalDataExport,
   PrivacyStore,
 } from '../../application/privacy-ports';
+import type { RecordSealer } from '../../application/sealed-records';
 import type { ErasureFacts } from '../../domain/erasure';
+import { exportSealedRecords } from './d1-sealed-record-store';
 
 /**
  * Kept compliance evaluations the person kept or recorded a status on, listed only when the
@@ -747,6 +749,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
   constructor(
     private readonly db: D1Database,
     private readonly newId: () => string = () => crypto.randomUUID(),
+    /** Opens the encrypted records for a data export (ADR 0153); erasing needs no key. */
+    private readonly sealer: () => Promise<RecordSealer | null> = () => Promise.resolve(null),
   ) {}
 
   async resolve(
@@ -788,12 +792,15 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         return statement.bind(userId ?? NONE, workerId ?? NONE);
       }),
     );
-    return Object.fromEntries(
-      sections.map((section, index) => [
-        section.name,
-        (results[index]?.results ?? []) as Record<string, unknown>[],
-      ]),
-    );
+    return {
+      ...Object.fromEntries(
+        sections.map((section, index) => [
+          section.name,
+          (results[index]?.results ?? []) as Record<string, unknown>[],
+        ]),
+      ),
+      ...(await exportSealedRecords(this.db, await this.sealer(), workerId ?? NONE)),
+    };
   }
 
   async recordExport(
@@ -1166,6 +1173,16 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE mentor_worker_id = ?1`,
         )
         .bind(w, at),
+      // Flexi-jobs, student contracts and written requests (ADRs 0154 to 0156), with their events:
+      // that somebody made a request says something about them too.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events
+           WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request')
+             AND resource_id IN (SELECT id FROM sealed_worker_records WHERE worker_id = ?1)`,
+        )
+        .bind(w),
+      this.db.prepare('DELETE FROM sealed_worker_records WHERE worker_id = ?1').bind(w),
       // Manual or not (BC29, ADR 0050 amendment), the day the Limosa receipt was seen and the
       // part-time terms (BC55, ADR 0124): the engagement stays until ended-record retention removes it, without what the company
       // recorded about the worker.

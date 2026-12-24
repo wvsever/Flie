@@ -9891,4 +9891,220 @@ export const pagesNl: PageMessages = {
   'choices.apprentices.law':
     'De arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Flie waarschuwt alleen en houdt niets tegen.',
   'choices.apprentices.link': 'Open de leerlingen en jonge werknemers',
+  'officeRecords.error.other-employer':
+    'Deze tewerkstelling is bij een ander bedrijf. Alleen die van je eigen bedrijf kunnen.',
+  'officeRecords.error.unknown':
+    'Deze werknemer of tewerkstelling bestaat niet meer. Kies opnieuw.',
+  'officeRecords.error.hours': 'Vul per kwartaal hele uren in, van 1 tot 650.',
+  'officeRecords.error.before-request': 'Het antwoord ligt vóór de dag van de vraag.',
+  'officeRecords.error.personal-data-key-missing':
+    'Deze installatie heeft nog geen sleutel om dit te versleutelen. Vraag wie Flie installeerde om die in te stellen. Er is niets bewaard.',
+  'officeRecords.error.personal-data-unreadable':
+    'Flie kan deze lijst niet ontsleutelen: de sleutel van de installatie is niet die waarmee ze is bewaard. Vraag het aan wie Flie installeerde.',
+  'workerContracts.engagement': 'Werknemer en periode',
+  'workerContracts.ownOnly':
+    'Alleen mensen die voor je eigen bedrijf werken. Leg eerst de tewerkstelling vast bij de werknemer.',
+  'workerContracts.choose': 'Kies een werknemer en periode',
+  'workerContracts.since': '{name}, vanaf {from}',
+  'workerContracts.period': '{name}, van {from} tot en met {to}',
+  'workerContracts.quarter': 'Kwartaal {number} van {year}',
+  'flexiJobs.title': 'Flexi-jobbers',
+  'flexiJobs.intro':
+    'Leg vast welke papieren in orde zijn. De startcontrole zegt dan wat ontbreekt en wie nog niet gestart is.',
+  'flexiJobs.add': 'Flexi-job toevoegen',
+  'flexiJobs.change': 'Gegevens wijzigen',
+  'flexiJobs.signedOn': 'Raamovereenkomst getekend op',
+  'flexiJobs.quarters': 'Voorwaarden nagekeken met het sociaal secretariaat voor',
+  'flexiJobs.pensioner': 'Is deze persoon gepensioneerd?',
+  'flexiJobs.pensioner.yes': 'Ja',
+  'flexiJobs.pensioner.no': 'Nee',
+  'flexiJobs.pensioner.unknown': 'Niet bekend',
+  'flexiJobs.pensionerIs': 'Gepensioneerd: {answer}',
+  'flexiJobs.list': 'Wie staat erin',
+  'flexiJobs.empty': 'Er staat nog niemand in.',
+  'flexiJobs.signed': 'Raamovereenkomst van {date}',
+  'flexiJobs.notSigned': 'Geen raamovereenkomst vastgelegd',
+  'flexiJobs.checked': 'Voorwaarden nagekeken: {quarters}',
+  'flexiJobs.note.agreement-missing':
+    'Geen raamovereenkomst vastgelegd. Die moet er zijn vóór het eerste werk.',
+  'flexiJobs.note.agreement-late':
+    'De raamovereenkomst is van na de eerste shift. Vraag je sociaal secretariaat wat dat betekent.',
+  'flexiJobs.note.quarter-unchecked':
+    'De voorwaarden zijn niet aangevinkt als nagekeken voor dit kwartaal. Vraag het je sociaal secretariaat.',
+  'flexiJobs.note.sector-site':
+    'Gepland op een werf. De sectorcao houdt werk op een werf voor gepensioneerden met een basisveiligheidsopleiding. Vraag het je adviseur.',
+  'flexiJobs.note.sector-ended':
+    'Gepland op een werf. De sectorcao over flexi-jobs die Flie kent, liep tot 30 juni 2027. Vraag je adviseur wat nu geldt.',
+  'flexiJobs.note.no-start': 'Geplande flexi-jobber, geen start geregistreerd.',
+  'flexiJobs.dayFailed': 'De notities over flexi-jobbers konden niet worden gelezen.',
+  'flexiJobs.open': 'Open de flexi-jobbers',
+  'flexiJobs.times': 'Start- en stoptijden voor het sociaal secretariaat',
+  'flexiJobs.timesIntro':
+    'Alleen weken waarvan de uren zijn goedgekeurd. Druk het blad af en geef het zelf door.',
+  'flexiJobs.from': 'Van',
+  'flexiJobs.to': 'Tot en met',
+  'flexiJobs.toHint': 'Hoogstens 92 dagen.',
+  'flexiJobs.tooLong': 'Kies een periode van 1 tot 92 dagen.',
+  'flexiJobs.show': 'Tijden tonen',
+  'flexiJobs.notApproved': 'Weggelaten omdat de week niet is goedgekeurd: {count}.',
+  'flexiJobs.sheet': 'Start- en stoptijden, flexi-job',
+  'flexiJobs.period': '{from} tot en met {to}',
+  'flexiJobs.day': 'Dag',
+  'flexiJobs.start': 'Start',
+  'flexiJobs.stop': 'Stop',
+  'flexiJobs.break': 'Pauze',
+  'flexiJobs.minutes': '{count} min',
+  'flexiJobs.noTimes': 'Geen goedgekeurde tijden in deze periode.',
+  'flexiJobs.corrected': '* Achteraf toegevoegd of verbeterd door het kantoor.',
+  'flexiJobs.sheetNote':
+    'Uit de uren die in Flie staan. Dit bewijst niet dat het tijdsysteem voldoet aan de flexi-jobwet.',
+  'flexiJobs.know': 'Goed om te weten',
+  'flexiJobs.sector':
+    'De bouwsector sprak af dat bouwwerk op een werf niet kan met een flexi-job, behalve voor gepensioneerden met een basisveiligheidsopleiding. Dat loopt tot 30 juni 2027. Flie vond geen besluit dat dit voor elk bedrijf bindend maakt.',
+  'flexiJobs.ended':
+    'De sectorcao over flexi-jobs die Flie kent, liep tot 30 juni 2027. Vraag je adviseur wat nu geldt.',
+  'flexiJobs.know.record':
+    'De wet vraagt een systeem dat van elke flexi-jobber het juiste begin en einde registreert. Zonder dat wordt voltijds werk vermoed. Vraag je sociaal secretariaat of de tijdregistratie van Flie volstaat.',
+  'flexiJobs.know.person':
+    'Het contract, de Dimona-aangifte, het loon en de controle van de andere job doe je zelf.',
+  'flexiJobs.source':
+    'Wet van 16 november 2015, art. 6, 12, 24 en 25; wet van 28 juni 2026, art. 5; cao PC 124 van 15 oktober 2026 (202768/CO/124). Niet nagekeken door een specialist.',
+  'studentWork.title': 'Studentencontracten',
+  'studentWork.intro':
+    'Zie of het contract op tijd was, hoeveel aangegeven uren op zijn en wat een zaterdag vraagt.',
+  'studentWork.year': 'Jaar',
+  'studentWork.add': 'Student toevoegen',
+  'studentWork.change': 'Gegevens wijzigen',
+  'studentWork.signedOn': 'Contract getekend op',
+  'studentWork.declared': 'Uren aangegeven in Dimona voor {year}',
+  'studentWork.quarterHours': 'Kwartaal {number}',
+  'studentWork.letterOn': 'Brief aan de voorzitter van het paritair comité verstuurd op',
+  'studentWork.riskOn': 'Risicogesprek getekend door de student op',
+  'studentWork.saturdayOnly': 'Alleen nodig als de student op zaterdag werkt.',
+  'studentWork.list': 'Studenten',
+  'studentWork.empty': 'Er staan nog geen studenten in.',
+  'studentWork.signed': 'Contract getekend op {date}',
+  'studentWork.notSigned': 'Geen contract vastgelegd',
+  'studentWork.note.contract-missing':
+    'Geen contract vastgelegd. Het moet getekend zijn voor de student begint.',
+  'studentWork.note.contract-late':
+    'Het contract is na de eerste dag getekend. Vraag je sociaal secretariaat wat dat betekent.',
+  'studentWork.noHours': 'Geen aangegeven uren voor {year}.',
+  'studentWork.lineDeclared': 'Kwartaal {number}: aangegeven {declared}',
+  'studentWork.line':
+    'Kwartaal {number}: aangegeven {declared}, goedgekeurd {approved}, gepland {planned}',
+  'studentWork.lineOver':
+    'Kwartaal {number}: aangegeven {declared}, goedgekeurd {approved}, gepland {planned}: {over} te veel',
+  'studentWork.counted':
+    'In uren. Goedgekeurd is zonder pauzes. Gepland is elke shift waarvan de week nog niet is goedgekeurd, met pauzes, dus het echte cijfer ligt vaak iets lager.',
+  'studentWork.know': 'Goed om te weten',
+  'studentWork.know.year':
+    'Dit telt alleen de uren bij jouw bedrijf. Het attest van de student zelf toont hoeveel van de 650 uren per jaar nog over zijn.',
+  'studentWork.know.saturday':
+    'Op zaterdag vraagt de sector een brief aan de voorzitter van het paritair comité en een getekend risicogesprek vóór het eerste werk. Geen zaterdagwerk als er economische werkloosheid is in die week of de week erna.',
+  'studentWork.know.person':
+    'Het contract, de Dimona-aangifte, de brief en de controle van het attest doe je zelf. Vul nergens een geboortedatum of school in.',
+  'studentWork.source':
+    'Wet van 3 juli 1978, art. 123; koninklijk besluit van 28 november 1969, art. 17bis; cao PC 124 van 11 september 2014, art. 4, 6 en 7. Niet nagekeken door een specialist.',
+  'studentWork.planNote': 'Dit is een hulp. Je kan de planning gewoon publiceren.',
+  'studentWork.plan.contract-missing':
+    '{name}: geen studentencontract vastgelegd, gepland op {dates}.',
+  'studentWork.plan.contract-late':
+    '{name}: het studentencontract is na de eerste dag getekend; gepland op {dates}.',
+  'studentWork.plan.saturday-letter':
+    '{name}, zaterdag {dates}: geen brief aan de voorzitter van het paritair comité vastgelegd.',
+  'studentWork.plan.saturday-risk-talk':
+    '{name}, zaterdag {dates}: geen getekend risicogesprek vastgelegd.',
+  'studentWork.plan.saturday-safety':
+    '{name}, zaterdag {dates}: geen geldige basisveiligheidsopleiding gezien.',
+  'studentWork.plan.saturday-unemployment':
+    '{name}, zaterdag {dates}: er staat economische werkloosheid in die week of de week erna. De sector laat dan geen student toe op zaterdag.',
+  'workerRequests.title': 'Schriftelijke vragen van werknemers',
+  'workerRequests.intro':
+    'Een brief over tijdskrediet, voorspelbaarder werk of de redenen van een ontslag vraagt een antwoord tegen een bepaalde dag. Deze lijst toont welke dag.',
+  'workerRequests.add': 'Vraag toevoegen',
+  'workerRequests.change': 'Vraag wijzigen',
+  'workerRequests.kind': 'Wat wordt gevraagd',
+  'workerRequests.kind.time-credit': 'Tijdskrediet',
+  'workerRequests.kind.predictable-work': 'Voorspelbaarder werk',
+  'workerRequests.kind.dismissal-reasons': 'Redenen van een ontslag',
+  'workerRequests.receivedOn': 'Ontvangen op',
+  'workerRequests.postedOn': 'Aangetekende brief gepost op',
+  'workerRequests.size': 'Hoeveel werknemers heeft je bedrijf?',
+  'workerRequests.sizeHint': 'De dag hangt ervan af. Weet je het niet, dan staan beide dagen er.',
+  'workerRequests.size.unknown': 'Niet bekend',
+  'workerRequests.size.up-to-10': '10 of minder',
+  'workerRequests.size.11-to-19': '11 tot 19',
+  'workerRequests.size.20-plus': '20 of meer',
+  'workerRequests.adviser': 'Onze adviseur bevestigde dat deze regel voor deze werknemer geldt',
+  'workerRequests.given': 'We gaven de redenen al schriftelijk',
+  'workerRequests.answeredOn': 'Beantwoord op',
+  'workerRequests.list': 'Vragen',
+  'workerRequests.empty': 'Er staan geen vragen in.',
+  'workerRequests.whatReceived': '{kind}, ontvangen op {date}',
+  'workerRequests.whatPosted': '{kind}, gepost op {date}',
+  'workerRequests.answered': 'Beantwoord op {date}',
+  'workerRequests.givenLine': 'Afgesloten: redenen al schriftelijk gegeven',
+  'workerRequests.answerBy': 'Antwoord uiterlijk op {date}.',
+  'workerRequests.postponeBy': 'Schriftelijk uitstellen kan tot en met {date}.',
+  'workerRequests.past': 'Deze dag is voorbij. Vraag je adviseur wat je moet doen.',
+  'workerRequests.rule.credit-answer':
+    'Met 10 werknemers of minder moet je akkoord gaan of weigeren: de laatste dag van de maand na de vraag.',
+  'workerRequests.rule.credit-answer-small':
+    'Als je 10 werknemers of minder hebt: de laatste dag van de maand na de vraag.',
+  'workerRequests.rule.credit-postpone':
+    'Alleen als je het tijdskrediet wil uitstellen: binnen een maand na de vraag.',
+  'workerRequests.rule.predictable':
+    'Met redenen, vanaf de dag dat je de vraag kreeg: één maand, of twee met minder dan 20 werknemers.',
+  'workerRequests.rule.predictable-large':
+    'Als je 20 werknemers of meer hebt: één maand na ontvangst.',
+  'workerRequests.rule.predictable-small':
+    'Als je minder dan 20 werknemers hebt: twee maanden na ontvangst.',
+  'workerRequests.rule.dismissal':
+    'Met een aangetekende brief: twee maanden vanaf de derde werkdag na het posten. Flie telt maandag tot en met zaterdag zonder feestdagen.',
+  'workerRequests.askAdviser':
+    'Vraag nu aan je adviseur of de antwoorddag van cao nr. 109 geldt. Vink het hier aan zodra dat bevestigd is; dan toont Flie de dag.',
+  'workerRequests.know': 'Goed om te weten',
+  'workerRequests.know.motive':
+    'Vul niet in waarom iemand iets vraagt of waarom iemand is ontslagen. Flie heeft daar geen plaats voor, ook niet voor een scan.',
+  'workerRequests.know.credit':
+    'Flie toont geen aantal maanden tijdskrediet: de sectorcao daarover eindigt op 31 december 2026 en er is geen latere gevonden.',
+  'workerRequests.know.dismissal':
+    'Niet op tijd antwoorden over een ontslag kan twee weken loon kosten.',
+  'workerRequests.know.other':
+    'Ouderschapsverlof, palliatief verlof en ander zorgverlof hebben eigen regels die Flie niet kent. Vraag het je sociaal secretariaat.',
+  'workerRequests.source':
+    'Cao nr. 103, art. 11 en 14 (een oudere gecoördineerde tekst); wet van 7 oktober 2022, art. 23; cao nr. 109, art. 5 tot 7. Niet nagekeken door een specialist.',
+  'workerRequests.reminder':
+    'Schriftelijke vragen van werknemers nog te beantwoorden: {count}. De eerste dag is {date}.',
+  'workerRequests.reminderNoDate':
+    'Schriftelijke vragen van werknemers nog te beantwoorden: {count}. Vraag je adviseur tegen welke dag.',
+  'workerRequests.open': 'Open de vragen',
+  'choices.flexiJobs.title': 'Flexi-jobbers',
+  'choices.flexiJobs.question':
+    'Wil je de papieren van flexi-jobbers in Flie bijhouden en zien wie nog niet gestart is?',
+  'choices.flexiJobs.on': 'Ja, per flexi-job',
+  'choices.flexiJobs.what':
+    'De dag van de raamovereenkomst, de nagekeken kwartalen en of iemand gepensioneerd is. Versleuteld bewaard. Alleen beheerders zien het.',
+  'choices.flexiJobs.law':
+    'Een raamovereenkomst komt vóór het eerste werk, en elk begin en einde wordt geregistreerd (wet van 16 november 2015, art. 6 en 24). Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.flexiJobs.link': 'Open de flexi-jobbers',
+  'choices.studentContracts.title': 'Studentencontracten',
+  'choices.studentContracts.question':
+    'Wil je de aangegeven uren van studenten vergelijken met de gewerkte en geplande uren?',
+  'choices.studentContracts.on': 'Ja, per student',
+  'choices.studentContracts.what':
+    'De dag van het contract, de aangegeven uren per kwartaal en de dagen van de brief en het risicogesprek. Versleuteld bewaard. Geen geboortedatum, school of attest.',
+  'choices.studentContracts.law':
+    'Het contract is getekend voor de student begint (wet van 3 juli 1978, art. 123). De sector heeft eigen regels voor zaterdagen. Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.studentContracts.link': 'Open de studentencontracten',
+  'choices.workerRequests.title': 'Schriftelijke vragen van werknemers',
+  'choices.workerRequests.question':
+    'Wil je dat Flie toont tegen welke dag een brief van een werknemer een antwoord vraagt?',
+  'choices.workerRequests.on': 'Ja, één lijn per brief',
+  'choices.workerRequests.what':
+    'Wie iets vroeg, welke van drie soorten, de dag en wanneer je antwoordde. Versleuteld bewaard. Geen motief, reden of scan. Alleen beheerders zien het en elke inzage wordt genoteerd.',
+  'choices.workerRequests.law':
+    'Tijdskrediet, voorspelbaarder werk en de redenen van een ontslag hebben elk een eigen antwoorddag (cao’s nr. 103 en 109; wet van 7 oktober 2022).',
+  'choices.workerRequests.link': 'Open de schriftelijke vragen',
 };

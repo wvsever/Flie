@@ -123,6 +123,9 @@ export const PRIVACY_CHOICES = {
   leaveBalance: true,
   trainingRecords: true,
   apprentices: true,
+  flexiJobs: true,
+  studentContracts: true,
+  workerRequests: true,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 
 export type SettingValue = boolean | number | string | null;

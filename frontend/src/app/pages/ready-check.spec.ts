@@ -610,4 +610,37 @@ describe('ReadyCheckSection for a new worker', () => {
     expect(link?.textContent).toContain('Open the chain on Sites');
     http.verify();
   });
+
+  it('reads the notes about flexi-job workers only when the answer says the company keeps them', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    http
+      .expectOne(`/api/v1/ready-check?date=${TOMORROW}`)
+      .flush({ ...readyAnswer({ date: TOMORROW }), flexiJobs: true });
+    http.expectOne(`/api/v1/compliance?date=${TOMORROW}`).flush(compliance([]));
+    await settle(fixture);
+    http.expectOne(`/api/v1/flexi-jobs/day?date=${TOMORROW}`).flush({
+      date: TOMORROW,
+      workers: [
+        {
+          workerId: 'w1',
+          workerName: 'Ana (synthetic)',
+          firstDay: TOMORROW,
+          agreementSignedOn: null,
+          checkedQuarters: [
+            `${TOMORROW.slice(0, 4)}-Q${Math.ceil(Number(TOMORROW.slice(5, 7)) / 3)}`,
+          ],
+          pensioner: 'yes',
+          basicSafety: true,
+          shifts: [],
+          starts: [],
+        },
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelector('[data-flexi-day]')?.textContent).toContain(
+      'No framework agreement recorded',
+    );
+    http.verify();
+  });
 });
