@@ -1,0 +1,498 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-49c8a790dddd979522c0d43a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr1371b"
+  },
+  "baseCommit": "7eb661a36e0b0da101b8366a34ef09508a4ddc3e",
+  "startedAt": "2026-12-24T01:34:12Z",
+  "completedAt": "2026-12-24T01:39:35Z",
+  "policyVersion": "2.1.0",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb"
+    },
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    },
+    {
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4"
+    },
+    {
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "sourceSha256": "b83ae143da2d0987adeee2d0c5f6e75a2ee9fe176be07cf384863f0e9c0a7cfe"
+    },
+    {
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+    },
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-code-harmonisation-act-ii-2026-03-30",
+      "sourceSha256": "909496c93337aae110aba5424aaeb94ac41edfb21f47fff825954dae7ca00873"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "sourceSha256": "de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "sourceSha256": "f2137715442320acaa071410bcb8f01643bcc4b9e0f86d43b0c8f44ecdf8c8a5"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    }
+  ],
+  "assigned": [
+    "lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37",
+    "lk-19c45514-4f95-44f9-9623-12566348beed",
+    "lk-26f40e4d-1acb-4558-9a79-1f05f7e8d13a",
+    "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+    "lk-2e6be696-826e-4a39-b1de-7fe8ab1d27b5",
+    "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+    "lk-5113d183-3bf4-4a92-9c2b-4339fda0173b",
+    "lk-6142f52c-9acf-487e-9a35-3f3a34b086ee",
+    "lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37",
+      "inputSha256": "c7e26b00e866603c2e0f4550a0cdcd06d6b1ff398f2a192e5ff359dbe2aa39f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 85, § 4, also obliges the officer to deliver the engrossment (grosse) of the deed to the restoration authority at its request. The record mentions the separate deed and the copy but not this duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add the delivery of the engrossment at the authority's request.",
+          "resolutionNote": "The recorded duties are correct; the missing one arises only on request."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4afd6041582b60248bdea64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c7e26b00e866603c2e0f4550a0cdcd06d6b1ff398f2a192e5ff359dbe2aa39f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the officer drawing up an authentic deed that transfers a real right in property under final public restoration measures, while no cancellation certificate is registered."
+      }
+    },
+    {
+      "propositionId": "lk-19c45514-4f95-44f9-9623-12566348beed",
+      "inputSha256": "59ab69ee94bd3ee3bd752b95465e993f1db9e7d41e2d3aa480827e76c4101c97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cdbf79913782c39f7e1094a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "59ab69ee94bd3ee3bd752b95465e993f1db9e7d41e2d3aa480827e76c4101c97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a restoration authority of the same administrative level as the authority that imposed the administrative restoration measure."
+      }
+    },
+    {
+      "propositionId": "lk-26f40e4d-1acb-4558-9a79-1f05f7e8d13a",
+      "inputSha256": "04ea226390fb03cb0d2cf4d0ab450aa8b8b1c4b5640fa94df96760c65108dedd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e88ae434c4427dac8975636b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7718f8c9c18de88e0b38507e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed616d21d3cf9c0e780426d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e009e042cd21ea934f66fddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fec251b6d4ba6ab18f130cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc34090c97f54c48e6d52ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea0d2f18e3456d586e6a3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-236dd8ad99820ff0e4142145",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2234b6e075b7b51a1fe55cc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e777d6e08874120257c81d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-137607982e6acc6e6ac2bd77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "04ea226390fb03cb0d2cf4d0ab450aa8b8b1c4b5640fa94df96760c65108dedd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to persons receiving a social benefit who intentionally fail to declare lost entitlement, unless the institution already excluded them."
+      }
+    },
+    {
+      "propositionId": "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+      "inputSha256": "bff70a22e43fc496e65775ab2f0f2f58c495cfd2c5ffb85ab2488986d282b1d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The replacement from 8 September 2026 is cited to a passage that does not show that date. The next archived passage of the same source, with the future version of art. 28 and its amendment note, does show it.",
+          "rootCause": "EXTRACTION",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Cite the passage with the future version of art. 28 for the date 8 September 2026.",
+          "resolutionNote": "The date is correct and is supported by the archived source; only the citation is incomplete."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6c5e12176069f9491049034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bff70a22e43fc496e65775ab2f0f2f58c495cfd2c5ffb85ab2488986d282b1d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to fining authorities that impose an alternative administrative fine for an offence under the version of art. 28 in force before 8 September 2026."
+      }
+    },
+    {
+      "propositionId": "lk-2e6be696-826e-4a39-b1de-7fe8ab1d27b5",
+      "inputSha256": "1af0408fd46ad6ae223527772f290426afeaea95692a4da1c2e6e8d9ffd0ad6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e2"],
+          "explanation": "The sentence on written notice of changes is passive in the Dutch and French texts ('wordt schriftelijk ingelicht', 'est informé par écrit'). That the declarant must give this notice is a reading, not the literal text.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Say that the text does not name who gives the written notice, and mark the declarant as a reading.",
+          "resolutionNote": "The other duties name the declarant expressly, and the context makes the reading plausible."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1af0408fd46ad6ae223527772f290426afeaea95692a4da1c2e6e8d9ffd0ad6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the declarant of EPB units in the Brussels-Capital Region for projects subject to the EPB requirements."
+      }
+    },
+    {
+      "propositionId": "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+      "inputSha256": "c9e0b6c33c65d9e70ae11f145834d80c35dcb49a7e0aee2f8c095d7704445553",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-893d9d1ad9451b3191a4c9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c9e0b6c33c65d9e70ae11f145834d80c35dcb49a7e0aee2f8c095d7704445553",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to surveyor-experts, safety and health coordinators and other construction service providers within the insurance Act, not to architects."
+      }
+    },
+    {
+      "propositionId": "lk-5113d183-3bf4-4a92-9c2b-4339fda0173b",
+      "inputSha256": "e9cb928c0d62bc11d608b9088bd54460dc2a9e0236218fdf9cba811177f134c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29bb94a4656a6e71b33425b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-003b5b8aba936478aae85743",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1f72e7d5fb1b595a39cfb23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5ddd191bd54c475d2df97c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e9cb928c0d62bc11d608b9088bd54460dc2a9e0236218fdf9cba811177f134c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to road-works sites in the Brussels-Capital Region that must be fenced under the ordinance of 3 May 2018."
+      }
+    },
+    {
+      "propositionId": "lk-6142f52c-9acf-487e-9a35-3f3a34b086ee",
+      "inputSha256": "ee6e48ead3936b10292f96f28f969cbe894a95631dd97125eb358a198d849be8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-125400aaff108ac588310d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec001bd0351034ff2d3ed40",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ee6e48ead3936b10292f96f28f969cbe894a95631dd97125eb358a198d849be8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to all persons who obtain information by exercising powers under the Flemish enforcement decree; the penalty changes on 8 September 2026."
+      }
+    },
+    {
+      "propositionId": "lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0",
+      "inputSha256": "51b9d70828786d11a2ba25b8d0ed49cd2fd41a9a5533d8a983980ef66f5fe813",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a16c32852eed0d0c7bb4d2af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "51b9d70828786d11a2ba25b8d0ed49cd2fd41a9a5533d8a983980ef66f5fe813",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a court hears a claim to restore private damage that is incompatible with the required public restoration."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run by the remote factory executor at 7eb661a36e0b0da101b8366a34ef09508a4ddc3e"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "run by the remote factory executor at 7eb661a36e0b0da101b8366a34ef09508a4ddc3e"
+    }
+  ]
+}

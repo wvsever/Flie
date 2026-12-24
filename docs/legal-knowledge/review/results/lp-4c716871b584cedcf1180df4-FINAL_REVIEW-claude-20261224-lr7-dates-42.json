@@ -1,0 +1,1200 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4c716871b584cedcf1180df4",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-42"
+  },
+  "baseCommit": "2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50",
+  "startedAt": "2026-12-24T04:51:15Z",
+  "completedAt": "2026-12-24T04:55:11Z",
+  "assigned": [
+    "lk-04bd344e-be10-4605-959a-2175a960d902",
+    "lk-053adeb0-2f6c-441a-a732-d8dfcce23302",
+    "lk-1528fd17-3941-423f-b933-d30571e26240",
+    "lk-27fc025c-3f20-47b0-b262-afa682b9886c",
+    "lk-3ba8d371-a402-4492-b8d7-b801d9a5caa0",
+    "lk-3ddd556f-e290-4e35-9230-d2db457416bf",
+    "lk-53e67891-38d6-4052-b27f-dd69fdcbb7c4",
+    "lk-6e4291a3-e154-4dd6-a2f9-e75051e51b28",
+    "lk-722e50a9-c0b0-4d45-b04b-060dada2be8c",
+    "lk-862b28b7-5d9c-46ce-9675-3dc39e02c21b",
+    "lk-8a537846-2de2-405e-b8fb-34dde67a5687",
+    "lk-8af6b03f-9360-4bf8-bf3e-7304d21d1836",
+    "lk-9cfb02f4-ad6a-4fe3-9c33-6e2de2a99392",
+    "lk-b6993379-cb7b-4eeb-90ee-746859da6e0d",
+    "lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba",
+    "lk-e3e7bea6-80c6-41ed-a268-6188c62f2e78",
+    "lk-e4532d12-7060-4a20-a503-872ebfec1abd",
+    "lk-e46a0d7a-5f8b-44e6-bffc-92415257a0a9",
+    "lk-efa9ee88-ac89-4771-b17d-4f1bdea04081"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04bd344e-be10-4605-959a-2175a960d902",
+      "inputSha256": "4cb915a2fc9777ab4f3f7a7642437d3ede8fdfe7e3d9ada9ca3b566d14e2ad53",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 6 October 2024 (not archived; date read from the Justel footnote)"
+      ],
+      "notes": "The record states art. VII.1-18 as replaced by the royal decree of 6 October 2024; Justel gives 31 October 2024, ten days after publication on 21 October 2024. No other quoted part starts later. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "4cb915a2fc9777ab4f3f7a7642437d3ede8fdfe7e3d9ada9ca3b566d14e2ad53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-27fc025c-3f20-47b0-b262-afa682b9886c": "c922883a778cbeef0c0b92215a390f3b140eabf41e938468b0350d70a5680c8f"
+      }
+    },
+    {
+      "propositionId": "lk-053adeb0-2f6c-441a-a732-d8dfcce23302",
+      "inputSha256": "8a0a994c45d57026c323acdeb3f1faa0b8e686acda362b5c5cfcf1842ac69124",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e7 quotes the footnote of the section heading (royal decree of 19 December 2025, art. 39), not the footnote of art. VI.4-13 itself, which is art. 51 of that decree. Both give 22 December 2025, so the date is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Let e7 quote '<KB 2025-12-19/29, art. 51, 033; Inwerkingtreding : 22-12-2025>'.",
+          "evidenceIds": ["e7"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83e3c7eb5cc3c4b521dabe11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335635e5d58af47e72689924",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed in art. 64 of the archived royal decree of 19 December 2025; arts. 57 to 63 hold no deferral or end date for the provisions stated here. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "8a0a994c45d57026c323acdeb3f1faa0b8e686acda362b5c5cfcf1842ac69124",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies recognised or listed for asbestos removal, and matters when one is engaged as subcontractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1528fd17-3941-423f-b933-d30571e26240",
+      "inputSha256": "112716c8565637b732a04c77c37ca06c659de1fb24bea4d85cf73895c6213578",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-575b3a7fbd7b03203d831793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83f0271b5b732de0792dfc63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed in art. 64 of the archived royal decree of 19 December 2025; arts. 57 to 63 hold no deferral or end date for the provisions stated here. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "112716c8565637b732a04c77c37ca06c659de1fb24bea4d85cf73895c6213578",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies that remove or demolish asbestos.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29": "7f75a06df60ea22e7fcd8c374a385024a0dd02b44fa88e71d71a2b51f700cb44"
+      }
+    },
+    {
+      "propositionId": "lk-27fc025c-3f20-47b0-b262-afa682b9886c",
+      "inputSha256": "c922883a778cbeef0c0b92215a390f3b140eabf41e938468b0350d70a5680c8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a99bb415220e37cd4ae44c34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0f71926c8244c0b6a4797e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-939f778ab5a640532927e9c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed: the archived royal decree of 12 May 2024 changes the quoted wording and has no own entry clause; Justel gives 20 June 2024, ten days after publication on 10 June 2024. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "c922883a778cbeef0c0b92215a390f3b140eabf41e938468b0350d70a5680c8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3ba8d371-a402-4492-b8d7-b801d9a5caa0",
+      "inputSha256": "c130d06b194d36ebdf7564795383d71d9346061ab008c4fe3e911681ac0e3a54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-335635e5d58af47e72689924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57086ee801c6694d84929f27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa6bf639d29fe79f662dfb4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed in art. 64 of the archived royal decree of 19 December 2025; arts. 57 to 63 hold no deferral or end date for the provisions stated here. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "c130d06b194d36ebdf7564795383d71d9346061ab008c4fe3e911681ac0e3a54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies recognised or listed for asbestos removal, and matters when one is engaged as subcontractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3ddd556f-e290-4e35-9230-d2db457416bf",
+      "inputSha256": "9891b6abde4ad8969e6e220ed8a9b5c9e9f5dca6bb564850620e275dccd53825",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95c447f67e2c230f6329a2d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 6 October 2024 (not archived; date read from the Justel footnote)"
+      ],
+      "notes": "The record states art. VII.1-18 as replaced by the royal decree of 6 October 2024; Justel gives 31 October 2024, ten days after publication on 21 October 2024. No other quoted part starts later. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "9891b6abde4ad8969e6e220ed8a9b5c9e9f5dca6bb564850620e275dccd53825",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-53e67891-38d6-4052-b27f-dd69fdcbb7c4",
+      "inputSha256": "0f49ed14f59dcf18640e9d61c2751486f4244e128fa99e31a18ce3784453ab07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9ecad8b5e5cfac59d2ac88e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f8433e7545c1b70020c1128",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcee25a180b50f854934d73e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf5ef35f1200c6b1839999de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078125df03800fbb177ac49e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed: the archived royal decree of 12 May 2024 changes the quoted wording and has no own entry clause; Justel gives 20 June 2024, ten days after publication on 10 June 2024. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "0f49ed14f59dcf18640e9d61c2751486f4244e128fa99e31a18ce3784453ab07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6e4291a3-e154-4dd6-a2f9-e75051e51b28",
+      "inputSha256": "a3b305adb18e4538880b616ddb3ddf458fe18be74bc1441f24226d0dd57a03f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9970137737a6eb60099c5dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b740a80c2f1726a78a3e9612",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 6 October 2024 (not archived; date read from the Justel footnote)"
+      ],
+      "notes": "The record states art. VII.1-18 as replaced by the royal decree of 6 October 2024; Justel gives 31 October 2024, ten days after publication on 21 October 2024. No other quoted part starts later. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "a3b305adb18e4538880b616ddb3ddf458fe18be74bc1441f24226d0dd57a03f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-722e50a9-c0b0-4d45-b04b-060dada2be8c",
+      "inputSha256": "58dc9e4dc2f267882f21e74dedec757db831d9bb8e877f356927c275ebc06fd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44aa4b666e8c68d2908a265e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e3c7eb5cc3c4b521dabe11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f0a5af4af88f5c5d4aff43c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a7f39c401646ab7c828c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed in art. 64 of the archived royal decree of 19 December 2025; arts. 57 to 63 hold no deferral or end date for the provisions stated here. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "58dc9e4dc2f267882f21e74dedec757db831d9bb8e877f356927c275ebc06fd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies recognised or listed for asbestos removal, and matters when one is engaged as subcontractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-862b28b7-5d9c-46ce-9675-3dc39e02c21b",
+      "inputSha256": "5051505c1c922625bfe6003afabb93681c032f4f4d13129ffd45d379f18e0f1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-078125df03800fbb177ac49e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed: the archived royal decree of 12 May 2024 changes the quoted wording and has no own entry clause; Justel gives 20 June 2024, ten days after publication on 10 June 2024. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "5051505c1c922625bfe6003afabb93681c032f4f4d13129ffd45d379f18e0f1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8a537846-2de2-405e-b8fb-34dde67a5687",
+      "inputSha256": "4d745d2c67e04573e875ac66cdd01935744f044b8ab26b9dbf73e2b94afe3a19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0d74ee024bd93693ab839587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ee08eab81f9000f1a2ff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7097a4eb5d0462992e59c320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a797caacb954b10be0c53f18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd4ce2573ded20f005b4392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa411e02577d8004a8b3bdf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The stated parts carry no amendment marker and match a copy of the Code dated 8 March 2018; the Code started on 12 June 2017. OPEN_ENDED is fair: no end date for the stated parts in the archived text. Not blind: a limitation in the record mentions an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "4d745d2c67e04573e875ac66cdd01935744f044b8ab26b9dbf73e2b94afe3a19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8af6b03f-9360-4bf8-bf3e-7304d21d1836",
+      "inputSha256": "246999d49f166d11b00da4f7d0453eec14652855dccf808650712d89affd06e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95c447f67e2c230f6329a2d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 6 October 2024 (not archived; date read from the Justel footnote)"
+      ],
+      "notes": "The record states art. VII.1-18 as replaced by the royal decree of 6 October 2024; Justel gives 31 October 2024, ten days after publication on 21 October 2024. No other quoted part starts later. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "246999d49f166d11b00da4f7d0453eec14652855dccf808650712d89affd06e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9cfb02f4-ad6a-4fe3-9c33-6e2de2a99392",
+      "inputSha256": "842d551929430c370704bff0ed5cd39c78136f35afc0d6dc544676738fa71c36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e18 quotes the footnote of a title 4 heading in the same passage (royal decree of 19 December 2025, art. 39), not the footnote of art. VI.3-73, which is art. 33 of that decree. Both give 22 December 2025, so the date is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Let e18 quote '<Ingevoegd bij KB 2025-12-19/29, art. 33, 033; Inwerkingtreding : 22-12-2025>'.",
+          "evidenceIds": ["e18"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fff5aa897918b53ab0eca300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-664fcdd9241fe12fd83e120d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed in art. 64 of the archived royal decree of 19 December 2025; arts. 57 to 63 hold no deferral or end date for the provisions stated here. OPEN_ENDED is fair: no end date for the stated parts in the archived text. Not blind: a limitation in the record mentions an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "842d551929430c370704bff0ed5cd39c78136f35afc0d6dc544676738fa71c36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies that remove or demolish asbestos.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b6993379-cb7b-4eeb-90ee-746859da6e0d",
+      "inputSha256": "c57ef5282645c187f0d322203b413acfcec56b7b084f4db328bffe28c0b391c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-078125df03800fbb177ac49e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 14 May 2019 (not archived; date read from the Justel footnote)"
+      ],
+      "notes": "Latest marker on the stated parts is the royal decree of 14 May 2019; Justel gives 21 June 2019, ten days after publication on 11 June 2019. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "c57ef5282645c187f0d322203b413acfcec56b7b084f4db328bffe28c0b391c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba",
+      "inputSha256": "b5f9b535944842f75ba49d5d2dd4751425aec7998ff711b6d286c011e84aadc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e2318c5150cb3df83bb4440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a7ada5eed0bc0e21a3165a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec0b8f29cb693b5bb88e870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed in art. 64 of the archived royal decree of 19 December 2025; arts. 57 to 63 hold no deferral or end date for the provisions stated here. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "b5f9b535944842f75ba49d5d2dd4751425aec7998ff711b6d286c011e84aadc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies recognised or listed for asbestos removal, and matters when one is engaged as subcontractor.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1": "5171a3407c4f2724fac8329a7a87184563e7bca65d3288eed6fd0e0bc55d016c"
+      }
+    },
+    {
+      "propositionId": "lk-e3e7bea6-80c6-41ed-a268-6188c62f2e78",
+      "inputSha256": "af469d4996f438852e08c2613dfeda248e7fd56d61165eddd8fe57f701daca52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e10 quotes the footnote of the section heading (royal decree of 19 December 2025, art. 39), not the footnote of art. VI.4-13 itself, which is art. 51 of that decree. Both give 22 December 2025, so the date is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Let e10 quote '<KB 2025-12-19/29, art. 51, 033; Inwerkingtreding : 22-12-2025>'.",
+          "evidenceIds": ["e10"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83e3c7eb5cc3c4b521dabe11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335635e5d58af47e72689924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57086ee801c6694d84929f27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfa6bf639d29fe79f662dfb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dafa1b60548aeb55877dde80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed in art. 64 of the archived royal decree of 19 December 2025; arts. 57 to 63 hold no deferral or end date for the provisions stated here. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "af469d4996f438852e08c2613dfeda248e7fd56d61165eddd8fe57f701daca52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies recognised or listed for asbestos removal, and matters when one is engaged as subcontractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e4532d12-7060-4a20-a503-872ebfec1abd",
+      "inputSha256": "5c66e3ce272cdb14ee5d00d3d3fa714c3bf88c6047fe98813bcc6f9556426ab3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44aa4b666e8c68d2908a265e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e3c7eb5cc3c4b521dabe11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date confirmed in art. 64 of the archived royal decree of 19 December 2025; arts. 57 to 63 hold no deferral or end date for the provisions stated here. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "5c66e3ce272cdb14ee5d00d3d3fa714c3bf88c6047fe98813bcc6f9556426ab3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies recognised or listed for asbestos removal, and matters when one is engaged as subcontractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e46a0d7a-5f8b-44e6-bffc-92415257a0a9",
+      "inputSha256": "7dec59d5d933c1a35783756905644ef6f30f85b524aa51c00be48e637d280f80",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf5ef35f1200c6b1839999de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078125df03800fbb177ac49e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671dc2d07d03b1cb94306e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f1023f2357478b0968bc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ecad8b5e5cfac59d2ac88e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 14 May 2019 (not archived; date read from the Justel footnote)"
+      ],
+      "notes": "Latest marker on the stated parts is the royal decree of 14 May 2019; Justel gives 21 June 2019, ten days after publication on 11 June 2019. The next article (VII.1-62) got a new first paragraph on 20 June 2024, but the 2018 text already had the same physician, proof form, reason and recall date, so 21 June 2019 is not too early. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "7dec59d5d933c1a35783756905644ef6f30f85b524aa51c00be48e637d280f80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-efa9ee88-ac89-4771-b17d-4f1bdea04081",
+      "inputSha256": "bfb9dea561a26df27c980a7ef69a0d836c84de5e9d50a1f4be0fb2f246f1016a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95c447f67e2c230f6329a2d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9970137737a6eb60099c5dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b740a80c2f1726a78a3e9612",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 6 October 2024 (not archived; date read from the Justel footnote)"
+      ],
+      "notes": "The record states art. VII.1-18 as replaced by the royal decree of 6 October 2024; Justel gives 31 October 2024, ten days after publication on 21 October 2024. No other quoted part starts later. OPEN_ENDED is fair: no end date for the stated parts in the archived text.",
+      "attestation": {
+        "propositionSha256": "bfb9dea561a26df27c980a7ef69a0d836c84de5e9d50a1f4be0fb2f246f1016a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 covers any employer whose workers may be exposed to biological agents; for construction only where the risk analysis shows this, for example sewer or waste-water work.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.7,
+      "detail": "run by the remote factory executor at 2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.5,
+      "detail": "run by the remote factory executor at 2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2"
+    },
+    {
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+      "sourceId": "wellbeing-codex-simplification-royal-decree-2024-05-12",
+      "sourceSha256": "bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28"
+    }
+  ]
+}
