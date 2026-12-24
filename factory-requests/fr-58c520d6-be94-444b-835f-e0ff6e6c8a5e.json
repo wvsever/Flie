@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-58c520d6-be94-444b-835f-e0ff6e6c8a5e",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1560,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-79894cda9d4324dc5ecdd864",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+      "startedAt": "2026-12-24T07:00:23Z",
+      "completedAt": "2026-12-24T07:04:25Z",
+      "assigned": [
+        "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+        "lk-644eca9e-32fe-49be-be9d-c3509adfcbab"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+          "inputSha256": "67fa528eb77f0648085f01bf81d8a7a460766629b30513d0a9a3c86a10d8ef72",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation says no Brussels replacement is saved, but the archive holds the Brussels government decree of 29 August 2024 on the Brussels Public Road Code (brussels-public-road-code-2024; Justel, in force 1 June 2027 after the 2026 postponement), whose art. 25 repeals the royal decree of 1 December 1975 for the Brussels-Capital Region from that date, and the federal royal decree of 3 June 2024 (public-road-code-royal-decree-2024) explains that old art. 78 on signalling works is not kept because it is a regional competence. Neither instrument names the ministerial decree of 7 May 1999, so its survival after 1 June 2027 stays unknown in Brussels as in Flanders; the decree remains in force in Flanders and Brussels today on the saved texts (Justel shows only the Walloon repeal).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e21"
+              ],
+              "proposedCorrection": "Replace \"no Brussels replacement is saved\" with: the Brussels Public Road Code (decree of 29 August 2024, in force 1 June 2027) repeals the 1975 Road Code in Brussels from that date; whether the ministerial decree of 7 May 1999 survives there afterwards is unknown.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d845e94398cbbba81845289c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b6687b4bc62b571cdcda0e5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3af17c467258e4f7d8ebfc0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26b5d3a4b167b4d65171631b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-23aa6f252b711503fac6d435",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-358d5d5aeee477c8ed7d255b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3c2e457e9d1161d6c5ca4977",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-33665e62bddd6c5a99a1280e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b5181ad4f03523b5b29a6329",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac803139c422fc169e8111ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe92a0dae3019b6b5e8f0765",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e0535d7bea36be3f5554f05",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21b74f3016156e42ccc442db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e439fe66e9b0c0a79eeda02c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-abafdf72cefc4c0239451b28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-453252e6a5562c611f3f53e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a5189d61b69a91c56a96fb0a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0d4966b031a62883b1dc4cb",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-014272819fa285710ce01f69",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-63e386793d173c824a48ba9a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-892c0176aadac9ec6fd7e0b9",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-60f4bf01e0b014bb43515700",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6c26dea559ef1f11c046861",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3b245ed458a04f704990fc2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-395ec86b3b08b527bf0b65e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8920ea556138f9cdc68bea61",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8bb67c271bc860135daf8eca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88f1ea93476c2b7c054a6eb5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annexes 1 to 4 of the ministerial decree (drawings, Gazette 21 May 1999 pp. 17823-17830): not captured by the text extraction; not material to the panel rule.",
+            "Justel consolidation of the ministerial decree is updated only to 11 February 2021; any later Flemish or Brussels amendment or repeal would not be visible in the archived copy."
+          ],
+          "attestation": {
+            "propositionSha256": "67fa528eb77f0648085f01bf81d8a7a460766629b30513d0a9a3c86a10d8ef72",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction contractor executing works on the public road in Flanders or Brussels must place the signalling-contact panel under the 1999 ministerial decree; the decree no longer applies in Wallonia.",
+            "blind": false
+          },
+          "notes": "Verified against the full Justel text (arts. 1.11, 2.1.1.4, 2.2.1.4, 3.1.4, 3.2.4, 4.1.4, 4.2.4, 5.1.4, 5.2, 5.2.1.3 c), 5.2.2, 5.3, 6.1-6.5, 7, 8.5, 9.2, 12, 13) and the French/Dutch Gazette columns. Distances, letter heights, categories, arts. 5.2/5.2.2/5.3/7 no-panel cases and commencement (1 July 1999; arts. 3-7 on 1 October 1999) are correct. Walloon repeal checked in walloon-worksite-signalling-decree-2020 arts. 72-73 (in force 1 March 2021; art. 73 transitional use for pre-2021 authorisations, now historical). No duplicate: lk-5f1676d3 holds categories 2 and 3 (hardly hindering), lk-c14d8b30 the art. 1.5.1 removal, lk-ed05f988 the container panel. Blind false because both members are in knownReviewExposure and the limitations recount earlier review history."
+        },
+        {
+          "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+          "inputSha256": "2f32b09873e5b0abb30a83a8b6242bb53fa11f4edd579b84077810fac4d69528",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6e0b408765cfe8e106438e83",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7c23b2c06f732b2ad85c1bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b2e09cbbd418d8e242be6c2",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "2f32b09873e5b0abb30a83a8b6242bb53fa11f4edd579b84077810fac4d69528",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Flemish construction company that professionally collects or transports waste, brokers or deals in it, or runs a notifiable processing activity falls under the registration duty of art. 13 \u00a7 1.",
+            "blind": false
+          },
+          "notes": "Checked in the archived Codex consolidation of the Materials Decree: art. 13 \u00a7 1 quoted verbatim (version 1185452 from 1 June 2012, no end date, no future version; only art. 40 has a future version), art. 3 definitions 2\u00b0 (waste dealer), 3\u00b0 (waste broker) and 18\u00b0 (collection) in the version from 20 August 2026, art. 11 \u00a7 1 (permit or notification duty for recovery) from 23 February 2017, and arts. 25 and 66 referring to the art. 13 register. The second paragraph is correctly kept as an enabling power. The VLAREMA limitation matches art. 1.2.1, \u00a7 2, 85\u00b0 of flemish-vlarema-2012. No other record states art. 13 \u00a7 1. Blind false because the member is in knownReviewExposure and the limitations recount earlier review history."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 12.7,
+          "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 6.1,
+          "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e"
+        }
+      ],
+      "notes": "Blind LR5 final review of the improved revisions. Both members were listed in knownReviewExposure, so both are attested blind false; the law was verified independently against the archived binding texts."
+    }
+  },
+  "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+  "createdAt": "2026-12-24T07:05:40Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
