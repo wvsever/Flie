@@ -145,6 +145,11 @@ export interface DeletedPrivacyLog {
   readonly auditEvents: number;
 }
 
+/** Installed devices past the company's years (BC56, ADR 0122); their audit goes with the order. */
+export interface DeletedInstalledDevices {
+  readonly devices: number;
+}
+
 /** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
 export interface DeletedLendingNotes {
   readonly notes: number;
@@ -173,12 +178,18 @@ export interface RecordsSweepRecord {
   readonly accidentLog: DeletedAccidents;
   /** Closed privacy requests and incidents past the years on Company choices; always looked at. */
   readonly privacyLog: DeletedPrivacyLog;
-  readonly years: RecordYears & {
-    readonly withholdingCheckYears: number;
-    readonly counterpartyPaymentYears: number;
-    readonly accidentYears: number;
-    readonly privacyLogYears: number;
-  };
+  /** Installed devices past the years chosen on Company choices; always looked at. */
+  readonly installedDevices: DeletedInstalledDevices;
+  readonly years: RecordYears & ChoiceYears;
+}
+
+/** The numbers of years on Company choices that the nightly run applies. */
+export interface ChoiceYears {
+  readonly withholdingCheckYears: number;
+  readonly counterpartyPaymentYears: number;
+  readonly accidentYears: number;
+  readonly privacyLogYears: number;
+  readonly installedDeviceYears: number;
 }
 
 /** One worker's oldest records before the first kept week, read together. */
@@ -312,6 +323,8 @@ export interface RetentionStore {
   deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips>;
   /** Deletes received and rejected submissions last changed before `beforeIso`, with their audit events. */
   deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions>;
+  /** Every number of years on the company's choices, in one read: the nightly run has 50 at most. */
+  choiceYears(): Promise<ChoiceYears>;
   /** How many years the company keeps withholding checks (Company choices, ADR 0045); 7 by default. */
   withholdingCheckYears(): Promise<number>;
   /**
@@ -322,14 +335,12 @@ export interface RetentionStore {
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
   /** How many years the company keeps payments to counterparties (Company choices); 7 by default. */
   counterpartyPaymentYears(): Promise<number>;
-  /** How many years the company keeps its accident log (Company choices); 10 by default. */
-  accidentYears(): Promise<number>;
   /** Deletes accidents before `beforeDay`, oldest first, also while the log is switched off. */
   deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents>;
-  /** How many years a closed line of the privacy log is kept (Company choices); 5 by default. */
-  privacyLogYears(): Promise<number>;
   /** Deletes lines closed before `beforeDay`, oldest first, also while the log is switched off. */
   deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog>;
+  /** Deletes devices installed, or without a day recorded, before `beforeDay`, oldest first. */
+  deleteOldInstalledDevices(beforeDay: LocalDate, limit: number): Promise<DeletedInstalledDevices>;
   /**
    * Deletes payments whose every revision was paid before `beforeDay`, oldest first, at most
    * `limit` payments, with all their revisions and audit events (ADR 0053 amendment).

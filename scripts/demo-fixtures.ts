@@ -441,6 +441,13 @@ export interface DemoText {
     readonly extraWall: string;
     /** The company's invented ten-year liability insurer (BC24, ADR 0087). */
     readonly insurer: string;
+    /** A quotation that answers a safety and health plan (BC59, ADR 0120). */
+    readonly planTitle: string;
+    readonly planParts: string;
+    readonly planApproach: string;
+    readonly scaffold: string;
+    readonly edgeProtection: string;
+    readonly roofing: string;
   };
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
@@ -720,6 +727,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       skip: 'Container puin, forfait (demo)',
       extraWall: 'Extra wand betegelen (demo)',
       insurer: 'Verzekeraar Voorbeeld (demo)',
+      planTitle: 'Dakwerken, val van 9 m (demo)',
+      planParts: 'Aanpak en afzonderlijke prijs voor de randbeveiliging',
+      planApproach:
+        'Volgorde van de werken:\nEerst de steiger en de randbeveiliging, dan pas het dak.\n\nToegang tot de werf:\nLeveringen alleen via de noordpoort.',
+      scaffold: 'Gevelsteiger plaatsen en weghalen (demo)',
+      edgeProtection: 'Randbeveiliging dak, per week (demo)',
+      roofing: 'Dakdichting plaatsen (demo)',
     },
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
@@ -993,6 +1007,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       skip: 'Conteneur gravats, forfait (démo)',
       extraWall: 'Carreler un mur supplémentaire (démo)',
       insurer: 'Assureur Exemple (démo)',
+      planTitle: 'Travaux de toiture, chute de 9 m (démo)',
+      planParts: 'Approche et prix séparé pour les garde-corps',
+      planApproach:
+        'Ordre des travaux :\nD’abord l’échafaudage et les garde-corps, ensuite la toiture.\n\nAccès au chantier :\nLivraisons uniquement par la porte nord.',
+      scaffold: 'Montage et démontage de l’échafaudage (démo)',
+      edgeProtection: 'Garde-corps de toiture, par semaine (démo)',
+      roofing: 'Pose de l’étanchéité (démo)',
     },
     receipts: {
       parking: 'Parking près du chantier (démo)',
@@ -1162,6 +1183,40 @@ export const ASBESTOS: Record<
     note: 'Plaque grise derrière la chaudière, cassée à un coin. Travail arrêté dans la cuisine.',
     toldWhom: 'Logement Exemple (démo), gérant',
     reference: 'DEMO-LAB-0001',
+  },
+};
+
+/** BC61, ADR 0121: welding tomorrow at the Namur offices, which stay in use. Invented. */
+export const FIRE_WORK: Record<
+  DemoLanguage,
+  { readonly title: string; readonly risks: string; readonly measures: string }
+> = {
+  nl: {
+    title: 'Leuning lassen in de trapzaal',
+    risks: 'Vonken en rook in de trapzaal, warme delen tot een uur na het werk.',
+    measures: 'Lasdekens op de treden, twee brandblussers, iemand houdt toezicht.',
+  },
+  fr: {
+    title: 'Souder la rampe dans la cage d’escalier',
+    risks: 'Étincelles et fumée dans la cage d’escalier, pièces chaudes jusqu’à une heure après.',
+    measures: 'Couvertures anti-feu sur les marches, deux extincteurs, une personne surveille.',
+  },
+};
+
+/** Devices placed last month for the installer's lists (BC56, ADR 0122). */
+export const INSTALLED_WORK: Record<
+  DemoLanguage,
+  { readonly solar: string; readonly boiler: string; readonly customer: string }
+> = {
+  nl: {
+    solar: 'Zonnepanelen en batterij plaatsen',
+    boiler: 'Stookolieketel vervangen',
+    customer: 'Voorbeeldklant',
+  },
+  fr: {
+    solar: 'Placer des panneaux solaires et une batterie',
+    boiler: 'Remplacer la chaudière au mazout',
+    customer: 'Client exemple',
   },
 };
 

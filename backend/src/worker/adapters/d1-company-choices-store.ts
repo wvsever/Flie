@@ -121,10 +121,12 @@ const ROW_FLAGS = [
   'teamWork',
   'workerProductSheets',
   'wasteRegister',
+  'installerNotices',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
   'privacyLogYears',
   'partTimeNoticeDays',
+  'installerNoticeYears',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 /** Texts and answers from a list; the server checks each before it is stored. */
 const ROW_TEXTS = [
@@ -147,6 +149,7 @@ const ROW_CARDS = [
   'partTime',
   'teamWork',
   'wasteRegister',
+  'installerNotices',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>

@@ -68,6 +68,8 @@ export const PRIVACY_CHOICES = {
   limosaSeen: true,
   weatherAbsences: true,
   asbestosCheck: false,
+  installerNotices: false,
+  installerNoticeYears: false,
   workerProductSheets: false,
   wasteRegister: false,
   sickPaySize: false,

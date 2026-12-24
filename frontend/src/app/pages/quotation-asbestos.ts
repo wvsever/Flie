@@ -39,13 +39,14 @@ export class QuotationAsbestos {
 
   private async load(projectId: string): Promise<void> {
     try {
-      const [choices, { worksites }] = await Promise.all([
-        this.api.get<{ asbestosCheck?: boolean }>('/company-choices'),
-        this.api.get<{ worksites: Worksite[] }>('/worksites'),
-      ]);
+      const choices = await this.api.get<{ asbestosCheck?: boolean }>('/company-choices');
+      if (choices.asbestosCheck !== true) {
+        this.shown.set(false);
+        return;
+      }
+      const { worksites } = await this.api.get<{ worksites: Worksite[] }>('/worksites');
       this.shown.set(
-        choices.asbestosCheck === true &&
-          worksites.some((site) => site.projectId === projectId && site.region === 'flanders'),
+        worksites.some((site) => site.projectId === projectId && site.region === 'flanders'),
       );
     } catch {
       // Without an answer the quotation shows nothing extra.

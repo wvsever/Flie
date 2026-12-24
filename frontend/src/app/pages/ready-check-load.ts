@@ -45,6 +45,7 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
       groundPlansNote: answer.groundPlansNote ?? true,
       products: answer.products ?? [],
       pipelineWorks: answer.pipelineWorks ?? [],
+      fireWorks: answer.fireWorks ?? [],
       coordination: answer.coordination ?? [],
       chainChecks: answer.chainChecks ?? [],
       asbestos: answer.asbestos ?? [],

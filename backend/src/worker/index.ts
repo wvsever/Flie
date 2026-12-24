@@ -76,8 +76,11 @@ import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
 import * as weekendWork from '../application/weekend-work';
 import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
 import * as asbestosCheck from '../application/asbestos-check';
+import * as firePermissions from '../application/fire-permissions';
 import * as groundWorks from '../application/ground-works';
 import { D1AsbestosCheckStore } from './adapters/d1-asbestos-check-store';
+import { D1InstalledDeviceStore } from './adapters/d1-installed-device-store';
+import { D1FirePermissionStore } from './adapters/d1-fire-permission-store';
 import { D1GroundWorksStore } from './adapters/d1-ground-works-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
@@ -225,6 +228,7 @@ import { D1HazardousProductStore } from './adapters/d1-hazardous-product-store';
 import * as wasteRemovals from '../application/waste-removals';
 import { D1WasteRemovalStore } from './adapters/d1-waste-removal-store';
 import * as accidentLog from '../application/accident-log';
+import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
@@ -372,6 +376,7 @@ interface Context {
     SnagDeps &
     groundWorks.GroundWorksDeps &
     asbestosCheck.AsbestosCheckDeps &
+    firePermissions.FirePermissionDeps &
     weatherStops.WeatherStopDeps &
     weekendWork.WeekendNoticeDeps &
     PhotoDeps &
@@ -1217,6 +1222,14 @@ const SITE_HANDLERS = {
     );
     return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
   },
+  // Fire permission in a customer's business (BC61, ADR 0121): a record, nothing waits for it.
+  'workOrder.firePermission.get': siteRead(
+    (c) => firePermissions.readFirePermissionPage(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.firePermission.put': siteMutation((c, b) =>
+    firePermissions.saveFirePermission(c.sites, c.actor, id(c), b),
+  ),
   // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
   'workOrder.groundWorks.get': siteRead(
     (c) => groundWorks.readGroundWorksPage(c.sites, c.actor, id(c)),
@@ -2052,6 +2065,41 @@ const ACCIDENT_HANDLERS = {
   'accident.remove': siteRead(
     (c) => accidentLog.removeAccident(accidentDeps(c), c.actor, id(c)),
     (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+function deviceDeps(c: Context): installedDevices.InstalledDeviceDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    devices: new D1InstalledDeviceStore(c.env.DB),
+  };
+}
+
+/** Installed devices and the installer's notices, while the company records them (BC56). */
+const INSTALLED_DEVICE_HANDLERS = {
+  'workOrder.devices.list': siteRead(
+    (c) => installedDevices.readOrderDevices(deviceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.devices.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await installedDevices.addDevice(deviceDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'device.update': siteMutation((c, b) =>
+    installedDevices.updateDevice(deviceDeps(c), c.actor, id(c), b),
+  ),
+  'device.remove': siteRead(
+    (c) => installedDevices.removeDevice(deviceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'installerNotices.list': siteRead(
+    (c) => installedDevices.listNoticeDevices(deviceDeps(c), c.actor),
+    (value) => value,
+  ),
+  'installerNotices.markSent': siteMutation((c, b) =>
+    installedDevices.markDevicesSent(deviceDeps(c), c.actor, b),
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -4175,6 +4223,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...ACCIDENT_HANDLERS,
   ...MAINTENANCE_HANDLERS,
   ...ENERGY_EVIDENCE_HANDLERS,
+  ...INSTALLED_DEVICE_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...SUPPLIER_INVOICE_HANDLERS,
@@ -4294,6 +4343,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     snags: new D1SnagStore(env.DB),
     groundWorks: new D1GroundWorksStore(env.DB),
     asbestos: new D1AsbestosCheckStore(env.DB),
+    firePermissions: new D1FirePermissionStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),

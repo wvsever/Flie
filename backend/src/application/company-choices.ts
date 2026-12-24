@@ -116,6 +116,8 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   partTimeAgreement: view.partTimeAgreement,
   partTimeAppNotice: view.partTimeAppNotice,
   teamWork: view.teamWork,
+  installerNotices: view.installerNotices,
+  installerNoticeYears: view.installerNoticeYears,
 });
 
 export async function getCompanyChoices(

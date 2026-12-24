@@ -32,6 +32,8 @@ import {
   PURCHASES,
   DIARY_NOTES,
   ASBESTOS,
+  FIRE_WORK,
+  INSTALLED_WORK,
   GROUND_WORKS,
   SNAG_LINK_LABEL,
   SNAGS,
@@ -2801,6 +2803,64 @@ async function quotation(): Promise<{
 }
 
 /**
+ * A quotation for the flats' roof that answers the customer's safety and health plan (BC59,
+ * ADR 0120): an invented reference, two of its three lines marked as prevention measures, and how
+ * the company takes the plan into account. Sent for review, so both papers can be printed.
+ */
+async function safetyPlanQuotation(taxCodeId: string): Promise<{
+  readonly prevention: number;
+  readonly state: string;
+}> {
+  const id = randomUUID();
+  const revisionId = randomUUID();
+  await api('admin', 'POST', '/quotations', {
+    id,
+    revisionId,
+    projectId: projectIds.flats,
+    title: text.quotation.planTitle,
+  });
+  const line = (
+    description: string,
+    quantityThousandths: number,
+    unit: string,
+    unitPriceCents: number,
+    unitCostCents: number,
+    prevention: boolean,
+  ): Record<string, unknown> => ({
+    id: randomUUID(),
+    kind: 'other',
+    description,
+    quantityThousandths,
+    unit,
+    unitPriceCents,
+    unitCostCents,
+    taxCodeId,
+    prevention,
+  });
+  await api('admin', 'PUT', `/quotation-revisions/${revisionId}`, {
+    version: 1,
+    safetyPlan: {
+      requested: true,
+      reference: 'VGP-DEMO-3',
+      parts: text.quotation.planParts,
+      approach: text.quotation.planApproach,
+    },
+    lines: [
+      line(text.quotation.scaffold, 1_000, 'lump-sum', 420_000, 335_000, true),
+      line(text.quotation.edgeProtection, 6_000, 'piece', 31_250, 24_000, true),
+      line(text.quotation.roofing, 310_000, 'square-metre', 5_840, 4_100, false),
+    ],
+  });
+  const sent = await api<{ state: string; lines: { prevention: boolean }[] }>(
+    'admin',
+    'PUT',
+    `/quotation-revisions/${revisionId}/state`,
+    { version: 2, state: 'in-review' },
+  );
+  return { prevention: sent.lines.filter((each) => each.prevention).length, state: sent.state };
+}
+
+/**
  * A lending note (BC26, ADR 0047 amendment of 6 December 2026): the office recorded that one of
  * the Leuven crew is lent to the school's main contractor, by an invented company number, with
  * an invented permission reference, for this week and the next. The Plan page reads the question
@@ -2879,6 +2939,8 @@ async function companyChoices(): Promise<{
     maintenanceRegister: true,
     energyEvidence: true,
     workerEnergyPhoto: true,
+    // The installer's monthly and quarterly notices; also on here only (ADR 0122).
+    installerNotices: true,
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
@@ -4643,6 +4705,93 @@ async function groundWorks(): Promise<{ findings: number; told: number }> {
 }
 
 /**
+ * Work in a customer's business (BC61, ADR 0121): welding planned for tomorrow at the Namur
+ * offices, which stay in use. The office sent its risks and the signed paper is not back, so
+ * tomorrow's ready-to-start check asks about it. Nothing waits for the paper.
+ */
+async function firePermission(): Promise<boolean> {
+  const content = FIRE_WORK[language];
+  const id = randomUUID();
+  await api('admin', 'POST', `/worksites/${siteIds.namur}/work-orders`, {
+    id,
+    title: content.title,
+    plannedOn: addDays(today, 1),
+  });
+  await api('admin', 'PUT', `/work-orders/${id}/fire-permission`, {
+    version: 0,
+    inBusiness: true,
+    customerEmploys: 'yes',
+    fireRisk: true,
+    kinds: ['welding'],
+    risks: content.risks,
+    measures: content.measures,
+    risksSentOn: addDays(today, -2),
+  });
+  const { fireWorks } = await api<{ fireWorks: { workOrderId: string; signed: boolean }[] }>(
+    'admin',
+    'GET',
+    `/ready-check?date=${addDays(today, 1)}`,
+  );
+  return fireWorks.some((order) => order.workOrderId === id && !order.signed);
+}
+
+/**
+ * The installer's notices (BC56, ADR 0122): at the Gent flats two solar installations and a battery
+ * from last month, one without its EAN code, and an oil boiler. The Overview says that last month's
+ * list is not marked as sent. Invented connections and customers.
+ */
+async function installedDevices(): Promise<boolean> {
+  const content = INSTALLED_WORK[language];
+  const installedOn = addDays(`${today.slice(0, 7)}-01`, -8);
+  const order = async (title: string): Promise<string> => {
+    const id = randomUUID();
+    await api('admin', 'POST', `/worksites/${siteIds.ghent}/work-orders`, {
+      id,
+      title,
+      plannedOn: today,
+    });
+    return id;
+  };
+  const add = (orderId: string, fields: Record<string, unknown>): Promise<unknown> =>
+    api('admin', 'POST', `/work-orders/${orderId}/installed-devices`, {
+      id: randomUUID(),
+      installedOn,
+      ...fields,
+    });
+  const customer = {
+    customerName: content.customer,
+    customerEmail: 'klant@example.invalid',
+    placement: 'new',
+    route: 'own-list',
+  };
+  const solar = await order(content.solar);
+  await add(solar, {
+    ...customer,
+    device: 'solar',
+    ean: '541448820000000001',
+    inServiceOn: addDays(installedOn, 1),
+    inverterVa: 4600,
+    panelsWp: 5250,
+  });
+  await add(solar, { ...customer, device: 'solar', inverterVa: 3000, panelsWp: 3280 });
+  await add(solar, {
+    ...customer,
+    device: 'battery',
+    ean: '541448820000000001',
+    inServiceOn: addDays(installedOn, 1),
+    inverterVa: 3000,
+    capacityWh: 9600,
+  });
+  await add(await order(content.boiler), { device: 'oil-boiler' });
+  const { devices } = await api<{ devices: { ean: string | null; sentOn: string | null }[] }>(
+    'admin',
+    'GET',
+    '/installer-notices',
+  );
+  return devices.length === 4 && devices.filter((device) => device.ean === null).length === 2;
+}
+
+/**
  * The office's ground-works notes (BC27, ADR 0069). At the Gent flats (Flanders), an order
  * planned for tomorrow is marked as mechanical ground works with the plans requested and not yet
  * received: tomorrow's ready-to-start check shows "ground works planned, no plans recorded as
@@ -5019,6 +5168,14 @@ const DATE_COLUMNS = new Set([
   'last_day',
   'notice_date',
   'rva_date',
+  // Work in a customer's business (BC61) and installed devices (BC56).
+  'risks_sent_on',
+  'information_received_on',
+  'crew_told_on',
+  'signed_on',
+  'installed_on',
+  'in_service_on',
+  'sent_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -5243,6 +5400,7 @@ async function main(): Promise<void> {
     const lending = await lendingChain();
     const lent = await lendingNote();
     const quoted = await quotation();
+    const planned = await safetyPlanQuotation(quoted.codes.standard);
     const withholding = await withholdingChecks();
     const paid = await counterpartyPayments();
     const received = await supplierInvoices();
@@ -5284,6 +5442,8 @@ async function main(): Promise<void> {
     const grounded = await groundWorks();
     const groundNotes = await groundWorksNotes();
     const asbestos = await asbestosCheck();
+    const fireAsked = await firePermission();
+    const installed = await installedDevices();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
     const stopped = await weatherStop();
@@ -5581,6 +5741,10 @@ async function main(): Promise<void> {
         quoted.checks === 1,
       ],
       [
+        "a quotation for the flats' roof that answers the safety plan, with two measures marked",
+        planned.prevention === 2 && planned.state === 'in-review',
+      ],
+      [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
         withholding.checks === 2 &&
           withholding.counterparties === 2 &&
@@ -5672,6 +5836,11 @@ async function main(): Promise<void> {
       [
         'an unanswered asbestos question for tomorrow, and a find told to the customer (ADR 0096)',
         asbestos.asked && asbestos.told,
+      ],
+      ['welding tomorrow in offices that stay in use, signed permission not back', fireAsked],
+      [
+        "last month's solar panels, battery and oil boiler to tell, one without EAN code",
+        installed,
       ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],

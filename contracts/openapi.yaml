@@ -4585,6 +4585,290 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/installed-devices:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listOrderDevices
+      summary: The devices installed on a work order that a notice may be due for (administrators, BC56, ADR 0122).
+      description: >-
+        They hold the customer's contact facts, so everyone else gets 403. While the company choice installerNotices is
+        off, enabled is false and the list is empty; what was recorded stays stored.
+      responses:
+        '200':
+          description: The order with its site's place, and its devices.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, workOrder, devices]
+                properties:
+                  enabled: { type: boolean }
+                  workOrder:
+                    type: object
+                    required:
+                      [
+                        id,
+                        title,
+                        worksiteId,
+                        worksiteLabel,
+                        plannedOn,
+                        state,
+                        address,
+                        region,
+                        country,
+                      ]
+                    properties:
+                      id: { type: string, format: uuid }
+                      title: { type: string }
+                      worksiteId: { type: string, format: uuid }
+                      worksiteLabel: { type: string }
+                      plannedOn: { type: string, format: date }
+                      state: { type: string }
+                      address: { type: string }
+                      region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+                      country: { type: string }
+                  devices: { type: array, items: { $ref: '#/components/schemas/InstalledDevice' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addInstalledDevice
+      summary: Record one installed device (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 switched-off while the company choice is off, too-many-records at 50 per order. A national
+        register number is refused (422 nationalNumber not-allowed). The audit event names the device's kind only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/InstalledDeviceFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  device: { $ref: '#/components/schemas/InstalledDevice' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /installed-devices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateInstalledDevice
+      summary: Change a device against the version read (administrators).
+      description: >-
+        409 stale-version when somebody changed it since, switched-off while the company choice is off. A fact changed
+        while sentOn stays sets changedAfterSent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/InstalledDeviceFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored device.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  device: { $ref: '#/components/schemas/InstalledDevice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeInstalledDevice
+      summary: Remove a device (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /installer-notices:
+    get:
+      operationId: listInstallerNotices
+      summary: Every device kept, with its site, for the month's and the quarter's list (administrators, BC56).
+      description: >-
+        Which notice is due where and what is missing is worked out in the browser, as advice. Flie sends nothing to a
+        network operator or an energy agency.
+      responses:
+        '200':
+          description: Whether the company records them, the years they are kept, and the devices.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, devices]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 30 }
+                  devices:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/InstalledDevice'
+                        - type: object
+                          required: [title, worksiteId, worksiteLabel, address, region, country]
+                          properties:
+                            title: { type: string }
+                            worksiteId: { type: string, format: uuid }
+                            worksiteLabel: { type: string }
+                            address: { type: string }
+                            region:
+                              { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+                            country: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /installer-notices/sent:
+    post:
+      operationId: markInstallerNoticesSent
+      summary: Record the day the office sent a list through the official channel (administrators).
+      description: >-
+        All devices or none, at the versions the office saw; 409 stale-version when one changed since. A record of what
+        the office did, never a claim that the operator accepted it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [sentOn, devices]
+              properties:
+                sentOn: { type: string, format: date }
+                reference: { type: [string, 'null'], maxLength: 80 }
+                devices:
+                  type: array
+                  minItems: 1
+                  maxItems: 500
+                  items:
+                    type: object
+                    required: [id, version]
+                    properties:
+                      id: { type: string, format: uuid }
+                      version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: How many were marked.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  marked: { type: integer }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/fire-permission:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getFirePermission
+      summary: The fire permission and safety information of a work order in a customer's business (BC61, ADR 0121).
+      description: >-
+        A record only: Flie decides nothing and nothing waits for it. Administrators and the site's supervisor today read
+        it; the assigned worker gets 403 and anyone else 404. record is null until something is saved. otherContractors
+        is true when the project's chain names a contractor other than the installation's
+        own company.
+      responses:
+        '200':
+          description: The page.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workOrder, record, otherContractors]
+                properties:
+                  workOrder:
+                    type: object
+                    required:
+                      [id, title, worksiteId, worksiteLabel, plannedOn, state, address, country]
+                    properties:
+                      id: { type: string, format: uuid }
+                      title: { type: string }
+                      worksiteId: { type: string, format: uuid }
+                      worksiteLabel: { type: string }
+                      plannedOn: { type: string, format: date }
+                      state: { type: string }
+                      address: { type: string }
+                      country: { type: string }
+                  record:
+                    oneOf:
+                      - $ref: '#/components/schemas/FirePermission'
+                      - type: 'null'
+                  otherContractors: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveFirePermission
+      summary: Save a work order's fire permission record. Administrators and the site's supervisor today.
+      description: >-
+        version is the record's version the person saw, 0 when there is none; an older one is 409 stale-version, and the
+        same values sent again return the record unchanged. A field left out is cleared. The four days of something done
+        are local dates no later than today (422 future); validUntil cannot be before validFrom (422 before-start). The
+        audit event says which fields are set, never their values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version, inBusiness, customerEmploys, fireRisk]
+              properties:
+                version: { type: integer, minimum: 0 }
+                inBusiness: { type: boolean }
+                customerEmploys: { type: string, enum: ['yes', 'no', unknown] }
+                fireRisk: { type: boolean }
+                kinds:
+                  type: array
+                  items:
+                    {
+                      type: string,
+                      enum: [welding, cutting, grinding, soldering, open-flame, other],
+                    }
+                risks: { type: [string, 'null'], maxLength: 2000 }
+                measures: { type: [string, 'null'], maxLength: 2000 }
+                risksSentOn: { type: [string, 'null'], format: date }
+                informationReceivedOn: { type: [string, 'null'], format: date }
+                crewToldOn: { type: [string, 'null'], format: date }
+                signedOn: { type: [string, 'null'], format: date }
+                validFrom: { type: [string, 'null'], format: date }
+                validUntil: { type: [string, 'null'], format: date }
+                paperPlace: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FirePermission' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/ground-works:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -9563,7 +9847,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, installerNotices, installerNoticeYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -9619,6 +9903,8 @@ paths:
                 equipmentRegister: { type: boolean }
                 accidentLog: { type: boolean }
                 accidentYears: { type: integer, minimum: 1, maximum: 30 }
+                installerNotices: { type: boolean }
+                installerNoticeYears: { type: integer, minimum: 1, maximum: 30 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -10422,6 +10708,7 @@ paths:
         Replaces every line. The server copies each line's tax code label and rate and recomputes each amount and the
         totals; amounts or tax fields sent by the browser are ignored. A line id that belongs to another version is
         409 mutation-reused, a version no longer a draft 409 not-a-draft, a stale version 409 stale-version.
+        `safetyPlan` and a line's `prevention` may be left out, which keeps what is stored (BC59, ADR 0120).
       requestBody:
         required: true
         content:
@@ -10432,6 +10719,7 @@ paths:
               properties:
                 version: { type: integer }
                 title: { type: string, minLength: 1, maxLength: 120 }
+                safetyPlan: { $ref: '#/components/schemas/QuotationSafetyPlan' }
                 lines:
                   type: array
                   maxItems: 200
@@ -10836,6 +11124,7 @@ paths:
                     products,
                     groundPlansNote,
                     pipelineWorks,
+                    fireWorks,
                     coordination,
                   ]
                 properties:
@@ -11064,6 +11353,35 @@ paths:
                         answered: { type: boolean }
                         startConfirmed: { type: boolean }
                         findingsSigned: { type: boolean }
+                  fireWorks:
+                    type: array
+                    description: >-
+                      The day's orders in a customer's business that stays in use, with work that can cause fire, in the
+                      caller's scope and not accepted (BC61, ADR 0121). The browser asks about the paper, as advice.
+                    items:
+                      type: object
+                      required:
+                        [
+                          workOrderId,
+                          title,
+                          worksiteId,
+                          worksiteLabel,
+                          country,
+                          customerEmploys,
+                          signed,
+                          validFrom,
+                          validUntil,
+                        ]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        country: { type: string }
+                        customerEmploys: { type: string, enum: ['yes', 'no', unknown] }
+                        signed: { type: boolean }
+                        validFrom: { type: [string, 'null'], format: date }
+                        validUntil: { type: [string, 'null'], format: date }
                   coordination:
                     description: >-
                       The planned sites' prior notice and coordination facts, where any were saved (BC23, ADR 0046 amendment
@@ -12682,6 +13000,93 @@ components:
             version: { type: integer, minimum: 1 }
             updatedByName: { type: string }
             updatedAt: { type: string, format: date-time }
+    InstalledDeviceFields:
+      type: object
+      description: A device an installer placed, with the facts a notice may ask (BC56, ADR 0122). A field left out is empty.
+      required: [device]
+      properties:
+        device: { type: string, enum: [solar, battery, heat-pump, charging-point, oil-boiler] }
+        placement: { type: [string, 'null'], enum: [new, extension, null] }
+        ean:
+          type: [string, 'null']
+          maxLength: 18
+          description: Digits as text; a Belgian connection has 18, and the browser says when it has not.
+        installedOn: { type: [string, 'null'], format: date }
+        inServiceOn: { type: [string, 'null'], format: date }
+        inverterVa: { type: [integer, 'null'], minimum: 1 }
+        panelsWp: { type: [integer, 'null'], minimum: 1 }
+        capacityWh: { type: [integer, 'null'], minimum: 1 }
+        powerW: { type: [integer, 'null'], minimum: 1 }
+        make: { type: [string, 'null'], maxLength: 80 }
+        model: { type: [string, 'null'], maxLength: 80 }
+        serial: { type: [string, 'null'], maxLength: 80 }
+        inspectedOn: { type: [string, 'null'], format: date }
+        inspectionReport: { type: [string, 'null'], maxLength: 80 }
+        inspectorVat: { type: [string, 'null'], description: Ten digits when stored. }
+        customerName: { type: [string, 'null'], maxLength: 120 }
+        customerFirstName: { type: [string, 'null'], maxLength: 80 }
+        customerEmail: { type: [string, 'null'], maxLength: 254 }
+        customerPhone: { type: [string, 'null'], maxLength: 30 }
+        customerVat: { type: [string, 'null'], description: Ten digits when stored. }
+        route:
+          { type: [string, 'null'], enum: [own-list, in-customer-name, customer-declares, null] }
+        sentOn: { type: [string, 'null'], format: date }
+        sentReference: { type: [string, 'null'], maxLength: 80 }
+    InstalledDevice:
+      allOf:
+        - $ref: '#/components/schemas/InstalledDeviceFields'
+        - type: object
+          required: [id, workOrderId, changedAfterSent, version, updatedByName, updatedAt]
+          properties:
+            id: { type: string, format: uuid }
+            workOrderId: { type: string, format: uuid }
+            changedAfterSent: { type: boolean }
+            version: { type: integer, minimum: 1 }
+            updatedByName: { type: string }
+            updatedAt: { type: string, format: date-time }
+    FirePermission:
+      type: object
+      description: What the company recorded about work in a customer's business that stays in use (BC61, ADR 0121).
+      required:
+        [
+          workOrderId,
+          inBusiness,
+          customerEmploys,
+          fireRisk,
+          kinds,
+          risks,
+          measures,
+          risksSentOn,
+          informationReceivedOn,
+          crewToldOn,
+          signedOn,
+          validFrom,
+          validUntil,
+          paperPlace,
+          version,
+          updatedByName,
+          updatedAt,
+        ]
+      properties:
+        workOrderId: { type: string, format: uuid }
+        inBusiness: { type: boolean }
+        customerEmploys: { type: string, enum: ['yes', 'no', unknown] }
+        fireRisk: { type: boolean }
+        kinds:
+          type: array
+          items: { type: string, enum: [welding, cutting, grinding, soldering, open-flame, other] }
+        risks: { type: [string, 'null'], maxLength: 2000 }
+        measures: { type: [string, 'null'], maxLength: 2000 }
+        risksSentOn: { type: [string, 'null'], format: date }
+        informationReceivedOn: { type: [string, 'null'], format: date }
+        crewToldOn: { type: [string, 'null'], format: date }
+        signedOn: { type: [string, 'null'], format: date }
+        validFrom: { type: [string, 'null'], format: date }
+        validUntil: { type: [string, 'null'], format: date }
+        paperPlace: { type: [string, 'null'], maxLength: 200 }
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string }
+        updatedAt: { type: string, format: date-time }
     GroundWorks:
       type: object
       description: The office's ground-works record of a work order, typed by hand (BC27, ADR 0066). Not checked against KLIP.
@@ -14107,6 +14512,8 @@ components:
           equipmentRegister,
           accidentLog,
           accidentYears,
+          installerNotices,
+          installerNoticeYears,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -14237,6 +14644,14 @@ components:
         equipmentRegister:
           type: boolean
           description: Whether the company keeps its register of equipment inspections in Flie (BC37); off by default.
+        installerNotices:
+          type: boolean
+          description: Whether the office records installed devices and their notices in Flie (BC56); off by default.
+        installerNoticeYears:
+          type: integer
+          minimum: 1
+          maximum: 30
+          description: Years a device is kept, also while the choice is off.
         accidentLog:
           type: boolean
           description: Whether the company keeps its accident and first-aid log in Flie (BC37); off by default.
@@ -14418,6 +14833,7 @@ components:
               groundPlansNote,
               equipmentRegister,
               accidentLog,
+              installerNotices,
               weatherList,
               limosaSeen,
               chainCheck,
@@ -14457,6 +14873,7 @@ components:
             partTime: { $ref: '#/components/schemas/CompanyChoiceChange' }
             teamWork: { $ref: '#/components/schemas/CompanyChoiceChange' }
             wasteRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            installerNotices: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     FirstAidCard:
       type: object
@@ -17235,13 +17652,38 @@ components:
         decidedAt: { type: [string, 'null'], format: date-time }
         decidedBy: { type: [string, 'null'], format: uuid }
         totals: { $ref: '#/components/schemas/QuotationStoredTotals' }
+    QuotationSafetyPlan:
+      type: object
+      description: >-
+        The customer's safety and health plan as the office typed it (BC59, ADR 0120). With requested false the rest
+        is kept and not shown.
+      properties:
+        requested: { type: boolean }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        parts:
+          {
+            type: [string, 'null'],
+            maxLength: 300,
+            description: Which papers or parts the request asks for.,
+          }
+        approach: { type: [string, 'null'], maxLength: 4000 }
     QuotationSummary:
+      description: >-
+        Its versions carry safetyPlanWritten, whether an approach to the safety plan is written, and never the text.
       allOf:
         - $ref: '#/components/schemas/Quotation'
         - type: object
           required: [revisions, budgetRevisionId]
           properties:
-            revisions: { type: array, items: { $ref: '#/components/schemas/QuotationRevision' } }
+            revisions:
+              type: array
+              items:
+                allOf:
+                  - $ref: '#/components/schemas/QuotationRevision'
+                  - type: object
+                    required: [safetyPlanWritten]
+                    properties:
+                      safetyPlanWritten: { type: boolean }
             budgetRevisionId: { type: [string, 'null'], format: uuid }
     QuotationAnswer:
       type: object
@@ -17279,6 +17721,11 @@ components:
         unitPriceCents: { type: integer, minimum: 0, maximum: 1000000000 }
         unitCostCents: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
         taxCodeId: { type: string, format: uuid }
+        prevention:
+          {
+            type: boolean,
+            description: A prevention measure of the customer's safety and health plan.,
+          }
     QuotationLine:
       description: >-
         One line of one version; B3 links invoice lines to an accepted version's lines by id. netCents is quantity ×
@@ -17286,7 +17733,8 @@ components:
       allOf:
         - $ref: '#/components/schemas/QuotationLineInput'
         - type: object
-          required: [revisionId, position, sourceLineId, taxLabel, taxRateBasisPoints, netCents]
+          required:
+            [revisionId, position, sourceLineId, taxLabel, taxRateBasisPoints, netCents, prevention]
           properties:
             revisionId: { type: string, format: uuid }
             position: { type: integer, minimum: 1, maximum: 200 }
@@ -17318,9 +17766,10 @@ components:
       allOf:
         - $ref: '#/components/schemas/QuotationRevision'
         - type: object
-          required: [lines, computed]
+          required: [lines, safetyPlan, computed]
           properties:
             lines: { type: array, items: { $ref: '#/components/schemas/QuotationLine' } }
+            safetyPlan: { $ref: '#/components/schemas/QuotationSafetyPlan' }
             computed: { $ref: '#/components/schemas/QuotationTotals' }
     QuotationRevisionAnswer:
       type: object

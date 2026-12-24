@@ -175,7 +175,10 @@ describe('QuotationAsbestos', () => {
     fixture.componentRef.setInput('projectId', 'p1');
     await settle(fixture);
     http.expectOne('/api/v1/company-choices').flush({ asbestosCheck });
-    http.expectOne('/api/v1/worksites').flush({ worksites: [{ projectId: 'p1', region }] });
+    if (asbestosCheck) {
+      await settle(fixture);
+      http.expectOne('/api/v1/worksites').flush({ worksites: [{ projectId: 'p1', region }] });
+    }
     await settle(fixture);
     return (fixture.nativeElement as HTMLElement).textContent;
   }

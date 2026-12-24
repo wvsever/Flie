@@ -120,6 +120,9 @@ interface WithholdingLine {
           @if (accidentLog()) {
             · <a routerLink="/accidents">{{ i18n.t('accidents.title') }}</a>
           }
+          @if (installerNotices()) {
+            · <a routerLink="/installer-notices">{{ i18n.t('notices.title') }}</a>
+          }
         </p>
       </header>
 
@@ -389,14 +392,18 @@ export class Dossier implements OnInit {
   protected readonly equipmentRegister = signal(false);
   /** Whether it keeps its log of accidents and first aid here (ADR 0112). */
   protected readonly accidentLog = signal(false);
+  protected readonly installerNotices = signal(false);
 
   ngOnInit(): void {
     void this.reload();
     void this.api
-      .get<{ equipmentRegister?: boolean; accidentLog?: boolean }>('/company-choices')
+      .get<{ equipmentRegister?: boolean; accidentLog?: boolean; installerNotices?: boolean }>(
+        '/company-choices',
+      )
       .then((choices) => {
         this.equipmentRegister.set(choices.equipmentRegister ?? false);
         this.accidentLog.set(choices.accidentLog ?? false);
+        this.installerNotices.set(choices.installerNotices ?? false);
       })
       .catch(() => undefined);
     void this.loadChecks();

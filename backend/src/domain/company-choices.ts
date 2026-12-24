@@ -233,6 +233,13 @@ export interface CompanyChoiceValues {
    * exemption asks (BC51, ADR 0125). Off by default: nothing is recorded or shown.
    */
   readonly teamWork: boolean;
+  /**
+   * Whether the office records installed devices and the notices about them in Flie (BC56,
+   * ADR 0122): customers' contact facts. Off by default; while off the server lists and adds none.
+   */
+  readonly installerNotices: boolean;
+  /** Years a device is kept, also while it is off; the company's own choice. */
+  readonly installerNoticeYears: number;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -307,7 +314,8 @@ export type ChoiceCard =
   | 'sickPay'
   | 'partTime'
   | 'teamWork'
-  | 'wasteRegister';
+  | 'wasteRegister'
+  | 'installerNotices';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -336,6 +344,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'partTime',
   'teamWork',
   'wasteRegister',
+  'installerNotices',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -416,6 +425,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   partTimeAgreement: null,
   partTimeAppNotice: null,
   teamWork: false,
+  installerNotices: false,
+  installerNoticeYears: 5,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -448,6 +459,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     partTime: null,
     teamWork: null,
     wasteRegister: null,
+    installerNotices: null,
   },
   version: 0,
 };
@@ -546,7 +558,7 @@ function readAddedChoices(
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
  * privacy log or its years, `maintenanceRegister`, `energyEvidence`, the equipment register, the
- * accident log or its years, the weather-list answer or a choice of BC50, BC51 or BC55, from a page saved before that choice existed,
+ * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51 or BC55, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -683,6 +695,16 @@ export function readChoiceValues(
   if (typeof energyEvidence !== 'boolean') return { ok: false, field: 'energyEvidence' };
   const added = readAddedChoices(body, current);
   if ('field' in added) return { ok: false, field: added.field };
+  const installerNotices = body['installerNotices'] ?? current.installerNotices;
+  if (typeof installerNotices !== 'boolean') return { ok: false, field: 'installerNotices' };
+  const installerNoticeYears = body['installerNoticeYears'] ?? current.installerNoticeYears;
+  if (
+    typeof installerNoticeYears !== 'number' ||
+    !Number.isInteger(installerNoticeYears) ||
+    installerNoticeYears < WITHHOLDING_YEARS_MIN ||
+    installerNoticeYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'installerNoticeYears' };
   return {
     ok: true,
     values: {
@@ -731,6 +753,8 @@ export function readChoiceValues(
       maintenanceRegister,
       energyEvidence,
       ...added.values,
+      installerNotices,
+      installerNoticeYears,
     },
   };
 }
@@ -795,6 +819,11 @@ export function changedCards(
     changed.push('partTime');
   if (differs('teamWork')) changed.push('teamWork');
   if (before.wasteRegister !== after.wasteRegister) changed.push('wasteRegister');
+  if (
+    before.installerNotices !== after.installerNotices ||
+    before.installerNoticeYears !== after.installerNoticeYears
+  )
+    changed.push('installerNotices');
   return changed;
 }
 

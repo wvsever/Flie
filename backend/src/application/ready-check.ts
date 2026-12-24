@@ -45,6 +45,7 @@ import { addDays, weekStart } from '../domain/timesheets';
 import type { ChainStore } from './chain';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import { limosaSeenDays, type DossierStore } from './dossier';
+import type { FirePermissionStore, PlannedFireWork } from './fire-permissions';
 import type { GroundWorksStore, PipelineWorks } from './ground-works-ports';
 import { readyProducts, type HazardousProductStore, type ReadyProduct } from './hazardous-products';
 import type { Actor } from './identity-ports';
@@ -72,6 +73,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly welcome: WelcomeStore;
   readonly workOrders: WorkOrderStore;
   readonly groundWorks: GroundWorksStore;
+  readonly firePermissions: FirePermissionStore;
   readonly choices: CompanyChoicesStore;
   readonly coordination: SiteCoordinationStore;
   readonly chain: ChainStore;
@@ -256,6 +258,11 @@ export interface ReadyCheckAnswer {
    * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
    */
   readonly pipelineWorks: readonly PipelineWorks[];
+  /**
+   * The day's orders in a customer's business with work that can cause fire (BC61, ADR 0121):
+   * whether a signed copy is recorded and the days written on it. The browser asks; it never holds.
+   */
+  readonly fireWorks: readonly PlannedFireWork[];
   /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
   readonly coordination: readonly ReadyCoordination[];
   /** Administrators only: the coming starts with a permit recorded, soonest first. */
@@ -472,13 +479,14 @@ export async function readyCheckInputs(
   const agencyIds = covering
     .filter((engagement) => agencies.has(engagement.employerId))
     .map((engagement) => engagement.id);
-  const [welcomes, sheets, orders, pipelines, choices, seen] = await Promise.all([
+  const [welcomes, sheets, orders, pipelines, choices, seen, fireWorks] = await Promise.all([
     deps.welcome.forEngagements(coveringIds),
     admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
     deps.workOrders.listPlannedOn(date),
     deps.groundWorks.pipelineWorks(date, addDays(date, PIPELINE_LOOKAHEAD_DAYS)),
     currentChoices(deps.choices),
     limosaSeenDays(deps),
+    deps.firePermissions.plannedOn(date),
   ]);
 
   // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
@@ -632,6 +640,7 @@ export async function readyCheckInputs(
       : {}),
     ...(chainChecks === null ? {} : { chainChecks }),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
+    fireWorks: fireWorks.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({
       worksiteId: facts.worksiteId,
       startsOn: facts.startsOn,

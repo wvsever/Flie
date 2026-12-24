@@ -701,6 +701,20 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                 }
               </p>
             }
+            <!-- Work in a customer's business (BC61, ADR 0121): the order's own page. -->
+            <p class="small">
+              <a [routerLink]="['/work-orders', order.id, 'fire-permission']">{{
+                i18n.t('fire.siteLink')
+              }}</a>
+            </p>
+            @if (installerNotices()) {
+              <!-- Installed devices and their notices (BC56, ADR 0122): administrators only. -->
+              <p class="small">
+                <a [routerLink]="['/work-orders', order.id, 'installed-devices']">{{
+                  i18n.t('installed.siteLink')
+                }}</a>
+              </p>
+            }
             @if (isPending(order, 'return')) {
               <flie-work-order-note
                 [orderId]="order.id"
@@ -827,6 +841,8 @@ export class SiteWorkOrders extends WorkOrderList implements OnInit {
   /** Administrators on a site of a project may show its photos to the project's customers. */
   readonly photosShareable = input(false);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
+  /** Whether the company keeps installed devices (BC56); a failure leaves the links out. */
+  protected readonly installerNotices = signal(false);
   protected readonly title = signal('');
   protected readonly description = signal('');
   protected readonly plannedOn = signal('');
@@ -835,6 +851,13 @@ export class SiteWorkOrders extends WorkOrderList implements OnInit {
   ngOnInit(): void {
     this.plannedOn.set(this.today());
     void this.reload();
+    if (this.canManage())
+      void this.api
+        .get<{ installerNotices?: boolean }>('/company-choices')
+        .then((choices) => {
+          this.installerNotices.set(choices.installerNotices === true);
+        })
+        .catch(() => undefined);
   }
 
   protected async reload(): Promise<void> {

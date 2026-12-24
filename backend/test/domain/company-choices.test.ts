@@ -45,6 +45,8 @@ describe('company choices', () => {
       equipmentRegister: false,
       accidentLog: false,
       accidentYears: 10,
+      installerNotices: false,
+      installerNoticeYears: 5,
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,

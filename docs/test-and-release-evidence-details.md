@@ -114,3 +114,6 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-395f39ff-34ea-4812-920c-99b64e63cbcd"></a>[Boilers and cooling in service (BC57)](evidence/ev-395f39ff-34ea-4812-920c-99b64e63cbcd.md)
 - <a id="ev-d2574dc6-e996-4ca6-837d-00fc3718e179"></a>[Energy performance evidence per project (BC62)](evidence/ev-d2574dc6-e996-4ca6-837d-00fc3718e179.md)
 - <a id="ev-abf7da88-5db4-4095-a927-5a010fccd3ad"></a>[Hazardous products and waste removals per site (BC49, BC52)](evidence/ev-abf7da88-5db4-4095-a927-5a010fccd3ad.md)
+- <a id="ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55"></a>[The two safety-plan papers with a quotation (BC59)](evidence/ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55.md)
+- <a id="ev-4b9310f0-69f1-470c-ad70-da33b461c6a6"></a>[Fire permission in a customer's business (BC61)](evidence/ev-4b9310f0-69f1-470c-ad70-da33b461c6a6.md)
+- <a id="ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05"></a>[Installed equipment and the installer's notices (BC56)](evidence/ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05.md)

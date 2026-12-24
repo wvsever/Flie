@@ -19,6 +19,8 @@ import type {
   DeletedWithholdingChecks,
   DeletedAccidents,
   DeletedPrivacyLog,
+  ChoiceYears,
+  DeletedInstalledDevices,
   DeletedCounterpartyPayments,
   DeletedSupplierInvoices,
   DeletedPlans,
@@ -1411,10 +1413,33 @@ export class D1RetentionStore implements RetentionStore {
       // Purchases (BC13, ADR 0086) likewise keep their site.
       bind(`UPDATE purchase_requests SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`UPDATE purchase_orders SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
+      // Fire permission (BC61, ADR 0121): the paper itself was never in Flie.
+      bind(`DELETE FROM work_order_fire_permissions WHERE work_order_id IN (${orders})`),
+      // Installed devices (BC56, ADR 0122), when their order goes before their own years.
+      bind(`DELETE FROM installed_devices WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, , , , , , , history, , , , workOrders] =
-      results.map(changes);
+    const [
+      auditEvents,
+      ,
+      photos,
+      materials,
+      ,
+      signatures,
+      ,
+      ,
+      ,
+      ,
+      ,
+      ,
+      history,
+      ,
+      ,
+      ,
+      ,
+      ,
+      workOrders,
+    ] = results.map(changes);
     return {
       workOrders: workOrders ?? 0,
       changes: history ?? 0,
@@ -1597,6 +1622,32 @@ export class D1RetentionStore implements RetentionStore {
     };
   }
 
+  async choiceYears(): Promise<ChoiceYears> {
+    const row = await this.db
+      .prepare(
+        `SELECT withholding_years, payment_years, accident_years,
+           (SELECT value FROM company_choice_values WHERE name = 'installerNoticeYears')
+             AS installer_notice_years,
+           (SELECT value FROM company_choice_values WHERE name = 'privacyLogYears')
+             AS privacy_log_years
+         FROM company_choices WHERE id = 1`,
+      )
+      .first<{
+        withholding_years: number;
+        payment_years: number;
+        accident_years: number;
+        installer_notice_years: number | null;
+        privacy_log_years: number | null;
+      }>();
+    return {
+      withholdingCheckYears: row?.withholding_years ?? DEFAULT_CHOICES.withholdingYears,
+      counterpartyPaymentYears: row?.payment_years ?? DEFAULT_CHOICES.paymentYears,
+      accidentYears: row?.accident_years ?? DEFAULT_CHOICES.accidentYears,
+      installedDeviceYears: row?.installer_notice_years ?? DEFAULT_CHOICES.installerNoticeYears,
+      privacyLogYears: row?.privacy_log_years ?? DEFAULT_CHOICES.privacyLogYears,
+    };
+  }
+
   async withholdingCheckYears(): Promise<number> {
     const row = await this.db
       .prepare('SELECT withholding_years FROM company_choices WHERE id = 1')
@@ -1687,13 +1738,6 @@ export class D1RetentionStore implements RetentionStore {
     return { invoices: changes(invoices), auditEvents: changes(auditEvents) };
   }
 
-  async accidentYears(): Promise<number> {
-    const row = await this.db
-      .prepare('SELECT accident_years FROM company_choices WHERE id = 1')
-      .first<{ accident_years: number }>();
-    return row?.accident_years ?? DEFAULT_CHOICES.accidentYears;
-  }
-
   async deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents> {
     const old = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
       ORDER BY a.happened_on, a.id LIMIT ?2`;
@@ -1706,13 +1750,6 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(beforeDay, limit),
     ]);
     return { accidents: changes(accidents), auditEvents: changes(auditEvents) };
-  }
-
-  async privacyLogYears(): Promise<number> {
-    const row = await this.db
-      .prepare("SELECT value FROM company_choice_values WHERE name = 'privacyLogYears'")
-      .first<{ value: number }>();
-    return row?.value ?? DEFAULT_CHOICES.privacyLogYears;
   }
 
   async deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog> {
@@ -1728,6 +1765,22 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM privacy_log WHERE id IN (${old})`).bind(beforeDay, limit),
     ]);
     return { entries: changes(entries), auditEvents: changes(auditEvents) };
+  }
+
+  async deleteOldInstalledDevices(
+    beforeDay: LocalDate,
+    limit: number,
+  ): Promise<DeletedInstalledDevices> {
+    // Without a day, the day it was typed counts: a customer's contact facts always have a period.
+    const day = 'coalesce(installed_on, in_service_on, substr(created_at, 1, 10))';
+    const deleted = await this.db
+      .prepare(
+        `DELETE FROM installed_devices WHERE id IN (
+           SELECT id FROM installed_devices WHERE ${day} < ?1 ORDER BY ${day}, id LIMIT ?2)`,
+      )
+      .bind(beforeDay, limit)
+      .run();
+    return { devices: changes(deleted) };
   }
 
   async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {

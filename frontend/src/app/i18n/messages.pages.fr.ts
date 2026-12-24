@@ -1097,6 +1097,50 @@ export const pagesFr: PageMessages = {
   'quotes.error.open': 'Une autre version est encore ouverte. Terminez-la d’abord.',
   'quotes.error.noLines': 'Enregistrez au moins une ligne avant d’envoyer.',
   'quotes.error.invalid': 'Un champ n’est pas valide. Vérifiez les lignes et réessayez.',
+  'quotes.plan.title': 'Le plan de sécurité et de santé du client',
+  'quotes.plan.requested': 'La demande de prix contient un plan de sécurité et de santé',
+  'quotes.plan.advice':
+    'Avec un tel plan, le soumissionnaire joint deux documents au devis : la manière dont il tient compte du plan, et un prix séparé pour les mesures de prévention. Un acheteur public ne les demande que là où le coordinateur de sécurité en démontre la nécessité. Vérifiez si les documents rendent ces pièces obligatoires. Flie ne juge pas si le plan est respecté.',
+  'quotes.plan.source':
+    'Source : arrêté royal du 25 janvier 2001, art. 30 (lecture par IA, non vérifiée par un spécialiste). Les petits chantiers avec un accord écrit au lieu d’un plan n’y sont pas soumis.',
+  'quotes.plan.reference': 'Référence du plan',
+  'quotes.plan.parts': 'Pièces ou parties demandées (facultatif)',
+  'quotes.plan.asked': 'Demandé : {parts}',
+  'quotes.plan.approach': 'Comment nous tenons compte du plan',
+  'quotes.plan.approachHint':
+    'Les mesures que vous marquez sur les lignes et l’entreprise du coordinateur sont imprimées avec ce texte. N’écrivez pas de noms de personnes.',
+  'quotes.plan.addHeadings': 'Ajouter des intertitres',
+  'quotes.plan.headings':
+    'Ordre des travaux :\n\nMesures par risque :\n\nAccès au chantier :\n\nCoordination avec les autres :\n\nCommunication :',
+  'quotes.plan.copyFrom': 'Reprendre un texte d’un autre devis',
+  'quotes.plan.chooseText': 'Choisissez un devis',
+  'quotes.plan.copy': 'Ajouter ce texte',
+  'quotes.plan.showTexts': 'Afficher les textes antérieurs',
+  'quotes.plan.noTexts': 'Aucun autre devis n’a encore un tel texte.',
+  'quotes.plan.tooLong':
+    'Ensemble, les textes dépassent 4 000 caractères. Raccourcissez d’abord le vôtre.',
+  'quotes.plan.prevention': 'Mesure de prévention du plan de sécurité',
+  'quotes.plan.tag': 'prévention',
+  'quotes.plan.total': 'Mesures de prévention : {amount} hors TVA, comprises dans le total',
+  'quotes.plan.noLines':
+    'Aucune ligne n’est marquée comme mesure de prévention : le prix séparé manque.',
+  'quotes.plan.noApproach':
+    'Approche non rédigée : la pièce expliquant comment vous tenez compte du plan manque.',
+  'quotes.plan.noReference': 'La référence du plan n’est pas notée.',
+  'quotes.plan.canSend': 'Vous pouvez tout de même envoyer le devis.',
+  'quotes.plan.priceTitle': 'Calcul de prix séparé des mesures de prévention',
+  'quotes.plan.included':
+    'Ces montants sont compris dans le prix du devis. Ils ne s’y ajoutent pas.',
+  'quotes.plan.priceTotal': 'Total des mesures de prévention hors TVA',
+  'quotes.plan.approachTitle': 'Comment nous tenons compte du plan de sécurité et de santé',
+  'quotes.plan.quotation': 'Devis',
+  'quotes.plan.project': 'Projet',
+  'quotes.plan.notRecorded': 'non noté',
+  'quotes.plan.measures': 'Mesures de prévention dans notre devis',
+  'quotes.plan.coordinator': 'Entreprise du coordinateur de sécurité',
+  'quotes.plan.coordinatorFailed':
+    'L’entreprise du coordinateur n’a pas pu être lue. Rechargez la page avant d’imprimer.',
+  'quotes.plan.print': 'Imprimer les deux pièces',
   'contract.title': 'Client particulier : contrôle du contrat',
   'contract.intro':
     'Pour un contrat avec un client particulier. Conseils tirés des textes de loi cités ci-dessous, non vérifiés par un juriste. Rien ici ne bloque le devis ni une facture.',
@@ -3255,6 +3299,190 @@ export const pagesFr: PageMessages = {
   'groundWorks.workerLink': 'Câble ou conduite imprévu ?',
   'groundWorks.siteLink': 'Terrassements et plans des impétrants',
   'groundWorks.siteLinkMarked': 'Terrassements mécaniques',
+  'fire.siteLink': 'Chez un client en activité ou risque d’incendie',
+  'installed.siteLink': 'Appareils placés et déclarations',
+  'installed.title': 'Appareils placés',
+  'installed.off':
+    'Votre entreprise n’enregistre pas les appareils placés dans Flie. Un administrateur peut l’activer dans les choix de l’entreprise.',
+  'installed.noRegion':
+    'Ce chantier n’a pas encore de région. Flie ne peut donc pas dire quelle déclaration est due. Notez la région sur le chantier.',
+  'installed.list': 'Sur ce bon de travail',
+  'installed.on': 'placé le {date}',
+  'installed.sent': 'Marqué comme envoyé le {date}',
+  'installed.changedAfterSent': 'Modifié après l’envoi',
+  'installed.missing': 'Manque encore : {list}',
+  'installed.edit': 'Modifier',
+  'installed.remove': 'Supprimer',
+  'installed.removeSure': 'Supprimer définitivement',
+  'installed.removed': 'Supprimé.',
+  'installed.cancel': 'Annuler',
+  'installed.add': 'Ajouter un appareil',
+  'installed.change': 'Modifier l’appareil',
+  'installed.device': 'Type d’appareil',
+  'installed.device.solar': 'Panneaux solaires',
+  'installed.device.battery': 'Batterie',
+  'installed.device.heat-pump': 'Pompe à chaleur',
+  'installed.device.charging-point': 'Point de recharge',
+  'installed.device.oil-boiler': 'Chaudière au mazout',
+  'installed.installedOn': 'Placé le',
+  'installed.inServiceOn': 'En service depuis le',
+  'installed.placement': 'Nouveau ou une extension ?',
+  'installed.placement.new': 'Nouvelle installation',
+  'installed.placement.extension': 'Extension d’une installation existante',
+  'installed.ean': 'Code EAN du raccordement',
+  'installed.eanHint': '18 chiffres, sur la facture d’énergie du client. Déjà tapés : {count}.',
+  'installed.inverterVa': 'Puissance de l’onduleur (kVA)',
+  'installed.panelsWp': 'Puissance des panneaux (kWc)',
+  'installed.capacityWh': 'Capacité utilisable (kWh)',
+  'installed.powerW': 'Puissance (kW)',
+  'installed.customer': 'Client',
+  'installed.customerHint':
+    'Un nom ou un numéro de TVA, et une adresse e-mail ou un numéro de téléphone.',
+  'installed.customerName': 'Nom ou entreprise',
+  'installed.customerFirstName': 'Prénom',
+  'installed.customerEmail': 'E-mail',
+  'installed.customerPhone': 'Téléphone',
+  'installed.customerVat': 'Numéro de TVA',
+  'installed.route': 'Comment Fluvius est-elle informée ?',
+  'installed.route.own-list':
+    'Nous le mettons sur notre liste mensuelle ; le client le déclare aussi',
+  'installed.route.in-customer-name': 'Nous faisons la déclaration complète au nom du client',
+  'installed.route.customer-declares': 'Pas encore décidé, ou le client commence',
+  'installed.more': 'Marque, numéro de série et contrôle',
+  'installed.make': 'Marque',
+  'installed.model': 'Modèle',
+  'installed.serial': 'Numéro de série',
+  'installed.inspectedOn': 'Contrôlé le',
+  'installed.inspectionReport': 'Numéro du rapport',
+  'installed.inspectorVat': 'Numéro de TVA de l’organisme de contrôle',
+  'installed.noNational':
+    'Ne tapez jamais de numéro de registre national. Flie ne le demande pas et l’omet de chaque liste.',
+  'installed.sheet.title': 'Feuille pour le client : ce que vous devez encore déclarer',
+  'installed.sheet.hint':
+    'Établie à partir de ce qui est enregistré ci-dessus. Imprimez-la ou enregistrez-la en PDF.',
+  'installed.gap.installedOn': 'jour du placement',
+  'installed.gap.address': 'adresse du chantier',
+  'installed.gap.ean': 'code EAN',
+  'installed.gap.eanLength': 'code EAN sans 18 chiffres',
+  'installed.gap.placement': 'nouveau ou extension',
+  'installed.gap.inServiceOn': 'jour de mise en service',
+  'installed.gap.inverter': 'puissance de l’onduleur',
+  'installed.gap.panels': 'puissance des panneaux',
+  'installed.gap.capacity': 'capacité utilisable',
+  'installed.gap.customer': 'nom ou numéro de TVA du client',
+  'installed.gap.contact': 'e-mail ou téléphone du client',
+  'installed.error.stale':
+    'Quelqu’un d’autre a enregistré cet appareil avant vous. Vous voyez maintenant ce qui est enregistré.',
+  'installed.error.tooMany': 'Ce bon de travail a déjà 50 appareils.',
+  'installed.error.future': 'Ce jour est encore à venir.',
+  'installed.error.sentOn': 'Une référence demande le jour de l’envoi.',
+  'installed.error.amount': 'Tapez un nombre comme 4,6.',
+  'installed.error.ean': 'Le code EAN n’a que des chiffres, 18 au plus.',
+  'installed.error.inspectorVat': 'Le numéro de TVA de l’organisme de contrôle n’est pas correct.',
+  'installed.error.customerVat': 'Le numéro de TVA du client n’est pas correct.',
+  'installed.error.customerEmail': 'L’adresse e-mail du client n’est pas correcte.',
+  'notices.title': 'Déclarations de l’installateur',
+  'notices.hint':
+    'Ce que vous avez placé en Flandre, par mois pour Fluvius et par trimestre pour l’agence de l’énergie VEKA. Vous envoyez chaque liste vous-même ; Flie n’envoie rien.',
+  'notices.elsewhere':
+    'Les pompes à chaleur, les points de recharge et les appareils à Bruxelles et en Wallonie ne figurent sur aucune liste ici. La feuille du client, sur le bon de travail, dit ce qui est connu. Les appareils sont conservés {years} ans.',
+  'notices.list.fluvius': 'Panneaux solaires et batteries pour Fluvius : {period}',
+  'notices.list.veka': 'Chaudières au mazout pour VEKA : {period}',
+  'notices.period.none': 'pas encore de jour',
+  'notices.period.quarter': 'trimestre {quarter} de {year}',
+  'notices.noDay': 'Notez le jour du placement pour les mettre sur une liste.',
+  'notices.allSent': 'Tout est marqué comme envoyé.',
+  'notices.open': 'Pas marqué comme envoyé : {count}.',
+  'notices.running':
+    'Pas marqué comme envoyé : {count}. Cette période est encore en cours ; d’autres peuvent suivre.',
+  'notices.fluvius':
+    'Fluvius décrit son fichier pour les panneaux solaires seulement : saisissez les batteries une par une dans son portail. Après un fichier ou une déclaration partielle, le client doit encore déclarer lui-même.',
+  'notices.fileHint':
+    'Comparez d’abord le fichier avec la liste d’exemple du portail : Fluvius ne publie pas les noms exacts des colonnes, la forme des dates ni le séparateur. Le numéro de registre national reste vide, car Flie ne le conserve jamais. N’enregistrez pas le fichier dans Excel : cela peut modifier les codes EAN.',
+  'notices.veka':
+    'VEKA demande la date, le lieu et l’installateur. Les chaudières d’occasion et les corps de chaudière comptent aussi.',
+  'notices.installer': 'Installateur : {name}',
+  'notices.copy': 'Copier la liste',
+  'notices.copied': 'Copié.',
+  'notices.copyFailed':
+    'La copie n’a pas fonctionné. Sélectionnez la liste et copiez-la vous-même.',
+  'notices.download': 'Télécharger le fichier pour Fluvius (panneaux solaires : {count})',
+  'notices.linkFluvius': 'Ouvrir la page de Fluvius (nouvel onglet)',
+  'notices.linkVeka': 'Ouvrir la page de VEKA (nouvel onglet)',
+  'notices.sentOn': 'Envoyé le',
+  'notices.reference': 'Référence (facultatif)',
+  'notices.markSent': 'Marquer comme envoyé ({count})',
+  'notices.marked': 'Marqué comme envoyé : {count}.',
+  'notices.stale':
+    'Quelqu’un a modifié un appareil entre-temps. Rien n’est donc marqué. Vérifiez la liste et réessayez.',
+  'notices.none':
+    'Pas encore de panneaux solaires, de batteries ni de chaudières au mazout en Flandre. Ajoutez-les à un bon de travail, depuis la page du chantier.',
+  'notices.due.fluvius': '{period}, pour Fluvius : liste pas marquée comme envoyée ({count})',
+  'notices.due.veka': '{period}, pour VEKA : liste pas marquée comme envoyée ({count})',
+  'notices.openPage': 'Ouvrir les listes',
+  'fire.back': 'Retour au chantier',
+  'fire.title': 'Travaux dans l’entreprise d’un client',
+  'fire.recordTitle': 'Ce bon de travail',
+  'fire.inBusiness':
+    'Dans l’entreprise d’un client qui reste en activité (magasin, usine, bureau, école)',
+  'fire.fireRisk': 'Ce travail peut causer un incendie',
+  'fire.advice.home':
+    'Les règles sur le permis de feu d’un client valent pour les entreprises qui occupent des travailleurs. Votre propre prévention incendie reste nécessaire.',
+  'fire.advice.abroad':
+    'Ce chantier est hors de Belgique. Flie ne connaît que les règles belges ; demandez à votre conseiller en prévention.',
+  'fire.advice.noEmployees':
+    'Les règles sur les entreprises extérieures valent pour un client qui y occupe des travailleurs (loi sur le bien-être, art. 8). Le client ou son assureur peut quand même demander un permis de feu.',
+  'fire.advice.otherContractors':
+    'D’autres entrepreneurs sont enregistrés sur ce projet : les règles des chantiers s’appliquent peut-être à la place. Demandez à votre conseiller en prévention.',
+  'fire.advice.employsUnknown':
+    'Demandez au client s’il occupe des travailleurs sur place : ces règles ne valent que dans ce cas.',
+  'fire.advice.information':
+    'Informez le client des risques de votre travail, demandez ses informations de sécurité et transmettez-les à l’équipe (loi sur le bien-être, art. 10, § 1er ; Code du bien-être au travail, art. III.3-27).',
+  'fire.advice.permission':
+    'Si votre travail ajoute un risque d’incendie, le client donne d’abord son autorisation dans un document signé par lui, son conseiller en prévention et vous (Code, art. III.3-28). C’est le client qui en décide. Non validé par un spécialiste.',
+  'fire.employs': 'Le client occupe-t-il des travailleurs ici ?',
+  'fire.employs.yes': 'Oui',
+  'fire.employs.no': 'Non',
+  'fire.employs.unknown': 'Pas encore connu',
+  'fire.kinds': 'Type de travail',
+  'fire.kind.welding': 'Soudage',
+  'fire.kind.cutting': 'Oxycoupage',
+  'fire.kind.grinding': 'Meulage',
+  'fire.kind.soldering': 'Brasage',
+  'fire.kind.open-flame': 'Flamme nue',
+  'fire.kind.other': 'Autre',
+  'fire.risks': 'Risques propres à notre travail',
+  'fire.measures': 'Mesures que nous prenons',
+  'fire.addAssessment': 'Renvoyer à l’analyse des risques « {subject} »',
+  'fire.assessmentLine': 'Voir notre analyse des risques « {subject} » du {date}.',
+  'fire.papers': 'Ce qui a été échangé',
+  'fire.risksSentOn': 'Nos risques transmis au client le',
+  'fire.informationReceivedOn': 'Informations de sécurité du client reçues le',
+  'fire.crewToldOn': 'Transmises à l’équipe le',
+  'fire.signedOn': 'Permis de feu signé reçu le',
+  'fire.signedInfoOn': 'Fiche signée reçue le',
+  'fire.validFrom': 'Valable du',
+  'fire.validUntil': 'Valable jusqu’au',
+  'fire.validHint':
+    'Reprenez les jours du document signé. Le Code ne fixe pas de durée de validité ; les assureurs souvent si.',
+  'fire.paperPlace': 'Où le document est conservé',
+  'fire.save': 'Enregistrer',
+  'fire.saved': 'Enregistré.',
+  'fire.updated': 'Dernière modification par {name} le {date}.',
+  'fire.noHold':
+    'Rien n’attend cette fiche : le travail peut toujours être planifié et les heures enregistrées.',
+  'fire.sheet.title': 'Fiche pour le client',
+  'fire.sheet.hint':
+    'Votre partie reprend ce qui figure ci-dessus. Le client complète le reste à la main et chacun signe sur papier. On ignore si une signature électronique suffit.',
+  'fire.sheet.language': 'Langue de la fiche',
+  'fire.sheet.language.nl': 'Néerlandais',
+  'fire.sheet.language.fr': 'Français',
+  'fire.sheet.language.en': 'Anglais',
+  'fire.sheet.print': 'Imprimer',
+  'fire.error.stale':
+    'Quelqu’un d’autre a enregistré avant vous. Voici sa version ; refaites votre modification.',
+  'fire.error.future': 'Pour ce qui est déjà fait, il faut un jour passé ou aujourd’hui.',
+  'fire.error.beforeStart': '« Valable jusqu’au » ne peut pas précéder « valable du ».',
   'groundWorks.openFindings': '{count} non signalé(s)',
   'groundWorks.error.stale-version':
     "Quelqu'un a modifié ceci entre-temps. La page montre maintenant la dernière version.",
@@ -4293,6 +4521,17 @@ export const pagesFr: PageMessages = {
   'ready.pipeline.by': 'Téléphonez aux transporteurs au plus tard le {date}.',
   'ready.pipeline.source':
     'Arrêté royal du 21 septembre 1988, art. 4 et 5. Les réparations urgentes et les travaux pour un transporteur ou un gestionnaire de réseau suivent d’autres étapes ; Flie ne décide pas lesquelles. Non validé par un spécialiste.',
+  'ready.code.fire-permission-missing':
+    'Travail pouvant causer un incendie dans l’entreprise d’un client à {site} : le permis de feu n’est pas enregistré. Le client veut-il d’abord en donner un ?',
+  'ready.code.fire-permission-ended':
+    'Travail pouvant causer un incendie dans l’entreprise d’un client à {site} : le permis de feu enregistré était valable jusqu’au {date}. Y en a-t-il un nouveau ?',
+  'ready.code.fire-permission-early':
+    'Travail pouvant causer un incendie dans l’entreprise d’un client à {site} : le permis de feu enregistré n’est pas encore valable ce jour-là. Le jour est-il correct ?',
+  'ready.code.fire-employer-unknown':
+    'Travail pouvant causer un incendie dans l’entreprise d’un client à {site} : aucun permis de feu n’est enregistré, ni si le client y occupe des travailleurs. Demandez au client.',
+  'ready.fire.source':
+    'Code du bien-être au travail, art. III.3-28. Le client décide si c’est nécessaire ; Flie ne bloque pas le travail prévu. Non validé par un spécialiste.',
+  'ready.openFire': 'Ouvrir le permis de feu',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
@@ -5277,6 +5516,20 @@ export const pagesFr: PageMessages = {
   'choices.accidents.who':
     'Votre conseiller en prévention, et votre conseiller en protection des données pour le délai.',
   'choices.accidents.link': 'Ouvrir le journal',
+  'choices.installed.title': 'Déclarations de l’installateur',
+  'choices.installed.question':
+    'L’entreprise note-t-elle dans Flie les panneaux solaires, batteries, pompes à chaleur, points de recharge et chaudières au mazout placés ?',
+  'choices.installed.off': 'Non : le bureau prépare les déclarations ailleurs',
+  'choices.installed.on': 'Oui : les administrateurs les notent sur le bon de travail',
+  'choices.installed.note':
+    'Ceci conserve le nom, les coordonnées et le code EAN du client. Seuls les administrateurs les voient. Flie ne demande jamais le numéro de registre national. La désactivation masque les listes et ne supprime rien.',
+  'choices.installed.years': 'Années de conservation d’un appareil',
+  'choices.installed.yearsHint':
+    'De 1 à 30. Les appareils plus anciens sont supprimés la nuit, même si ceci est désactivé.',
+  'choices.installed.law':
+    'En Flandre, l’installateur communique chaque mois au gestionnaire de réseau les panneaux solaires et batteries placés (décret sur l’énergie, art. 4.1.18/2), et chaque trimestre à VEKA les chaudières au mazout (art. 11.1/1.4). Les textes lus ne citent aucun délai de conservation.',
+  'choices.installed.who': 'Votre conseiller en protection des données, pour le délai.',
+  'choices.installed.link': 'Ouvrir les déclarations',
   'accidents.title': 'Accidents et premiers secours',
   'accidents.hint':
     'Les faits dont le bureau a besoin pour déclarer un accident à l’assureur. Flie ne déclare rien et ne conserve ni lésion, ni soins, ni incapacité, ni salaire.',
