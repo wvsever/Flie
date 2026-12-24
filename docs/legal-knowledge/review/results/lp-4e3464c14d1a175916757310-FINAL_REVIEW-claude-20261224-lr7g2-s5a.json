@@ -1,0 +1,1578 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4e3464c14d1a175916757310",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-s5a"
+  },
+  "baseCommit": "a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7",
+  "startedAt": "2026-12-24T21:31:01Z",
+  "completedAt": "2026-12-24T21:37:47Z",
+  "assigned": [
+    "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5",
+    "lk-76c47799-2c71-4dab-9ea7-f3847ac2b7ce",
+    "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+    "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+    "lk-a4b22e9a-3809-4d73-8ef9-d658e546e175",
+    "lk-b8a1565d-56d8-401f-b010-ab69549d513a",
+    "lk-c57b1226-2002-431e-b058-16c0da28ef1b",
+    "lk-d9eacadf-df53-4e65-b61e-03662c16d2c8",
+    "lk-e50847e7-af5c-4a78-a322-36c3079f3d7c",
+    "lk-ead865ae-4144-42bb-9548-0e029e1a46fd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5",
+      "inputSha256": "c8368eeeea24af1d61158d1cc4882af97b84d828e8486335d40600647f884ff9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "The overview of conditions that apply in every case names only arts. 7 and 8. It leaves out art. 9, which limits agency work in all three cases to normal functions of the undertaking's normal activity under its work rules, and the safety certificate that art. 3 itself requires 'in ieder geval'. The three-case limit itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the end of the condition: 'In every case agency work is also possible only in the normal functions of the undertaking's normal activity and under its work rules (art. 9), and the user must see to it that the agency worker can show the safety certificate, unless exempt (art. 3; lk-ead865ae-4144-42bb-9548-0e029e1a46fd).' Evidence: Art. 9 of the agreement (chapter III, conditions on the undertaking): agency work is possible only in the normal functions of the normal activity of the construction undertaking and according to its work rules, including the working hours stated there; a function in a regulated profession only with a user that itself meets the access conditions set by the board of fbz-fse Constructiv (lk-3fc62f94-3334-47ce-a677-9050d3724155). Quote: 'Uitzendarbeid is slechts mogelijk in de normale functies van de normale activiteit van de bouwonderneming en volgens de bepalingen van het arbeidsreglement met inbegrip van de daarin vermelde uurregelingen' (passage p-885245650cdeb31b65484f99).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e12", "e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a90ef5b76a9d191c6b8ce31d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d98034bd3bfb7678527945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ba7748618e8ec327cf0b572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a8e7dc3ebd6aace781b787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-099f8d255a46c42b477cfa7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bd395b4ba12898092f47ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fda164f08f57466303ad630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c198da84ead0a28a907b5eee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05327ad65df6b7beca0dec82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d469053bd19b9c942a87a5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-885245650cdeb31b65484f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df0003c42b20e391a06576f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-258fb3e61696574336d6bee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f893a01906e298c9311c594",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb63667885595a02d36714a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f47bc3fc09a20bb78d27ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4d9f2f7bbaeb911a91c4a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the whole agreement, no. 108 arts. 7, 11, 19 and 41, and arts. 21 and 23 of the Act of 1987.",
+      "attestation": {
+        "propositionSha256": "c8368eeeea24af1d61158d1cc4882af97b84d828e8486335d40600647f884ff9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds PC 124 user undertakings, so a Belgian construction company under PC 124 that uses agency workers for manual work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-76c47799-2c71-4dab-9ea7-f3847ac2b7ce",
+      "inputSha256": "0528a5bf7adcdd9ef7030a0ff7a642fb906bda6d123e9dd3f0a30e711b7e8e37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eddfc6f108e84c0434cd3f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts. 1, 3, 12 and 15 read; ban, period, sanction and open points match the text.",
+      "attestation": {
+        "propositionSha256": "0528a5bf7adcdd9ef7030a0ff7a642fb906bda6d123e9dd3f0a30e711b7e8e37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds PC 124 user undertakings, so a Belgian construction company under PC 124 that uses agency workers for manual work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+      "inputSha256": "e0edad0c96218d1aec5a426d8ed1ec241d8c78ec722a85ddc970400e275dc390",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing entry states the statutory duty of art. 50bis, § 3 without the presumption of § 2. A worker with a certificate showing that the knowledge of § 1 was acquired through another training, or with at least five years' work on temporary or mobile sites in the last ten years, is presumed to have the statutory training. This matters for a worker trained abroad whose training is not assimilated under the CAO: the sector duty of art. 7, § 3 remains, but the statutory one may be met.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: 'The statutory duty is presumed met where the worker holds a certificate showing that the knowledge was acquired through another training, or can show at least five years of work on temporary or mobile sites in the last ten years (art. 50bis, § 2). That presumption does not remove the sector duty of art. 7, § 3 of the CAO (art. 50ter).' Evidence: passages p-919cede66e6cf5a677f21423 and p-17981b81b30bf843149fd866.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e18"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the 2026 decree was not read for other changes to art. 7. This reviewer read the whole annex: arts. 3 and 4 only insert chapter IVbis (arts. 11/1 to 11/3); art. 7 is unchanged. The refresher applies from 1 April 2026, every ten years.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace by: 'The 2026 agreement only adds chapter IVbis (arts. 11/1 to 11/3, from 1 April 2026) and does not change art. 7.'",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e9b07bb94761a21a63fa0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ac3abfd0ba41c0e74324dbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23ba29215566651968521fb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14f8248f188cd10de314836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-069cab15d631b3b09edfecee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e93b822744bb31839a0ecbea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3964d893c86fb56cd8f344a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01bdb63b39dc6afd25f4a582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce8c08416647bd6887a55cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b788659ecdcd1bef4cfc351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224633bbed8d3ab9f5692e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ec8569322046c04afae798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the 2022 CAO, both amending CAOs in full and arts. 50bis to 50septies. The two readings of art. 7, § 3 are fairly open.",
+      "attestation": {
+        "propositionSha256": "e0edad0c96218d1aec5a426d8ed1ec241d8c78ec722a85ddc970400e275dc390",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Covers a PC 124 employer whose manual worker followed safety training in another EU country.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+      "inputSha256": "89bc49d5c778b9f39ddfeee106e69ca07b56572bb4961b732a8716e03d5edd8a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The record states as law that art. 12 'covers any temporary unemployment' and is wider than art. 1, § 2, 1° of the Act of 24 July 1987, while admitting that agreement no. 53 was not read. Art. 12 opens with 'Overeenkomstig de bepalingen van de collectieve arbeidsovereenkomst nr. 53'. Art. 1 of no. 53 (official NAR text, read by this reviewer at cnt-nar.be) defines temporary unemployment as full or partial suspension of the contract under art. 51 of the Act of 3 July 1978 (lack of work for economic reasons) only. So the ban may be limited to economic unemployment, or art. 12 may go further because it names no cause; the text does not settle this. The flat statement can mislead a company about when the ban and its heavy sanction (open-ended contract, 12 months without agency work) apply, for example with technical failure or bad weather. The Act separately excludes agency replacement for economic reasons and bad weather.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the second limitation by: 'Which causes of temporary unemployment art. 12 covers is not settled. The article names no cause, but it applies \"in accordance with\" National Labour Council agreement no. 53 of 23 February 1993, and art. 1 of that agreement defines temporary unemployment as suspension of the contract under art. 51 of the Act of 3 July 1978 (lack of work for economic reasons). Reading A: art. 12 covers only that unemployment. Reading B: art. 12 covers every cause. Independently of art. 12, art. 1, § 2, 1° of the Act of 24 July 1987 does not allow a worker whose contract is suspended for economic reasons or bad weather to be replaced by temporary work.' Replace the first condition by: 'The article applies to temporary unemployment in the undertaking and does not itself name the cause. It applies in accordance with National Labour Council agreement no. 53 of 23 February 1993, whose definition covers only suspension under art. 51 of the Act of 3 July 1978; whether other causes fall under art. 12 is not settled (see the limitations).' Archive no. 53 (https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-053.pdf) and quote arts. 1 and 2; until then keep the point as UNKNOWN and say that no. 53 is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says that the general rules of national agreement no. 53 apply to agency work in white-collar functions, and a limitation speaks of 'the rules of national agreement no. 53 on agency work'. No. 53 contains no agency-work rule as such: art. 2 forbids the employer to contract out to third parties the work normally done by the temporarily unemployed workers, and art. 1 ties it to art. 51 of the Act of 3 July 1978.",
+          "resolution": "OPEN",
+          "proposedCorrection": "In the exception write: 'the general rules of the Act of 24 July 1987 and of national agreement no. 108 apply to it'. In the fourth limitation replace the last sentence by: 'National agreement no. 53 (art. 2) forbids the employer to contract out to third parties the work normally done by workers who are temporarily unemployed under art. 51 of the Act of 3 July 1978; whether that reaches agency workers in white-collar functions is not settled here.'",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eddfc6f108e84c0434cd3f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f1432145494899631dbfce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724010f7078cfeb44b4529a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "National Labour Council agreement no. 53 of 23 February 1993 is not in the archive; read online at cnt-nar.be"
+      ],
+      "notes": "Quotes are correct; the scope statement is not supported once agreement no. 53 is read.",
+      "attestation": {
+        "propositionSha256": "89bc49d5c778b9f39ddfeee106e69ca07b56572bb4961b732a8716e03d5edd8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds PC 124 user undertakings, so a Belgian construction company under PC 124 that uses agency workers for manual work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a4b22e9a-3809-4d73-8ef9-d658e546e175",
+      "inputSha256": "6e191fe74b97b683a440a142398ff163d3116048d56c62e72cd5eba0192d5707",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record sets out the conditions of chapter III for the user undertaking but stops at arts. 7 and 8. Art. 9, in the same chapter, is not mentioned, and its first paragraph is not recorded in any other proposition found. Art. 9 is not among the articles sanctioned by art. 15.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition, or a separate record with a link from here: Art. 9 of the agreement (chapter III, conditions on the undertaking): agency work is possible only in the normal functions of the normal activity of the construction undertaking and according to its work rules, including the working hours stated there; a function in a regulated profession only with a user that itself meets the access conditions set by the board of fbz-fse Constructiv (lk-3fc62f94-3334-47ce-a677-9050d3724155). Quote: 'Uitzendarbeid is slechts mogelijk in de normale functies van de normale activiteit van de bouwonderneming en volgens de bepalingen van het arbeidsreglement met inbegrip van de daarin vermelde uurregelingen' (passage p-885245650cdeb31b65484f99). Breach of art. 9 is not listed in art. 15.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation names the unverified current texts (art. 30bis, art. 403 WIB 92, regional agency recognition) but not the royal decree of 29 January 2007 on access to the profession, which art. 7 cites, which is not archived, and for which the regions are now competent.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: 'The royal decree of 29 January 2007 on access to the profession is not archived. Access to the profession is now a regional matter, so whether and where its conditions still apply was not verified; art. 7 requires them only \"in voorkomend geval\".'",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df0003c42b20e391a06576f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258fb3e61696574336d6bee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f893a01906e298c9311c594",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-885245650cdeb31b65484f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63336353d48f250131c92cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eddfc6f108e84c0434cd3f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 29 January 2007 on access to the profession: not archived",
+        "Regional rules on recognition of agencies: not read"
+      ],
+      "notes": "Arts. 7, 8, 15 and 17 match; dates checked against arts. 19 and 32 of the Act of 1968.",
+      "attestation": {
+        "propositionSha256": "6e191fe74b97b683a440a142398ff163d3116048d56c62e72cd5eba0192d5707",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds PC 124 user undertakings, so a Belgian construction company under PC 124 that uses agency workers for manual work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b8a1565d-56d8-401f-b010-ab69549d513a",
+      "inputSha256": "25fe4c52fda6b7c1b2086652621ae87fb0188299c9810e3846b2961ceb008c6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-41f9bc2b728af4408dbd4550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79957891e2a623ed46d076e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82bf36008540b385a5f796e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcba660b8f3d47691ad240b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9b4e5aecc6b478bdba86f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48f594680d0669478015a577",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba363d14391a0769709a6175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e75c22e84083708091b13a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-954638b85775d01466dce50e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591cf406484acf078e008459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-673198e057bcd65bd5d3cbc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c8d051bd67bc89e2621d178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-793f29a23ca0b6beb7460cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6574bb8cbbcff977c408477c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6edce93f855e1fdfea07fdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a97418fae241b67ae94f16ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c80dcf120b61694b61a7f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf08a80364551377f3d64ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97c45b44e5d9cad22459afb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec913d022a68deec6a3f4a41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b021eeb544e287aacd4e1067",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8916542a499a0ed487181ae2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f0a0db5d684e3ca911dec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e44829585be2fbef060941d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aea565dda6372420894a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f10d37be0057b8e753a4cd24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40548867028329640005dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cced9b5fcab7ed9996a0ea7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85a59317d3973ab6969be3e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c733c503a868bb4f127292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-954001785c527da755c820e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f1e22026bff8b2811e48e85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e039303bf87e4359f6a75525",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa3cbef3ac35284d294b7b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89727b6d49ff2e7e3191202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07202676326dc00d245a7580",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Deposited version of the scale and any later scale: not archived"],
+      "notes": "All quoted rows checked in the archived PDF and against the per-kilometre tables; travel CAO 2019 and its amendments of 2023 and 2026 read.",
+      "attestation": {
+        "propositionSha256": "25fe4c52fda6b7c1b2086652621ae87fb0188299c9810e3846b2961ceb008c6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Covers a PC 124 employer whose manual workers travel by means other than the train.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c57b1226-2002-431e-b058-16c0da28ef1b",
+      "inputSha256": "7f88a3468175b22bb74d0085123afcbde088653fc4fa86cc9d0a488e663b2cf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-885245650cdeb31b65484f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05327ad65df6b7beca0dec82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d469053bd19b9c942a87a5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63336353d48f250131c92cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15bd395b4ba12898092f47ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fda164f08f57466303ad630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c198da84ead0a28a907b5eee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts. 5, 9, 10, 11 and 17 read; threshold, percentage and formula match.",
+      "attestation": {
+        "propositionSha256": "7f88a3468175b22bb74d0085123afcbde088653fc4fa86cc9d0a488e663b2cf7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds PC 124 user undertakings, so a Belgian construction company under PC 124 that uses agency workers for manual work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d9eacadf-df53-4e65-b61e-03662c16d2c8",
+      "inputSha256": "0e2b8c9efc82df50cc6b097ed3aca196c8db13509b310815321b766ce82db394",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-099f8d255a46c42b477cfa7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bd395b4ba12898092f47ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b42a833cb8b312d7942f7e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-681903adfa6167632bf3be74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b96ed8eecb11e197539b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91949b388b8d01fc6568e914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964cc172b2276c6afe8b0083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96d0b70f3bd9acd107471b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a90ef5b76a9d191c6b8ce31d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d98034bd3bfb7678527945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ba7748618e8ec327cf0b572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63336353d48f250131c92cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8c3897d91738003654b3b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c46e56f355fb9393d9ec7d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-808c90888fb96b2b1e5b75f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c29996c6903bb427b9276670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb07aad8446456c000b6324d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05327ad65df6b7beca0dec82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d469053bd19b9c942a87a5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bb63667885595a02d36714a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f47bc3fc09a20bb78d27ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4d9f2f7bbaeb911a91c4a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 4 and no. 108 arts. 2, 7, 19, 24 and 43 read; match.",
+      "attestation": {
+        "propositionSha256": "0e2b8c9efc82df50cc6b097ed3aca196c8db13509b310815321b766ce82db394",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds PC 124 user undertakings, so a Belgian construction company under PC 124 that uses agency workers for manual work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e50847e7-af5c-4a78-a322-36c3079f3d7c",
+      "inputSha256": "e20a9b0c81fbe1621cbd3afe678cc31091af51488b0705d312def71bad6c6a09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 3 of the agreement of 5 February 2026 (in force 1 January 2026) adds to art. 1 of the travel CAO that journeys to and from the place of planned winter training give rise to both interventions, expressly including this refund. The record cites that agreement for the bicycle rule but does not mention this; the sister record on the mobility allowance does.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: 'The deposited agreement of 5 February 2026 (pc124-cao-2026-02-05-travel, arts. 3 and 6) adds that, from 1 January 2026, journeys to and from the place where planned winter training is given also give rise to this refund (see lk-3d1e5e0a-e48b-4dbd-bf2b-07c8f33c3a47); no royal decree making that agreement generally binding is archived.'",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e23", "e24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41f9bc2b728af4408dbd4550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79957891e2a623ed46d076e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82bf36008540b385a5f796e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcba660b8f3d47691ad240b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9b4e5aecc6b478bdba86f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48f594680d0669478015a577",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba363d14391a0769709a6175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e75c22e84083708091b13a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-954638b85775d01466dce50e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591cf406484acf078e008459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-673198e057bcd65bd5d3cbc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c8d051bd67bc89e2621d178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-793f29a23ca0b6beb7460cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6574bb8cbbcff977c408477c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6edce93f855e1fdfea07fdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a97418fae241b67ae94f16ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c80dcf120b61694b61a7f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf08a80364551377f3d64ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97c45b44e5d9cad22459afb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec913d022a68deec6a3f4a41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b021eeb544e287aacd4e1067",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8916542a499a0ed487181ae2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73a53c72605d38cbb7a640e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07202676326dc00d245a7580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85a59317d3973ab6969be3e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c733c503a868bb4f127292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa3cbef3ac35284d294b7b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89727b6d49ff2e7e3191202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f1e22026bff8b2811e48e85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e039303bf87e4359f6a75525",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Deposited version of the scale and any later scale: not archived"],
+      "notes": "All quoted rows checked in the archived PDF; the ceiling from 284 km confirmed.",
+      "attestation": {
+        "propositionSha256": "e20a9b0c81fbe1621cbd3afe678cc31091af51488b0705d312def71bad6c6a09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Covers a PC 124 employer whose manual workers travel by means other than the train.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ead865ae-4144-42bb-9548-0e029e1a46fd",
+      "inputSha256": "c350814b195e7e1a5f83f64a4ece3ad2685418cd3fa9db1f5dfff40c3261b196",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63336353d48f250131c92cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61292c06fad2226bc6f4697f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e098df50599688f92a6bead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d48b25fa138422896be386c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ffb5255801e443eb5c5b9d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abafb40a2209717c34271210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fdcdf90640109a55df1fce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ec8569322046c04afae798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Current Constructiv safety-passport programme: not read"],
+      "notes": "Art. 3, the royal and ministerial decrees of 9 July 2024 and arts. 50bis and 50quinquies read; match.",
+      "attestation": {
+        "propositionSha256": "c350814b195e7e1a5f83f64a4ece3ad2685418cd3fa9db1f5dfff40c3261b196",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds PC 124 user undertakings, so a Belgian construction company under PC 124 that uses agency workers for manual work.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.9,
+      "detail": "run by the remote factory executor at a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.6,
+      "detail": "run by the remote factory executor at a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328"
+    },
+    {
+      "sourceId": "pc124-basic-safety-cao-binding-2023-02-17",
+      "sourceSha256": "564143a6d4b26700ee790a84c46ecd68de022f4a2af9d1d16cc88ec61c6ef2f8"
+    },
+    {
+      "sourceId": "pc124-basic-safety-cao-binding-2024-02-21",
+      "sourceSha256": "4b98f16bc9b29fff35f41aa9c0fddf462283aa3ddf965204153a8263130682b5"
+    },
+    {
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108"
+    },
+    {
+      "sourceId": "pc124-cao-2026-02-05-travel",
+      "sourceSha256": "b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a"
+    },
+    {
+      "sourceId": "pc124-safety-cao-binding-2026-09-03",
+      "sourceSha256": "087771c8ff6ee0ccce0c88aaccbb480ce2f203dcd69e126d32dfd10ff5771b31"
+    },
+    {
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce"
+    },
+    {
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "sourceSha256": "c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31"
+    },
+    {
+      "sourceId": "pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25",
+      "sourceSha256": "7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80"
+    },
+    {
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93"
+    },
+    {
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2"
+    },
+    {
+      "sourceId": "temporary-unemployment-control-card-ministerial-decree-2024-07-09",
+      "sourceSha256": "afea31b5f76e7e6145ce9902bae48ab0e4e05e94ce133bc6083261a41c8e922e"
+    },
+    {
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    }
+  ]
+}
