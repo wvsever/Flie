@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6",
   "kind": "obligation",
   "title": "Ghent police regulation on the execution of works, art. 10: works on the public road and works with a private occupation of the public road need a prior permit from the mayor under the police regulation on private occupation, which may set conditions to minimise hindrance; utility companies get a global annual permit for small or permanent maintenance works, but whoever the client or executor, a separate permit is needed for works lasting more than 5 calendar days; utility companies indemnify the city contractually against third-party claims; for works with major traffic hindrance the mayor may, after consulting the applicant, impose execution wholly or partly outside normal working hours",
@@ -88,7 +88,8 @@
     "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
     "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
     "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
-    "The NINF regulation's chapter III (annual authorisation) refers to this article; whether that chapter is in force is not in the copies (see the NINF propositions)."
+    "The NINF regulation's chapter III (annual authorisation) refers to this article; whether that chapter is in force is not in the copies (see the NINF propositions).",
+    "LR5 improvement 2026-12-24: split into lk-aa19facf-60a6-4907-87de-0c497303fbd5 (prior permit, with the art. 1bis exemptions of the private-occupation regulation), lk-20ada791-f2fa-44ac-bcbf-ebf989c979a1 (utility global annual permit and the 5-day limit), lk-54ce8eaa-595a-4e40-a057-259fc8dbd51f (utilities' indemnity) and lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 (mayor's off-hours power) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found this record compound (ATOMICITY, MAJOR). This record is kept unchanged as history; its successors carry the corrections."
   ],
   "secondOpinions": [
     {
@@ -98,5 +99,15 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four rules of art. 10 with different actors and triggers (prior permit; utility global annual permit with the 5-day limit; utilities' indemnity; mayor's off-hours power), with the power filed as a condition and the utility regime as an exception, and without the art. 1bis exemptions of the private-occupation regulation it refers to. Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-aa19facf-60a6-4907-87de-0c497303fbd5",
+      "lk-20ada791-f2fa-44ac-bcbf-ebf989c979a1",
+      "lk-54ce8eaa-595a-4e40-a057-259fc8dbd51f",
+      "lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130"
+    ]
+  }
 }

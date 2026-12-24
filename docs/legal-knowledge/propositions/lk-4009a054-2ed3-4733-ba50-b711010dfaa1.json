@@ -15,6 +15,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§3. Voor werken met verkeershinder is altijd een signalisatievergunning vereist, tenzij er\nandersluidende afspraken zijn gemaakt met de bevoegde dienst van de Stad Gent zoals voorzien in\nde deels afwijkende bepaling onder artikel 21 van dit reglement."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-fd1ebce99557eb0c366984ec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In deze code wordt onder verkeershinder verstaan:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-fd1ebce99557eb0c366984ec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hinder voor voetgangers en fietsers waarbij een veilige corridor moet\nworden voorzien wordt ook steeds aanzien als verkeershinder."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-c914d788249cf4d83bbac424",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als de doorgang niet voldoet, dan is dit een overtreding tegen de wegcode en wordt dit beschouwd\nals verkeershinder."
+    },
+    {
+      "id": "e5",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-4e5115a820e0af03d567ebbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. De overige bepalingen van dit reglement blijven van toepassing op dit hoofdstuk, met inbegrip\nvan de definities, tenzij er uitdrukkelijk van afgeweken wordt."
+    },
+    {
+      "id": "e6",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-89a183b981e86cae49c23ccf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor categorie 3 werken met verkeershinder en klantaansluitingen garandeert de Stad Gent geen standaard\nantwoordtermijn van 5 werkdagen."
+    },
+    {
+      "id": "e7",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-89a183b981e86cae49c23ccf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Er kunnen hieromtrent bilaterale afspraken gemaakt worden\nmet de bevoegde dienst. De Stad Gent kan steeds opleggen dat bepaalde werken categorie 3 enkel uitgevoerd\nmogen worden met een signalisatievergunning."
     }
   ],
   "actor": {
@@ -25,18 +85,24 @@
     "text": "Obtains a signalling permit.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "'Traffic hindrance' has the meaning of art. 57 (taking a traffic lane, or part of one so that alternating priority or temporary traffic lights are needed, including by the compulsory passage for cyclists or pedestrians; lifting or introducing one-way traffic, closing a street or introducing a diversion; insufficient passage for pedestrians and cyclists is also regarded as traffic hindrance); the Ghent interpretative note to art. 57 adds that hindrance for pedestrians and cyclists for which a safe corridor must be provided is always regarded as traffic hindrance. By art. 62, § 3 the definitions apply to chapter III unless expressly derogated from.",
+      "evidenceIds": ["e2", "e3", "e4", "e5"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Unless other arrangements were made with the competent service of the City of Ghent as provided in the partly deviating provision under art. 21.",
-      "evidenceIds": ["e1"]
+      "text": "Unless other arrangements were made with the competent service of the City of Ghent as provided in the partly deviating provision under art. 21. That provision says the City guarantees no standard 5-working-day answer term for signalling requests for category 3 works with traffic hindrance and customer connections, that bilateral arrangements on this may be made with the competent service, and that the City may always require that certain category 3 works be carried out only with a signalling permit.",
+      "evidenceIds": ["e1", "e6", "e7"]
     }
   ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1…21d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
-    "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records."
+    "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records.",
+    "LR5 improvement 2026-12-24: following a blind Opus initial review (claude-w25-rev-b), the art. 57 definition of traffic hindrance with its Ghent interpretative note (applicable to chapter III by art. 62, § 3) is added as a condition, and the exception now states what the art. 21 partly derogating provision says."
   ],
   "secondOpinions": [
     {

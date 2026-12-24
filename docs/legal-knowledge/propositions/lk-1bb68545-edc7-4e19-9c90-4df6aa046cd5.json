@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+  "kind": "reference",
+  "title": "Ghent NINF regulation, art. 66, § 2, third and fourth paragraphs (chapter III): the annual authorisation as such gives no priority over other occupations of public space; the holder can check via GIPOD, the City's digital portal or direct contact with the IPR whether a planned occupation conflicts with others; the IPR may always refuse the use of the authorisation at a given place or date because of a conflict with other occupations or other hindrance risks, and ask the holder to remove signalling already placed immediately",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-a40fdfe94250776da4819ed5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Via GIPOD, het digitaal portaal van de Stad Gent of rechtstreekse contactname met de bevoegde\ndienst (IPR) kan de houder van de jaartoelating nagaan of de geplande inname al dan niet conflicteert\nmet andere innames."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-a40fdfe94250776da4819ed5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De jaartoelating verleent als zodanig geen prioriteit ten opzichte van andere\ninnames van publieke ruimte."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-a40fdfe94250776da4819ed5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bevoegde dienst (IPR) kan het gebruik van de jaartoelating op een bepaalde plaats en/of datum\nsteeds weigeren wegens conflict met andere innames of andere hinderrisico’s, en de houder van de\njaartoelating verzoeken om reeds geplaatste signalisatie onmiddellijk te verwijderen."
+    }
+  ],
+  "actor": {
+    "text": "The competent service (IPR) of the City of Ghent, which may refuse a use, and the holder of an annual authorisation.",
+    "evidenceIds": ["e3", "e1"]
+  },
+  "action": {
+    "text": "States the effect of the authorisation (no priority) and the IPR's power to refuse a use and to ask for immediate removal of signalling already placed.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The holder can check via GIPOD, the City's digital portal or direct contact with the IPR whether the planned occupation conflicts with other occupations.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The refusal may be based on a conflict with other occupations or other hindrance risks, at a given place and/or date.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The IPR may refuse at any time (steeds); removal of signalling already placed is requested immediately (onmiddellijk).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1…21d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+    "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records.",
+    "Kind reference: the record states the effect of the authorisation and a power of the authority; the text says the IPR may request removal and states no separate sanction in this paragraph.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-6095ba47-8604-4349-88d0-4bab55e9ce40, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined separately amendable rules of art. 66, §§ 1-2 with different actors and triggers; this record states one of them. The original keeps its text and history."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Atomic successor of the compound original, from the same archived text."
+    }
+  ]
+}
