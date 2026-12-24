@@ -264936,8 +264936,31 @@
    "attempt": 1,
    "baseCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
    "claimedAt": "2026-12-24T20:45:59Z",
-   "completion": null,
-   "expiresAt": "2026-12-25T00:45:59Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-0849470c-b918-47ea-82a9-8141eb50ff51",
+     "lk-08a66e31-37d4-4c63-b12f-cf0fc2a1fbca",
+     "lk-09315409-b113-43c5-93b0-08f956935e67",
+     "lk-1c9ff0b0-2eeb-4e27-8c57-baa7e99140bb",
+     "lk-261f3106-945d-454d-8adb-1a3f1a192f37",
+     "lk-26820271-4502-4236-bba8-22858809ce8a",
+     "lk-2d28f234-0808-4782-abdc-2145254f3448",
+     "lk-3f2de6ce-7355-43e7-8980-05c812407de9",
+     "lk-48877c17-fa55-471f-bbfa-3c541f2f693c",
+     "lk-4fa61c41-6082-4d56-a83c-1cca22ee6b4a",
+     "lk-5b401d4e-7773-4eb0-a17c-d801b5ee9bd6",
+     "lk-67d9bb3b-6c41-40ba-a602-df1471227f60",
+     "lk-6f0d6d4b-84f2-479f-998b-5172bbdf22a1",
+     "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97",
+     "lk-a6a6457c-9d42-4db6-93fb-677fd75d7e15",
+     "lk-c2d0623d-324b-4e89-b914-788f84f0a6ae",
+     "lk-c7fe3326-293b-4ecb-ac18-7124884bcd87",
+     "lk-cbaf99ef-6573-4aa0-9bcd-06022abf0ebd",
+     "lk-e6d42f63-9898-4129-a8eb-027323d5c810"
+    ]
+   },
+   "expiresAt": null,
    "fence": 2248,
    "heartbeatAt": "2026-12-24T20:45:59Z",
    "history": [
@@ -264950,6 +264973,36 @@
      "requestDigest": "ec2ebb507860adc43c9aeaa3aeaef349f4f66be7f804d0f277a6e457e55a37f9",
      "requestId": "fr-1a30fcb4-dc20-4c28-971a-990379095cce",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-20261224-lr7-dates-127",
+     "at": "2026-12-24T20:55:16Z",
+     "baseCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "93a0b5889705a1ca2720cabfdddb929bf92a96c6066d512fb682d9c5d4d41702",
+     "requestId": "fr-1e9fc8b8-95c3-496b-879a-0fcf2bdbc04c",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "claude-20261224-lr7-dates-127",
+     "at": "2026-12-24T20:55:16Z",
+     "baseCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "93a0b5889705a1ca2720cabfdddb929bf92a96c6066d512fb682d9c5d4d41702",
+     "requestId": "fr-1e9fc8b8-95c3-496b-879a-0fcf2bdbc04c",
+     "to": "READY"
+    },
+    {
+     "actor": "claude-20261224-lr7-dates-127",
+     "at": "2026-12-24T20:55:16Z",
+     "baseCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "93a0b5889705a1ca2720cabfdddb929bf92a96c6066d512fb682d9c5d4d41702",
+     "requestId": "fr-1e9fc8b8-95c3-496b-879a-0fcf2bdbc04c",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -265033,7 +265086,7 @@
    "packageId": "lp-b397233683f0b4d68c2734af",
    "role": "REVIEWER",
    "session": "claude-20261224-lr7-dates-127",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -266774,5 +266827,5 @@
  },
  "fence": 2268,
  "ledgerVersion": "1.0.0",
- "revision": 4173
+ "revision": 4174
 }
