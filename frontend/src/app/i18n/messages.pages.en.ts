@@ -2125,6 +2125,49 @@ export const pagesEn = {
   'workers.eraseConfirm': 'Erase permanently',
   'workers.erased': 'Erased',
   'workers.eraseDone': 'Erased. The record is now {label}.',
+  'leaving.title': 'When a worker leaves',
+  'leaving.link': 'Leaving: dates and loose ends',
+  'leaving.linkFor': 'Leaving: dates and loose ends for {name}',
+  'leaving.period': 'employed from {from} to {to}',
+  'leaving.notFound': 'This is not an ended engagement of your own company.',
+  'leaving.dates': 'Papers and dates',
+  'leaving.c4':
+    'Unemployment certificate (C4): on the last working day at the latest, {date} if that is the last day worked.',
+  'leaving.employment': 'Certificate of employment: at the end of the contract, {date}.',
+  'leaving.dimona': 'Dimona exit: on {date} at the latest, the first working day after the end.',
+  'leaving.wage': 'Wages still due: on the first pay day after the end at the latest.',
+  'leaving.wage124':
+    'In PC 124, after a dismissal with notice: within four days of the end of the notice period. Whether those are working days is not stated.',
+  'leaving.account':
+    'Copy of the individual account: by {date}, two months after the end of the quarter.',
+  'leaving.holidays': 'Public holidays after the end that may still have to be paid:',
+  'leaving.holiday124': 'PC 124 only, within sixty days',
+  'leaving.holidaysIf':
+    'Nothing is due if the worker left without a serious cause or was dismissed for one, and never after the worker starts with a new employer.',
+  'leaving.datesHint':
+    'Flie counts working days from Monday to Friday, without public holidays. Your social secretariat may already make the C4 and the Dimona: ask it by these dates.',
+  'leaving.open': 'Still open in Flie',
+  'leaving.nothing': 'Nothing found.',
+  'leaving.shifts': 'Shifts planned after the last day: {days}.',
+  'leaving.absences': 'Absences planned after the last day: {days}.',
+  'leaving.weeks': 'Weeks with time that is not approved, starting on: {days}.',
+  'leaving.rest': 'Catch-up rest not given yet, for work on: {days}.',
+  'leaving.restPart': 'catch-up rest',
+  'leaving.vehicle': 'Vehicle still assigned: {vehicle}.',
+  'leaving.login': 'The worker’s sign-in is still active.',
+  'leaving.unread': 'Could not be read: {parts}.',
+  'leaving.openHint':
+    'Flie looks at the plan for the two months after the last day, at the last six weeks of time, and at catch-up rest for work in the last six weeks.',
+  'leaving.printFacts': 'Print this page',
+  'leaving.certificate': 'Certificate of employment',
+  'leaving.certificateHint':
+    'A draft to check and sign. The law allows only the start date, the end date and the kind of work, unless the worker asks for more. Flie does not keep what you type here.',
+  'leaving.work': 'Kind of work',
+  'leaving.printCertificate': 'Print the certificate',
+  'leaving.certificateText': '{company} declares that {worker} was employed from {from} to {to}.',
+  'leaving.signature': 'Date and signature of the employer:',
+  'leaving.source':
+    'Royal decree of 25 November 1991, art. 137; royal decree of 5 November 2002, art. 9; Act of 3 July 1978, art. 21; Act of 12 April 1965, art. 11; royal decree of 8 August 1980, art. 21; royal decree of 18 April 1974, art. 14; PC 124 agreement of 10 April 2008. Flie sends nothing and works out no pay. Not validated by a specialist.',
   'workers.welcome': 'Welcome',
   'workers.welcomeFor': 'Welcome of {name}',
   'workers.welcomeHint':

@@ -10,6 +10,11 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./official-identifiers').then((m) => m.OfficialIdentifiers),
   },
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
+  // A worker leaves: dates and loose ends (BC53, ADR 0095).
+  {
+    path: 'workers/leaving/:id',
+    loadComponent: () => import('./worker-leaving').then((m) => m.WorkerLeaving),
+  },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
   // The register of equipment inspections, a company choice (BC37, ADR 0111).
