@@ -1,7 +1,8 @@
 /**
  * What follows from an inspector's notice about unpaid wages (BC46, ADR 0098), worked out in the
  * browser: Wage Protection Act of 12 April 1965, art. 35/3, § 4. Joint liability starts after 14
- * working days and lasts at most one year. No text read says whether Saturday is a working day
+ * working days and lasts at most one year. That is for a company further down the chain; for one
+ * hired directly in construction only arts. 35/6/1 to 35/6/4 count, and the page says so. No text read says whether Saturday is a working day
  * here, so both days are given, the earliest first. Advice only.
  */
 import { belgianPublicHolidays } from '../shared/belgian-holidays';

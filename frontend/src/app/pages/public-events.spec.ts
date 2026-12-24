@@ -30,7 +30,7 @@ const EVENT: PublicEvent = {
   id: 'e1',
   projectId: 'p1',
   kind: 'circumstance',
-  occurredOn: shiftDays(today, -31),
+  occurredOn: shiftDays(today, -40),
   occurredAt: null,
   description: 'Old foundation in the trench',
   effect: null,
@@ -90,7 +90,7 @@ describe('PublicEvents (BC43)', () => {
   it('shows a period that ended, and says it differently once the letter was sent', async () => {
     await open([
       EVENT,
-      { ...EVENT, id: 'e2', kind: 'diary-entry', sentOn: shiftDays(today, -20) },
+      { ...EVENT, id: 'e2', kind: 'diary-entry', sentOn: shiftDays(today, -29) },
       { ...EVENT, id: 'e3', kind: 'diary-entry', sentOn: shiftDays(today, -1) },
     ]);
     const [first, second, third] = [...root().querySelectorAll('[data-event]')].map(

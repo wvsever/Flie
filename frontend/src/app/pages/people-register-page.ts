@@ -32,6 +32,12 @@ const REASONS = [
   'past-period',
   'self',
   'too-late',
+  'other-employer',
+  'unknown',
+  'hours',
+  'before-request',
+  'personal-data-key-missing',
+  'personal-data-unreadable',
 ] as const;
 
 export type Stored<F> = F & { readonly id: string; readonly version: number };

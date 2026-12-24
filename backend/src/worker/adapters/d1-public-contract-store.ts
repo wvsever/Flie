@@ -191,7 +191,8 @@ export class D1PublicContractStore implements PublicContractStore {
         .prepare(
           `DELETE FROM public_contracts WHERE project_id = ?1
              AND NOT EXISTS (SELECT 1 FROM public_claims WHERE project_id = ?1)
-             AND NOT EXISTS (SELECT 1 FROM public_events WHERE project_id = ?1)`,
+             AND NOT EXISTS (SELECT 1 FROM public_events WHERE project_id = ?1)
+             AND NOT EXISTS (SELECT 1 FROM public_advances WHERE project_id = ?1)`,
         )
         .bind(projectId),
       this.audit('project.public-contract-removed', projectId, {}, actorId, at),

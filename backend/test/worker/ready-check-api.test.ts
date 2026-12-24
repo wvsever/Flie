@@ -125,6 +125,12 @@ describe('the ready-to-start check reads', () => {
     expect(text).not.toContain(KIM);
   });
 
+  it('gives administrators alone the contracts a customer may still withdraw from (BC79)', async () => {
+    expect(await json(await read(admin))).toMatchObject({ withdrawals: [] });
+    await publish();
+    expect(await json(await read(supervisor))).not.toHaveProperty('withdrawals');
+  });
+
   it('gives a supervisor the dossier entries the check needs, without references or notes', async () => {
     for (const document of [
       {

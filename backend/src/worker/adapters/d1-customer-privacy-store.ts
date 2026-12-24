@@ -3,6 +3,8 @@ import type {
   CustomerErasureSubject,
   CustomerPrivacyStore,
 } from '../../application/privacy-ports';
+import { RENOVATION_LOAN_SCOPE } from '../../application/renovation-loans';
+import type { RecordSealer } from '../../application/sealed-records';
 import { ERASED_CUSTOMER_PREFIX, ERASED_EMAIL } from '../../domain/customers';
 
 /**
@@ -65,10 +67,16 @@ const SECTIONS: readonly { readonly name: string; readonly sql: string }[] = [
   },
 ];
 
+/** Quotations of the projects the customer has or had access to. ?1 is the customer id. */
+const THEIR_QUOTATIONS = `SELECT q.id FROM quotations q WHERE q.project_id IN
+  (SELECT a.project_id FROM customer_project_access a WHERE a.customer_id = ?1)`;
+
 /** D1 implementation of a customer's export and erasure. */
 export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
   constructor(
     private readonly db: D1Database,
+    /** Opens encrypted records for the export; null when the installation has no key. */
+    private readonly sealer: RecordSealer | null,
     private readonly newId: () => string = () => crypto.randomUUID(),
   ) {}
 
@@ -93,15 +101,40 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
   }
 
   async collectCustomer(customerId: string): Promise<CustomerDataExport['sections']> {
-    const results = await this.db.batch(
-      SECTIONS.map((section) => this.db.prepare(section.sql).bind(customerId)),
-    );
-    return Object.fromEntries(
-      SECTIONS.map((section, index) => [
-        section.name,
-        (results[index]?.results ?? []) as Record<string, unknown>[],
-      ]),
-    );
+    const results = await this.db.batch([
+      ...SECTIONS.map((section) => this.db.prepare(section.sql).bind(customerId)),
+      this.db
+        .prepare(
+          `SELECT l.quotation_id AS quotationId, l.sealed, l.created_at AS createdAt,
+             l.updated_at AS updatedAt
+           FROM renovation_loans l WHERE l.quotation_id IN (${THEIR_QUOTATIONS})
+           ORDER BY l.created_at, l.quotation_id`,
+        )
+        .bind(customerId),
+    ]);
+    const loans = (results.at(-1)?.results ?? []) as {
+      quotationId: string;
+      sealed: string;
+      createdAt: string;
+      updatedAt: string;
+    }[];
+    return {
+      ...Object.fromEntries(
+        SECTIONS.map((section, index) => [
+          section.name,
+          (results[index]?.results ?? []) as Record<string, unknown>[],
+        ]),
+      ),
+      renovationLoans: await Promise.all(
+        loans.map(async ({ sealed, ...row }) => {
+          const facts = await this.sealer?.open(RENOVATION_LOAN_SCOPE, row.quotationId, sealed);
+          // A record that does not open is named, never left out.
+          return typeof facts === 'object' && facts !== null
+            ? { ...row, ...facts }
+            : { ...row, unreadable: true };
+        }),
+      ),
+    };
   }
 
   async recordCustomerExport(actorId: string, customerId: string, at: string): Promise<void> {
@@ -143,6 +176,11 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
         `DELETE FROM auth_flows WHERE customer_invitation_id IN
            (SELECT id FROM customer_invitations WHERE customer_id = ?1) AND ${erased}`,
         `DELETE FROM customer_invitations WHERE customer_id = ?1 AND ${erased}`,
+        // Before the access rows: they say which quotations are the customer's.
+        `DELETE FROM audit_events WHERE resource_type = 'quotation'
+           AND action LIKE 'quotation.renovation-loan-%'
+           AND resource_id IN (${THEIR_QUOTATIONS}) AND ${erased}`,
+        `DELETE FROM renovation_loans WHERE quotation_id IN (${THEIR_QUOTATIONS}) AND ${erased}`,
         `DELETE FROM customer_project_access WHERE customer_id = ?1 AND ${erased}`,
         // Their own words: the visit and its history stay with the office's records.
         `DELETE FROM visit_flags WHERE customer_id = ?1 AND ${erased}`,

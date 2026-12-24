@@ -29,6 +29,8 @@ interface LetterText {
   readonly subject: Readonly<Record<PublicEventKind, string>>;
   readonly opening: Readonly<Record<PublicEventKind, (when: string) => string>>;
   readonly at: string;
+  /** Art. 80, § 1: the confirmation of an oral order goes to the leading official. */
+  readonly official: string;
   /** What the letter must still say when the office recorded no effect. */
   readonly effect: string;
   readonly effectMissing: string;
@@ -69,6 +71,7 @@ export const LETTERS: Readonly<Record<RequestLanguage, LetterText>> = {
         `Wij gaan niet akkoord met de vermelding van ${when} in het dagboek van de werken. Onze opmerkingen:`,
     },
     at: 'om',
+    official: 'Ter attentie van de leidend ambtenaar: [aan te vullen]',
     effect: 'Invloed op het verloop en de kostprijs van de opdracht',
     effectMissing: '[aan te vullen: kort de invloed op termijn en kostprijs]',
     closing: {
@@ -107,6 +110,7 @@ export const LETTERS: Readonly<Record<RequestLanguage, LetterText>> = {
         `Nous ne sommes pas d’accord avec la mention du ${when} dans le journal des travaux. Nos remarques :`,
     },
     at: 'à',
+    official: 'À l’attention du fonctionnaire dirigeant : [à compléter]',
     effect: 'Influence sur le déroulement et le coût du marché',
     effectMissing: '[à compléter : brièvement, l’influence sur le délai et le coût]',
     closing: {
@@ -145,6 +149,7 @@ export const LETTERS: Readonly<Record<RequestLanguage, LetterText>> = {
         `We do not agree with the entry of ${when} in the works diary. Our remarks:`,
     },
     at: 'at',
+    official: 'For the attention of the leading official: [to complete]',
     effect: 'Effect on the progress and cost of the contract',
     effectMissing: '[to complete: in brief, the effect on time and cost]',
     closing: {
@@ -177,6 +182,7 @@ export function letterOf(
     paragraphs: [
       `${text.from}${colon} ${facts.company}`,
       `${text.to}${colon} ${facts.authority}`,
+      ...(facts.kind === 'oral-order' ? [text.official] : []),
       `${text.contract}${colon} ${facts.reference === null ? facts.project : `${facts.project}, ${facts.reference}`}`,
       text.sending,
       text.opening[facts.kind](when),

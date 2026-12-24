@@ -33,11 +33,13 @@ import { SitePublicContractCard } from './site-public-contract';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
+import { SiteInspectionRepairs } from './site-inspection-repairs';
 import { SiteProducts } from './site-products';
 import { SiteSafetyRecords } from './site-safety-records';
 import { SiteWasteRemovals } from './site-waste-removals';
 import { SiteZoneCard } from './site-zone';
 import { SiteConditionLink } from './site-condition-link';
+import { SiteLogLinks } from './site-log-links';
 import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
 import { SiteWorkOrders } from './work-orders';
@@ -59,12 +61,14 @@ import { localToday } from '../shared/today';
     SiteQr,
     SiteRegionCard,
     SiteSafetyCard,
+    SiteInspectionRepairs,
     SiteProducts,
     SiteSafetyRecords,
     SiteWasteRemovals,
     SiteCoordinationCard,
     SiteZoneCard,
     SiteConditionLink,
+    SiteLogLinks,
     SiteSnags,
     SiteWorkOrders,
     SitePermits,
@@ -106,6 +110,14 @@ import { localToday } from '../shared/today';
             <a class="btn" [routerLink]="['/sites', site.id, 'weather-stop']">{{
               i18n.t('sites.weatherStop')
             }}</a>
+            <a class="btn" routerLink="/shortcomings" [queryParams]="{ site: site.id }">{{
+              i18n.t('shortcoming.title')
+            }}</a>
+            @if (site.projectId !== null) {
+              <a class="btn" [routerLink]="['/projects', site.projectId, 'stop']">{{
+                i18n.t('stop.title')
+              }}</a>
+            }
           </p>
           <nav class="jump-links" [attr.aria-label]="i18n.t('sites.jumpTo')">
             @for (jump of jumps(); track jump.id) {
@@ -169,6 +181,8 @@ import { localToday } from '../shared/today';
             [siteActive]="site.state === 'active'"
           />
 
+          <flie-site-inspection-repairs [siteId]="site.id" />
+
           <flie-site-products
             [siteId]="site.id"
             [canManage]="admin()"
@@ -206,6 +220,8 @@ import { localToday } from '../shared/today';
           />
 
           <flie-site-condition-link [siteId]="site.id" />
+
+          <flie-site-log-links [siteId]="site.id" [country]="site.country" [region]="site.region" />
 
           <flie-site-snags
             [siteId]="site.id"

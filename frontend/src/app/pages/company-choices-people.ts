@@ -11,13 +11,16 @@ import { I18n } from '../i18n/i18n.service';
 import { TextField } from '../shared/text-field';
 import type { CompanyChoices } from './company-choices';
 
-/** The office's registers about workers (ADRs 0141 to 0144), as the page saves them. */
+/** The office's registers about workers (ADRs 0141 to 0144 and 0154 to 0156), as the page saves them. */
 export interface PeopleChoices {
   readonly sickPayList: boolean;
   readonly sickPayListYears: number;
   readonly leaveBalance: boolean;
   readonly trainingRecords: boolean;
   readonly apprentices: boolean;
+  readonly flexiJobs: boolean;
+  readonly studentContracts: boolean;
+  readonly workerRequests: boolean;
 }
 export type PeopleChoiceCard = Exclude<keyof PeopleChoices, 'sickPayListYears'>;
 
@@ -26,11 +29,14 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'leaveBalance', link: '/plan/leave-balances' },
   { card: 'trainingRecords', link: '/plan/trainings' },
   { card: 'apprentices', link: '/plan/apprentices' },
+  { card: 'flexiJobs', link: '/plan/flexi-jobs' },
+  { card: 'studentContracts', link: '/plan/student-contracts' },
+  { card: 'workerRequests', link: '/plan/worker-requests' },
 ];
 
 /**
- * Four cards of Company choices (ADR 0045), each off until an administrator turns it on: the
- * sick-pay list, yearly leave, trainings, and apprentices. The page reads `values()` when it saves.
+ * Cards of Company choices (ADR 0045), each off until an administrator turns it on: the sick-pay
+ * list, yearly leave, trainings, apprentices, flexi-jobs, student contracts and written requests. The page reads `values()` when it saves.
  */
 @Component({
   selector: 'flie-company-choices-people',
@@ -141,6 +147,9 @@ export class CompanyChoicesPeople {
       leaveBalance: stored.leaveBalance ?? false,
       trainingRecords: stored.trainingRecords ?? false,
       apprentices: stored.apprentices ?? false,
+      flexiJobs: stored.flexiJobs ?? false,
+      studentContracts: stored.studentContracts ?? false,
+      workerRequests: stored.workerRequests ?? false,
     };
   });
   protected readonly years = linkedSignal(() => String(this.stored().sickPayListYears ?? 2));

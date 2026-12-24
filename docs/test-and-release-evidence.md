@@ -113,6 +113,8 @@
 | [EV-7d8e443e-c9a9-4398-b8c4-7b393e769a05](evidence/ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05.md#ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05) | Installed equipment and the installer's notices (BC56) |
 | [EV-da502441-a1f2-4d35-a3fc-49b8545aeb34](evidence/ev-da502441-a1f2-4d35-a3fc-49b8545aeb34.md#ev-da502441-a1f2-4d35-a3fc-49b8545aeb34) | Letters about traffic fines on company vehicles (BC60) |
 | [EV-3b8c73e5-5196-40e8-a453-a0a9187e0555](evidence/ev-3b8c73e5-5196-40e8-a453-a0a9187e0555.md#ev-3b8c73e5-5196-40e8-a453-a0a9187e0555) | Money in and out: payments, quotations, supplier invoices and bankruptcies (BC66, BC69, BC70, BC77) |
+| [EV-95513459-881a-45fa-b30f-7cba4c75911b](evidence/ev-95513459-881a-45fa-b30f-7cba4c75911b.md#ev-95513459-881a-45fa-b30f-7cba4c75911b) | Private customers, parties who do not deliver and stopped jobs (BC79, BC83, BC86, BC93) |
+| [EV-6f0a8d9c-2930-4c22-a917-786995485052](evidence/ev-6f0a8d9c-2930-4c22-a917-786995485052.md#ev-6f0a8d9c-2930-4c22-a917-786995485052) | Advance on a public contract, claims on a payment, visits by an inspector (BC81, BC82, BC92) |
 | [EV-47680c1b-57a3-4b67-ba66-96d103125e33](evidence/ev-47680c1b-57a3-4b67-ba66-96d103125e33.md#ev-47680c1b-57a3-4b67-ba66-96d103125e33) | The office's registers (BC67, BC72, BC73, BC78) |
 | [EV-85494e08-c2fe-423b-bbd7-9f910f6c8f58](evidence/ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58.md#ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58) | Photos of the street and the neighbours, and access notices (BC54) |
 | [EV-60ef5106-e5b7-459d-b1ad-7aec2fec9c39](evidence/ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39.md#ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39) | Dates of a public tender on its quotation (BC58) |
@@ -121,3 +123,6 @@
 | [EV-b3871fb5-c1ba-4a38-bcca-0026baf6c511](evidence/ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511.md#ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511) | Money held back and guarantees (BC68) |
 | [EV-171bd4c7-a348-4160-bde6-037e586b011d](evidence/ev-171bd4c7-a348-4160-bde6-037e586b011d.md#ev-171bd4c7-a348-4160-bde6-037e586b011d) | Maintenance contracts and their renewal (BC76) |
 | [EV-bd882264-a956-4a69-be4f-8a5f755a39c0](evidence/ev-bd882264-a956-4a69-be4f-8a5f755a39c0.md#ev-bd882264-a956-4a69-be4f-8a5f755a39c0) | Leave, trainings, apprentices and the sick-pay list (BC71, BC74, BC75, BC50) |
+| [EV-4f425e9f-982b-41b8-bf48-15cf6ebc1193](evidence/ev-4f425e9f-982b-41b8-bf48-15cf6ebc1193.md#ev-4f425e9f-982b-41b8-bf48-15cf6ebc1193) | Encrypted lists about flexi-jobs, students and written requests (BC89, BC90, BC91) |
+| [EV-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980](evidence/ev-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980.md#ev-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980) | Facilities, pollution, signs and pumping on a site (BC80, BC84, BC87, BC88) |
+| [EV-883223f4-18fc-4ac1-843e-b81e50b34797](evidence/ev-883223f4-18fc-4ac1-843e-b81e50b34797.md#ev-883223f4-18fc-4ac1-843e-b81e50b34797) | The nine points for a self-employed person (BC85) |

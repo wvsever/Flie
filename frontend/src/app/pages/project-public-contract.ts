@@ -19,11 +19,14 @@ import { afterPaint, holdFocus } from '../shared/focus';
 import { amountText, parseAmountCents, parseRateBasisPoints } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import {
+  decreeApplies,
   eInvoice,
   guaranteeOf,
+  releaseBy,
   type PublicClaim,
   type PublicContract,
 } from './public-contract-rules';
+import { PublicAdvanceNote } from './public-advance-note';
 import { PublicEvents } from './public-events';
 import { tenderFor, type ListedTender } from './tender-rules';
 import { acceptanceLines, claimLines } from './public-contract-text';
@@ -43,7 +46,7 @@ interface Editing {
  */
 @Component({
   selector: 'flie-project-public-contract',
-  imports: [ProjectRecognition, PublicEvents, RouterLink],
+  imports: [ProjectRecognition, PublicAdvanceNote, PublicEvents, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -141,6 +144,7 @@ interface Editing {
           } @empty {
             <p class="small">{{ i18n.t('publicContract.noClaims') }}</p>
           }
+          <flie-public-advance-note [projectId]="project().id" [claims]="claims()" />
           <p class="muted small">{{ i18n.t('publicContract.source') }}</p>
           <flie-public-events [contract]="contract" [project]="project().label" />
           <flie-project-recognition [project]="project()" [contract]="contract" />
@@ -283,6 +287,9 @@ export class ProjectPublicContract {
     if (contract === null) return [];
     const t = this.i18n.t.bind(this.i18n);
     const lines: string[] = [];
+    const decree = decreeApplies(contract.estimatedValueCents);
+    if (decree === 'no') lines.push(t('publicContract.belowDecree'));
+    if (decree === 'unknown') lines.push(t('publicContract.estimateMissing'));
     const guarantee = guaranteeOf(contract, this.project().contractValueExclVatCents);
     const percentage = `${String(contract.guaranteeBasisPoints / 100)}%`;
     if (contract.guaranteeBasisPoints === 0) lines.push(t('publicContract.noGuarantee'));
@@ -303,7 +310,22 @@ export class ProjectPublicContract {
             : t('publicContract.dueFirst', { first, second }),
         );
     }
+    if (
+      decree !== 'no' &&
+      contract.guaranteeBasisPoints > 0 &&
+      guarantee?.belowThreshold !== true
+    ) {
+      const release = releaseBy(contract);
+      lines.push(
+        release === null
+          ? t('publicContract.guaranteePost')
+          : t('publicContract.releaseBy', { day: this.i18n.formatLocalDate(release) }),
+      );
+    }
     lines.push(...acceptanceLines(contract, this.i18n));
+    if (decree !== 'no' && contract.provisionalOn === null && contract.finalOn === null)
+      lines.push(t('publicContract.askAcceptance'));
+    if (decree !== 'no' && contract.processingDays === 60) lines.push(t('publicContract.careTerm'));
     lines.push(t(`publicContract.eInvoice.${eInvoice(contract)}`));
     return lines;
   });
@@ -313,7 +335,13 @@ export class ProjectPublicContract {
     if (contract === null) return [];
     return this.claims().map((claim) => ({
       claim,
-      ...claimLines(claim, contract.processingDays, this.today(), this.i18n),
+      ...claimLines(
+        claim,
+        contract.processingDays,
+        this.today(),
+        this.i18n,
+        decreeApplies(contract.estimatedValueCents) !== 'no',
+      ),
     }));
   });
 
