@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-99725d9a-a75f-4ef8-b593-52e9f5f94850",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.6.1.2.8 § 3 and 5.17.4.2.8 § 3 (underground tanks, versions from 1 January 2025): outside water-catchment areas and protection zones the inspection intervals may be deviated from when a control method recognised by the environmental-permit division estimates the tank's condition and remaining minimum service life; tanks are permanently taken out of service under arts. 5.6.1.2.13 or 5.17.4.2.13 on the earlier of the end of the calculated or expected service life under annex 5.17.2 and the end of the remaining minimum service life, unless the expert extends the service life with an accepted control method and issues a certificate",
@@ -126,6 +126,7 @@
     "Chapter 5.6 covers classified storage of flammable liquids (rubric 6.4) and section 5.17.4 classified stores of dangerous liquids (rubric 17, groups 1-3 defined in art. 1.1.2); which regime applies to a given depot tank depends on its classification and CLP labelling (see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4) and was not verified; the environmental permit may set other or additional conditions.",
     "The service life comes from the annex 5.17.2 construction documents, which apply to tanks built from 1 January 2025; how this paragraph applies to older tanks without a stated service life was not established.",
     "Decommissioning itself (emptying, cleaning and removal within 36 months) is covered by the proposition on arts. 5.6.1.2.13 and 5.17.4.2.13.",
+    "LR5 improvement 2026-12-23: split into lk-e27b644b-d2d5-48c6-ab60-229cafd9633e (§ 3, first subparagraph: deviation from the inspection periods, an exception to lk-5b2ac537-dbe0-4192-a802-db0b21fcd8be) and lk-1644167d-c14d-4d52-9ea0-b28ba0344edd (§ 3, second and third subparagraphs: date of definitive decommissioning and its extension); this record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -136,14 +137,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "2e2a8b0c6582ea3921c8e7768da7571a7527e87cd8f414e992d2d9e0cbbec08a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 5.6.1.2.8 §§ 1-3 and 5.17.4.2.8 §§ 1-3 of VLAREM II (version from 1 January 2025) were read and the deviation, decommissioning dates and extension are quoted exactly. It concerns a construction company that runs a classified underground tank at its depot; how it applies to older tanks without a stated service life stays open, as its limitations say."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the deviation from the inspection periods of §§ 1 and 2 (§ 3, first subparagraph) with the separate rule on the date of definitive decommissioning and its extension (§ 3, second and third subparagraphs), and stating the deviation as an exception to decommissioning; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-8ebda56fea8d39c3cbb668f1) asked for the split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-e27b644b-d2d5-48c6-ab60-229cafd9633e",
+      "lk-1644167d-c14d-4d52-9ea0-b28ba0344edd"
+    ]
   }
 }

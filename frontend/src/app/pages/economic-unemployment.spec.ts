@@ -27,6 +27,12 @@ const CHOICES: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    groundPlansNote: null,
+    equipmentRegister: null,
+    accidentLog: null,
+    weatherList: null,
+    limosaSeen: null,
+    chainCheck: null,
   },
   version: 0,
 };

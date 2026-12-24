@@ -11,10 +11,11 @@ import { Api } from '../api/api';
 import type { MyDay } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
 import { AccountCache } from '../offline/account-cache';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { localToday } from '../shared/today';
-import type { CrewSitePermit } from './site-permit-rules';
+import { crewSignNotes, type CrewSignNote, type CrewSitePermit } from './site-permit-rules';
 import { permitName } from './site-permits';
 
 /** The longest condition shown on a permit's one line; the whole text is one tap away. */
@@ -95,6 +96,9 @@ const KEY_CONDITION_MAX = 80;
                   @if (permit.conditions !== null) {
                     <p class="conditions">{{ permit.conditions }}</p>
                   }
+                  @for (note of signs(permit); track note) {
+                    <p class="small" data-signs>{{ i18n.t(note) }}</p>
+                  }
                 </details>
               </li>
             }
@@ -160,6 +164,13 @@ export class CrewPermits implements OnInit {
 
   protected name(permit: CrewSitePermit): string {
     return permitName(this.i18n, permit);
+  }
+
+  /** The lines on signs for this permit's kind and region, until 31 May 2027. */
+  protected signs(permit: CrewSitePermit): MessageKey[] {
+    return crewSignNotes(permit, localToday(this.company.timeZone())).map(
+      (note: CrewSignNote): MessageKey => `crewPermits.${note}`,
+    );
   }
 
   private async load(): Promise<void> {

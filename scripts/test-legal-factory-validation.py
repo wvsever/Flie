@@ -739,6 +739,17 @@ class WorkflowTest(unittest.TestCase):
         dispatch = next(step for step in wake["steps"] if "legal-factory-bulk-wake.py dispatch" in step.get("run", ""))
         self.assertIn("steps.bulk_hint.outcome == 'success'", dispatch["if"])
         self.assertIn("steps.bulk_hint.outputs.ready == '1'", dispatch["if"])
+        # Reviews left over from a full batch must not wait for a new submission or the delayed schedule.
+        self.assertEqual(planner["id"], "bulk_plan")
+        self.assertEqual(jobs["publish"]["outputs"], {"bulk_more": "${{ steps.bulk_plan.outputs.bulk_more }}"})
+        follow = jobs["continue-bulk"]
+        self.assertEqual(follow["needs"], "publish")
+        self.assertEqual(follow["permissions"], {"contents": "read", "actions": "write"})
+        self.assertIn("needs.publish.result == 'success'", follow["if"])
+        self.assertIn("needs.publish.outputs.bulk_more == '1'", follow["if"])
+        self.assertIn("github.ref == 'refs/heads/main'", follow["if"])
+        self.assertNotIn("inputs.mode == 'bulk'", follow["if"])  # a bulk run continues only after progress
+        self.assertIn("legal-factory-bulk-wake.py dispatch", follow["steps"][-1]["run"])
         recovery = jobs["recover-publication-prs"]
         self.assertIn("inputs.mode == 'publication'", recovery["if"])
         recovery_step = recovery["steps"][-1]
