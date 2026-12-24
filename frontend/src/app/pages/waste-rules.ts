@@ -115,8 +115,8 @@ export function emptyFields(removal: WasteRemoval): RegisterField[] {
  * up to it Brudalex, art. 1.5, § 2, 4°, exempts it.
  */
 export const BRUSSELS_OWN_KILOGRAMS = 500;
-/** The saved wording of the Flemish sorting list (VLAREMA, art. 4.3.2) ends the day before. */
-export const FLEMISH_LIST_ENDS = '2027-01-01';
+/** From this day the Flemish sorting list (VLAREMA, art. 4.3.2) has three more kinds, 30° to 32°. */
+export const FLEMISH_LIST_GROWS = '2027-01-01';
 
 export type WasteNote = 'no-receipt' | 'brussels-own' | 'flemish-2027';
 
@@ -131,7 +131,7 @@ export function wasteNotes(removal: WasteRemoval, region: SiteRegion | null): Wa
     removal.documentKind !== 'traceability-document'
   )
     notes.push('brussels-own');
-  if (region === 'flanders' && removal.removedOn >= FLEMISH_LIST_ENDS) notes.push('flemish-2027');
+  if (region === 'flanders' && removal.removedOn >= FLEMISH_LIST_GROWS) notes.push('flemish-2027');
   return notes;
 }
 

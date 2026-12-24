@@ -9281,6 +9281,511 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /inspection-visits:
+    get:
+      operationId: listInspectionVisits
+      summary: Visits by an inspectorate and what follows them (administrators, BC92, ADR 0159).
+      description: >-
+        Open visits first. The facts are stored encrypted (ADR 0153); 503 personal-data-key-missing without the
+        installation's key, 503 personal-data-unreadable when a stored text does not open. The days defenceBy, payBy,
+        appealBy and stopAppealBy are advice and null for a period Flie does not know. While the company choice
+        inspectionVisits is off, enabled is false and what is still there is listed so that it can be removed. A reading
+        that returns a visit is audited.
+      responses:
+        '200':
+          description: The visits.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, visits]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 10 }
+                  visits:
+                    { type: array, items: { $ref: '#/components/schemas/InspectionVisitView' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addInspectionVisit
+      summary: Record a visit under an id the browser chose (administrators).
+      description: 409 switched-off while the company choice is off, too-many-records above 500.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/InspectionVisitFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: The same request came before; nothing changed. }
+        '201':
+          description: The stored visit.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit: { $ref: '#/components/schemas/InspectionVisit' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /inspection-visits/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateInspectionVisit
+      summary: Change a visit against the version read (administrators).
+      description: 422 closedOn stop-not-lifted while an order to stop the work has no day it was lifted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/InspectionVisitFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored visit.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit: { $ref: '#/components/schemas/InspectionVisit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeInspectionVisit
+      summary: Remove a visit with its photos, also while the choice is off or the key is missing (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /inspection-visits/{id}/shifts:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listShiftsAfterStop
+      summary: Shifts still planned at the site while an order to stop the work is not lifted (administrators).
+      description: From today, at most 100; empty without such an order. Flie removes none of them.
+      responses:
+        '200':
+          description: The shifts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [shifts]
+                properties:
+                  shifts:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, startsAt, endsAt, workerName]
+                      properties:
+                        date: { type: string, format: date }
+                        startsAt: { type: string }
+                        endsAt: { type: string }
+                        workerName: { type: string }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /inspection-visits/{id}/repairs/{lineId}/finish:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: lineId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: finishInspectionRepair
+      summary: Say that a repair was done today (administrators, and who supervises the site today).
+      description: A repeat changes nothing and answers with the day already stored.
+      responses:
+        '200':
+          description: The day it was done.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [doneOn]
+                properties:
+                  doneOn: { type: string, format: date }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /inspection-visits/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getInspectionVisitPhoto
+      summary: A photo's bytes (administrators; a supervisor for an open repair at the own site).
+      description: Stored encrypted (ADR 0159). Served with Cache-Control private, no-store and nosniff.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putInspectionVisitPhoto
+      summary: Upload a photo of a line, or of a paper, under the work-order photo rules (ADR 0010).
+      description: >-
+        A supervisor may only add one to an open repair at the own site. At most 2 MiB, WebP, JPEG or PNG matching the
+        Content-Type header. A repeat answers 200 with replayed true. 409 reasons are switched-off, too-many-photos (30
+        per visit), storage-budget and mutation-reused. A demo installation answers 403 demo-disabled; one without photo
+        storage 503.
+      parameters:
+        - name: line
+          in: query
+          description: The line the photo shows; without it, a paper of the visit.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  photo: { $ref: '#/components/schemas/InspectionVisitPhoto' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeInspectionVisitPhoto
+      summary: Remove one photo (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/inspection-repairs:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listInspectionRepairs
+      summary: What an inspectorate asked to repair at this site (administrators, and who supervises it today).
+      description: >-
+        Only the lines about a repair of open visits; nothing of a letter, a fine or an order. Empty while the company
+        choice is off. 404 for anybody who does not supervise the site.
+      responses:
+        '200':
+          description: The repairs.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [repairs]
+                properties:
+                  repairs:
+                    type: array
+                    items:
+                      type: object
+                      required: [visitId, lineId, text, ordered, atOnce, dueOn, doneOn, photoIds]
+                      properties:
+                        visitId: { type: string, format: uuid }
+                        lineId: { type: string, format: uuid }
+                        text: { type: string }
+                        ordered: { type: boolean }
+                        atOnce: { type: boolean }
+                        dueOn: { type: [string, 'null'], format: date }
+                        doneOn: { type: [string, 'null'], format: date }
+                        photoIds: { type: array, items: { type: string, format: uuid } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /payment-holds:
+    get:
+      operationId: listPaymentHolds
+      summary: Letters by which a creditor claims what the company owes to another company (administrators, BC82, ADR 0158).
+      description: >-
+        Open letters first. The facts are stored encrypted (ADR 0153); 503 personal-data-key-missing without the
+        installation's key, 503 personal-data-unreadable when a stored text does not open. While the company choice
+        paymentHolds is off, enabled is false and what is still there is listed so that it can be removed. A reading that
+        returns a letter is audited.
+      responses:
+        '200':
+          description: The letters.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, holds]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 10 }
+                  holds: { type: array, items: { $ref: '#/components/schemas/PaymentHold' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPaymentHold
+      summary: Record a letter under an id the browser chose (administrators).
+      description: >-
+        409 switched-off while the company choice is off, too-many-records above 500. Flie blocks no payment and sends no
+        declaration.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PaymentHoldFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: The same request came before; nothing changed. }
+        '201':
+          description: The stored letter.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hold: { $ref: '#/components/schemas/PaymentHold' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /payment-holds/companies:
+    get:
+      operationId: listClaimedCompanies
+      summary: The companies with an open claim, for the warning before a payment (administrators).
+      description: Company numbers and how many claims, nothing else of a letter; empty while the company choice is off.
+      responses:
+        '200':
+          description: The companies.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [companies]
+                properties:
+                  companies:
+                    type: array
+                    items:
+                      type: object
+                      required: [companyNumber, claims]
+                      properties:
+                        companyNumber: { type: string }
+                        claims: { type: integer, minimum: 1 }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /payment-holds/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePaymentHold
+      summary: Change a letter against the version read (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PaymentHoldFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored letter.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hold: { $ref: '#/components/schemas/PaymentHold' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePaymentHold
+      summary: Remove a letter, also while the choice is off or the key is missing (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/public-advance:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getPublicAdvance
+      summary: The advance on a public works contract (administrators, BC81, ADR 0157).
+      description: >-
+        What the office read in the contract documents, with the project's value, the contract's estimate, the sum of its
+        claims without VAT and the company's size. Whether an advance is due is worked out by the browser, as advice.
+        404 when the project is not marked as a public works contract.
+      responses:
+        '200':
+          description: The facts; advance is null when nothing is recorded, size while the company chose none.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicAdvanceFacts' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: savePublicAdvance
+      summary: Save the facts against the version read (administrators).
+      description: >-
+        Version 0 records them for the first time; 409 stale-version when somebody saved since. The day and the amount
+        received come together. Flie sends no request and books no money.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PublicAdvanceFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  advance: { $ref: '#/components/schemas/PublicAdvance' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePublicAdvance
+      summary: Remove the recorded facts about the advance (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/stop:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getProjectStop
+      summary: What a stopped job needs for its settlement (BC93, ADR 0147).
+      description: >-
+        A supervisor of one of the project's sites today reads the goods and the later shifts of the sites they supervise,
+        without amounts, and the day it stopped; the rest is for administrators. The browser works out the sheet; Flie says
+        nothing about what is owed and cancels nothing.
+      responses:
+        '200':
+          description: What Flie holds, with what the office recorded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectStopPage'
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveProjectStop
+      summary: Record that the job stopped, against the version read (administrators).
+      description: >-
+        Version 0 records it for the first time; 409 stale-version when somebody saved since. The share carried out names
+        lines of the project's accepted quotations.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ProjectStopFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [stop]
+                properties:
+                  stop: { $ref: '#/components/schemas/ProjectStop' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeProjectStop
+      summary: Remove the record that the job stopped (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/stop-hours:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getProjectStopHours
+      summary: Approved hours at the project's sites, as one total without names (BC93, ADR 0147).
+      description: >-
+        For administrators, and for a supervisor over the sites they supervise today. A session counts when its worker's
+        week was approved. At most 371 days are read; complete is false when the job is longer.
+      responses:
+        '200':
+          description: The total.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [minutes, from, complete]
+                properties:
+                  minutes: { type: integer, minimum: 0 }
+                  from: { type: [string, 'null'], format: date }
+                  complete: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/acceptance:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -10302,6 +10807,713 @@ paths:
         '413': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/facilities:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSiteFacilities
+      summary: Who provides toilets, washing place, canteen and first aid (administrators, BC80, ADR 0149).
+      description: >-
+        planned counts the crew planned together per day from today in the draft plan; the numbers the sector agreement asks
+        for are worked out in the browser.
+      responses:
+        '200':
+          description: What is recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteFacilitiesPage' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveSiteFacilities
+      summary: Save the card against the version read; version 0 saves it for the first time.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SiteFacilitiesFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200': { description: 'The stored card, as { card }.' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSiteFacilities
+      summary: Remove the card.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/pollution:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSitePollution
+      summary: Pollution on the site and who was told (BC84, ADR 0150).
+      description: >-
+        Administrators, and the site's supervisor today; 404 for anyone else.
+        While the company choice pollutionLog is off, enabled is false and the lists are empty.
+      responses:
+        '200':
+          description: What is recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PollutionPage' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/pollution-events:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addPollutionEvent
+      summary: Record pollution that was caused or found; Flie tells no authority.
+      description: >-
+        409 switched-off while the company choice pollutionLog is off, site-archived, too-many-records at 1000, mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PollutionFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PollutionEvent' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /pollution-events/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePollutionEvent
+      summary: Change the facts against the version read.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PollutionFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PollutionEvent' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePollutionEvent
+      summary: Remove the event with its photos and notices, also while the choice is off.
+      description: >-
+        An administrator removes any; a supervisor what they recorded themselves.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /pollution-events/{id}/notices:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addPollutionNotice
+      summary: Record that somebody was told.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PollutionNoticeFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PollutionNotice' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /pollution-notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removePollutionNotice
+      summary: Remove one line about who was told.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /pollution-events/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getPollutionPhoto
+      summary: A photo's bytes, with the access of its site; administrators only while the choice is off.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putPollutionPhoto
+      summary: Upload a photo of the record under the work-order photo rules (ADR 0010).
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header. A repeat answers 200; 409
+        reasons are switched-off, too-many-photos (5 per record), storage-budget and mutation-reused. The photo itself is
+        not encrypted.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201': { description: Stored. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePollutionPhoto
+      summary: Remove one photo.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/signs:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSiteSigns
+      summary: Who answers for the signs, the rounds and the calls (BC87, ADR 0151).
+      description: >-
+        Administrators, and the site's supervisor today; 404 for anyone else.
+        While the company choice signRounds is off, enabled is false and the lists are empty.
+        What a record says is stored encrypted (ADR 0153); 503
+        personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: What is recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignPage' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSiteSigns
+      summary: Remove everything recorded about the site's signs (administrators).
+      description: >-
+        Also while the choice is off and without the encryption key.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/sign-contacts:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addSignContact
+      summary: Record who answers for the signs (administrators).
+      description: >-
+        409 switched-off while the company choice signRounds is off, site-archived, too-many-records at 1000, mutation-reused.
+        no-permit when the site has no street permit recorded.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SignContactFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/SignContact' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/sign-rounds:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addSignRound
+      summary: Record a round along the signs.
+      description: >-
+        409 switched-off while the company choice signRounds is off, site-archived, too-many-records at 1000, mutation-reused.
+        no-permit when the site has no street permit recorded.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SignRoundFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/SignRound' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/sign-calls:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addSignCall
+      summary: Record a call about the signs.
+      description: >-
+        409 switched-off while the company choice signRounds is off, site-archived, too-many-records at 1000, mutation-reused.
+        no-permit when the site has no street permit recorded.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SignCallFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/SignCall' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /sign-contacts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateSignContact
+      summary: Change a contact against the version read (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SignContactFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/SignContact' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /sign-rounds/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateSignRound
+      summary: Change a round against the version read.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SignRoundFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/SignRound' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /sign-calls/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateSignCall
+      summary: Change a call against the version read.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SignCallFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/SignCall' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /sign-records/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeSignRecord
+      summary: Remove a contact, a round with its photos, or a call.
+      description: >-
+        Also while the choice is off and without the encryption key. A supervisor removes what they recorded themselves.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /sign-records/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getSignPhoto
+      summary: A photo's bytes, with the access of its site; administrators only while the choice is off.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putSignPhoto
+      summary: Upload a photo of the record under the work-order photo rules (ADR 0010).
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header. A repeat answers 200; 409
+        reasons are switched-off, too-many-photos (5 per record), storage-budget and mutation-reused. The photo itself is
+        not encrypted.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201': { description: Stored. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSignPhoto
+      summary: Remove one photo.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/pumping:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSitePumping
+      summary: Pumping groundwater and its meter readings (BC88, ADR 0152).
+      description: >-
+        Administrators, and the site's supervisor today; 404 for anyone else.
+        While the company choice pumpingLog is off, enabled is false and the lists are empty.
+      responses:
+        '200':
+          description: What is recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PumpingPage' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/pumping-jobs:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addPumpingJob
+      summary: Record a pumping job; Flie sends no notification or return.
+      description: >-
+        409 switched-off while the company choice pumpingLog is off, site-archived, too-many-records at 1000, mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PumpingJobFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PumpingJob' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /pumping-jobs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePumpingJob
+      summary: Change the job against the version read.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PumpingJobFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PumpingJob' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePumpingJob
+      summary: Remove the job with its readings, also while the choice is off.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /pumping-jobs/{id}/readings:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addPumpingReading
+      summary: Record a meter reading; one below the last is stored too.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PumpingReadingFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PumpingReading' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /pumping-readings/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removePumpingReading
+      summary: Remove a reading.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /pumping-years:
+    get:
+      operationId: getPumpingYear
+      summary: Every job that pumped in a calendar year, with all its readings (administrators).
+      parameters:
+        - name: year
+          in: query
+          required: true
+          schema: { type: integer, minimum: 2000, maximum: 2199 }
+      responses:
+        '200':
+          description: The jobs, by site.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PumpingYear' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/condition:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -10975,6 +12187,501 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /flexi-jobs:
+    get:
+      operationId: listFlexiJobs
+      summary: Flexi-jobs with the company itself (administrators, BC89, ADR 0154).
+      description: >-
+        While the company choice flexiJobs is off, enabled is false and the lists are empty. The records are stored
+        encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records, engagements]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/FlexiJob' }
+                  engagements:
+                    type: array
+                    items: { $ref: '#/components/schemas/ContractEngagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addFlexiJob
+      summary: Record one (administrators).
+      description: >-
+        One per engagement with the company itself, otherwise 409 already-there or 422 other-employer. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice flexiJobs is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/FlexiJobFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiJob' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiJob' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /flexi-jobs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateFlexiJob
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/FlexiJobFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiJob' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeFlexiJob
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /flexi-jobs/day:
+    get:
+      operationId: readFlexiDay
+      summary: Who is planned as a flexi-job worker today or tomorrow (administrators).
+      description: >-
+        The draft plan of that day with what is recorded and the starts recorded, for the notes of the ready-to-start
+        check. The browser works out the notes.
+      parameters:
+        - name: date
+          in: query
+          required: false
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: What was found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiDay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /flexi-jobs/{id}/records:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readFlexiRecords
+      summary: Start and stop of each approved session of one flexi-job (administrators).
+      description: >-
+        At most 92 days. Sessions of a week that is not approved are only counted.
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: What was found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FlexiRecords' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /student-contracts:
+    get:
+      operationId: listStudentContracts
+      summary: Student contracts with the company itself (administrators, BC90, ADR 0155).
+      description: >-
+        While the company choice studentContracts is off, enabled is false and the lists are empty. The records are
+        stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records, engagements]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/StudentContract' }
+                  engagements:
+                    type: array
+                    items: { $ref: '#/components/schemas/ContractEngagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addStudentContract
+      summary: Record one (administrators).
+      description: >-
+        One per engagement with the company itself, otherwise 409 already-there or 422 other-employer. A birth date,
+        school and certificate have no field. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice studentContracts is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/StudentContractFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentContract' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentContract' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /student-contracts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateStudentContract
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/StudentContractFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentContract' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeStudentContract
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /student-contracts/plan:
+    get:
+      operationId: readStudentPlan
+      summary: What the notes beside the plan need about students (administrators).
+      description: >-
+        At most 62 days. The days of economic unemployment run up to the week after the range, for the whole company.
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: What was found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentPlan' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /student-contracts/{id}/hours:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readStudentHours
+      summary: One student contract, with declared, approved and planned hours per quarter of a year (administrators).
+      description: >-
+        Work across the end of a quarter counts in each quarter for its own part. The year is this year when left out.
+      parameters:
+        - name: year
+          in: query
+          required: false
+          schema: { type: integer }
+      responses:
+        '200':
+          description: What was found.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentHours' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /worker-requests:
+    get:
+      operationId: listWorkerRequests
+      summary: Written requests of workers that need an answer (administrators, BC91, ADR 0156).
+      description: >-
+        Each reading is audited. While the company choice workerRequests is off, enabled is false and the list is
+        empty. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkerRequest' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkerRequest
+      summary: Record one (administrators).
+      description: >-
+        The motive, the reason of a dismissal and the letter have no field. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice workerRequests is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkerRequestFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkerRequest' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkerRequest' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /worker-requests/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkerRequest
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkerRequestFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkerRequest' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkerRequest
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worker-requests/due:
+    get:
+      operationId: listDueWorkerRequests
+      summary: Requests still to answer, without the worker (administrators), for the Overview.
+      responses:
+        '200':
+          description: Empty while the company choice workerRequests is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [requests]
+                properties:
+                  requests:
+                    type: array
+                    items:
+                      type: object
+                      required: [kind, madeOn, size, adviserConfirmed]
+                      properties:
+                        kind:
+                          { type: string, enum: [time-credit, predictable-work, dismissal-reasons] }
+                        madeOn: { type: string, format: date }
+                        size: { type: [string, 'null'], enum: [up-to-10, 11-to-19, 20-plus, null] }
+                        adviserConfirmed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /weather-notice-numbers:
+    get:
+      operationId: listWeatherNoticeNumbers
+      summary: The numbers on the RVA's receipts for bad-weather notices (administrators, BC6, ADR 0091).
+      description: >-
+        Typed by the office; Flie sends no notice and can't check them. While the company choice
+        weatherAbsences is off, enabled is false and the list is empty. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WeatherNoticeNumber' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWeatherNoticeNumber
+      summary: Record one (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 already-there when the worker has a number for that month, choice-off
+        while the company choice weatherAbsences is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WeatherNoticeNumberFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeatherNoticeNumber' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeatherNoticeNumber' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /weather-notice-numbers/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWeatherNoticeNumber
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WeatherNoticeNumberFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeatherNoticeNumber' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWeatherNoticeNumber
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /customer-payments:
     get:
       operationId: listCustomerPayments
@@ -11237,6 +12944,142 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /shortcomings:
+    get:
+      operationId: listShortcomings
+      summary: Subcontractors and suppliers who did not deliver (BC86, ADR 0146).
+      description: >-
+        Open files first. A supervisor gets the files of the sites they supervise today, without costs and owedCents.
+      responses:
+        '200':
+          description: The files.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [canManage, files]
+                properties:
+                  canManage: { type: boolean }
+                  files:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Shortcoming'
+                        - type: object
+                          required: [siteLabel]
+                          properties:
+                            siteLabel: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addShortcoming
+      summary: Start a file (administrators, and supervisors for a site they supervise).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused, 2,000 files
+        409 too-many-records. Exactly one of employerId and orderId. A supervisor's costs, term and other office fields are
+        ignored. The proof keeps the words Flie holds when it is picked.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ShortcomingRequest'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Started.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [file, replayed]
+                properties:
+                  file: { $ref: '#/components/schemas/Shortcoming' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /shortcomings/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateShortcoming
+      summary: Change a file against the version read.
+      description: >-
+        409 stale-version when somebody changed it since, already-sent when a supervisor changes a file whose notice was
+        sent or that was closed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ShortcomingRequest'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored file.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [file]
+                properties:
+                  file: { $ref: '#/components/schemas/Shortcoming' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeShortcoming
+      summary: Remove a file (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/shortcoming-parties:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listShortcomingParties
+      summary: Whom a file can be about at a site, and what can be picked as proof (BC86, ADR 0146).
+      description: >-
+        Subcontractors with people or snags at the site, and its open purchase orders. Planned days of the last 180 days,
+        with how many people and never who; open snags with their number of photos; undelivered lines.
+      responses:
+        '200':
+          description: The parties.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [parties]
+                properties:
+                  parties:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/ShortcomingProof'
+                        - type: object
+                          required: [kind, id, name]
+                          properties:
+                            kind: { enum: [employer, order] }
+                            id: { type: string, format: uuid }
+                            name: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /bankruptcy-files:
     get:
       operationId: listBankruptcyFiles
@@ -11356,12 +13199,28 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [lateInvoices, quotationsToAsk, supplierInvoicesDue, claimDays]
+                required:
+                  [
+                    lateInvoices,
+                    quotationsToAsk,
+                    supplierInvoicesDue,
+                    claimDays,
+                    inspectionDay,
+                    pumpingReturns,
+                  ]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
                   quotationsToAsk: { type: integer, minimum: 0 }
                   supplierInvoicesDue: { type: integer, minimum: 0 }
                   claimDays: { type: array, items: { type: string, format: date } }
+                  inspectionDay:
+                    type: [string, 'null']
+                    format: date
+                    description: The first last day of what an inspectorate asked and is still open.
+                  pumpingReturns:
+                    type: integer
+                    minimum: 0
+                    description: Pumping jobs of last year to check a return for, from 1 January to 14 March (ADR 0152).
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:
@@ -12524,7 +14383,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -12593,6 +14452,18 @@ paths:
                 leaveBalance: { type: boolean }
                 trainingRecords: { type: boolean }
                 apprentices: { type: boolean }
+                flexiJobs: { type: boolean }
+                studentContracts: { type: boolean }
+                workerRequests: { type: boolean }
+                companySize: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
+                paymentHolds: { type: boolean }
+                paymentHoldYears: { type: integer, minimum: 1, maximum: 10 }
+                inspectionVisits: { type: boolean }
+                inspectionVisitYears: { type: integer, minimum: 1, maximum: 10 }
+                pollutionLog: { type: boolean }
+                signRounds: { type: boolean }
+                signRoundYears: { type: integer, minimum: 1, maximum: 10 }
+                pumpingLog: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -12622,6 +14493,7 @@ paths:
                 energyEvidence: { type: boolean }
                 customerPayments: { type: boolean }
                 bankruptcyFiles: { type: boolean }
+                renovationLoans: { type: boolean }
                 workerItems: { type: boolean }
                 officeMail: { type: boolean }
                 sickPaySize: { type: [string, 'null'], enum: [below-20, 20-or-more, null] }
@@ -13858,6 +15730,116 @@ paths:
                     items: { $ref: '#/components/schemas/VehiclePaperReminder' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}/renovation-loan:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getRenovationLoan
+      summary: The renovation loan a customer applies for (administrators, BC83, ADR 0148).
+      description: >-
+        While the company choice renovationLoans is off, enabled is false and only recorded is told, so that a record can be
+        removed. The record is stored encrypted (ADR 0153); 503 personal-data-key-missing without a key,
+        personal-data-unreadable when it does not open.
+      responses:
+        '200':
+          description: The record, with the days other pages hold.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, recorded]
+                properties:
+                  enabled: { type: boolean }
+                  recorded: { type: boolean }
+                  loan:
+                    oneOf:
+                      - $ref: '#/components/schemas/RenovationLoan'
+                      - type: 'null'
+                  facts:
+                    type: object
+                    required: [sentOn, acceptedOn, signedOn, invoicedOn, plannedOn]
+                    properties:
+                      sentOn: { type: array, items: { type: string, format: date } }
+                      acceptedOn: { type: [string, 'null'], format: date }
+                      signedOn: { type: [string, 'null'], format: date }
+                      invoicedOn:
+                        {
+                          type: [string, 'null'],
+                          format: date,
+                          description: First issued invoice of the project.,
+                        }
+                      plannedOn:
+                        {
+                          type: [string, 'null'],
+                          format: date,
+                          description: First shift at the project's sites.,
+                        }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveRenovationLoan
+      summary: Record the loan against the version read (administrators).
+      description: >-
+        Version 0 records it for the first time. 409 switched-off while the company choice is off, stale-version when
+        somebody saved since; 503 personal-data-key-missing without a key, and nothing is stored. Never an income or amount.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/RenovationLoanFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [loan]
+                properties:
+                  loan: { $ref: '#/components/schemas/RenovationLoan' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeRenovationLoan
+      summary: Remove the record (administrators); also while the company choice is off and without a key.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /open-withdrawals:
+    get:
+      operationId: listOpenWithdrawals
+      summary: Signed contracts whose private customer may still withdraw (BC79, ADR 0145).
+      description: >-
+        Contracts signed, or whose information was given, in the last 21 days, from the facts the office typed. The
+        browser works out the last day. Administrators only.
+      responses:
+        '200':
+          description: The contracts, oldest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [contracts]
+                properties:
+                  contracts:
+                    type: array
+                    items: { $ref: '#/components/schemas/OpenWithdrawal' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /ready-check:
     get:
       operationId: getReadyCheckInputs
@@ -13891,6 +15873,7 @@ paths:
                     welcome,
                     groundWorks,
                     products,
+                    firstAid,
                     groundPlansNote,
                     pipelineWorks,
                     fireWorks,
@@ -13941,6 +15924,10 @@ paths:
                                   none is recorded or the company's choice is off (ADR 0031 amendment).
                                 type: string
                                 format: date
+                  withdrawals:
+                    description: Administrators only; contracts a customer may still withdraw from.
+                    type: array
+                    items: { $ref: '#/components/schemas/OpenWithdrawal' }
                   documents:
                     type: array
                     items:
@@ -14040,6 +16027,16 @@ paths:
                         worksiteId: { type: string, format: uuid }
                         name: { type: string }
                         diisocyanates: { type: string, enum: ['yes', unknown] }
+                  firstAid:
+                    type: array
+                    description: Who gives first aid at the planned sites, where recorded (BC80, ADR 0149).
+                    items:
+                      type: object
+                      required: [worksiteId, by, from]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        by: { type: [string, 'null'] }
+                        from: { type: [string, 'null'], format: date }
                   groundPlansNote:
                     type: boolean
                     description: The company's choice whether the check notes plans not recorded as received (ADR 0045, ADR 0069).
@@ -14057,6 +16054,11 @@ paths:
                         worksiteId: { type: string, format: uuid }
                         worksiteLabel: { type: string }
                         doubt: { type: boolean }
+                  flexiJobs:
+                    type: boolean
+                    description: >-
+                      Administrators only, and only while the company's choice flexiJobs is on: GET
+                      /flexi-jobs/day has the notes for the day (ADR 0154).
                   chainChecks:
                     type: array
                     description: >-
@@ -16288,6 +18290,7 @@ components:
           crane,
           first-aid,
           diisocyanate-training,
+          road-signs,
           other,
         ]
     TemporaryMobile:
@@ -16366,6 +18369,284 @@ components:
             photos:
               type: array
               items: { $ref: '#/components/schemas/ConditionPhoto' }
+    FacilityAnswer:
+      type: object
+      properties:
+        by:
+          {
+            type: [string, 'null'],
+            enum: [own, main-contractor, subcontractor, client, other, null],
+          }
+        from: { type: [string, 'null'], format: date }
+        paper: { type: [string, 'null'], maxLength: 120 }
+    SiteFacilitiesFields:
+      type: object
+      required: [items]
+      properties:
+        otherWorkers: { type: [integer, 'null'], minimum: 0, maximum: 999 }
+        showerWork: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        items:
+          type: object
+          properties:
+            toilets: { $ref: '#/components/schemas/FacilityAnswer' }
+            urinals: { $ref: '#/components/schemas/FacilityAnswer' }
+            taps: { $ref: '#/components/schemas/FacilityAnswer' }
+            showers: { $ref: '#/components/schemas/FacilityAnswer' }
+            canteen: { $ref: '#/components/schemas/FacilityAnswer' }
+            firstAid: { $ref: '#/components/schemas/FacilityAnswer' }
+    SiteFacilities:
+      allOf:
+        - $ref: '#/components/schemas/SiteFacilitiesFields'
+        - type: object
+          required: [worksiteId, version]
+          properties:
+            worksiteId: { type: string, format: uuid }
+            siteLabel: { type: string, description: Only on previous. }
+            version: { type: integer, minimum: 1 }
+    SiteFacilitiesPage:
+      type: object
+      required: [siteLabel, today, committee, planned, card, previous]
+      properties:
+        siteLabel: { type: string }
+        today: { type: string, format: date }
+        committee: { type: [string, 'null'], description: The committee of the manual staff today. }
+        planned:
+          {
+            type: array,
+            items:
+              {
+                type: object,
+                required: [date, workers],
+                properties: { date: { type: string, format: date }, workers: { type: integer } },
+              },
+          }
+        card: { oneOf: [{ $ref: '#/components/schemas/SiteFacilities' }, { type: 'null' }] }
+        previous: { oneOf: [{ $ref: '#/components/schemas/SiteFacilities' }, { type: 'null' }] }
+    PollutionFields:
+      type: object
+      required: [cause, happenedOn, place]
+      properties:
+        cause: { type: string, enum: [caused, found] }
+        happenedOn: { type: string, format: date }
+        happenedTime: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        place: { type: string, minLength: 1, maxLength: 200 }
+        product: { type: [string, 'null'], maxLength: 120 }
+        litres: { type: [integer, 'null'], minimum: 0, maximum: 1000000 }
+        measures: { type: [string, 'null'], maxLength: 1000 }
+        decisionOn: { type: [string, 'null'], format: date }
+    PollutionEvent:
+      allOf:
+        - $ref: '#/components/schemas/PollutionFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer, minimum: 1 }
+            photos: { type: array, items: { type: string, format: uuid } }
+    PollutionNoticeFields:
+      type: object
+      required: [party, toldOn, how]
+      properties:
+        party: { type: string, enum: [authority, client, operator, insurer, soil-expert, other] }
+        whom: { type: [string, 'null'], maxLength: 120 }
+        toldOn: { type: string, format: date }
+        toldTime: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        how: { type: string, enum: [phone, email, in-person, form, other] }
+    PollutionNotice:
+      allOf:
+        - $ref: '#/components/schemas/PollutionNoticeFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer, minimum: 1 }
+            eventId: { type: string, format: uuid }
+    PollutionPage:
+      type: object
+      required: [enabled, siteLabel, address, region, country, today, events, notices]
+      properties:
+        enabled: { type: boolean }
+        siteLabel: { type: string }
+        address: { type: string }
+        region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+        country: { type: string }
+        today: { type: string, format: date }
+        events: { type: array, items: { $ref: '#/components/schemas/PollutionEvent' } }
+        notices: { type: array, items: { $ref: '#/components/schemas/PollutionNotice' } }
+    SignContactFields:
+      type: object
+      required: [name, phone]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        phone: { type: string, minLength: 1, maxLength: 40 }
+        firm: { type: [string, 'null'], maxLength: 120 }
+        workerId: { type: [string, 'null'], format: uuid }
+    SignContact:
+      allOf:
+        - $ref: '#/components/schemas/SignContactFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer, minimum: 1 }
+    SignRoundFields:
+      type: object
+      required: [madeOn, reason, inOrder]
+      properties:
+        madeOn: { type: string, format: date }
+        madeTime: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        reason: { type: string, enum: [daily, weather, weekend] }
+        inOrder: { type: boolean }
+        remark: { type: [string, 'null'], maxLength: 500, description: Required when not in order. }
+    SignRound:
+      allOf:
+        - $ref: '#/components/schemas/SignRoundFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer, minimum: 1 }
+            photos: { type: array, items: { type: string, format: uuid } }
+    SignCallFields:
+      type: object
+      required: [receivedOn]
+      properties:
+        receivedOn: { type: string, format: date }
+        receivedTime: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        caller: { type: [string, 'null'], enum: [police, city, client, other, null] }
+        remark: { type: [string, 'null'], maxLength: 500 }
+        onSiteOn: { type: [string, 'null'], format: date }
+        onSiteTime: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        repairedOn: { type: [string, 'null'], format: date }
+        repairedTime: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+    SignCall:
+      allOf:
+        - $ref: '#/components/schemas/SignCallFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer, minimum: 1 }
+    SignPage:
+      type: object
+      required:
+        [
+          enabled,
+          siteLabel,
+          address,
+          region,
+          country,
+          today,
+          years,
+          permits,
+          contacts,
+          rounds,
+          calls,
+        ]
+      properties:
+        enabled: { type: boolean }
+        siteLabel: { type: string }
+        address: { type: string }
+        region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+        country: { type: string }
+        today: { type: string, format: date }
+        years: { type: integer, minimum: 1, maximum: 10 }
+        permits: { type: array, items: { type: object } }
+        contacts: { type: array, items: { $ref: '#/components/schemas/SignContact' } }
+        rounds: { type: array, items: { $ref: '#/components/schemas/SignRound' } }
+        calls: { type: array, items: { $ref: '#/components/schemas/SignCall' } }
+    PumpingJobFields:
+      type: object
+      required: [label]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 80 }
+        reference: { type: [string, 'null'], maxLength: 80 }
+        acknowledgedOn: { type: [string, 'null'], format: date }
+        holder: { type: [string, 'null'], maxLength: 120 }
+        driller: { type: [string, 'null'], maxLength: 120 }
+        startedOn: { type: [string, 'null'], format: date }
+        stoppedOn: { type: [string, 'null'], format: date }
+        litresPerHour: { type: [integer, 'null'], minimum: 0, maximum: 100000000 }
+        route:
+          { type: [string, 'null'], enum: [sewer-plant, sewer, surface, soil, reuse, other, null] }
+        consentOn: { type: [string, 'null'], format: date }
+        consentReference: { type: [string, 'null'], maxLength: 80 }
+        returnCheckedYear: { type: [integer, 'null'], minimum: 2000, maximum: 2199 }
+    PumpingJob:
+      allOf:
+        - $ref: '#/components/schemas/PumpingJobFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer, minimum: 1 }
+            siteLabel: { type: string, description: Only in the yearly list. }
+            region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+    PumpingReadingFields:
+      type: object
+      required: [meter, readOn, litres]
+      properties:
+        meter: { type: string, minLength: 1, maxLength: 40 }
+        readOn: { type: string, format: date }
+        litres: { type: integer, minimum: 0, maximum: 1000000000000 }
+    PumpingReading:
+      allOf:
+        - $ref: '#/components/schemas/PumpingReadingFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer, minimum: 1 }
+            jobId: { type: string, format: uuid }
+    PumpingPage:
+      type: object
+      required: [enabled, siteLabel, address, region, country, today, jobs, readings]
+      properties:
+        enabled: { type: boolean }
+        siteLabel: { type: string }
+        address: { type: string }
+        region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+        country: { type: string }
+        today: { type: string, format: date }
+        jobs: { type: array, items: { $ref: '#/components/schemas/PumpingJob' } }
+        readings: { type: array, items: { $ref: '#/components/schemas/PumpingReading' } }
+    PumpingYear:
+      type: object
+      required: [enabled, year, today, jobs, readings]
+      properties:
+        enabled: { type: boolean }
+        year: { type: integer }
+        today: { type: string, format: date }
+        jobs: { type: array, items: { $ref: '#/components/schemas/PumpingJob' } }
+        readings: { type: array, items: { $ref: '#/components/schemas/PumpingReading' } }
     ConditionRound:
       allOf:
         - $ref: '#/components/schemas/ConditionRoundFields'
@@ -16613,6 +18894,222 @@ components:
     Apprentice:
       allOf:
         - $ref: '#/components/schemas/ApprenticeFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    ContractEngagement:
+      type: object
+      required: [id, workerId, startsOn, endsOn, firstDay]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        startsOn: { type: string, format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        firstDay:
+          type: [string, 'null']
+          format: date
+          description: The first day planned or worked in it.
+    FlexiJobFields:
+      type: object
+      required: [workerId, engagementId]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        agreementSignedOn: { type: [string, 'null'], format: date, description: Not after today. }
+        checkedQuarters:
+          type: array
+          maxItems: 40
+          description: Quarters the conditions were checked for with the payroll office.
+          items: { type: string, pattern: '^20[0-9]{2}-Q[1-4]$' }
+        pensioner: { type: string, enum: ['yes', 'no', unknown] }
+    FlexiJob:
+      allOf:
+        - $ref: '#/components/schemas/FlexiJobFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    FlexiDay:
+      type: object
+      required: [enabled, date, timeZone, workers]
+      properties:
+        enabled: { type: boolean }
+        date: { type: string, format: date }
+        timeZone: { type: string }
+        workers:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                workerId,
+                workerName,
+                firstDay,
+                agreementSignedOn,
+                checkedQuarters,
+                pensioner,
+                basicSafety,
+                shifts,
+                starts,
+              ]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              firstDay: { type: [string, 'null'], format: date }
+              agreementSignedOn: { type: [string, 'null'], format: date }
+              checkedQuarters:
+                { type: array, items: { type: string, pattern: '^20[0-9]{2}-Q[1-4]$' } }
+              pensioner: { type: string, enum: ['yes', 'no', unknown] }
+              basicSafety:
+                { type: boolean, description: A basic safety training valid that day is recorded. }
+              shifts:
+                type: array
+                items:
+                  type: object
+                  required: [worksiteId, worksiteLabel, startsAt, endsAt, construction]
+                  properties:
+                    worksiteId: { type: string, format: uuid }
+                    worksiteLabel: { type: string }
+                    startsAt: { type: string }
+                    endsAt: { type: string }
+                    construction: { type: string, enum: ['yes', 'no', unknown] }
+              starts: { type: array, items: { type: string, format: date-time } }
+    FlexiRecords:
+      type: object
+      required: [workerId, sessions, notApproved]
+      properties:
+        workerId: { type: string, format: uuid }
+        sessions:
+          type: array
+          items:
+            type: object
+            required: [date, startedAt, endedAt, breakMs, corrected]
+            properties:
+              date: { type: string, format: date }
+              startedAt: { type: string, format: date-time }
+              endedAt: { type: [string, 'null'], format: date-time }
+              breakMs: { type: integer, minimum: 0 }
+              corrected: { type: boolean, description: The start or end was added by a reviewer. }
+        notApproved: { type: integer, minimum: 0 }
+    StudentContractFields:
+      type: object
+      required: [workerId, engagementId]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        contractSignedOn: { type: [string, 'null'], format: date, description: Not after today. }
+        declared:
+          type: array
+          maxItems: 40
+          items:
+            type: object
+            required: [quarter, hours]
+            properties:
+              quarter: { type: string, pattern: '^20[0-9]{2}-Q[1-4]$' }
+              hours: { type: integer, minimum: 1, maximum: 650 }
+        chairLetterOn: { type: [string, 'null'], format: date, description: Not after today. }
+        riskTalkOn: { type: [string, 'null'], format: date, description: Not after today. }
+    StudentContract:
+      allOf:
+        - $ref: '#/components/schemas/StudentContractFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    StudentHours:
+      type: object
+      required: [year, quarters]
+      properties:
+        year: { type: integer }
+        quarters:
+          type: array
+          maxItems: 4
+          items:
+            type: object
+            required: [quarter, hours, approvedMinutes, plannedMinutes]
+            properties:
+              quarter: { type: string, pattern: '^20[0-9]{2}-Q[1-4]$' }
+              hours: { type: integer }
+              approvedMinutes: { type: integer, minimum: 0 }
+              plannedMinutes: { type: integer, minimum: 0 }
+    StudentPlan:
+      type: object
+      required: [enabled, students, basicSafety, unemploymentDays]
+      properties:
+        enabled: { type: boolean }
+        students:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                workerId,
+                engagementId,
+                contractSignedOn,
+                chairLetterOn,
+                riskTalkOn,
+                startsOn,
+                endsOn,
+                firstDay,
+              ]
+            properties:
+              workerId: { type: string, format: uuid }
+              engagementId: { type: string, format: uuid }
+              contractSignedOn: { type: [string, 'null'], format: date }
+              chairLetterOn: { type: [string, 'null'], format: date }
+              riskTalkOn: { type: [string, 'null'], format: date }
+              startsOn: { type: string, format: date }
+              endsOn: { type: [string, 'null'], format: date }
+              firstDay: { type: [string, 'null'], format: date }
+        basicSafety:
+          type: array
+          items:
+            type: object
+            required: [workerId, obtainedOn, validUntil]
+            properties:
+              workerId: { type: string, format: uuid }
+              obtainedOn: { type: string, format: date }
+              validUntil: { type: [string, 'null'], format: date }
+        unemploymentDays: { type: array, items: { type: string, format: date } }
+    WorkerRequestFields:
+      type: object
+      required: [workerId, kind, madeOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        kind: { type: string, enum: [time-credit, predictable-work, dismissal-reasons] }
+        madeOn:
+          type: string
+          format: date
+          description: The day the letter arrived or, for the reasons of a dismissal, was posted.
+        size: { type: [string, 'null'], enum: [up-to-10, 11-to-19, 20-plus, null] }
+        answeredOn: { type: [string, 'null'], format: date }
+        alreadyGiven: { type: boolean, description: Only for the reasons of a dismissal. }
+        adviserConfirmed: { type: boolean, description: Only for the reasons of a dismissal. }
+    WorkerRequest:
+      allOf:
+        - $ref: '#/components/schemas/WorkerRequestFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    WeatherNoticeNumberFields:
+      type: object
+      required: [workerId, month, number]
+      properties:
+        workerId: { type: string, format: uuid }
+        month:
+          type: string
+          pattern: '^20[0-9]{2}-(0[1-9]|1[0-2])$'
+          description: The calendar month of the notice, not after the current one.
+        number: { type: string, minLength: 1, maxLength: 40 }
+    WeatherNoticeNumber:
+      allOf:
+        - $ref: '#/components/schemas/WeatherNoticeNumberFields'
         - type: object
           required: [id, version]
           properties:
@@ -17185,6 +19682,173 @@ components:
         reservations: { type: [string, 'null'], maxLength: 1000 }
         finalOn: { type: [string, 'null'], format: date }
         guaranteeEndsOn: { type: [string, 'null'], format: date }
+    InspectionVisitLine:
+      type: object
+      required: [id, kind, text]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [papers, repair, other] }
+        ordered: { type: boolean, default: false }
+        text: { type: string, minLength: 1, maxLength: 200 }
+        atOnce: { type: boolean, default: false, description: Due at once; dueOn is then null. }
+        dueOn: { type: [string, 'null'], format: date }
+        doneOn: { type: [string, 'null'], format: date }
+        place: { type: [string, 'null'], enum: [dossier, equipment, snags, null] }
+    InspectionVisitLetter:
+      type: object
+      required: [id, kind, presentedOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [proposal, decision, other] }
+        presentedOn: { type: string, format: date }
+        remindedOn: { type: [string, 'null'], format: date }
+        dueOn: { type: [string, 'null'], format: date }
+        answeredOn: { type: [string, 'null'], format: date }
+        paidOn: { type: [string, 'null'], format: date }
+    InspectionVisitStop:
+      type: [object, 'null']
+      required: [orderedOn]
+      properties:
+        orderedOn: { type: string, format: date }
+        oral: { type: boolean, default: false }
+        part: { type: [string, 'null'], maxLength: 200 }
+        writtenOn: { type: [string, 'null'], format: date }
+        liftedOn: { type: [string, 'null'], format: date }
+    InspectionVisitFields:
+      type: object
+      required: [worksiteId, visitedOn, authority]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        visitedOn: { type: string, format: date }
+        authority: { type: string, enum: [labour, flanders, wallonia, brussels, other] }
+        authorityName: { type: [string, 'null'], maxLength: 120 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        lines:
+          { type: array, maxItems: 30, items: { $ref: '#/components/schemas/InspectionVisitLine' } }
+        letters:
+          {
+            type: array,
+            maxItems: 10,
+            items: { $ref: '#/components/schemas/InspectionVisitLetter' },
+          }
+        stop: { $ref: '#/components/schemas/InspectionVisitStop' }
+        closedOn: { type: [string, 'null'], format: date }
+    InspectionVisit:
+      allOf:
+        - $ref: '#/components/schemas/InspectionVisitFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    InspectionVisitPhoto:
+      type: object
+      required: [id, visitId, lineId]
+      properties:
+        id: { type: string, format: uuid }
+        visitId: { type: string, format: uuid }
+        lineId: { type: [string, 'null'], format: uuid }
+    InspectionVisitView:
+      allOf:
+        - $ref: '#/components/schemas/InspectionVisit'
+        - type: object
+          required: [siteLabel, stopAppealBy, photos]
+          properties:
+            siteLabel: { type: string }
+            stopAppealBy: { type: [string, 'null'], format: date }
+            photos: { type: array, items: { $ref: '#/components/schemas/InspectionVisitPhoto' } }
+            letters:
+              type: array
+              items:
+                type: object
+                properties:
+                  defenceBy: { type: [string, 'null'], format: date }
+                  payBy: { type: [string, 'null'], format: date }
+                  appealBy: { type: [string, 'null'], format: date }
+    PaymentHoldFields:
+      type: object
+      required: [partyName, companyNumber, claimantKind, claimant, receivedOn, kind]
+      properties:
+        partyName: { type: string, minLength: 1, maxLength: 160 }
+        companyNumber:
+          { type: string, description: 'A Belgian company number; stored as ten digits.' }
+        claimantKind: { type: string, enum: [bailiff, tax, other] }
+        claimant: { type: string, minLength: 1, maxLength: 160 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        receivedOn: { type: string, format: date }
+        kind:
+          type: string
+          enum: [hold, pay-over, other]
+          description: other for a claim with rules of its own, such as collective debt settlement; no last day is shown.
+        amountCents: { type: [integer, 'null'], minimum: 1, maximum: 100000000000 }
+        declaredOn: { type: [string, 'null'], format: date }
+        closedOn: { type: [string, 'null'], format: date }
+    PaymentHold:
+      allOf:
+        - $ref: '#/components/schemas/PaymentHoldFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    PublicAdvanceFields:
+      type: object
+      required: [excludedKind, vat, ownSetOff]
+      properties:
+        authorityKind:
+          type: [string, 'null']
+          enum: [public, other, null]
+          description: >-
+            public for the State, a region, a community, a local authority or a body they mainly fund and supervise.
+        procedure:
+          type: [string, 'null']
+          enum: [published, unpublished, unpublished-other, null]
+          description: >-
+            unpublished for a negotiated procedure without prior publication on the grounds art. 12/1 names,
+            unpublished-other on another ground.
+        excludedKind:
+          type: boolean
+          description: Financing, leasing, rent, insurance or a subscription, which art. 12/1 leaves out.
+        durationTenths:
+          { type: [integer, 'null'], minimum: 1, maximum: 6000, description: Tenths of a month. }
+        documentsBasisPoints: { type: [integer, 'null'], minimum: 1, maximum: 2000 }
+        vat: { type: string, enum: ['21', '12', '6', '0', reverse] }
+        ownSetOff:
+          type: boolean
+          description: The documents set another rhythm of taking the advance back than art. 12/8.
+        askedOn: { type: [string, 'null'], format: date }
+        receivedOn: { type: [string, 'null'], format: date }
+        receivedCents: { type: [integer, 'null'], minimum: 1, maximum: 100000000000 }
+    PublicAdvance:
+      allOf:
+        - $ref: '#/components/schemas/PublicAdvanceFields'
+        - type: object
+          required: [projectId, version]
+          properties:
+            projectId: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    PublicAdvanceFacts:
+      type: object
+      required:
+        [
+          projectLabel,
+          authority,
+          reference,
+          valueCents,
+          estimatedValueCents,
+          claimedCents,
+          advance,
+          size,
+        ]
+      properties:
+        projectLabel: { type: string }
+        authority: { type: string }
+        reference: { type: [string, 'null'] }
+        valueCents: { type: [integer, 'null'], minimum: 0, description: Without VAT. }
+        estimatedValueCents: { type: [integer, 'null'], minimum: 0 }
+        claimedCents: { type: integer, minimum: 0, description: The claims so far, without VAT. }
+        advance: { oneOf: [{ $ref: '#/components/schemas/PublicAdvance' }, { type: 'null' }] }
+        size: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
     ProjectAcceptance:
       allOf:
         - $ref: '#/components/schemas/AcceptanceFields'
@@ -18244,6 +20908,18 @@ components:
           leaveBalance,
           trainingRecords,
           apprentices,
+          flexiJobs,
+          studentContracts,
+          workerRequests,
+          companySize,
+          paymentHolds,
+          paymentHoldYears,
+          inspectionVisits,
+          inspectionVisitYears,
+          pollutionLog,
+          signRounds,
+          signRoundYears,
+          pumpingLog,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -18273,6 +20949,7 @@ components:
           energyEvidence,
           customerPayments,
           bankruptcyFiles,
+          renovationLoans,
           workerItems,
           officeMail,
           sickPaySize,
@@ -18439,6 +21116,29 @@ components:
         apprentices:
           type: boolean
           description: Whether apprentices and young workers are recorded (BC75); off by default.
+        flexiJobs:
+          type: boolean
+          description: Whether flexi-jobs are recorded, encrypted (BC89, ADR 0154); off by default.
+        studentContracts:
+          type: boolean
+          description: Whether students' contracts and declared hours are recorded, encrypted (BC90, ADR 0155); off by default.
+        workerRequests:
+          type: boolean
+          description: Whether workers' written requests are recorded, encrypted (BC91, ADR 0156); off by default.
+        pollutionLog:
+          type: boolean
+          description: Whether pollution on a site and who was told is recorded (BC84); off by default.
+        signRounds:
+          type: boolean
+          description: Whether contacts, rounds and calls about road signs are recorded, encrypted (BC87); off by default.
+        signRoundYears:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Years such a record is kept, also while it is off; 5 by default.
+        pumpingLog:
+          type: boolean
+          description: Whether pumping groundwater and its readings are recorded (BC88); off by default.
         weatherListActivity:
           type: [string, 'null']
           enum: ['yes', 'no', null]
@@ -18575,6 +21275,12 @@ components:
           description: >-
             Whether administrators keep a file for the claim when a customer or subcontractor goes bankrupt (BC77, ADR
             0136). False by default; switching it off hides it and deletes nothing.
+        renovationLoans:
+          type: boolean
+          description: >-
+            Whether administrators mark on a quotation that a private customer applies for a renovation loan (BC83, ADR
+            0148). False by default; stored encrypted, deleted three whole years after the last change; switching it off
+            hides it and deletes nothing.
         sickPaySize:
           type: [string, 'null']
           enum: [below-20, 20-or-more, null]
@@ -18614,6 +21320,32 @@ components:
           type: [string, 'null']
           enum: ['yes', 'no', null]
           description: Whether the work rules name Flie as the way the notice is given; null when not known.
+        companySize:
+          type: [string, 'null']
+          enum: [micro, small, medium, large, null]
+          description: >-
+            The company's size class under art. 12/3 of the Public Procurement Act, for an advance on a public contract
+            (BC81, ADR 0157); null when not known.
+        paymentHolds:
+          type: boolean
+          description: >-
+            Whether administrators record letters that hold back a payment to a company (BC82, ADR 0158). False by
+            default; switching it off hides them and deletes nothing.
+        paymentHoldYears:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Years a closed letter is kept; 5 by default.
+        inspectionVisits:
+          type: boolean
+          description: >-
+            Whether the company follows up visits by an inspectorate and stop orders (BC92, ADR 0159). False by
+            default; switching it off hides them and deletes nothing.
+        inspectionVisitYears:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Years a closed visit is kept; 5 by default.
         teamWork:
           type: boolean
           description: >-
@@ -18645,6 +21377,15 @@ components:
               leaveBalance,
               trainingRecords,
               apprentices,
+              flexiJobs,
+              studentContracts,
+              workerRequests,
+              companySize,
+              paymentHolds,
+              inspectionVisits,
+              pollutionLog,
+              signRounds,
+              pumpingLog,
               weatherList,
               limosaSeen,
               chainCheck,
@@ -18657,6 +21398,7 @@ components:
               energyEvidence,
               customerPayments,
               bankruptcyFiles,
+              renovationLoans,
               workerItems,
               officeMail,
               sickPay,
@@ -18688,6 +21430,7 @@ components:
             energyEvidence: { $ref: '#/components/schemas/CompanyChoiceChange' }
             customerPayments: { $ref: '#/components/schemas/CompanyChoiceChange' }
             bankruptcyFiles: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            renovationLoans: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerItems: { $ref: '#/components/schemas/CompanyChoiceChange' }
             officeMail: { $ref: '#/components/schemas/CompanyChoiceChange' }
             sickPay: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -18721,6 +21464,15 @@ components:
             leaveBalance: { $ref: '#/components/schemas/CompanyChoiceChange' }
             trainingRecords: { $ref: '#/components/schemas/CompanyChoiceChange' }
             apprentices: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            flexiJobs: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            studentContracts: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workerRequests: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            companySize: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            paymentHolds: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            inspectionVisits: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            pollutionLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            signRounds: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            pumpingLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
@@ -21499,6 +24251,205 @@ components:
         reasonsAskedOn: { type: [string, 'null'], format: date }
         reasonsSentOn: { type: [string, 'null'], format: date }
         version: { type: integer, minimum: 0 }
+    RenovationLoanFields:
+      type: object
+      required: [lender]
+      properties:
+        lender: { enum: [swcs, flw, flanders, other] }
+        appliedOn: { type: [string, 'null'], format: date }
+        approvedOn: { type: [string, 'null'], format: date }
+        signedOn: { type: [string, 'null'], format: date }
+    RenovationLoan:
+      allOf:
+        - $ref: '#/components/schemas/RenovationLoanFields'
+        - type: object
+          required: [version]
+          properties:
+            version: { type: integer, minimum: 1 }
+    ProjectStopFields:
+      type: object
+      description: Typed by the office. Null is not known. Amounts are euro cents without VAT.
+      required: [reason, stoppedOn]
+      properties:
+        reason: { enum: [customer, withdrawal, default, other] }
+        stoppedOn: { type: string, format: date }
+        told: { enum: [registered, email, spoken, other, null] }
+        contractOn: { type: [string, 'null'], format: date }
+        fixedPrice: { enum: ['yes', 'no', null] }
+        done:
+          type: object
+          description: The share carried out in whole percent, by quotation line id.
+          additionalProperties: { type: integer, minimum: 0, maximum: 100 }
+        materials:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            required: [description, amountCents]
+            properties:
+              description: { type: string, minLength: 1, maxLength: 120 }
+              amountCents: { type: integer, minimum: 0 }
+              returnable: { enum: ['yes', 'no', null] }
+        receivedCents: { type: [integer, 'null'], minimum: 0 }
+    ProjectStop:
+      allOf:
+        - $ref: '#/components/schemas/ProjectStopFields'
+        - type: object
+          required: [projectId, version]
+          properties:
+            projectId: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    ProjectStopPage:
+      type: object
+      required: [projectLabel, canManage, stoppedOn, goods, shifts]
+      properties:
+        projectLabel: { type: string }
+        canManage: { type: boolean }
+        stoppedOn: { type: [string, 'null'], format: date }
+        goods:
+          type: array
+          items:
+            type: object
+            required: [source, item, unit, quantityThousandths]
+            properties:
+              source: { enum: [booked, delivered] }
+              item: { type: string }
+              unit: { type: string }
+              quantityThousandths: { type: integer }
+              amountCents: { type: [integer, 'null'], description: Administrators only. }
+        shifts:
+          type: array
+          items:
+            type: object
+            required: [date, worksiteId, worksiteLabel, people]
+            properties:
+              date: { type: string, format: date }
+              worksiteId: { type: string, format: uuid }
+              worksiteLabel: { type: string }
+              people: { type: integer, minimum: 1 }
+        stop:
+          description: This and what follows is for administrators only.
+          oneOf:
+            - $ref: '#/components/schemas/ProjectStop'
+            - type: 'null'
+        lines:
+          type: array
+          items:
+            type: object
+            required: [id, quotationTitle, description, netCents, costCents]
+            properties:
+              id: { type: string, format: uuid }
+              quotationTitle: { type: string }
+              description: { type: string }
+              netCents: { type: integer }
+              costCents: { type: [integer, 'null'] }
+        invoicedCents: { type: integer }
+        orders:
+          type: array
+          items:
+            type: object
+            required: [id, supplierName, reference, expectedOn]
+            properties:
+              id: { type: string, format: uuid }
+              supplierName: { type: string }
+              reference: { type: [string, 'null'] }
+              expectedOn: { type: [string, 'null'], format: date }
+        knownContractOn: { type: [string, 'null'], format: date }
+        publicContract: { type: boolean }
+    ShortcomingProof:
+      type: object
+      required: [days, snags, lines]
+      properties:
+        days:
+          type: array
+          items:
+            type: object
+            required: [date, people]
+            properties:
+              date: { type: string, format: date }
+              people: { type: integer, minimum: 1 }
+        snags:
+          type: array
+          items:
+            type: object
+            required: [id, text, photos]
+            properties:
+              id: { type: string, format: uuid }
+              text: { type: string }
+              photos: { type: integer, minimum: 0 }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [position, item, unit, missingThousandths]
+            properties:
+              position: { type: integer }
+              item: { type: string }
+              unit: { type: string }
+              missingThousandths: { type: integer }
+    ShortcomingFields:
+      type: object
+      description: Null is not known. Everything from termOn on is for administrators to write.
+      required: [worksiteId, missing, since]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        employerId: { type: [string, 'null'], format: uuid }
+        orderId: { type: [string, 'null'], format: uuid }
+        agreed: { type: [string, 'null'], maxLength: 1000 }
+        missing: { type: string, minLength: 1, maxLength: 1000 }
+        since: { type: string, format: date }
+        termOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The office chooses it; Flie names no term.,
+          }
+        sentOn: { type: [string, 'null'], format: date }
+        sentHow: { enum: [registered, email, hand, other, null] }
+        answer: { type: [string, 'null'], maxLength: 1000 }
+        closedOn: { type: [string, 'null'], format: date }
+        owedCents: { type: [integer, 'null'], minimum: 0, description: Administrators only. }
+        costs:
+          type: array
+          maxItems: 20
+          description: Administrators only.
+          items:
+            type: object
+            required: [description]
+            properties:
+              description: { type: string, minLength: 1, maxLength: 120 }
+              amountCents: { type: [integer, 'null'], minimum: 0 }
+              minutes: { type: [integer, 'null'], minimum: 0 }
+    ShortcomingRequest:
+      allOf:
+        - $ref: '#/components/schemas/ShortcomingFields'
+        - type: object
+          description: What is picked as proof, at most 60 of each.
+          properties:
+            days: { type: array, maxItems: 60, items: { type: string, format: date } }
+            snagIds: { type: array, maxItems: 60, items: { type: string, format: uuid } }
+            linePositions: { type: array, maxItems: 60, items: { type: integer } }
+    Shortcoming:
+      allOf:
+        - $ref: '#/components/schemas/ShortcomingFields'
+        - type: object
+          required: [id, version, partyName, proof]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+            partyName: { type: string }
+            proof: { $ref: '#/components/schemas/ShortcomingProof' }
+    OpenWithdrawal:
+      type: object
+      required:
+        [quotationId, projectLabel, worksiteIds, signedOn, withdrawalInfoOn, earlyStartAskedOn]
+      properties:
+        quotationId: { type: string, format: uuid }
+        projectLabel: { type: string }
+        worksiteIds: { type: array, items: { type: string, format: uuid } }
+        signedOn: { type: string, format: date }
+        withdrawalInfoOn: { type: [string, 'null'], format: date }
+        earlyStartAskedOn: { type: [string, 'null'], format: date }
     ContractChecks:
       type: object
       description: Facts typed by the office. Null is not recorded. Amounts are euro cents, tax included.
@@ -21537,6 +24488,27 @@ components:
         firstReleaseOn: { type: [string, 'null'], format: date }
         finalOn: { type: [string, 'null'], format: date }
         secondReleaseOn: { type: [string, 'null'], format: date }
+        urgentRepair: { type: [string, 'null'], enum: ['yes', 'no', adviser, null] }
+        withdrawalInfoOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day the withdrawal information was given (BC79).,
+          }
+        earlyStartAskedOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day of the customer's written request to start within the period.,
+          }
+        withdrawnOn: { type: [string, 'null'], format: date }
+        donePercent:
+          {
+            type: [integer, 'null'],
+            minimum: 0,
+            maximum: 100,
+            description: The share of the work done when the customer withdrew.,
+          }
         version: { type: integer, minimum: 0 }
     Quotation:
       type: object

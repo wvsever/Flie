@@ -7,9 +7,9 @@ import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { ApprenticesPage } from './apprentices';
 import { LeaveBalances } from './leave-balances';
+import { PeopleReminders } from './people-reminders';
 import { PlanApprentices } from './plan-apprentices';
 import { SickPayList } from './sick-pay-list';
-import { SickPayReminder } from './sick-pay-reminder';
 import { TrainingsPage } from './trainings';
 
 // The office's registers (ADRs 0141 to 0144); synthetic data only.
@@ -163,19 +163,21 @@ describe('SickPayList', () => {
   });
 
   it('reminds on the Overview with a number and a day, never a person', async () => {
-    create(SickPayReminder);
+    create(PeopleReminders);
+    http.expectOne('/api/v1/worker-requests/due').flush({ requests: [] });
     await answered('/sick-pay-claims/due', {
       certificates: [{ firstDay: today, kind: 'certificate' }],
     });
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(text('[data-sick-pay-reminder]')).toContain('Sick notes still to send: 1.');
+      expect(text('[data-reminder]')).toContain('Sick notes still to send: 1.');
     });
     expect(root.querySelector('a')?.getAttribute('href')).toBe('/plan/sick-pay-list');
   });
 
   it('shows nothing on the Overview when there is nothing to send', async () => {
-    create(SickPayReminder);
+    create(PeopleReminders);
+    http.expectOne('/api/v1/worker-requests/due').flush({ requests: [] });
     await answered('/sick-pay-claims/due', { certificates: [] });
     expect(root.textContent.trim()).toBe('');
   });

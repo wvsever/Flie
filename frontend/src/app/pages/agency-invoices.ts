@@ -358,11 +358,15 @@ export class AgencyInvoices implements OnInit {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   protected readonly limits: readonly MessageKey[] = [
+    'agency.limits.cases',
+    'agency.limits.union',
+    'agency.limits.agency',
     'agency.limits.unemployment',
     'agency.limits.dismissal',
     'agency.limits.former',
     'agency.limits.length',
     'agency.limits.user',
+    'agency.limits.sanction',
   ];
   protected readonly chainSource = AGENCY_SUBCONTRACTOR_SOURCE;
 

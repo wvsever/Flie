@@ -245,6 +245,7 @@ describe('PlanPage', () => {
     choose('#plan-site', 'site1');
     await settle(fixture);
     expect(root.textContent).toContain('is a company day off (Rest day)');
+    expect(root.textContent).toContain('Is this a construction rest day (joint committee 124)?');
     const submit = root.querySelector<HTMLButtonElement>('.plan-form button[type="submit"]');
     // The reason is optional: the shift can be added without one.
     expect(submit?.disabled).toBe(false);

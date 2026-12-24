@@ -3,6 +3,7 @@ import {
   adviserQuestions,
   currentEngagement,
   dossierEngagement,
+  longPosting,
   reminderCounts,
   renewPermitBy,
   validity,
@@ -93,6 +94,25 @@ describe('the dossier on the page', () => {
       )?.id,
     ).toBe('2026-07-01');
     expect(currentEngagement([engagement('2026-01-01', '2026-06-30')], TODAY)).toBeNull();
+  });
+});
+
+describe('longPosting (BC36)', () => {
+  const posted = {
+    startsOn: '2026-01-15',
+    endsOn: null as string | null,
+    postingStatus: 'posted' as const,
+  };
+  it('names twelve and eighteen months from 90 days before', () => {
+    const days = { noticeUntil: '2027-01-14', after12: '2027-01-15', after18: '2027-07-15' };
+    expect(longPosting(posted, '2026-10-16')).toBeNull();
+    expect(longPosting(posted, '2026-10-17')).toEqual(days);
+    expect(longPosting(posted, '2027-09-01')).toEqual(days);
+  });
+  it('stays silent for a posting that ends in time, or no posting', () => {
+    expect(longPosting({ ...posted, endsOn: '2027-01-14' }, '2027-01-02')).toBeNull();
+    expect(longPosting({ ...posted, endsOn: '2027-01-15' }, '2027-01-02')).not.toBeNull();
+    expect(longPosting({ ...posted, postingStatus: 'unknown' }, '2027-09-01')).toBeNull();
   });
 });
 

@@ -33,6 +33,7 @@ const DEFAULTS: CompanyChoices = {
   energyEvidence: false,
   customerPayments: false,
   bankruptcyFiles: false,
+  renovationLoans: false,
   afterSales: false,
   afterSalesYears: 10,
   workerItems: false,
@@ -71,6 +72,7 @@ const DEFAULTS: CompanyChoices = {
     energyEvidence: null,
     customerPayments: null,
     bankruptcyFiles: null,
+    renovationLoans: null,
     afterSales: null,
     workerItems: null,
     officeMail: null,
@@ -163,6 +165,7 @@ describe('CompanyChoicesPage', () => {
       'Evidence for the energy performance declaration',
       'Payments by customers',
       'Files for a bankruptcy',
+      'Renovation loans of customers',
       'Complaints and repairs after handover',
       'Things handed to workers',
       'Weekly office e-mail',
@@ -173,6 +176,15 @@ describe('CompanyChoicesPage', () => {
       'Holiday days per worker',
       'Trainings',
       'Apprentices and young workers',
+      'Flexi-job workers',
+      'Student contracts',
+      'Written requests of workers',
+      'Size of your company',
+      'Letters that a creditor claims what you owe',
+      'Visits by an inspector',
+      'Pollution on site',
+      'Rounds along the road signs',
+      'Pumping groundwater',
       'Waste removals per site',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
@@ -274,7 +286,15 @@ describe('CompanyChoicesPage', () => {
 
   it('keeps the lists about workers off, and asks how long before the sick-pay list saves', async () => {
     await render();
-    for (const name of ['sickPayList', 'leaveBalance', 'trainingRecords', 'apprentices'])
+    for (const name of [
+      'sickPayList',
+      'leaveBalance',
+      'trainingRecords',
+      'apprentices',
+      'flexiJobs',
+      'studentContracts',
+      'workerRequests',
+    ])
       expect(radio(name, 'false').checked).toBe(true);
     expect(root.querySelector('#sick-pay-list-years')).toBeNull();
     radio('sickPayList', 'true').click();
@@ -406,6 +426,7 @@ describe('CompanyChoicesPage', () => {
       energyEvidence: false,
       customerPayments: false,
       bankruptcyFiles: false,
+      renovationLoans: false,
       afterSales: false,
       afterSalesYears: 10,
       workerItems: false,
@@ -424,6 +445,18 @@ describe('CompanyChoicesPage', () => {
       leaveBalance: false,
       trainingRecords: false,
       apprentices: false,
+      flexiJobs: false,
+      studentContracts: false,
+      workerRequests: false,
+      companySize: null,
+      paymentHolds: false,
+      paymentHoldYears: 5,
+      inspectionVisits: false,
+      inspectionVisitYears: 5,
+      pollutionLog: false,
+      signRounds: false,
+      signRoundYears: 5,
+      pumpingLog: false,
       teamWork: false,
       version: 0,
     });

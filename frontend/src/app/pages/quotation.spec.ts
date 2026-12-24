@@ -83,6 +83,9 @@ describe('QuotationPage (B1)', () => {
   };
 
   afterEach(() => {
+    // The renovation loan (BC83) is read again whenever the shown version changes; off here.
+    for (const request of http.match(`/api/v1/quotations/${QUOTATION}/renovation-loan`))
+      request.flush({ enabled: false, recorded: false });
     http.verify();
     fixture.destroy();
   });

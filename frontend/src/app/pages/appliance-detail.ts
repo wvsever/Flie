@@ -23,6 +23,7 @@ import {
   maintenanceTasks,
   missingOnCopy,
   reportBy,
+  regionNote,
   serviceAdvice,
   type Appliance,
   type ApplianceVisit,
@@ -114,15 +115,14 @@ interface Fact {
             @for (line of advice(); track line) {
               <p>{{ line }}</p>
             }
-            <p class="muted small">
-              {{
-                i18n.t(
-                  appliance.kind === 'boiler'
-                    ? 'maintenance.service.source'
-                    : 'maintenance.leak.source'
-                )
-              }}
-            </p>
+            @if (appliance.kind !== 'boiler') {
+              <p class="muted small">{{ i18n.t('maintenance.leak.source') }}</p>
+            } @else if (region() === 'flanders') {
+              <p class="muted small">{{ i18n.t('maintenance.service.source') }}</p>
+            }
+            @if (addition(); as note) {
+              <p>{{ i18n.t(note) }}</p>
+            }
             <form class="form-row" (submit)="plan($event, appliance)">
               <div class="field">
                 <label class="field-label" for="appliance-plan">{{
@@ -287,7 +287,7 @@ export class ApplianceDetail implements OnInit {
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly printed = signal<ApplianceVisit | null>(null);
   protected readonly chosenDay = signal('');
-  private readonly region = computed(
+  protected readonly region = computed(
     () => this.sites().find((site) => site.id === this.appliance()?.worksiteId)?.region ?? null,
   );
   private readonly task = computed(() => {
@@ -306,6 +306,13 @@ export class ApplianceDetail implements OnInit {
   /** Kept until the order is made, for the same reason. */
   private orderId: string = crypto.randomUUID();
 
+  /** What the site's region adds, in words only: no day is counted from it. */
+  protected readonly addition = computed(() => {
+    const appliance = this.appliance();
+    const note = appliance === null ? null : regionNote(appliance.kind, this.region());
+    return note === null ? null : (`maintenance.${note}` as const);
+  });
+
   /** What the saved rules say, as sentences. */
   protected readonly advice = computed((): string[] => {
     const appliance = this.appliance();
@@ -314,6 +321,8 @@ export class ApplianceDetail implements OnInit {
       const advice = serviceAdvice(appliance, this.region());
       if (advice.kind === 'no-visit')
         return [this.i18n.t('maintenance.service.no-visit', { months: advice.months })];
+      // Brussels has a rule of its own, said by `addition`.
+      if (advice.kind === 'no-rule' && this.region() === 'brussels') return [];
       if (advice.kind !== 'due') return [this.i18n.t(`maintenance.service.${advice.kind}`)];
       const { months, due, latest, fromInspection } = advice;
       return [

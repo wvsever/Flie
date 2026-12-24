@@ -12,6 +12,23 @@ describe('liability (BC65)', () => {
     expect(liability({ ...fields, contractOn: '2026-01-01' })).toEqual({ kind: 'no-day' });
   });
 
+  it('counts from the provisional acceptance for public works (decree of 2013, art. 84, § 2)', () => {
+    const days = { ...fields, provisionalOn: '2028-02-29', finalOn: '2029-03-01' };
+    expect(liability({ ...days, contractOn: '2027-08-31' }, true)).toEqual({
+      kind: 'public',
+      period: { from: 'provisional', start: '2028-02-29', until: '2038-02-28', claimUntil: null },
+      newLaw: false,
+      other: null,
+    });
+    // The Civil Code gives another day for a contract from 1 September 2027: both are shown.
+    expect(liability({ ...days, contractOn: '2027-09-01' }, true)).toMatchObject({
+      kind: 'public',
+      period: { until: '2038-02-28' },
+      newLaw: true,
+      other: { from: 'final', until: '2039-03-01', claimUntil: '2039-06-01' },
+    });
+  });
+
   it('shows both readings under the old Civil Code', () => {
     const advice = liability({
       ...fields,

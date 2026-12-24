@@ -19,8 +19,10 @@ Contracts cannot depart from arts. 38/11 to 38/18 when the decree covers them in
 ## Decision
 
 - **One record per event** (`public_events`), on a project marked as public works: kind, day, the hour of an oral order, a text, the effect, a shorter last day set by the authority, and the days the letter and the figures were sent. Administrators only, with a version and an audit event that repeats no text.
-- **Deadlines are worked out in the browser and never stored.** An oral order without an hour counts from the start of its day, the earliest reading. The 48 hours are elapsed hours, also when the clock changes. No day is moved for a weekend: the screen says to check.
+- **Deadlines are worked out in the browser and never stored.** An oral order without an hour counts from the start of its day, the earliest reading. The 48 hours are elapsed hours, also when the clock changes. A period in days that ends on a Saturday, Sunday or public holiday counts as passed only after the next working day (art. 4 of the decree, art. 167 of the Act of 17 June 2016 and Regulation 1182/71, art. 3). The screen shows the earlier day as the one to send by, names the later one and says not to wait for it. Whether the rule also holds for periods after which a right lapses is for a lawyer to confirm.
 - **Figures count from the recorded acceptance day**, while the decree counts from the notification of the record. That is the same day or earlier, and the screen says so. Flie does not know the contract's term and says that too.
+- **After an oral order** the page also gives the thirty days to ask for other unit prices (art. 80, § 3) and the duty to report the effect on time and cost (art. 38/15). The confirmation is addressed to the leading official (art. 80, § 1).
+- **Below an estimate of €30,000** the page says that the periods hold only if the contract documents say so (arts. 5 and 6, § 5).
 - **A draft letter** in Dutch, French or English, to print. A missing effect stays a visible blank. The office completes and sends it.
 - **Nothing blocks.** A late letter can be recorded; the page then says it was sent after the period.
 - **A contract with events cannot be unmarked**, as with claims.
@@ -35,7 +37,7 @@ A letter recorded as sent is what the office typed; Flie has no proof of sending
 ## Alternatives considered
 
 - **Storing the last day.** A corrected day or acceptance would leave a wrong one behind.
-- **Moving a weekend day to the next working day.** The text read does not say so for these periods; the earliest day is safe.
+- **Showing only the moved day.** Rejected: the earliest day is safe.
 
 ## Not built
 

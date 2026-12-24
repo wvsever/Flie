@@ -1,6 +1,7 @@
 import {
   consumerTerm,
   groupOf,
+  letterTerm,
   openCents,
   type CollectedInvoice,
   type PaymentEntry,
@@ -86,5 +87,32 @@ describe('customer payments', () => {
       from: '2026-12-25',
       until: '2027-01-07',
     });
+  });
+});
+
+// BC66, art. XIX.2: a later reminder does not ask for payment before the first term ended.
+describe('letterTerm', () => {
+  const reminded = (over: Partial<CollectedInvoice> = {}): CollectedInvoice =>
+    invoice({
+      customerKind: 'consumer',
+      entries: [
+        { ...entry('reminder', null), happenedOn: '2026-12-23', channel: 'electronic' as const },
+      ],
+      ...over,
+    });
+
+  it('gives a first reminder the postal term from today', () => {
+    expect(letterTerm(invoice(), '2026-12-23')).toBe(consumerTerm('2026-12-23', 'post').until);
+  });
+
+  it('keeps the first term in a second reminder until it has ended', () => {
+    // Sent electronically on 23 December: 24 December to 6 January.
+    expect(letterTerm(reminded(), '2026-12-30')).toBe('2027-01-06');
+    expect(letterTerm(reminded(), '2027-01-06')).toBe('2027-01-06');
+    expect(letterTerm(reminded(), '2027-01-07')).toBeNull();
+  });
+
+  it('gives a business no such term', () => {
+    expect(letterTerm(invoice({ customerKind: 'business' }), '2026-12-23')).toBeNull();
   });
 });

@@ -488,21 +488,46 @@ describe('OfficeReminder', () => {
         quotationsToAsk: 2,
         supplierInvoicesDue: 0,
         claimDays: [shiftDays(TODAY, -1)],
+        inspectionDay: shiftDays(TODAY, 2),
       },
     ]);
     expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
       '/invoices/bankruptcies',
+      '/inspection-visits',
       '/invoices/payments',
       '/quotations/follow-up',
     ]);
     expect(page.text()).toContain('1 customer invoice is late');
     expect(page.text()).toContain('the last day for your claim was');
+    expect(page.text()).toContain('Inspection: something is due by');
+  });
+
+  it('asks who files the return for pumped water (BC88)', async () => {
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+        pumpingReturns: 1,
+      },
+    ]);
+    expect(page.root.querySelector('a')?.getAttribute('href')).toBe('/pumping-years');
+    expect(page.text()).toContain('before 15 March');
   });
 
   it('shows nothing when there is nothing to do', async () => {
     const page = await render(OfficeReminder, [
       '/office-reminders',
-      { lateInvoices: 0, quotationsToAsk: 0, supplierInvoicesDue: 0, claimDays: [] },
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+      },
     ]);
     expect(page.root.querySelector('[data-office-reminder]')).toBeNull();
   });

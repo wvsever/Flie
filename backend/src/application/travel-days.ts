@@ -17,7 +17,7 @@ export interface WorkerYear {
   readonly kilometres: number;
 }
 
-/** The first year of the 28,500 km threshold (agreement of 5 February 2026, 201204/CO/124). */
+/** The first year of the 28,500 km threshold (agreement of 5 February 2026, 198496/CO/124). */
 export const FIRST_MOBILITY_YEAR = 2026;
 /** A year's kilometres from which the agreement gives a mobility day (its art. 5). */
 export const MOBILITY_DAY_FROM_KM = 28_500;
