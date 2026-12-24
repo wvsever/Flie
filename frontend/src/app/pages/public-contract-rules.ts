@@ -24,6 +24,10 @@ export interface PublicContract {
   readonly finalOn: string | null;
   /** The recognition category the contract documents name (BC31); null when not recorded. */
   readonly category: string | null;
+  readonly concludedOn: string | null;
+  readonly guaranteePostedOn: string | null;
+  /** A separate checking period before 60 days of payment, for health care (art. 9, § 3/1). */
+  readonly verificationDays: number | null;
   readonly version: number;
 }
 export interface PublicClaim {
@@ -45,6 +49,8 @@ export const INVOICE_DAYS = 5;
 export const ACCEPTANCE_DAYS = 15;
 /** Art. 25, § 6: below this award amount the authority may not ask for a guarantee. */
 export const GUARANTEE_FROM_CENTS = 5_000_000;
+/** Art. 27: days after the conclusion in which the contractor posts the guarantee. */
+const POST_DAYS = 30;
 /** Art. 33: days in which the authority releases the guarantee after an acceptance. */
 const RELEASE_DAYS = 15;
 /** Art. 5: below this estimate the decree does not apply by itself. */
@@ -70,6 +76,8 @@ export function addMonths(date: string, months: number): string {
 }
 
 export interface ClaimPeriods {
+  /** With a separate checking period: its last day. Null without one, or once the record arrived. */
+  readonly checkBy: string | null;
   /** The safe last day; null until the authority's record arrived. */
   readonly invoiceDue: string | null;
   /** Days the invoice is, or was, past its period; they suspend the processing period. */
@@ -82,20 +90,27 @@ export interface ClaimPeriods {
   readonly lateDays: number;
 }
 
+/** How long the authority has to check and pay. */
+export type PaymentTerm = Pick<PublicContract, 'processingDays' | 'verificationDays'>;
+
 export function claimPeriods(
   claim: Pick<PublicClaim, 'receivedOn' | 'recordOn' | 'invoiceOn' | 'suspendedDays' | 'paidOn'>,
-  processingDays: number,
+  { processingDays, verificationDays }: PaymentTerm,
   today: string,
 ): ClaimPeriods {
+  // Art. 9, § 3/1: the payment period begins when the check ends. A check that runs over its period
+  // shortens the payment by as many days, so it never begins later than that last day.
+  const checkEnds =
+    verificationDays === null ? null : lastDayAfter(claim.receivedOn, verificationDays);
+  const checked = claim.recordOn !== null && claim.recordOn < (checkEnds ?? '');
+  const from = checked ? claim.recordOn : (checkEnds ?? claim.receivedOn);
   const invoiceDue = claim.recordOn === null ? null : shiftDays(claim.recordOn, INVOICE_DAYS);
   const until = claim.invoiceOn ?? claim.paidOn ?? today;
   const invoiceLateDays =
     invoiceDue === null ? 0 : Math.max(0, daysBetween(workingDay(invoiceDue, 1), until));
-  const payBy = lastDayAfter(
-    claim.receivedOn,
-    processingDays + claim.suspendedDays + invoiceLateDays,
-  );
+  const payBy = lastDayAfter(from, processingDays + claim.suspendedDays + invoiceLateDays);
   return {
+    checkBy: claim.recordOn === null ? checkEnds : null,
     invoiceDue,
     invoiceLateDays,
     payBy,
@@ -130,6 +145,20 @@ export function guaranteeOf(
     secondCents: totalCents - firstCents,
     belowThreshold: valueCents < GUARANTEE_FROM_CENTS && contract.guaranteeBasisPoints > 0,
   };
+}
+
+/**
+ * The contractor's own last day to post the guarantee, unmoved as the safe one, and whether the
+ * moved one has passed (art. 27). Null without the day of conclusion. The company's annual closing
+ * and longer contract terms are not known here.
+ */
+export function postBy(
+  concludedOn: string | null,
+  today: string,
+): { readonly day: string; readonly passed: boolean } | null {
+  if (concludedOn === null) return null;
+  const day = shiftDays(concludedOn, POST_DAYS);
+  return { day, passed: today > workingDay(day, 1) };
 }
 
 /** The last day to release what the latest acceptance frees (art. 33); null before one. */

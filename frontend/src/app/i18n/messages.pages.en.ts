@@ -2120,7 +2120,24 @@ export const pagesEn = {
   'publicContract.processing.60':
     '60 days, for health care or when the contract documents set it with reasons',
   'publicContract.careTerm':
-    'An authority recognised for health care can also set at most 30 days of checking and then 60 days for payment in the contract documents (art. 9, § 3/1). Flie does not follow that case.',
+    'If your contract documents set a separate period to check a claim, at most 30 days, fill it in. The 60 days to pay then begin after the check. Only an authority recognised for health care can do this, for that activity (art. 9, § 3/1).',
+  'publicContract.careTermSet':
+    'The authority has its own period to check a claim, in days: {count}. Then it has 60 days to pay. If the check takes longer, the payment period becomes as many days shorter (art. 9, § 3/1).',
+  'publicContract.checkBy':
+    'The authority checks the claim by {day}; then its 60 days to pay begin.',
+  'publicContract.badCheck':
+    'A separate checking period only goes with a payment period of 60 days.',
+  'publicContract.siteNoDecree':
+    'The royal decree of 14 January 2013 does not apply to this contract by itself. The periods here count only if the contract documents set them; ask the office.',
+  'publicContract.postBy':
+    'Post the guarantee by {day}, thirty days after the contract was concluded.',
+  'publicContract.postPassed':
+    'The thirty days to post the guarantee ended on {day}. If you posted it, fill in that day. If not, do it now.',
+  'publicContract.guaranteePosted': 'Guarantee posted on {day}.',
+  'publicContract.field.verificationDays':
+    'Separate period to check a claim, in days (health care only, at most 30, optional)',
+  'publicContract.field.concludedOn': 'Contract concluded on (optional)',
+  'publicContract.field.guaranteePostedOn': 'Guarantee posted on (optional)',
   'publicContract.field.label': 'Number or name of the claim',
   'publicContract.field.amount': 'Amount without VAT (€)',
   'publicContract.field.receivedOn': 'Received by the authority, with the detailed statement',
@@ -11099,7 +11116,7 @@ export const pagesEn = {
   'facilities.moving':
     'Exceptionally, on moving or widely spread sites, a small combined unit with a changing room and canteen may do, after advice from the occupational physician. Toilets and showers stay required, nearby or at a central place (art. 30bis).',
   'facilities.changing':
-    'Changing rooms are required too, separate for men and women, with lockers (arts. 2, 14 and 15). Flie does not record who provides them: write it on the agreement.',
+    'Changing rooms must be separate for men and women, with lockers (arts. 2, 14 and 15).',
   'facilities.law':
     'Sources: agreement of 10 March 2016 of joint committee 124 (arts. 2, 3, 14, 15, 17, 23, 24, 27, 30 and 31), amended on 9 November 2017, and the royal decree of 25 January 2001. No specialist checked this reading.',
   'facilities.who': 'Who provides what',
@@ -11113,6 +11130,7 @@ export const pagesEn = {
   'facilities.item.taps': 'Taps',
   'facilities.item.showers': 'Showers',
   'facilities.item.canteen': 'Canteen',
+  'facilities.item.changing': 'Changing rooms',
   'facilities.item.firstAid': 'First aid',
   'facilities.by': 'Provided by',
   'facilities.by.nobody': 'Not agreed yet',
@@ -11134,7 +11152,6 @@ export const pagesEn = {
   'facilities.doc.cleaning': '(cleaned by: {name})',
   'facilities.doc.terms':
     'Both may use the facilities, keep them clean and in good order, and tell each other when something is missing or broken. If the subcontractor does not provide what is agreed, the contractor does so at the subcontractor’s cost.',
-  'facilities.doc.changing': 'Changing rooms',
   'facilities.doc.signMain': 'Date, name and signature for the contractor:',
   'facilities.doc.signSub': 'Date, name and signature for the subcontractor:',
   'ready.code.first-aid-open':

@@ -2162,7 +2162,24 @@ export const pagesNl: PageMessages = {
   'publicContract.processing.60':
     '60 dagen, voor gezondheidszorg of als de opdrachtdocumenten dat met redenen bepalen',
   'publicContract.careTerm':
-    'Een overheid erkend voor gezondheidszorg kan in de opdrachtdocumenten ook hoogstens 30 dagen nazicht en daarna 60 dagen betaling vragen (art. 9, § 3/1). Dat volgt Flie niet.',
+    'Bepalen je opdrachtdocumenten een aparte termijn voor het nazicht, van hoogstens 30 dagen, vul die dan in. De 60 dagen om te betalen beginnen dan na het nazicht. Dat kan alleen een overheid erkend voor gezondheidszorg, voor die activiteit (art. 9, § 3/1).',
+  'publicContract.careTermSet':
+    'De overheid heeft een eigen termijn om een schuldvordering na te kijken, in dagen: {count}. Daarna heeft ze 60 dagen om te betalen. Duurt het nazicht langer, dan wordt de betalingstermijn evenveel dagen korter (art. 9, § 3/1).',
+  'publicContract.checkBy':
+    'De overheid kijkt de schuldvordering na uiterlijk op {day}; daarna beginnen haar 60 dagen om te betalen.',
+  'publicContract.badCheck':
+    'Een aparte termijn voor het nazicht kan alleen bij een betalingstermijn van 60 dagen.',
+  'publicContract.siteNoDecree':
+    'Het koninklijk besluit van 14 januari 2013 geldt niet vanzelf voor deze opdracht. De termijnen hier tellen alleen als de opdrachtdocumenten ze bepalen; vraag het aan het kantoor.',
+  'publicContract.postBy':
+    'Stel de borgtocht uiterlijk op {day}, dertig dagen nadat de opdracht gesloten is.',
+  'publicContract.postPassed':
+    'De dertig dagen om de borgtocht te stellen eindigden op {day}. Heb je ze gesteld, vul dan die dag in. Zo niet, doe het nu.',
+  'publicContract.guaranteePosted': 'Borgtocht gesteld op {day}.',
+  'publicContract.field.verificationDays':
+    'Aparte termijn voor het nazicht, in dagen (alleen gezondheidszorg, hoogstens 30, optioneel)',
+  'publicContract.field.concludedOn': 'Opdracht gesloten op (optioneel)',
+  'publicContract.field.guaranteePostedOn': 'Borgtocht gesteld op (optioneel)',
   'publicContract.field.label': 'Nummer of naam van de schuldvordering',
   'publicContract.field.amount': 'Bedrag zonder btw (€)',
   'publicContract.field.receivedOn': 'Ontvangen door de overheid, met de gedetailleerde staat',
@@ -11281,7 +11298,7 @@ export const pagesNl: PageMessages = {
   'facilities.moving':
     'Uitzonderlijk mag op verplaatsbare of ver uitgespreide werven een kleine gecombineerde unit met kleedkamer en refter, na advies van de arbeidsarts. Toiletten en douches blijven verplicht, dichtbij of op een centrale plaats (art. 30bis).',
   'facilities.changing':
-    'Ook kleedkamers zijn verplicht, apart voor mannen en vrouwen, met kasten (art. 2, 14 en 15). Flie houdt niet bij wie ervoor zorgt: schrijf het op de afspraak.',
+    'Kleedkamers moeten apart zijn voor mannen en vrouwen, met kasten (art. 2, 14 en 15).',
   'facilities.law':
     'Bronnen: cao van 10 maart 2016 van paritair comité 124 (art. 2, 3, 14, 15, 17, 23, 24, 27, 30 en 31), gewijzigd op 9 november 2017, en het koninklijk besluit van 25 januari 2001. Geen specialist heeft deze lezing nagekeken.',
   'facilities.who': 'Wie zorgt waarvoor',
@@ -11295,6 +11312,7 @@ export const pagesNl: PageMessages = {
   'facilities.item.taps': 'Kranen',
   'facilities.item.showers': 'Douches',
   'facilities.item.canteen': 'Refter',
+  'facilities.item.changing': 'Kleedkamers',
   'facilities.item.firstAid': 'Eerste hulp',
   'facilities.by': 'Wie zorgt ervoor',
   'facilities.by.nobody': 'Nog niet afgesproken',
@@ -11317,7 +11335,6 @@ export const pagesNl: PageMessages = {
   'facilities.doc.cleaning': '(schoongemaakt door: {name})',
   'facilities.doc.terms':
     'Beide partijen mogen de voorzieningen gebruiken, houden ze proper en in goede staat, en verwittigen elkaar als iets ontbreekt of stuk is. Zorgt de onderaannemer niet voor wat is afgesproken, dan doet de aannemer het op kosten van de onderaannemer.',
-  'facilities.doc.changing': 'Kleedkamers',
   'facilities.doc.signMain': 'Datum, naam en handtekening voor de aannemer:',
   'facilities.doc.signSub': 'Datum, naam en handtekening voor de onderaannemer:',
   'ready.code.first-aid-open':

@@ -21,6 +21,9 @@ const CONTRACT: PublicContract = {
   provisionalOn: null,
   finalOn: null,
   category: null,
+  concludedOn: null,
+  guaranteePostedOn: null,
+  verificationDays: null,
   version: 1,
 };
 const FIRST: PublicClaim = {
