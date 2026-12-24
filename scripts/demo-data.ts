@@ -5921,6 +5921,12 @@ const DATE_COLUMNS = new Set([
   'stopped_on',
   'consent_on',
   'read_on',
+  // Private customers, shortcomings, stopped jobs, facilities and the site's logs (BC79 to BC93).
+  'withdrawal_info_on',
+  'early_start_asked_on',
+  'since',
+  'term_on',
+  'counts_from',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {

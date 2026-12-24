@@ -510,6 +510,7 @@ describe('OfficeReminder', () => {
         quotationsToAsk: 0,
         supplierInvoicesDue: 0,
         claimDays: [],
+        inspectionDay: null,
         pumpingReturns: 1,
       },
     ]);
