@@ -2295,6 +2295,59 @@ class QueueSimulation(unittest.TestCase):
         self.assertTrue(any("not holding the queue" in n for n in self.notices))
         self.assertEqual(self.gh.merges(), [])
 
+    def reviewed_import_pull(self, number=1):
+        q.DECISIONS.clear()
+        q.IMPORT_CHECKS.clear()
+        self.addCleanup(q.IMPORT_CHECKS.clear)
+        pull = self.gh.add(number, author="github-actions[bot]", state="clean",
+                           branch="legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24)
+        pull["user"].update(type="Bot", id=41898282)
+        return pull
+
+    def test_pending_reviewed_import_holds_queue_only_with_complete_proof(self):
+        pull = self.reviewed_import_pull()
+        self.pending(1)
+        for proof, outcome in ((True, "busy"), (False, "skip")):
+            q.IMPORT_CHECKS.clear()
+            with self.subTest(proof=proof), \
+                    patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                    patch.object(q.reviewed_import, "superseded", return_value=[]), \
+                    patch.object(q.reviewed_import, "verify", return_value=proof) as verify:
+                self.assertEqual(q.consider(pull, OWNER, "app", True, None), outcome)
+                self.assertEqual(q.consider(pull, OWNER, "app", True, None), outcome)
+                verify.assert_called_once()  # polls reuse the result for the same head and main
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_waiting_proof_is_never_reused_for_the_merge(self):
+        pull = self.reviewed_import_pull()
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                patch.object(q.reviewed_import, "superseded", return_value=[]), \
+                patch.object(q.reviewed_import, "verify", return_value=False) as verify:
+            q.remember_import_check(("proof", 1, "h1", self.gh.main, pull.get("body")), True)
+            self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+            verify.assert_called_once()
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_superseded_reviewed_import_is_blocked_without_synchronization(self):
+        pull = self.reviewed_import_pull()
+        self.gh.main = "m1"  # behind main
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                patch.object(q.reviewed_import, "superseded", return_value=["docs/x.md"]) as check:
+            self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+            self.gh.main = "m2"
+            self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+            check.assert_called_once()  # a later main cannot undo it
+        self.assertEqual({d[0] for d in self.decisions(1)}, {"queue:blocked"})
+        self.assertEqual((self.gh.updates(), self.gh.merges()), ([], []))
+
+    def test_unavailable_import_freshness_keeps_ordinary_synchronization(self):
+        pull = self.reviewed_import_pull()
+        self.gh.main = "m1"
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                patch.object(q.reviewed_import, "superseded", side_effect=ValueError("synthetic")):
+            self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(len(self.gh.updates()), 1)
+
     def test_reserved_pending_head_does_not_attempt_batch(self):
         pull = self.gh.add(1)
         self.pending(1)
