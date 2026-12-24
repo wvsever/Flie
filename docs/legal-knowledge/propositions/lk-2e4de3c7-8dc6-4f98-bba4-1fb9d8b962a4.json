@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-2e4de3c7-8dc6-4f98-bba4-1fb9d8b962a4",
   "kind": "obligation",
-  "title": "General-purpose AI integration documentation for downstream providers",
+  "title": "AI Act Article 53(1)(b): providers of general-purpose AI models must draw up, keep up to date and make available information and documentation for providers who intend to integrate the model into their AI systems, except for qualifying open-source models without systemic risk",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
   "evidence": [
@@ -45,37 +45,95 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze uitzondering is niet van toepassing op AI-modellen voor algemene doeleinden met systeemrisico's."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-fadc0a40596e164454f75198",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Aanbieders van AI-modellen voor algemene doeleinden moeten:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-fadc0a40596e164454f75198",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onverminderd de noodzaak om intellectuele-eigendomsrechten en vertrouwelijke bedrijfsinformatie of bedrijfsgeheimen overeenkomstig het Unierecht en het nationale recht te eerbiedigen en te beschermen, moet de informatie en documentatie:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-fadc0a40596e164454f75198",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in lid 1, punten a) en b) genoemde verplichtingen gelden niet voor aanbieders van AI-modellen die worden vrijgegeven in het kader van een vrije en opensource licentie die de raadpleging, het gebruik, de wijziging en distributie van het model mogelijk maakt en waarvan de parameters, met inbegrip van de wegingen, de informatie over de modelarchitectuur en de informatie over het gebruik van het model, openbaar worden gemaakt."
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hoofdstuk III, afdeling 4, hoofdstuk V, hoofdstuk VII en hoofdstuk XII en artikel 78 van toepassing met ingang van 2 augustus 2025, met uitzondering van artikel 101;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Aanbieders van AI-modellen voor algemene doeleinden die vóór 2 augustus 2025 in de handel zijn gebracht, ondernemen de nodige stappen om uiterlijk op 2 augustus 2027 aan de verplichtingen van deze verordening te voldoen."
     }
   ],
   "actor": {
-    "text": "General-purpose AI model providers.",
-    "evidenceIds": ["e1"]
+    "text": "Providers of general-purpose AI models.",
+    "evidenceIds": ["e5"]
   },
   "action": {
-    "text": "Prepare, maintain and make integration documentation available to downstream AI system providers, explaining model capabilities and limitations and covering Annex XII.",
+    "text": "Must draw up, keep up to date and make available information and documentation for providers of AI systems who intend to integrate the model into their AI systems. It must give them insight into the capabilities and limitations of the model, enable them to comply with their own obligations under the Regulation, and contain at least the elements set out in Annex XII.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
-  "exceptions": [
+  "conditions": [
     {
-      "text": "Article 53(2) has a qualifying open-source exception to points (a) and (b), unavailable for systemic-risk models; verify the full exception criteria.",
-      "evidenceIds": ["e4"]
+      "text": "The content requirements apply without prejudice to the need to respect and protect intellectual property rights and confidential business information or trade secrets in accordance with Union and national law.",
+      "evidenceIds": ["e6"]
     }
   ],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "The obligation does not apply to providers of AI models that are released under a free and open-source licence allowing the model to be accessed, used, modified and distributed AND whose parameters, including the weights, the information on the model architecture and the information on model usage are made public (Article 53(2)). This exception is not available for general-purpose AI models with systemic risk.",
+      "evidenceIds": ["e7", "e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Chapter V, which contains Article 53, applies from 2 August 2025.",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "Transition: for general-purpose AI models placed on the market before 2 August 2025, providers must take the necessary steps to comply by 2 August 2027 (Article 111(3)).",
+      "evidenceIds": ["e9"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Archived consolidated text of 27 July 2026; check authentic Official Journal acts, article 113 application dates, role and classification before applying. Integrating a third-party model is not automatically equivalent to providing that model.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not an executable rule. Empty arrays do not establish absence of other conditions or exceptions."
+    "Read in the archived Dutch consolidated text of 27 July 2026, which is for information only and includes Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026). The authentic Official Journal acts, the amending regulation itself and any change after 27 July 2026 are not in the archive. The English wording is a translation.",
+    "The elements of Annex XII are not listed here. When a general-purpose model has systemic risk is a separate question. The exclusions of Article 2 are not modelled here.",
+    "Integrating a third-party model into an AI system is not automatically the same as providing that model; no role of Flie or of any company is inferred.",
+    "Research proposition, not validated and not an executable rule. Empty claim lists do not establish that no other condition or exception exists.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b26-im3): the open-source exception was stated in full with its counter-exception, and the confidentiality qualifier and the application dates were added with evidence. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "fa0a5849f34f1a650358a86a8ff5855abad3b853a0d710d7fc512c40d8534698",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Art. 53(1) to (3) of the AI Act was read in full and point (b) and the open-source exception are stated correctly. It binds the provider of the general-purpose model behind an AI agent and tells the project what documentation an integrator may expect."
-  }
+  "review": null
 }

@@ -10,7 +10,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 
 | Topic | Detail page |
 |---|---|
-| Feature index and acceptance scenarios | [docs/features.md](features.md) |
+| Feature index and acceptance scenarios, with one page per feature in `docs/features/` | [docs/features.md](features.md) |
 | Daily worker and supervisor workflows | [docs/functional-specification.md](functional-specification.md) |
 | Crew entry, shared clocks, NFC/QR badges, equipment and site operations | [docs/crew-and-site-operations.md](crew-and-site-operations.md) |
 | Quotations, cost versus budget, invoices, payments and hosting options | [docs/commercial-and-hosting-options.md](commercial-and-hosting-options.md) |
@@ -35,22 +35,23 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Texts still to download, with where to get each and what it unblocks | [docs/texts-to-download.md](texts-to-download.md) |
 | Paid standards the saved texts cite, for a company that wants to buy them | [docs/texts-to-buy.md](texts-to-buy.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
-| What works today and what is next | [STATUS.md](../STATUS.md); superseded notes in the [status history](status-history.md) |
+| What works today and what is next, with one page per area in `docs/status/` | [STATUS.md](../STATUS.md); superseded notes in the [status history](status-history.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
 | Implementation tickets, dependencies and release gates | [docs/implementation-plan.md](implementation-plan.md); earlier tasks and notes in the [plan history](implementation-plan-history.md) |
 | Architecture and runtime boundaries | [ARCHITECTURE.md](../ARCHITECTURE.md) |
-| Project decisions and their status | [docs/decisions.md](decisions.md) |
+| Project decisions and their status, with one page per decision in `docs/decisions/` | [docs/decisions.md](decisions.md) |
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
 | Open questions: analysis of 3 December 2026 (evidence, options and recommendations) | [docs/open-questions-analysis-2026-12-03.md](open-questions-analysis-2026-12-03.md) |
 | Open questions: analysis of 5 December 2026 (options at no cost, decisions awaiting the owner, questions ready to send) | [docs/open-questions-analysis-2026-12-05.md](open-questions-analysis-2026-12-05.md) |
 | Open questions: reading of the saved law texts, 6 December 2026 (what the texts settle for thirteen questions and owner items 52 to 62) | [docs/open-questions-analysis-2026-12-06.md](open-questions-analysis-2026-12-06.md) |
 | Legal texts saved on 5 December 2026: what they say and what Flie should do | [docs/legal-analysis-2026-12-05.md](legal-analysis-2026-12-05.md) |
 | Legal texts read on 6 December 2026: second reading, what they say and what Flie should do | [docs/legal-analysis-2026-12-06.md](legal-analysis-2026-12-06.md) |
+| Legal reading of 23 December 2026: new business cases BC48 to BC63 and what was left out | [docs/legal-analysis-2026-12-23.md](legal-analysis-2026-12-23.md) |
 | Decisions awaiting the owner: one checklist | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
 | Delivery and operational risks | [docs/risks.md](risks.md) |
-| Test and release evidence | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
+| Test and release evidence: index, with one page per entry in `docs/evidence/` | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
 | Initial platform decision | [docs/adr/0001-initial-platform.md](adr/0001-initial-platform.md) |
 | Single-company installation decision | [docs/adr/0002-single-company-installation.md](adr/0002-single-company-installation.md) |
 | Scaffold toolchain decision | [docs/adr/0003-scaffold-toolchain.md](adr/0003-scaffold-toolchain.md) |
@@ -70,6 +71,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
 | Official attendance ports decision | [docs/adr/0017-official-attendance-ports.md](adr/0017-official-attendance-ports.md) |
 | Qualify the CIaO connection in simulation (runbook) | [docs/ciao-qualification.md](ciao-qualification.md) |
+| Qualify the BillRetainment connection in simulation (runbook) | [docs/billretainment-qualification.md](billretainment-qualification.md) |
 | CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
 | Restricted official identifiers decision | [docs/adr/0019-official-identifiers.md](adr/0019-official-identifiers.md) |
 | CIAW signing decision | [docs/adr/0020-ciaw-signing.md](adr/0020-ciaw-signing.md) |
@@ -103,8 +105,28 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Crews abroad decision | [docs/adr/0048-crews-abroad.md](adr/0048-crews-abroad.md) |
 | Obligation inventory and coverage matrix decision | [docs/adr/0072-obligation-inventory.md](adr/0072-obligation-inventory.md) |
 | Proposed withholding on a payment decision | [docs/adr/0073-proposed-withholding.md](adr/0073-proposed-withholding.md) |
+| Works near a transport pipeline or a gas pipe decision | [docs/adr/0090-works-near-pipelines.md](adr/0090-works-near-pipelines.md) |
+| Risk assessments and toolbox talks per site decision | [docs/adr/0089-site-safety-records.md](adr/0089-site-safety-records.md) |
+| Inspection dossier decision | [docs/adr/0110-inspection-dossier.md](adr/0110-inspection-dossier.md) |
+| Equipment inspection register decision | [docs/adr/0111-equipment-inspections.md](adr/0111-equipment-inspections.md) |
+| Accident and first-aid log decision | [docs/adr/0112-accident-log.md](adr/0112-accident-log.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
+| Regional site rules as company choices decision | [docs/adr/0093-regional-rules-as-choices.md](adr/0093-regional-rules-as-choices.md) |
+| Wage categories in the payroll file decision | [docs/adr/0077-wage-categories.md](adr/0077-wage-categories.md) |
+| Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
+| Public works contracts decision | [docs/adr/0082-public-works-contracts.md](adr/0082-public-works-contracts.md) |
+| Detailed statement of a public claim decision | [docs/adr/0094-claim-detailed-statement.md](adr/0094-claim-detailed-statement.md) |
+| Contractor recognition decision | [docs/adr/0083-contractor-recognition.md](adr/0083-contractor-recognition.md) |
+| Prevention documents decision | [docs/adr/0084-prevention-documents.md](adr/0084-prevention-documents.md) |
+| Handover dossier decision | [docs/adr/0085-handover-dossier.md](adr/0085-handover-dossier.md) |
+| Structured invoice file decision | [docs/adr/0092-structured-invoice-file.md](adr/0092-structured-invoice-file.md) |
+| Supplier invoices decision | [docs/adr/0080-supplier-invoices.md](adr/0080-supplier-invoices.md) |
+| Asking RSZ's withholding service | [docs/adr/0081-billretainment-consultation.md](adr/0081-billretainment-consultation.md) |
+| Private-customer contract checks decision | [docs/adr/0087-private-customer-contract-checks.md](adr/0087-private-customer-contract-checks.md) |
+| Weather stops decision | [docs/adr/0091-weather-stops.md](adr/0091-weather-stops.md) |
+| Purchases and deliveries decision | [docs/adr/0086-purchases-and-deliveries.md](adr/0086-purchases-and-deliveries.md) |
+| Renovation premium sheet decision | [docs/adr/0088-renovation-premium-sheet.md](adr/0088-renovation-premium-sheet.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |
@@ -121,7 +143,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Contribution workflow | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Branch rules and required reviews | [docs/repository-protection.md](repository-protection.md) |
 | Pull request checklist | [.github/pull_request_template.md](../.github/pull_request_template.md) |
-| Belgian construction expansion (BC1–BC47) | [docs/belgian-construction-plan.md](belgian-construction-plan.md) |
+| Belgian construction expansion (BC1–BC63): queue and gates, with one page per ticket in `docs/belgian-construction/` | [docs/belgian-construction-plan.md](belgian-construction-plan.md) |
 | Belgian market evidence and pilot hypotheses | [docs/market-research.md](market-research.md) |
 | Competitor review and discovery | [docs/competitors.md](competitors.md) |
 | Belgian regulatory applicability and research | [docs/regulations.md](regulations.md) |

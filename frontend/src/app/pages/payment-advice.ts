@@ -203,6 +203,7 @@ const HISTORY_LIMIT = 200;
             [companyName]="chosenName() ?? ''"
             [paymentDay]="paymentDay()"
             [checkedAt]="check.checkedAt"
+            [service]="listing()?.service ?? null"
           />
         }
       }

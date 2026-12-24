@@ -156,7 +156,9 @@ export class D1PhotoStore implements PhotoStore {
       // same budget; the count is photos only.
       .prepare(
         `SELECT COALESCE(SUM(size_bytes), 0)
-           + (SELECT COALESCE(SUM(size_bytes), 0) FROM expense_receipts) AS bytes,
+           + (SELECT COALESCE(SUM(size_bytes), 0) FROM expense_receipts)
+           -- Photos of delivery notes (BC13, ADR 0086).
+           + (SELECT COALESCE(SUM(size_bytes), 0) FROM purchase_deliveries) AS bytes,
            COUNT(*) AS n FROM (
              SELECT size_bytes FROM work_order_photos UNION ALL SELECT size_bytes FROM snag_photos
              -- Photos of ground findings (BC27, ADR 0066).

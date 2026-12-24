@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-22d05ddf584aeef205ce3748",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:38Z",
+  "completedAt": "2026-12-23T18:53:49Z",
+  "assigned": [
+    "lk-10a9832a-5e8e-4a71-9496-e9da61b37b3a",
+    "lk-1129938a-9706-4715-98d3-de5154ae4b72",
+    "lk-1552a91d-9974-4626-a675-616905e223b6",
+    "lk-189406a7-bc38-4f11-a484-00abfcd5bf3d",
+    "lk-1897df65-3477-4f58-8505-ffa5150911d7",
+    "lk-192ceb78-892d-447e-9a9b-4ab9d0c958b4",
+    "lk-1aaf857a-b5fc-42b4-83ee-c061ed9a39ae",
+    "lk-1e9b9015-0166-45d9-adf1-691ab5e839e0",
+    "lk-22f89633-660f-4684-ac77-139c33896d7d",
+    "lk-23148df0-7bd1-44a4-8920-78446336e1f4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-10a9832a-5e8e-4a71-9496-e9da61b37b3a",
+      "inputSha256": "d8cba0d339a0259ec67a0a73d8ba36e556598ebaa754ecd1ff93395cd7eb1d67",
+      "outputSha256": "e148023e0bba196aba750f97f6c1fc9f6bd345572118cc80f76e4d00c4598388",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three independently amendable prohibitions of art. 4.2.1.3: § 1 (industrial wastewater into rainwater drains or the rainwater part of a separated sewer, exception by express permit), § 2 (class 1 or 2 cooling water into public sewers and collectors, exception for the rainwater part of a separated sewer) and § 3 (domestic wastewater into ordinary surface water or a rainwater drain where the road has a public sewer, exception under the permit plus subsection 4.2.8.1 conditions). Each has its own object, receiving water and exception; they do not share one trigger or consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three atomic records, one per paragraph (§ 1, § 2, § 3), each carrying the chapter 4.2 scope (art. 4.2.1.1, e4) and its own exception; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: §§ 1, 2 and 3 of art. 4.2.1.3 have their own object, receiving water and exception. Split into lk-08ae4a2a (§ 1), lk-5c6717c2 (§ 2) and lk-5810ea80 (§ 3), each quoting its paragraph and the art. 4.2.1.1 scope; the original is SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "p-e0e10f44d8d991926264bdb4",
+            "p-b9ec46674464ef73449fedb3",
+            "p-2d5ecdb1b1193f4e9643fb90",
+            "p-c26d8e280186c83daef79937"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation presents lk-7016b71a-...-000000000034 and -000000000035 as the part 6 rules for non-classified buildings and points to an existing proposition on art. 6.2.1.2 for uncontaminated dewatering water, but those records describe the historical wording of art. 6.2.1.2; section 6.2.1 is shown as repealed from 31 March 2012 in both archived consolidations. Art. 4.2.8.1.2 (domestic wastewater into a rainwater drain where the road has no public sewer and no watercourse discharge is possible) is a closely related rule that is not linked.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Describe the linked part 6 records as historical (repealed) wording, name the current part 6 water provisions only after reading them, and add a reference to art. 4.2.8.1.2 (p-df66a17f420f743e8c0479df).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: lk-7016b71a-...-000000000034 and -000000000035 state historical, repealed wording of art. 6.2.1.2; the consolidations show section 6.2.1 repealed from 31 March 2012. The successors describe them as historical, say the current part 6 water provisions were not read, and the § 3 successor names art. 4.2.8.1.2 (road without public sewer).",
+          "resolutionEvidence": ["p-df66a17f420f743e8c0479df"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f3] The limitation says force on 9 December 2026 and later amendments were not verified. The Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) still shows art. 4.2.1.3 in its version from 1 October 2019 and art. 4.2.1.1 from 8 April 2025 with identical wording.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the currency limitation in the successor records to the 13 December 2026 consolidation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): the table of contents lists the quoted article versions with no end date and every quote of the record is found in that copy.",
+          "resolutionEvidence": ["p-e0e10f44d8d991926264bdb4", "p-c26d8e280186c83daef79937"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.2.1.3 §§ 1, 2 and 3 are three separate prohibitions with different subjects (industrial wastewater into rainwater drains or the rainwater part of a separated sewer; class 1 or 2 cooling water into public sewers and collectors; domestic wastewater into ordinary surface water or a rainwater drain where the road has a public sewer), different triggers and different exceptions (express permit with special conditions; rainwater part of a separated sewer; express permit plus subsection 4.2.8.1 conditions). Each paragraph is independently amendable, so the record holds three rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three successors, one per paragraph (§ 1 with e1, § 2 with e2, § 3 with e3), each keeping the art. 4.2.1.1 scope condition (e4) and the part 6 limitation; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors, one per paragraph, each with the art. 4.2.1.1 scope condition and the part 6 limitation; the composite is SPLIT with successor edges.",
+          "resolutionEvidence": [
+            "p-e0e10f44d8d991926264bdb4",
+            "p-b9ec46674464ef73449fedb3",
+            "p-2d5ecdb1b1193f4e9643fb90"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says force on 9 December 2026 was not verified. The Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists the quoted article versions with no end date and no later version, and contains the quoted wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Update the currency limitation to the 13 December 2026 Codex copy, keeping the Gazette caveat.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): the table of contents lists the quoted article versions with no end date and every quote of the record is found in that copy. The Gazette caveat is kept.",
+          "resolutionEvidence": ["p-e0e10f44d8d991926264bdb4", "p-c26d8e280186c83daef79937"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0e10f44d8d991926264bdb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ec46674464ef73449fedb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d5ecdb1b1193f4e9643fb90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4c4b4a236960aa177e98a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current part 6 water provisions of VLAREM II (not read)",
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (not archived)"
+      ],
+      "notes": "Split into one record per paragraph of art. 4.2.1.3 (§ 1, § 2, § 3), each with the art. 4.2.1.1 scope; part 6 note corrected; art. 4.2.8.1.2 referenced from the § 3 successor.",
+      "successorIds": [
+        "lk-08ae4a2a-71f4-408e-ab23-19e8bc70fd9c",
+        "lk-5c6717c2-2d8b-43bd-b718-02fd799f6f03",
+        "lk-5810ea80-dd8b-4706-9f5c-aefabad0bcca"
+      ]
+    },
+    {
+      "propositionId": "lk-1129938a-9706-4715-98d3-de5154ae4b72",
+      "inputSha256": "38a6f75955d555b1d56f382677800c30defaa2008e5a60c34c49820e28c3d903",
+      "outputSha256": "1bdcc60277fdcfc8fa45f7d388c736473565297acfc46392dbd1026ee29ee2f0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] The heading of rubric 29 (same annex 1 version) contains a general exclusion that the record omits: 'Het mechanisch, thermisch of fysisch bewerken van metaal, alsook het stralen met zand of andere producten, gekoppeld aan de uitvoering van eigenlijke bouw- of sloopwerken, is niet in deze rubriek ingedeeld.' Blasting with sand or other products linked to the actual execution of construction or demolition works is therefore not classified in rubric 29 at all, which is broader than the rubric 29.5.4 exclusion of blasting a building or fixed structure and is the decisive exclusion for a construction company.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the rubric 29 heading exclusion as an exception with its own evidence (flemish-vlarem-ii-1995 p-c8437b6694c06c1c54a7f209 or flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03 p-e124f6fbafc4cc1bfc6c1c48), and adjust the actor example (a contractor's own blasting workshop is classified only where the blasting is not linked to actual construction or demolition works).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the rubric 29 heading (same annex 1 version) reads 'Het mechanisch, thermisch of fysisch bewerken van metaal, alsook het stralen met zand of andere producten, gekoppeld aan de uitvoering van eigenlijke bouw- of sloopwerken, is niet in deze rubriek ingedeeld.' Added as e5 and as the first exception; title and actor example now limit the classified case to blasting not linked to actual building or demolition works.",
+          "resolutionEvidence": ["e5", "p-c8437b6694c06c1c54a7f209"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says force on 9 December 2026 was not verified. The readable annex copy flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03 (Codex version 1553168, start 3 November 2026, no end date) and the 13 December 2026 consolidation show rubrics 29 and 29.5.4 unchanged.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite the readable annex copy and update the currency statement.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The currency limitation now cites the 13 December 2026 consolidation and the readable annex copy flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03 (Codex version 1553168, from 3 November 2026, no end date), both with the same heading and rubric 29.5.4 wording.",
+          "resolutionEvidence": ["p-e124f6fbafc4cc1bfc6c1c48", "p-cd3534fa18b591974dfbb630"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] The heading of rubric 29 (passage p-c8437b6694c06c1c54a7f209, same annex 1 version) reads: \"29. | Metalen (zie ook rubriek 20.2) uitzondering: Het mechanisch, thermisch of fysisch bewerken van metaal, alsook het stralen met zand of andere producten, gekoppeld aan de uitvoering van eigenlijke bouw- of sloopwerken, is niet in deze rubriek ingedeeld.\" Blasting with sand or other products linked to the execution of actual building or demolition works is therefore not classified anywhere in rubric 29, including 29.5.4. The record states only the narrower 29.5.4 exclusion for blasting a building or fixed structure, so for a construction company it overstates classification of blasting tied to construction or demolition works.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing the rubric 29 heading: mechanical, thermal or physical metalworking and blasting with sand or other products linked to the execution of actual building or demolition works is not classified in rubric 29; keep the 29.5.4 building/fixed-structure exclusion; adjust the actor example so a permanent workshop not linked to such works remains the case classified under 29.5.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added from the rubric 29 heading (e5); the rubric 29.5.4 exclusion of blasting a building or fixed structure is kept; the actor example is a permanent workshop whose blasting is not linked to actual building or demolition works.",
+          "resolutionEvidence": ["e5", "p-c8437b6694c06c1c54a7f209"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] Whether rubric 29.5.4 is still in force was left open. The 13 December 2026 Codex copy lists annex 1 \"Rubriek 21 tot 29.5.10.\" from 3 November 2026 with no end date and contains the same 29.5.4 rows.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record the 13 December 2026 Codex check in the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation records the 13 December 2026 Codex check: annex 1 Rubriek 21 tot 29.5.10 from 3 November 2026 with no end date and the same rows.",
+          "resolutionEvidence": ["p-cd3534fa18b591974dfbb630"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cd3534fa18b591974dfbb630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8437b6694c06c1c54a7f209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f6fbafc4cc1bfc6c1c48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish environmental permit decree of 25 April 2014 (what each class requires; not read for this record)"
+      ],
+      "notes": "Rubric 29 heading exclusion added with its own quote; actor example narrowed; currency rests on the 13 December 2026 consolidation."
+    },
+    {
+      "propositionId": "lk-1552a91d-9974-4626-a675-616905e223b6",
+      "inputSha256": "e194487ddb9bbd2816870f63b2caa7dedbc5a12bae65b5b281472b398ee973c3",
+      "outputSha256": "31117d841fafe084316e46340f44e4e61651365346ab5e93eba4b730d8c7d8ce",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.6.1.1.12 (the operator holds certificates on construction proofs, inspections and tests and keeps them available to the supervisor) and art. 5.6.1.1.13 (transport, placement and connection of tanks follow the applicable Belgian or European standards, worded in the passive with no addressee) are separate articles with different actors and consequences; the record itself notes that the second binds whoever transports, places and connects the tanks. The parallel rubric 17 provisions (arts. 5.17.4.1.19 and 5.17.4.1.20) are already kept as separate atomic records (lk-234cf32d, lk-dd4b3da4).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record for art. 5.6.1.1.12 (certificates) and one for art. 5.6.1.1.13 (transport, placement, connection), each with the section 5.6.1 scope and rubric 6.4 classification context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-8ce55791 (art. 5.6.1.1.12, certificates held by the operator) and lk-c3686199 (art. 5.6.1.1.13, transport, placement and connection, passive with no addressee), each with the art. 5.6.1.1.1 § 1 scope and the rubric 6.4 definition context.",
+          "resolutionEvidence": [
+            "p-c80de41d10af3293dd2dcbae",
+            "p-4aeaca627ce4744b4b4277bc",
+            "p-3635f90ffdd36990cb507b64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 5.6.1.1.1 § 2 (p-deeabd71f8da32adc8be24fc) takes short-term storage linked to transport out of the decree, except stores in ports, quays or railway yards meant for regular short-term storage; the record does not state it. The rubric 17.3.2.1.1 thresholds are added 'for comparison' and are not part of either rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 5.6.1.1.1 § 2 exclusion in the successors and drop or move the rubric 17.3.2.1.1 comparison to a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors add the art. 5.6.1.1.1 § 2 exclusion of short-term transport storage with its port, quay and rail-yard counter-exception, quoted; the rubric 17.3.2.1.1 comparison is no longer stated as quantities and is left to lk-220d70e6.",
+          "resolutionEvidence": ["p-deeabd71f8da32adc8be24fc"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins art. 5.6.1.1.12 (the operator holds certificates for the construction proofs, inspections and tests that the section prescribes and keeps them available to the supervisor) and art. 5.6.1.1.13 (transport, placement and connection of tanks follow the applicable Belgian or European standards, worded in the passive with no named addressee). They are separate articles with different actors and consequences and can be amended independently.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one successor for art. 5.6.1.1.12 (e1, e2, e4) and one for art. 5.6.1.1.13 (e3); keep the scope condition (art. 5.6.1.1.1 § 1) in both; keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one successor per article, both keeping the art. 5.6.1.1.1 § 1 scope; the composite is SPLIT.",
+          "resolutionEvidence": ["p-c80de41d10af3293dd2dcbae", "p-4aeaca627ce4744b4b4277bc"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The rubric 6.4 and rubric 17.3.2.1.1 class thresholds are classification rules already stated by the ACTIVE records lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 (rubric 6.4) and lk-220d70e6-d147-496a-839b-95f0be4b5c32 (rubric 17.3.2.1.1). Repeated here as quantities, they make this record change whenever the classification list changes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e9", "e10"],
+          "proposedCorrection": "In the successors, refer to lk-894d0923 and lk-220d70e6 for classification and drop the copied thresholds (e5, e6, e9, e10), keeping only the scope condition.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified lk-894d0923 (rubric 6.4) and lk-220d70e6 (rubric 17.3.2.1.1) are ACTIVE classification records; the successors refer to them and drop the copied thresholds (old e5, e6, e9, e10)."
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f3] Art. 5.6.1.1.1 § 2 (p-deeabd71f8da32adc8be24fc) takes short-term storage linked to road, rail, inland-water, sea or air transport out of the decree, except for stores in ports, quays or rail yards meant for regular short-term storage. The record does not mention it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 5.6.1.1.1 § 2 transport exclusion as a scope exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.6.1.1.1 § 2 transport exclusion added as an exception with quotes in both successors.",
+          "resolutionEvidence": ["p-deeabd71f8da32adc8be24fc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c80de41d10af3293dd2dcbae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aeaca627ce4744b4b4277bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian or European standards referred to in art. 5.6.1.1.13 (not named, not archived)"
+      ],
+      "notes": "Split into art. 5.6.1.1.12 and art. 5.6.1.1.13; transport exclusion added; classification thresholds left to lk-894d0923 and lk-220d70e6.",
+      "successorIds": [
+        "lk-8ce55791-65c4-4ce2-883a-cf9347aef064",
+        "lk-c3686199-2942-4885-bbcb-7d051ae292b5"
+      ]
+    },
+    {
+      "propositionId": "lk-189406a7-bc38-4f11-a484-00abfcd5bf3d",
+      "inputSha256": "7f9fb90c796ac386626b3ffdfacf8fe7c128ef5b5b4d759be65d4349e4f504b8",
+      "outputSha256": "d8e125ef97ce2f7b20af83d507ee19c4a85b6d3308314d2d478bb35fb72b3149",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says the Codex version of rubrics 46 to 56.2 from 26 September 2027 is not archived and that the thresholds may change from that date. That version is archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26, and in flemish-vlarem-ii-1995-codex-2026-12-13); its rubrics 55.1, 55.2 and 55.3 read word for word as the version from 3 November 2026 (the 2027 changes are in other rows, e.g. drainage).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the limitation with: the version from 26 September 2027 (archived) leaves rubric 55 unchanged; the title can drop or extend the end date accordingly.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26 (Codex version 1517813) and the 13 December 2026 consolidation hold rubrics 55.1, 55.2 and 55.3 for the version from 26 September 2027 with the same text as the version quoted. The limitation and title now say so; the Gazette caveat is kept.",
+          "resolutionEvidence": ["p-87f7b308521ef41c52100c60", "p-f522ea02bfad44a43dd99d94"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says the later Codex version from 26 September 2027 is not archived and the thresholds may change from then. That version is archived as flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26 (passage p-87f7b308521ef41c52100c60). Its rubric 55.1 and 55.2 text (exclusions, class 3 and 2 rows, 55.2 class 1 row) reads the same as the quoted version, so the archived texts show no change to rubric 55 on that date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Replace the limitation: the archived version from 26 September 2027 leaves rubrics 55.1-55.2 unchanged; keep the Gazette caveat.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation replaced: the archived version from 26 September 2027 leaves rubrics 55.1-55.3 unchanged; Gazette caveat kept.",
+          "resolutionEvidence": ["p-87f7b308521ef41c52100c60"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba4554a7fab5e107f0d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f7b308521ef41c52100c60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II annex 2quinquies depth-criterion map (map, not text)",
+        "Delimitations of protection zones under the decree of 27 March 1985 (not consulted)"
+      ],
+      "notes": "Currency note corrected: the archived version from 26 September 2027 leaves rubric 55 unchanged."
+    },
+    {
+      "propositionId": "lk-1897df65-3477-4f58-8505-ffa5150911d7",
+      "inputSha256": "a92351eda61e8e73d05615c6895f9701ea95aae2d4b60fbf6f1a9dfc5547dd62",
+      "outputSha256": "a27160d687d0bb44d055b0ce0efc4c91f9b886d63fdca462ed2ced672773286d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record merges provisions of two separate regimes with different scopes and thresholds: chapter 5.6 (flammable liquids, rubric 6.4; arts. 5.6.1.2.4 § 2 and 5.6.1.2.5 § 2, exemption below 10,000 l) and section 5.17.4 (dangerous liquids, rubric 17; arts. 5.17.4.2.4 § 2 and 5.17.4.2.5 § 2, exemption below 5,000 l or 10,000 l for group 2). Each regime is independently amendable and applies to a different classification of the tank; the precedent for the parallel above-ground articles 5.6.1.3.4 and 5.17.4.3.4 is a split per chapter (lk-fd64338c, lk-0336978c).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e6", "e9"],
+          "proposedCorrection": "Split into one record for arts. 5.6.1.2.4 § 2 and 5.6.1.2.5 § 2 (flammable liquids, rubric 6.4) and one for arts. 5.17.4.2.4 § 2 and 5.17.4.2.5 § 2 (dangerous liquids, rubric 17), each with its own exemption threshold and annex 5.17.3 link.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-e8b5c100 (arts. 5.6.1.2.4 § 2 and 5.6.1.2.5 § 2, below 10,000 l) and lk-afb89ab8 (arts. 5.17.4.2.4 § 2 and 5.17.4.2.5 § 2, below 5,000 l or 10,000 l for group 2), each covering tanks buried directly and in a pit, with its own annex 5.17.3 link.",
+          "resolutionEvidence": [
+            "p-71137739682a5404e5cde1e2",
+            "p-8687630e38d85738c443e568",
+            "p-da3757e6f797170f40884a2f",
+            "p-50f8fa1db5cb2a9814d9ebf9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Force on 9 December 2026 is stated as not verified; the 13 December 2026 consolidation shows all four articles in their versions from 1 January 2025 with the same wording.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the currency limitation in the successors.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): the table of contents lists the quoted article versions with no end date and every quote of the record is found in that copy.",
+          "resolutionEvidence": ["p-71137739682a5404e5cde1e2", "p-da3757e6f797170f40884a2f"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two regimes: chapter 5.6 for flammable liquids of rubric 6.4 (arts. 5.6.1.2.4 § 2 and 5.6.1.2.5 § 2, exemption below 10,000 l) and section 5.17.4 for dangerous liquids of rubric 17 (arts. 5.17.4.2.4 § 2 and 5.17.4.2.5 § 2, exemption below 5,000 l, or 10,000 l for group 2, and the explicit annex 5.17.3 sentence only in 5.17.4.2.4 § 2). The actors (operators of differently classified stores), thresholds and amendment histories differ, so each regime is its own rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e6", "e9"],
+          "proposedCorrection": "Split into one successor for chapter 5.6 (e1-e4, e10, e11, e14, e16) and one for section 5.17.4 (e5-e9, e12, e13, e15, e17). Each covers both tanks buried directly and tanks placed in a pit, with its own exemption threshold. Keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one successor per regime with the evidence groups proposed; the composite is SPLIT.",
+          "resolutionEvidence": [
+            "p-71137739682a5404e5cde1e2",
+            "p-8687630e38d85738c443e568",
+            "p-da3757e6f797170f40884a2f",
+            "p-50f8fa1db5cb2a9814d9ebf9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6a3338c6e1a5a4193a5d705",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II annex 5.17.3 (not re-read)",
+        "Delimitations of water-catchment areas and protection zones under the decree of 27 March 1985 (not consulted)"
+      ],
+      "notes": "Split per regime: chapter 5.6 (flammable liquids) and section 5.17.4 (dangerous liquids), each with its own exemption threshold.",
+      "successorIds": [
+        "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+        "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca"
+      ]
+    },
+    {
+      "propositionId": "lk-192ceb78-892d-447e-9a9b-4ab9d0c958b4",
+      "inputSha256": "5faab44d005ee434b1061cd251bda40a5c9f40b4d1d34397ae3faec824a7f6f0",
+      "outputSha256": "da1d7c2916fb67133b560e9c61db7051d70e0ac0577d31944458c8da4a74fc08",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.17.4.1.17 (overfill-prevention system, annex 5.17.7) and art. 5.17.4.1.21 (leak-detection system, annex 5.17.3) are separate articles about different equipment with different annexes and are independently amendable; one record for both makes an amendment of either annex or article ambiguous.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Split into one record per article (5.17.4.1.17 overfill system; 5.17.4.1.21 leak-detection system), each with the section 5.17.4 scope.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-c4a94960 (art. 5.17.4.1.17, annex 5.17.7) and lk-6d258f4b (art. 5.17.4.1.21, annex 5.17.3), each with the section 5.17.4 scope.",
+          "resolutionEvidence": [
+            "p-5ef71edd6efdaf71a703d209",
+            "p-2ff500f71fd29374388142db",
+            "p-bed215324516fc36b4f4ceb3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 5.17.4.1.2 § 2 (p-87ff9921f54b4ffc71c6d2eb) excludes short-term storage linked to transport from the decree; not stated. Currency: the 13 December 2026 consolidation shows both articles unchanged from 1 January 2025.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 5.17.4.1.2 § 2 exclusion and update the currency limitation in the successors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors add the art. 5.17.4.1.2 § 2 transport exclusion with its counter-exception, quoted, and the 13 December 2026 currency check. Verified in the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): the table of contents lists the quoted article versions with no end date and every quote of the record is found in that copy.",
+          "resolutionEvidence": ["p-87ff9921f54b4ffc71c6d2eb"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.17.4.1.17 (overfill-prevention system, annex 5.17.7) and art. 5.17.4.1.21 (leak-detection system, annex 5.17.3) are separate articles about different devices with different annexes and separate construction-control documents. Each can be amended on its own.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Split into one successor for art. 5.17.4.1.17 (e1-e5) and one for art. 5.17.4.1.21 (e6-e10), each with the scope e11; keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one successor per article (old e1-e5 and e6-e10), each with the scope e11; the composite is SPLIT.",
+          "resolutionEvidence": ["p-5ef71edd6efdaf71a703d209", "p-2ff500f71fd29374388142db"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Force on 9 December 2026 was left unverified. The Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists the quoted article versions with no end date and no later version, and contains the quoted wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Record the 13 December 2026 Codex check.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): the table of contents lists the quoted article versions with no end date and every quote of the record is found in that copy.",
+          "resolutionEvidence": ["p-5ef71edd6efdaf71a703d209", "p-2ff500f71fd29374388142db"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff500f71fd29374388142db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREM II annexes 5.17.3 and 5.17.7 (not re-read)"],
+      "notes": "Split into art. 5.17.4.1.17 (overfill) and art. 5.17.4.1.21 (leak detection); transport exclusion and currency added.",
+      "successorIds": [
+        "lk-c4a94960-1176-44ee-8fc1-00c074c3418c",
+        "lk-6d258f4b-b7e6-4925-95f5-657e17456385"
+      ]
+    },
+    {
+      "propositionId": "lk-1aaf857a-b5fc-42b4-83ee-c061ed9a39ae",
+      "inputSha256": "324232992a35b4925fceb870f3b9895480898be5dba7a6286c729cd4d0125dad",
+      "outputSha256": "744552914fd6a4e37ed87cfc913fd1a9b210b889675d7c9f345923fce92ae65f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.1.7.1 reads 'vaste stoffen in bulk, die uitloogbare stoffen van bijlage 2B en gevaarlijke producten volgens de CLP-verordening bevatten'. The title renders this as 'leachable substances of annex 2B or hazardous products', resolving the conjunction as alternative, while the action uses 'and' and the limitation says the cumulative or alternative reading is not settled. The title therefore states a broader scope (any bulk solid containing CLP-hazardous products, even without annex 2B substances) than the text supports.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use the text's 'and' in the title (or state both readings explicitly) and keep the unresolved AND/OR question in the limitations; do not resolve it in the retrievable title.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: art. 4.1.7.1 reads 'uitloogbare stoffen van bijlage 2B en gevaarlijke producten volgens de CLP-verordening'. The title now uses 'and' and states that whether both must be present is not settled; the open question stays in the limitations.",
+          "resolutionEvidence": ["e2", "p-eaa4555c75b276f1ba6e29dc"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 3.1.1 §§ 2-3 (p-f5d820cbdf247c4823fea65f, p-793d3fd5fc485f34c5110bdd) make the part 4 conditions apply at once to new installations but, for existing installations and changes to them, apply them under the chapter 3.2 transitional provisions or the derogating provisions of parts 4 and 5. The record does not mention this timing rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation that existing installations follow art. 3.1.1 § 3 and chapter 3.2 (not read here).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing entry added quoting art. 3.1.1 § 2 (new installations at once) and § 3 (existing installations and changes under chapter 3.2 or derogating provisions of parts 4 and 5); chapter 3.2 is stated as not read.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaa4555c75b276f1ba6e29dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-793d3fd5fc485f34c5110bdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a35ec4dea494716b8d145bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II chapter 3.2 transitional provisions (not read)",
+        "Concentration threshold for leachable substances of annex 2B (not found in the archive)"
+      ],
+      "notes": "Title uses the text's 'en' and names the open question; art. 3.1.1 §§ 2-3 timing added."
+    },
+    {
+      "propositionId": "lk-1e9b9015-0166-45d9-adf1-691ab5e839e0",
+      "inputSha256": "8b1dd3dc6118224c6b33ca84bb8119cfc69a0aac00ffa83829d486b4e5556ee3",
+      "outputSha256": "f0c79528c47b919c3d31da3c0207e412531bf61214763c10891f1e56a67819f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f1] Chapter 4.5 has its own scope rule that the record did not read: art. 4.5.1.1 § 2 (version from 26 November 2022) applies sections 4.5.2 to 4.5.5 'tenzij voor bepaalde categorieën van inrichtingen in dit besluit andere bepalingen zijn opgenomen' and 'uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken'. The limitation says exceptions for construction works were not examined; the exclusion of actual construction, demolition and road works and the priority of sectoral provisions are direct qualifications of art. 4.5.3.1 and decisive for a construction company.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 4.5.1.1 § 2 (p-6d9444f521eefa692a5278f7) as scope condition and exception: the limits do not apply during actual construction, demolition or road works, and sectoral chapters may set other rules for certain categories.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4.5.1.1 § 2 (version from 26 November 2022): 'Tenzij voor bepaalde categorieën van inrichtingen in dit besluit andere bepalingen zijn opgenomen, zijn de bepalingen, vermeld in afdeling 4.5.2, 4.5.3, 4.5.4 en 4.5.5 van dit besluit van toepassing, uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken.' Both successors quote it as a condition (other provisions prevail) and an exception (not during actual building, demolition or road works).",
+          "resolutionEvidence": ["p-6d9444f521eefa692a5278f7"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 4.5.3.1 § 5 (p-dbf8cc3216ae0602702e5d5b, read only as context) provides that for outdoor noise of an incidental, fluctuating, intermittent or impulsive character the annex 4.5.5 guide values are applied to the applicable value (annex 4.5.4 guide value minus 5 dB(A)). The record presents the §§ 1-3 limits as the outdoor limit without this modification, so for such noise the stated limit is not the one the article sets.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add § 5 as a condition: for incidental, fluctuating, intermittent or impulsive noise the annex 4.5.5 values apply to the annex 4.5.4 value minus 5 dB(A); mark annex 4.5.5 as unread if not quoted.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 4.5.3.1 § 5 is quoted in the outdoor successor lk-244cdb32 as a condition: for incidental, fluctuating, intermittent or impulsive noise the annex 4.5.5 guide values apply to the annex 4.5.4 value minus 5 dB(A); annexes 4.5.4 and 4.5.5 are listed as not read.",
+          "resolutionEvidence": ["p-dbf8cc3216ae0602702e5d5b"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f3] The indoor limit of § 4 has its own trigger (a shared wall or floor with inhabited rooms) and applies cumulatively with §§ 1-3; keeping it in the same record is defensible but should be explained, or § 4 split out.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Either split § 4 into its own record or record a justified non-split note.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "§ 4 is split into its own record lk-04df1663: it applies 'Onverminderd de bepalingen van § 1, 2 en 3' with its own trigger, place of measurement and limit.",
+          "resolutionEvidence": ["p-0852d0c945efa0be7ca642f6"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.5.1.1 § 2 (version from 26 November 2022, p-6d9444f521eefa692a5278f7) provides: \"Tenzij voor bepaalde categorieën van inrichtingen in dit besluit andere bepalingen zijn opgenomen, zijn de bepalingen, vermeld in afdeling 4.5.2, 4.5.3, 4.5.4 en 4.5.5 van dit besluit van toepassing, uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken.\" Section 4.5.3 therefore does not apply during the actual building, demolition or road works, and yields to sector-specific provisions. The record leaves this chapter scope rule out and says construction-work exceptions were not examined, although for a construction company this exclusion is decisive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a condition, quoting art. 4.5.1.1 § 2: the limits apply unless the decree sets other provisions for the category of installation, and not during the actual building, demolition or road works.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition and exception quoting art. 4.5.1.1 § 2 added to both successors.",
+          "resolutionEvidence": ["p-6d9444f521eefa692a5278f7"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 4.5.3.1 § 5 (p-dbf8cc3216ae0602702e5d5b) changes the outdoor limit when the noise is incidental, fluctuating, intermittent or impulsive: the annex 4.5.5 guide values then apply to the applicable value, which is the annex 4.5.4 guide value minus 5 dB(A). The record leaves § 5 out, so the limits it states are incomplete for such noise, which is typical of depot and plant activity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e6"],
+          "proposedCorrection": "Add § 5 as a condition or exception of the outdoor-limit rule, with a quote, and list annex 4.5.5 as unread if it is not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "§ 5 added with its quote to the outdoor successor; annex 4.5.5 is listed as unread.",
+          "resolutionEvidence": ["p-dbf8cc3216ae0602702e5d5b"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f3] § 4 (indoor noise in inhabited rooms sharing a wall or floor, windows and doors closed, annex 2.2.2 guide values minus 3 dB(A)) is an additional, cumulative rule (\"onverminderd §§ 1, 2 en 3\") with its own trigger, place of measurement and limit. It is independently amendable from the outdoor-limit decision table of §§ 1-3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Split into one successor for the outdoor limit (§§ 1-3 with § 5 and the art. 4.5.1.1 § 2 scope) and one for the indoor limit (§ 4 with the same scope); keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-244cdb32 (outdoor, §§ 1-3 with § 5 and the art. 4.5.1.1 § 2 scope) and lk-04df1663 (indoor, § 4 with the same scope); the composite is SPLIT.",
+          "resolutionEvidence": ["p-0852d0c945efa0be7ca642f6", "p-344d2acc6424eb3f1c86cf79"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-344d2acc6424eb3f1c86cf79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae2463e9880941c278caabf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36f3df8fa4033bb7f3af6812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0852d0c945efa0be7ca642f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf8cc3216ae0602702e5d5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89adb266b24b90d8eaf084f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65acd787428e85290efed60b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff4b6a4e009c3c82c3d3037f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREM II annexes 4.5.4 and 4.5.5 (guide values; not read)"],
+      "notes": "Split into the outdoor limit (§§ 1-3 with § 5) and the indoor limit (§ 4); both add the art. 4.5.1.1 § 2 scope rule.",
+      "successorIds": [
+        "lk-244cdb32-86ef-4e82-9ea9-ab0ee7ccec02",
+        "lk-04df1663-0249-4eb2-82e1-7fe0f1dbad36"
+      ]
+    },
+    {
+      "propositionId": "lk-22f89633-660f-4684-ac77-139c33896d7d",
+      "inputSha256": "c4dab2e1fc2034ce3326c27d24e3dd2c11eb3bbedefee72c17203489be4e965c",
+      "outputSha256": "893f15169c07ed12ac314af138f9fe4d017a240e534ba36178d013f1f495c64b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two different obligations (re-use after a professional repair only after an expert certificate, § 2; emptying, cleaning and removal within 36 months on permanent decommissioning with a certificate, § 3) across two regimes (art. 5.6.1.3.19, flammable liquids; art. 5.17.4.3.21, dangerous liquids). It includes § 2 only for chapter 5.6 and leaves out the identical art. 5.17.4.3.21 § 2 (p-d4ead5ad16b8014282764032), so the combined record is internally asymmetric. The heating-storage technician branch differs (heating with flammable liquids in 5.6; group 2 liquids for heating in 5.17).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e7"],
+          "proposedCorrection": "Split per article and paragraph: re-use after repair (5.6.1.3.19 § 2; 5.17.4.3.21 § 2) and decommissioning within 36 months (5.6.1.3.19 § 3; 5.17.4.3.21 § 3), at least one record per regime and obligation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per regime and obligation: lk-3d6f574b (5.6.1.3.19 § 2), lk-3c767358 (5.17.4.3.21 § 2, quoted from p-d4ead5ad16b8014282764032), lk-9d4b55a7 (5.6.1.3.19 § 3) and lk-7497da47 (5.17.4.3.21 § 3); each names its own heating-storage technician branch (flammable liquids for heating in 5.6; group 2 dangerous liquids for heating in 5.17).",
+          "resolutionEvidence": [
+            "p-7effc43565faaf2df9cda26a",
+            "p-d4ead5ad16b8014282764032",
+            "p-c277a5d3b6437fbc31e032ca",
+            "p-03e73f6c3f5f174fa8148992"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Force on 9 December 2026 is stated as not verified; the 13 December 2026 consolidation shows both articles unchanged from 1 January 2025.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the currency limitation in the successors.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): the table of contents lists the quoted article versions with no end date and every quote of the record is found in that copy.",
+          "resolutionEvidence": ["p-7effc43565faaf2df9cda26a", "p-03e73f6c3f5f174fa8148992"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two rules with different triggers and consequences: re-use after a professional repair only after an expert certificate (art. 5.6.1.3.19 § 2, flammable liquids only), and permanent decommissioning within 36 months with emptying, cleaning and removal or in-place measures plus a certificate (§ 3 of both art. 5.6.1.3.19 and art. 5.17.4.3.21). It also covers § 2 only for flammable liquids, although art. 5.17.4.3.21 § 2 (p-d4ead5ad16b8014282764032) holds the same re-use rule for dangerous liquids, so the record is lopsided across the two regimes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e7"],
+          "proposedCorrection": "Split into a re-use-after-repair successor (art. 5.6.1.3.19 § 2, with art. 5.17.4.3.21 § 2 either added with its own quote or proposed separately) and a decommissioning successor (§ 3 of both articles, e3-e5 and e7-e9). Keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Re-use after repair and decommissioning are separate successors; art. 5.17.4.3.21 § 2 is added with its own quote in lk-3c767358 rather than left out.",
+          "resolutionEvidence": [
+            "p-7effc43565faaf2df9cda26a",
+            "p-d4ead5ad16b8014282764032",
+            "p-c277a5d3b6437fbc31e032ca",
+            "p-03e73f6c3f5f174fa8148992"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-ctx-b731 f1] Restart after professional repair and permanent decommissioning are different triggers with different duties, actors and timing. Combining the flammable-liquid restart certificate with two decommissioning regimes obscures independent applicability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e7", "e9"],
+          "proposedCorrection": "Separate or clearly distinguish the restart certification and permanent decommissioning duties by applicable tank regime; preserve the 36-month deadline and separate certification requirement.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Restart certification and permanent decommissioning are now separate records per regime; the 36-month deadline and the separate decommissioning certificate are kept in the decommissioning successors.",
+          "resolutionEvidence": [
+            "p-7effc43565faaf2df9cda26a",
+            "p-c277a5d3b6437fbc31e032ca",
+            "p-03e73f6c3f5f174fa8148992"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-ctx-b731 f2] The structured restart action and actor encompass both flammable and dangerous liquid tanks although the cited restart clause is specifically art. 5.6.1.3.19 section 2. The parallel dangerous-liquid restart clause is separate, and its recognised heating-oil technician exception is limited to group 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e8"],
+          "proposedCorrection": "Bind each restart claim to its actual provision and distinguish the heating-fuel technician eligibility by regime.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Each restart claim is bound to its own provision: lk-3d6f574b to art. 5.6.1.3.19 § 2 (technician for flammable liquids for heating buildings) and lk-3c767358 to art. 5.17.4.3.21 § 2 (technician only for group 2 dangerous liquids for heating buildings).",
+          "resolutionEvidence": ["p-7effc43565faaf2df9cda26a", "p-d4ead5ad16b8014282764032"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-ctx-b731 f3] The restart certificate must unambiguously establish compliance of both tank and installation; the decommissioning certificate must identify the expert or technician and recognition number. The structured action omits these mandatory contents.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e9"],
+          "proposedCorrection": "Express the certificate's required content and issuer qualifications explicitly, retaining the minister's authority over form and minimum content.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The restart successors state that the certificate must show unambiguously that the tank and the installation meet the decree; the decommissioning successors state that the certificate names the expert or technician and the recognition number, and quote the minister's power to set its minimum content and form.",
+          "resolutionEvidence": [
+            "p-7effc43565faaf2df9cda26a",
+            "p-d4ead5ad16b8014282764032",
+            "p-c277a5d3b6437fbc31e032ca",
+            "p-03e73f6c3f5f174fa8148992"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7effc43565faaf2df9cda26a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c277a5d3b6437fbc31e032ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ead5ad16b8014282764032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREMA (decision of 17 February 2012), referred to without prejudice; not read",
+        "Any ministerial decision on the content or form of the decommissioning certificate (not researched)"
+      ],
+      "notes": "Split per regime and obligation: re-use after repair and decommissioning for arts. 5.6.1.3.19 and 5.17.4.3.21; the parallel § 2 of art. 5.17.4.3.21 gets its own record.",
+      "successorIds": [
+        "lk-3d6f574b-bb6d-4582-bcf9-f174026bc25a",
+        "lk-9d4b55a7-4c04-4500-bd1a-1c8a07f63f96",
+        "lk-7497da47-b87d-4150-995d-8a3154d90e76",
+        "lk-3c767358-1a79-458a-9888-d8c49faa0269"
+      ]
+    },
+    {
+      "propositionId": "lk-23148df0-7bd1-44a4-8920-78446336e1f4",
+      "inputSha256": "179c30a076c647e8d5b36782e3f26239277dd104165d308b6a3bb4dafc2a2373",
+      "outputSha256": "a92804601f0bf60869ec320365fad9b8317f1962e25d3be5691ed5aa506261aa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex 5.28, chapter I, § 1 requires the base slab to meet 'AL de volgende voorwaarden' (among others), including two the record omits: the concrete meets the durability requirements of exposure class 5b (moderately aggressive environment) and is cured as prescribed in chapter 10.6 of NBN B 15-001; it also requires design and execution according to NBN N 15-001, NBN B 15-103 and NBN B 15-104 (ENV 1992 allowed for the calculation), which the action does not state. The action and quantities therefore present an incomplete set of cumulative construction requirements for a builder.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Add the exposure-class 5b durability requirement, the curing requirement (NBN B 15-001 ch. 10.6) and the design/execution standards as conditions, quoted from p-b67e08f980da06907f2109f7, and note that the list is introduced by 'o.a.' (not exhaustive).",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in annex 5.28, chapter I, § 1: the design and execution standards, the 'o.a.' durability list, exposure class 5b and curing under chapter 10.6 of NBN B 15-001 are now quoted (e12-e15) and stated in the action and conditions; the list is noted as not exhaustive.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "p-b67e08f980da06907f2109f7"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] For stores of other liquid fertilisers, art. 5.28.4.3 § 2, 1° (p-b1a32f77de84946d0b901a41) adds that inside a water-catchment area or protection zone type I, II or III only storage with a bottom and walls of reinforced concrete under current Belgian or European standards is allowed; not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention the protection-zone restriction for rubric 28.4 stores.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition added for rubric 28.4 stores quoting art. 5.28.4.3, § 2, 1°: inside a water-catchment area or protection zone type I, II or III only reinforced-concrete stores or manure silos.",
+          "resolutionEvidence": ["e16", "p-b1a32f77de84946d0b901a41"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex 5.28, chapter I, § 1 (cited passage p-b67e08f980da06907f2109f7) says that for durability the base slab must meet, among others, \"AL de volgende voorwaarden\". Besides the items the record states, these include that the concrete meets the durability requirements of exposure class 5b (moderately aggressive environment) and that it is cured as prescribed in chapter 10.6 of NBN B 15-001. The slab must also be designed and built under NBN N 15-001, NBN B 15-103 and NBN B 15-104, with ENV 1992 (Eurocode 2) allowed for the calculation. The action and quantities leave out exposure class 5b and the curing requirement, so a cumulative list of binding conditions is incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Add the exposure class 5b durability requirement and the curing requirement (chapter 10.6 of NBN B 15-001), with quotes, and the design standards clause, keeping the limitation on possibly withdrawn standards.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Exposure class 5b, curing and the design-standards clause added with quotes; the limitation on possibly withdrawn standards is kept.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 5.28.4.3 § 2, last subparagraph: for installations permitted before 1 October 2019 the § 2 obligations apply from 1 October 2022. Not stated (the date has passed).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Mention the transitional date for rubric 28.4 stores.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing entry added quoting the last subparagraph of art. 5.28.4.3, § 2: for installations permitted before 1 October 2019 the obligations apply from 1 October 2022.",
+          "resolutionEvidence": ["e18", "p-b1a32f77de84946d0b901a41"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-ctx-b731 f1] The same original slab passage explicitly requires design and execution according to the named NBN standards (with ENV 1992 permitted for calculation), exposure class 5b durability and curing under NBN B 15-001 chapter 10.6. These mandatory elements are absent from the structured slab action and conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Bind these requirements explicitly to the original passage without asserting modern replacements for the cited standards.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The standards clause (with ENV 1992 allowed for the calculation), exposure class 5b and curing are bound to the slab passage (e12-e15) without asserting modern replacements.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-ctx-b731 f2] The structured exceptions omit the existing-slurry-store transition in art. 5.28.2.3 section 9, which incorporates only section 2(b)-(f), and the alternative-material expert-study condition in art. 5.28.4.3 section 2(1). The latter also specifically restricts storage in catchment and protection zones. These affect the slab's scope; prose limitations alone do not establish executable applicability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e8", "e10", "e11"],
+          "proposedCorrection": "Bind the transition, protection-zone limitation and alternative-material study to the relevant operator and storage route; preserve the distinct pre-October-2019 permission transition to October 2022.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now quote art. 5.28.2.3, § 9, 2° (existing slurry stores meet § 2 b) to f) from 1 January 1998, not a)) and the expert-study clause of art. 5.28.4.3, § 2, 1°; the protection-zone restriction and the 1 October 2019 / 1 October 2022 transition are bound to the rubric 28.4 route. The text does not say whether 'andere materialen' means other than the annex rules or other than reinforced concrete; that is stated as unresolved.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "p-9046add945185ef6c345ae03",
+            "p-b1a32f77de84946d0b901a41"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b67e08f980da06907f2109f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9046add945185ef6c345ae03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NBN N 15-001, NBN B 15-001, NBN B 15-103, NBN B 15-104 and ENV 1992 (standards, not archived)"
+      ],
+      "notes": "Cumulative slab conditions completed from the same passage; rubric 28.4 protection-zone, expert-study and 2022 transition added; § 9 transition bound to its quote."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8792 propositions (worktree at main cd757a12c779 with the corrections); no warnings on the 25 changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8792 records, 2798 edges, 0 errors, 0 dependency cycles, 25 warnings (unresolved references elsewhere, none on changed records)"
+    },
+    {
+      "command": "validate.proposition fr-46baf2a2-c659-4118-815f-8a0468ea13a3 and validate.history fr-94ff7ee9-aab1-4ab9-9765-bee3631f9143",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 25 records (10 corrected, 15 new) at main 68a7125be3ec; every original's current digest equals its starting digest; history requires one IMPROVEMENT item per changed original"
+    }
+  ],
+  "effort": {
+    "toolCalls": 78
+  }
+}

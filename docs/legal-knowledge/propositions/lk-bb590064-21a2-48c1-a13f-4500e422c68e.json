@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-bb590064-21a2-48c1-a13f-4500e422c68e",
   "kind": "obligation",
   "title": "VLAREM II annex 5.17.7, points 3.2 and 3.4 (hydrocarbon separators at tank installations, version from 1 January 2025): without prejudice to art. 4.2.3bis, a hydrocarbon (KWS) separator prevents discharge of hydrocarbon-polluted rainwater, has a coalescence filter or equivalent when discharging to surface water, meets European standards and carries CE marking; its nominal size and class are calculated before installation; it is installed to the producer's instructions with a sampling point and an alarm; single-walled separators get an internal inspection by an expert at least every six years (double-walled ones with leak detection, automatic valve and alarm are exempt); the operator keeps a logbook of maintenance, cleaning dates and effluent measurements and holds the sizing calculation and CE declaration; separators comply by 1 January 2028",
@@ -184,6 +184,7 @@
     "Extraction anomaly: the annex text is mechanically labelled 'Art. 6.5.7.2' in the passage index because it follows that article; the annex headings in the text ('BIJLAGE 5.17.x. (vanaf 2025-01-01)') show the real location.",
     "Art. 4.2.3bis (general separator rules) and annex 5.3.2 points 52-53 were not re-read. The six-yearly inspection sits in 'the limited inspection', whose own interval depends on the tank regime.",
     "Practical for construction depots with refuelling or wash areas: a recurring maintenance and logbook task Flie could hold as the company's own record; it must not certify the separator.",
+    "LR5 improvement 2026-12-23: split into lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04, lk-276e879f-643a-4627-91b3-ce215a5e31bc, lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110, lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec (requirement and design; installation; inspection; logbook and documents, each with the 1 January 2028 deadline); this record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -194,14 +195,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "c0f6c303c92170aee3ed47a85b707910377181d6e7f8361bfa5adc7a0d9e640f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's added quote that control results go into the periodic-inspection reports is in annex 5.17.7 and supports that condition; points 3.2 and 3.4 still match. It applies to a depot refuelling or wash area draining through a hydrocarbon separator."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining separate rules of annex 5.17.7 points 3.2 and 3.4 (separator requirement and design, installation, inspection with the double-walled exemption, operator logbook and documents); blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-96f520be1ff6b4f4cc1b16f8) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+      "lk-276e879f-643a-4627-91b3-ce215a5e31bc",
+      "lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110",
+      "lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec"
+    ]
   }
 }

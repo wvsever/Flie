@@ -8002,6 +8002,21 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62',
   },
   {
+    id: 'arei-amendment-royal-decree-2026-07-20-gazette',
+    title:
+      'Royal decree of 20 July 2026 amending Book 3 chapter 7.1 of the electrical installations rules (AREI), Dutch and French, as published in the Belgian Official Gazette of 10 August 2026 with the tables that Justel leaves out (excerpt: PDF pages 13 to 26 of a copy of the issue hosted by Unia)',
+    url: 'https://www.unia.be/files/Publicatie-BS-SWP-Dts-10.08.26-p.174.pdf#page=13',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
+    excerptOf: {
+      originalSha256: '4d8aeaa01b7ce9b1541662acbcfb9d5243fa2d86b1c4424949b964404a0044d6',
+      pages: '13-26',
+    },
+    ext: 'pdf',
+    sha256: '4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c',
+  },
+  {
     id: 'arei-amendment-royal-decree-2026-08-13',
     title:
       'Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)',
@@ -12991,6 +13006,111 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: 'eaca4daaee715a09144472b4145b3db8357d821a22d0d479f2ff26204ab87e48',
+  },
+  {
+    id: 'brussels-public-road-works-ordinance-2018-recopy-2026-12',
+    title:
+      'Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/05/03/2018012008/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f',
+    recopyOf: 'brussels-public-road-works-ordinance-2018',
+  },
+  {
+    id: 'foreign-workers-act-1999-recopy-2026-12',
+    title:
+      'Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1999/04/30/1999012338/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5',
+    recopyOf: 'foreign-workers-act-1999',
+  },
+  {
+    id: 'dimona-royal-decree-2002-recopy-2026-12',
+    title:
+      'Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/11/05/2002022901/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf',
+    recopyOf: 'dimona-royal-decree-2002',
+  },
+  {
+    id: 'brussels-renovation-premiums-decree-2022-recopy-2026-12',
+    title:
+      'Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022031617/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6134a3b08282de49130cb0e9e3c1b0c71591f3feb870646d7a3936cb4f9b08f3',
+    recopyOf: 'brussels-renovation-premiums-decree-2022',
+  },
+  {
+    id: 'brussels-renovation-premiums-ministerial-decree-2022-recopy-2026-12',
+    title:
+      'Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text (articles only; the annex with works and amounts is not in the Justel text), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0f69f80ba31be51ecbaeec8c793a2e4a9982e3d2d13bf1692e34135ee5d89ac0',
+    recopyOf: 'brussels-renovation-premiums-ministerial-decree-2022',
+  },
+  {
+    id: 'temporary-work-act-1987-recopy-2026-12',
+    title:
+      'Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1987/07/24/1987012597/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61',
+    recopyOf: 'temporary-work-act-1987',
+  },
+  {
+    id: 'electrical-installations-book-3-2025-nl',
+    title:
+      'AREI/RGIE Book 3, installations for transmission and distribution of electrical energy, FOD Economie publication version 05 of 28 October 2024 (Dutch; text before the royal decree of 20 July 2026 changed chapter 7.1 from 1 October 2026)',
+    url: 'https://economie.fgov.be/sites/default/files/Files/Publications/files/AREI-Bijlage-Boek-3-installaties-voor-transmissie-en-distributie-van-elektrische-energie-2025.pdf',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9',
+  },
+  {
+    id: 'brugel-electricity-technical-regulation-2026-nl',
+    title:
+      'Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, published by Brugel, Dutch',
+    url: 'https://brugel.brussels/publication/document/notype/2026/nl/Technisch-reglement-elektriciteitsdistributienet-2026.pdf',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89',
+  },
+  {
+    id: 'be-2024009613-gazette-article',
+    title:
+      'Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-10-28&numac=2024009613',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7699547b0aa2c5827b4d189782357e5f6ad1819977ff93ab6f937ac792cb5770',
   },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
