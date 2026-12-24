@@ -10,11 +10,14 @@ import {
   worksite,
 } from '../testing/ready-check';
 import { shiftDays } from '../shared/today';
+import { confirmStartBy } from './ground-works-notes';
 import {
   A1_POSTING_MONTHS,
   NEW_ENGAGEMENT_DAYS,
   readyCheck,
   readyCounts,
+  type PipelineWorks,
+  type ReadyChainCheck,
   type ReadyGroundWorks,
   type ReadyInputs,
   type ReadyWelcome,
@@ -842,6 +845,12 @@ describe('readyCheck, ground works without plans', () => {
     expect(check.readySites).toEqual(['Harbour Lane']);
   });
 
+  it('says nothing where the company switched the note off', () => {
+    const check = readyCheck(inputs({ groundWorks: [order()], groundPlansNote: false }));
+    expect(check.items).toEqual([]);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
   it('gives nothing for a Walloon or Brussels site, or a site abroad', () => {
     const check = readyCheck(
       inputs({
@@ -881,5 +890,117 @@ describe('readyCheck, ground works without plans', () => {
     const check = readyCheck(inputs({ groundWorks: [] }));
     expect(check.items).toEqual([]);
     expect(readyCheck(inputs()).items).toEqual([]);
+  });
+});
+
+// BC27, ADR 0090: royal decree of 21 September 1988, arts. 4 and 5, in every region.
+describe('readyCheck, near a transport pipeline', () => {
+  const works = (over: Partial<PipelineWorks> = {}): PipelineWorks => ({
+    workOrderId: 'p1',
+    title: 'Drain (synthetic)',
+    worksiteId: 's1',
+    worksiteLabel: 'Harbour Lane',
+    country: 'BE',
+    plannedOn: DAY,
+    answered: false,
+    startConfirmed: false,
+    findingsSigned: false,
+    ...over,
+  });
+  const steps = (over: Partial<PipelineWorks>) =>
+    readyCheck(inputs({ pipelineWorks: [works(over)] })).items.map((item) => item.steps);
+
+  it('names on the planned day each step with no day recorded, in one gap', () => {
+    const check = readyCheck(inputs({ pipelineWorks: [works()] }));
+    expect(check.items).toMatchObject([
+      {
+        subject: 'order',
+        id: 'p1',
+        kind: 'gap',
+        code: 'pipeline-steps',
+        steps: ['answers', 'confirmation', 'findings'],
+        plannedOn: DAY,
+        confirmBy: confirmStartBy(DAY),
+      },
+    ]);
+    expect(check.readySites).toEqual([]);
+    expect(steps({ answered: true, findingsSigned: true })).toEqual([['confirmation']]);
+    expect(steps({ answered: true, startConfirmed: true, findingsSigned: true })).toEqual([]);
+  });
+
+  it('asks for the phone call from its last day on, before the works start', () => {
+    // The first planned day whose last day to phone is the checked day, and the next one after.
+    let due = shiftDays(DAY, 1);
+    while (confirmStartBy(due) < DAY) due = shiftDays(due, 1);
+    let later = due;
+    while (confirmStartBy(later) <= DAY) later = shiftDays(later, 1);
+    const check = readyCheck(inputs({ pipelineWorks: [works({ plannedOn: due })] }));
+    expect(check.items.map((item) => item.steps)).toEqual([['confirmation']]);
+    // The site itself is ready for the checked day.
+    expect(check.readySites).toEqual(['Harbour Lane']);
+    expect(steps({ plannedOn: later })).toEqual([]);
+    expect(steps({ plannedOn: due, startConfirmed: true })).toEqual([]);
+  });
+
+  it('gives nothing for a site outside Belgium', () => {
+    expect(steps({ country: 'FR' })).toEqual([]);
+  });
+});
+
+describe('readyCheck, a direct subcontractor in Flanders (BC36)', () => {
+  const check = (over: Partial<ReadyChainCheck> = {}): ReadyChainCheck => ({
+    partyId: 'c1',
+    name: 'Roofing (synthetic)',
+    worksiteIds: ['s1'],
+    statementReceived: false,
+    documentsSettled: false,
+    ...over,
+  });
+  const declared = (state: 'required' | 'unknown' | 'not-applicable', id = 's1') =>
+    site(id, 'Harbour Lane', 'd1', [evaluation({ obligation: 'declaration-of-works', state })]);
+  const items = (over: Partial<ReadyInputs>) =>
+    readyCheck(inputs(over)).items.filter((item) => item.code === 'chain-check');
+
+  it('asks for the statement and the documents where the declaration of works is required', () => {
+    const over = { chainChecks: [check()], compliance: compliance([declared('required')]) };
+    expect(items(over)).toMatchObject([
+      {
+        subject: 'site',
+        id: 's1',
+        kind: 'unknown',
+        label: 'Roofing (synthetic)',
+        parts: ['statement', 'documents'],
+      },
+    ]);
+    expect(readyCheck(inputs(over)).readySites).toEqual([]);
+    expect(items({ ...over, chainChecks: [check({ statementReceived: true })] })).toMatchObject([
+      { parts: ['documents'] },
+    ]);
+  });
+
+  it('asks for the statement alone where the declaration is unknown or not applicable', () => {
+    for (const state of ['unknown', 'not-applicable'] as const) {
+      const over = { compliance: compliance([declared(state)]) };
+      expect(items({ ...over, chainChecks: [check()] })).toMatchObject([{ parts: ['statement'] }]);
+      expect(items({ ...over, chainChecks: [check({ statementReceived: true })] })).toEqual([]);
+    }
+  });
+
+  it('names a company once for two planned sites, on the one that asks for the documents', () => {
+    expect(
+      items({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w1', 'Ana (synthetic)', 's2', 'Mill Road'),
+        ],
+        worksites: [worksite('s1', 'Harbour Lane'), worksite('s2', 'Mill Road')],
+        compliance: compliance([declared('not-applicable'), declared('required', 's2')]),
+        chainChecks: [check({ worksiteIds: ['s1', 's2'] })],
+      }),
+    ).toMatchObject([{ id: 's2', name: 'Mill Road', parts: ['statement', 'documents'] }]);
+  });
+
+  it('gives nothing without the list, as while switched off', () => {
+    expect(items({ compliance: compliance([declared('required')]) })).toEqual([]);
   });
 });
