@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-964ffb3329525cc532764e8e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-8"
+  },
+  "baseCommit": "998796909882ec5698edeb161bcc020234751c1d",
+  "startedAt": "2026-12-24T00:37:59Z",
+  "completedAt": "2026-12-24T00:48:20Z",
+  "assigned": [
+    "lk-03457308-3e95-4256-86b9-7162b3060927",
+    "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+    "lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb",
+    "lk-36cf8ff6-4247-4299-a506-3d23fee72fc5",
+    "lk-3c3205df-d0b1-4d97-a559-66fc9e84750b",
+    "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+    "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+    "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+    "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+    "lk-52e54d13-5186-4829-b12f-bd72434efa10",
+    "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+    "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+    "lk-6af8e1f7-8908-4678-b95e-58f87c46774c",
+    "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+    "lk-7823248d-f82c-451b-a357-277e5dd9182c",
+    "lk-98faea8c-8908-472f-9fd8-abb8d891c3a0",
+    "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+    "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+    "lk-c464def0-e706-4cdf-84d5-4f9ed4f34bc6",
+    "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03457308-3e95-4256-86b9-7162b3060927",
+      "inputSha256": "1a0d16611a86ede231b1f870637dc20e53b168b0ae90abb5de99e94c041998fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names art. 20bis; the quoted parts and the marker belong to art. 20bis/1. The date 2022-11-20 is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'Art. 20bis/1' in the note.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "1a0d16611a86ede231b1f870637dc20e53b168b0ae90abb5de99e94c041998fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The federal Labour Act applies to a Belgian construction company as employer, where the described situation occurs.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+      "inputSha256": "d2a54735c9c51869d013e22bc6eb326c21ab3b2bf7b006f3246102e1b067e19e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The federal employment service states that the eight-week relapse rule and the rule on incapacity during adapted work apply to incapacities that arise from 1 January 2026. The note does not say this; the record already flags transitional rules as unverified. The date is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Archive the Act of 19 December 2025 and add the first-application rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1bb079d828144efa40a1912",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23e22860dc770fe9c88976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "d2a54735c9c51869d013e22bc6eb326c21ab3b2bf7b006f3246102e1b067e19e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb",
+      "inputSha256": "5e310791feec46271662308aec74d1f4cd797aab0810d6077ac3b644c9f4541c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names art. 20bis; the quoted parts and the marker belong to art. 20bis/1. The date 2022-11-20 is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'Art. 20bis/1' in the note.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "5e310791feec46271662308aec74d1f4cd797aab0810d6077ac3b644c9f4541c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The federal Labour Act applies to a Belgian construction company as employer, where the described situation occurs.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-36cf8ff6-4247-4299-a506-3d23fee72fc5",
+      "inputSha256": "fdc0c77641efa6aa634b23b3dfa77ce02399be705535e6039089d0993a620497",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97304b50e9d72a9b5122165e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0db8b87f75a395f4ba491d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd67086c57570ba91f50d38d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "fdc0c77641efa6aa634b23b3dfa77ce02399be705535e6039089d0993a620497",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3c3205df-d0b1-4d97-a559-66fc9e84750b",
+      "inputSha256": "c39e2c8dd5a436e5e6c02bcb9616a680f492c1725c82d1f280aa43e963504e4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The date 2021-01-01 comes only from the exclusion for association work (art. 1, third paragraph); the information duty itself dates from royal decree 254 of 31 December 1983. The date is later than the rule needs but consistent with the full record. The Act of 24 December 2020 itself ceased to have effect on 31 December 2021 (its art. 72, archived as association-work-act-2020-12-24), so the exclusion no longer has work to do for later activity, and the record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the Act of 24 December 2020 lapsed on 31 December 2021, or drop the exclusion and use the start date of the rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "c39e2c8dd5a436e5e6c02bcb9616a680f492c1725c82d1f280aa43e963504e4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+      "inputSha256": "e97da0a4c283d542e3d94be968c9689e5d47cdc466f7e3cacf139bace9fc1fe9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The record states as an exception that arts. 119.3 to 119.12 do not apply to workers covered by the National Labour Council telework agreement. That exception is art. 119.1, § 2, which was added by the Act of 20 July 2006, art. 241, in force 28 July 2006 (second marker at the end of § 2 in p-d98cca7e5a7e61bf7682dd8d). The date 1997-03-01 is therefore earlier than the start of an exception the record states; only the marker of art. 119.9 is cited.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the date to 2006-07-28 and cite '<W 2006-07-20/39, art. 241, 062; Inwerkingtreding : 28-07-2006>' in p-d98cca7e5a7e61bf7682dd8d. The certificate rule itself (art. 119.9) dates from 1 March 1997; the note can say so.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "e97da0a4c283d542e3d94be968c9689e5d47cdc466f7e3cacf139bace9fc1fe9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+      "inputSha256": "e2a457038dceccbfb946f6d66eba37645f17d379866073de4e6676b41210bf70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "Art. 3 of the amending Act of 20 March 2023 (Belgian Official Gazette, 28 April 2023; not archived, checked through a web copy) applies art. 11quater to contracts concluded from the entry into force, while earlier contracts in the chain count. The note does not say this. The date is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the first-application rule once the Act is archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1402f477e596ee006c5045d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "e2a457038dceccbfb946f6d66eba37645f17d379866073de4e6676b41210bf70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+      "inputSha256": "ce1315b95d1bec0612db816f6de111337e3a31d5866f1d32a018d032eeebc6cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-444497f8c536a59fe5c208af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecfef1dc816c5105dbcf78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01e2236eda6aa43a6844a5cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "ce1315b95d1bec0612db816f6de111337e3a31d5866f1d32a018d032eeebc6cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+      "inputSha256": "adfa1c36783380994f9051947162d0a8927575599e1cd5db29bb53e3a5fbfb0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The federal employment service states that the new rule applies to incapacities that arise from 1 January 2026. The note does not say this. The date is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Archive the Act of 19 December 2025 and add the first-application rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23e22860dc770fe9c88976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "adfa1c36783380994f9051947162d0a8927575599e1cd5db29bb53e3a5fbfb0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-52e54d13-5186-4829-b12f-bd72434efa10",
+      "inputSha256": "25990af634d21f1430eecfca525c4658fa3d46b8d6f530a52b4de384810cdaa7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The date 2021-01-01 comes only from the exclusion for association work (art. 1, third paragraph); the quoted paragraph of art. 50 carries no amendment marker and the Act started on 1 September 1978. The date is later than the rule needs but consistent with the full record. The Act of 24 December 2020 itself ceased to have effect on 31 December 2021 (its art. 72, archived as association-work-act-2020-12-24), so the exclusion no longer has work to do for later activity, and the record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the Act of 24 December 2020 lapsed on 31 December 2021, or drop the exclusion and use the start date of the rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "25990af634d21f1430eecfca525c4658fa3d46b8d6f530a52b4de384810cdaa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+      "inputSha256": "408a4e5af840bbeb1c4715194efa515c30e465e41bc718dd2ee484ea9fe8643b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "408a4e5af840bbeb1c4715194efa515c30e465e41bc718dd2ee484ea9fe8643b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+      "inputSha256": "886e74c2996640cd5b08e40d08c02f0f66a6f1e882bb0a7e7d22e671d3ee65e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-716c1f815dffb732a083133e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f0a8a41e4a3be370ccacd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a851ebcda6c7c46f0e521e57",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "886e74c2996640cd5b08e40d08c02f0f66a6f1e882bb0a7e7d22e671d3ee65e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6af8e1f7-8908-4678-b95e-58f87c46774c",
+      "inputSha256": "2f16853ffa719fd98b799889eb4d4b447952244f4941fd2ebdf19f499661147c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The record states as an exception that arts. 119.3 to 119.12 do not apply to workers covered by the National Labour Council telework agreement. That exception is art. 119.1, § 2, which was added by the Act of 20 July 2006, art. 241, in force 28 July 2006 (second marker at the end of § 2 in p-d98cca7e5a7e61bf7682dd8d). The date 1997-12-24 is therefore earlier than the start of an exception the record states. Evidence e6 quotes the 1996 insertion marker of art. 119.1, which does not date § 2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the date to 2006-07-28 and cite '<W 2006-07-20/39, art. 241, 062; Inwerkingtreding : 28-07-2006>' in p-d98cca7e5a7e61bf7682dd8d instead of e6. The 10% rule itself (art. 119.6) dates from 24 December 1997; the note can say so.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e2", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5815f2d66ed8eac7a44c2d60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9efa8135abb33a8382b5e1d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68d434329c55715117cddff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-707930b12637094b0c35025e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c56d7d309b4ccd82796cb624",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "2f16853ffa719fd98b799889eb4d4b447952244f4941fd2ebdf19f499661147c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+      "inputSha256": "08fbbae2140523d81b4f95dd565202154a89528d4d9b7d8e550f87db4fa33226",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e6e9490249a872a6830db26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "08fbbae2140523d81b4f95dd565202154a89528d4d9b7d8e550f87db4fa33226",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7823248d-f82c-451b-a357-277e5dd9182c",
+      "inputSha256": "b2f6e371b157b2def379521afe788bf45e17a8c0372315c238380ab8b049e2ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The date 2021-01-01 comes only from the exclusion for association work (art. 1, third paragraph); the quoted parts of art. 49 date from 10 July 1992 and 18 November 2002. The date is later than the rule needs but consistent with the full record. The Act of 24 December 2020 itself ceased to have effect on 31 December 2021 (its art. 72, archived as association-work-act-2020-12-24), so the exclusion no longer has work to do for later activity, and the record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the Act of 24 December 2020 lapsed on 31 December 2021, or drop the exclusion and use the start date of the rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "b2f6e371b157b2def379521afe788bf45e17a8c0372315c238380ab8b049e2ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-98faea8c-8908-472f-9fd8-abb8d891c3a0",
+      "inputSha256": "dcf93cf2cb39c974a2bf0070cd61c7a0cc51ea4c42352059348fda2e0ccc2c53",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-707930b12637094b0c35025e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. Not blind: the record's own limitations report earlier review work on this record or on the record it was split from; no review result was opened.",
+      "attestation": {
+        "propositionSha256": "dcf93cf2cb39c974a2bf0070cd61c7a0cc51ea4c42352059348fda2e0ccc2c53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+      "inputSha256": "a1cd0489634195c3f203706cc6c8c4b229c0855cf66cdce8c0739fc45b261f27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cfbcf3cb7046b79a69839825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-716c1f815dffb732a083133e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f0a8a41e4a3be370ccacd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "a1cd0489634195c3f203706cc6c8c4b229c0855cf66cdce8c0739fc45b261f27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+      "inputSha256": "f9abb261036860d27da193e3877b70f5525aa839de14d333878ba3be09a91873",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a851ebcda6c7c46f0e521e57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038e741e60ed092ad4665868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31121073cf382246b87969b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "f9abb261036860d27da193e3877b70f5525aa839de14d333878ba3be09a91873",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c464def0-e706-4cdf-84d5-4f9ed4f34bc6",
+      "inputSha256": "22ff405e3411bf744f371816b00d93586eca5f45eab9b5da146a93e4652cb672",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "22ff405e3411bf744f371816b00d93586eca5f45eab9b5da146a93e4652cb672",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219",
+      "inputSha256": "c6080623cf2a6dbb9160245fd6c0c64445c1675e56cc331c37685deef1bd1cd8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force and transitional provisions of the amending acts in their own text (not archived; the Justel site refused automated access), so the Justel markers were relied on"
+      ],
+      "notes": "Start date checked against the complete archived article and its markers. No end date or repeal found in the archive. No earlier review result was opened.",
+      "attestation": {
+        "propositionSha256": "c6080623cf2a6dbb9160245fd6c0c64445c1675e56cc331c37685deef1bd1cd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal employment contract law applies to a Belgian construction company as employer, where the described contract or event occurs.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.2,
+      "detail": "run by the remote factory executor at 998796909882ec5698edeb161bcc020234751c1d"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.2,
+      "detail": "run by the remote factory executor at 998796909882ec5698edeb161bcc020234751c1d"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+    },
+    {
+      "sourceId": "association-work-act-2020-12-24",
+      "sourceSha256": "a76d1a8b9e4042b58eb91b4f1f2e3da1c17fd089ab0ca08fab53e5b05fc617c1"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    }
+  ]
+}

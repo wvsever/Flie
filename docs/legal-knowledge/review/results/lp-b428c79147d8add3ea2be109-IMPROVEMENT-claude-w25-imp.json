@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b428c79147d8add3ea2be109",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:40:31Z",
+  "completedAt": "2026-12-24T15:51:01Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    }
+  ],
+  "assigned": ["lk-56462e53-31b0-4239-975c-26c9e2bcf5c9"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9647 propositions, no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9647 records, 3809 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-88cb1338-03a7-40f2-bf57-7503930730cf; validate.history fr-a3401527-3ae4-439f-af0a-f3a23aee801e",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true for 3 records; no ERROR diagnostics"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scr-imp-b428c7/result",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Improvement of the IMPROVE subset of lp-11e38e08391e7b6ed14137f7 (one record) after two blind Opus final reviews (claude-w25-rev-a and -b), checked against art. 67 and art. 69 of the archived NINF PDF (SHA-256 907f63f1…21d2). Successor records: lk-56462e53-31b0-4239-975c-26c9e2bcf5c9 -> lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3 (art. 67, first paragraph), lk-3228140e-b2b6-415b-91e0-36b355e56ede (art. 67, second to fourth paragraphs). No record has a typed edge to the split original; no twin record cites art. 67. Redo of the correction in lp-846477d85bdffa108b50166f (PR 1507, not mergeable) on current main, with new successor IDs.",
+  "items": [
+    {
+      "propositionId": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+      "inputSha256": "66ad0a361f81a82cc93a55f061ab9607c7a11bcbe1bbcbce776488f11576e7ee",
+      "outputSha256": "b1e8d3663e910824ba2e1bafdb1621b2ada0b4c4d2717f0520dd2df8c2ea4e4c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 67 contains two separately amendable rules with different triggers: (1) the college may amend an annual authorisation by reasoned decision when it is not or not sufficiently tailored to certain works or signalling (no breach, no notice procedure); (2) repeated breaches of chapter III or other provisions may lead to amendment, suspension or revocation by reasoned decision, with suspension or revocation only after a registered notice of default with e-mail copy and the holder's defence within 30 calendar days. The record joins both, and lists the poor-fit amendment power as a 'condition' of the holder's defence, although that defence exists only before a suspension or revocation for breaches.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep this record for the breach-based measures and the suspension/revocation procedure with the holder's defence (art. 67, paras. 2-4) and move the poor-fit amendment power (art. 67, para. 1) to its own reference record (or to a limitation only), with a SPLIT edge; consider kind 'procedure' or 'entitlement' for the defence, since the holder 'may' file it.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 67 (p-58061a16b7c2c842845af468): the first paragraph lets the college amend an annual authorisation by reasoned decision when it is 'niet of onvoldoende op maat' for certain works or signalling, with no breach; the second and third paragraphs allow amendment, suspension or revocation for repeated breaches; the fourth paragraph requires the notice of default and the holder's defence only for 'de schorsing of opheffing'. Split into lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3 (first paragraph, kind reference) and lk-3228140e-b2b6-415b-91e0-36b355e56ede (second to fourth paragraphs, kind deadline for the holder's 30-day defence); original kept as SPLIT with successorIds; each successor carries SPLIT_FROM. Both successors also quote art. 69 (p-71377f919189b37521664418), under which chapter III enters into force on a date the college sets and the college may set transitional provisions; that decision is not archived, so commencement stays unknown.",
+          "resolutionEvidence": ["p-58061a16b7c2c842845af468", "p-71377f919189b37521664418"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f1] Kind is 'obligation', but the action is the holder's option to file a defence within 30 calendar days and the rest are powers of the college; no duty is imposed on the holder. The amendment for poor fit (first paragraph of art. 67) has a different trigger from the breach sanctions and could stand alone.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Consider kind 'deadline' or 'reference' for the defence term, and optionally a separate record for the poor-fit amendment power.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Handled by the split: the breach and defence successor lk-3228140e-b2b6-415b-91e0-36b355e56ede has kind deadline (the holder 'may' file a defence within 30 calendar days; the other parts are powers of the college) and the poor-fit amendment power is its own reference record lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3.",
+          "resolutionEvidence": ["p-58061a16b7c2c842845af468"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID."
+      ],
+      "successorIds": [
+        "lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3",
+        "lk-3228140e-b2b6-415b-91e0-36b355e56ede"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3 and lk-3228140e-b2b6-415b-91e0-36b355e56ede; original kept as SPLIT. No typed edges to this record exist in the corpus."
+    }
+  ]
+}
