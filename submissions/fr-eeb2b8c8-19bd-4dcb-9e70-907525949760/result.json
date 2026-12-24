@@ -1,0 +1,2541 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4a387ac2800da7bf67213bb6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-b6b"
+  },
+  "baseCommit": "e4f69b63a14bf006486ea00c1441caf0509f4e4f",
+  "startedAt": "2026-12-24T09:14:36Z",
+  "completedAt": "2026-12-24T09:28:06Z",
+  "assigned": [
+    "lk-110377b1-8485-4e3d-a7bd-856be708a419",
+    "lk-1983b488-67dc-458e-af80-61a4e74a59df",
+    "lk-2a6e913a-fe01-4e3d-84bb-299d11ed6b00",
+    "lk-3175bff1-bdcc-4f3a-80e0-ae809a540c48",
+    "lk-41d7f90f-e68a-42f6-949e-f2c8878c3fb6",
+    "lk-5c5995e8-9851-4725-b652-e0c9cc0cd6d6",
+    "lk-61a7956c-991d-45d2-91b6-ec2778742ca5",
+    "lk-63c980e7-bc52-41cc-9b94-653dd26fd52c",
+    "lk-6c05e5c3-b61b-4f1a-b156-03d38f59fb8d",
+    "lk-737b051b-8de5-4804-84c8-c66cc06bf473",
+    "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+    "lk-9747ec07-467f-4889-8ef5-66d5a5dcd787",
+    "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+    "lk-98628534-b3b9-40be-a772-20a71cb5b72d",
+    "lk-9e97f20c-5644-46dd-b312-06e58f04057b",
+    "lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a",
+    "lk-caec6365-8166-4c80-b551-83772d65952b",
+    "lk-e79dfb09-4500-4353-9a5f-ac5a85a125a4",
+    "lk-ee8be655-010c-4ce4-8927-636e8c204e33",
+    "lk-eea45eb7-203b-4829-be69-59c1fa108c52"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-110377b1-8485-4e3d-a7bd-856be708a419",
+      "inputSha256": "b33aa2367931a847ab02165338d897a18058b2e9497ee1ba44252ca4fcc7d2bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says that no later amendment is shown for the quoted parts of art. 5 and art. 6. Art. 6 was replaced from 1 September 2023 and again from 1 October 2026, and the § 4 table was replaced in 2023, as the limitations partly record. The substitution of the bicycle allowance is unchanged, so the start date stands.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the note by: 'Art. 12 § 1 of the agreement: art. 5 §§ 1-3 apply from 1 December 2019 and are unchanged by the 2023 and 2026 amendments. Art. 6 was replaced from 1 September 2023 and 1 October 2026, but each wording keeps the bicycle allowance instead of the mobility allowance.'",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": [
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc1636ff40310e1a9f2150de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4819a2ab68bd4209906f1bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43f9ce0dcb244d3b48eab490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64e5cffe60d8112a01a355a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-614438400750d4ea88618e54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264f6e03578ba20b36661db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a910bceff0f4254eb4fbd28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b5ec290cac86673e76c17a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbfdef2d688257b87aea9eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad7d129ea825d1542ad3d7ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e44829585be2fbef060941d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4aea565dda6372420894a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40548867028329640005dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2e31b08ac953248532881dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ea7b7bdf00ece43f5a51340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a53255fc3d1bd0c39471a5c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f1e22026bff8b2811e48e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e039303bf87e4359f6a75525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49dfe9b21cff230147645817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f225974f6fee2172acb7043b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ca026f5264d89acb617943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole 2019 agreement read in the Gazette annex. Art. 12 § 4 deferred the EUR 0.1579 driver amount; the record leaves that amount to lk-5c6e3d64.",
+      "attestation": {
+        "propositionSha256": "b33aa2367931a847ab02165338d897a18058b2e9497ee1ba44252ca4fcc7d2bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1983b488-67dc-458e-af80-61a4e74a59df",
+      "inputSha256": "d33d9ed26d285d118a5667033276e28a07b94a1093baa24f113a711d8c57a89d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a6f3caa73d093cb06cb5991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1aea246f83e2481c787390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acc3cc21040ffcb18262bd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae128e204eef00d406019586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8677e9bf403c017b835b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48e5738f9a37663b00c4bf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2546be1be955c0f2a6e3c91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48f90d63dc4170dea69a6f19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf5a564835d225cf78d2f020",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree making agreement 198496/CO/124 generally binding: none archived and none found by one web search",
+        "Indexed 2026 amount under NAR agreement no. 164: not archived"
+      ],
+      "notes": "2019, 2023 and 2026 wordings of art. 6, the 2024 decree, the deposit notice and arts. 19, 25, 26 and 32 of the 1968 Act read.",
+      "attestation": {
+        "propositionSha256": "d33d9ed26d285d118a5667033276e28a07b94a1093baa24f113a711d8c57a89d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2a6e913a-fe01-4e3d-84bb-299d11ed6b00",
+      "inputSha256": "e48b2e5add41785ec255f5d0d65f7435028d7fe73c13cf4f29d4f6ec91b17de8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e70c505d1ebf27a9aeb4366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56375bf9e2c1c74657e012ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17462de56474b17cf070df18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc40ce24092c291da26dd52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c92c18ff1920566e9a21bf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adfc99af00704334efd41c91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cebf55e7cf24a249ca03bea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Erratum compared with the deposited text and the Gazette annex of art. 13 § 1, art. 48 § 2, Title III chapter V and Title IV chapter II.",
+      "attestation": {
+        "propositionSha256": "e48b2e5add41785ec255f5d0d65f7435028d7fe73c13cf4f29d4f6ec91b17de8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The erratum corrects a PC 124 agreement that applies to construction employers and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3175bff1-bdcc-4f3a-80e0-ae809a540c48",
+      "inputSha256": "773842b86b263409579293caa90c45093d295fd12015b2ef52bc3bd26112eed7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58891b24c28186e374293b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6612c2d5ba609ca04a2348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 3 October 2022, chapter 12 (arts. 49-55): not archived; only the FPS Employment page on the individual training right was checked on the web"
+      ],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them.",
+      "attestation": {
+        "propositionSha256": "773842b86b263409579293caa90c45093d295fd12015b2ef52bc3bd26112eed7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-41d7f90f-e68a-42f6-949e-f2c8878c3fb6",
+      "inputSha256": "141ff06cd162b183f3237586fd4b0aeb4280de0f606af3485d8a50d1b95f8fce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45152e490aad215039e3c6a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acc7bbf57f64b7e2fda1c1e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-202bad0f8f3bc0762923070d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e531cf2d67ec3bc7c84428b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8adf89176f884dcb1eed993",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a3a759d24ed8328955d1db2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1182da4cc16037ac6cd8124c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e90d85483f36adb78f2e2c2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c71a18cc05c3e7fcdd88258d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049878b4abf79434a42911b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b05771bdf817d336a54d6a31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee793ac7622b9a3c29ff5127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7437c7a5d96fc606e52fd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d5aaa3f1ac2f5173032ec19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b41ac51315f844bc06b6c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bedb022b48629b69219fe68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e5f04348efbb0f794ad0884",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0bcdb909fd2de118d0e473e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46e096d631cc5f1c5a58fbb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591fc85f3c2105a6185b3e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e33d11324c9a35fd44088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5149cec3fcd17412981dd2ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3550dab3ca1ccd0acbd60be7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f193eaf0f2bf28465df842aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c6857f57648896d8929002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901c244c7e09e0ba09998904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them.",
+      "attestation": {
+        "propositionSha256": "141ff06cd162b183f3237586fd4b0aeb4280de0f606af3485d8a50d1b95f8fce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5c5995e8-9851-4725-b652-e0c9cc0cd6d6",
+      "inputSha256": "10497ec804184934ab44b3ef900930de5a260d37590ea0a01199aeb7b1c6a9fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-49e3783bc0fd7a36fd0bd49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11acb159fefcaa078e9b978a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d06bdd954ff94ba353c9ddfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb5190661feb992fb852c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba75ebf40ea0441b04147cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff217e74da140f6296ab797e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ea4fdf2b9c82d291cf79b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ccebcd5dbe423674f3b8282",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11165624951941b44d645cb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0713ea55d7d908069395d93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ce0389b7c74ff4fc1a575dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33ba2d775932c651921f40af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them.",
+      "attestation": {
+        "propositionSha256": "10497ec804184934ab44b3ef900930de5a260d37590ea0a01199aeb7b1c6a9fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-61a7956c-991d-45d2-91b6-ec2778742ca5",
+      "inputSha256": "b5f1456a5211d6f88f347d2cbc5b8825512ce81eb169268fc02f34ed8051a9d6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception says that a company without a union delegation has the collective accession agreement signed by at least two trade unions, without saying which companies use that form. Art. 7 § 2 of the agreement (p-acc7bbf57f64b7e2fda1c1e9, binding annex of the royal decree of 10 April 2015) sends companies without a union delegation and with fewer than 50 workers declared to the RSZ on 30 June of the year before accession to the 'toetredingsakte' (accession act), which only the employer signs after an 8-day consultation of the workers (art. 8). Only 'the other companies' use the collective accession agreement (art. 7 § 3), and art. 9 § 1 applies to those companies only. The two-union rule therefore concerns companies with 50 or more declared workers and no delegation. The actor ('PC 124 employer') has the same gap, and no condition or limitation of the record repairs it. A small contractor without a delegation would wrongly conclude that it needs two union signatures.",
+          "resolution": "OPEN",
+          "proposedCorrection": "actor: 'PC 124 employer that must use the collective accession agreement (art. 7 § 3: every company other than one that has no union delegation and declared fewer than 50 workers to the RSZ on 30 June of the year before accession), and the trade unions concluding it under the 2014 working-time CAO (now used to raise the art. 26bis § 2bis non-recovery quota; until 31 January 2017 also the § 1bis internal limit).' Exception 1: 'In a company that must use the collective accession agreement but has no union delegation (so a company with 50 or more workers declared to the RSZ on 30 June of the year before accession), it is signed by the employer and by a representative of at least two trade unions sitting in PC 124 that are the most representative of the company's blue-collar workers (art. 9 § 1, third paragraph).' Add exception 2: 'A company without a union delegation and with fewer than 50 workers declared to the RSZ on 30 June of the year before accession does not use this agreement. It uses the accession act (toetredingsakte), signed by the employer after the 8-day consultation of the workers, without union signatures (art. 7 § 2 and art. 8; lk-41d7f90f-e68a-42f6-949e-f2c8878c3fb6).' Quote art. 7 § 2 (p-acc7bbf57f64b7e2fda1c1e9, pc124-cao-2014-06-12-working-time-organisation) and art. 7 § 3 (p-202bad0f8f3bc0762923070d, same source) or the same articles in the binding annex.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b504ace78b675cc9a7849805",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947f30e4948809623f756d17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f625b53adbfc599f8cf51b9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a72fc973e826775bfaeb421e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7437c7a5d96fc606e52fd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bff2fb6029b164e38a19ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2b6d503811a773a397f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62e7e8e2ccfe2933185c0027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f9a966615213d70d76ebe81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049878b4abf79434a42911b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591fc85f3c2105a6185b3e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e33d11324c9a35fd44088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5149cec3fcd17412981dd2ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3550dab3ca1ccd0acbd60be7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f193eaf0f2bf28465df842aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c6857f57648896d8929002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901c244c7e09e0ba09998904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them except for the finding.",
+      "attestation": {
+        "propositionSha256": "b5f1456a5211d6f88f347d2cbc5b8825512ce81eb169268fc02f34ed8051a9d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-63c980e7-bc52-41cc-9b94-653dd26fd52c",
+      "inputSha256": "3e2436b123b7126e46d35c9d176a7b7b8b120b37a97f700e2a4cb68d183b3fc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-283e85980cab99394e63c678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-111b0a2835a309c10601b91a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 3 October 2022, chapter 12 (arts. 49-55): not archived; only the FPS Employment page on the individual training right was checked on the web"
+      ],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them.",
+      "attestation": {
+        "propositionSha256": "3e2436b123b7126e46d35c9d176a7b7b8b120b37a97f700e2a4cb68d183b3fc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6c05e5c3-b61b-4f1a-b156-03d38f59fb8d",
+      "inputSha256": "905b8bdccee2a24bc544e667e2c3c41ecb46b8ec06d70c67208f74ed77af63a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b41ac51315f844bc06b6c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bedb022b48629b69219fe68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba6f49fd6a07bba27b9ac7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d447cf6b7daa9813f1402742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62e7e8e2ccfe2933185c0027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f9a966615213d70d76ebe81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049878b4abf79434a42911b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591fc85f3c2105a6185b3e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e33d11324c9a35fd44088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5149cec3fcd17412981dd2ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3550dab3ca1ccd0acbd60be7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f193eaf0f2bf28465df842aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c6857f57648896d8929002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901c244c7e09e0ba09998904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them.",
+      "attestation": {
+        "propositionSha256": "905b8bdccee2a24bc544e667e2c3c41ecb46b8ec06d70c67208f74ed77af63a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-737b051b-8de5-4804-84c8-c66cc06bf473",
+      "inputSha256": "f3a5b7e8485ef6e10315bcb0be2a13e9540c80c77359074e3cb29152d079e012",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7d4bc7190bf0c91070f635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3eed337f04bd3aa4ff9d02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89fee623eeb0e1e808d5d714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-283e85980cab99394e63c678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5548ed66abf404f0b8428dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ad716e96479a11d93bdd36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bf6ce8ecb5e36c7e7c84d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bb3fc7e19ea5a678ab2894b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f75e7dcc79f7413bc9d9f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b22febeb043c218a2e1546",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24b23a8c81657e7e781024c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc40ce24092c291da26dd52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Training agreement arts. 11-15 and risk-groups agreement arts. 12-34 read, with the extensions.",
+      "attestation": {
+        "propositionSha256": "f3a5b7e8485ef6e10315bcb0be2a13e9540c80c77359074e3cb29152d079e012",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+      "inputSha256": "a4006a1913c277291c41d621951c8be46f94e7e302ff8773088ccbd68d19b6fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5a96c0153c34f6189fde5f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149e2b740d8f833b8d880bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b09560f1ab1d8787bbded3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ddbc5d0e4d0221750d8750",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbb77b635638f7e296100605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c3d1b2fc7316ae46e927bf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2508c7e43975513fcf6270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9afaa515fc4c689bd0e3cc7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff111a395ef8108b12423c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-170e5d5eb1ec0ea4b82c41d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c41607ea0aa0faa98ff19c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70c34d53e1085a923e1f6011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc696f8ead638c1101099069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224633bbed8d3ab9f5692e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2041d9f2eef38fbfa6259bbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 54 read in the 2005, 2009 and 2023 wordings and the binding decrees of 2010 and 2023.",
+      "attestation": {
+        "propositionSha256": "a4006a1913c277291c41d621951c8be46f94e7e302ff8773088ccbd68d19b6fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9747ec07-467f-4889-8ef5-66d5a5dcd787",
+      "inputSha256": "42d4839247928a1238cd38bb95685efc3825db0b105a9fdf6e36eee156f231b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ee22c1f441bc55334569a5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222b8229f807b0af64a20df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1636ff40310e1a9f2150de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4819a2ab68bd4209906f1bc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a910bceff0f4254eb4fbd28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b5ec290cac86673e76c17a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbfdef2d688257b87aea9eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6f3caa73d093cb06cb5991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07202676326dc00d245a7580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85a59317d3973ab6969be3e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c733c503a868bb4f127292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa3cbef3ac35284d294b7b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89727b6d49ff2e7e3191202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2e31b08ac953248532881dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ea7b7bdf00ece43f5a51340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a53255fc3d1bd0c39471a5c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f1e22026bff8b2811e48e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e039303bf87e4359f6a75525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49dfe9b21cff230147645817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f225974f6fee2172acb7043b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ca026f5264d89acb617943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts. 1 to 12 read; scales A and B themselves are outside the claim.",
+      "attestation": {
+        "propositionSha256": "42d4839247928a1238cd38bb95685efc3825db0b105a9fdf6e36eee156f231b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+      "inputSha256": "e2a65f9993a4da2e6b11931f13fb3bd7633d538cecba64e5976971b79f4063ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action states that operators of the listed machines of at least 50 hp receive the category IV wage with 'at least two years' practice'. The same sentence of art. 9 reduces that period to one year for workers who successfully followed vocational or accelerated training courses in centres for operators of civil-engineering machines recognised by the construction vocational training fund (now Constructiv). The record puts this only in a limitation ('in the source but not analysed') and gives 'two years' practice' as the quantity. Read as stated, an employer would withhold the category IV wage from a trained operator with one to two years' practice who is entitled to it. The record already lists the similar 3-year counter-rule for lorry drivers as an exception, so the omission is inconsistent.",
+          "resolution": "OPEN",
+          "proposedCorrection": "action: replace 'with at least two years' practice receive the category IV wage' by 'with at least two years' practice (one year for operators trained in a recognised centre, see exceptions) receive the category IV wage'. Add an exception: 'The two years' practice for machine operators is reduced to one year for workers who successfully followed vocational courses or accelerated vocational training in centres for operators of civil-engineering machines recognised by the Fonds voor Vakopleiding in de Bouwnijverheid (art. 9, a), second paragraph; since the 2016 agreement 134501/CO/124 references to that fund are read as references to Constructiv).' quantities: replace 'two years' practice' by 'two years' practice (one year after recognised training)'. Quote p-329bf2281c057d8c08e6b249 ('minstens twee jaar praktijk hebben (de praktijk-' and the next line) and p-2141938c9f7229aa9628aa59 ('voor Vakopleiding voor het Bouwbedrijf, met succes' and the next lines), both in pc124-cao-2014-06-12-worker-categories. Remove from the limitations the sentence that the one-year period is not analysed.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b64a89200ca7adeb71294a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29428bb129ef0b7681e39688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88f10bd1a5b74549c3e4950",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7207cce3b408a1f752c3ca3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329bf2281c057d8c08e6b249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2141938c9f7229aa9628aa59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c24ccf32523a0794b6c081",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3acc66e2a51a845db13ece8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-816e27f930a336af4d77439a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b256d3d1dc83811d2733949d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66567acab60cdc8a8565a3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae9af0b546140dc8994fe9d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them except for the finding.",
+      "attestation": {
+        "propositionSha256": "e2a65f9993a4da2e6b11931f13fb3bd7633d538cecba64e5976971b79f4063ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-98628534-b3b9-40be-a772-20a71cb5b72d",
+      "inputSha256": "824db58b204cce55aa761cf98c98e86d880d11c3af8488e823d13be1054a6740",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record says only that the agreement is not shown to be generally binding. It has archived the deposit notice of 17 August 2026 but does not draw the consequence of art. 26 of the Act of 5 December 1968: clauses on individual employment relations bind other PC 124 employers in scope fifteen days after that notice, unless the individual contract contains a contrary written clause.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a timing entry: 'Without a royal decree, art. 26 of the Act of 5 December 1968 makes the clauses on individual employment relations binding on the other PC 124 employers and workers within its scope fifteen days after the Gazette deposit notice of 17 August 2026, so before the start on 1 November 2026, unless the individual employment contract contains a contrary written clause.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 1, last paragraph, also applies the agreement to temporary agency workers employed at a PC 124 company and to the agency that makes them available. The actor names only the PC 124 employer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or conditions: 'The agreement also applies to temporary agency workers employed at a PC 124 company and to their agency (art. 1).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbaf41ad8bc31479443fefae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a94bf975356e4547e441caec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8091147951353753ffdd62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac674d93e127c7d50961746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee08ed2f68b95b4bcaf935f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3083ccfa31ebbd64494e812b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e796c9308e33012be9f24c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-484d43d3114f13e8a1ad6189",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree making agreement 200903/CO/124 generally binding: none archived and none found by one web search"
+      ],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them except for the finding.",
+      "attestation": {
+        "propositionSha256": "824db58b204cce55aa761cf98c98e86d880d11c3af8488e823d13be1054a6740",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9e97f20c-5644-46dd-b312-06e58f04057b",
+      "inputSha256": "d25847117a304fd0885a682a9044156c08194808a8a81a5769387b3f7346cc4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5922c1906aef793097309e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0f09fb799fd522602b151b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b444c0684f87b10b1e0ac6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f794ebb8be7c6023635e7b93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5490ae22f26347893dd3c8ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7acec496d7aa41efda7be3c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba6f49fd6a07bba27b9ac7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d447cf6b7daa9813f1402742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-806bca6eb584aedca571d9e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45152e490aad215039e3c6a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62e7e8e2ccfe2933185c0027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f9a966615213d70d76ebe81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049878b4abf79434a42911b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591fc85f3c2105a6185b3e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e33d11324c9a35fd44088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5149cec3fcd17412981dd2ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3550dab3ca1ccd0acbd60be7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f193eaf0f2bf28465df842aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c6857f57648896d8929002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901c244c7e09e0ba09998904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them.",
+      "attestation": {
+        "propositionSha256": "d25847117a304fd0885a682a9044156c08194808a8a81a5769387b3f7346cc4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a",
+      "inputSha256": "70a1c51f2badc7275cda29bc7bb6eda8cabcc47be636f54f8f9e500a7cf93e55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ba6f49fd6a07bba27b9ac7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d447cf6b7daa9813f1402742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-806bca6eb584aedca571d9e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45152e490aad215039e3c6a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591fc85f3c2105a6185b3e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e33d11324c9a35fd44088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5149cec3fcd17412981dd2ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3550dab3ca1ccd0acbd60be7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f193eaf0f2bf28465df842aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c6857f57648896d8929002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901c244c7e09e0ba09998904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The road-works agreement of 30 September 2019 (155213/CO/124) sets a 280-hour internal limit and refers to the older reference-period article; it does not change art. 6.",
+      "attestation": {
+        "propositionSha256": "70a1c51f2badc7275cda29bc7bb6eda8cabcc47be636f54f8f9e500a7cf93e55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-caec6365-8166-4c80-b551-83772d65952b",
+      "inputSha256": "2c7a2bd99dadb48c69c222c298809c9395c342d799b8da5c55a64a34b8e352fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd70deb8bff18c17a1f207f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8b8171120786a44943da725",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2ca8b9298e38a1feaddaa38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7cc5943fd7a93f7153881a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119962e3159f3a08032b7d52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1182da4cc16037ac6cd8124c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62e7e8e2ccfe2933185c0027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f9a966615213d70d76ebe81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049878b4abf79434a42911b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591fc85f3c2105a6185b3e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e33d11324c9a35fd44088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5149cec3fcd17412981dd2ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3550dab3ca1ccd0acbd60be7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f193eaf0f2bf28465df842aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c6857f57648896d8929002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901c244c7e09e0ba09998904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them.",
+      "attestation": {
+        "propositionSha256": "2c7a2bd99dadb48c69c222c298809c9395c342d799b8da5c55a64a34b8e352fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e79dfb09-4500-4353-9a5f-ac5a85a125a4",
+      "inputSha256": "3eb1ab00e7ac0e0738f033f8334de5d7142f6d5549e7b66683c503fab9c0f5aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Two conditions of the same agreement are not mentioned: the employer must complete the training table (opleidingstabel), or file a first application, to use any of the schemes (art. 6 § 1), and the master-mentor must have followed a recognised pedagogical course of at least 8 hours or hold a certificate of experience or pedagogical diploma (art. 47 § 1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add conditions: 'The employer has completed the training table of art. 6 § 1, or filed a first application for one of the schemes, which counts as the table.' and 'The master-mentor is a skilled worker of the company (or the employer in the cases of art. 47 § 2) with a pedagogical course of at least 8 hours recognised by Constructiv, a certificate of experience or a pedagogical diploma (art. 47).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d87d4aada5ae01d33d9bd49d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d31e7c07ee34d06eeeadc61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a293d3b0c9d6abdd33584d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4916a697ae1524159d220e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5548ed66abf404f0b8428dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ad716e96479a11d93bdd36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bf6ce8ecb5e36c7e7c84d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc40ce24092c291da26dd52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7635140a570fbebcfed27eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca304a997dca7daff3ae5a48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-381facbd2526f592906fc688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c11c245fd0ffe5975492a2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them except for the finding.",
+      "attestation": {
+        "propositionSha256": "3eb1ab00e7ac0e0738f033f8334de5d7142f6d5549e7b66683c503fab9c0f5aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ee8be655-010c-4ce4-8927-636e8c204e33",
+      "inputSha256": "829aa8ab96d50f051de48b86e5444c5ea2eda281d98f26b69e40e06f0619ba52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0bcdb909fd2de118d0e473e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d5aaa3f1ac2f5173032ec19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b41ac51315f844bc06b6c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bedb022b48629b69219fe68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2688698f0d5fae4f0416e78b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a5624df4e32b292b0ce1e56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5922c1906aef793097309e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee793ac7622b9a3c29ff5127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12060ed289e63dd6dec66a61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e90d85483f36adb78f2e2c2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1182da4cc16037ac6cd8124c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f621e0751e4a410341dac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c39ab18ded84cc6680f0c087",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca291e5747203eed95ecb051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62e7e8e2ccfe2933185c0027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f9a966615213d70d76ebe81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049878b4abf79434a42911b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591fc85f3c2105a6185b3e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e33d11324c9a35fd44088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5149cec3fcd17412981dd2ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3550dab3ca1ccd0acbd60be7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f193eaf0f2bf28465df842aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c6857f57648896d8929002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901c244c7e09e0ba09998904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 11 September 2013 on the negotiation procedures: not archived"
+      ],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them.",
+      "attestation": {
+        "propositionSha256": "829aa8ab96d50f051de48b86e5444c5ea2eda281d98f26b69e40e06f0619ba52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-eea45eb7-203b-4829-be69-59c1fa108c52",
+      "inputSha256": "752881b946f7930b4493bc43b1e413c01b4c2a217f571c1900dcc9ab24dc0d26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action presents navb-cnac Constructiv as the current recipient. By art. 2 and art. 3 § 1 of the PC 124 agreement of 30 June 2016 (134501/CO/124, royal decree of 11 August 2017, archived as constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11), whose annex lists agreement 125599, the fund fbz-fse Constructiv succeeded that committee and references to it must be read as references to the fund. The exemption itself is unchanged.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the action or limitations: 'Since the PC 124 agreement of 30 June 2016 (134501/CO/124) references to navb-cnac Constructiv are read as references to the fund for security of subsistence Constructiv, which succeeded it.'",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": [
+            "e4",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-719828eedf318678850d2b10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f9c844d5f6047bc41250f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e3783bc0fd7a36fd0bd49f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11acb159fefcaa078e9b978a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d06bdd954ff94ba353c9ddfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb5190661feb992fb852c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba75ebf40ea0441b04147cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff217e74da140f6296ab797e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ea4fdf2b9c82d291cf79b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ccebcd5dbe423674f3b8282",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11165624951941b44d645cb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0713ea55d7d908069395d93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ce0389b7c74ff4fc1a575dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33ba2d775932c651921f40af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Cited articles and neighbouring provisions read in the deposited text and the Gazette annex; quotes, actor, conditions, amounts, start and binding force agree with them except for the finding.",
+      "attestation": {
+        "propositionSha256": "752881b946f7930b4493bc43b1e413c01b4c2a217f571c1900dcc9ab24dc0d26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement applies to construction employers under PC 124 and their blue-collar workers.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run by the remote factory executor at e4f69b63a14bf006486ea00c1441caf0509f4e4f"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.0,
+      "detail": "run by the remote factory executor at e4f69b63a14bf006486ea00c1441caf0509f4e4f"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "cao-deposit-notice-2026-08-17",
+      "sourceSha256": "da639d09f1c9a10abb976cea87e5c225528da42c875719f4730be466d6220327"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11",
+      "sourceSha256": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "nar-cao-164-bicycle",
+      "sourceSha256": "2b3f225b9399c3dba2fe4e9869fda527c98b4a451ef8b1136436c50d07c0f19a"
+    },
+    {
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae"
+    },
+    {
+      "sourceId": "pc124-cao-2009-10-08-working-time-amendment",
+      "sourceSha256": "fae5d16ea280e625335bc91667ace22e5282d45619f972bf8ce03272893e54b4"
+    },
+    {
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "sourceSha256": "ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae"
+    },
+    {
+      "sourceId": "pc124-cao-2014-06-12-working-time-organisation",
+      "sourceSha256": "d41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51"
+    },
+    {
+      "sourceId": "pc124-cao-2014-12-04-constructiv-information",
+      "sourceSha256": "01d349ac8e2071a1b11f69c9f00f41c25840b7d4943d51bcec6663dfb6902b33"
+    },
+    {
+      "sourceId": "pc124-cao-2014-12-04-constructiv-information-binding-royal-decree-2015-07-02",
+      "sourceSha256": "c0c2278aa09d98d042a4845af2b6258401cba21b0da748432341fb54a09f8faa"
+    },
+    {
+      "sourceId": "pc124-cao-2019-09-30-travel",
+      "sourceSha256": "8a2a95b41f3dedf42a963ae9ab1075d7c4e1ce3fdac0b5c8c6cdf91b38ef4d7f"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-risk-groups",
+      "sourceSha256": "a17b77a91c0bd31612cf8640d2690d9be109302687258b24b5419bb79c4e1913"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-training-employment",
+      "sourceSha256": "6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12",
+      "sourceSha256": "16c114d016ba544fa39837ce770cc5626c79669fc34bb82c0084a9cc2c1ac483"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-travel",
+      "sourceSha256": "db370d29d99025e3aaa085a3d889ed015615d4e9b33b16f635aff83629536659"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-working-time-organisation",
+      "sourceSha256": "f1c249e2604b10a84b2b43a38c0c4c4ccbb23239ebc1b899b98749da3f5765d6"
+    },
+    {
+      "sourceId": "pc124-cao-2025-09-25-risk-groups-extension",
+      "sourceSha256": "a55ad9b4e3df8a12b76efac377fcb75f6023618fb2d715092dc08f418092f2e8"
+    },
+    {
+      "sourceId": "pc124-cao-2026-02-05-travel",
+      "sourceSha256": "b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a"
+    },
+    {
+      "sourceId": "pc124-cao-2026-07-02-rest-days",
+      "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077"
+    },
+    {
+      "sourceId": "pc124-deposit-notice-2026-04-01",
+      "sourceSha256": "971325367c733e0212cfa26f91719f9650ee479a0fa32346a0f16e9c925e5e22"
+    },
+    {
+      "sourceId": "pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10",
+      "sourceSha256": "bb2c0c0b02b2bd189f0f2f6caf5b76ebdb610a45d303ffbc1af329c37c6e848c"
+    },
+    {
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce"
+    },
+    {
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "sourceSha256": "c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31"
+    },
+    {
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "sourceSha256": "a88a5472a73252b56714843162f191e2cae0ed5b151fb302b795abb8b55641ca"
+    },
+    {
+      "sourceId": "pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25",
+      "sourceSha256": "7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80"
+    }
+  ]
+}
