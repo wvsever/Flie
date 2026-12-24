@@ -53,6 +53,7 @@ import * as officialIds from '../application/official-identifiers';
 import type { OfficialContextSource } from '../application/official-attendance-ports';
 import { D1OfficialContexts, D1OfficialIdStore } from './adapters/d1-official-id-store';
 import { OfficialIdCipher } from './adapters/official-id-cipher';
+import { RECORD_UNREADABLE, UnreadableRecord } from '../application/sealed-records';
 import * as time from '../application/time';
 import * as corrections from '../application/corrections';
 import * as timesheets from '../application/timesheets';
@@ -5247,6 +5248,16 @@ export default {
       }
     } catch (error: unknown) {
       logError(requestId, 'unhandled API error', error);
+      // Sealed with another key, or altered (ADR 0153): a person must look at the key.
+      if (error instanceof UnreadableRecord)
+        return problemResponse(
+          {
+            status: 503,
+            title: 'Service Unavailable',
+            extensions: { reason: RECORD_UNREADABLE },
+          },
+          requestId,
+        );
       return problemResponse({ status: 500, title: 'Internal Server Error' }, requestId);
     }
   },
