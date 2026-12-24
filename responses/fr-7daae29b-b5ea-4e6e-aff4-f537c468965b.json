@@ -1,0 +1,39 @@
+{
+ "errors": [
+  {
+   "code": "MERGE_CONFLICT",
+   "message": "main conflicts with the publication branch; nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-24T14:01:50Z",
+  "executorCommit": "9028dab9c6a9d134008f7d5fef06f45f68cc3c63",
+  "requestCommit": "6944ede9d65867f2add7295550e2f15f9e73e071",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11902316,
+   "processPeakRssBytes": 547123200,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11902136,
+   "waitedChildCpuNanoseconds": 6754440000,
+   "waitedChildPeakRssBytes": 1415000064
+  },
+  "runAttempt": "1",
+  "runId": "51599257763",
+  "startedAt": "2026-12-24T14:01:42Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.sync",
+ "requestId": "fr-7daae29b-b5ea-4e6e-aff4-f537c468965b",
+ "requestSha256": "3ff6eb605f2553eff8b51effc84ada41565b369b21b6b727a71fd3ba5ca8db5b",
+ "result": {
+  "conflicts": [
+   "docs/legal-knowledge/propositions/README.md",
+   "docs/legal-knowledge/propositions/lk-1a606400-0e54-43f3-9350-d2153a74d1aa.json",
+   "docs/legal-knowledge/propositions/lk-7016b71a-2f4a-42a2-af92-000000000005.json"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "flie-merge-queue",
+ "status": "CONFLICT"
+}
