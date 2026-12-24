@@ -1,0 +1,208 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T22:50:37Z",
+  "executorCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+  "requestCommit": "500b0679c91dd3016c8bfac1411f018fb124b651",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1072575589,
+   "processPeakRssBytes": 863379456,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1072575419,
+   "waitedChildCpuNanoseconds": 1557431000,
+   "waitedChildPeakRssBytes": 863379456
+  },
+  "runAttempt": "1",
+  "runId": "51681180702",
+  "startedAt": "2026-12-24T22:50:34Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-f5f19c0e-b487-4a78-a3c0-be789d92d35e",
+ "requestSha256": "c13dfe3f24924e544ece09485136afdfcd016befbbd73aca2ac8cd06f069b991",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "9145d0a0017f49c2c96e688beca29f5e7e08904d9a789758c34a3a3d8099cf50",
+   "digestVersion": "2",
+   "executorCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+   "mainCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+   "propositionDigests": {
+    "lk-6d247d70-5872-4de5-958e-22991fd638b1": "952ab37c4a48d499693c520131c68fe8834b095289a8f17507fc03e7c83a71e0",
+    "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c": "86e1dc8febf7b0fdc826773dabe08da7aefc56300d68a8a3e8710eb37a5d7c30"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "4a3ab279eddfb080500af8dc14f0748a86785cc7f6168740d8220175dc3a7d01",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "d285b5d89dc55ff0ea3ee23cc3620d75f5ca5ec1e8f4fc40fd93988ce1579480",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d285b5d89dc5; this record has 952ab37c4a48",
+      "propositionId": "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "952ab37c4a48d499693c520131c68fe8834b095289a8f17507fc03e7c83a71e0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8de2139ba5a4db14f4cfe70c",
+      "sourceId": "contractor-recognition-act-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8de2139ba5a4db14f4cfe70c",
+      "sourceId": "contractor-recognition-act-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+    "valid": true
+   },
+   {
+    "currentDigest": "52a5022356f1be535733a9ae15a608d343dbc899ab21ac55bee3e000aece7a2a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 52a5022356f1; this record has 86e1dc8febf7",
+      "propositionId": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "86e1dc8febf7b0fdc826773dabe08da7aefc56300d68a8a3e8710eb37a5d7c30",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0fa0685116ca1e8053f0f133",
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ad9afc4f96ab8250a964f87c",
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ad9afc4f96ab8250a964f87c",
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ad9afc4f96ab8250a964f87c",
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ad9afc4f96ab8250a964f87c",
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-50257cbc9555c43d957381b9",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b14f8248f188cd10de314836",
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b14f8248f188cd10de314836",
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b14f8248f188cd10de314836",
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ed1ad95963db515084fc936c",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c991d05c6ff8dd53b9f60246",
+      "sourceId": "royal-decree-2001-01-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c991d05c6ff8dd53b9f60246",
+      "sourceId": "royal-decree-2001-01-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e5fae1dd03b7a050504d5ff7",
+      "sourceId": "royal-decree-2001-01-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+      "sourceId": "pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-19d76d8d6c7e89ed79ec3554",
+      "sourceId": "pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
