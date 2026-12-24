@@ -183,6 +183,13 @@ describe('quotations', () => {
     expect(read.budgetRevisionId).toBeNull();
   });
 
+  it('saves a version of 200 long lines in one request', async () => {
+    const { id, revisionId } = await start();
+    const lines = Array.from({ length: 200 }, () => lineBody({ description: 'x'.repeat(200) }));
+    expect((await save(revisionId, 1, lines)).status).toBe(200);
+    expect((await detail(id)).revisions[0]?.lines).toHaveLength(200);
+  });
+
   it('freezes the accepted version as the budget and stores its totals', async () => {
     const { id, revisionId } = await accepted([lineBody({ unitCostCents: 2000 })]);
     const read = await detail(id);

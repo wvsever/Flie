@@ -31,6 +31,9 @@ export const LIMITS: Readonly<Record<LimitKind, LimitRule>> = {
 const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'auth.login',
   'auth.callback',
+  // Tokens for the company's agents (ADR 0076).
+  'oauth.authorize',
+  'oauth.token',
   'invitations.preview',
   'dev.signIn',
   'dev.reviewer',

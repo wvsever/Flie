@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt)
 
+Explicit source-ID mentions in regulatory register: [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](../topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 - Codex text: version dates read from the converter's '(vanaf … tot …)' article headers; they are publisher metadata, not legal applicability.

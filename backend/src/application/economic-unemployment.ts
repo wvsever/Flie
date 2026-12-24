@@ -5,6 +5,8 @@
  * - Days of "no work, economic reasons" are planned absences of the kind `economic-unemployment`.
  *   An administrator sets them for anyone; a supervisor only for a worker with an assignment
  *   covering that day at a site they supervise today. A worker's screens do not change.
+ * - The same day off can be planned for a site's crew, or some of it, in one action (amendment of
+ *   23 December 2026): each worker gets all their days or none, and who is left out is named.
  * - Notices are what the office states: kind, period, form, workers, the day it says it gave the
  *   notice and the RVA's unique communication number with its date. Administrators record,
  *   correct and remove them, each with an audit event in the same batch; a supervisor reads those
@@ -20,13 +22,13 @@ import {
   type EconomicNotice,
   type NoticeFields,
 } from '../domain/economic-unemployment';
-import { rangesOverlap } from '../domain/planning';
+import { rangesOverlap, type PlannedShift } from '../domain/planning';
 import { hasPermission } from '../domain/roles';
 import type { Assignment } from '../domain/sites';
 import { addDays } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
 import type { PlanningDeps } from './planning';
-import type { Absence } from './planning-ports';
+import type { Absence, PlannedDays } from './planning-ports';
 import { fail, ok, type Result } from './result';
 import { today } from './sites';
 
@@ -150,7 +152,7 @@ export async function readEconomicUnemployment(
   const { scope } = access.value;
   const [allWorkers, absences, notices, employers] = await Promise.all([
     deps.store.listWorkers(),
-    deps.planning.absencesBetween(from, to),
+    deps.planning.economicDaysBetween(from, to),
     deps.notices.between(from, to),
     deps.store.listEmployers(),
   ]);
@@ -161,9 +163,7 @@ export async function readEconomicUnemployment(
   const days = absences
     .filter(
       (absence) =>
-        absence.kind === 'economic-unemployment' &&
-        workerIds.has(absence.workerId) &&
-        holdsOn(scope, absence.workerId, absence.date),
+        workerIds.has(absence.workerId) && holdsOn(scope, absence.workerId, absence.date),
     )
     .map(({ id, workerId, date, startsAt, endsAt, reason }) => ({
       id,
@@ -280,6 +280,146 @@ export async function addEconomicDay(
   if ((await deps.planning.addAbsence(day, access.value.actor.userId, now)) === 'duplicate-id')
     return fail({ kind: 'conflict', reason: 'mutation-reused' });
   return ok({ day, replayed: false });
+}
+
+/** At most this many workers, days and worker-days in one crew action. */
+export const MAX_CREW_WORKERS = 200;
+export const MAX_CREW_DATES = 70;
+export const MAX_CREW_DAYS = 2000;
+
+/**
+ * Why a worker got no day at all:
+ * - `not-on-site`: no assignment at the site covers any of the days (also an unknown worker);
+ * - `worker-inactive`: the company no longer lists the worker as active;
+ * - `overlapping-shift`: a shift is planned on one of the days and must move first;
+ * - `worker-absent`: another absence is planned on one of the days, such as approved leave.
+ */
+export type LeftOutReason =
+  'not-on-site' | 'worker-inactive' | 'overlapping-shift' | 'worker-absent';
+
+export interface CrewDays {
+  /** Who got days, and how many: only days covered by an assignment at the site. */
+  readonly planned: readonly PlannedDays[];
+  /** Who already had every one of their days, for example when the request is repeated. */
+  readonly alreadyPlanned: readonly string[];
+  readonly leftOut: readonly {
+    readonly workerId: string;
+    readonly reason: LeftOutReason;
+    /** The days that stand in the way; empty when no single day does. */
+    readonly dates: readonly LocalDate[];
+  }[];
+}
+
+/** A list of 1 to `max` distinct values that all pass the check, sorted; null otherwise. */
+function distinct(value: unknown, max: number, valid: (item: unknown) => boolean): string[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > max || !value.every(valid))
+    return null;
+  return [...new Set(value as string[])].sort();
+}
+
+/**
+ * Plans whole days of "no work, economic reasons" for a site's crew, or some of it, in one
+ * action. Each worker is checked as for one day, on the days an assignment at the site covers
+ * them, and gets all of those days or none: the others are planned and the worker is named with
+ * the reason. Unlike the one-worker action, a day on which the worker is already absent for
+ * another reason also stands in the way, because nobody looks at each worker here. Everything is
+ * written in one batch with one audit event per worker. A repeat writes nothing twice: a worker
+ * who already has the days is answered as already planned.
+ */
+export async function addCrewEconomicDays(
+  deps: EconomicUnemploymentDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<CrewDays>> {
+  const access = await allowed(deps, actor);
+  if (!access.ok) return access;
+  const { scope } = access.value;
+  const body = asBody(raw);
+  const isId = (item: unknown): boolean => typeof item === 'string' && UUID.test(item);
+  const worksiteId = body['worksiteId'];
+  if (typeof worksiteId !== 'string' || !UUID.test(worksiteId))
+    return fail({ kind: 'invalid', field: 'worksiteId', reason: 'uuid' });
+  const workerIds = distinct(body['workerIds'], MAX_CREW_WORKERS, isId);
+  if (workerIds === null) return fail({ kind: 'invalid', field: 'workerIds', reason: 'list' });
+  const dates = distinct(body['dates'], MAX_CREW_DATES, isLocalDate);
+  const [first, last] = [dates?.[0], dates?.at(-1)];
+  if (dates === null || first === undefined || last === undefined)
+    return fail({ kind: 'invalid', field: 'dates', reason: 'list' });
+  if (workerIds.length * dates.length > MAX_CREW_DAYS)
+    return fail({ kind: 'invalid', field: 'dates', reason: 'too-many' });
+  const reason = body['reason'] ?? '';
+  if (typeof reason !== 'string' || reason.length > 200)
+    return fail({ kind: 'invalid', field: 'reason', reason: 'too-long' });
+  // Another supervisor's site reads as unknown.
+  if (
+    (scope !== null && !scope.sites.has(worksiteId)) ||
+    (await deps.store.getWorksite(worksiteId)) === null
+  )
+    return fail({ kind: 'invalid', field: 'worksiteId', reason: 'unknown' });
+
+  const [assignments, records, taken] = await Promise.all([
+    deps.store.listAssignmentsForWorksite(worksiteId),
+    deps.store.crewRecords(workerIds),
+    deps.planning.plannedFor(workerIds, first, last),
+  ]);
+  const workers = new Map(records.workers.map((worker) => [worker.id, worker]));
+  const toWrite: Absence[] = [];
+  const alreadyPlanned: string[] = [];
+  const leftOut: CrewDays['leftOut'][number][] = [];
+  for (const workerId of workerIds) {
+    const worker = workers.get(workerId);
+    const onSite = assignments.filter((assignment) => assignment.workerId === workerId);
+    const own = dates.filter((date) => onSite.some((assignment) => covers(assignment, date)));
+    if (worker === undefined || worker.erased || own.length === 0) {
+      leftOut.push({ workerId, reason: 'not-on-site', dates: [] });
+      continue;
+    }
+    if (!worker.active) {
+      leftOut.push({ workerId, reason: 'worker-inactive', dates: [] });
+      continue;
+    }
+    const absences = taken.absences.filter((absence) => absence.workerId === workerId);
+    const open = own.filter(
+      (date) => !absences.some((a) => a.date === date && a.kind === 'economic-unemployment'),
+    );
+    if (open.length === 0) {
+      alreadyPlanned.push(workerId);
+      continue;
+    }
+    const clash = (planned: readonly (Absence | PlannedShift)[]): LocalDate[] =>
+      open.filter((date) =>
+        planned.some(
+          (p) => p.workerId === workerId && p.date === date && rangesOverlap(p, WHOLE_DAY),
+        ),
+      );
+    const shifts = clash(taken.shifts);
+    const away = clash(absences);
+    if (shifts.length > 0) leftOut.push({ workerId, reason: 'overlapping-shift', dates: shifts });
+    else if (away.length > 0) leftOut.push({ workerId, reason: 'worker-absent', dates: away });
+    else
+      for (const date of open)
+        toWrite.push({
+          id: crypto.randomUUID(),
+          workerId,
+          date,
+          ...WHOLE_DAY,
+          reason: reason.trim(),
+          requestId: null,
+          category: null,
+          catchUpRest: false,
+          kind: 'economic-unemployment',
+        });
+  }
+  const now = new Date(deps.clock.now()).toISOString();
+  const planned =
+    toWrite.length === 0
+      ? []
+      : await deps.planning.addEconomicDays(toWrite, worksiteId, access.value.actor.userId, now);
+  // A worker whose days another request wrote in the meantime has them all the same.
+  const written = new Set(planned.map((worker) => worker.workerId));
+  for (const workerId of new Set(toWrite.map((day) => day.workerId)))
+    if (!written.has(workerId)) alreadyPlanned.push(workerId);
+  return ok({ planned, alreadyPlanned, leftOut });
 }
 
 /** Removes a day of economic unemployment; any other absence, or another site's, is not found. */

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
   "kind": "prohibition",
-  "title": "Placing on the market of chillers up to 12 kW containing any F-gas prohibited from 2032",
+  "title": "Placing on the market of stationary chillers up to 12 kW containing any F-gas prohibited from 2032",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
   "evidence": [
@@ -145,17 +145,81 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "een afzonderlijk systeem met als voornaamste functie het koelen van een warmtegeleidende vloeistof (zoals water, glycol, pekel of CO2) voor koelings-, proces-, bewaar- of comfortdoeleinden"
+    },
+    {
+      "id": "e15",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e8c5f27562e6df05f06534a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "STATIONAIRE CHILLERS"
+    },
+    {
+      "id": "e16",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“stationair”: is gewoonlijk niet in beweging tijdens de werking; ook van toepassing op klimaatregelingsapparatuur voor gebouwen die van de ene kamer naar de andere kan worden verplaatst;"
+    },
+    {
+      "id": "e17",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-f763ed612c1144db7bea341e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“mobiel”: is gewoonlijk in beweging tijdens de werking;"
+    },
+    {
+      "id": "e18",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“invoer”: het binnenbrengen van stoffen, producten en apparatuur in het douanegebied van de Unie, voor zover het gebied onder het geratificeerde Protocol van Montreal van 1987 betreffende stoffen die de ozonlaag afbreken (het “protocol”) valt, met inbegrip van tijdelijke opslag en de douaneprocedures zoals bedoeld in de artikelen 201 en 210 van Verordening (EU) nr. 952/2013;"
+    },
+    {
+      "id": "e19",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e8c5f27562e6df05f06534a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gefluoreerde broeikasgassen met een GWP van 150 of meer, voor chillers met een nominale capaciteit van maximaal 12 kW, behalve indien dat nodig is om aan veiligheidseisen op het bedrijfsterrein te voldoen;"
+    },
+    {
+      "id": "e20",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e8c5f27562e6df05f06534a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1 januari 2027"
     }
   ],
   "actor": {
-    "text": "Undertaking placing the chillers on the Union market (Article 3(6)), including an undertaking that imports them or uses manufactured equipment for its own purposes.",
-    "evidenceIds": ["e3", "e11"]
+    "text": "Undertaking placing the chillers on the Union market (Article 3(6)), including an undertaking that releases them for free circulation in the Union or uses manufactured equipment for its own purposes. Import as such is a wider notion (Article 3(7) also counts temporary storage and special customs procedures).",
+    "evidenceIds": ["e3", "e11", "e18"]
   },
   "action": {
-    "text": "Do not place on the market, from 1 January 2032, chillers with a rated capacity of at most 12 kW that contain or rely for their functioning on fluorinated greenhouse gases, whatever their GWP (Article 11(1) with Annex IV point 7(c)).",
-    "evidenceIds": ["e1", "e2", "e3", "e13"]
+    "text": "Do not place on the market, from 1 January 2032, stationary chillers with a rated capacity of at most 12 kW that contain or rely for their functioning on fluorinated greenhouse gases, whatever their GWP (Article 11(1) with Annex IV point 7(c)).",
+    "evidenceIds": ["e1", "e2", "e3", "e13", "e15"]
   },
   "conditions": [
+    {
+      "text": "Only stationary equipment is covered: the point stands in Annex IV under the heading 'STATIONAIRE CHILLERS', and 'stationary' means normally not in motion during operation (Article 3(20)). Mobile equipment, normally in motion during operation (Article 3(21)), is outside this point.",
+      "evidenceIds": ["e15", "e16", "e17"]
+    },
     {
       "text": "A chiller is a separate system whose main function is to cool a heat-transfer fluid (such as water, glycol, brine or CO2) for refrigeration, process, storage or comfort purposes (Article 3). Annex IV point 7 covers chillers containing or relying on the listed gases; point 7(c) applies to rated capacity of at most 12 kW (inclusive) and to any fluorinated greenhouse gas, with no GWP threshold.",
       "evidenceIds": ["e14", "e13", "e1"]
@@ -201,8 +265,12 @@
   ],
   "timing": [
     {
-      "text": "From 1 January 2032. Before then, point 7(b) separately prohibits chillers of at most 12 kW with F-gases of GWP 150 or more from 1 January 2027 (not stated in this record); the 2032 step is not in force on 23 December 2026.",
+      "text": "From 1 January 2032 (point 7(c)); not yet reached on 23 December 2026.",
       "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "Before then, point 7(b) separately prohibits, from 1 January 2027, chillers of at most 12 kW with F-gases of GWP 150 or more, except where necessary to meet safety requirements at the site.",
+      "evidenceIds": ["e19", "e20", "e13", "e3"]
     }
   ],
   "quantities": [
@@ -215,7 +283,8 @@
     "Commissioning is a separate act: Article 13(19) prohibits commissioning equipment of this Annex IV point after the prohibition date unless the operator shows that site safety requirements do not allow lower-GWP equipment or that the equipment was placed on the market before the date, with documentation kept for five years (Article 13(20), lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009). That rule is not stated in this record.",
     "No Article 11(5) implementing act exempting point 7(c) is in the saved sources; none is assumed. Implementing Regulation (EU) 2026/286 (semiconductor-manufacturing chillers) is listed in the project's acquisition list for points 7(b) and 7(d), not 7(c); it is not archived and stays unknown. Servicing existing chillers is not prohibited by this point.",
     "Source: archived Dutch consolidated text of Regulation (EU) 2024/573 of 20 February 2024 (EUR-Lex consolidation, with corrigenda markers C2 and C3); the authentic Official Journal text and any later amendments or corrigenda are not archived and stay unknown. Check gas classification (Annex I, II, VI) and any Article 11(5) implementing acts before use. Research proposition, not an executable compliance rule.",
-    "LR5 improvement 2026-12-23: rebuilt on Article 11(1) as a placing-on-the-market prohibition with the Article 3(6) and chiller definitions and the point 7 heading; added the Article 11(1) military, repair-parts, unlawful-placing and one-year proof rules, the Article 11(2) ecodesign and Article 11(5) implementing-act exemptions with Article 12(2) and 12(15) labelling, the Article 3(42) definition, the earlier 7(b) step and the separate Article 13(19) commissioning rule."
+    "LR5 improvement 2026-12-23: rebuilt on Article 11(1) as a placing-on-the-market prohibition with the Article 3(6) and chiller definitions and the point 7 heading; added the Article 11(1) military, repair-parts, unlawful-placing and one-year proof rules, the Article 11(2) ecodesign and Article 11(5) implementing-act exemptions with Article 12(2) and 12(15) labelling, the Article 3(42) definition, the earlier 7(b) step and the separate Article 13(19) commissioning rule.",
+    "LR5 improvement 2026-12-23 (second correction): limited to stationary chillers, point 7(b) and its date quoted, import narrowed to release for free circulation."
   ],
   "review": null
 }

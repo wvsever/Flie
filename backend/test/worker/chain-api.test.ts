@@ -179,6 +179,44 @@ describe('the chain of a project', () => {
     expect(await reason(await add({ ...body, name: 'Other' }))).toBe('mutation-reused');
   });
 
+  // BC36 with BC4, ADR 0031 amendment of 23 December 2026.
+  it('records the days a statement and its documents were received, and audits no day', async () => {
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    const main = await party(
+      await add({ role: 'main-contractor', parentId: client.id, name: 'Main', ownCompany: true }),
+    );
+    const sub = await party(await add({ role: 'subcontractor', parentId: main.id, name: 'Sub' }));
+    expect(sub).toMatchObject({ statementReceivedOn: null, evidenceAskedOn: null });
+    const patch = (body: Record<string, unknown>, cookie = admin) =>
+      call(`/api/v1/chain-parties/${sub.id}`, { method: 'PATCH', cookie, body });
+    const days = { statementReceivedOn: '2026-01-05', evidenceAskedOn: '2026-01-05' };
+    const saved = await patch({ version: 1, ...days });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    // Another change to the same company keeps the days.
+    await patch({ version: 2, name: 'Sub (renamed)' });
+    const list = await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin });
+    expect((await json<{ parties: Party[] }>(list)).parties.at(-1)).toMatchObject({
+      name: 'Sub (renamed)',
+      ...days,
+      evidenceCompleteOn: null,
+      evidenceReportedOn: null,
+    });
+    expect(await reason(await patch({ version: 3, evidenceCompleteOn: '2999-01-01' }))).toBe(
+      'future',
+    );
+    expect(await reason(await patch({ version: 3, evidenceReportedOn: '2026-01-04' }))).toBe(
+      'before-asked',
+    );
+    expect((await patch({ version: 3, statementReceivedOn: null }, supervisor)).status).toBe(403);
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'project.chain-party-changed' ORDER BY rowid LIMIT 1",
+    ).first<{ metadata: string }>();
+    expect(JSON.parse(audit?.metadata ?? '{}')).toMatchObject({
+      statement: { received: true, asked: true, complete: false, reported: false },
+    });
+    expect(audit?.metadata).not.toContain('2026-01-05');
+  });
+
   it('is for administrators only', async () => {
     for (const cookie of [supervisor, worker]) {
       expect((await call(`/api/v1/projects/${PROJECT}/chain`, { cookie })).status).toBe(403);
@@ -189,5 +227,68 @@ describe('the chain of a project', () => {
     }
     expect((await call(`/api/v1/projects/${PROJECT}/chain`)).status).toBe(401);
     expect((await add({ role: 'client', name: 'X' }, admin, crypto.randomUUID())).status).toBe(404);
+  });
+});
+
+describe('fetching from Catena (BC33, ADR 0043)', () => {
+  const MOCK = { OFFICIAL_ATTENDANCE_MOCK: 'enabled' } as const;
+  const fetchCatena = (
+    body: unknown,
+    { cookie = admin, project = PROJECT, mock = true } = {},
+  ): Promise<Response> =>
+    call(`/api/v1/projects/${project}/catena`, {
+      method: 'POST',
+      cookie,
+      body,
+      ...(mock ? { env: MOCK } : {}),
+    });
+  const mode = async (envOverrides: object): Promise<string | null> =>
+    (
+      await json<{ catena: string | null }>(
+        await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin, ...envOverrides }),
+      )
+    ).catena;
+
+  it('is off unless configured, and the chain says so', async () => {
+    expect(await mode({})).toBeNull();
+    expect(await mode({ env: MOCK })).toBe('mock');
+    const off = await fetchCatena({}, { mock: false });
+    expect(off.status).toBe(409);
+    expect(await reason(off)).toBe('catena-off');
+  });
+
+  it('needs our own company number, then lists the declarations and reads one, storing nothing', async () => {
+    const without = await fetchCatena({});
+    expect(without.status).toBe(409);
+    expect(await reason(without)).toBe('own-company-number');
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    await add({
+      role: 'main-contractor',
+      parentId: client.id,
+      name: 'Synthetic Builders',
+      companyNumber: '0123.456.749',
+      ownCompany: true,
+    });
+    const before = await env.DB.prepare('SELECT * FROM project_chain_parties').all();
+    const list = await json<{ outcome: string; declarations: { items: { reference: string }[] } }>(
+      await fetchCatena({}),
+    );
+    expect(list.outcome).toBe('declarations');
+    const reference = list.declarations.items[0]?.reference;
+    const one = await json<{ outcome: string; chain: { relationships: { total: number } } }>(
+      await fetchCatena({ reference }),
+    );
+    expect(one).toMatchObject({ outcome: 'chain', chain: { relationships: { total: 3 } } });
+    expect((await env.DB.prepare('SELECT * FROM project_chain_parties').all()).results).toEqual(
+      before.results,
+    );
+    expect((await fetchCatena({ reference: 'OIL' })).status).toBe(422);
+  });
+
+  it('is for administrators only', async () => {
+    for (const cookie of [supervisor, worker])
+      expect((await fetchCatena({}, { cookie })).status).toBe(403);
+    expect((await fetchCatena({}, { cookie: '' })).status).toBe(401);
+    expect((await fetchCatena({}, { project: crypto.randomUUID() })).status).toBe(404);
   });
 });

@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1374. Passage ranges: 166404.
+Sources: 1384. Passage ranges: 168630.
 
 ## Extraction status
 
-- EXTRACTED: 1344
-- EXTRACTED_WITH_GAPS: 16
+- EXTRACTED: 1353
+- EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
 - Text encoding needs review (still searchable; see the source page): 24
@@ -25,7 +25,7 @@ Sources: 1374. Passage ranges: 166404.
 - [Safety, qualifications and inspections](topics/reg-1f24a830-60a9-4314-9290-4bfaa728e3d2.md) (0 explicitly linked sources)
 - [Structured invoicing, tax and payment](topics/reg-019a5498-2f02-43db-8529-6529811af2ee.md) (3 explicitly linked sources)
 - [Contracts, insurance and handover](topics/reg-600e2dda-9c52-4d23-9743-554e20fddcca.md) (1 explicitly linked sources)
-- [Regional permits, environment and utilities](topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md) (5 explicitly linked sources)
+- [Regional permits, environment and utilities](topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md) (6 explicitly linked sources)
 - [Privacy and retention](topics/reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd.md) (3 explicitly linked sources)
 - [Customer signatures on completed work](topics/reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d.md) (0 explicitly linked sources)
 - [Low-emission zones](topics/reg-a369e077-a654-4e3f-b307-d2831aaaa87f.md) (5 explicitly linked sources)
@@ -35,7 +35,7 @@ Sources: 1374. Passage ranges: 166404.
 - [KBO registration of working partners and helpers (P0)](topics/reg-96ac678f-1845-4ae9-9916-89baa3ad985f.md) (0 explicitly linked sources)
 - [Construction Products Regulation (EU) 2024/3110 (P1)](topics/reg-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.md) (2 explicitly linked sources)
 - [Electrical installations: AREI / RGIE (P1)](topics/reg-36746b90-b0ee-4a77-aa2a-efbe3ec886d7.md) (2 explicitly linked sources)
-- [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (4 explicitly linked sources)
+- [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (5 explicitly linked sources)
 - [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (4 explicitly linked sources)
 - [Flanders: soil movement (grondverzet) (P1)](topics/reg-1cc2f949-a294-424f-92f2-1da01744e317.md) (2 explicitly linked sources)
 - [Flanders: soil investigation and remediation duties (P2)](topics/reg-13bb05c1-4dc9-4261-abea-04c747b06c05.md) (0 explicitly linked sources)
@@ -485,6 +485,7 @@ Sources: 1374. Passage ranges: 166404.
 | [Royal decree of 16 December 1971 setting the works and acts exempt from the cooperation of an architect, from the building permit or from the binding advice of the delegated official, Justel page (title and amendment list only; repealed for Brussels by the decree of 29 June 1992 and for Flanders by the decree of 23 May 2003)](sources/architect-exemption-royal-decree-1971-12-16.md) | VERIFIED | EXTRACTED | 7 |
 | [Act of 20 February 1939 on the protection of the title and profession of architect](sources/architect-profession-act-1939-02-20.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 20 July 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 3 chapter 7.1)](sources/arei-amendment-royal-decree-2026-07-20.md) | VERIFIED | EXTRACTED | 47 |
+| [Royal decree of 20 July 2026 amending Book 3 chapter 7.1 of the electrical installations rules (AREI), Dutch and French, as published in the Belgian Official Gazette of 10 August 2026 with the tables that Justel leaves out (excerpt: PDF pages 13 to 26 of a copy of the issue hosted by Unia)](sources/arei-amendment-royal-decree-2026-07-20-gazette.md) | SECONDARY_SOURCE | EXTRACTED | 64 |
 | [Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)](sources/arei-amendment-royal-decree-2026-08-13.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 19 December 2025 amending the Codex on well-being at work with regard to asbestos](sources/asbestos-codex-amendment-royal-decree-2025-12-19.md) | VERIFIED | EXTRACTED | 113 |
 | [Royal decree of 11 May 2007 implementing chapter VI of title IV of the Programme Act (I) of 27 December 2006 establishing the Asbestos Fund, Justel consolidated text](sources/asbestos-fund-royal-decree-2007-05-11.md) | VERIFIED | EXTRACTED | 59 |
@@ -504,9 +505,11 @@ Sources: 1374. Passage ranges: 166404.
 | [Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136](sources/be-2016206136-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
 | [Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332](sources/be-2017011332-gazette-article.md) | VERIFIED | EXTRACTED | 42 |
 | [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](sources/be-2023047706-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
+| [Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)](sources/be-2024009613-gazette-article.md) | VERIFIED | EXTRACTED | 195 |
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |
+| [Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, published by Brugel, Dutch](sources/brugel-electricity-technical-regulation-2026-nl.md) | VERIFIED | EXTRACTED | 892 |
 | [Ordinance of 2 May 2013, Brussels Code of Air, Climate and Energy Management (arts. 3.2.16 to 3.2.26, 3.4.1/1), consolidated](sources/brussels-air-climate-energy-code-2013.md) | VERIFIED | EXTRACTED | 410 |
 | [Brussels ordinance of 2 May 2013 laying down the air, climate and energy code (COBRACE), consolidated, French](sources/brussels-air-climate-energy-code-2013-fr.md) | VERIFIED | EXTRACTED | 405 |
 | [Brussels government decree of 1 December 2016 on waste management (Brudalex), consolidated](sources/brussels-brudalex-2016.md) | VERIFIED | EXTRACTED | 576 |
@@ -534,9 +537,12 @@ Sources: 1374. Passage ranges: 166404.
 | [Brussels government decree of 6 June 2024 regulating the use of plant protection products other than low-risk ones, adding conditions of use to the derogations of art. 9 of the ordinance of 20 June 2013 and amending the decree of 16 July 2015, Justel consolidated text](sources/brussels-plant-protection-low-risk-decree-2024-06-06.md) | VERIFIED | EXTRACTED | 22 |
 | [Brussels government decree of 29 August 2024 on the Brussels Code of the public road, consolidated](sources/brussels-public-road-code-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 62 |
 | [Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text](sources/brussels-public-road-works-ordinance-2018.md) | VERIFIED | EXTRACTED | 203 |
+| [Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text, new copy with readable characters](sources/brussels-public-road-works-ordinance-2018-recopy-2026-12.md) | VERIFIED | EXTRACTED | 203 |
 | [Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 2022 replacing annex I (eligible works) of the ministerial decree of 31 March 2022, page 124 onwards](sources/brussels-renovation-premiums-annex-1-2023.md) | VERIFIED | EXTRACTED | 757 |
 | [Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text](sources/brussels-renovation-premiums-decree-2022.md) | VERIFIED | EXTRACTED | 45 |
+| [Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text, new copy with readable characters](sources/brussels-renovation-premiums-decree-2022-recopy-2026-12.md) | VERIFIED | EXTRACTED | 45 |
 | [Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text](sources/brussels-renovation-premiums-ministerial-decree-2022.md) | VERIFIED | EXTRACTED | 19 |
+| [Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text (articles only; the annex with works and amounts is not in the Justel text), new copy with readable characters](sources/brussels-renovation-premiums-ministerial-decree-2022-recopy-2026-12.md) | VERIFIED | EXTRACTED | 19 |
 | [Brussels government decree of 4 April 2019 executing the ordinance of 3 May 2018 on works on the public road, French text](sources/brussels-road-works-implementing-decree-2019-04-04.md) | VERIFIED | EXTRACTED | 84 |
 | [Annexes 1 to 6 of the Brussels government decree of 4 April 2019 executing the road-works ordinance, Belgian Official Gazette of 29 April 2019, printed pages 41263 to 41290 (text-only OCR transcription of PDF pages 239 to 266 of the issue, not proofread; the original text layer is garbled)](sources/brussels-roadworks-decree-2019-annexes-ocr.md) | VERIFIED | EXTRACTED | 107 |
 | [Brussels government decree of 4 April 2019 executing the road-works ordinance, with its annexes 1 to 6, and the Brussels decree of 28 March 2019 on alternative-fuels infrastructure, as published in the Belgian Official Gazette of 29 April 2019 (excerpt: PDF pages 220 to 266, printed pages 41244 to 41290)](sources/brussels-roadworks-decree-2019-gazette-annexes.md) | VERIFIED | EXTRACTED | 207 |
@@ -594,6 +600,7 @@ Sources: 1374. Passage ranges: 166404.
 | [Royal decree no. 150 of 18 March 1935 coordinating the laws on the organisation and working of the Deposit and Consignment Office, Justel page (repealed from 1 January 2019 by the Act of 11 July 2018; title and amendment list only)](sources/deposit-consignment-office-royal-decree-150-1935-03-18.md) | SUPERSEDED | EXTRACTED | 8 |
 | [Royal decree of 4 May 2020 on the Deposit and Consignment Office, in particular consignments in foreign currencies, Justel consolidated text](sources/deposit-consignment-office-royal-decree-2020-05-04.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)](sources/dimona-royal-decree-2002.md) | VERIFIED | EXTRACTED | 58 |
+| [Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona), new copy with readable characters](sources/dimona-royal-decree-2002-recopy-2026-12.md) | VERIFIED | EXTRACTED | 58 |
 | [Act of 27 December 2006 containing various provisions (I), Justel consolidated](sources/diverse-provisions-act-2006-12-27-i.md) | VERIFIED | EXTRACTED | 564 |
 | [Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992](sources/e-invoicing-act-2024-02-06.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 9 March 2022 on the e-invoicing obligation of economic operators in public procurement, consolidated (3000 euro threshold)](sources/e-invoicing-public-procurement-royal-decree-2022.md) | VERIFIED | EXTRACTED | 21 |
@@ -610,6 +617,7 @@ Sources: 1374. Passage ranges: 166404.
 | [Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch consolidated text of 20 May 2024, with the amendments of Regulation (EU) 2024/1183 (European Digital Identity Framework)](sources/eidas-regulation-910-2014-consolidated-2024-05-20.md) | VERIFIED | EXTRACTED | 141 |
 | [Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)](sources/electrical-installations-amendment-royal-decree-2025.md) | VERIFIED | EXTRACTED | 108 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026](sources/electrical-installations-book-1-v07-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 643 |
+| [AREI/RGIE Book 3, installations for transmission and distribution of electrical energy, FOD Economie publication version 05 of 28 October 2024 (Dutch; text before the royal decree of 20 July 2026 changed chapter 7.1 from 1 October 2026)](sources/electrical-installations-book-3-2025-nl.md) | VERIFIED | EXTRACTED_WITH_GAPS | 585 |
 | [Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated](sources/electrical-installations-royal-decree-2019.md) | VERIFIED | EXTRACTED | 57 |
 | [Act of 13 June 2005 on electronic communications, Justel consolidated text](sources/electronic-communications-act-2005.md) | VERIFIED | EXTRACTED | 384 |
 | [Royal decree of 4 April 2003 regulating the sending of advertising by electronic mail (exceptions to prior consent), Justel consolidated text](sources/email-advertising-royal-decree-2003-04-04.md) | VERIFIED | EXTRACTED | 18 |
@@ -815,6 +823,7 @@ Sources: 1374. Passage ranges: 166404.
 | [Royal decree of 29 November 2026 amending the royal decree of 30 August 2026 on the scope of flexi-jobs](sources/flexi-job-scope-amendment-royal-decree-2026-11-29.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 30 August 2026 executing art. 2 of the Act of 16 November 2015 on the scope of flexi-jobs](sources/flexi-job-scope-royal-decree-2026-08-30.md) | VERIFIED | EXTRACTED | 16 |
 | [Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions)](sources/foreign-workers-act-1999.md) | VERIFIED | EXTRACTED | 73 |
+| [Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions), new copy with readable characters](sources/foreign-workers-act-1999-recopy-2026-12.md) | VERIFIED | EXTRACTED | 73 |
 | [Act of 24 December 1970 on safety measures for gas distribution installations, consolidated](sources/gas-safety-act-1970.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, consolidated to 16 July 2026: all articles shown repealed by a Flemish government decree of 29 May 2026 from 26 July 2026](sources/gas-safety-royal-decree-1971.md) | VERIFIED | EXTRACTED | 81 |
 | [Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, Justel archived version 001 (text before the Flemish repeal of 2026)](sources/gas-safety-royal-decree-1971-archived.md) | VERIFIED | EXTRACTED | 85 |
@@ -1252,6 +1261,7 @@ Sources: 1374. Passage ranges: 166404.
 | [Ministerial decree of 9 July 2024 repealing arts. 83 to 86bis of the ministerial decree of 26 November 1991 (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-ministerial-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 9 July 2024 amending arts. 71, 71ter, 137, 138bis and 154 of the royal decree of 25 November 1991 on unemployment (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-royal-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 17 |
 | [Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users](sources/temporary-work-act-1987.md) | VERIFIED | EXTRACTED | 92 |
+| [Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users, new copy with readable characters](sources/temporary-work-act-1987-recopy-2026-12.md) | VERIFIED | EXTRACTED | 92 |
 | [Act of 31 May 2017 on compulsory insurance of the ten-year civil liability of contractors, architects and other construction service providers, Justel consolidated text](sources/ten-year-liability-insurance-act-2017.md) | VERIFIED | EXTRACTED | 56 |
 | [Royal decree of 15 February 2016 executing art. 31bis, para. 2 of the Welfare Act of 4 August 1996 (EUR 500,000 attendance registration threshold, in force 1 March 2016), Justel consolidated text](sources/threshold-royal-decree-2016-02-15.md) | VERIFIED | EXTRACTED | 12 |
 | [Ministerial decree of 26 November 1991 laying down the implementing rules of the unemployment rules, including the control card, consolidated](sources/unemployment-ministerial-decree-1991.md) | VERIFIED | EXTRACTED | 184 |

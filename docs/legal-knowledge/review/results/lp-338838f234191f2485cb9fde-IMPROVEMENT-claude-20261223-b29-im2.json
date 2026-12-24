@@ -1,0 +1,630 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-338838f234191f2485cb9fde",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-im2"
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "startedAt": "2026-12-23T13:15:43Z",
+  "completedAt": "2026-12-23T13:18:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ],
+  "assigned": [
+    "lk-4f28e9a1-73d2-48b6-9fa1-fc7ab2e10004",
+    "lk-62fd14ae-a16b-46c8-8d3f-7c9e24b1000b",
+    "lk-6f3a12c9-0c9d-4ad2-91b5-ade8b4e10008",
+    "lk-ac91b2d7-a6c2-48f1-9bd3-d1e7a3b20008",
+    "lk-b55d03ac-e16a-4db8-9ac3-d0a3b7c10009",
+    "lk-b9e71d3a-e5a1-4bd7-9c32-a9c7d1b20003"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4f28e9a1-73d2-48b6-9fa1-fc7ab2e10004",
+      "inputSha256": "2c6217514f7a9863d1743d06429f9319986b3dff25330f36d7d25cb82f37d22d",
+      "outputSha256": "da0d71751e48667607767b728e400de5a7bd4d6f283eb0aeb50cfc6b25c50947",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The quotation is only the list item (q). It does not say that the category is eligible for a national derogation, who may grant it or from which articles. That comes from the opening words of Article 13(1), which are not quoted; the record itself tells the reader to verify them. The record therefore also omits that the derogation can concern only Articles 5 to 9 and may carry special conditions.",
+          "proposedCorrection": "Add the opening words of Article 13(1) (p-bc58449cd239f4a6ffd73dcd) as evidence, as lk-d1b3a5f8-73d2-48b6-9fa1-fc7ab2e10005 does, and state 'may grant derogations from Articles 5 to 9, which may be made subject to special conditions'. Remove the note to verify the introductory text.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The opening words of Article 13(1) were added as evidence; the action now says who may derogate, from which articles and that special conditions may be set. The note to verify the introductory text was removed.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The note 'verify actual Belgian adoption' can be answered from the archive. Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0), in the archived version with amendments up to the Royal Decree of 7 March 2025, lists the Belgian exemptions from Articles 5 to 9 and contains no letter for transport of construction machinery. On that text Belgium has not used this option.",
+          "proposedCorrection": "Cite and link Art. 40, state that the archived Belgian list does not contain this category, and keep later amendments as unknown.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Art. 40 of the Belgian royal decree was read in full (letters a to o) and has no category for transport of construction machinery. The record says so and keeps later amendments and other instruments as unknown.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read.",
+        "Amendments of the Belgian royal decree of 17 October 2016 after the archived version (last marker at Art. 40: royal decree of 7 March 2025): not archived, so not read.",
+        "AETR agreement: not read."
+      ]
+    },
+    {
+      "propositionId": "lk-62fd14ae-a16b-46c8-8d3f-7c9e24b1000b",
+      "inputSha256": "6423775af8adf5d4ce67ce1bb592a97fee124ac310b6bfb6a91a3023f9ea2107",
+      "outputSha256": "e25e7d348d7d2ff5479de8bb28a1ce0b27b0209724d8914e98b8d4ac1721bbb5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. This record states that isolation hardware must be provided for every energy source and presents the two listed exceptions as the only limits.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "General principles 2 and 3 of Annex I were added as conditions with quotations.",
+          "resolutionEvidence": ["e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/relationships",
+          "explanation": "The safe release of residual or stored energy after isolation, in the same point 1.6.3, is recorded separately as lk-9b07c3da-a16b-46c8-8d3f-7c9e24b1000c. Nothing here points to it.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add a link to that record if the graph rules allow it.",
+          "resolutionNote": "The relationship types of the schema have no neutral link, and the two rules do not depend on each other. The residual-energy record is named in a limitation instead.",
+          "resolutionEvidence": ["p-83e0879684a386f15cd6a26a"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The actor is now the manufacturer or authorised representative, quoted from Art. 5(1)(a).",
+          "resolutionEvidence": ["e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Timing entries now give the repeal date of 20 January 2027 (Art. 51(2)), the application date (Art. 54) and the rule for products placed on the market earlier (Art. 52(1)), with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-a06daab11490f2b92f419673"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b60c2787da4c26788d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83e0879684a386f15cd6a26a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e1800d9f796e8464e77d84d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb9fcd940e7ce337e75082a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived, so not read."]
+    },
+    {
+      "propositionId": "lk-6f3a12c9-0c9d-4ad2-91b5-ade8b4e10008",
+      "inputSha256": "90d9292c09ae27f9a4e7653cef531322c602223fdf313beefb54bcd72af3ac94",
+      "outputSha256": "27ac9a408369c6e6c2344060594f9235f4ced4945c59a6f6c97bafad0dcab5ce",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two rules with different actors and consequences: the prohibition on taking the rest in a vehicle, and the employer's duty to pay the accommodation costs. The joint actor 'Driver and employer' does not show who owes what.",
+          "proposedCorrection": "Split: (1) normal weekly rests and compensatory weekly rests above 45 hours may not be taken in a vehicle; (2) the employer covers the costs of accommodation outside the vehicle.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-f8fa5f50-06fd-4264-be16-3d327eb0d832 (prohibition, driver) and lk-4429838a-75a4-4c68-8a97-9d4068d87404 (costs, employer).",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The sentence between the two quotations is missing: these rests are taken in suitable, gender-friendly accommodation with adequate sleeping and sanitary facilities.",
+          "proposedCorrection": "Quote it in the first successor.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The sentence on suitable accommodation is quoted in lk-f8fa5f50-06fd-4264-be16-3d327eb0d832.",
+          "resolutionEvidence": ["p-e617ee7b741313f1d1130d7b"]
+        },
+        {
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 9(1) allows a normal weekly rest on a ferry or train under conditions (planned journey of at least 8 hours and access to a sleeper cabin). It is not mentioned.",
+          "proposedCorrection": "Reference Article 9(1) in the first successor.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 9(1) is quoted as an exception in lk-f8fa5f50-06fd-4264-be16-3d327eb0d832. Whether it also covers a compensatory rest of more than 45 hours is kept as unknown, because the text names only the normal weekly rest.",
+          "resolutionEvidence": ["p-8d96c1641e3841350bc57929"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e617ee7b741313f1d1130d7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-031606a623d029d7b553eb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read.",
+        "Amendments of the Belgian royal decree of 17 October 2016 after the archived version (last marker at Art. 40: royal decree of 7 March 2025): not archived, so not read.",
+        "AETR agreement: not read."
+      ],
+      "successorIds": [
+        "lk-f8fa5f50-06fd-4264-be16-3d327eb0d832",
+        "lk-4429838a-75a4-4c68-8a97-9d4068d87404"
+      ]
+    },
+    {
+      "propositionId": "lk-ac91b2d7-a6c2-48f1-9bd3-d1e7a3b20008",
+      "inputSha256": "87d13dd0256e1fabf9db748505ef3bec96e655241f7b65c27e5862150b4eecc5",
+      "outputSha256": "7c55782f4cd6c04351af4a8380f6c2eb2a6255207e8f42ac0c513804a13d4b26",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines two requirements of point 1.1.7 with different triggers: avoiding risk from exhaust gases or lack of oxygen at the operator station, and protecting the operator where the machinery is used in, or creates, a hazardous environment. The title covers only the first.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record for each paragraph and link them as successors.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-9579b526-8b0e-4c6e-99c1-c55e8ef7515f (first paragraph) and lk-065e7f8f-dfd3-4304-a957-7aeb65b5f458 (second paragraph).",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The second requirement applies if the machinery is intended for use in a hazardous environment that presents risks to the operator's health or safety, or if the machinery itself creates a hazardous environment. 'In dangerous operating environments' does not state the second trigger, and the conditions are empty. The duty to ensure good working conditions is also missing.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State both triggers as alternatives and add that the operator must have good working conditions and be protected against all foreseeable hazards.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "lk-065e7f8f-dfd3-4304-a957-7aeb65b5f458 states both triggers as alternatives, and the duty to ensure good working conditions and protection against all foreseeable hazards.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The third paragraph, on a suitable cabin where appropriate, rapid exit and an emergency exit, is one way of meeting both requirements. The record does not mention it.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Mention it in a limitation or add a separate record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The cabin and exit paragraph is described in a limitation of both successors; it is not extracted as a separate record.",
+          "resolutionEvidence": ["p-5da66a28f104979cea5df6aa"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. ",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "General principles 2 and 3 of Annex I were added as conditions of both successors with quotations.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Both successors: timing entries now give the repeal date of 20 January 2027 (Art. 51(2)), the application date (Art. 54) and the rule for products placed on the market earlier (Art. 52(1)), with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-a06daab11490f2b92f419673"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5da66a28f104979cea5df6aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaf5961641093c7dc6fe1966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b34c4e51d6670b2128d3835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, so not read."
+      ],
+      "successorIds": [
+        "lk-9579b526-8b0e-4c6e-99c1-c55e8ef7515f",
+        "lk-065e7f8f-dfd3-4304-a957-7aeb65b5f458"
+      ]
+    },
+    {
+      "propositionId": "lk-b55d03ac-e16a-4db8-9ac3-d0a3b7c10009",
+      "inputSha256": "5054a4c038b25a1246e7c06c78aaafe0be2a30acedeac2d805e8035cc24681f1",
+      "outputSha256": "8579e7d9c3e0e4ea302cf50ad6c72a9000ad39b1ffa26179e923db98a4560f07",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Point 1.3.7 covers the risk of contact that could lead to accidents ('aanraking waardoor zich ongelukken zouden kunnen voordoen'). The action says 'accidental contact risks', which attaches 'accident' to the contact instead of to its result. That narrows the duty to unintentional contact and leaves out deliberate contact, for example during intervention, that causes an accident.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Write 'Design and build moving parts to prevent risks of contact that could lead to accidents or, where risks persist, fit them with guards or protective devices'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "The action now covers contact that could lead to accidents, as the Dutch text says, and no longer only accidental contact.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. The effect is limited here, because the requirement is itself framed around the contact risk.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "General principles 2 and 3 of Annex I were added as conditions with quotations.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The actor is now the manufacturer or authorised representative, quoted from Art. 5(1)(a).",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Timing entries now give the repeal date of 20 January 2027 (Art. 51(2)), the application date (Art. 54) and the rule for products placed on the market earlier (Art. 52(1)), with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-a06daab11490f2b92f419673"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16a28afd3f696c8d86e21d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20520b6d24ae42a35cadf1e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0a365b109f5faf60889055",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived, so not read."]
+    },
+    {
+      "propositionId": "lk-b9e71d3a-e5a1-4bd7-9c32-a9c7d1b20003",
+      "inputSha256": "2b6aa829b6a8a40286ed6ea1cf10b3b5c594e3c4b88320b4ad46f0e837fdf316",
+      "outputSha256": "0aa30866948d7455fd9c7396e107b6405f7a5c04228d7d5ee27795777a014e48",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The definition in Article 2(d) requires a component or equipment 'voor het hijsen of heffen van een last' (for lifting a load). The action leaves this element out and refers instead to 'where the definition applies', which is circular. As written, other separately marketed items placed on a load would also fit.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add 'for lifting a load' and remove 'where the definition applies'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "\"For lifting a load\" was added and \"where the definition applies\" removed.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Article 2(d) is a definition without an addressee. 'Manufacturer or supplier evaluating scope' and the instruction to 'classify' are editorial additions that are not marked as such.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the definition directly and use 'Not applicable (definition)' as the actor.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The definition is stated directly and the actor is \"Not applicable (definition)\".",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Timing entries now give the repeal date of 20 January 2027 (Art. 51(2)), the application date (Art. 54) and the rule for products placed on the market earlier (Art. 52(1)), with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-a06daab11490f2b92f419673"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived, so not read."]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-74be2ccc-8857-411e-b605-a2e2c4fc1ef0",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-74be2ccc-8857-411e-b605-a2e2c4fc1ef0",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-030bfae4-fe22-4dd3-ab17-d6b5f5e43bf6",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
