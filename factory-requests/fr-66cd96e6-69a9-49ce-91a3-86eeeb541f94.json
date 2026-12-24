@@ -1,0 +1,885 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-66cd96e6-69a9-49ce-91a3-86eeeb541f94",
+  "sessionId": "claude-20261224-jan1-rev-3",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1703,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-fb184d4c8edf44f660e45d97",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-jan1-rev-3"
+      },
+      "baseCommit": "5c6d7bce0d3a06f4c5e78dd56f4c8ebcbe383e82",
+      "startedAt": "2026-12-24T08:40:09Z",
+      "completedAt": "2026-12-24T08:48:51Z",
+      "assigned": [
+        "lk-213240ab-87f0-4c8f-a550-2f9ca3fb3656",
+        "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+        "lk-60123c88-e56c-4745-8e03-ab89724d202e",
+        "lk-67681ac8-7140-410f-83d1-85c52ec9e465",
+        "lk-6cbe5857-93d6-42ca-bf0d-65b8c3243587",
+        "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e",
+        "lk-b654bd6b-3a55-4f3d-b5df-b4513742f7fd",
+        "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+        "lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d",
+        "lk-d41b43b0-9710-4f3d-a32a-8883ba5c3db4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-213240ab-87f0-4c8f-a550-2f9ca3fb3656",
+          "inputSha256": "34493634ff9caad3db9edd4914b652a8e1329876363c0418a21979b8e466063f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e7e4da46093cc1883d3b01d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cea414bdd86ab9f6363d5af7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-73c9c4ea8fe3bf3ca440fe5d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2e303788f2ecbb89c7511e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df7bd9f546d80b2727483208",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e65f209c2a3d0345de9a3cd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "All of § 2 is covered. The live Flemish Codex shows no later version of art. 3/1.2.1.",
+          "attestation": {
+            "propositionSha256": "34493634ff9caad3db9edd4914b652a8e1329876363c0418a21979b8e466063f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies where the construction company operates a heat or cold network or a central source, or manages a building with such meters; the article names no person.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+          "inputSha256": "52499f11e1ed7e4fbc31344f846c96641315c9b00878734cc7735285cfaac1ca",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Art. 12 of the decree of 10 July 2020, which inserted art. 6.2.3/1, limits the first application: (1) representative project categories of art. 6.2/1.4 only for projects with a start date from 1 January 2021; (2) project categories of art. 6.2/1.7 only for projects for which no provisional or definitive project-specific banding factor had been set before 1 September 2020. Codex links that article to art. 6.2.3/1. The record presents the six-hour rule as applying to every qualitative CHP installation of 500 kW or more in Flanders, so it would wrongly show certificates as excluded for older projects until 31 December 2026.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Archive art. 12 of the decree of 10 July 2020 and add its two project groups as a condition, in the title or scope as well.",
+              "evidenceIds": [
+                "e1",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Decree of the Flemish Government of 10 July 2020 amending the Energiebesluit (support for renewable energy and CHP), art. 12, Belgian Official Gazette 21 August 2020 p. 63404: not archived; read on the Flemish Codex website during this review."
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The record says that the act amending art. 6.2.3/1 is not archived and that a transitional rule is UNKNOWN. The act is published: decree of the Flemish Government of 11 September 2026 (Belgian Official Gazette 7 October 2026). Art. 3 applies the amended article from 1 January 2027 to all new and ongoing projects, whatever their start date; art. 4 sets entry into force on 1 January 2027. ",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name the decree of 11 September 2026 and its arts. 3 and 4 instead of UNKNOWN.",
+              "evidenceIds": [
+                "e5"
+              ],
+              "rootCause": "STALE_NOTE",
+              "missingSource": "Decree of the Flemish Government of 11 September 2026 amending the Energiebesluit (certificates during negative electricity prices), arts. 2 to 4, Belgian Official Gazette 7 October 2026 p. 53268: not archived; read on the Flemish Codex website during this review."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-891ed3edc4e3fb3cafc42768",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-979efdf8ebc0919ef15bd0f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cddfc91c6c86e121c0db5633",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90dfdb131f812d849c0c7bc2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb6c9cafc75113798a9697da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1a4b09e2bd864e8c79ed5b02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f7dd74f33841868d845bcffb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Decree of the Flemish Government of 10 July 2020 amending the Energiebesluit (support for renewable energy and CHP), art. 12, Belgian Official Gazette 21 August 2020 p. 63404: not archived; read on the Flemish Codex website during this review.",
+            "Decree of the Flemish Government of 11 September 2026 amending the Energiebesluit (certificates during negative electricity prices), arts. 2 to 4, Belgian Official Gazette 7 October 2026 p. 53268: not archived; read on the Flemish Codex website during this review."
+          ],
+          "notes": "The quoted article text is stated correctly; the scope rule in the inserting decree is missing.",
+          "attestation": {
+            "propositionSha256": "52499f11e1ed7e4fbc31344f846c96641315c9b00878734cc7735285cfaac1ca",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies only where the construction company holds certificates for its own qualitative CHP installation within the scope of the rule.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-60123c88-e56c-4745-8e03-ab89724d202e",
+          "inputSha256": "995569208a7d312a2327c3d86fe272ed948357532261140773568dedb4f367e4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-73c9c4ea8fe3bf3ca440fe5d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cea414bdd86ab9f6363d5af7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7e4da46093cc1883d3b01d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df7bd9f546d80b2727483208",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e65f209c2a3d0345de9a3cd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3d2eca10b64c0d821bc1560",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Matches § 1/1; the difference between meters and heat cost allocators on the installation date is kept. The live Flemish Codex shows no later version.",
+          "attestation": {
+            "propositionSha256": "995569208a7d312a2327c3d86fe272ed948357532261140773568dedb4f367e4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies where the construction company operates a heat or cold network or a central source, or manages a building with such meters; the article names no person.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-67681ac8-7140-410f-83d1-85c52ec9e465",
+          "inputSha256": "8c976e56872684356bef9dfc2a3bb78295d93ccb0c573b30185b691253ef7f6e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The record says that the act amending art. 6.2.3/1 is not archived and that a transitional rule is UNKNOWN. The act is published: decree of the Flemish Government of 11 September 2026 (Belgian Official Gazette 7 October 2026). Art. 3 applies the amended article from 1 January 2027 to all new and ongoing projects, whatever their start date; art. 4 sets entry into force on 1 January 2027. The rule in the record is stated without a start-date limit, so it does not mislead, but it does not say that older projects outside the previous scope come under the rule from that date.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Archive the decree of 11 September 2026, replace the UNKNOWN statement by arts. 3 and 4, and state that the rule applies from 1 January 2027 to all new and ongoing projects whatever their start date.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "STALE_NOTE",
+              "missingSource": "Decree of the Flemish Government of 11 September 2026 amending the Energiebesluit (certificates during negative electricity prices), arts. 2 to 4, Belgian Official Gazette 7 October 2026 p. 53268: not archived; read on the Flemish Codex website during this review."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cddfc91c6c86e121c0db5633",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-979efdf8ebc0919ef15bd0f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45ebfb52dac74f3e4ba5991a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fb6c9cafc75113798a9697da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-891ed3edc4e3fb3cafc42768",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90dfdb131f812d849c0c7bc2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1a4b09e2bd864e8c79ed5b02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b0eb01d70159bafe32ace7fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5873610b28245c0d5d6e16fc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f7dd74f33841868d845bcffb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Decree of the Flemish Government of 11 September 2026 amending the Energiebesluit (certificates during negative electricity prices), arts. 2 to 4, Belgian Official Gazette 7 October 2026 p. 53268: not archived; read on the Flemish Codex website during this review."
+          ],
+          "notes": "Trigger, factor, estimate, power limits and commissioning date match the version from 1 January 2027.",
+          "attestation": {
+            "propositionSha256": "8c976e56872684356bef9dfc2a3bb78295d93ccb0c573b30185b691253ef7f6e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies only where the construction company holds certificates for its own qualitative CHP installation of the stated power.",
+            "blind": true
+          }
+        },
+        {
+          "dependencyDigests": {
+            "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e": "16d7a8fd9c86c62d6a62b55faa6485fd8661972955740e7002e89bce0f955e04"
+          },
+          "propositionId": "lk-6cbe5857-93d6-42ca-bf0d-65b8c3243587",
+          "inputSha256": "fa2c553ea4b5dd059a17bf4c9943853b6456fd21d529cbf072ce99d4d1364333",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Art. 66 does not say expressly which application must precede 1 January 2027, as the limitation states. The official Flemish premium page (guidance, not law) does: step 1, the application before the investment, must be made by 31 December 2026, and existing files continue under the current rules. Paragraph 2 also calls the filing that activates the premium 'de aanvraag'. The stated uncertainty could make an investor with a 2026 activation think the payout request must also be filed in 2026.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep that the decree does not say it expressly, and add that the official premium page treats the activation application filed by 31 December 2026 as decisive.",
+              "evidenceIds": [
+                "e9"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Official premium page on vlaanderen.be, 'Premie voor investeringen na de uitvoering van een energieaudit in niet-residentiële gebouwen'"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1a0a3b769c70f93de90eae32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-edad1bc0abe1444ce5601f50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-51a7f25739acf1e86d9de853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7369de9097f82bead196f68d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-00af2ccf78e3347a516ed916",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c2021450c2127cb06af7d50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-829ee632c088e7f88e8190f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fa7ad6633199bd06ae42b8c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c9f8e5d88afe5e2a75aab97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79d80464e114215e0b3a2445",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0360603777c6b42f29da643f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4008760a7613849a8f92e98",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4c1b17f3920475d6ff06b0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-737d3511083b71c08399e922",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VEKA rules on calculating the internal rate of return (art. 6.4.1/5/2, § 2): not archived."
+          ],
+          "notes": "Formula, ceilings, extra-cost rule and correction rule match § 2 and § 5. Repeal and date match arts. 17, 2° and 69; art. 66 keeps the old text for earlier applications.",
+          "attestation": {
+            "propositionSha256": "fa2c553ea4b5dd059a17bf4c9943853b6456fd21d529cbf072ce99d4d1364333",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies where the construction company itself invests in its own non-residential building in the Flemish Region.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e",
+          "inputSha256": "16d7a8fd9c86c62d6a62b55faa6485fd8661972955740e7002e89bce0f955e04",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Art. 66 does not say expressly which application must precede 1 January 2027, as the limitation states. The official Flemish premium page (guidance, not law) does: step 1, the application before the investment, must be made by 31 December 2026, and existing files continue under the current rules. Paragraph 2 also calls the filing that activates the premium 'de aanvraag'. The stated uncertainty could make an investor with a 2026 activation think the payout request must also be filed in 2026.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep that the decree does not say it expressly, and add that the official premium page treats the activation application filed by 31 December 2026 as decisive.",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Official premium page on vlaanderen.be, 'Premie voor investeringen na de uitvoering van een energieaudit in niet-residentiële gebouwen'"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1a0a3b769c70f93de90eae32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-edad1bc0abe1444ce5601f50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fa7ad6633199bd06ae42b8c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13a618f326bae84e2b8c23e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-51a7f25739acf1e86d9de853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7369de9097f82bead196f68d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-00af2ccf78e3347a516ed916",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c2021450c2127cb06af7d50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-829ee632c088e7f88e8190f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c9f8e5d88afe5e2a75aab97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79d80464e114215e0b3a2445",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0360603777c6b42f29da643f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4008760a7613849a8f92e98",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4c1b17f3920475d6ff06b0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-737d3511083b71c08399e922",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-823a18fb0d679ca8dc5f31d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-00fe90f3698c193dcca0fcde",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Activation, VEKA approval, payout, exclusions and repeal match the article and the amending decree. The definition of building in art. 1.1.1 is the same in the version from 1 January 2027.",
+          "attestation": {
+            "propositionSha256": "16d7a8fd9c86c62d6a62b55faa6485fd8661972955740e7002e89bce0f955e04",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies where the construction company itself invests in its own non-residential building in the Flemish Region.",
+            "blind": true
+          }
+        },
+        {
+          "dependencyDigests": {
+            "lk-aceedf00-b9d9-441a-a25b-38aadc8b127e": "16d7a8fd9c86c62d6a62b55faa6485fd8661972955740e7002e89bce0f955e04"
+          },
+          "propositionId": "lk-b654bd6b-3a55-4f3d-b5df-b4513742f7fd",
+          "inputSha256": "0546d52e3e7f0d3d8abcce828b8f91d3ee5f281a98deb739361daf871b78f1d9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Art. 66 does not say expressly which application must precede 1 January 2027, as the limitation states. The official Flemish premium page (guidance, not law) does: step 1, the application before the investment, must be made by 31 December 2026, and existing files continue under the current rules. Paragraph 2 also calls the filing that activates the premium 'de aanvraag'. The stated uncertainty could make an investor with a 2026 activation think the payout request must also be filed in 2026.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep that the decree does not say it expressly, and add that the official premium page treats the activation application filed by 31 December 2026 as decisive.",
+              "evidenceIds": [
+                "e6"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Official premium page on vlaanderen.be, 'Premie voor investeringen na de uitvoering van een energieaudit in niet-residentiële gebouwen'"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1a0a3b769c70f93de90eae32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-51a7f25739acf1e86d9de853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7369de9097f82bead196f68d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-00af2ccf78e3347a516ed916",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c2021450c2127cb06af7d50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c9f8e5d88afe5e2a75aab97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79d80464e114215e0b3a2445",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0360603777c6b42f29da643f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4008760a7613849a8f92e98",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4c1b17f3920475d6ff06b0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-737d3511083b71c08399e922",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "The two years, starting point and consequence match § 2. Repeal and transitional rule match arts. 17, 66 and 69.",
+          "attestation": {
+            "propositionSha256": "0546d52e3e7f0d3d8abcce828b8f91d3ee5f281a98deb739361daf871b78f1d9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies where the construction company itself invests in its own non-residential building in the Flemish Region.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+          "inputSha256": "787e3f3cfaeb7e8acf64a75eb26947cb3ef7539d0ce58791b6127977819684ca",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/1",
+              "explanation": "Art. 12 of the decree of 10 July 2020, which inserted art. 6.2.3/1, limits the first application: (1) representative project categories of art. 6.2/1.4 only for projects with a start date from 1 January 2021; (2) project categories of art. 6.2/1.7 only for projects for which no provisional or definitive project-specific banding factor had been set before 1 September 2020. Codex links that article to art. 6.2.3/1. The reporting duty depends on the situation of the first paragraph of the same article, so until 31 December 2026 it did not cover older projects. The record gives it for every scheme installation of 500 kW or more. From 1 January 2027 art. 3 of the decree of 11 September 2026 extends the article to all new and ongoing projects, so the record also misses this change.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Limit the wording until 31 December 2026 to the two project groups of art. 12 of the decree of 10 July 2020, and state that from 1 January 2027 the duty covers all new and ongoing projects whatever their start date.",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e5"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Decree of the Flemish Government of 10 July 2020 amending the Energiebesluit (support for renewable energy and CHP), art. 12, Belgian Official Gazette 21 August 2020 p. 63404: not archived; read on the Flemish Codex website during this review. Decree of the Flemish Government of 11 September 2026 amending the Energiebesluit (certificates during negative electricity prices), arts. 2 to 4, Belgian Official Gazette 7 October 2026 p. 53268: not archived; read on the Flemish Codex website during this review."
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The record says that the act amending art. 6.2.3/1 is not archived and that a transitional rule is UNKNOWN. The act is published: decree of the Flemish Government of 11 September 2026 (Belgian Official Gazette 7 October 2026). Art. 3 applies the amended article from 1 January 2027 to all new and ongoing projects, whatever their start date; art. 4 sets entry into force on 1 January 2027. ",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name the decree of 11 September 2026 and its arts. 3 and 4 instead of UNKNOWN.",
+              "evidenceIds": [
+                "e5"
+              ],
+              "rootCause": "STALE_NOTE",
+              "missingSource": "Decree of the Flemish Government of 11 September 2026 amending the Energiebesluit (certificates during negative electricity prices), arts. 2 to 4, Belgian Official Gazette 7 October 2026 p. 53268: not archived; read on the Flemish Codex website during this review."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-891ed3edc4e3fb3cafc42768",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-979efdf8ebc0919ef15bd0f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cddfc91c6c86e121c0db5633",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90dfdb131f812d849c0c7bc2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb6c9cafc75113798a9697da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1a4b09e2bd864e8c79ed5b02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f7dd74f33841868d845bcffb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Decree of the Flemish Government of 10 July 2020 amending the Energiebesluit (support for renewable energy and CHP), art. 12, Belgian Official Gazette 21 August 2020 p. 63404: not archived; read on the Flemish Codex website during this review.",
+            "Decree of the Flemish Government of 11 September 2026 amending the Energiebesluit (certificates during negative electricity prices), arts. 2 to 4, Belgian Official Gazette 7 October 2026 p. 53268: not archived; read on the Flemish Codex website during this review."
+          ],
+          "notes": "Duty, deadline and power limits match both article versions; the project scope is missing. While checking the link target lk-891ed3ed I saw its split reason, which mentions earlier reviews of that parent record; I saw no conclusion on this record.",
+          "attestation": {
+            "propositionSha256": "787e3f3cfaeb7e8acf64a75eb26947cb3ef7539d0ce58791b6127977819684ca",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The duty falls on the grid operator, not on a construction company; a company is only affected as holder of certificates.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d",
+          "inputSha256": "91158e5c53159adaca49ab6f90a6df302c982bcc0b56fbbe7d3270da893d07fc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2a1acc49ff737f3dd350cc60",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-340f1787b5a6bce02506ad24",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7369de9097f82bead196f68d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4008760a7613849a8f92e98",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4c1b17f3920475d6ff06b0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-737d3511083b71c08399e922",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e330c2f301946885529868c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-548792c22869b91fb5037903",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e750025e269678049f07e8e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cefacaada930cd3bad7bd654",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Both versions of art. 6.4.1/6 compared; the full text differs only in § 5, first paragraph, and art. 18 makes that change. The record states the end of the wording, the continuing rule and art. 66 correctly.",
+          "attestation": {
+            "propositionSha256": "91158e5c53159adaca49ab6f90a6df302c982bcc0b56fbbe7d3270da893d07fc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies where the construction company itself applies as investor for one of the named premiums, for example for its own non-residential building.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d41b43b0-9710-4f3d-a32a-8883ba5c3db4",
+          "inputSha256": "ab46f9ee97cd0a019d1ad0b737a677c2aaa0cbcffc0b06398a068be5a1fb6bb0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-73c9c4ea8fe3bf3ca440fe5d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c38c5911ef6dcdbdf8e03cdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e771738d0b44dd7e21f5c1ff",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cea414bdd86ab9f6363d5af7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7e4da46093cc1883d3b01d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df7bd9f546d80b2727483208",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e65f209c2a3d0345de9a3cd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3d2eca10b64c0d821bc1560",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-44561a79c68d5f6202c06770",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f1724703f12bc6336c0f6e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f88fd5d654ada81ddcce2a7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Government decision pages 6A54B6A11250536B6925D933 (July 2026) and 6AE072256051B030B91F0449 (October 2026): access refused, content unknown."
+          ],
+          "notes": "Deadline of 1 January 2027 matches § 1/1, and art. 3/1.1.1 § 1 expressly preserves this replacement duty. The reading of art. 3/1.2.2 is marked as a reading. The live Flemish Codex shows no later version or postponement. Two government decision pages of July and October 2026 found by a web search on this subject could not be opened.",
+          "attestation": {
+            "propositionSha256": "ab46f9ee97cd0a019d1ad0b737a677c2aaa0cbcffc0b06398a068be5a1fb6bb0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies where the construction company operates a heat or cold network or a central source, or manages a building with such meters; the article names no person.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 5c6d7bce0d3a06f4c5e78dd56f4c8ebcbe383e82",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 5c6d7bce0d3a06f4c5e78dd56f4c8ebcbe383e82",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 6.1
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+          "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ]
+    }
+  },
+  "baseCommit": "572786ab558c1ab76d2559477d1e27bc0c378aec",
+  "createdAt": "2026-12-24T08:48:52Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
