@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1dfab1b2-2825-4be3-87a1-200acc7966b2",
   "kind": "exception",
   "title": "RSVZ withholding does not apply where the co-contractor is already designated for both RSZ/fund social debts and tax debts",
@@ -74,6 +74,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Une entreprise ne sera pas désignée comme débitrice de dettes sociales dans le statut social des travailleurs indépendants si elle est déjà désignée comme débitrice de dettes sociales auprès de l'ONSS et de dettes fiscales auprès du SPF Finances."
+    },
+    {
+      "id": "e5",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-f853cdefd53d9341df4379cc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'obligation de retenue dans le statut social des travailleurs indépendants sera d'application à partir du 30 octobre 2026."
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de bedragen bedoeld in het vorige lid, voor zover er in hoofde van de schuldenaar reeds een schuld bestaat"
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2023-12-22/06, art. 65, 098; Inwerkingtreding : 01-07-2024>"
     }
   ],
   "secondOpinions": [
@@ -84,14 +114,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "72cccbd66400d8e4ab74903063ed6f93fa59d671e24dc979a82d670d5d877552",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the institute guidance and art. 15/1 of Royal Decree 38 of 1967; the guidance matches the statute and applies to a company paying contractors for construction work."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-10-30",
+      "evidenceIds": ["e5", "e6", "e7"],
+      "note": "Practical start: RSVZ/INASTI states on the cited page that the withholding applies from 30 October 2026, and this coordination rule has effect only from then. This is guidance; no archived legal instrument sets that date. The legal basis is older: art. 15/1 of royal decree no. 38, with the exclusion in § 1, 5°, is in force from 1 July 2024 according to Justel."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

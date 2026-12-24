@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2da07e43-376d-4864-9952-ed9a291ede43",
   "kind": "financial",
   "title": "PC 124 posting sheet (FR): bicycle allowance of EUR 0.32 per km replaces travel refund and mobility allowance",
@@ -65,6 +65,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(Art5§4 et art6 sont modifiés par la CCT 181686)\n(Art6 est modifié par la CCT 198496)"
+    },
+    {
+      "id": "e7",
+      "sourceId": "pc124-cao-2026-02-05-travel",
+      "sourceSha256": "b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a",
+      "passageId": "p-d8aa833bce7307c9268be136",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ln afwijking op het vorige lid, treedt artikel4 van Par dérogation à l'alinéa précédent, l'article 4 de\ndeze collectieve arbeidsovereenkomst in la présente convention collective de travail entre\nwerking op 1 oktober 2026. en vigueur le t \" octobre 2026."
+    },
+    {
+      "id": "e8",
+      "sourceId": "pc124-cao-2026-02-05-travel",
+      "sourceSha256": "b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a",
+      "passageId": "p-06bbf511c15d67ac256e6d15",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "komst. De fietsvergoeding bedraagt 0,32 euro"
     }
   ],
   "actor": {
@@ -102,16 +122,7 @@
     "No executable rule; empty collections do not imply absence of further conditions or exceptions.",
     "Second-reader check 2026-12-08: no claim changed; effective dates added from the archive. Under the archived agreement 181686 (source pc124-cao-2023-06-26-travel, art. 4, in force 1 September 2023) the bicycle allowance equalled the per-km amount of National Labour Council agreement no. 164, without a fixed figure. The fixed EUR 0.32 with the higher-of rule comes from the archived agreement 198496 (source pc124-cao-2026-02-05-travel, art. 4), whose art. 6 puts that change in force on 1 October 2026 (the rest of 198496 on 1 January 2026); the sheet says its binding force is only requested. The English version (EN p-a6f4b942733390d437ec934c) says the same as the French."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "8879b9dda9e2d9bae958735484fdaa69ca6f9fb6089ab3fd35f44d41bf160044",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the claims match the quoted passages of the FPS Employment posting sheet for PC 124, which is official guidance and not law."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -119,5 +130,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-pc-124-posting-sheet-propositions-citing-only-the-en-or-only-the-fr-version"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-10-01",
+      "evidenceIds": ["e7", "e8"],
+      "note": "Start of the fixed EUR 0.32 per km with the higher-of rule: art. 6 of the agreement of 5 February 2026 (198496) puts its art. 4, which replaces art. 6 of the travel agreement, in force on 1 October 2026. Before that date the allowance was the amount of National Labour Council agreement no. 164. The posting sheet says that binding force has been requested; no royal decree that makes this agreement generally binding is cited here, so its effect on employers outside the signatory organisations is uncertain."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }
