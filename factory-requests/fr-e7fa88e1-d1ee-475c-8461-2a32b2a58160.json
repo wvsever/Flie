@@ -1,0 +1,1852 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e7fa88e1-d1ee-475c-8461-2a32b2a58160",
+  "sessionId": "claude-20261224-lr7-dates-82",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1795,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-4d6e9139edd02cd5607b5617",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-82"
+      },
+      "baseCommit": "f5af9ba66ef7230dfdb56b6ba01922c63c2b36ed",
+      "startedAt": "2026-12-24T10:01:42Z",
+      "completedAt": "2026-12-24T10:08:13Z",
+      "assigned": [
+        "lk-7f5f1785-9353-429a-91e7-9a598bafd168",
+        "lk-835d1f07-f193-4602-9eb1-69c9fd09d9e4",
+        "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+        "lk-91adaa61-07cf-4029-bf50-627f393d7fb1",
+        "lk-980b24a1-2a8e-4202-8cee-cfe65f348610",
+        "lk-9833ef01-98de-4980-8e0b-4f8c06c54480",
+        "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+        "lk-a9fad893-c801-4aa7-bff6-4594d3333a84",
+        "lk-ab74e578-43fc-44f6-b51e-9255bb0d2cf7",
+        "lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53",
+        "lk-b426181c-df27-4fe4-ab00-f89406c6d538",
+        "lk-b7fcb44c-2bfe-42f8-92e6-85f94377c19b",
+        "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+        "lk-c0b84be1-b3ef-4655-a6e8-f338ff45fb2d",
+        "lk-c31dec2d-91cf-478a-9747-2b3d679f0e55",
+        "lk-c81f3777-2fd5-4ad2-abf4-b8a314c5380a",
+        "lk-d75ddb9f-48d7-4808-92a4-06e9ed8e8d6c",
+        "lk-e4935b41-bd25-46f4-a681-9963ef3d87ff",
+        "lk-e5d7ab60-9b7e-49ff-a478-fbd70dfc1e93",
+        "lk-ef4f5403-e1af-454e-9e3e-3148464036c2",
+        "lk-f9b11850-9934-406e-999a-b3d6aba92c56"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-7f5f1785-9353-429a-91e7-9a598bafd168",
+          "inputSha256": "8c27db5f763315b7cb85fd316273e55624c391bafc222e0eff402e979051e379",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "explanation": "The timing entry says without qualification that the duty applied from 1 January 2009 to 31 December 2010 to a PC 124 employer. The Gazette publication is of 16 October 2012, so under art. 32 of the Act of 5 December 1968 the decree could not reach back before 16 October 2011, and under art. 33 it ended with the fixed term on 31 December 2010. The record says so only in its last limitation, and calls general binding force 'doubtful'. The start-date note says that general binding force 'can begin later', which does not fit a term that had ended before any possible effect of the decree. Not blocking: the record is expired and the limitation tells the reader not to rely on the decree.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a binding-status timing entry with evidence from arts. 19, 32 and 33 of the Act of 5 December 1968 and the Gazette date, and say in the start-date note that the decree gave no general binding effect within the term.",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7e2d08947078792eb5449932",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d35f2fce6f441104bb384bc9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-594f940538117a3cc870862a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e59f9feb379e19c1b7ba894",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8339f9fef16ab37d05bfbe6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12ed61cf2ec46070a1b14e99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37b83310721b7986d222f4a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-466a897a879c0182a404f445",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "PC 124 agreements of 21 June 2007 and 14 May 2009 (replaced) and their binding decrees",
+            "Gazette notice under art. 25 of the Act of 5 December 1968 for agreement 106850/CO/124"
+          ],
+          "notes": "Arts. 1 § 2 and 35 fix the term for the whole agreement; art. 36 postpones only art. 17, third paragraph. No renewal clause. The end date 2011-01-01 is right as an exclusive date. The record is marked expired. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "8c27db5f763315b7cb85fd316273e55624c391bafc222e0eff402e979051e379",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, so construction companies; historical only (1 January 2009 to 31 December 2010) and, on arts. 19, 32 and 33 of the Act of 5 December 1968, for employers bound otherwise than by the 2012 decree.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-835d1f07-f193-4602-9eb1-69c9fd09d9e4",
+          "inputSha256": "93eaf176414f4f052c5f3ec8f330b1bcba409cf045987c02004eaac61e9e220b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f480da733cdbc1945baea741",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6f0fe2586aaee893ca68cbc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-69788da4426985f03bda3db5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbc951de9dbd883139962086",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24eb0f022bb574667f1d0703",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb3a2d1677a64b7bcf231253",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44c42ae752b8896aed383dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a17050e697340b125590ae0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eac2f8ce51a973bfacd70aed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules for the 2021 agreement"
+          ],
+          "notes": "Art. 75 gives one fixed term. Its survival clause covers only agreements concluded under Title II and Title III chapter 5; this article is in Title III chapter 2 or 3, so it does not extend the rule. Gazette publication on 30 January 2023 gives general binding effect from 30 January 2022 (art. 32), as recorded. The end date 2023-01-01 is right as an exclusive date and the record is marked historical. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "93eaf176414f4f052c5f3ec8f330b1bcba409cf045987c02004eaac61e9e220b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; historical only (1 September 2021 to 31 December 2022).",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+          "inputSha256": "41ffca77adb7e92a3eb3903dcd407c98aaa0be1da5a2ce05cc9a7adb4f70657d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "INFO",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "The note says that general binding force 'can begin later'. For this agreement it cannot begin within the term: the decree was published on 16 October 2012 and arts. 32 and 33 of the Act of 5 December 1968 leave no effect before the term ended on 31 December 2010. The record's own binding-status timing entry states this correctly.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the last sentence of the note by a reference to the binding-status timing entry.",
+              "evidenceIds": [
+                "e7"
+              ],
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c374e5b2223a6ab3f38cda67",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c43150ef7933588ce4664905",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ae6897cb1eee89d4cde37bbf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a1141c34aa668671e87f6589",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-726327e3332f7b2666196682",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-27500b15bb47e5557b584b78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e59f9feb379e19c1b7ba894",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8339f9fef16ab37d05bfbe6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12ed61cf2ec46070a1b14e99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37b83310721b7986d222f4a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-466a897a879c0182a404f445",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5447b9a1501850c1f4d35b94",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8c6138092bfe9397c4fe90dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7618c1e186327c29e78fd974",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-36a9cc3e736c8903030147ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "PC 124 agreements of 21 June 2007 and 14 May 2009 (replaced) and their binding decrees",
+            "Gazette notice under art. 25 of the Act of 5 December 1968 for agreement 106850/CO/124"
+          ],
+          "notes": "Arts. 1 § 2 and 35 fix the term for the whole agreement; art. 36 postpones only art. 17, third paragraph. No renewal clause. The end date 2011-01-01 is right as an exclusive date. The record is marked expired. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "41ffca77adb7e92a3eb3903dcd407c98aaa0be1da5a2ce05cc9a7adb4f70657d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, so construction companies; historical only (1 January 2009 to 31 December 2010) and, on arts. 19, 32 and 33 of the Act of 5 December 1968, for employers bound otherwise than by the 2012 decree.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-91adaa61-07cf-4029-bf50-627f393d7fb1",
+          "inputSha256": "840e2326c1e8be05b884ed5ee678cd7793eb20d79cc3f293a4457785a04b7810",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-fb1097c0c76ef58b59118a57",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8b26ccb2af59379de39b8cf6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6ddbba8c9dcac8203a633a84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5d59cb5de6df8a6254eb1877",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a798e20fd2ec14b4e5764a0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2f66355efddd9498a0c17cc4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a30b534b88d30c600c4ab9a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fa9430cf8d5eb6e09a6ade9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv payment rules and scales for the rest-day allowance"
+          ],
+          "notes": "Art. 15 gives one fixed term for the whole agreement, without tacit renewal. The binding decree was published on 30 March 2023, so art. 32 of the Act of 5 December 1968 lets it reach back to 1 January 2023. The agreement of 28 October 2025 (binding decree published 17 March 2026) changes the 2026 days, inserts arts. 2/1 and 2/2 and adds art. 5 § 5. The agreement of 2 July 2026 is in force from 1 November 2026 but its rest-day dates and notice periods concern 2027 and 2028. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "840e2326c1e8be05b884ed5ee678cd7793eb20d79cc3f293a4457785a04b7810",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, and agency workers placed with them and their agencies; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-980b24a1-2a8e-4202-8cee-cfe65f348610",
+          "inputSha256": "a6ed10d4cfa65b6a861d4379c4e9608cdcd3825b2b895657d206bfcddedb0cb6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The limitation points to a binding royal decree of 12 August 2024 only through the source title. That decree is now archived as pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12 and was published on 27 August 2024. Under art. 32 of the Act of 5 December 1968 general binding effect therefore starts no earlier than 27 August 2023, not 1 January 2023. The start-date note already allows for a later start.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the archived decree and state the earliest date of general binding effect, 27 August 2023.",
+              "evidenceIds": [
+                "e9"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3550d1190688d5db423e9fb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4e8b006b9176edf44b0bbd6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-40f80d4047e43b653c037575",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a3b4cb9c00da0c05eb9edbe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e70c505d1ebf27a9aeb4366",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56375bf9e2c1c74657e012ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5198522dfd29a11290768f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c100c88cccbc40878edc7d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d5f9851b9e9c4b65444fe68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f69a1b81527a627d3ce11ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50c3905ee5bfae91ddbb233f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e3e2857f626a447929f0a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c54ba54530c301a1630269e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules; PC 124 text for training schemes from 1 January 2027 (none found in the archive)"
+          ],
+          "notes": "The article is outside art. 1 and Title III chapter 1 (arts. 17-18), so the fixed term of art. 82 § 1 applies and not the indefinite term of § 2. Art. 82 § 1 was replaced in turn by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, each keeping the start of 1 January 2023. The three agreements do not change this article; the 2026 one adds only art. 42/1. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "a6ed10d4cfa65b6a861d4379c4e9608cdcd3825b2b895657d206bfcddedb0cb6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-9833ef01-98de-4980-8e0b-4f8c06c54480",
+          "inputSha256": "beb27cf501733b55f4ae98be089532f4bf4a5c4bdda9a05246c3631ef51e23a6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-82cf51c9af731379d2ac7c44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3d2ede81dc6bb04153e760d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f06e3deaebab29c521c5e249",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbc951de9dbd883139962086",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24eb0f022bb574667f1d0703",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb3a2d1677a64b7bcf231253",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44c42ae752b8896aed383dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a17050e697340b125590ae0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eac2f8ce51a973bfacd70aed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules for the 2021 agreement",
+            "The specific collective agreement that art. 25 refers to (not identified)"
+          ],
+          "notes": "Art. 75 gives one fixed term. Its survival clause covers only agreements concluded under Title II and Title III chapter 5; this article is in Title III chapter 2 or 3, so it does not extend the rule. Gazette publication on 30 January 2023 gives general binding effect from 30 January 2022 (art. 32), as recorded. The end date 2023-01-01 is right as an exclusive date and the record is marked historical. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "beb27cf501733b55f4ae98be089532f4bf4a5c4bdda9a05246c3631ef51e23a6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; historical only (1 September 2021 to 31 December 2022).",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+          "inputSha256": "790e97f9c7aec726cdf6a6c5c04e57b3e028f2e65df226648d894775b51edb1f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "INFO",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "The note says that general binding force 'can begin later'. For this agreement it cannot begin within the term: the decree was published on 16 October 2012 and arts. 32 and 33 of the Act of 5 December 1968 leave no effect before the term ended on 31 December 2010. The record's own binding-status timing entry states this correctly.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the last sentence of the note by a reference to the binding-status timing entry.",
+              "evidenceIds": [
+                "e10"
+              ],
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d6695e47b10aa76b3a5ed4f9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4d2263afde0ba370210ec1a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6a4a821b7c6a9c30383e7bf5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-951be539ae8cb7fcb2d451af",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e59f9feb379e19c1b7ba894",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8339f9fef16ab37d05bfbe6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12ed61cf2ec46070a1b14e99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37b83310721b7986d222f4a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-466a897a879c0182a404f445",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8c6138092bfe9397c4fe90dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7618c1e186327c29e78fd974",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-36a9cc3e736c8903030147ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "PC 124 agreements of 21 June 2007 and 14 May 2009 (replaced) and their binding decrees",
+            "Gazette notice under art. 25 of the Act of 5 December 1968 for agreement 106850/CO/124"
+          ],
+          "notes": "Arts. 1 § 2 and 35 fix the term for the whole agreement; art. 36 postpones only art. 17, third paragraph. No renewal clause. The end date 2011-01-01 is right as an exclusive date. The record is marked expired. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "790e97f9c7aec726cdf6a6c5c04e57b3e028f2e65df226648d894775b51edb1f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, so construction companies; historical only (1 January 2009 to 31 December 2010) and, on arts. 19, 32 and 33 of the Act of 5 December 1968, for employers bound otherwise than by the 2012 decree.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a9fad893-c801-4aa7-bff6-4594d3333a84",
+          "inputSha256": "e83e28e1383ea2c47b037430cea16ac4d222638fea520583b066f31474b17bd3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The limitation points to a binding royal decree of 12 August 2024 only through the source title. That decree is now archived as pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12 and was published on 27 August 2024. Under art. 32 of the Act of 5 December 1968 general binding effect therefore starts no earlier than 27 August 2023, not 1 January 2023. The start-date note already allows for a later start.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the archived decree and state the earliest date of general binding effect, 27 August 2023.",
+              "evidenceIds": [
+                "e6"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8501b18fc85e347f45b1ed25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4ed2c1628ee403dc0ba43cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f573d1c050b8c169596ca4b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8ea5d14514e0f96309eba9e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5198522dfd29a11290768f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c100c88cccbc40878edc7d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d5f9851b9e9c4b65444fe68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f69a1b81527a627d3ce11ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50c3905ee5bfae91ddbb233f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e3e2857f626a447929f0a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c54ba54530c301a1630269e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules; PC 124 text for training schemes from 1 January 2027 (none found in the archive)"
+          ],
+          "notes": "The article is outside art. 1 and Title III chapter 1 (arts. 17-18), so the fixed term of art. 82 § 1 applies and not the indefinite term of § 2. Art. 82 § 1 was replaced in turn by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, each keeping the start of 1 January 2023. The three agreements do not change this article; the 2026 one adds only art. 42/1. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "e83e28e1383ea2c47b037430cea16ac4d222638fea520583b066f31474b17bd3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-ab74e578-43fc-44f6-b51e-9255bb0d2cf7",
+          "inputSha256": "5b258202e76b45daf7b29c0004fa6dc3f5f4da460b433af6a627e5e293d8127d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The limitation points to a binding royal decree of 12 August 2024 only through the source title. That decree is now archived as pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12 and was published on 27 August 2024. Under art. 32 of the Act of 5 December 1968 general binding effect therefore starts no earlier than 27 August 2023, not 1 January 2023. The start-date note already allows for a later start.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the archived decree and state the earliest date of general binding effect, 27 August 2023.",
+              "evidenceIds": [
+                "e7"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a3f45edcd44a48d541398ef0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9409f33cbe076d65b62b5ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d87d4aada5ae01d33d9bd49d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d31e7c07ee34d06eeeadc61c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5198522dfd29a11290768f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c100c88cccbc40878edc7d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d5f9851b9e9c4b65444fe68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f69a1b81527a627d3ce11ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50c3905ee5bfae91ddbb233f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e3e2857f626a447929f0a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c54ba54530c301a1630269e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules; PC 124 text for training schemes from 1 January 2027 (none found in the archive)"
+          ],
+          "notes": "The article is outside art. 1 and Title III chapter 1 (arts. 17-18), so the fixed term of art. 82 § 1 applies and not the indefinite term of § 2. Art. 82 § 1 was replaced in turn by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, each keeping the start of 1 January 2023. The three agreements do not change this article; the 2026 one adds only art. 42/1. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "5b258202e76b45daf7b29c0004fa6dc3f5f4da460b433af6a627e5e293d8127d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53",
+          "inputSha256": "f5b2d76e5549e7f3c7e7e38655b97168a1617b6b232966f9d49625be431b7213",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The limitation points to a binding royal decree of 12 August 2024 only through the source title. That decree is now archived as pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12 and was published on 27 August 2024. Under art. 32 of the Act of 5 December 1968 general binding effect therefore starts no earlier than 27 August 2023, not 1 January 2023. The start-date note already allows for a later start.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the archived decree and state the earliest date of general binding effect, 27 August 2023.",
+              "evidenceIds": [
+                "e8"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-667fd16a1864ca87c06e47f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3ccc7cfe269fd3ef564b407",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1a359b4496003d383c565090",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-407bcc81d3453d91aa373f0a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a5b15597b801928e62f343a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5198522dfd29a11290768f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c100c88cccbc40878edc7d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d5f9851b9e9c4b65444fe68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f69a1b81527a627d3ce11ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50c3905ee5bfae91ddbb233f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e3e2857f626a447929f0a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c54ba54530c301a1630269e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules; PC 124 text for training schemes from 1 January 2027 (none found in the archive)",
+            "Regional paid educational leave and training leave rules"
+          ],
+          "notes": "The article is outside art. 1 and Title III chapter 1 (arts. 17-18), so the fixed term of art. 82 § 1 applies and not the indefinite term of § 2. Art. 82 § 1 was replaced in turn by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, each keeping the start of 1 January 2023. The three agreements do not change this article; the 2026 one adds only art. 42/1. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "f5b2d76e5549e7f3c7e7e38655b97168a1617b6b232966f9d49625be431b7213",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b426181c-df27-4fe4-ab00-f89406c6d538",
+          "inputSha256": "e9376ef12482f666ee0c353146b2d55ff0f7e59e9db07d3f1b44ecbb9495eddf",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The limitation points to a binding royal decree of 12 August 2024 only through the source title. That decree is now archived as pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12 and was published on 27 August 2024. Under art. 32 of the Act of 5 December 1968 general binding effect therefore starts no earlier than 27 August 2023, not 1 January 2023. The start-date note already allows for a later start.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the archived decree and state the earliest date of general binding effect, 27 August 2023.",
+              "evidenceIds": [
+                "e7"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-177ed527e5742e84cee5e772",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25e088715bef206eaaddba10",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e87364401f58e911993b397b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9fb7d284a495a802198491a8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eef3771984463551c03ab672",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5198522dfd29a11290768f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c100c88cccbc40878edc7d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d5f9851b9e9c4b65444fe68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f69a1b81527a627d3ce11ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50c3905ee5bfae91ddbb233f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e3e2857f626a447929f0a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c54ba54530c301a1630269e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules; PC 124 text for training schemes from 1 January 2027 (none found in the archive)"
+          ],
+          "notes": "The article is outside art. 1 and Title III chapter 1 (arts. 17-18), so the fixed term of art. 82 § 1 applies and not the indefinite term of § 2. Art. 82 § 1 was replaced in turn by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, each keeping the start of 1 January 2023. The three agreements do not change this article; the 2026 one adds only art. 42/1. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "e9376ef12482f666ee0c353146b2d55ff0f7e59e9db07d3f1b44ecbb9495eddf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b7fcb44c-2bfe-42f8-92e6-85f94377c19b",
+          "inputSha256": "01abb57b09466770aedb4161ad47612914a9adc5f29d0be500828a5339dea59f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-25b99353b854ec237609eab0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7352adf1053ac28ec40082b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dd14893b35b332ad0ec5171a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a30b534b88d30c600c4ab9a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fa9430cf8d5eb6e09a6ade9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv payment rules and scales for the rest-day allowance"
+          ],
+          "notes": "Art. 15 gives one fixed term for the whole agreement, without tacit renewal. The binding decree was published on 30 March 2023, so art. 32 of the Act of 5 December 1968 lets it reach back to 1 January 2023. The agreement of 28 October 2025 (binding decree published 17 March 2026) changes the 2026 days, inserts arts. 2/1 and 2/2 and adds art. 5 § 5. The agreement of 2 July 2026 is in force from 1 November 2026 but its rest-day dates and notice periods concern 2027 and 2028. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "01abb57b09466770aedb4161ad47612914a9adc5f29d0be500828a5339dea59f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, and agency workers placed with them and their agencies; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+          "inputSha256": "c41a0eff22456f7ff90d097455a45d92c33a86c8cb09710cab8e6730858f5006",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "INFO",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "The note says that general binding force 'can begin later'. For this agreement it cannot begin within the term: the decree was published on 16 October 2012 and arts. 32 and 33 of the Act of 5 December 1968 leave no effect before the term ended on 31 December 2010. The record's own binding-status timing entry states this correctly.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the last sentence of the note by a reference to the binding-status timing entry.",
+              "evidenceIds": [
+                "e11"
+              ],
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ee090cfdca404488847aa2e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a779b891fc0aace5e1de871",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1f818e33ccb88efcb4e78851",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e59f9feb379e19c1b7ba894",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8339f9fef16ab37d05bfbe6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12ed61cf2ec46070a1b14e99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37b83310721b7986d222f4a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-466a897a879c0182a404f445",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8c6138092bfe9397c4fe90dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7618c1e186327c29e78fd974",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-36a9cc3e736c8903030147ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "PC 124 agreements of 21 June 2007 and 14 May 2009 (replaced) and their binding decrees",
+            "Gazette notice under art. 25 of the Act of 5 December 1968 for agreement 106850/CO/124",
+            "Tool lists in art. 3 of the PC 124 decision of 27 June 1963"
+          ],
+          "notes": "Arts. 1 § 2 and 35 fix the term for the whole agreement; art. 36 postpones only art. 17, third paragraph. No renewal clause. The end date 2011-01-01 is right as an exclusive date. The record is marked expired. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "c41a0eff22456f7ff90d097455a45d92c33a86c8cb09710cab8e6730858f5006",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, so construction companies; historical only (1 January 2009 to 31 December 2010) and, on arts. 19, 32 and 33 of the Act of 5 December 1968, for employers bound otherwise than by the 2012 decree.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c0b84be1-b3ef-4655-a6e8-f338ff45fb2d",
+          "inputSha256": "6b43ad640c5831ead4f57f6c163d7322c855edeacc0f6a92bffdb34c1a17dc6e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-c89af1ce21c86c717ef93d59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b148db204f41c7b1443fd94",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d704fe8263ff675637d7fb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd68af8a082ff3d07fece8fc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f393ad6fdbfe1edc9a604d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac57612adb7813d35421d999",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a30b534b88d30c600c4ab9a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fa9430cf8d5eb6e09a6ade9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv payment rules and scales for the rest-day allowance"
+          ],
+          "notes": "Art. 15 gives one fixed term for the whole agreement, without tacit renewal. The binding decree was published on 30 March 2023, so art. 32 of the Act of 5 December 1968 lets it reach back to 1 January 2023. The agreement of 28 October 2025 (binding decree published 17 March 2026) changes the 2026 days, inserts arts. 2/1 and 2/2 and adds art. 5 § 5. The agreement of 2 July 2026 is in force from 1 November 2026 but its rest-day dates and notice periods concern 2027 and 2028. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "6b43ad640c5831ead4f57f6c163d7322c855edeacc0f6a92bffdb34c1a17dc6e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, and agency workers placed with them and their agencies; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c31dec2d-91cf-478a-9747-2b3d679f0e55",
+          "inputSha256": "fec2811eaf0bbbf571f546adabcec5d2911d8241ea0feaec9cd15f674c98ced7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The limitation points to a binding royal decree of 12 August 2024 only through the source title. That decree is now archived as pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12 and was published on 27 August 2024. Under art. 32 of the Act of 5 December 1968 general binding effect therefore starts no earlier than 27 August 2023, not 1 January 2023. The start-date note already allows for a later start.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the archived decree and state the earliest date of general binding effect, 27 August 2023.",
+              "evidenceIds": [
+                "e8"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3c7b8a0ff32d6c0975115112",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe705578bd3ff753e5f654f9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5681b932c8176face94b4ec8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3550d1190688d5db423e9fb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5198522dfd29a11290768f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c100c88cccbc40878edc7d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d5f9851b9e9c4b65444fe68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f69a1b81527a627d3ce11ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50c3905ee5bfae91ddbb233f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e3e2857f626a447929f0a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c54ba54530c301a1630269e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules; PC 124 text for training schemes from 1 January 2027 (none found in the archive)"
+          ],
+          "notes": "The article is outside art. 1 and Title III chapter 1 (arts. 17-18), so the fixed term of art. 82 § 1 applies and not the indefinite term of § 2. Art. 82 § 1 was replaced in turn by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, each keeping the start of 1 January 2023. The three agreements do not change this article; the 2026 one adds only art. 42/1. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "fec2811eaf0bbbf571f546adabcec5d2911d8241ea0feaec9cd15f674c98ced7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c81f3777-2fd5-4ad2-abf4-b8a314c5380a",
+          "inputSha256": "35fe09fe8469385b2fd950f72e60275c0e895692a593f2de0bb83b509a474abb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7352adf1053ac28ec40082b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd14893b35b332ad0ec5171a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-95f9a3e85e8c48c48961aa44",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-36a5bf56632b515dd3724b09",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-41493304e4db8f4a007089c1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37bd8482f9f6cadc18362b35",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a30b534b88d30c600c4ab9a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fa9430cf8d5eb6e09a6ade9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv payment rules and scales for the rest-day allowance"
+          ],
+          "notes": "Art. 15 gives one fixed term for the whole agreement, without tacit renewal. The binding decree was published on 30 March 2023, so art. 32 of the Act of 5 December 1968 lets it reach back to 1 January 2023. The agreement of 28 October 2025 (binding decree published 17 March 2026) changes the 2026 days, inserts arts. 2/1 and 2/2 and adds art. 5 § 5. The agreement of 2 July 2026 is in force from 1 November 2026 but its rest-day dates and notice periods concern 2027 and 2028. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "35fe09fe8469385b2fd950f72e60275c0e895692a593f2de0bb83b509a474abb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, and agency workers placed with them and their agencies; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d75ddb9f-48d7-4808-92a4-06e9ed8e8d6c",
+          "inputSha256": "5f3402be7b2a15fc838b5fe19cf95e5d60106b94affe5f941c5e76ff5475ab14",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b3d2ede81dc6bb04153e760d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f06e3deaebab29c521c5e249",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff4a9d59533416a6be3d028d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbc951de9dbd883139962086",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24eb0f022bb574667f1d0703",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb3a2d1677a64b7bcf231253",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44c42ae752b8896aed383dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a17050e697340b125590ae0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eac2f8ce51a973bfacd70aed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-577d811dd337a771f8867700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3ad05756a53178d34f9bc2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-384076158ee5caffb9ca3388",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7af872a5b2e30a00d83a99b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules for the 2021 agreement"
+          ],
+          "notes": "Art. 75 gives one fixed term. Its survival clause covers only agreements concluded under Title II and Title III chapter 5; this article is in Title III chapter 2 or 3, so it does not extend the rule. Gazette publication on 30 January 2023 gives general binding effect from 30 January 2022 (art. 32), as recorded. The end date 2023-01-01 is right as an exclusive date and the record is marked historical. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "5f3402be7b2a15fc838b5fe19cf95e5d60106b94affe5f941c5e76ff5475ab14",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; historical only (1 September 2021 to 31 December 2022).",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e4935b41-bd25-46f4-a681-9963ef3d87ff",
+          "inputSha256": "3073f7d68b8792fc80044c2d93368ff2dcd1754820245d594dae1056fbbb98ed",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a798e20fd2ec14b4e5764a0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f66355efddd9498a0c17cc4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25b99353b854ec237609eab0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a30b534b88d30c600c4ab9a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fa9430cf8d5eb6e09a6ade9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv payment rules and scales for the rest-day allowance"
+          ],
+          "notes": "Art. 15 gives one fixed term for the whole agreement, without tacit renewal. The binding decree was published on 30 March 2023, so art. 32 of the Act of 5 December 1968 lets it reach back to 1 January 2023. The agreement of 28 October 2025 (binding decree published 17 March 2026) changes the 2026 days, inserts arts. 2/1 and 2/2 and adds art. 5 § 5. The agreement of 2 July 2026 is in force from 1 November 2026 but its rest-day dates and notice periods concern 2027 and 2028. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "3073f7d68b8792fc80044c2d93368ff2dcd1754820245d594dae1056fbbb98ed",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, and agency workers placed with them and their agencies; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e5d7ab60-9b7e-49ff-a478-fbd70dfc1e93",
+          "inputSha256": "b16183a5e232de7f724fcf4b13b164013b1787a75344cbc263fbf3e73fae074e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The limitation points to a binding royal decree of 12 August 2024 only through the source title. That decree is now archived as pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12 and was published on 27 August 2024. Under art. 32 of the Act of 5 December 1968 general binding effect therefore starts no earlier than 27 August 2023, not 1 January 2023. The start-date note already allows for a later start.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the archived decree and state the earliest date of general binding effect, 27 August 2023.",
+              "evidenceIds": [
+                "e7"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8ae0abdbda14d1d1eb5718b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-177ed527e5742e84cee5e772",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25e088715bef206eaaddba10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5198522dfd29a11290768f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c100c88cccbc40878edc7d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d5f9851b9e9c4b65444fe68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f69a1b81527a627d3ce11ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50c3905ee5bfae91ddbb233f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e3e2857f626a447929f0a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c54ba54530c301a1630269e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules; PC 124 text for training schemes from 1 January 2027 (none found in the archive)",
+            "The specific collective agreement that art. 25 refers to (not identified)"
+          ],
+          "notes": "The article is outside art. 1 and Title III chapter 1 (arts. 17-18), so the fixed term of art. 82 § 1 applies and not the indefinite term of § 2. Art. 82 § 1 was replaced in turn by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, each keeping the start of 1 January 2023. The three agreements do not change this article; the 2026 one adds only art. 42/1. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "b16183a5e232de7f724fcf4b13b164013b1787a75344cbc263fbf3e73fae074e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-ef4f5403-e1af-454e-9e3e-3148464036c2",
+          "inputSha256": "fcb62775657f7709b5a94ef0120cb2bfcef2c730a1a605aaf33e65cf3ea2a77e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-bd68af8a082ff3d07fece8fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f393ad6fdbfe1edc9a604d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac57612adb7813d35421d999",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c89af1ce21c86c717ef93d59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a30b534b88d30c600c4ab9a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fa9430cf8d5eb6e09a6ade9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dad0d0d609ca2e400bb7eab3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-055670c3c6fffe4e4de0a93b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-727c9d178eacf98d951a0113",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv payment rules and scales for the rest-day allowance"
+          ],
+          "notes": "Art. 15 gives one fixed term for the whole agreement, without tacit renewal. The binding decree was published on 30 March 2023, so art. 32 of the Act of 5 December 1968 lets it reach back to 1 January 2023. The agreement of 28 October 2025 (binding decree published 17 March 2026) changes the 2026 days, inserts arts. 2/1 and 2/2 and adds art. 5 § 5. The agreement of 2 July 2026 is in force from 1 November 2026 but its rest-day dates and notice periods concern 2027 and 2028. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "fcb62775657f7709b5a94ef0120cb2bfcef2c730a1a605aaf33e65cf3ea2a77e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and their manual workers, and agency workers placed with them and their agencies; in force until 31 December 2026.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f9b11850-9934-406e-999a-b3d6aba92c56",
+          "inputSha256": "e8cb808a15281bfc59aad6ecc523eca2b2e51a8fc094d345dab2e8bbde8f1b34",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The limitation points to a binding royal decree of 12 August 2024 only through the source title. That decree is now archived as pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12 and was published on 27 August 2024. Under art. 32 of the Act of 5 December 1968 general binding effect therefore starts no earlier than 27 August 2023, not 1 January 2023. The start-date note already allows for a later start.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the archived decree and state the earliest date of general binding effect, 27 August 2023.",
+              "evidenceIds": [
+                "e6"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2ebe6be4272acfa6802767ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dfb4f4878b6e00b444138bc1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-17881dc80a0a02a7e6d4c7a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dac5eb6c15a6c2c38837a111",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c4cef2d828418dbf6257b785",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-44f849a4699c3a027341e84f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5198522dfd29a11290768f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c100c88cccbc40878edc7d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d5f9851b9e9c4b65444fe68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f69a1b81527a627d3ce11ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50c3905ee5bfae91ddbb233f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e3e2857f626a447929f0a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c54ba54530c301a1630269e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Constructiv application rules; PC 124 text for training schemes from 1 January 2027 (none found in the archive)"
+          ],
+          "notes": "The article is outside art. 1 and Title III chapter 1 (arts. 17-18), so the fixed term of art. 82 § 1 applies and not the indefinite term of § 2. Art. 82 § 1 was replaced in turn by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, each keeping the start of 1 January 2023. The three agreements do not change this article; the 2026 one adds only art. 42/1. The end date 2027-01-01 is right as an exclusive date. Every quote was compared with the archived passage. No web source was consulted; the review rests on the archived texts.",
+          "attestation": {
+            "propositionSha256": "e8cb808a15281bfc59aad6ecc523eca2b2e51a8fc094d345dab2e8bbde8f1b34",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 1 of the agreement: PC 124 employers and the manual workers they employ; in force until 31 December 2026.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 10.6,
+          "detail": "run by the remote factory executor at f5af9ba66ef7230dfdb56b6ba01922c63c2b36ed"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 5.4,
+          "detail": "run by the remote factory executor at f5af9ba66ef7230dfdb56b6ba01922c63c2b36ed"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "collective-agreements-act-1968",
+          "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+        },
+        {
+          "sourceId": "pc124-basic-safety-cao-binding-2023-02-17",
+          "sourceSha256": "564143a6d4b26700ee790a84c46ecd68de022f4a2af9d1d16cc88ec61c6ef2f8"
+        },
+        {
+          "sourceId": "pc124-basic-safety-cao-binding-2024-02-21",
+          "sourceSha256": "4b98f16bc9b29fff35f41aa9c0fddf462283aa3ddf965204153a8263130682b5"
+        },
+        {
+          "sourceId": "pc124-cao-2022-02-10-rest-days",
+          "sourceSha256": "58b9889acde3efab1e41b8a1f51ef4d8f8787b77e8cf46fdb48f41d7f00778aa"
+        },
+        {
+          "sourceId": "pc124-cao-2023-06-26-training-employment",
+          "sourceSha256": "6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0"
+        },
+        {
+          "sourceId": "pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12",
+          "sourceSha256": "16c114d016ba544fa39837ce770cc5626c79669fc34bb82c0084a9cc2c1ac483"
+        },
+        {
+          "sourceId": "pc124-cao-2025-10-28-rest-days-2026",
+          "sourceSha256": "de99ba052de681329ff0560767967aeceab998adfa713e5e4242d90cd0e7d4dd"
+        },
+        {
+          "sourceId": "pc124-cao-2026-07-02-rest-days",
+          "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077"
+        },
+        {
+          "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-b",
+          "sourceSha256": "28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407"
+        },
+        {
+          "sourceId": "pc124-extension-cao-2025-07-03-binding-2026-01-11",
+          "sourceSha256": "101f0a452e1fd7354e086ef59932fc476b5b7d244ac4dea7ea35b348e9d04723"
+        },
+        {
+          "sourceId": "pc124-extension-cao-2025-12-11-binding-2026-03-30",
+          "sourceSha256": "af8c17d369ce9a0bbf9697e3fabc85f593794c4b134a2e954007b6f992d3f9eb"
+        },
+        {
+          "sourceId": "pc124-rest-days-cao-binding-2023-01-08",
+          "sourceSha256": "e95fa2babc1ae192604a0cb9e3e48683f6571e53b9f4e2d95f880d66d2fc30c1"
+        },
+        {
+          "sourceId": "pc124-rest-days-cao-binding-2026-03-05",
+          "sourceSha256": "5d0770eceb94b5177b8555345d19d9a4db9d28659b0c52c42ef4ebf1bf3d8229"
+        },
+        {
+          "sourceId": "pc124-rest-days-royal-decree-2025-12-19",
+          "sourceSha256": "bc3fac16abbc590e9e223df34234e90739afddd98016065890d701f0059a33b9"
+        },
+        {
+          "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+          "sourceSha256": "0d195f7886967e61d8bf1fd452b47132a55620f6b4351349479d3dd03138ce22"
+        },
+        {
+          "sourceId": "pc124-training-employment-cao-2021-12-16",
+          "sourceSha256": "eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969"
+        },
+        {
+          "sourceId": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27",
+          "sourceSha256": "3e53597a502caa627de9ba6a4e763945bdd237f76057f24909e2020b3bf1edbd"
+        }
+      ]
+    }
+  },
+  "baseCommit": "758bf361583a9708e6e2c4e7a70e0b146eaa2365",
+  "createdAt": "2026-12-24T10:08:14Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
