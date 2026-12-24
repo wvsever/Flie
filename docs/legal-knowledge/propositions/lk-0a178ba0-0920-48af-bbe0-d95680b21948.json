@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
   "kind": "deadline",
-  "title": "Walloon decree of 30 April 2009 on road and watercourse works, arts. 26, § 1, and 27, §§ 1 and 2: an appeal against the decision, a refused extension, a ban (other than the ban for failure to register) or silence goes to the Commission by registered post within thirty days; if the Commission does not decide within sixty days (seventy-five after a hearing) the first decision stands",
+  "title": "Walloon decree of 30 April 2009 on road and watercourse works, arts. 26, § 1, and 27, §§ 1 and 2: an appeal against the decision, a refused extension, a ban (other than the ban for failure to register) or silence goes to the Commission by registered post within thirty days; if the Commission does not notify its decision within sixty days (seventy-five when the parties are heard) the manager's decision is deemed confirmed",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -88,8 +88,8 @@
     }
   ],
   "actor": {
-    "text": "Persons referred to in art. 8.",
-    "evidenceIds": ["e1"]
+    "text": "Persons referred to in art. 8 for the appeal; the Commission for the decision on it.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
     "text": "Lodge the appeal with the Commission by registered post.",
@@ -101,11 +101,11 @@
       "evidenceIds": ["e1", "e6"]
     },
     {
-      "text": "An appeal is also open against silence on the application.",
+      "text": "An appeal is also open against the lack of an answer under art. 24, that is after the registered reminder has stayed unanswered for fifteen days.",
       "evidenceIds": ["e2"]
     },
     {
-      "text": "Without a decision in time the manager's decision, even a tacit one, is deemed confirmed.",
+      "text": "If the Commission does not notify its decision in time, the manager's decision, even a tacit one, is deemed confirmed.",
       "evidenceIds": ["e4"]
     }
   ],
@@ -121,7 +121,7 @@
   ],
   "timing": [
     {
-      "text": "Appeal within thirty days of receiving the decision; decision within sixty days, or seventy-five when the parties are heard.",
+      "text": "Appeal within thirty days of receiving the decision; the Commission notifies its decision within sixty days of receiving the appeal, or seventy-five when the parties are heard.",
       "evidenceIds": ["e1", "e3"]
     },
     {
@@ -136,6 +136,7 @@
     }
   ],
   "limitations": [
+    "The appeal and the Commission's period are kept in one record because the outcome of the appeal depends on both.",
     "The start of the thirty days in case of silence is not stated expressly.",
     "Art. 26 was amended by the decree of 26 October 2017; the date of that wording was not established.",
     "The decree does not say in this article whether the days are calendar or working days.",
@@ -143,6 +144,7 @@
     "Works exempt from programming, coordination or authorisation are listed in the technical regulation of 20 March 2015, which has its own records; whether a given site is exempt was not assessed. Flie does not use the Walloon exchange platform; this is a reminder, not a filing.",
     "LR5 improvement 2026-12-24: the refused extension and the ban are now quoted, and the telecommunications route of § 3 added; the four cases of § 4 are not recorded in detail.",
     "LR5 improvement 2026-12-24: the separate appeal route for the ban of art. 9 added. Art. 26 mentions a ban without distinction and art. 9 sends the ban it sets to the Government; the text does not align the two, and which other bans art. 26 means was not established.",
+    "LR5 improvement 2026-12-24: the Commission's period is stated as a period for notification, silence is limited to art. 24, and the relationship points to the successor on the deemed refusal.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "legalValidity": {
@@ -161,9 +163,9 @@
   "relationships": [
     {
       "type": "DEPENDS_ON",
-      "target": "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+      "target": "lk-35945ea0-67ff-4ab6-bf79-fd26ae52326f",
       "evidenceIds": ["e2"],
-      "note": "Silence is governed by art. 24."
+      "note": "The deemed refusal after the reminder is the case of silence."
     },
     {
       "type": "DEPENDS_ON",
@@ -177,13 +179,13 @@
     "reviewer": "Opus",
     "reviewedOn": "2026-12-24",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "86fe9f0165178ed1cf3425dd99d36ff589457356dfdf496cf113d5de28ccf862",
+    "propositionSha256": "1ec1e7b4b9794d9b62f6944674c8db4895ef1b0a0a5aeec0fae7be6c318b536e",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "The art. 9 route to the Government and the telecommunications referral of § 3 match the text, and the tension between arts. 9 and 26 is disclosed. Non-trigger: the three-year ban of art. 9.",
+    "notes": "Arts. 8, 9, 26 and 27 read. The four appealable cases, the 30, 60 and 75 day periods and the confirmation match. Two actors in one record: the stated reason (the outcome depends on both periods) was accepted as a justified non-split. Not attested as blind: the limitations of the record describe earlier improvement rounds.",
     "digestVersion": "2",
-    "sessionId": "run-opus-walloon-road-20261224-c",
-    "reviewedAt": "2026-12-24T18:32:15Z",
-    "result": "docs/legal-knowledge/review/results/lp-19683bd49b2b9f61b317c70d-FINAL_REVIEW-run-opus-walloon-road-20261224-c.json"
+    "sessionId": "run-opus-round5-20261224-a",
+    "reviewedAt": "2026-12-24T19:14:49Z",
+    "result": "docs/legal-knowledge/review/results/lp-c1a390d7f1d0cdbfef61b752-FINAL_REVIEW-run-opus-round5-20261224-a.json"
   }
 }
