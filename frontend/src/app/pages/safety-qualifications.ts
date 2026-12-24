@@ -15,16 +15,19 @@ import type {
   SafetyKind,
   SafetyProfile,
   SafetyQualification,
+  TrainingLevel,
 } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import type { Validity } from './dossier-rules';
 import {
   SAFETY_KINDS,
+  TRAINING_LEVELS,
   exemptionReasonsFor,
   hasFixedValidity,
   pc124Refresher,
   safetyValidity,
+  trainingEnds,
   type Refresher,
 } from './safety-rules';
 import { safetyKindKey } from './safety-text';
@@ -47,7 +50,8 @@ const BADGE: Readonly<Record<Validity, string>> = {
  * with the date it would be if that training counts under art. 6 (owner decision of 8 December
  * 2026), unknown for an exemption on a ground outside art. 6 of the PC 124 agreement, and that a
  * new VCA diploma counts as the refresher (art. 11/1, § 4; Fable review, 7 December 2026).
- * Marking a worker is optional.
+ * Marking a worker is optional. A diisocyanate training carries its level, and the form suggests a
+ * last day five years on, which the office may change (BC49, ADR 0114).
  */
 @Component({
   selector: 'flie-safety-qualifications',
@@ -200,15 +204,31 @@ const BADGE: Readonly<Record<Validity, string>> = {
           <span>{{ i18n.t(kind() === 'other' ? 'safety.labelRequired' : 'safety.label') }}</span>
           <input name="label" maxlength="60" [value]="label()" (input)="label.set(value($event))" />
         </label>
-        <label class="check small">
-          <input
-            type="checkbox"
-            name="exempt"
-            [checked]="exempt()"
-            (change)="exempt.set(isChecked($event))"
-          />
-          {{ i18n.t('safety.exemption') }}
-        </label>
+        @if (kind() === 'diisocyanate-training') {
+          <label class="small">
+            <span>{{ i18n.t('safety.level') }}</span>
+            <select name="trainingLevel" (change)="asLevel($event)">
+              <option value="" [selected]="level() === null">
+                {{ i18n.t('safety.level.none') }}
+              </option>
+              @for (choice of levels; track choice) {
+                <option [value]="choice" [selected]="choice === level()">
+                  {{ i18n.t(levelKey(choice)) }}
+                </option>
+              }
+            </select>
+          </label>
+        } @else {
+          <label class="check small">
+            <input
+              type="checkbox"
+              name="exempt"
+              [checked]="exempt()"
+              (change)="exempt.set(isChecked($event))"
+            />
+            {{ i18n.t('safety.exemption') }}
+          </label>
+        }
         @if (exempt() && reasons().length > 0) {
           <label class="small">
             <span>{{ i18n.t('safety.exemptionChoice') }}</span>
@@ -260,7 +280,7 @@ const BADGE: Readonly<Record<Validity, string>> = {
             type="date"
             name="obtainedOn"
             [value]="obtainedOn()"
-            (input)="obtainedOn.set(value($event))"
+            (input)="setObtained(value($event))"
           />
         </label>
         <label class="small">
@@ -277,6 +297,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
         }
         @if (kind() === 'basic-safety' && profile()?.pc124BlueCollar === true) {
           <p class="small muted">{{ i18n.t('safety.refresher.newVca') }}</p>
+        }
+        @if (kind() === 'diisocyanate-training') {
+          <p class="small muted">{{ i18n.t('safety.fiveYears') }}</p>
         }
         @if (!fixedValidity()) {
           <p class="small muted">{{ i18n.t('safety.noFixedValidity') }}</p>
@@ -303,6 +326,8 @@ export class SafetyQualifications {
   readonly changed = output();
 
   protected readonly kinds = SAFETY_KINDS;
+  protected readonly levels = TRAINING_LEVELS;
+  protected readonly level = signal<TrainingLevel | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
 
@@ -387,7 +412,35 @@ export class SafetyQualifications {
 
   protected asKind(event: Event): void {
     const value = this.value(event);
-    this.kind.set(SAFETY_KINDS.find((kind) => kind === value) ?? 'basic-safety');
+    const kind = SAFETY_KINDS.find((known) => known === value) ?? 'basic-safety';
+    // A suggested last day belongs to the diisocyanate training only.
+    if (this.newValidUntil() === this.suggested()) this.newValidUntil.set('');
+    this.kind.set(kind);
+    if (kind === 'diisocyanate-training') this.exempt.set(false);
+    if (this.newValidUntil() === '') this.newValidUntil.set(this.suggested());
+  }
+
+  /** The last day the form fills in for this kind and day; '' for none. */
+  private suggested(): string {
+    return this.kind() === 'diisocyanate-training' && this.obtainedOn() !== ''
+      ? trainingEnds(this.obtainedOn())
+      : '';
+  }
+
+  /** A last day the office typed itself stays. */
+  protected setObtained(day: string): void {
+    const untouched = this.newValidUntil() === '' || this.newValidUntil() === this.suggested();
+    this.obtainedOn.set(day);
+    if (untouched) this.newValidUntil.set(this.suggested());
+  }
+
+  protected asLevel(event: Event): void {
+    const value = this.value(event);
+    this.level.set(TRAINING_LEVELS.find((level) => level === value) ?? null);
+  }
+
+  protected levelKey(level: TrainingLevel): MessageKey {
+    return `safety.level.${level}`;
   }
 
   protected validityKey(record: SafetyQualification): MessageKey {
@@ -407,6 +460,7 @@ export class SafetyQualifications {
     const parts: string[] = [];
     if (record.exemptionReason !== null)
       parts.push(this.i18n.t('safety.exemptBecause', { reason: record.exemptionReason }));
+    if (record.trainingLevel) parts.push(this.i18n.t(this.levelKey(record.trainingLevel)));
     if (record.issuer !== null) parts.push(record.issuer);
     if (record.reference !== null) parts.push(record.reference);
     const from = this.i18n.formatLocalDate(record.obtainedOn);
@@ -471,6 +525,7 @@ export class SafetyQualifications {
         reference: exempt ? null : this.reference(),
         exemptionReason: exempt ? this.reason() : null,
         exemptionGround: offered ? ground : null,
+        ...(this.kind() === 'diisocyanate-training' ? { trainingLevel: this.level() } : {}),
         obtainedOn: this.obtainedOn(),
         validUntil: this.newValidUntil(),
       });
@@ -485,6 +540,7 @@ export class SafetyQualifications {
         field.set('');
       this.exempt.set(false);
       this.ground.set(null);
+      this.level.set(null);
     });
   }
 

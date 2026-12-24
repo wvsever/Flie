@@ -50,6 +50,7 @@ interface Row {
   worker_first_aid: number;
   worker_deliveries: number;
   worker_vehicle_papers: number;
+  worker_product_sheets: number;
   worker_screens_changed_at: string | null;
   worker_screens_by: string | null;
   economic_notice_count: string | null;
@@ -100,6 +101,9 @@ interface Row {
   weather_absences: number;
   weather_absences_changed_at: string | null;
   weather_absences_by: string | null;
+  waste_register: number;
+  waste_register_changed_at: string | null;
+  waste_register_by: string | null;
   version: number;
 }
 
@@ -123,6 +127,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   limosaSeen: 'limosa_seen',
   chainCheck: 'chain_check',
   weatherAbsences: 'weather_absences',
+  wasteRegister: 'waste_register',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -150,7 +155,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.worker_invoice_fields, c.worker_invoice_fields_changed_at,
            u5.display_name AS worker_invoice_fields_by,
            c.worker_expense_receipts, c.worker_time_off, c.worker_snags, c.worker_trips,
-           c.worker_materials, c.worker_signature, c.worker_first_aid, c.worker_deliveries, c.worker_vehicle_papers, c.worker_screens_changed_at,
+           c.worker_materials, c.worker_signature, c.worker_first_aid, c.worker_deliveries, c.worker_vehicle_papers,
+           c.worker_product_sheets, c.worker_screens_changed_at,
            u6.display_name AS worker_screens_by,
            c.economic_notice_count, c.economic_notice_advice, c.economic_notice_changed_at,
            u7.display_name AS economic_notice_by,
@@ -175,6 +181,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.chain_check, c.chain_check_changed_at, u17.display_name AS chain_check_by,
            c.weather_absences, c.weather_absences_changed_at,
            u18.display_name AS weather_absences_by,
+           c.waste_register, c.waste_register_changed_at, u19.display_name AS waste_register_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -195,6 +202,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u16 ON u16.id = c.limosa_seen_changed_by
          LEFT JOIN users u17 ON u17.id = c.chain_check_changed_by
          LEFT JOIN users u18 ON u18.id = c.weather_absences_changed_by
+         LEFT JOIN users u19 ON u19.id = c.waste_register_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -224,6 +232,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       workerFirstAid: row.worker_first_aid === 1,
       workerDeliveries: row.worker_deliveries === 1,
       workerVehiclePapers: row.worker_vehicle_papers === 1,
+      workerProductSheets: row.worker_product_sheets === 1,
       economicNoticeCount: known<EconomicNoticeCount>(
         ECONOMIC_NOTICE_COUNTS,
         row.economic_notice_count,
@@ -243,6 +252,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       ),
       limosaSeen: row.limosa_seen === 1,
       weatherAbsences: row.weather_absences === 1,
+      wasteRegister: row.waste_register === 1,
       regionalWalloonSoil: row.regional_walloon_soil === 1,
       regionalBrusselsSoil: row.regional_brussels_soil === 1,
       regionalFlemishSoil: row.regional_flemish_soil === 1,
@@ -281,6 +291,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         limosaSeen: change(row.limosa_seen_changed_at, row.limosa_seen_by),
         chainCheck: change(row.chain_check_changed_at, row.chain_check_by),
         weatherAbsences: change(row.weather_absences_changed_at, row.weather_absences_by),
+        wasteRegister: change(row.waste_register_changed_at, row.waste_register_by),
       },
       version: row.version,
     };
@@ -336,6 +347,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.regionalEnergyPapers ? 1 : 0,
       values.chainCheck ? 1 : 0,
       values.weatherAbsences ? 1 : 0,
+      values.workerProductSheets ? 1 : 0,
+      values.wasteRegister ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -355,9 +368,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  equipment_register, accident_log, accident_years, weather_list_activity,
                  worker_deliveries, limosa_seen, worker_vehicle_papers, regional_walloon_soil,
                  regional_brussels_soil, regional_flemish_soil, regional_flemish_crusher,
-                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_flemish_waste, regional_walloon_waste, regional_finds, regional_energy_papers, chain_check, weather_absences, version,
+                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_flemish_waste, regional_walloon_waste, regional_finds, regional_energy_papers, chain_check, weather_absences,
+                 worker_product_sheets, waste_register, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -379,6 +393,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  regional_gas_proof = ?, federal_asbestos = ?, federal_electrical_check = ?, regional_brussels_waste = ?, regional_flemish_waste = ?, regional_walloon_waste = ?, regional_finds = ?, regional_energy_papers = ?,
                  chain_check = ?,
                  weather_absences = ?,
+                 worker_product_sheets = ?, waste_register = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -406,7 +421,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'regionalGasProof', ?, 'federalAsbestos', ?,
                'federalElectricalCheck', ?, 'regionalBrusselsWaste', ?, 'regionalFlemishWaste', ?, 'regionalWalloonWaste', ?, 'regionalFinds', ?,
                'regionalEnergyPapers', ?,
-               'chainCheck', ?, 'weatherAbsences', ?)
+               'chainCheck', ?, 'weatherAbsences', ?,
+               'workerProductSheets', ?, 'wasteRegister', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

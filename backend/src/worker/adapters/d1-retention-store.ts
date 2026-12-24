@@ -83,6 +83,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
   'equipment-inspection': 'SELECT 1 FROM equipment_inspections r WHERE r.id = a.resource_id',
+  'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
+  'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   accident: 'SELECT 1 FROM accident_log r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'purchase-request': 'SELECT 1 FROM purchase_requests r WHERE r.id = a.resource_id',
@@ -177,6 +179,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM official_submissions t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM compliance_evidence t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worksite_id = s.id)
+  -- Waste removals (BC52, ADR 0115) go in their own step once their period has passed.
+  OR EXISTS (SELECT 1 FROM waste_removals t WHERE t.worksite_id = s.id)
   -- Plans kept against a low-emission warning (BC21) go first, below, once their day is past.
   OR EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.worksite_id = s.id)
   -- Customer visits (BC18) dated before the cutoff go first, below; a later one keeps the site.

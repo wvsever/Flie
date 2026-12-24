@@ -7826,6 +7826,345 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /hazardous-products:
+    get:
+      operationId: listHazardousProducts
+      summary: The company's hazardous products and their safety data sheets, by name (administrators, BC49, ADR 0114).
+      responses:
+        '200':
+          description: The list.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [products]
+                properties:
+                  products:
+                    { type: array, items: { $ref: '#/components/schemas/HazardousProduct' } }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addHazardousProduct
+      summary: Add a product (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused.
+        409 too-many-records at 1 000 products. The audit event holds the diisocyanate answer, never what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/HazardousProductFields' }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  product: { $ref: '#/components/schemas/HazardousProduct' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /hazardous-products/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateHazardousProduct
+      summary: Change a product against the version read (administrators); 409 stale-version when it changed since.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/HazardousProductFields' }
+      responses:
+        '200':
+          description: The product as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HazardousProduct' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeHazardousProduct
+      summary: Remove a product with its sheet and its links to sites (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /hazardous-products/{id}/sheet:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getHazardousProductSheet
+      summary: The stored safety data sheet, as a download.
+      description: >-
+        Administrators; a supervisor for a product of a site they supervise today; a worker for one of a site they are
+        assigned to today, only while the company choice workerProductSheets is on. Everyone else gets 404. Served as an
+        attachment with no-store and nosniff.
+      responses:
+        '200':
+          description: The PDF.
+          content:
+            application/pdf: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putHazardousProductSheet
+      summary: Store the safety data sheet, or replace the one there (administrators).
+      description: >-
+        The body is a PDF of at most 5 MiB (422 type or size; 413 when the declared length is too large). It shares the
+        photo storage budget (409 storage-budget). A demo installation answers 403 demo-disabled; one without file
+        storage 503.
+      requestBody:
+        required: true
+        content:
+          application/pdf: { schema: { type: string, format: binary } }
+      responses:
+        '200':
+          description: The product, now with a file.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HazardousProduct' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/products:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteProducts
+      summary: The hazardous products used on a site (administrators, and a supervisor of the site today).
+      description: Administrators also get the latest recorded deliveries at the site, to recognise a product in.
+      responses:
+        '200':
+          description: The products by name.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteProducts' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/products/{productId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: productId
+        in: path
+        required: true
+        description: A product on the company list.
+        schema: { type: string, format: uuid }
+    put:
+      operationId: linkSiteProduct
+      summary: Record that a product is used on a site, or for one work order there (administrators).
+      description: The same request again is safe. 409 site-archived, or too-many-records at 200 products on one site.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workOrderId: { type: [string, 'null'], format: uuid }
+                deliveryId: { type: [string, 'null'], format: uuid }
+      responses:
+        '200':
+          description: The site's products.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteProducts' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: unlinkSiteProduct
+      summary: Take a product off a site (administrators); the product and its sheet stay.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /me/product-sheets:
+    get:
+      operationId: listMyProductSheets
+      summary: The safety data sheets of the sites the reader is assigned to today (BC49).
+      description: While the company choice workerProductSheets is off, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: The sheets, by site and name.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, products]
+                properties:
+                  enabled: { type: boolean }
+                  products:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, worksiteLabel, sheetUrl, sheetOn, sheetLanguage, hasFile]
+                      properties:
+                        id: { type: string, format: uuid }
+                        name: { type: string }
+                        worksiteLabel: { type: string }
+                        sheetUrl: { type: [string, 'null'], format: uri }
+                        sheetOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                        sheetLanguage: { type: [string, 'null'] }
+                        hasFile: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/waste-removals:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listWasteRemovals
+      summary: What waste left a site, latest first (administrators, and a supervisor of the site today; BC52, ADR 0115).
+      description: >-
+        While the company choice wasteRegister is off, enabled is false and the list is empty; what was recorded stays
+        stored. Only administrators get the linked invoices and a line's supplierInvoiceId.
+      responses:
+        '200':
+          description: The site's lines.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteWaste' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWasteRemoval
+      summary: Record one container or van load (administrators, and a supervisor of the site today).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused.
+        409 switched-off, site-archived, or too-many-records at 1 000 lines on one site. A fact that is not known stays
+        empty. Flie makes no official form and sends nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WasteRemovalFields' }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  removal: { $ref: '#/components/schemas/WasteRemoval' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/waste-invoices/{invoiceId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: invoiceId
+        in: path
+        required: true
+        description: A received supplier invoice.
+        schema: { type: string, format: uuid }
+    put:
+      operationId: linkWasteInvoice
+      summary: Mark a received invoice as one for this site's waste (administrators); the same again is safe.
+      responses:
+        '200':
+          description: The site's lines and linked invoices.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteWaste' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: unlinkWasteInvoice
+      summary: Take that mark back, also on the lines that name the invoice (administrators).
+      responses:
+        '200':
+          description: The site's lines and linked invoices.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteWaste' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /waste-removals/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWasteRemoval
+      summary: Correct a line or fill in what came later, against the version read (administrators, or the site's supervisor).
+      description: 409 stale-version when it changed since, switched-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WasteRemovalFields' }
+      responses:
+        '200':
+          description: The line as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WasteRemoval' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWasteRemoval
+      summary: Remove a line recorded by mistake, with its photo (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /waste-removals/{id}/photo:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWasteReceiptPhoto
+      summary: The photo of a line's receipt, with the access of the line.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putWasteReceiptPhoto
+      summary: Store the photo of a line's receipt, or replace the one there.
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header (422 otherwise; 413
+        when the declared length is too large). It shares the photo storage budget (409 storage-budget). A demo
+        installation answers 403 demo-disabled; one without file storage 503.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200':
+          description: The line, now with a photo.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WasteRemoval' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /accidents:
     get:
       operationId: listAccidents
@@ -8455,7 +8794,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8495,6 +8834,7 @@ paths:
                 workerFirstAid: { type: boolean }
                 workerDeliveries: { type: boolean }
                 workerVehiclePapers: { type: boolean }
+                workerProductSheets: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -8512,6 +8852,7 @@ paths:
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
+                wasteRegister: { type: boolean }
                 regionalWalloonSoil: { type: boolean }
                 regionalBrusselsSoil: { type: boolean }
                 regionalFlemishSoil: { type: boolean }
@@ -9704,6 +10045,7 @@ paths:
                     safety,
                     welcome,
                     groundWorks,
+                    products,
                     groundPlansNote,
                     pipelineWorks,
                     coordination,
@@ -9840,6 +10182,18 @@ paths:
                         country:
                           { type: string, description: ISO code of the site's country (BC28). }
                         plansReceived: { type: boolean }
+                  products:
+                    type: array
+                    description: >-
+                      Hazardous products in use at the planned sites that contain diisocyanates, or where nobody
+                      recorded whether they do (BC49, ADR 0114). Advice only; the browser words it.
+                    items:
+                      type: object
+                      required: [worksiteId, name, diisocyanates]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        name: { type: string }
+                        diisocyanates: { type: string, enum: ['yes', unknown] }
                   groundPlansNote:
                     type: boolean
                     description: The company's choice whether the check notes plans not recorded as received (ADR 0045, ADR 0069).
@@ -11822,7 +12176,17 @@ components:
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     SafetyKind:
       type: string
-      enum: [basic-safety, work-at-height, scaffolding, forklift, crane, first-aid, other]
+      enum:
+        [
+          basic-safety,
+          work-at-height,
+          scaffolding,
+          forklift,
+          crane,
+          first-aid,
+          diisocyanate-training,
+          other,
+        ]
     TemporaryMobile:
       description: Whether a site is a temporary or mobile construction site; unknown until recorded.
       type: string
@@ -11980,6 +12344,161 @@ components:
           required: [recordedAt]
           properties:
             recordedAt: { type: string, format: date-time }
+    HazardousProductFields:
+      type: object
+      required: [name, diisocyanates]
+      properties:
+        id: { type: string, format: uuid, description: Only when adding. }
+        version: { type: integer, description: Only when changing. }
+        name: { type: string, maxLength: 80 }
+        supplier: { type: [string, 'null'], maxLength: 80 }
+        sheetUrl:
+          { type: [string, 'null'], format: uri, maxLength: 500, description: An https address. }
+        sheetOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        sheetLanguage: { type: [string, 'null'], enum: [nl, fr, de, en, other, null] }
+        diisocyanates:
+          type: string
+          enum: ['yes', 'no', unknown]
+          description: What a person read on the label or the sheet; Flie derives it from nothing.
+    HazardousProduct:
+      allOf:
+        - $ref: '#/components/schemas/HazardousProductFields'
+        - type: object
+          required: [id, hasFile, version]
+          properties:
+            hasFile: { type: boolean }
+    SiteProducts:
+      type: object
+      required: [products]
+      properties:
+        products:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/HazardousProduct'
+              - type: object
+                required: [worksiteId, workOrderId, workOrderTitle, deliveredOn, inUse]
+                properties:
+                  worksiteId: { type: string, format: uuid }
+                  workOrderId: { type: [string, 'null'], format: uuid }
+                  workOrderTitle: { type: [string, 'null'] }
+                  deliveredOn:
+                    { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                  inUse:
+                    { type: boolean, description: False once the linked work order is accepted. }
+        deliveries:
+          type: array
+          description: Administrators only.
+          items:
+            type: object
+            required: [id, deliveredOn, supplierName, items]
+            properties:
+              id: { type: string, format: uuid }
+              deliveredOn: { $ref: '#/components/schemas/LocalDate' }
+              supplierName: { type: string }
+              items: { type: array, items: { type: string } }
+    WasteRemovalFields:
+      type: object
+      required: [removedOn, stream, carrier]
+      properties:
+        id: { type: string, format: uuid, description: Only when adding. }
+        version: { type: integer, description: Only when changing. }
+        removedOn: { $ref: '#/components/schemas/LocalDate' }
+        stream:
+          type: string
+          enum:
+            [
+              rubble,
+              wood,
+              metal,
+              plasterboard,
+              cellular-concrete,
+              roofing,
+              insulation,
+              plastic,
+              paper,
+              glass,
+              green,
+              hazardous,
+              asbestos,
+              mixed,
+              other,
+            ]
+        description: { type: [string, 'null'], maxLength: 120 }
+        wasteCode:
+          {
+            type: [string, 'null'],
+            description: The six digits of the European waste list,
+            as the paper states them.,
+          }
+        kilograms: { type: [integer, 'null'], minimum: 1, maximum: 1000000 }
+        carrier:
+          {
+            type: string,
+            enum: [collector, own],
+            description: Own waste driven by the company has no collector.,
+          }
+        transportMode: { type: [string, 'null'], enum: [road, rail, water, null] }
+        collectorRole: { type: [string, 'null'], enum: [collector, dealer, broker, null] }
+        collectorName: { type: [string, 'null'], maxLength: 80 }
+        collectorAddress: { type: [string, 'null'], maxLength: 160 }
+        collectorNumber: { type: [string, 'null'], maxLength: 20 }
+        destinationName: { type: [string, 'null'], maxLength: 80 }
+        destinationAddress: { type: [string, 'null'], maxLength: 160 }
+        destinationNumber: { type: [string, 'null'], maxLength: 20 }
+        processing:
+          type: [string, 'null']
+          enum:
+            [
+              landfill,
+              energy-recovery,
+              incineration,
+              reuse,
+              composting,
+              recycling,
+              sorting,
+              storage,
+              drying,
+              other,
+              null,
+            ]
+        documentKind:
+          {
+            type: [string, 'null'],
+            enum: [receipt, identification-form, traceability-document, other, null],
+          }
+        documentNumber: { type: [string, 'null'], maxLength: 60 }
+        paperPlace: { type: [string, 'null'], maxLength: 60 }
+        supplierInvoiceId:
+          type: [string, 'null']
+          format: uuid
+          description: Administrators only; a supervisor's change keeps the link that is there.
+    WasteRemoval:
+      allOf:
+        - $ref: '#/components/schemas/WasteRemovalFields'
+        - type: object
+          required: [id, worksiteId, hasPhoto, version]
+          properties:
+            worksiteId: { type: string, format: uuid }
+            hasPhoto: { type: boolean }
+    SiteWaste:
+      type: object
+      required: [enabled, removals]
+      properties:
+        enabled: { type: boolean }
+        removals: { type: array, items: { $ref: '#/components/schemas/WasteRemoval' } }
+        invoices:
+          type: array
+          description: Administrators only; received invoices marked as ones for this site's waste, without amounts.
+          items:
+            type: object
+            required: [id, kind, supplierName, number, issuedOn]
+            properties:
+              id: { type: string, format: uuid }
+              kind: { type: string, enum: [invoice, credit-note] }
+              supplierName: { type: string }
+              number: { type: string }
+              issuedOn: { $ref: '#/components/schemas/LocalDate' }
     InspectionDossier:
       type: object
       required:
@@ -11995,6 +12514,7 @@ components:
           qualifications,
           riskAssessments,
           equipment,
+          products,
           social,
           wellBeing,
         ]
@@ -12021,6 +12541,17 @@ components:
               engagements: { type: array, items: { type: object } }
         employers: { type: array, items: { type: object } }
         qualifications: { type: array, items: { type: object } }
+        products:
+          type: array
+          description: The hazardous products recorded for the site now, and what is recorded of each sheet (BC49).
+          items:
+            type: object
+            required: [name, diisocyanates, sheetOn, hasSheet]
+            properties:
+              name: { type: string }
+              diisocyanates: { type: string, enum: ['yes', 'no', unknown] }
+              sheetOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+              hasSheet: { type: boolean }
         riskAssessments:
           type: array
           items: { $ref: '#/components/schemas/SiteSafetyRecord' }
@@ -12200,6 +12731,10 @@ components:
         exemptionGround:
           description: Only on an exemption from basic safety training (422 otherwise).
           oneOf: [{ $ref: '#/components/schemas/ExemptionGround' }, { type: 'null' }]
+        trainingLevel:
+          type: [string, 'null']
+          enum: [general, intermediate, advanced, null]
+          description: The level a diisocyanate training's certificate names (BC49); null for every other kind.
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     SafetyQualification:
       type: object
@@ -12215,6 +12750,7 @@ components:
           validUntil,
           exemptionReason,
           exemptionGround,
+          trainingLevel,
           withdrawnOn,
           version,
         ]
@@ -12230,6 +12766,10 @@ components:
         exemptionReason: { type: [string, 'null'] }
         exemptionGround:
           oneOf: [{ $ref: '#/components/schemas/ExemptionGround' }, { type: 'null' }]
+        trainingLevel:
+          type: [string, 'null']
+          enum: [general, intermediate, advanced, null]
+          description: The level a diisocyanate training's certificate names (BC49); null for every other kind.
         withdrawnOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         version: { type: integer }
     SafetyRequirements:
@@ -12512,6 +13052,7 @@ components:
           workerFirstAid,
           workerDeliveries,
           workerVehiclePapers,
+          workerProductSheets,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -12525,6 +13066,7 @@ components:
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
+          wasteRegister,
           regionalWalloonSoil,
           regionalBrusselsSoil,
           regionalFlemishSoil,
@@ -12588,6 +13130,11 @@ components:
           description: >-
             Drivers read on the mileage card until when the inspection certificate of the vehicle they hold is valid
             (BC45); GET /me/vehicles carries the date only while this is on.
+        workerProductSheets:
+          type: boolean
+          description: >-
+            Workers open the safety data sheets of the sites they are assigned to today (BC49, ADR 0114);
+            GET /me/product-sheets lists them only while this is on.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]
@@ -12646,6 +13193,11 @@ components:
             Whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt (ADR 0031
             amendment of 23 December 2026). False by default: a new day is refused (409 choice-off) and stored days are
             left out of every answer except the person's export. Switching it off deletes no day.
+        wasteRegister:
+          type: boolean
+          description: >-
+            Whether the company keeps its waste removals per site in Flie (BC52, ADR 0115). False by default: none is
+            listed, added or changed (409 switched-off). Switching it off deletes nothing.
         weatherAbsences:
           type: boolean
           description: >-
@@ -12717,6 +13269,7 @@ components:
               limosaSeen,
               chainCheck,
               weatherAbsences,
+              wasteRegister,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -12734,6 +13287,7 @@ components:
             limosaSeen: { $ref: '#/components/schemas/CompanyChoiceChange' }
             chainCheck: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherAbsences: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            wasteRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     FirstAidCard:
       type: object

@@ -114,6 +114,24 @@ export type RouteId =
   | 'equipmentInspections.list'
   | 'equipmentInspections.add'
   | 'equipmentInspection.remove'
+  | 'hazardousProducts.list'
+  | 'hazardousProducts.add'
+  | 'hazardousProduct.update'
+  | 'hazardousProduct.remove'
+  | 'hazardousProduct.sheet.get'
+  | 'hazardousProduct.sheet.put'
+  | 'worksite.products.list'
+  | 'worksite.product.link'
+  | 'worksite.product.unlink'
+  | 'me.productSheets.list'
+  | 'worksite.wasteRemovals.list'
+  | 'worksite.wasteRemovals.add'
+  | 'worksite.wasteInvoice.link'
+  | 'worksite.wasteInvoice.unlink'
+  | 'wasteRemoval.update'
+  | 'wasteRemoval.remove'
+  | 'wasteRemoval.photo.get'
+  | 'wasteRemoval.photo.put'
   | 'accidents.list'
   | 'accidents.add'
   | 'accident.update'
@@ -612,6 +630,40 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  {
+    path: '/hazardous-products',
+    methods: { GET: 'hazardousProducts.list', POST: 'hazardousProducts.add' },
+  },
+  {
+    path: '/hazardous-products/:id',
+    methods: { PUT: 'hazardousProduct.update', DELETE: 'hazardousProduct.remove' },
+  },
+  {
+    path: '/hazardous-products/:id/sheet',
+    methods: { GET: 'hazardousProduct.sheet.get', PUT: 'hazardousProduct.sheet.put' },
+  },
+  { path: '/worksites/:id/products', methods: { GET: 'worksite.products.list' } },
+  {
+    path: '/worksites/:id/products/:productId',
+    methods: { PUT: 'worksite.product.link', DELETE: 'worksite.product.unlink' },
+  },
+  { path: '/me/product-sheets', methods: { GET: 'me.productSheets.list' } },
+  {
+    path: '/worksites/:id/waste-removals',
+    methods: { GET: 'worksite.wasteRemovals.list', POST: 'worksite.wasteRemovals.add' },
+  },
+  {
+    path: '/worksites/:id/waste-invoices/:invoiceId',
+    methods: { PUT: 'worksite.wasteInvoice.link', DELETE: 'worksite.wasteInvoice.unlink' },
+  },
+  {
+    path: '/waste-removals/:id',
+    methods: { PUT: 'wasteRemoval.update', DELETE: 'wasteRemoval.remove' },
+  },
+  {
+    path: '/waste-removals/:id/photo',
+    methods: { GET: 'wasteRemoval.photo.get', PUT: 'wasteRemoval.photo.put' },
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
   { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },

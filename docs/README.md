@@ -110,6 +110,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Inspection dossier decision | [docs/adr/0110-inspection-dossier.md](adr/0110-inspection-dossier.md) |
 | Equipment inspection register decision | [docs/adr/0111-equipment-inspections.md](adr/0111-equipment-inspections.md) |
 | Accident and first-aid log decision | [docs/adr/0112-accident-log.md](adr/0112-accident-log.md) |
+| Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |
+| Waste removals per site decision | [docs/adr/0115-waste-removals.md](adr/0115-waste-removals.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
 | Regional site rules as company choices decision | [docs/adr/0093-regional-rules-as-choices.md](adr/0093-regional-rules-as-choices.md) |

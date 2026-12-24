@@ -40,7 +40,8 @@ export type ChoiceCard =
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | 'wasteRegister';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -61,6 +62,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerFirstAid',
   'workerDeliveries',
   'workerVehiclePapers',
+  'workerProductSheets',
 ] as const;
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 type WorkerScreenValues = Readonly<Record<WorkerScreenField, boolean>>;
@@ -74,6 +76,7 @@ const SCREEN_LABELS: Readonly<Record<WorkerScreenField, MessageKey>> = {
   workerFirstAid: 'choices.workerScreens.firstAid',
   workerDeliveries: 'choices.workerScreens.deliveries',
   workerVehiclePapers: 'choices.workerScreens.vehiclePapers',
+  workerProductSheets: 'choices.workerScreens.productSheets',
 };
 const NO_SCREENS: WorkerScreenValues = {
   workerExpenseReceipts: false,
@@ -85,6 +88,7 @@ const NO_SCREENS: WorkerScreenValues = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerProductSheets: false,
 };
 
 export interface ChoiceChange {
@@ -113,6 +117,7 @@ export interface CompanyChoices {
   readonly workerFirstAid?: boolean;
   readonly workerDeliveries?: boolean;
   readonly workerVehiclePapers?: boolean;
+  readonly workerProductSheets?: boolean;
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
@@ -136,6 +141,8 @@ export interface CompanyChoices {
   readonly limosaSeen?: boolean;
   /** Whether whole days not worked because of the weather are recorded (BC6); off by default. */
   readonly weatherAbsences?: boolean;
+  /** Whether Flie keeps the waste removals per site (BC52); off by default. */
+  readonly wasteRegister?: boolean;
   readonly regionalWalloonSoil?: boolean;
   readonly regionalBrusselsSoil?: boolean;
   readonly regionalFlemishSoil?: boolean;
@@ -211,6 +218,10 @@ const CHAIN_CHECK: readonly Option<boolean>[] = [
 const WEATHER_ABSENCES: readonly Option<boolean>[] = [
   { value: false, label: 'choices.weatherAbsences.off', isDefault: true },
   { value: true, label: 'choices.weatherAbsences.on', isDefault: false },
+];
+const WASTE_REGISTER: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.wasteRegister.off', isDefault: true },
+  { value: true, label: 'choices.wasteRegister.on', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -1011,6 +1022,37 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('weatherAbsences') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-waste-register">
+            <h2 id="choice-waste-register">{{ i18n.t('choices.wasteRegister.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.wasteRegister.question') }}</legend>
+              @for (option of wasteRegister; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="wasteRegister"
+                    [value]="option.value"
+                    [checked]="draftWasteRegister() === option.value"
+                    (change)="draftWasteRegister.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+              <dd>{{ i18n.t('choices.wasteRegister.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.wasteRegister.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('wasteRegister') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -1084,6 +1126,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly limosaSeen = LIMOSA_SEEN;
   protected readonly chainCheck = CHAIN_CHECK;
   protected readonly weatherAbsences = WEATHER_ABSENCES;
+  protected readonly wasteRegister = WASTE_REGISTER;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -1120,6 +1163,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftLimosaSeen = signal(false);
   protected readonly draftChainCheck = signal(false);
   protected readonly draftWeatherAbsences = signal(false);
+  protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -1267,6 +1311,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
     this.draftChainCheck.set(choices.chainCheck ?? false);
     this.draftWeatherAbsences.set(choices.weatherAbsences ?? false);
+    this.draftWasteRegister.set(choices.wasteRegister ?? false);
   }
 
   private text(error: unknown): string {
@@ -1310,6 +1355,7 @@ export class CompanyChoicesPage implements OnInit {
           weatherListActivity: this.draftWeatherList(),
           limosaSeen: this.draftLimosaSeen(),
           weatherAbsences: this.draftWeatherAbsences(),
+          wasteRegister: this.draftWasteRegister(),
           regionalWalloonSoil: this.draftWalloonSoil(),
           regionalBrusselsSoil: this.draftBrusselsSoil(),
           regionalFlemishSoil: this.draftFlemishSoil(),

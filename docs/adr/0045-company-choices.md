@@ -161,3 +161,7 @@ Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d
 ## Amendment: whole days not worked because of the weather (24 December 2026)
 
 Decided by the project owner on 24 December 2026 as a setting of the company's administrator ([D-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18](../decisions-details.md#d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18)). One more card, off by default, asks whether supervisors and administrators record who was told not to come because of the weather, or arrived and could not start ([ADR 0091 amendment](0091-weather-stops.md#amendment-24-december-2026-whole-days-not-worked-as-a-company-choice)). Like the Limosa card it decides whether personal data is recorded, so it says what is recorded and who sees it, and the server refuses a new record while it is off. Migration 0151 adds `weather_absences` and its change stamp; a body without the field keeps the stored value.
+
+## Amendment: safety data sheets on the phone, and waste removals (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0114](0114-hazardous-products.md) and [ADR 0115](0115-waste-removals.md). The card on what a worker's phone shows gains one line, off by default: the safety data sheets of the sites a worker is assigned to today (`worker_product_sheets`, migration 0160). One more card, off by default, decides whether the company keeps its waste removals per site in Flie (`waste_register`, migration 0161); the server lists and accepts nothing while it is off.

@@ -391,6 +391,21 @@ export interface DemoText {
     readonly forklift: string;
     readonly inspector: string;
   };
+  /** Two invented hazardous products (BC49, ADR 0114). */
+  readonly products: {
+    readonly foam: string;
+    readonly primer: string;
+    readonly supplier: string;
+  };
+  /** Waste removals with an invented collector and sorting centre (BC52, ADR 0115). */
+  readonly waste: {
+    readonly rubble: string;
+    readonly timber: string;
+    readonly collector: string;
+    readonly address: string;
+    readonly destination: string;
+    readonly paperPlace: string;
+  };
   /** Two invented accidents, without an injury (BC37, ADR 0112). */
   readonly accidents: {
     readonly place: string;
@@ -652,6 +667,19 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       forklift: 'Heftruck magazijn (demo)',
       inspector: 'Keuringen Voorbeeld (demo)',
     },
+    products: {
+      foam: 'PU-schuim Voorbeeld (demo)',
+      primer: 'Primer Voorbeeld (demo)',
+      supplier: 'Bouwstoffen Voorbeeld (demo)',
+    },
+    waste: {
+      rubble: 'Afgekapte bezetting en baksteen (demo)',
+      timber: 'Bekistingshout (demo)',
+      collector: 'Containers Voorbeeld (demo)',
+      address: 'Voorbeeldstraat 1, 0000 Voorbeeld',
+      destination: 'Sorteercentrum Voorbeeld (demo)',
+      paperPlace: 'Map werf Mechelen (demo)',
+    },
     accidents: {
       place: 'Werf Mechelen, trappenhuis (demo)',
       ladder: {
@@ -904,6 +932,19 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       hoist: 'Monte-charge (démo)',
       forklift: 'Chariot élévateur du dépôt (démo)',
       inspector: 'Contrôles Exemple (démo)',
+    },
+    products: {
+      foam: 'Mousse PU Exemple (démo)',
+      primer: 'Primaire Exemple (démo)',
+      supplier: 'Matériaux Exemple (démo)',
+    },
+    waste: {
+      rubble: 'Enduit et briques démolis (démo)',
+      timber: 'Bois de coffrage (démo)',
+      collector: 'Conteneurs Exemple (démo)',
+      address: 'Rue de l’Exemple 1, 0000 Exemple',
+      destination: 'Centre de tri Exemple (démo)',
+      paperPlace: 'Classeur chantier de Malines (démo)',
     },
     accidents: {
       place: 'Chantier de Malines, cage d’escalier (démo)',

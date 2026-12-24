@@ -77,6 +77,8 @@ export interface CompanyChoiceValues {
   readonly workerDeliveries: boolean;
   /** Drivers read until when their vehicle's inspection certificate is valid (ADR 0049). */
   readonly workerVehiclePapers: boolean;
+  /** Workers open the safety data sheets of their sites of today (BC49, ADR 0114). */
+  readonly workerProductSheets: boolean;
   /**
    * The company's own count for the economic-unemployment notice, or null (unknown, the default).
    * Shown as the company's unvalidated value; it changes the page's advice only.
@@ -127,6 +129,11 @@ export interface CompanyChoiceValues {
    * shown.
    */
   readonly weatherAbsences: boolean;
+  /**
+   * Whether the company keeps its waste removals per site in Flie (BC52, ADR 0115). Off by default;
+   * while off the server lists, adds and changes none, and what is there stays.
+   */
+  readonly wasteRegister: boolean;
   readonly regionalWalloonSoil: boolean;
   readonly regionalBrusselsSoil: boolean;
   readonly regionalFlemishSoil: boolean;
@@ -161,6 +168,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerFirstAid',
   'workerDeliveries',
   'workerVehiclePapers',
+  'workerProductSheets',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
@@ -211,7 +219,8 @@ export type ChoiceCard =
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | 'wasteRegister';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -231,6 +240,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'limosaSeen',
   'chainCheck',
   'weatherAbsences',
+  'wasteRegister',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -263,6 +273,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerProductSheets: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
@@ -277,6 +288,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   weatherListActivity: null,
   limosaSeen: false,
   weatherAbsences: false,
+  wasteRegister: false,
   regionalWalloonSoil: false,
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
@@ -313,6 +325,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     limosaSeen: null,
     chainCheck: null,
     weatherAbsences: null,
+    wasteRegister: null,
   },
   version: 0,
 };
@@ -322,7 +335,8 @@ type Field = keyof CompanyChoiceValues;
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
- * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, the equipment register, the
+ * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
+ * `wasteRegister`, the equipment register, the
  * accident log or its years or the weather-list answer, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -408,6 +422,8 @@ export function readChoiceValues(
   if (typeof limosaSeen !== 'boolean') return { ok: false, field: 'limosaSeen' };
   const weatherAbsences = body['weatherAbsences'] ?? current.weatherAbsences;
   if (typeof weatherAbsences !== 'boolean') return { ok: false, field: 'weatherAbsences' };
+  const wasteRegister = body['wasteRegister'] ?? current.wasteRegister;
+  if (typeof wasteRegister !== 'boolean') return { ok: false, field: 'wasteRegister' };
   const walloonSoil = body['regionalWalloonSoil'] ?? current.regionalWalloonSoil;
   if (typeof walloonSoil !== 'boolean') return { ok: false, field: 'regionalWalloonSoil' };
   const brusselsSoil = body['regionalBrusselsSoil'] ?? current.regionalBrusselsSoil;
@@ -459,6 +475,7 @@ export function readChoiceValues(
       weatherListActivity: weatherList as WeatherListActivity | null,
       limosaSeen,
       weatherAbsences,
+      wasteRegister,
       regionalWalloonSoil: walloonSoil,
       regionalBrusselsSoil: brusselsSoil,
       regionalFlemishSoil: flemishSoil,
@@ -517,6 +534,7 @@ export function changedCards(
   if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   if (before.chainCheck !== after.chainCheck) changed.push('chainCheck');
   if (before.weatherAbsences !== after.weatherAbsences) changed.push('weatherAbsences');
+  if (before.wasteRegister !== after.wasteRegister) changed.push('wasteRegister');
   return changed;
 }
 

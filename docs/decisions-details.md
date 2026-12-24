@@ -155,6 +155,8 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915"></a>[BC36 with BC4: the owner accepts the Flemish chain check as a company setting](decisions/d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915.md)
 - <a id="d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18"></a>[Whole days not worked because of the weather become a company setting](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md)
 - <a id="d-95f0c843-acdb-4f1d-833b-f4830b14a1e8"></a>[The owner wants all sixteen proposed tickets, after-sales included](decisions/d-95f0c843-acdb-4f1d-833b-f4830b14a1e8.md)
+- <a id="d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39"></a>[BC49: hazardous products per site, their safety data sheets and the diisocyanate training](decisions/d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39.md)
+- <a id="d-89e333c7-c8f0-421a-8c9f-1c471a5cf456"></a>[BC52: waste removals per site as a company choice, off by default](decisions/d-89e333c7-c8f0-421a-8c9f-1c471a5cf456.md)
 
 ## D-81b38daf-017a-4081-88eb-6cad2d4b34a9
 

@@ -230,6 +230,9 @@ export const AUDIT_RECORD_TYPES = [
   'site-permit',
   'site-safety-record',
   'equipment-inspection',
+  // Hazardous products (BC49) and waste removals (BC52): their events go once the row is gone.
+  'hazardous-product',
+  'waste-removal',
   'accident',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.

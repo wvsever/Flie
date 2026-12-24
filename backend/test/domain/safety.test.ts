@@ -23,6 +23,7 @@ describe('reading a safety qualification (BC8, ADR 0039)', () => {
         validUntil: '2031-01-09',
         exemptionReason: null,
         exemptionGround: null,
+        trainingLevel: null,
         withdrawnOn: null,
       },
     });
@@ -36,6 +37,18 @@ describe('reading a safety qualification (BC8, ADR 0039)', () => {
       field: 'reference',
       reason: 'not-allowed',
     });
+  });
+
+  it('reads the level of a diisocyanate training, which has no exemption (BC49, ADR 0114)', () => {
+    const training = { kind: 'diisocyanate-training', obtainedOn: '2026-01-10' };
+    const read = readQualification({ ...training, trainingLevel: 'general' });
+    expect(read.ok && read.fields.trainingLevel).toBe('general');
+    // The server sets no last day itself: the form suggests one.
+    expect(read.ok && read.fields.validUntil).toBeNull();
+    expect(readQualification({ ...training, trainingLevel: 'expert' }).ok).toBe(false);
+    expect(readQualification({ ...base, trainingLevel: 'general' }).ok).toBe(false);
+    expect(readQualification({ ...training, exemptionReason: 'x' }).ok).toBe(false);
+    expect(readRequiredKinds(['diisocyanate-training']).ok).toBe(false);
   });
 
   it('reads the ground of a basic safety training exemption, and refuses it elsewhere', () => {

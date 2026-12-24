@@ -213,6 +213,11 @@ import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
 import * as equipmentInspections from '../application/equipment-inspections';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as hazardousProducts from '../application/hazardous-products';
+import { SHEET_MAX_BYTES } from '../domain/hazardous-products';
+import { D1HazardousProductStore } from './adapters/d1-hazardous-product-store';
+import * as wasteRemovals from '../application/waste-removals';
+import { D1WasteRemovalStore } from './adapters/d1-waste-removal-store';
 import * as accidentLog from '../application/accident-log';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import * as inspectionDossier from '../application/inspection-dossier';
@@ -1758,6 +1763,7 @@ const SITE_PERMIT_HANDLERS = {
           welcome: new D1WelcomeStore(c.env.DB),
           coordination: new D1SiteCoordinationStore(c.env.DB),
           choices: new D1CompanyChoicesStore(c.env.DB),
+          products: new D1HazardousProductStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2039,6 +2045,7 @@ const SITE_SAFETY_RECORD_HANDLERS = {
         prevention: new D1PreventionDocumentStore(c.env.DB),
         choices: new D1CompanyChoicesStore(c.env.DB),
         equipment: new D1EquipmentInspectionStore(c.env.DB),
+        products: new D1HazardousProductStore(c.env.DB),
       },
       c.actor,
       id(c),
@@ -2065,6 +2072,151 @@ const SITE_SAFETY_RECORD_HANDLERS = {
     }),
   'equipmentInspection.remove': siteRead(
     (c) => equipmentInspections.removeEquipmentInspection(equipmentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+function productDeps(c: Context): hazardousProducts.HazardousProductDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    products: new D1HazardousProductStore(c.env.DB),
+  };
+}
+
+/** The bytes of an uploaded file, or the answer to give when it is larger than allowed. */
+async function uploadedBytes(c: Context, max: number): Promise<Uint8Array | Response> {
+  const tooLarge = (): Response =>
+    problemResponse(
+      { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+      c.requestId,
+    );
+  if (Number(c.request.headers.get('content-length') ?? '0') > max) return tooLarge();
+  const bytes = new Uint8Array(await c.request.arrayBuffer());
+  return bytes.byteLength > max ? tooLarge() : bytes;
+}
+
+/** Hazardous products with their safety data sheets, per site (BC49, ADR 0114). */
+const HAZARDOUS_PRODUCT_HANDLERS = {
+  'hazardousProducts.list': siteRead(
+    (c) => hazardousProducts.listProducts(productDeps(c), c.actor),
+    (value) => value,
+  ),
+  'hazardousProducts.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await hazardousProducts.addProduct(productDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'hazardousProduct.update': siteMutation((c, b) =>
+    hazardousProducts.updateProduct(productDeps(c), c.actor, id(c), b),
+  ),
+  'hazardousProduct.remove': siteRead(
+    (c) => hazardousProducts.removeProduct(productDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'hazardousProduct.sheet.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, SHEET_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const result = await hazardousProducts.storeSheet(productDeps(c), c.actor, id(c), bytes);
+    return respond(c, result, (value) => value);
+  },
+  // Downloaded, never shown in Flie's own origin: a PDF from outside may hold anything.
+  'hazardousProduct.sheet.get': async (c) => {
+    const result = await hazardousProducts.readSheet(productDeps(c), c.actor, id(c));
+    if (!result.ok) return respond(c, result, () => null);
+    const { sizeBytes, object } = result.value;
+    const response = photoResponse(c, 'application/pdf', sizeBytes, object.body);
+    response.headers.set('content-disposition', 'attachment; filename="safety-data-sheet.pdf"');
+    response.headers.set('content-security-policy', "default-src 'none'; sandbox");
+    return response;
+  },
+  'worksite.products.list': siteRead(
+    (c) => hazardousProducts.readSiteProducts(productDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.product.link': siteMutation((c, b) =>
+    hazardousProducts.linkProduct(productDeps(c), c.actor, id(c), c.params['productId'] ?? '', b),
+  ),
+  'worksite.product.unlink': siteRead(
+    (c) =>
+      hazardousProducts.unlinkProduct(productDeps(c), c.actor, id(c), c.params['productId'] ?? ''),
+    (value) => value,
+  ),
+  'me.productSheets.list': siteRead(
+    (c) => hazardousProducts.readMyProductSheets(productDeps(c), c.actor),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+function wasteDeps(c: Context): wasteRemovals.WasteRemovalDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    waste: new D1WasteRemovalStore(c.env.DB),
+  };
+}
+
+/** Waste removals per site, while the company keeps them in Flie (BC52, ADR 0115). */
+const WASTE_REMOVAL_HANDLERS = {
+  'worksite.wasteRemovals.list': siteRead(
+    (c) => wasteRemovals.readSiteWaste(wasteDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.wasteRemovals.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await wasteRemovals.addWasteRemoval(wasteDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'wasteRemoval.update': siteMutation((c, b) =>
+    wasteRemovals.updateWasteRemoval(wasteDeps(c), c.actor, id(c), b),
+  ),
+  'wasteRemoval.remove': siteRead(
+    (c) => wasteRemovals.removeWasteRemoval(wasteDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'wasteRemoval.photo.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, PHOTO_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await wasteRemovals.storeReceiptPhoto(
+      wasteDeps(c),
+      c.actor,
+      id(c),
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value);
+  },
+  'wasteRemoval.photo.get': async (c) => {
+    const result = await wasteRemovals.readReceiptPhoto(wasteDeps(c), c.actor, id(c));
+    if (!result.ok) return respond(c, result, () => null);
+    const { contentType, sizeBytes, object } = result.value;
+    return photoResponse(c, contentType, sizeBytes, object.body);
+  },
+  'worksite.wasteInvoice.link': siteRead(
+    (c) =>
+      wasteRemovals.setWasteInvoice(
+        wasteDeps(c),
+        c.actor,
+        id(c),
+        c.params['invoiceId'] ?? '',
+        true,
+      ),
+    (value) => value,
+  ),
+  'worksite.wasteInvoice.unlink': siteRead(
+    (c) =>
+      wasteRemovals.setWasteInvoice(
+        wasteDeps(c),
+        c.actor,
+        id(c),
+        c.params['invoiceId'] ?? '',
+        false,
+      ),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3759,6 +3911,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...SITE_SAFETY_RECORD_HANDLERS,
+  ...HAZARDOUS_PRODUCT_HANDLERS,
+  ...WASTE_REMOVAL_HANDLERS,
   ...ACCIDENT_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
@@ -4089,10 +4243,18 @@ export default {
       hash: sha256Hex,
     };
     const now = deps.clock.now();
-    // The run makes a limited number of database calls, so the time zone is read once for all steps.
+    // The run makes a limited number of database calls, so the time zone and the retention periods
+    // are read once for all steps.
     const sites = siteDeps(env, deps);
     const timeZone = await sites.companyTimeZone();
-    const nightlySites = { ...sites, companyTimeZone: () => Promise.resolve(timeZone) };
+    const periods = await sites.retention.getPolicy();
+    const nightlySites = {
+      ...sites,
+      companyTimeZone: () => Promise.resolve(timeZone),
+      retention: Object.assign(new D1RetentionStore(env.DB), {
+        getPolicy: () => Promise.resolve(periods),
+      }),
+    };
     const result = await photos.photoMaintenance(nightlySites, now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
     const snagPhotos = await snags.snagPhotoMaintenance(nightlySites, now);
@@ -4115,6 +4277,12 @@ export default {
     // Purchases (BC13, ADR 0086): the same period, from the year they were closed. Counts only.
     const purchased = await purchases.purchaseMaintenance(nightlySites, now, period.before);
     console.log(JSON.stringify({ level: 'info', message: 'purchase maintenance', ...purchased }));
+    // Waste removals (BC52, ADR 0115): the period of ended records, never under five years.
+    const wasteLines = await wasteRemovals.wasteMaintenance(
+      { ...nightlySites, waste: new D1WasteRemovalStore(env.DB) },
+      now,
+    );
+    console.log(JSON.stringify({ level: 'info', message: 'waste maintenance', wasteLines }));
     const oauthRecords = await deleteExpiredOAuthRecords(
       env.DB,
       Math.floor(Date.parse(now) / 1000),

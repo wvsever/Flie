@@ -25,6 +25,8 @@
  * pipeline planned in the two weeks from that day (ADR 0090), which steps have a day recorded.
  * An administrator also gets the sites whose first planned day is still ahead, with their permits,
  * for the countdown of notices before a start (amendment of 24 December 2026).
+ * Of the hazardous products recorded for the planned sites (BC49, ADR 0114) only the name and whether
+ * they contain diisocyanates, where the answer is yes or unknown.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import {
@@ -44,6 +46,7 @@ import type { ChainStore } from './chain';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import { limosaSeenDays, type DossierStore } from './dossier';
 import type { GroundWorksStore, PipelineWorks } from './ground-works-ports';
+import { readyProducts, type HazardousProductStore, type ReadyProduct } from './hazardous-products';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
 import {
@@ -72,6 +75,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly choices: CompanyChoicesStore;
   readonly coordination: SiteCoordinationStore;
   readonly chain: ChainStore;
+  readonly products: HazardousProductStore;
 }
 
 /**
@@ -230,6 +234,8 @@ export interface ReadyCheckAnswer {
   readonly welcome: readonly EngagementWelcome[];
   /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
   readonly groundWorks: readonly ReadyGroundWorks[];
+  /** Products in use at the planned sites that contain diisocyanates, or may (BC49, ADR 0114). */
+  readonly products: readonly ReadyProduct[];
   /** Whether the company wants the note on plans not recorded as received (ADR 0069). */
   readonly groundPlansNote: boolean;
   /** Administrators only, and only while the company switched the check on (ADR 0045). */
@@ -426,6 +432,7 @@ export async function readyCheckInputs(
     answers,
     firstSiteDays,
     coordination,
+    products,
   ] = await Promise.all([
     deps.store.listWorkers(),
     deps.store.listEngagements(),
@@ -438,6 +445,7 @@ export async function readyCheckInputs(
     siteIds.length === 0 ? Promise.resolve([]) : deps.safety.listTemporaryMobile(),
     workerIds.size === 0 ? Promise.resolve([]) : deps.safety.firstSiteDays([...workerIds]),
     deps.coordination.listForSites(siteIds),
+    readyProducts(deps.products, siteIds),
   ]);
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
@@ -586,6 +594,7 @@ export async function readyCheckInputs(
       country: siteOf.get(order.worksiteId)?.country ?? HOME_COUNTRY,
       plansReceived: order.groundPlansReceived,
     })),
+    products,
     groundPlansNote: choices.groundPlansNote,
     ...(chainChecks === null ? {} : { chainChecks }),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
