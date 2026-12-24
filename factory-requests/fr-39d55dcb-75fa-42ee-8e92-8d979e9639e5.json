@@ -1,0 +1,969 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-39d55dcb-75fa-42ee-8e92-8d979e9639e5",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1773,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a61230f30236804325eeee80",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+      "startedAt": "2026-12-24T09:36:56Z",
+      "completedAt": "2026-12-24T09:46:24Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-integral-water-policy-decree-2018-codified",
+          "sourceSha256": "76e52dc62ff41050b554d537b6277b8e9291a1d29ef796b6159426599924a70b"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+          "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+          "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+        }
+      ],
+      "assigned": [
+        "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+        "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+        "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+          "inputSha256": "e22d8e924b7575360fa905fdabff2408bb501726e9b0b103d281db2a03eae81a",
+          "outputSha256": "1a6a02b6602509f7269c3f80908a698856513de8467b7ad2c0fc8de8838636c7",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations/3",
+              "explanation": "[Opus claude-w25-rev-a f1] The record's purpose is to state which dewatering discharges the \u00a7 5 limits reach ('dewatering water whose discharge is not classified'), yet it names only rubric 3 note h (dewatering exempted in rubric 53) and calls it unresolved whether discharge from a dewatering classified under subrubric 53.2 falls under the limits. The same archived rubric 3 text (version from 3 November 2026) answers this: rubric 3.8 classifies the discharge of dewatering water from a dewatering classified in rubric 53.1, 1\u00b0, 53.2 or 53.5 and lists four cases that are not classified (no annex 2C substances above the assessment values; none above ten times those values at most 1000 m\u00b3/day for at most six months; not potentially polluted water at most 1000 m\u00b3/day for at most six months; not potentially polluted water at most 1000 m\u00b3/day for public line infrastructure for the duration of the works). Those excepted discharges are 'voor de lozing niet ingedeeld' and so meet the \u00a7 5 limits, while a discharge classified under 3.8 is not reached by \u00a7 5, second subparagraph. For a construction site, where most dewaterings are classified under 53.2, this is the main route into the limits; omitting it and calling the point unresolved misstates the scope.",
+              "proposedCorrection": "Add rubric 3.8 (passage p-ab5c9999bcfb83604d2c17bd in flemish-vlarem-ii-1995, or the rubric 3 per-rubric source flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03, passage p-038ce67f10dff6c94c3455a6) as scope context, preferably by reference to lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506: discharges of dewatering water from a 53.1, 1\u00b0, 53.2 or 53.5 dewatering that fall within the 3.8 exceptions are not classified and are bound by the \u00a7 5 limits; discharges classified under 3.8 follow their own permit/sectoral regime. Replace the 'unresolved scope' sentence accordingly and keep only what really stays open (for example how 'potentially polluted' is assessed).",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Rubric 3.8 in the per-rubric source flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03 (version 1553162, from 3 November 2026, passage p-038ce67f10dff6c94c3455a6) reads 'Het lozen van bemalingswater, afkomstig van een bemaling, ingedeeld in rubriek 53.1, 1\u00b0, 53.2 of 53.5.' and 'De volgende inrichtingen zijn niet ingedeeld in deze rubriek:' followed by cases a) to d), quoted as e16-e21. A new condition states rubric 3.8 and its four unclassified cases as scope context with a reference to lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506 (which states its classes): such a discharge, unless another subrubric of rubric 3 classifies it, is dewatering water 'dat voor de lozing niet ingedeeld is' (e2) and is reached by the \u00a7 5 limits; a discharge classified under 3.8 is not. The 'unresolved scope' limitation is replaced: what stays open is whether another subrubric (such as 3.4) can classify a discharge 3.8 leaves unclassified ('niet ingedeeld in deze rubriek' is limited to 3.8), whether water within exception a) or b) is 'niet-verontreinigd bemalingswater' under art. 6.2.2.1.1 \u00a7 1, 4\u00b0, and the case assessment of 'potentieel verontreinigd bemalingswater' (defined in art. 1.1.2, read in the Codex copy of 13 December 2026). Title and quantities updated.",
+              "resolutionEvidence": [
+                "e2",
+                "e16",
+                "e17",
+                "e18",
+                "e19",
+                "e20",
+                "e21",
+                "p-038ce67f10dff6c94c3455a6"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/3",
+              "explanation": "[Opus claude-w25-rev-a f2] The section 6.2.2 scope (non-polluted dewatering water, municipalities with a definitively adopted zoning plan) and rubric 3 note h are already stated in the ACTIVE scope record lk-a0aeede0-3e44-43cd-99b8-f90a41631124, and the water-policy-decree context is held in lk-84133a1c-d40c-4a0c-886d-54385754537d; this reference record repeats them rather than linking them.",
+              "proposedCorrection": "Link these context items to lk-a0aeede0-3e44-43cd-99b8-f90a41631124 and lk-84133a1c-d40c-4a0c-886d-54385754537d instead of restating them, or note the overlap explicitly.",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted as a cross-reference. The section 6.2.2 scope condition and the rubric 3 note 2 h) condition now name lk-a0aeede0-3e44-43cd-99b8-f90a41631124, where both are also stated (its e5, e7 and e12 quote the same passages), and the water-policy-decree condition names lk-84133a1c-d40c-4a0c-886d-54385754537d, which states art. 2.6.2.1 as a rule. The context items stay, labelled, because the scope of the \u00a7 5 limits is what this reference record is for; no typed relationship was added.",
+              "resolutionEvidence": [
+                "e8",
+                "e9",
+                "e10",
+                "e14",
+                "e15"
+              ]
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/conditions/3",
+              "explanation": "[Opus claude-w25-rev-b f1] The section 6.2.2 scope statement (art. 6.2.2.1.1 \u00a7 1, 4\u00b0, and the zoning-plan condition) and rubric 3 note 2 h) are also stated in lk-a0aeede0-3e44-43cd-99b8-f90a41631124. This record is now a context reference rather than a second rule statement, so this is overlap and not a true duplicate. A cross-reference would avoid restating them in two places.",
+              "proposedCorrection": "Name lk-a0aeede0-3e44-43cd-99b8-f90a41631124 in the section 6.2.2 scope condition, or link it with a relationship.",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same point as f2: the section 6.2.2 scope condition and the rubric 3 note 2 h) condition now name lk-a0aeede0-3e44-43cd-99b8-f90a41631124.",
+              "resolutionEvidence": [
+                "e8",
+                "e9",
+                "e10"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-070110455d009df6ac93da7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6faa975d393413120da213da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-feb5ff32856e85da5a15671c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-038ce67f10dff6c94c3455a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-638b4e6340bf9254e701d353",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e00d013f49a9c02a4fff279b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa"
+          },
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995, flemish-vlarem-ii-1995-codex-2026-12-13 and the per-rubric annex 1 sources) were used.",
+            "Water-catchment decrees of 1985 (flemish-water-catchment-activities-decree-1985, flemish-water-catchment-delineation-decree-1985): not read for dewatering.",
+            "Conditions for a discharge classified under rubric 3.8 (sectoral conditions or permit): not read."
+          ],
+          "notes": "LR5 improvement 2026-12-24: rubric 3.8 added as scope context of the \u00a7 5 limits; open scope points narrowed; cross-references to lk-a0aeede0, lk-84133a1c and lk-5ab0ef1b."
+        },
+        {
+          "propositionId": "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+          "inputSha256": "58a42d9a4684640535b10482f60e2d7f1136d7b2ec03b6db4677d4afaff7eecf",
+          "outputSha256": "1403c8b7e3978bef497884a6c9257a776bde8eca418a03b4107169fa0a30f373",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 4.1.9.5.1 \u00a7 1, 3\u00b0 b) to d) (information on documents that third-party undertakings must publish with their permit applications where management has a right of inspection, the information needed to give opinions with full knowledge, and any voluntary EMAS participation) are also operator duties towards the committee. The record says they were read but not claimed, yet calls itself the content statement of \u00a7 1; a reader could take the action list as complete.",
+              "proposedCorrection": "Add \u00a7 1, 3\u00b0 b) to d) to the action with quotations, or say in the title and action that they are left out on purpose and are covered nowhere else.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 4.1.9.5.1 \u00a7 1, 3\u00b0, b) to d) (passage p-c50ed17d8818122bccfaa0d7) is quoted as e11 and added to the title and the action, so the action now covers \u00a7 1, 1\u00b0 to 6\u00b0; the limitation that said b) to d) were read but not claimed is corrected. The currency limitation now states that the Codex copy of 13 December 2026 lists arts. 4.1.9.1.1 and 4.1.9.5.1 only as 03/11/2026 - ... with the same text.",
+              "resolutionEvidence": [
+                "e9",
+                "e11",
+                "p-c50ed17d8818122bccfaa0d7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-77bb25f05e5556b37ad3644c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92e4f4bb2c0fe93befa13ff2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c50ed17d8818122bccfaa0d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eeec1c90943cadc8ea8659ae",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995, flemish-vlarem-ii-1995-codex-2026-12-13 and the per-rubric annex 1 sources) were used.",
+            "Federal labour law on setting up a committee for prevention and protection at work: outside the record's claim, not read."
+          ],
+          "notes": "LR5 improvement 2026-12-24: \u00a7 1, 3\u00b0, b) to d) quoted and added; currency limitation updated."
+        },
+        {
+          "propositionId": "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8",
+          "inputSha256": "adf08568c5efd532917abe44387cdc92e8759619f13354b1f83f9250fd7513e6",
+          "outputSha256": "d1ccf2fb3006fc74c4710f8bc54457ce407f3af026e66b057ea8d01bd6e82b45",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 6.5.5.5 also puts certificate duties on a different actor, the recognised technician or environmental expert: from 1 March 2009 for buried tanks, with reasons when a tank is filled, and from 1 October 2019 for removed above-ground tanks. Both are triggered by the same decommissioning and give evidence of it, so keeping them here is defensible. A separate certificate record would be cleaner if the minister sets the certificate's content.",
+              "proposedCorrection": "Optionally state the technician's certificate duties in their own record linked to this one; otherwise explain in the limitations why they are kept here.",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Resolved by the reviewer's second option: a limitation now explains why the technician's or expert's certificate duties stay in this record (art. 6.5.5.5 ties them to the same decommissioning and they attest that it followed the rules of the trade) and notes the minister's power over the certificate's content and form ('De Vlaamse minister kan de verdere minimaal vereiste inhoud en de vorm van het attest vaststellen'), also raised in the notes of claude-w25-rev-a. No split: the reviewer called keeping them here defensible. The currency limitation now reflects the Codex copy of 13 December 2026.",
+              "resolutionEvidence": [
+                "e3",
+                "e5",
+                "p-a430c144d87dbdee2cd50dd1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a430c144d87dbdee2cd50dd1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0f774482b41e248fe316019b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995, flemish-vlarem-ii-1995-codex-2026-12-13 and the per-rubric annex 1 sources) were used.",
+            "Ministerial decree on the content and form of the decommissioning certificate: not archived/read."
+          ],
+          "notes": "LR5 improvement 2026-12-24: limitations only (why the certificate duties stay here, ministerial power, currency)."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9463 propositions, worktree at main 752622393c7e with the three corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "exit 0; 9463 records, 3569 edges, 0 errors, 30 warnings (none on the assigned records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-0c095f3f-6462-47ec-a02d-edb50c37b489",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true at main 20ee02a0698d; only INFO DIFFERS_FROM_MAIN"
+        },
+        {
+          "command": "Factory validate.history fr-56731b8b-4a39-403e-abb9-84da59b2fe1f",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings name the inputSha256 -> outputSha256 used here"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-a61230f30236804325eeee80, fence 1773 (scope improvement:lp-814a9c83130b05e2c1a6a6e0), routed by improvement.plan fr-0094364f-2282-4f64-b125-884f64f4adb2. Findings handled: the FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-814a9c83130b05e2c1a6a6e0 (one MAJOR, four MINOR), all resolved. Twin defect reported, not edited: unassigned lk-7b940a3b-d70e-4225-92d9-29eb66c0892e reads \u00a7 5 as applying 'only to non-classified dewatering' and does not mention rubric 3.8."
+    },
+    "propositions": {
+      "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+        "kind": "obligation",
+        "title": "VLAREM II art. 4.1.9.5.1 \u00a7 1, with \u00a7 2 as context (version from 3 November 2026): towards the committee for prevention and protection at work, the operator of a class 1 or 2 installation sends a copy of the annual environmental report before 1 April of the following year, any validated environmental statement and all relevant environmental or external-safety documents required by environmental rules; makes the report's annexes and other relevant documents available; gives it information about the coordinator's resources, about the documents third undertakings must make public with their permit application where its own management has a right of inspection, so that it can give opinions with full knowledge, and on any voluntary participation in the environmental management and audit system; informs it about changes that worsen or create environmental or external-safety risks and the use or manufacture of new products; explains on request; and gives a detailed annual explanation of its environmental policy at a committee meeting (\u00a7 1); \u00a7 2 on the committee's own advisory task is context",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-77bb25f05e5556b37ad3644c",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "Ze zijn van toepassing op de ingedeelde inrichtingen of activiteiten die in de indelingslijst zijn ingedeeld in de eerste of tweede klasse."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-92e4f4bb2c0fe93befa13ff2",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "ART 4.1.9.5.1. (vanaf 2026-11-03)"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c50ed17d8818122bccfaa0d7",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "\u00a71. De exploitant heeft ten aanzien van het comit\u00e9 voor preventie en bescherming op het werk de volgende verplichtingen:\n1\u00b0 de volgende documenten bezorgen:\na) v\u00f3\u00f3r 1 april van het jaar dat volgt op het jaar waarop het betrekking heeft, een afschrift van het milieujaarverslag, vermeld in artikel 4.1.8.2;\nb) in voorkomend geval, een afschrift van de gevalideerde milieuverklaring;\nc) alle relevante documenten die verband houden met het milieu of de externe veiligheid en die door de milieureglementering opgelegd zijn;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c50ed17d8818122bccfaa0d7",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "2\u00b0 de volgende documenten ter beschikking stellen:\na) v\u00f3\u00f3r 1 april van het jaar dat volgt op het jaar waarop het betrekking heeft, het afschrift van de bijlagen bij het milieujaarverslag, vermeld in artikel 4.1.8.2;\nb) alle al dan niet door de milieureglementering opgelegde relevante documenten die verband houden met het milieu en/of de externe veiligheid;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c50ed17d8818122bccfaa0d7",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "4\u00b0 inlichten over de wijzigingen die aangebracht zijn aan de fabricatieproced\u00e9s, de toegepaste technieken of de installaties als ze de bestaande risico's voor het milieu of de externe veiligheid zouden verergeren of nieuwe risico\u2019s zouden vormen, alsook bij het aanwending of fabricage van nieuwe producten;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c50ed17d8818122bccfaa0d7",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "5\u00b0 de toelichting bezorgen waarnaar een lid van het comit\u00e9 voor preventie en bescherming op het werk met betrekking tot het milieu of de externe veiligheid vraagt;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c50ed17d8818122bccfaa0d7",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "6\u00b0 jaarlijks een omstandige toelichting geven op een vergadering van het comit\u00e9 voor preventie en bescherming op het werk over het milieubeleid dat de onderneming voert."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-eeec1c90943cadc8ea8659ae",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "heeft, naast de andere taken vermeld in deze afdeling, hoofdzakelijk tot taak alle middelen na te sporen en voor te stellen, alsook actief bij te dragen tot alles wat wordt ondernomen in het kader van de bedrijfsinterne milieuzorg. Om die taak te volbrengen, moet het inzonderheid adviezen uitbrengen en voorstellen formuleren over:"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c50ed17d8818122bccfaa0d7",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "3\u00b0 informatie verstrekken:\na) over het hulppersoneel, de lokalen, het materiaal en de middelen die de exploitant ter uitvoering van artikel 3.2.3 van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid ter beschikking stelt van de milieuco\u00f6rdinator;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-eeec1c90943cadc8ea8659ae",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "1\u00b0 het beleid inzake bedrijfsinterne milieuzorg dat de onderneming voert;\n2\u00b0 het milieujaarverslag, vermeld in artikel 4.1.8.2, en de andere documenten, alsook de toelichting en inlichtingen die de exploitant respectievelijk de milieuco\u00f6rdinator overeenkomstig dit reglement aan het comit\u00e9 moeten verstrekken."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c50ed17d8818122bccfaa0d7",
+            "versionId": "",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "b) over de inlichtingen, verslagen, adviezen en documenten die derde ondernemingen ter gelegenheid van hun aanvraag van een omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit openbaar moeten maken als de eigen bedrijfsleiding ten opzichte van die documenten een inzagerecht kan doen gelden;\nc) om met volledige kennis van zaken adviezen te kunnen uitbrengen;\nd) in voorkomend geval, over vrijwillige deelneming aan het milieubeheer- en milieuauditsysteem;"
+          }
+        ],
+        "actor": {
+          "text": "The operator of a classified installation of the first or second class that has a committee for prevention and protection at work.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Sends the committee the copy of the annual environmental report, any validated environmental statement and relevant environmental or external-safety documents; makes annexes and other relevant documents available; gives information on the staff, rooms, equipment and resources it puts at the environmental coordinator's disposal, on the information, reports, opinions and documents that third undertakings must make public when applying for an environmental permit for the classified installation or activity where its own management has a right of inspection of them, information enabling the committee to give opinions with full knowledge, and, where applicable, information on voluntary participation in the environmental management and audit system; informs it of changes to manufacturing processes, techniques or installations that would worsen existing or create new environmental or external-safety risks, and of the use or manufacture of new products; explains on a member's request; and gives a detailed annual explanation of its environmental policy at a committee meeting.",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e9",
+            "e11"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The section applies to classified installations of the first or second class.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Context, not a duty of the operator: under \u00a7 2 the committee's main task is to seek, propose and actively contribute to in-house environmental care, which it does by giving opinions and proposals (on the policy and on the annual environmental report among other subjects); the operator's duties serve that task.",
+            "evidenceIds": [
+              "e8",
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Article 4.1.9.5.1 is shown in its version from 3 November 2026.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The copy of the annual environmental report and its annexes are provided before 1 April of the year following the year they concern; the policy explanation is given every year.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144\u2026); art. 4.1.9.5.1 is shown in its version 'vanaf 2026-11-03'. The later Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists arts. 4.1.9.1.1 and 4.1.9.5.1 in its table of contents only as 03/11/2026 - ..., with no later or future version, and its text of art. 4.1.9.5.1 is the same; the Official Gazette texts of the amending decrees were not read.",
+          "The duty to set up a committee for prevention and protection at work (from 50 workers) is federal labour law and not covered; where no committee exists, the text elsewhere refers to the union delegation (not read here). \u00a7 1, 1\u00b0-6\u00b0 and \u00a7 2 are quoted. The last line of \u00a7 1, 2\u00b0 ('inzonderheid de inlichtingen, verslagen, adviezen en documenten \u2026' that the undertaking must give the authorities or keep for inspection) is not quoted; it illustrates the documents of 2\u00b0, b).",
+          "Overlap: lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 records that art. 15 of the amending decree of 1 October 2026 (flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01) enacted this article and when it took effect; since its LR5 improvement of 24 December 2026 it is an amendment record that depends on this proposition for the content of art. 4.1.9.5.1. This proposition is the content statement of \u00a7 1 from the consolidated text, including the validated environmental statement (\u00a7 1, 1\u00b0, b)) and the information on the coordinator's resources (\u00a7 1, 3\u00b0, a)); \u00a7 2 is kept only as context.",
+          "The annual report copy is due only where the company must file an annual environmental report (see the proposition on arts. 4.1.8.1-4.1.8.2).",
+          "LR5 improvement 2026-12-24: the duplicate finding of two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-b64aca53a888bf72f3d697cd) is resolved by the earlier narrowing of lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6 to the amendment; no merge was made. Following a GPT-6.2 review, the action now names the use or manufacture of new products (\u00a7 1, 4\u00b0), and the committee's own task (\u00a7 2) is marked as context and removed from the rule in the title.",
+          "LR5 improvement 2026-12-24 (final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-814a9c83130b05e2c1a6a6e0): following the review of claude-w25-rev-b, \u00a7 1, 3\u00b0, b) to d) (information on third undertakings' permit documents where management has a right of inspection, information to give opinions with full knowledge, voluntary participation in the environmental management and audit system) is quoted (e11) and added to the title and action, so that the action covers all of \u00a7 1; the currency limitation now reflects the Codex copy of 13 December 2026.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Claude Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+        "kind": "reference",
+        "title": "Scope and context of VLAREM II art. 6.2.2.1.2 \u00a7 5 (version from 8 April 2025) on discharging dewatering water, whose cascade condition and discharge limits are stated as a rule in lk-7b940a3b-d70e-4225-92d9-29eb66c0892e: the limits bind dewatering water whose discharge is not classified; section 6.2.2 covers the discharge of non-polluted dewatering water in municipalities whose municipal zoning plan is definitively adopted; rubric 3 leaves unclassified the discharge of dewatering water exempted in rubric 53, which outside protection zone type III exempts, among others, a dewatering technically necessary for works or utilities pumping less than 1,000 m\u00b3 a day and less than 10,000 m\u00b3 a year with a lowering of at most four metres for at most fourteen days; rubric 3.8 classifies the discharge of dewatering water from a dewatering classified in rubric 53.1, 1\u00b0, 53.2 or 53.5 but does not classify in that rubric four cases (no annex 2C hazardous substances above the assessment values; none above ten times those values at most 1,000 m\u00b3 a day for at most six months; water other than potentially polluted water at most 1,000 m\u00b3 a day for at most six months or for public line infrastructure for the duration of the works), which are therefore reached by the limits unless another subrubric classifies them, while a discharge classified under rubric 3.8 is not; the express consent of the sewage plant operator for volumes above 10 m\u00b3 an hour is set by \u00a7 5, while the integral water policy decree ties the sanitation contract for water from a bronbemaling to a written permission of the Vennootschap under a VLAREM II provision that the current text no longer has",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-070110455d009df6ac93da7e",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "Bemalingswater mag pas geloosd worden als dat conform de stappen van de bemalingscascade, vermeld in artikel 5.53.6.1.3, 5.53.6.1/1.3 en 5.53.6.5.2, is toegelaten."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-070110455d009df6ac93da7e",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "Het te lozen bemalingswater dat voor de lozing niet ingedeeld is, voldoet aan de volgende voorwaarden:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-070110455d009df6ac93da7e",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "1\u00b0 de pH van het geloosde bemalingswater bedraagt niet meer dan 9 of niet minder dan 6,5."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-070110455d009df6ac93da7e",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "Voor de bepaling van de grenswaarden van de pH kan de natuurlijke pH van het grondwater, vermeld in artikel 2 van bijlage 2.4.1, die bij dit besluit is gevoegd, aangenomen worden als die pH meer dan 9 of minder dan 6,5 bedraagt;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-070110455d009df6ac93da7e",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "2\u00b0 het biochemische zuurstofverbruik in vijf dagen bij 20 \u00b0C in het geloosde bemalingswater bedraagt niet meer dan 25 milligram zuurstofverbruik per liter;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-070110455d009df6ac93da7e",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "3\u00b0 in het geloosde bemalingswater wordt 60 milligram per liter voor de zwevende stoffen niet overschreden."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-070110455d009df6ac93da7e",
+            "versionId": "",
+            "versionStart": "2025-04-08",
+            "versionEnd": "",
+            "quote": "Volumes groter dan 10 m\u00b3 per uur worden alleen geloosd in een openbare riolering die is aangesloten op een rioolwaterzuiveringsinstallatie, na de uitdrukkelijke toelating van de exploitant van die installatie."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-6faa975d393413120da213da",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "4\u00b0 niet-verontreinigd bemalingswater;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-6faa975d393413120da213da",
+            "versionId": "",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "Deze bepalingen gelden voor lozingen in die gemeenten waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+            "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024",
+            "passageId": "p-feb5ff32856e85da5a15671c",
+            "versionId": "1553162",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "3. | | h) | | de lozing van bemalingswater dat uitgezonderd is in rubriek 53;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "De hierna vermelde inrichtingen die buiten beschermingszone type III liggen zijn niet ingedeeld:"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "d. een bemaling die technisch noodzakelijk is voor de volledige verwezenlijking van werken of de aanleg van nutsvoorzieningen"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+            "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0",
+            "passageId": "p-616080d736b9a0de54f47319",
+            "versionId": "1553171",
+            "versionStart": "2026-11-03",
+            "versionEnd": "2027-09-25",
+            "quote": "met een opgepompt debiet van minder dan 1000 m\u00b3 per dag en minder dan 10.000 m\u00b3 per jaar en een verlaging van het grondwaterpeil tot maximaal vier meter onder het maaiveld gedurende een periode van maximaal veertien dagen na de opstart van de bemaling."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-integral-water-policy-decree-2018-codified",
+            "sourceSha256": "76e52dc62ff41050b554d537b6277b8e9291a1d29ef796b6159426599924a70b",
+            "passageId": "p-638b4e6340bf9254e701d353",
+            "versionId": "",
+            "versionStart": "2023-01-23",
+            "versionEnd": "",
+            "quote": "Het saneringscontract heeft betrekking op de sanering van het geloosde afvalwater dat afkomstig is uit de normale bedrijfsactiviteiten, vermeld in de omgevings- of lozingsvergunning of dat afkomstig is uit een bronbemaling waarvoor een schriftelijke toelating van de Vennootschap verkregen werd overeenkomstig artikel 5.53.6.1.1, \u00a72, van titel II van het Vlarem."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-integral-water-policy-decree-2018-codified",
+            "sourceSha256": "76e52dc62ff41050b554d537b6277b8e9291a1d29ef796b6159426599924a70b",
+            "passageId": "p-e00d013f49a9c02a4fff279b",
+            "versionId": "",
+            "versionStart": "2023-01-23",
+            "versionEnd": "",
+            "quote": "3\u00b0 en maakt het voorwerp uit van een omgevings- of lozingsvergunning of een schriftelijke toelating van de Vennootschap voor het lozen van water afkomstig van een bronbemaling overeenkomstig artikel 5.53.6.1.1, \u00a72, van titel II van het Vlarem."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+            "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024",
+            "passageId": "p-038ce67f10dff6c94c3455a6",
+            "versionId": "1553162",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "Het lozen van bemalingswater, afkomstig van een bemaling, ingedeeld in rubriek 53.1, 1\u00b0, 53.2 of 53.5."
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+            "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024",
+            "passageId": "p-038ce67f10dff6c94c3455a6",
+            "versionId": "1553162",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "De volgende inrichtingen zijn niet ingedeeld in deze rubriek:"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+            "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024",
+            "passageId": "p-038ce67f10dff6c94c3455a6",
+            "versionId": "1553162",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "a) het, al dan niet via een afvalwaterzuiveringsinstallatie, lozen van bemalingswater dat geen gevaarlijke stoffen bevat als vermeld in bijlage 2C, die bij dit besluit is gevoegd, in concentraties die hoger zijn dan de toetsingswaarden, vermeld in artikel 4.2.9.1, \u00a73, 4\u00b0, van dit besluit;"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+            "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024",
+            "passageId": "p-038ce67f10dff6c94c3455a6",
+            "versionId": "1553162",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "b) het, al dan niet via een afvalwaterzuiveringsinstallatie, lozen van bemalingswater dat geen gevaarlijke stoffen bevat als vermeld in bijlage 2C, die bij dit besluit is gevoegd, in concentraties die hoger zijn dan tien keer de toetsingswaarden, vermeld in artikel 4.2.9.1, \u00a73, 4\u00b0, van dit besluit, met een maximaal debiet van 1000 m\u00b3 per dag bij een bemaling met een duur van maximaal zes maanden;"
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+            "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024",
+            "passageId": "p-038ce67f10dff6c94c3455a6",
+            "versionId": "1553162",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "c) het, al dan niet via een afvalwaterzuiveringsinstallatie, lozen van ander bemalingswater dan potentieel verontreinigd bemalingswater van maximaal 1000m\u00b3 per dag bij een bemaling van maximaal zes maanden;"
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+            "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024",
+            "passageId": "p-038ce67f10dff6c94c3455a6",
+            "versionId": "1553162",
+            "versionStart": "2026-11-03",
+            "versionEnd": "",
+            "quote": "d) het, al dan niet via een afvalwaterzuiveringsinstallatie, lozen van ander bemalingswater dan potentieel verontreinigd bemalingswater van maximaal 1000m\u00b3 per dag bij een bemaling voor de aanleg van lijninfrastructuur met openbaar karakter voor de duur van de werken."
+          }
+        ],
+        "actor": {
+          "text": "Whoever discharges dewatering water whose discharge is not classified; the paragraph names no specific person (on a building site this may be the contractor, a specialised dewatering company or the client, depending on who runs the dewatering).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Reads the cascade condition and discharge limits of art. 6.2.2.1.2 \u00a7 5, stated in lk-7b940a3b-d70e-4225-92d9-29eb66c0892e, together with the scope and context below: which dewatering discharges they reach, where section 6.2.2 applies, and how the plant operator's consent relates to the sanitation contract of the water policy decree.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The rule itself (stated in lk-7b940a3b-d70e-4225-92d9-29eb66c0892e): dewatering water may be discharged only when the steps of the dewatering cascade of arts. 5.53.6.1.3, 5.53.6.1/1.3 and 5.53.6.5.2 allow it.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The limits of \u00a7 5 bind dewatering water whose discharge is not classified; the limits themselves (pH between 6.5 and 9 or the natural groundwater pH, BOD5 at most 25 mg/l, suspended solids at most 60 mg/l) are quoted here only to fix what the scope statements refer to and are stated as a rule in lk-7b940a3b-d70e-4225-92d9-29eb66c0892e.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "The rule itself (stated in lk-7b940a3b-d70e-4225-92d9-29eb66c0892e): volumes above 10 m\u00b3 an hour are discharged only into a public sewer connected to a sewage treatment plant, after the express consent of that plant's operator.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "Section 6.2.2 covers the discharge of non-polluted dewatering water in municipalities whose municipal zoning plan is definitively adopted (this scope is stated as a rule in lk-a0aeede0-3e44-43cd-99b8-f90a41631124).",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Context from the classification list: rubric 3 leaves unclassified the discharge of dewatering water exempted in rubric 53 (note 2 h), also stated in lk-a0aeede0-3e44-43cd-99b8-f90a41631124), and rubric 53 does not classify, outside protection zone type III, a dewatering technically necessary for works or utilities pumping less than 1,000 m\u00b3 a day and less than 10,000 m\u00b3 a year with a lowering of at most four metres below ground level for at most fourteen days after start-up.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "text": "Context from the classification list, rubric 3.8 (version from 3 November 2026; its classes are stated in lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506): rubric 3.8 classifies the discharge of dewatering water from a dewatering classified in rubric 53.1, 1\u00b0, 53.2 or 53.5, but does not classify in that rubric the discharge, with or without a treatment installation, of dewatering water that a) contains no annex 2C hazardous substances in concentrations above the assessment values of art. 4.2.9.1 \u00a7 3, 4\u00b0; b) contains none above ten times those values, at most 1,000 m\u00b3 a day for a dewatering of at most six months; c) is other than potentially polluted dewatering water, at most 1,000 m\u00b3 a day for a dewatering of at most six months; or d) is other than potentially polluted dewatering water, at most 1,000 m\u00b3 a day for a dewatering for public line infrastructure for the duration of the works. Such a discharge, unless another subrubric of rubric 3 classifies it, is dewatering water whose discharge is not classified and is reached by the limits of \u00a7 5; a discharge classified under rubric 3.8 is not.",
+            "evidenceIds": [
+              "e2",
+              "e16",
+              "e17",
+              "e18",
+              "e19",
+              "e20",
+              "e21"
+            ]
+          },
+          {
+            "text": "Context from the integral water policy decree (art. 2.6.2.1 \u00a7\u00a7 1 and 2, 3\u00b0, stated as a rule in lk-84133a1c-d40c-4a0c-886d-54385754537d): the sanitation contract the Vennootschap concludes covers waste water from a bronbemaling for which its written permission was obtained under VLAREM II art. 5.53.6.1.1 \u00a7 2, and that water must be covered by a permit or by such a permission; the permission precedes the contract and is not the contract itself.",
+            "evidenceIds": [
+              "e14",
+              "e15"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Rubric 53 exception d (context): less than 1,000 m\u00b3 a day, less than 10,000 m\u00b3 a year, lowering at most 4 m, at most 14 days.",
+            "evidenceIds": [
+              "e13"
+            ]
+          },
+          {
+            "text": "Rubric 3.8 exceptions (context): b) to d) at most 1,000 m\u00b3 a day; b) and c) for a dewatering of at most six months.",
+            "evidenceIds": [
+              "e19",
+              "e20",
+              "e21"
+            ]
+          }
+        ],
+        "limitations": [
+          "P1-079 phase 2 follow-up (9 December 2026), not an assigned passage: art. 6.2.2.1.2 \u00a7 5 (p-070110455d009df6ac93da7e) was named in the P1-079 report as deserving its own proposition. Context passages p-6faa975d393413120da213da (art. 6.2.2.1.1), p-feb5ff32856e85da5a15671c (rubric 3) and p-616080d736b9a0de54f47319 (rubric 53, per-rubric source since round 3). Round 3 (10 December 2026) added art. 2.6.2.1 of the integral water policy decree (p-638b4e6340bf9254e701d353, p-e00d013f49a9c02a4fff279b).",
+          "Force (P1-079 phase 2, 9 December 2026): the archive shows this version of art. 6.2.2.1.2 (from 8 April 2025) as current; phase 1 found that every current-version heading of the copy matches the Codex Vlaanderen consolidation on 9 December 2026 and Codex lists no future version of this article. Official Gazette amending decrees not read, and the authentic Gazette text was not checked. Round 3 (10 December 2026): the decree that produced the version from 8 April 2025 is not named in the archived copy and is not saved; none of the three amending decrees saved on main (industrial emissions and air quality, both 1 October 2026; chemical waste gas, 12 September 2025) amends this article.",
+          "Rubric 3 is cited from the per-rubric source flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03 (Codex article version 1553162, from 3 November 2026, current on 9 December 2026). That version follows the industrial emissions decree of 1 October 2026 (art. 41, from 3 November 2026), which in rubric 3 changes column 6 of 3.4, 3\u00b0 and 3.5, 3\u00b0 and replaces 3.6 (41\u00b0 to 43\u00b0, passage p-3c778e731f9b934ca7954a82), besides the column changes for the whole list (art. 41, 1\u00b0 and 2\u00b0, p-817670bd7e2c3b9626974007); it does not name note 2 h) on dewatering water. Rubric 53 is cited from the per-rubric source flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03 (Codex article version 1553171, annex 1 'Rubriek 46 tot 56.2', from 3 November 2026 to 25 September 2027, passage p-616080d736b9a0de54f47319); until round 3 (10 December 2026) it was read from the old plain-text copy of VLAREM II (p-e81a5ebb6b77c37ef6410193), whose quoted wording is the same. The following version, from 26 September 2027 (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26, Codex article version 1517813, FUTURE_EFFECTIVE, passages p-2401220003f4a1da2fe91e35 and p-f912e455fc910fd6a3557208), the only future version Codex listed on 10 December 2026, was compared line by line with the current one: it changes only subrubric 53.3 (drainage: 3\u00b0 split into a) near a habitat directive area, class 2, and b) other, class 3; 4\u00b0 covers all other drainage near the protected areas it names instead of only new drainage), and every rubric 53 quote here occurs unchanged in it, so the rubric 53 exceptions and the subrubric 53.2 thresholds read the same from 26 September 2027 unless a later amendment changes them. The version from 3 November 2026 follows the Flemish government decree of 1 October 2026 on industrial emissions (flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, art. 41, from 3 November 2026): in rubric 53 it only removes ', 53.9' from 53.3, repeals 53.9 and removes the letter P from column 6 of 53.11 (198\u00b0 to 200\u00b0, passage p-02e49d3263ad2bafba30f754), and for the whole list it renames column 6 and repeals column 7 (art. 41, 1\u00b0 and 2\u00b0, p-817670bd7e2c3b9626974007, with art. 40 for the legend); rubric 53's exceptions and subrubric 53.2 are not named in it.",
+          "Scope of the limits (LR5 improvement 2026-12-24): \u00a7 5 binds dewatering water 'dat voor de lozing niet ingedeeld is'. In the rubric 3 text read (version from 3 November 2026), two provisions leave such a discharge unclassified: note 2 h) (dewatering water exempted in rubric 53) and the four cases a) to d) that rubric 3.8 does not classify 'in deze rubriek' (p-038ce67f10dff6c94c3455a6). A discharge classified under rubric 3.8 (class 3, 2 or 1 according to flow, duration and hazardous-substance content; see lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506) is outside these limits; its own conditions were not analysed here. What stays open: whether another subrubric of rubric 3 (such as 3.4 on industrial waste water) can classify a discharge that rubric 3.8 leaves unclassified, which the texts read do not state; whether dewatering water within exception a) or b) is 'niet-verontreinigd bemalingswater' within section 6.2.2 (art. 6.2.2.1.1 \u00a7 1, 4\u00b0), a term not defined in the texts read; and how a given dewatering is assessed as 'potentieel verontreinigd bemalingswater', which art. 1.1.2 defines (read in the Codex copy flemish-vlarem-ii-1995-codex-2026-12-13, not quoted here) by reference to extraction points on or within twenty metres of a parcel that is risk land, has had a decree soil investigation or a damage case, or is under official groundwater-use restrictions. Rubric 53 exception d applies only outside protection zone type III; in water-catchment areas and protection zones the 1985 decrees (archived as flemish-water-catchment-activities-decree-1985 and flemish-water-catchment-delineation-decree-1985) apply and were not analysed for dewatering.",
+          "The cascade itself is claimed for subrubric 53.2 in lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d; arts. 5.53.6.1/1.3 (subrubric 53.5, dewatering of constructions and grounds) and 5.53.6.5.2 (pumping tests) are only named here.",
+          "Plant operator's consent and the sanitation contract (round 3, 10 December 2026): art. 2.6.2.1 of the integral water policy decree as coordinated on 15 June 2018 (flemish-integral-water-policy-decree-2018-codified, version from 23 January 2023, passages p-638b4e6340bf9254e701d353 and p-e00d013f49a9c02a4fff279b) has the Vennootschap of art. 2.6.1.1.1 (which the 2014 decree names as nv Aquafin) conclude a sanitation contract with the operator at the operator's request or where the permit imposes one; the contract covers the treatment of waste water from a 'bronbemaling' for which a written permission (schriftelijke toelating) of the Vennootschap was obtained under VLAREM II art. 5.53.6.1.1 \u00a7 2, and \u00a7 2, 3\u00b0 requires the water to be covered by a permit or by such a permission. What the text shows: the permission and the contract are two different things, the permission coming first and the contract covering the treatment of the water discharged under it, so the consent is not itself the sanitation contract. What it does not show: the current art. 5.53.6.1.1 (version from 8 April 2025, quoted as e1 in lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d) has a single paragraph on scope and no \u00a7 2; the consent is now in art. 5.53.6.1.3 \u00a7 5 and art. 6.2.2.1.2 \u00a7 5 as the 'uitdrukkelijke toelating van de exploitant van die installatie'. The water-decree version predates that change, so whether its reference now means that express consent, and whether the plant operator is always the Vennootschap, is not stated in the texts read. The 2014 decree on discharging industrial wastewater onto a public sewage treatment plant (flemish-sewage-plant-discharge-decree-2014) defines 'bronbemaling' as subrubric 53.2 dewatering (art. 1, 18\u00b0, p-c19928d3461a2b074766f8d5) and lists what an application to nv Aquafin for a sanitation contract for a bronbemaling contains: the operator's identification, location, estimated flow, make and serial number of the flow meters, start and end date and the acknowledgement of the notification (art. 22, p-e37d94f053dd73f3715687cc).",
+          "Section 6.2.2 applies only where the municipal zoning plan is definitively adopted (lk-a0aeede0-3e44-43cd-99b8-f90a41631124). Whether water is 'non-polluted' is not defined here.",
+          "The older hierarchy of art. 6.2.1.2 \u00a7 3 quoted in lk-7016b71a-2f4a-42a2-af92-000000000036 (another batch) differs from the current cascade and is repealed: art. 197 of the Flemish government decree of 23 December 2011 (flemish-environment-technical-update-decree-2011-12-23, passage p-44b50ab7535ae4b0a658377d) repeals section 6.2.1, from 31 March 2012 according to Codex; see the limitations of lk-a0aeede0-3e44-43cd-99b8-f90a41631124.",
+          "For Flie: a site that uses dewatering could carry company-entered data on the discharge point (surface water, rainwater drain, separate rainwater sewer or public sewer), the start and end dates and the reference of the plant operator's consent where the sewer receives more than 10 m\u00b3 an hour. Flie must not decide that water is non-polluted, that a step of the cascade was impossible, that a discharge meets the limits or that consent was obtained; it may keep what the company enters and show the text as unvalidated research.",
+          "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-b64aca53a888bf72f3d697cd) found this record a true duplicate of lk-7b940a3b-d70e-4225-92d9-29eb66c0892e, which states the same cascade condition and limits from the same passage. A merge is not made because a MERGED lifecycle needs a MERGED_FROM back-edge on the surviving record, which is outside this package, and the reviewers disagreed on which record to keep. This record was narrowed to what lk-7b940a3b-d70e-4225-92d9-29eb66c0892e does not hold (the section scope, the classification context of rubrics 3 and 53, and the water-policy-decree context), changed to kind reference and linked to it by DEPENDS_ON; the discharge limits are no longer stated here as its own rule.",
+          "LR5 improvement 2026-12-24 (final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-814a9c83130b05e2c1a6a6e0): rubric 3.8 (p-038ce67f10dff6c94c3455a6, same per-rubric source and version as rubric 3 note 2 h)) is added as scope context, the earlier 'unresolved scope' limitation is replaced by the points that really stay open, and the section 6.2.2 scope, rubric 3 note 2 h) and the water-policy-decree context now name lk-a0aeede0-3e44-43cd-99b8-f90a41631124 and lk-84133a1c-d40c-4a0c-886d-54385754537d, where they are also stated. The table of contents of the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists 'Rubriek 2.3.4.2. tot 3.7.' (which holds rubric 3.8) as 03/11/2026 - ..., art. 6.2.2.1.1 as 04/10/2014 - ... and art. 6.2.2.1.2 as 08/04/2025 - ..., with no later or future version.",
+          "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "The cascade condition and discharge limits of art. 6.2.2.1.2 \u00a7 5 are stated as a rule in lk-7b940a3b-d70e-4225-92d9-29eb66c0892e; this record holds only their scope and context."
+          }
+        ]
+      },
+      "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8",
+        "kind": "deadline",
+        "title": "VLAREM II art. 6.5.5.5 (private heating-oil storage, chapter 6.5, version from 1 January 2025): without prejudice to the Materials Decree of 23 December 2011, which applies alongside, the tanks of a storage installation that the owner permanently takes out of use are emptied and cleaned within 36 months of decommissioning; directly buried tanks are removed, or if removal is impossible filled with sand, foam or other inert material in consultation with a recognised technician or environmental expert, for which the text sets no separate period; the technician or expert issues a certificate that decommissioning followed the rules of the trade (buried tanks from 1 March 2009, giving the reason when the tank is filled; above-ground tanks that are also removed from 1 October 2019)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a430c144d87dbdee2cd50dd1",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "ART. 6.5.5.5. (vanaf 2025-01-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a430c144d87dbdee2cd50dd1",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Met behoud van de toepassing van het decreet van 23 december 2011 betreffende het duurzaam beheer van materiaalkringlopen en afvalstoffen worden de houders van een opslaginstallatie die de eigenaar definitief buiten gebruik stelt, binnen 36 maanden na de buitengebruikstelling, geledigd en gereinigd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a430c144d87dbdee2cd50dd1",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Als de bovengrondse houder ook wordt verwijderd, stelt de erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen vanaf 1 oktober 2019 een attest op waaruit ondubbelzinnig blijkt dat de buitengebruikstelling is uitgevoerd volgens de regels van het vak. Dat attest vermeldt bovendien de naam en het erkenningsnummer van de erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a430c144d87dbdee2cd50dd1",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Rechtstreeks in de grond ingegraven houders worden verwijderd. Als het onmogelijk is om de houder te verwijderen, wordt in overleg met een erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen de houder gevuld met zand, schuim of een ander inert materiaal. Alle nodige maatregelen worden genomen om milieuverontreiniging te voorkomen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a430c144d87dbdee2cd50dd1",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Naar aanleiding van de buitengebruikstelling van de rechtstreeks in de grond ingegraven houder stelt de erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen vanaf 1 maart 2009 een attest op waaruit ondubbelzinnig blijkt dat de buitengebruikstelling is uitgevoerd volgens de regels van het vak. Als de houder wordt opgevuld, motiveert de erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen op het attest waarom de houder niet kan worden verwijderd."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-0f774482b41e248fe316019b",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg. Met opslaginstallatie wordt bedoeld het geheel van vaste houder(s), het systeem tegen overvulling, leidingen, in voorkomend geval inkuiping en lekdetectiesysteem en alle toebehoren tot aan de verbrandingsinstallatie en dienstig voor de verwarming van een onroerend goed dat hoofdzakelijk als woongelegenheid wordt gebruikt."
+          }
+        ],
+        "actor": {
+          "text": "Not named for the emptying, cleaning and removal: the article is passive ('worden ... geledigd en gereinigd', 'worden verwijderd') and names the owner only as the person who permanently takes the installation out of use. The recognised technician or environmental expert for gas or dangerous-substance tanks issues the certificate.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "The tanks are emptied and cleaned within 36 months of permanent decommissioning; directly buried tanks are removed, or filled with sand, foam or other inert material in consultation with the technician or expert where removal is impossible. The 36 months govern emptying and cleaning; the text sets no separate period for removing or filling a buried tank.",
+          "evidenceIds": [
+            "e2",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Chapter 6.5 applies to private storage installations whose fuel-oil tank holds less than 5,000 kg, the installation serving to heat a building used mainly as a dwelling (art. 6.5.1.1); it does not govern classified tanks.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The technician or expert issues a certificate that the decommissioning was done according to the rules of the trade, with name and recognition number; for a buried tank that is filled, the certificate states why it could not be removed.",
+            "evidenceIds": [
+              "e3",
+              "e5"
+            ]
+          },
+          {
+            "text": "All necessary measures are taken to prevent environmental pollution.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The decree of 23 December 2011 on the sustainable management of material cycles and waste applies alongside ('met behoud van de toepassing van'); it is a cumulative regime, not a derogation from the duty.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Within 36 months after decommissioning; certificates for buried tanks from 1 March 2009 and for removed above-ground tanks from 1 October 2019; article version from 1 January 2025.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e5",
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "36 months.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144\u2026); art. 6.5.5.5 is shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. The later Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists arts. 6.5.1.1 and 6.5.5.5 in its table of contents only as 01/01/2025 - ..., with no later or future version, and its text of both articles is the same; the Official Gazette texts of the amending decrees were not read.",
+          "Chapter 6.5 (part 6, rules for installations that are not classified) applies to private storage installations whose fuel-oil tank holds less than 5,000 kg and serves to heat a building used mainly as a dwelling (art. 6.5.1.1); it is the regime most relevant to heating installers and renovation contractors. Whether an installation falls under chapter 6.5 or a classified regime was not verified for any case.",
+          "Very common in renovation (switch from oil to heat pump or gas). The owner is named as the person who decommissions; reading the owner as the person who must have the tanks emptied, cleaned and removed is an inference from that wording and the passive form, and the operator duties of art. 6.5.5.4 leave room for the operator. A contractor removing the tank needs the technician's certificate for the owner. Waste-transport and soil rules apply separately and were not checked; both certificate paragraphs add that the Flemish minister may set the further minimum content and the form of the certificate ('De Vlaamse minister kan de verdere minimaal vereiste inhoud en de vorm van het attest vaststellen'); no such ministerial decree was read.",
+          "For Flie: a renovation job could carry a 'tank decommissioning certificate received' checklist item and the 36-month horizon as office information only.",
+          "LR5 improvement 2026-12-24: following a GPT-6.2 review, the chapter 6.5 scope (art. 6.5.1.1) is a condition with its quotation; following two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-b64aca53a888bf72f3d697cd), the Materials Decree clause moved from the exceptions to a condition as a cumulative regime, the action says that the 36 months govern emptying and cleaning only, and the actor no longer names the owner as duty-holder for those acts.",
+          "LR5 improvement 2026-12-24 (final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-814a9c83130b05e2c1a6a6e0): the technician's or expert's certificate duties (from 1 March 2009 for buried tanks, from 1 October 2019 for removed above-ground tanks) are kept in this record rather than split off: the same article ties them to the same decommissioning, they attest that the decommissioning followed the rules of the trade, and the ministerial power over the certificate's content and form is now noted. The currency limitation now reflects the Codex copy of 13 December 2026.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Claude Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "createdAt": "2026-12-24T09:47:45Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
