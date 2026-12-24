@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cb40d343-1559-4359-9d51-a88bb8cf3523",
   "kind": "obligation",
   "title": "Ministerial decree of 7 May 1999 on signalling works, art. 7 (category 6: mobile works; Gazette 21 May 1999): the works vehicle carries front and rear red-white stripes at least 0.10 m wide at about 45° (or a panel at least 0.50 m high), at least two amber flashing lights and an A31 sign of at least 0.70 m; above 50 km/h a D1 (and F21) sign; above 90 km/h a type II annex 3 device and a warning vehicle about 500 m ahead; a vehicle that cannot carry the equipment is escorted by a safety vehicle",
@@ -226,6 +226,7 @@
     "Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.",
     "The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.",
     "For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.",
+    "LR5 improvement 2026-12-24: split into lk-9adfd369-7069-4083-bdf5-47bd64ee8c07 (arts. 7.1.1 and 7.2 with the 7.3 escort), lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec (art. 7.1.2), lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3 (art. 7.1.3), lk-5fb60b2a-ed74-40bb-8e74-a030924d0528 (art. 7.4) and lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09 (art. 7.5, the omitted derogation for road maintenance vehicles) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-da3b7a633a032ff694971f8c) found the record compound. The original text is kept for history.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -236,14 +237,16 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "c5d30b8c9c946ea1e0318e8a34d4c926ef0a2afc68c3483dccf38269af7fda72",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 7 of the ministerial decree of 7 May 1999 in full in the Gazette copy; the vehicle stripes, lights, signs per speed band and the safety-vehicle rule match arts. 7.1 to 7.4. It applies to a company doing mobile works with a vehicle on the public road where the decree is in force."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the category 6 equipment rules of art. 7 by speed band (7.1.1 with 7.2, 7.1.2, 7.1.3) and the winter service rule (7.4), and omitting the art. 7.5 derogation for road maintenance vehicles; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-da3b7a633a032ff694971f8c) asked for a split and for that derogation. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+      "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+      "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+      "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+      "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09"
+    ]
   }
 }

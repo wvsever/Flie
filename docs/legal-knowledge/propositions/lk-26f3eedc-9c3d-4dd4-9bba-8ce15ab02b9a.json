@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a",
   "kind": "prohibition",
   "title": "ORES gas connection regulation (2014), sections III.c.1 and III.c.5: the connection must not be exposed to harmful effects or contact with metals or products that may damage it, may not be used to earth an electrical installation, and may not be embedded (made inaccessible by objects or materials that cannot be moved without damage) without the GRD's agreement and then only if effectively protected; the wall penetration may be made by the URD or owner and must be sealed water- and gas-tight by them unless the GRD offers it; outside buildings in private land up to 1 m from the wall penetration the GRD may ask the URD to lay the connection pipe to its prescriptions or a waiting sleeve; the penetration may not be used for other pipes; the owner or URD provides free of charge a suitable space for meters where the GRD's installations serve only that building",
@@ -95,6 +95,7 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "p-01da4f17471b764394106792 is a context passage. The GRD's own technical prescriptions referred to are not archived.",
     "For Flie: a gas-connection preparation task (sleeve, wall penetration, sealing) could be planned on a work order with the GRD's prescriptions attached by the company.",
+    "LR5 improvement 2026-12-24: split into lk-82265e82-499a-4045-a6e5-d0856527f986 (III.c.1 protection of the connection); lk-a22e6ca1-4775-4ee9-96bf-81eb9bc1ef27 (III.c.5 wall penetration and sealing, no other pipes); lk-f153d0db-b2f8-4ee4-945d-3de284759e13 (III.c.5 GRD request to lay the pipe or a waiting sleeve up to 1 m); lk-4f827445-cfa9-46ce-909d-e12d940fecfd (III.c.5 meter room or space, free where the GRD serves only that building). This record keeps its original meaning and history and is no longer the record to cite.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -105,14 +106,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "8a565eb1434bba39365cc8675a47c1895ccfba0da639dd1a6b9fbfe81cf603a5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the 2014 ORES gas connection regulation, approved by CWaPE and listed as current in the saved CWaPE register, supports the claim; these are operator conditions, not law, and the duties fall mainly on the network user or owner."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining independently amendable rules with different actors or triggers; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-82265e82-499a-4045-a6e5-d0856527f986",
+      "lk-a22e6ca1-4775-4ee9-96bf-81eb9bc1ef27",
+      "lk-f153d0db-b2f8-4ee4-945d-3de284759e13",
+      "lk-4f827445-cfa9-46ce-909d-e12d940fecfd"
+    ]
   }
 }
