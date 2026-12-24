@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-beef399f9a6cd5cb28ee6eed",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+  "startedAt": "2026-12-24T11:14:25Z",
+  "completedAt": "2026-12-24T11:19:34Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45"
+    },
+    {
+      "sourceId": "brussels-public-road-code-2024",
+      "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7"
+    }
+  ],
+  "assigned": [
+    "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+      "inputSha256": "da495ae6a2a6ed9f4bfcf0d9863d4ac9c8af99061559ba55e9539ca04d8ddb6d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ],
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The category 3 panel for works that strongly hinder traffic (art. 4.1.4 b): at most 50 m, letters at least 0.06 m) is already stated by ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67 (its quantity 'Third-category works that strongly hinder traffic (art. 4.1): at most 50 m past the work, letters and figures at least 0.06 m high', unchanged between base commit 05e6cdea and current main). The same rule is therefore held in two ACTIVE records, and this record's limitation that lk-5f1676d3 'gives category 3 only as at most 30 m' and its statement that it holds 'the panel rules that those records do not hold (... the 50 m of art. 4.1.4 b))' are factually wrong about the corpus. The text of art. 4.1.4 b) itself is quoted correctly.",
+          "proposedCorrection": "Remove the category 3 strongly-hindering panel (title clause, quantity 1, evidence e7/e8 and the art. 4.1 sentence in condition 0) from this record and point to lk-5f1676d3 for all category 2 and 3 panels; correct the limitation that says lk-5f1676d3 gives category 3 only as at most 30 m. (Alternatively drop the art. 4.1 quantity from lk-5f1676d3, but only one record may hold it.)"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The Flemish part of the currency limitation rests on 'the regulatory register', although the binding Flemish traffic regulation is archived (flemish-traffic-regulation-government-decree-2024-07-19): art. 55 puts signalling of works on whoever executes them, art. 61 repeals the RD of 1 December 1975 and art. 62 sets entry into force on 1 June 2027 (date substituted by art. 1 of the Flemish government decree of 26 June 2026). None of these names the MD of 7 May 1999, so the 'survival unknown' conclusion stands.",
+          "proposedCorrection": "Cite arts. 55, 61 and 62 of the archived Flemish traffic regulation (and art. 1 of the decree of 26 June 2026) instead of the regulatory register."
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e19"
+          ],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Art. 12 of the decree (passage p-453252e6a5562c611f3f53e4) let signalling for authorisations issued before its entry into force follow the MD of 25 March 1977, except for category 1 works; the historical commencement statement omits this transitional rule. Of historical relevance only.",
+          "proposedCorrection": "Add one sentence on the art. 12 transitional rule to the commencement timing."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d845e94398cbbba81845289c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b5d3a4b167b4d65171631b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac803139c422fc169e8111ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0535d7bea36be3f5554f05",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 8.5 container panel, held in lk-ed05f988"
+        },
+        {
+          "passageId": "p-21b74f3016156e42ccc442db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e439fe66e9b0c0a79eeda02c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abafdf72cefc4c0239451b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-453252e6a5562c611f3f53e4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 12 transitional rule (authorisations before 1 July 1999 may follow MD 25 March 1977 except category 1) not recorded; see f3"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d4966b031a62883b1dc4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395ec86b3b08b527bf0b65e8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.2.4 b) 30 m panel, held in lk-5f1676d3"
+        },
+        {
+          "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8920ea556138f9cdc68bea61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f1ea93476c2b7c054a6eb5",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 8.5 container panel, held in lk-ed05f988"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation 19 July 2024 art. 55: signalling of works falls on whoever executes them; does not name the MD of 7 May 1999"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 62: in force 1 June 2027 (as amended by BVR 26 June 2026, art. 1)"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code of the public road art. 25: repeals RD 1 December 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: in force 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the MD of 7 May 1999 (drawings; not captured by the text extraction).",
+        "Any amendment or repeal of the MD of 7 May 1999 in the Flemish or Brussels Region after the Justel update of 11 February 2021 (not archived; not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "da495ae6a2a6ed9f4bfcf0d9863d4ac9c8af99061559ba55e9539ca04d8ddb6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor executing works on the public road outside the Walloon Region signals them under this decree and places the named-contact panel.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's limitations describe earlier review findings. Verified against the full Justel consolidation (all of arts. 1-13: category 1 panel 150 m/0.15 m in 2.1.1.4, 2.1.2.4, 2.2.1.4 and 2.2.2.4; 4.1.4 b) 50 m; 5.1.4 b) and 5.2.1.3 c) 30 m/0.06 m; 5.2 corridor; 5.2.2, 5.3 and 7 without panel; 6.1-6.5; 9.2; art. 13 commencement 1 July / 1 October 1999), the Gazette passages, Walloon decree 16 December 2020 arts. 72-73 (repeal and transition), Brussels Code arts. 25-26 and Flemish traffic regulation arts. 55, 61, 62. Only f1 blocks."
+    },
+    {
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "inputSha256": "d9767ca1249f85da5ef9f6d63bc532bad760f66c8ec767df6a86241ceb953880",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e0b408765cfe8e106438e83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c23b2c06f732b2ad85c1bb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13 § 2: enabling power for conditions, not a condition of § 1"
+        },
+        {
+          "passageId": "p-5b2e09cbbd418d8e242be6c2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 8 § 3"
+        },
+        {
+          "passageId": "p-9cde51985205b3216555820c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 32 derogation power, recorded as limitation"
+        },
+        {
+          "passageId": "p-041a4bde82f483f62fa9f1f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11 § 1 notification duty referred to by art. 13 § 1"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Materials Decree art. 13 after the archived Codex consolidation was made (not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "d9767ca1249f85da5ef9f6d63bc532bad760f66c8ec767df6a86241ceb953880",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company that professionally collects or transports waste, or brokers or deals in it, falls within art. 13 § 1; the carrier test for its own site waste is left open in the limitations.",
+        "blind": false
+      },
+      "notes": "Not blind: the limitations describe earlier review findings. Quote matches art. 13 version 1185452 (from 1 June 2012, no end date, no future version; the only future version in the consolidation is for art. 40). Read art. 3 § 1, 2° and 3° (dealer, broker; version from 20 August 2026), arts. 11, 13 § 2 and 32, and VLAREMA arts. 1.2.1 § 2, 84°-85°, 6.1.2.1 and 6.1.3.1 (no future versions); the limitations on them are accurate. No other ACTIVE record states art. 13 § 1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.7
+    }
+  ]
+}
