@@ -67,4 +67,4 @@ Proposed on 6 December 2026 with BC3's advice before a payment ([ADR 0053](../ad
 
 Proposed on 24 December 2026 from the [second reading of the saved texts](../legal-analysis-2026-12-24.md):
 
-- [ ] **201.** Accept, change or decline the tickets [BC79 to BC93](../legal-analysis-2026-12-24.md#proposed-tickets), as a whole or per ticket. BC82, BC83, BC85, BC87 and BC89 to BC92 keep new personal data; accepting one covers that data only within the limits on its page, as a company setting that is off by default.
+- [ ] **201.** Accept, change or decline [BC85](../belgian-construction/bc85.md), the sheet with the nine points about a self-employed person in the crew. Its legislation has been read; the first slice prints and stores nothing. *Recommended: yes, print only.* *The other tickets of [BC79 to BC93](../legal-analysis-2026-12-24.md#proposed-tickets) were accepted by the owner on 24 December 2026, with personal data only encrypted and deletable ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](../decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)).*
