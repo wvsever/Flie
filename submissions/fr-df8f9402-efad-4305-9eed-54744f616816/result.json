@@ -1,0 +1,897 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9591a81c2f7a29d34a96822b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+  "startedAt": "2026-12-24T10:57:41Z",
+  "completedAt": "2026-12-24T11:10:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000005",
+    "lk-7016b71a-2f4a-42a2-af92-000000000097",
+    "lk-7016b71a-2f4a-42a2-af92-000000000098",
+    "lk-7016b71a-2f4a-42a2-af92-000000000101",
+    "lk-7016b71a-2f4a-42a2-af92-000000000103",
+    "lk-7016b71a-2f4a-42a2-af92-000000000104",
+    "lk-7016b71a-2f4a-42a2-af92-000000000106",
+    "lk-7016b71a-2f4a-42a2-af92-000000000107",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000005",
+      "inputSha256": "c01211cad6656974f155d94aa340ed307e21483156fc7bebc11ff0b8b7747a37",
+      "outputSha256": "4a5f90971f6eeacce98fdb1becd63088e5d23ffca7c62355ccb92fe174b09b07",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-69 FINAL_REVIEW f1] The date is later than necessary. 1 April 2019 is the marker of the rubric 29 fragment, where only the category letter in 29.1.1, 2°, b) changed. The same legend wording stands in Annex I fragments that start on 4 October 2014. The date does not hide the legend today.",
+          "proposedCorrection": "Use 2014-10-04, citing a fragment with the same legend and that start.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e5"
+          ],
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not adopted as proposed. The record now also states the Annex I scope and the five exclusions of art. 21, whose only archived version (1494946) starts on 12 February 2024, so the start of the whole record is that date, the latest version start among the quoted passages; an earlier start is UNKNOWN because no earlier art. 21 version is archived. The note now says that the legend wording itself stands unchanged in the fragments from 4 October 2014 (e1, version 1540185) and in consolidated Annex I from 1 April 2019.",
+          "resolutionEvidence": [
+            "e1",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The legend B is the legend of the VLAREBO Annex I column 'Categorie'. Under art. 21, first paragraph, 1° (version 1494946, from 12 February 2024) Annex I lists only risk establishments whose exploitation began before 1 June 2015; later ones are listed in column 8 of the DABM art. 5.2.1, § 1 classification list (art. 21, first paragraph, 2°). Art. 21, second paragraph, also excludes from the notion of risk establishment those closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste and remediation-works establishments. The record speaks of an installation in 'the applicable classification list' and states none of this, so it does not say which list the legend governs and omits the exclusions that the sibling legend records and all rubric records carry.",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "State that the legend B is that of Annex I (art. 21, first paragraph, 1°: establishments whose exploitation began before 1 June 2015), cite art. 21 (version 1494946) and the consolidated Annex I (version 1356683, passage p-cb728d0ab4e198c709a5925f), add the art. 21, second paragraph, exclusions and say the record states nothing on column 8 establishments.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived text. Art. 21, first paragraph (version 1494946): '1° in bijlage I, gevoegd bij dit besluit (kolom 'Categorie'): de risico-inrichtingen waarvan de exploitatie is aangevat voor 1 juni 2015;' and '2° In kolom 8 van de indelingslijst ... na 31 mei 2015'; the consolidated Annex I 1356683 opens with the same statement and the B legend. Rebuilt as the sibling O-legend record lk-7016b71a-2f4a-42a2-af92-000000000003: actor is the operator of a risk establishment marked B in the Annex I 'Categorie' column and the transferor of the risk land; conditions are art. 21, first paragraph, 1° and 2° (column 8 not read, UNKNOWN) and footnote (1); exceptions are the five art. 21, second paragraph, exclusions with the DABM art. 5.1.1, 10° and 11° definitions and footnote (4). The unsupported condition 'Classification B applies under the Bodemdecreet and decree' was replaced.",
+          "resolutionEvidence": [
+            "e7",
+            "e6",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f2] 'Every ten years' is the legend wording, but the operator's periodic duty for Annex I category B is set by art. 61 (version 1310285, from 23 February 2017): a first investigation by 31 December 2011, by 31 December 2015, or within six or ten years of the start of exploitation depending on its date and site history, then every ten years.",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Add that the periodic schedule is set by art. 61 (record lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a) and that the legend alone does not give a due date.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 61 (version 1310285, from 23 February 2017) reads: operators of risk establishments marked B in the Annex I 'Categorie' column 'moeten op eigen kosten een oriënterend bodemonderzoek uitvoeren volgens het volgende tijdschema', a first time before 31 December 2011, before 31 December 2015, or within six or ten years of the start, '2° vervolgens periodiek om de tien jaar'. Added as a second timing entry pointing to lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a; the legend timing now says it gives no due date.",
+          "resolutionEvidence": [
+            "e19"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-w25-rev-a f3] All five quotations come from per-rubric Codex fragments whose 2014 to 2019 start dates are publisher metadata; the consolidated Annex I version 1356683 (from 1 April 2019, open-ended) carries the same legend and is not cited.",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "proposedCorrection": "Cite the legend from the consolidated Annex I version 1356683 and base applicationFrom on it and on art. 21.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The B legend is now also quoted from the consolidated Annex I version 1356683 (passage p-cb728d0ab4e198c709a5925f, from 1 April 2019, open-ended), where it reads the same as in the five fragments; it is cited in actor, action and timing. applicationFrom now rests on art. 21 version 1494946, which states the Annex I scope the record carries.",
+          "resolutionEvidence": [
+            "e6",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "explanation": "[Opus claude-w25-rev-b f1] The legend is the 'Verklaring van de symbolen aangegeven in de kolom categorie' of VLAREBO Annex I, which under art. 21, first paragraph, 1° (version 1494946, from 12 February 2024) is the list of risk establishments whose exploitation began before 1 June 2015 (the consolidated Annex I 1356683 opens with the same statement). The record gives the legend for an installation 'assigned category B in the applicable classification list', which reads as also covering the current classification list (column 8, art. 21, first paragraph, 2°), whose symbols the legend does not define, and it omits the art. 21, second paragraph, exclusions (closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste, soil-remediation works establishments). The sibling legend record for O (lk-7016b71a-2f4a-42a2-af92-000000000003) carries this scope; this one states the investigation duty unconditionally.",
+          "proposedCorrection": "Name the actor as the operator of a risk establishment marked B in the 'Categorie' column of Annex I and the transferor of the land; add art. 21, first paragraph, 1° and 2°, as conditions (Annex I only for exploitation begun before 1 June 2015; column 8 not read) and the five art. 21, second-paragraph exclusions as exceptions, quoting art. 21 version 1494946; replace the condition 'Classification B applies under the Bodemdecreet and decree' with that scope.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived text. Art. 21, first paragraph (version 1494946): '1° in bijlage I, gevoegd bij dit besluit (kolom 'Categorie'): de risico-inrichtingen waarvan de exploitatie is aangevat voor 1 juni 2015;' and '2° In kolom 8 van de indelingslijst ... na 31 mei 2015'; the consolidated Annex I 1356683 opens with the same statement and the B legend. Rebuilt as the sibling O-legend record lk-7016b71a-2f4a-42a2-af92-000000000003: actor is the operator of a risk establishment marked B in the Annex I 'Categorie' column and the transferor of the risk land; conditions are art. 21, first paragraph, 1° and 2° (column 8 not read, UNKNOWN) and footnote (1); exceptions are the five art. 21, second paragraph, exclusions with the DABM art. 5.1.1, 10° and 11° definitions and footnote (4). The unsupported condition 'Classification B applies under the Bodemdecreet and decree' was replaced.",
+          "resolutionEvidence": [
+            "e7",
+            "e6",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] 'Every ten years' is the legend summary; the operative schedule of first and later investigations for Annex I category B is art. 61 (version 1310285, from 23 February 2017: first before 31 December 2011, before 31 December 2015, or within six or ten years of the start, then every ten years). Without a pointer the timing can be read as a ten-year cycle from an unstated start.",
+          "proposedCorrection": "Add that the periodic duty is scheduled by art. 61 and that transfer cases are governed by art. 64, par. 1, without restating them.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 61 (version 1310285, from 23 February 2017) reads: operators of risk establishments marked B in the Annex I 'Categorie' column 'moeten op eigen kosten een oriënterend bodemonderzoek uitvoeren volgens het volgende tijdschema', a first time before 31 December 2011, before 31 December 2015, or within six or ten years of the start, '2° vervolgens periodiek om de tien jaar'. Added as a second timing entry pointing to lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a; the legend timing now says it gives no due date. Transfer cases are pointed to in a limitation (art. 64, § 1, record lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad) without restating them, as proposed.",
+          "resolutionEvidence": [
+            "e19"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus claude-w25-rev-b f3] All five quotations come from per-rubric Codex fragments whose 2014 to 2019 start dates are publisher metadata; the consolidated Annex I version 1356683 (from 1 April 2019, open-ended) contains the same B legend and is what the rubric records cite.",
+          "proposedCorrection": "Add the B legend quotation from the consolidated Annex I 1356683 (passage p-cb728d0ab4e198c709a5925f).",
+          "rootCause": "OTHER",
+          "id": "f7",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The B legend is now also quoted from the consolidated Annex I version 1356683 (passage p-cb728d0ab4e198c709a5925f, from 1 April 2019, open-ended), where it reads the same as in the five fragments; it is cited in actor, action and timing.",
+          "resolutionEvidence": [
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Rebuilt with the art. 21 scope and exclusions, the consolidated Annex I heading and B legend, footnotes (1) and (4), the DABM art. 5.1.1, 10° and 11° definitions and the art. 61 schedule, as in sibling lk-7016b71a-2f4a-42a2-af92-000000000003."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+      "inputSha256": "e2ddff9358bfba0bb56cbd64ad019d45ca4417899c269589b12e5c2891f85182",
+      "outputSha256": "f45ddb160fcc1401a5bd08785d884dcf4b113022e8af71165d5bdcdd74b5b4a8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-69 FINAL_REVIEW f1] The date is later than necessary. The art. 21 version of 12 February 2024 only added point 3° (firefighting exercises with PFAS foam) to the first paragraph. The quoted parts of art. 21 already applied from 23 February 2017. The date does not hide the rule today.",
+          "proposedCorrection": "Use 2017-02-23, or say in the note that the 2024 version changed an unquoted point.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not adopted as proposed. Only one version of VLAREBO art. 21 is archived (version 1494946, StartDatum 2024-02-12, EindDatum none; no other art. 21 version is in flemish-vlarebo-2007), so the claim that the quoted points already applied from 23 February 2017 cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom note now says that 1494946 is the only archived version, that an earlier start of its quoted points is UNKNOWN, and from when the quoted Annex I wording stands. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record calls the content of the excluded rubric 20.3.5 UNKNOWN. The VLAREM I list of 31 May 2015 is indeed not archived, but the consolidated Annex I itself contains the corresponding row 20.3.5 (manufacture of ceramic products by heating, such as roof tiles, bricks, refractory bricks, tiles, earthenware or porcelain, category A in the listed power, capacity and kiln bands), which shows what the exclusion is about.",
+          "proposedCorrection": "Name the Annex I row 20.3.5 description and category A as the Annex I counterpart of the excluded rubric, keeping the full 31 May 2015 rubric UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Consolidated Annex I 1356683 has row '20.3.5. Het fabriceren van keramische producten door middel van verhitting, met name dakpannen, bakstenen, vuurvaste stenen, tegels, aardewerk of porselein met:', with 'A' in every band listed (motive power, 'meer dan 75 ton per dag', oven capacity 'meer dan 4 m3' with density 'meer dan 300 kg/m3'); the rubric 30 heading says 'zie ook rubriek 20.3' and footnote (1) ties the Annex I number to the VLAREM I rubric. Exception 0 now names that row and category A as the Annex I counterpart, while keeping the exact scope of the 31 May 2015 VLAREM I rubric (footnote (3)) UNKNOWN.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e11"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e12"
+          ],
+          "explanation": "[Opus claude-w25-rev-b f1] The record calls the content of excluded rubric 20.3.5 UNKNOWN. Footnote (3) does tie the reference to the VLAREM I list of 31 May 2015, but the same Annex I (1356683) contains row 20.3.5 (manufacture of ceramic products by firing, notably roof tiles, bricks, refractory bricks, tiles, stoneware or porcelain), which under footnote (1) carries the corresponding rubric number; the rubric 30 heading also says 'zie ook rubriek 20.3'.",
+          "proposedCorrection": "Point to Annex I row 20.3.5 as the corresponding row for the excluded ceramic firing activities, while keeping the exact VLAREM I scope of 31 May 2015 UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Consolidated Annex I 1356683 has row '20.3.5. Het fabriceren van keramische producten door middel van verhitting, met name dakpannen, bakstenen, vuurvaste stenen, tegels, aardewerk of porselein met:', with 'A' in every band listed (motive power, 'meer dan 75 ton per dag', oven capacity 'meer dan 4 m3' with density 'meer dan 300 kg/m3'); the rubric 30 heading says 'zie ook rubriek 20.3' and footnote (1) ties the Annex I number to the VLAREM I rubric. Exception 0 now names that row and category A as the Annex I counterpart, while keeping the exact scope of the 31 May 2015 VLAREM I rubric (footnote (3)) UNKNOWN.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2427ff72d41cb373a2815a98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Annex I row 20.3.5 named for the excluded ceramics rubric; DABM definitions quoted; start-date note explained."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+      "inputSha256": "a75048e955497fdf8be6495972acd16352c97bacfc51c213460ef486f5252ecd",
+      "outputSha256": "320492d14432318990547da7441c6f2da6a18b2b9d02e359426b3a21772885d4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-69 FINAL_REVIEW f1] The date is later than necessary. The art. 21 version of 12 February 2024 only added point 3° (firefighting exercises with PFAS foam) to the first paragraph. The quoted parts of art. 21 already applied from 23 February 2017. The date does not hide the rule today.",
+          "proposedCorrection": "Use 2017-02-23, or say in the note that the 2024 version changed an unquoted point.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not adopted as proposed. Only one version of VLAREBO art. 21 is archived (version 1494946, StartDatum 2024-02-12, EindDatum none; no other art. 21 version is in flemish-vlarebo-2007), so the claim that the quoted points already applied from 23 February 2017 cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom note now says that 1494946 is the only archived version, that an earlier start of its quoted points is UNKNOWN, and from when the quoted Annex I wording stands. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] The rubric 30 heading in Annex I 1356683 says 'zie ook rubriek 20.3', and Annex I row 20.3.1 (installations for the production of cement, including cement and lime in rotary kilns by installed motive power, category O) can cover the same establishment. The category is the same (O), so the conclusion holds, but the overlapping row is not mentioned.",
+          "proposedCorrection": "Add a note that row 20.3.1 may also cover cement production in the same establishment, without changing the category.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex I 1356683 row '20.3.1. Installaties voor de productie van cement:' (1° cement and lime in rotary kilns by installed motive power, each band 'O'; 2° 'Installaties voor de vervaardiging van cement met een productiecapaciteit van 150.000 ton per jaar of meer' 'O'), and the rubric 30 heading reads 'zie ook rubriek 20.3'. Added a related-row condition saying the establishment may also fit 20.3.1, that the record does not decide which row applies, and that both give O; category unchanged.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bce739d5710eaf5a8053cb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Related row 20.3.1 added; DABM definitions quoted (same defect as the reviewed records, fixed here); start-date note explained."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000101",
+      "inputSha256": "7166f2597ede5b484a2cd5df8bb2e8a22607816d30abb1d26a177a3567624b2d",
+      "outputSha256": "24a20b3aecf3b9ed2cb1549a92acb5b97ad18bd0fa2f093dbedba81a23622c18",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex I row 20.3.2 (installations for the production and conversion of asbestos products, 'zie ook rubriek 30.6'), including e) treatment and processing of asbestos and asbestos-containing products with categories O or A by annual production, can overlap with mechanical working of asbestos-containing objects. The record does not mention it.",
+          "proposedCorrection": "Note that row 20.3.2 cross-refers to 30.6 and may also cover the establishment; the stricter applicable category then needs separate analysis.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex I 1356683 row '20.3.2. Inrichtingen voor productie en omzetting van asbestproducten (zie ook rubriek 30.6)', subrubric 'e) Installaties voor de behandeling en de verwerking van asbest en asbesthoudende producten', lists O or A by annual production of final products. Added a related-row condition saying an establishment within 30.6 may also fit 20.3.2, that the record does not decide which row applies, and that the stricter category then needs separate analysis; this row's categories unchanged.",
+          "resolutionEvidence": [
+            "e19",
+            "e20"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7173ed1d6489edd21ff4997",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Related row 20.3.2 added; DABM definitions quoted (same defect as the reviewed records, fixed here)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+      "inputSha256": "2db870de882c7416587690a1a7bdb2b04bac8fb947854565f5c5df3a9562ac1f",
+      "outputSha256": "b3a717af363530f776411289b9aebef32b4c1494c8a45e263c1f956e17c2d541",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-69 FINAL_REVIEW f1] The date is later than necessary. The art. 21 version of 12 February 2024 only added point 3° (firefighting exercises with PFAS foam) to the first paragraph. The quoted parts of art. 21 already applied from 23 February 2017. The date does not hide the rule today.",
+          "proposedCorrection": "Use 2017-02-23, or say in the note that the 2024 version changed an unquoted point.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not adopted as proposed. Only one version of VLAREBO art. 21 is archived (version 1494946, StartDatum 2024-02-12, EindDatum none; no other art. 21 version is in flemish-vlarebo-2007), so the claim that the quoted points already applied from 23 February 2017 cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom note now says that 1494946 is the only archived version, that an earlier start of its quoted points is UNKNOWN, and from when the quoted Annex I wording stands. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Start-date note explained; no other change."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+      "inputSha256": "f942ff08cf96d54f3a0fc2040e5db4b1e1b60700c49e1c3f5ad2f9fd50722f45",
+      "outputSha256": "79593283651931bcc99ce9062c464aa767904630cbe81dfac8c361fc0945ea8a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-69 FINAL_REVIEW f1] The date is later than necessary. The art. 21 version of 12 February 2024 only added point 3° (firefighting exercises with PFAS foam) to the first paragraph. The quoted parts of art. 21 already applied from 23 February 2017. The date does not hide the rule today.",
+          "proposedCorrection": "Use 2017-02-23, or say in the note that the 2024 version changed an unquoted point.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not adopted as proposed. Only one version of VLAREBO art. 21 is archived (version 1494946, StartDatum 2024-02-12, EindDatum none; no other art. 21 version is in flemish-vlarebo-2007), so the claim that the quoted points already applied from 23 February 2017 cannot be verified from the archived binding text and an earlier start would be unsupported. Following the reviewer's alternative, the applicationFrom note now says that 1494946 is the only archived version, that an earlier start of its quoted points is UNKNOWN, and from when the quoted Annex I wording stands. The date does not hide the rule today, as the reviewer said.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record says DABM art. 5.1.1, 10° and 11° were not read, but they are archived (flemish-dabm-decree-1995, art. 5.1.1, version from 3 November 2026, passage p-a3b8677900575155d26288ba): mobile or movable establishments or activities are those designated by the Flemish Government that by their nature can be used at different locations; temporary establishments and activities are those designated by the Flemish Government used on a temporary basis for at most one year when linked to a construction site (bouwwerf), or at most three months otherwise, whose exploitation has no lasting effects on people and the environment. This bounds the art. 21 exclusion that the record itself names as the main reason the row rarely applies to construction site work.",
+          "proposedCorrection": "Quote DABM art. 5.1.1, 10° and 11° in the art. 21 exclusion and state that the Flemish Government's designation of such establishments (not read here) is also needed; keep the actual designation UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. DABM art. 5.1.1 is archived (flemish-dabm-decree-1995, passage p-a3b8677900575155d26288ba): 10° 'mobiele of verplaatsbare inrichtingen of activiteiten: de door de Vlaamse Regering aangewezen inrichtingen of activiteiten die vanwege hun aard op verschillende locaties ... kunnen worden ingezet'; 11° 'tijdelijke inrichtingen en activiteiten: de door de Vlaamse Regering aangewezen inrichtingen en activiteiten die op tijdelijke basis, gedurende maximaal één jaar als ze verband houden met een bouwwerf of maximaal drie maanden in de overige gevallen, worden ingezet en waarvan de exploitatie geen blijvende gevolgen heeft'. Both definitions are now quoted in the art. 21, second paragraph, 2° and 3° exclusion; which establishments the Flemish Government designated was not read and stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: DABM definitions quoted; start-date note explained."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000106",
+      "inputSha256": "75833a5cded9bb893c8e4c19c01c641f21953ba015658b2cdab1b0fb18db638e",
+      "outputSha256": "c62aa92aa8024c5623c51520a03932a44039029c5d680eb70ba210f365639aa1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I rubric 2 'Afvalstoffen' is headed 'inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 betreffende de voorkoming en het beheer van afvalstoffen en zijn uitvoeringsbesluiten' (read as in force on 31 May 2015 under footnote (2)). The record does not state this table context, which the sibling rubric 2.4.4 record lk-7016b71a-2f4a-42a2-af92-000000000108 carries.",
+          "proposedCorrection": "Add the rubric 2 heading as table context, quoted from the consolidated Annex I 1356683 or fragment 1540429.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Fragment 1540429 (and consolidated Annex I 1356683) heads rubric 2 'Rubriek 2. AFVALSTOFFEN ... inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 betreffende de voorkoming en het beheer van afvalstoffen en zijn uitvoeringsbesluiten.' and sub-heading '2.1 Opslag en overslag van afvalstoffen'; footnote (2) reads referenced legislation 'zoals die van kracht was op 31 mei 2015' unless expressly stated otherwise. Added as a table-context condition, as in the sibling lk-7016b71a-2f4a-42a2-af92-000000000108.",
+          "resolutionEvidence": [
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus claude-w25-rev-b f1] The record says DABM art. 5.1.1, 10° and 11° were not read, but they are archived (flemish-dabm-decree-1995, art. 5.1.1, version from 3 November 2026, passage p-a3b8677900575155d26288ba): mobile or movable establishments or activities are those designated by the Flemish Government that by their nature can be used at different locations; temporary establishments and activities are those designated by the Flemish Government used on a temporary basis for at most one year when linked to a construction site (bouwwerf), or at most three months otherwise, whose exploitation has no lasting effects on people and the environment. This bounds the art. 21 exclusion that the record itself names as the main reason the row rarely applies to construction site work.",
+          "proposedCorrection": "Quote DABM art. 5.1.1, 10° and 11° in the art. 21 exclusion and state that the Flemish Government's designation of such establishments (not read here) is also needed; keep the actual designation UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. DABM art. 5.1.1 is archived (flemish-dabm-decree-1995, passage p-a3b8677900575155d26288ba): 10° 'mobiele of verplaatsbare inrichtingen of activiteiten: de door de Vlaamse Regering aangewezen inrichtingen of activiteiten die vanwege hun aard op verschillende locaties ... kunnen worden ingezet'; 11° 'tijdelijke inrichtingen en activiteiten: de door de Vlaamse Regering aangewezen inrichtingen en activiteiten die op tijdelijke basis, gedurende maximaal één jaar als ze verband houden met een bouwwerf of maximaal drie maanden in de overige gevallen, worden ingezet en waarvan de exploitatie geen blijvende gevolgen heeft'. Both definitions are now quoted in the art. 21, second paragraph, 2° and 3° exclusion; which establishments the Flemish Government designated was not read and stays UNKNOWN. The limitation on on-site asbestos-waste storage was rewritten with the same definition.",
+          "resolutionEvidence": [
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Rubric 2 and 2.1 headings with footnote (2) added; DABM definitions quoted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+      "inputSha256": "c597aa060d4042885fca4d723d213b15e8ae64ee9ac7d652bce04d2933600470",
+      "outputSha256": "dbe2d388e54310cea1b678f6bfb42d444e1d2bc2e33be23a974cb37b998981ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I rubric 2 'Afvalstoffen' is headed 'inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 betreffende de voorkoming en het beheer van afvalstoffen en zijn uitvoeringsbesluiten' (read as in force on 31 May 2015 under footnote (2)). The record does not state this table context, which the sibling rubric 2.4.4 record lk-7016b71a-2f4a-42a2-af92-000000000108 carries.",
+          "proposedCorrection": "Add the rubric 2 heading as table context, quoted from the consolidated Annex I 1356683 or fragment 1540429.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Fragment 1540429 (and consolidated Annex I 1356683) heads rubric 2 'Rubriek 2. AFVALSTOFFEN ... inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 betreffende de voorkoming en het beheer van afvalstoffen en zijn uitvoeringsbesluiten.' and sub-heading '2.1 Opslag en overslag van afvalstoffen'; footnote (2) reads referenced legislation 'zoals die van kracht was op 31 mei 2015' unless expressly stated otherwise. Added as a table-context condition, as in the sibling lk-7016b71a-2f4a-42a2-af92-000000000108.",
+          "resolutionEvidence": [
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus claude-w25-rev-b f1] The record says DABM art. 5.1.1, 10° and 11° were not read, but they are archived (flemish-dabm-decree-1995, art. 5.1.1, version from 3 November 2026, passage p-a3b8677900575155d26288ba): mobile or movable establishments or activities are those designated by the Flemish Government that by their nature can be used at different locations; temporary establishments and activities are those designated by the Flemish Government used on a temporary basis for at most one year when linked to a construction site (bouwwerf), or at most three months otherwise, whose exploitation has no lasting effects on people and the environment. This bounds the art. 21 exclusion that the record itself names as the main reason the row rarely applies to construction site work.",
+          "proposedCorrection": "Quote DABM art. 5.1.1, 10° and 11° in the art. 21 exclusion and state that the Flemish Government's designation of such establishments (not read here) is also needed; keep the actual designation UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. DABM art. 5.1.1 is archived (flemish-dabm-decree-1995, passage p-a3b8677900575155d26288ba): 10° 'mobiele of verplaatsbare inrichtingen of activiteiten: de door de Vlaamse Regering aangewezen inrichtingen of activiteiten die vanwege hun aard op verschillende locaties ... kunnen worden ingezet'; 11° 'tijdelijke inrichtingen en activiteiten: de door de Vlaamse Regering aangewezen inrichtingen en activiteiten die op tijdelijke basis, gedurende maximaal één jaar als ze verband houden met een bouwwerf of maximaal drie maanden in de overige gevallen, worden ingezet en waarvan de exploitatie geen blijvende gevolgen heeft'. Both definitions are now quoted in the art. 21, second paragraph, 2° and 3° exclusion; which establishments the Flemish Government designated was not read and stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e14",
+            "e15"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Annex I 1356683 also has row 61.2 (intermediate storage site for excavated soil that does meet a use under VLAREBO, above 10,000 m3, category O). The record's actor is correctly limited to soil that does not meet a use, but naming the contrasting row would prevent misclassification of a site that stores usable soil.",
+          "proposedCorrection": "Add a note that soil meeting a use falls under Annex I row 61.2 (O above 10,000 m3), not this row.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Fragment 1540448 reads '61.2 Tussentijdse opslagplaats voor uitgegraven bodem die voldoet aan een toepassing overeenkomstig het VLAREBO' with '2° met een capaciteit van meer dan 10.000 m3 O'. Added as a contrasting-row condition: soil that does meet a use is row 61.2, not this row.",
+          "resolutionEvidence": [
+            "e18"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Rubric 2 and 2.1 headings with footnote (2) and contrasting row 61.2 added; DABM definitions quoted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "bcc7567e79d0cdc8be9f99d4f84fda4a7f3afd2fd77dbe0aee419c3aefba05e7",
+      "outputSha256": "4828087d15538afaa24876f7574a7ff3500a3d63c5146ddb6075a6bd2fe911ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex I 1356683 also lists landfills under row 2.3.6 (categories 1 to 3, with B,I for non-hazardous and hazardous landfills and A,I for inert ones). A non-inert landfill receiving more than 10 tonnes a day can fall under both 2.3.6 and 2.4.4; the category is B in both, so the conclusion holds, but the overlapping row is not named.",
+          "proposedCorrection": "Note that row 2.3.6 can also cover the landfill, with the same category B.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Fragment 1540429 row '2.3.6. Stortplaatsen, andere dan die vermeld in rubriek 2.3.7, van:' marks category 3 inert-waste landfills 'A, I' and the category 2 and category 1 landfills 'B, I'. Added as a related-row condition: the landfill may also fit 2.3.6, the record does not decide which row applies, and for non-inert landfills both give B; the letter I, which the quoted legend does not define, is not interpreted.",
+          "resolutionEvidence": [
+            "e20",
+            "e21",
+            "e22",
+            "e23"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1f580e7776e7b703968adb6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREBO, its Annex I and DABM art. 5.1.1: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (3) and (4)), earlier versions of VLAREBO art. 21, column 8 of the DABM art. 5.2.1, § 1 classification list and the Flemish Government designations under DABM art. 5.1.1, 10° and 11°: not archived or not read; stay UNKNOWN."
+      ],
+      "notes": "LR5 improvement 2026-12-24: Related row 2.3.6 added."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9482 propositions, worktree at main 24b6e76e8961 with the nine corrections; 0 errors, 189 warnings, none on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-180e5570-76d0-4f34-8051-1dfba00e3b9b and validate.history fr-9fe1c55b-66d4-465c-9757-4fcdeb3c1697",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 9 records at main 24b6e76e8961, 0 errors and 0 warnings in validate.proposition (9 INFO DIFFERS_FROM_MAIN); expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-9591a81c2f7a29d34a96822b, fence 1853 (scope improvement:lp-6390df85cae4d27b073d2e0e), routed by improvement.plan fr-f8336cb0-49f7-423c-8376-d17133be4d2a. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-6390df85cae4d27b073d2e0e and the FINAL_REVIEW claude-20261224-lr7-dates-69 of lp-3a62fa45627859f92df0a108 on the nine assigned records (2 MAJOR on lk-...0005 resolved; MINOR: 15 resolved, 5 bounded, none dismissed). The FINAL_REVIEW start-date findings were bounded, not adopted: only art. 21 version 1494946 is archived. The DABM art. 5.1.1 'not read' defect was also fixed in 097, 098 and 101 where no reviewer named it. No split, merge or new record. lk-7016b71a-2f4a-42a2-af92-000000000001 (NO_EDIT) not edited. Twins not edited (outside the package): lk-7016b71a-2f4a-42a2-af92-000000000004 (legend A, same missing art. 21 scope as 005); records still saying the DABM art. 5.1.1 definitions were not read: lk-81011fb1-884b-4f10-8937-0013f95c5ac8, lk-81b07b52-33ee-41e1-b31c-ad6246415d89, lk-8787ca72-6e5b-46a3-928e-f9467b5b474e, lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd, lk-88716755-3149-41ac-a093-3d06318d9cfb, lk-93fe33b2-6e29-4891-b425-b574fc979746, lk-9e899ce8-d7f2-432d-868b-54ae9a513844."
+}
