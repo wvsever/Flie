@@ -1009,6 +1009,12 @@ export const pagesNl: PageMessages = {
   'taxCodes.added': 'Btw-code {name} toegevoegd.',
   'taxCodes.archivedDone': 'Btw-code {name} gearchiveerd.',
   'taxCodes.restored': 'Btw-code {name} teruggezet.',
+  'taxCodes.editNote': 'Vermelding wijzigen',
+  'taxCodes.editNoteOne': 'Vermelding van {name} wijzigen',
+  'taxCodes.noteOf': 'Vermelding op facturen met {name}',
+  'taxCodes.noteHint':
+    'Hoogstens 2.000 tekens. Factuurlijnen die je vanaf nu toevoegt, krijgen de nieuwe vermelding; lijnen met de oude houden die.',
+  'taxCodes.noteSaved': 'Vermelding van {name} opgeslagen.',
   'quotes.versionState': 'Versie {number}: {state}',
   'quotes.state.draft': 'ontwerp',
   'quotes.state.in-review': 'ter beoordeling verstuurd',
@@ -1101,6 +1107,9 @@ export const pagesNl: PageMessages = {
   'quotes.plan.noTexts': 'Nog geen andere offerte heeft zo’n tekst.',
   'quotes.plan.tooLong': 'Samen zijn de teksten langer dan 4.000 tekens. Kort eerst uw tekst in.',
   'quotes.plan.prevention': 'Preventiemaatregel uit het veiligheidsplan',
+  'quotes.premium.title': 'Gegevens voor een renovatiepremie',
+  'quotes.premium.hint':
+    'Niet verplicht. De premiefiche bij de factuur neemt ze over. Ze staan niet op het exemplaar voor de klant.',
   'quotes.plan.tag': 'preventie',
   'quotes.plan.total': 'Preventiemaatregelen: {amount} exclusief btw, begrepen in het totaal',
   'quotes.plan.noLines':
@@ -1487,6 +1496,15 @@ export const pagesNl: PageMessages = {
   'certificates.kind.demolition': 'Sloopattest',
   'certificates.kind.warranty': 'Waarborg',
   'certificates.kind.other': 'Ander document',
+  'worksCopy.title': 'Kopie van de aangifte van werken',
+  'worksCopy.own':
+    'Je bedrijf gaf de werken aan. Leg een kopie op de werf, waar personeel en andere betrokkenen ze makkelijk kunnen lezen, van de eerste tot de laatste dag.',
+  'worksCopy.other':
+    '{name} gaf de werken aan. Noemt de aangifte je bedrijf als eerste bouwbedrijf (paritair comité 124) dat hier werkt, dan krijg je een kopie en leg je die op de werf, waar personeel en andere betrokkenen ze makkelijk kunnen lezen.',
+  'worksCopy.reference': 'Referentie: {reference}.',
+  'worksCopy.day': 'Aangegeven op {day}.',
+  'worksCopy.source':
+    'Cao van 4 december 2014 van paritair comité 124, art. 4, bindend door het koninklijk besluit van 2 juli 2015. Voor bedrijven van dat comité. Een AI las deze tekst; geen jurist keek ze na. Flie houdt niet bij of de kopie er ligt.',
   'claimStatement.open': 'Gedetailleerde staat',
   'claimStatement.openOne': 'Gedetailleerde staat van {name}',
   'claimStatement.back': 'Projecten en werven',
@@ -1504,6 +1522,15 @@ export const pagesNl: PageMessages = {
   'claimStatement.quantity': 'Hoeveelheid in deze schuldvordering ({unit})',
   'claimStatement.toDate': 'Tot nu toe: {quantity} · deze schuldvordering: {amount}',
   'claimStatement.above': 'Boven de vermoedelijke hoeveelheid: {quantity}',
+  'claimStatement.recorded': 'Geregistreerd op werkbonnen',
+  'claimStatement.recordedNone': 'Kies een materiaal',
+  'claimStatement.recordedLeft':
+    'Geregistreerd tot nu: {total}. Niet in eerdere schuldvorderingen: {left}.',
+  'claimStatement.recordedUse': 'Neem {quantity} over',
+  'claimStatement.recordedHint':
+    'Je ploegen registreerden materiaal op de werkbonnen van dit project. Wat ze gebruikten, is niet altijd wat uitgevoerd is: controleer een hoeveelheid voor je ze overneemt.',
+  'claimStatement.recordedCut':
+    'Alleen de nieuwste 500 registraties tellen hier mee. Voeg oudere zelf toe.',
   'claimStatement.others': 'Andere regels',
   'claimStatement.kind': 'Soort regel',
   'claimStatement.kind.item': 'Post van de opmetingsstaat',
@@ -2162,7 +2189,24 @@ export const pagesNl: PageMessages = {
   'publicContract.processing.60':
     '60 dagen, voor gezondheidszorg of als de opdrachtdocumenten dat met redenen bepalen',
   'publicContract.careTerm':
-    'Een overheid erkend voor gezondheidszorg kan in de opdrachtdocumenten ook hoogstens 30 dagen nazicht en daarna 60 dagen betaling vragen (art. 9, § 3/1). Dat volgt Flie niet.',
+    'Bepalen je opdrachtdocumenten een aparte termijn voor het nazicht, van hoogstens 30 dagen, vul die dan in. De 60 dagen om te betalen beginnen dan na het nazicht. Dat kan alleen een overheid erkend voor gezondheidszorg, voor die activiteit (art. 9, § 3/1).',
+  'publicContract.careTermSet':
+    'De overheid heeft een eigen termijn om een schuldvordering na te kijken, in dagen: {count}. Daarna heeft ze 60 dagen om te betalen. Duurt het nazicht langer, dan wordt de betalingstermijn evenveel dagen korter (art. 9, § 3/1).',
+  'publicContract.checkBy':
+    'De overheid kijkt de schuldvordering na uiterlijk op {day}; daarna beginnen haar 60 dagen om te betalen.',
+  'publicContract.badCheck':
+    'Een aparte termijn voor het nazicht kan alleen bij een betalingstermijn van 60 dagen.',
+  'publicContract.siteNoDecree':
+    'Het koninklijk besluit van 14 januari 2013 geldt niet vanzelf voor deze opdracht. De termijnen hier tellen alleen als de opdrachtdocumenten ze bepalen; vraag het aan het kantoor.',
+  'publicContract.postBy':
+    'Stel de borgtocht uiterlijk op {day}, dertig dagen nadat de opdracht gesloten is.',
+  'publicContract.postPassed':
+    'De dertig dagen om de borgtocht te stellen eindigden op {day}. Heb je ze gesteld, vul dan die dag in. Zo niet, doe het nu.',
+  'publicContract.guaranteePosted': 'Borgtocht gesteld op {day}.',
+  'publicContract.field.verificationDays':
+    'Aparte termijn voor het nazicht, in dagen (alleen gezondheidszorg, hoogstens 30, optioneel)',
+  'publicContract.field.concludedOn': 'Opdracht gesloten op (optioneel)',
+  'publicContract.field.guaranteePostedOn': 'Borgtocht gesteld op (optioneel)',
   'publicContract.field.label': 'Nummer of naam van de schuldvordering',
   'publicContract.field.amount': 'Bedrag zonder btw (€)',
   'publicContract.field.receivedOn': 'Ontvangen door de overheid, met de gedetailleerde staat',
@@ -3222,7 +3266,7 @@ export const pagesNl: PageMessages = {
     'Totalen die verschillen van de goedgekeurde cijfers: {count}. Het bestand kan nog niet gedownload worden. Laad de pagina opnieuw; verschilt een totaal nog, open dan de week in Uren en bekijk de vetgedrukte rijen.',
   'payroll.download': 'Loonbestand downloaden',
   'payroll.downloadHint':
-    'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel. Bij gewerkte uren geven de laatste kolommen de minuten boven 8 en 9 uur per dag, de minuten na 40 uur in de week, en of het een zaterdag, een zondag of een feestdag uit je kalender is. Het zijn feiten: of het overuren zijn, beslist je loonadministratie.',
+    'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel. Bij gewerkte uren geven de laatste kolommen de minuten boven 8 en 9 uur per dag, de minuten na 40 uur in de week, of het een zaterdag, een zondag of een feestdag uit je kalender is, en de minuten gewerkt tussen 20 en 22 uur en tussen 22 en 6 uur. Werk na middernacht telt op de dag waarop het begon. De nachtminuten zijn leeg voor weken die zijn goedgekeurd voordat Flie ze bijhield. Het zijn feiten: of het overuren zijn of recht geven op een toeslag, beslist je loonadministratie.',
   'payroll.daysOffHint':
     'Een dag van een goedgekeurde vakantie die de bedrijfskalender als feestdag aanduidt, krijgt een feestdaglijn, en een collectieve rustdag krijgt een rustdaglijn voor een werknemer die als arbeider van een PC 124-werkgever is aangeduid, met dezelfde minuten; de kolom day_off noemt de dag. Een dag bouwverlof blijft een vakantielijn. De minuten zijn de aangevraagde tijd, geen getelde vakantiedagen.',
   'payroll.restDaysKept':
@@ -3866,8 +3910,23 @@ export const pagesNl: PageMessages = {
   'planZones.withdrawReason': 'Reden (optioneel)',
   'planZones.withdrawSave': 'Intrekken',
   'planZones.withdrawDone': 'Dagpas ingetrokken.',
-  'planZones.error.withdrawn': 'Deze dagpas is al ingetrokken.',
+  'planZones.error.withdrawn': 'Dit is al ingetrokken.',
   'planZones.error.withdrawReason': 'Houd de reden op hoogstens 200 tekens.',
+  'planZones.recordDerogation': 'Afwijking of vergunning invullen',
+  'planZones.derogationHint':
+    'Vul ze pas in als de overheid ze heeft toegekend, met de eerste en de laatste dag van de beslissing. Een aanvraag die nog loopt, telt niet. Flie controleert de beslissing niet.',
+  'planZones.firstDay': 'Eerste dag',
+  'planZones.lastDay': 'Laatste dag',
+  'planZones.derogationSave': 'Opslaan',
+  'planZones.derogation': 'Afwijking of vergunning ingevuld van {from} tot en met {to}.',
+  'planZones.derogationRef':
+    'Afwijking of vergunning ingevuld van {from} tot en met {to}: {reference}',
+  'planZones.derogationDone': 'Afwijking of vergunning ingevuld.',
+  'planZones.derogationWithdraw': 'Afwijking of vergunning intrekken',
+  'planZones.derogationWithdrawHint':
+    'Trek ze in als ze per vergissing is ingevuld. De waarschuwing verschijnt dan opnieuw. Flie bewaart ze in de auditgeschiedenis.',
+  'planZones.derogationWithdrawn': 'Afwijking of vergunning ingetrokken.',
+  'planZones.error.lastDay': 'De laatste dag kan niet voor de eerste dag liggen.',
   'crewMessages.title': 'Berichten voor de ploeg',
   'crewMessages.waiting': '{count} te bevestigen',
   'crewMessages.offline': 'Geen verbinding: dit zijn de berichten van je vorige bezoek.',
@@ -5267,7 +5326,7 @@ export const pagesNl: PageMessages = {
   // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Vergunningen',
   'sitePermits.hint':
-    'Vergunningen die een gemeente of wegbeheerder voor deze werf afleverde, zoals de inname van de openbare weg met een container, stelling of kraan. Flie bewaart de referentie en de data, niet het document, en vraagt zelf geen vergunning aan.',
+    'Vergunningen die een gemeente of wegbeheerder voor deze werf afleverde, zoals de inname van de openbare weg met een container, stelling of kraan. Flie bewaart de referentie en de data, en de vergunning als pdf als je die toevoegt. Het vraagt zelf geen vergunning aan.',
   'sitePermits.none': 'Geen vergunning ingevuld voor deze werf.',
   'sitePermits.kind.container': 'Container op de openbare weg',
   'sitePermits.kind.scaffold': 'Stelling op de openbare weg',
@@ -5303,7 +5362,7 @@ export const pagesNl: PageMessages = {
   'sitePermits.remove': 'Verwijderen',
   'sitePermits.removeOne': '“{name}” verwijderen',
   'sitePermits.confirmRemove':
-    '“{name}” verwijderen? Verwijder alleen een vergunning die per vergissing werd ingevuld; verleng een vergunning die vernieuwd werd.',
+    '“{name}” verwijderen? Verwijder alleen een vergunning die per vergissing werd ingevuld; verleng een vergunning die vernieuwd werd. De pdf gaat mee weg.',
   'sitePermits.removed': 'Vergunning verwijderd.',
   'sitePermits.siteArchived':
     'Deze werf is gearchiveerd, dus er kan geen vergunning voor ingevuld worden.',
@@ -7409,6 +7468,9 @@ export const pagesNl: PageMessages = {
     'In Vlaanderen mag het ook een meerderjarige zijn die met die persoon samenwoont.',
   'premium.done': 'Werken uitgevoerd op',
   'premium.useOrder': '{date} overnemen van de werkbon ‘{title}’',
+  'premium.takeOver': 'Overnemen uit de offerte',
+  'premium.takenOver':
+    'De productgegevens komen uit de offerte. Vergelijk ze met wat er geplaatst is en sla de fiche dan op.',
   'premium.kind': 'Premiecategorie',
   'premium.kind.none': 'Niet voor een premie',
   'premium.kind.roof-insulation': 'Dak- of zoldervloerisolatie',
@@ -7695,8 +7757,124 @@ export const pagesNl: PageMessages = {
     'Werk in onroerende staat met btw verlegd: zet ook deze woorden op de factuur als de klant je niet meldde dat hij geen periodieke btw-aangifte doet (koninklijk besluit nr. 1, art. 20, § 3). Betwist hij ze niet schriftelijk binnen een maand, dan ben jij niet aansprakelijk als hij toch geen periodieke aangifte moet doen, behalve bij samenspanning.',
   'invoices.statement.renovation':
     'Renovatie van een woning aan 6%: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, tabel A, rubriek XXXI, § 1, 5°). Vermeld ook waarom het tarief geldt. Voor ander werk aan 6% gelden andere regels.',
+  'invoices.statement.heat-pump':
+    'Warmtepomp aan 6% in een woning van minder dan tien jaar: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, art. 1quater/1, § 2, 5°). Vermeld ook waarom het tarief geldt. Vraag je boekhouder welke woorden passen bij een woning waar nog niemand woonde.',
   'invoices.statement.copy':
     'Kopieer de tekst naar de opmerking op de factuur. Vraag bij twijfel je boekhouder.',
+  'invoiceVat.title': 'Btw-regeling per lijn',
+  'invoiceVat.intro':
+    'Beantwoord de vragen over de klant, het gebouw en het werk. Flie stelt per lijn een btw-regeling voor; jij bevestigt ze of kiest een andere.',
+  'invoiceVat.choose': 'Kies',
+  'invoiceVat.customer': 'Wie is de klant?',
+  'invoiceVat.customer.returns': 'Doet periodieke btw-aangiften in België',
+  'invoiceVat.customer.end-user':
+    'Gebruikt, verhuurt of verkoopt de woning en doet geen btw-aangiften',
+  'invoiceVat.customer.other': 'Iemand anders, bijvoorbeeld een onderneming zonder btw-aangiften',
+  'invoiceVat.customerHelp':
+    'Een zelfstandige die alleen aan de eigen privéwoning laat werken, hoort bij de tweede keuze, ook met een btw-nummer. Een vereniging van mede-eigenaars ook. Een kleine onderneming met de vrijstellingsregeling doet geen periodieke aangiften. Een lid van een btw-eenheid die aangiften doet, hoort bij de eerste keuze. Wie er hotel- of vakantielogies aanbiedt, hoort bij de derde.',
+  'invoiceVat.job': 'Waaraan wordt er gewerkt?',
+  'invoiceVat.job.existing-home': 'Een bestaande woning, of een gebouw dat er een wordt',
+  'invoiceVat.job.rebuild': 'Afbraak en heropbouw van een woning, met de verklaring van de klant',
+  'invoiceVat.job.rebuild-undeclared': 'Afbraak en heropbouw van een woning, zonder die verklaring',
+  'invoiceVat.job.new-home': 'Een nieuwe woning',
+  'invoiceVat.job.special':
+    'Een school, internaat, rusthuis, opvangtehuis, sociale woning of woning voor mensen met een handicap',
+  'invoiceVat.job.other': 'Een ander gebouw, zoals een kantoor of een werkplaats',
+  'invoiceVat.existingHelp':
+    'Een uitbreiding telt alleen als bestaande woning als het oude deel groter blijft dan de helft van de totale oppervlakte en het nieuwe deel niet op zichzelf kan werken. Heropbouw achter een behouden voorgevel is een nieuwe woning. Bij een zware verbouwing moeten de behouden dragende muren samen duidelijk langer zijn dan de nieuwe; anders is het een nieuwe woning.',
+  'invoiceVat.rebuildHelp':
+    'Kijk je kopie na: formulier 111/1 (eigen woning), 111/2 (sociale verhuur) of 111/5 (verhuur), niet 111/3. De klant diende het in voor de btw opeisbaar werd, en de btw wordt opeisbaar ten laatste op 31 december van het jaar waarin de woning voor het eerst in gebruik is. De nieuwe woning staat op hetzelfde perceel. Voldoet een van meerdere bouwheren niet, dan wordt het bedrag gesplitst. Vermeld de gegevens van de verklaring op de factuur. De bewoonbare oppervlakte is hoogstens 200 m² (niet bij 111/2). Bij 111/1 is het de enige eigen woning van de klant.',
+  'invoiceVat.year': 'Jaar waarin de woning voor het eerst bewoond werd',
+  'invoiceVat.yearHelp':
+    'Vergeleken met {year}, het jaar van deze factuur. De wet spreekt van de eerste factuur voor de werken; de voorbeelden van de belastingadministratie kijken naar elke factuur. Vraag je boekhouder als dat een verschil maakt. Wordt een ander gebouw een woning, neem dan het jaar waarin dat gebouw voor het eerst in gebruik was. Voor gemeenschappelijke delen van een flatgebouw telt het eerst bewoonde appartement.',
+  'invoiceVat.use': 'Hoe wordt de woning gebruikt na de werken?',
+  'invoiceVat.use.private': 'Alleen of vooral om te wonen',
+  'invoiceVat.use.mixed':
+    'Voor de helft of meer voor een zaak, of met een aparte eenheid daarvoor, zoals een winkel of kantoor',
+  'invoiceVat.workAll': 'Over welk werk gaan de lijnen?',
+  'invoiceVat.work': 'Werk op deze lijn',
+  'invoiceVat.asAbove': 'Zoals hierboven gekozen',
+  'invoiceVat.work.works': 'Werken aan het gebouw',
+  'invoiceVat.work.private-part': 'Werken alleen aan het privédeel',
+  'invoiceVat.work.business-rooms': 'Werken alleen aan beroepslokalen',
+  'invoiceVat.work.heat-pump': 'Warmtepomp, geleverd en geplaatst',
+  'invoiceVat.work.fossil-heating': 'Nieuwe of vervangen verwarming op gas, stookolie of steenkool',
+  'invoiceVat.work.outside':
+    'Tuin, afsluiting, parkeerplaats, of een zwembad of sauna (ook binnen)',
+  'invoiceVat.work.cleaning': 'Gewone schoonmaak, zoals ruiten wassen',
+  'invoiceVat.work.not-works':
+    'Geen werk aan een gebouw: alleen levering, keukentoestellen, lampen, een keuring of een andere dienst',
+  'invoiceVat.workHelp': 'Welk werk hoort waar?',
+  'invoiceVat.workHelp.fossil':
+    'Verwarming op gas, stookolie of steenkool: de ketel met zijn regeling, ingebouwde pomp en warmwaterboiler, de brander, de rookafvoer, de brandstofleiding, de tank of de kachel. Ook een van die delen vervangen of de oude ketel weghalen hoort hier. Herstelling, onderhoud, radiatoren en waterleidingen zijn werken aan het gebouw. Eén prijs voor alles samen is aan 21%, dus splits ze.',
+  'invoiceVat.workHelp.pump':
+    'Warmtepomp: jij levert en plaatst ze, ze deelt haar watercircuit niet met een toestel dat iets anders dan elektriciteit gebruikt, ze doet meer dan een zwembad verwarmen of alleen koelen, en de installateur bevestigt dat het energielabel voldoet. In een woning van minder dan tien jaar zijn radiatoren, leidingen en herstellingen werken aan het gebouw.',
+  'invoiceVat.workHelp.outside':
+    'Buiten: een terras tegen de woning, het pad van de straat naar de deur en een veranda of pergola die aan de woning vastzit, mogen als werken aan het gebouw tellen. Afsluitingen, poorten, parkeerplaatsen en tuinwerk niet. Gevel, dak, ramen en buitenschilderwerk zijn werken aan het gebouw; een garage bij de woning kan dat ook zijn. Een warmtepomp of zonnepanelen alleen voor een zwembad horen bij het zwembad.',
+  'invoiceVat.workHelp.mixed':
+    'Een woning met een zaak: zet het privédeel en de beroepslokalen op aparte lijnen.',
+  'invoiceVat.workHelp.other':
+    'Personeel ter beschikking stellen dat werken uitvoert, telt als werken aan het gebouw.',
+  'invoiceVat.suggested': 'Voorstel: {treatment}.',
+  'invoiceVat.treatment': 'Btw-regeling',
+  'invoiceVat.treatment.normal': '21%, het normale tarief',
+  'invoiceVat.treatment.reverse-charge': 'Btw verlegd, de klant is de btw verschuldigd',
+  'invoiceVat.treatment.renovation': '6%, woning van minstens tien jaar',
+  'invoiceVat.treatment.rebuild': '6%, afbraak en heropbouw',
+  'invoiceVat.treatment.heat-pump': '6%, warmtepomp',
+  'invoiceVat.reason.missing':
+    'Beantwoord de vragen hierboven voor een voorstel. Het normale tarief is 21%.',
+  'invoiceVat.reason.not-works':
+    'De verlegging en de lagere tarieven voor werken gelden hier niet.',
+  'invoiceVat.reason.reverse-charge':
+    'Werken aan een gebouw voor een klant die periodieke aangiften doet (koninklijk besluit nr. 1, art. 20).',
+  'invoiceVat.reason.fossil-heating':
+    'De lagere tarieven gelden niet voor nieuwe of vervangen verwarming op gas, stookolie of steenkool.',
+  'invoiceVat.reason.outside':
+    'De lagere tarieven gelden niet voor tuinen, afsluitingen, parkeerplaatsen, zwembaden en sauna’s.',
+  'invoiceVat.reason.cleaning': 'De lagere tarieven gelden niet voor gewone schoonmaak.',
+  'invoiceVat.reason.business-rooms': 'De lagere tarieven gelden alleen voor de privéwoning.',
+  'invoiceVat.reason.special':
+    'Er kan een lager tarief gelden volgens regels die Flie niet nakijkt. Vraag je boekhouder.',
+  'invoiceVat.reason.rebuild':
+    'Afbraak en heropbouw met de verklaring van de klant (koninklijk besluit nr. 20, tabel A, rubriek XXXVII).',
+  'invoiceVat.reason.customer-other':
+    'De lagere tarieven voor een woning gelden alleen voor de eindverbruiker.',
+  'invoiceVat.reason.job-other': 'De lagere tarieven gelden alleen voor een privéwoning.',
+  'invoiceVat.reason.new-home':
+    'Een nieuwe woning heeft geen lager tarief zonder de verklaring voor afbraak en heropbouw.',
+  'invoiceVat.reason.heat-pump-new-home':
+    'Voor een nieuwe woning steunt dit op een circulaire van de belastingadministratie (2026/C/19), bij een aannemingscontract en niet bij een verkoop. Het loopt tot eind 2030.',
+  'invoiceVat.reason.split':
+    'Alleen het privédeel kan een lager tarief hebben. Splits de prijs: een lijn voor het privédeel en een voor de beroepslokalen.',
+  'invoiceVat.reason.renovation':
+    'Werken aan een privéwoning die minstens tien kalenderjaren geleden voor het eerst bewoond werd, voor de eindverbruiker (koninklijk besluit nr. 20, tabel A, rubriek XXXI).',
+  'invoiceVat.reason.heat-pump':
+    'Een warmtepomp in een woning van minder dan tien jaar, als de btw opeisbaar wordt van 2026 tot 2030 (koninklijk besluit nr. 20, art. 1quater/1).',
+  'invoiceVat.reason.young-home':
+    'De woning werd minder dan tien kalenderjaren geleden voor het eerst bewoond.',
+  'invoiceVat.noCode.normal': 'Je hebt geen actieve btw-code van 21%.',
+  'invoiceVat.noCode.reverse-charge': 'Je hebt geen actieve btw-code van 0%.',
+  'invoiceVat.noCode.reduced': 'Je hebt geen actieve btw-code van 6%.',
+  'invoiceVat.addCode': 'Voeg er een toe op de pagina Facturen',
+  'invoiceVat.confirmed': '{treatment}, bevestigd op {date}',
+  'invoiceVat.confirm': 'Bevestigen voor alle lijnen',
+  'invoiceVat.notReady': 'Kies eerst voor elke lijn een regeling en een btw-code.',
+  'invoiceVat.saved': 'Btw-regeling bevestigd.',
+  'invoiceVat.notStored': 'Flie bewaart de regeling die je bevestigt, niet je antwoorden.',
+  'invoiceVat.limits':
+    'Regels versie {version}, gelezen door een AI en niet nagekeken door een jurist. Ze gelden voor een Belgische verkoper die btw aanrekent, niet voor de vrijstellingsregeling of een verkoper in het buitenland. Vraag bij twijfel je boekhouder. Ze gelden alleen voor werken in België.',
+  'invoiceVat.work.demolition': 'Alleen afbraak, zonder verbouwing',
+  'invoiceVat.workHelp.appliances':
+    'Zet keukentoestellen en lampen op een aparte lijn, ook als je ze plaatst. Een lamp die je in het plafond inwerkt, kan als werk aan het gebouw tellen.',
+  'invoiceVat.workHelp.cleaning':
+    'Een gevel reinigen, een schoorsteen vegen en afvoeren ontstoppen zijn werken aan het gebouw.',
+  'invoiceVat.reason.demolition':
+    'Het tarief van 6% voor renovatie geldt niet voor afbraak alleen.',
+  'invoiceVat.earlierYear':
+    'Bevestigd in een vorig jaar. Het tarief kan afhangen van het jaar van de factuur, dus beantwoord de vragen en bevestig opnieuw.',
+  'invoiceVat.issueEarlierYear':
+    'De btw-regeling werd in een vorig jaar bevestigd en kan veranderd zijn. De factuur toch uitreiken?',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
   'invoices.lines': 'Lijnen',
   'invoices.noLines': 'Nog geen lijnen.',
@@ -9897,7 +10075,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -11266,7 +11444,7 @@ export const pagesNl: PageMessages = {
   'facilities.moving':
     'Uitzonderlijk mag op verplaatsbare of ver uitgespreide werven een kleine gecombineerde unit met kleedkamer en refter, na advies van de arbeidsarts. Toiletten en douches blijven verplicht, dichtbij of op een centrale plaats (art. 30bis).',
   'facilities.changing':
-    'Ook kleedkamers zijn verplicht, apart voor mannen en vrouwen, met kasten (art. 2, 14 en 15). Flie houdt niet bij wie ervoor zorgt: schrijf het op de afspraak.',
+    'Kleedkamers moeten apart zijn voor mannen en vrouwen, met kasten (art. 2, 14 en 15).',
   'facilities.law':
     'Bronnen: cao van 10 maart 2016 van paritair comité 124 (art. 2, 3, 14, 15, 17, 23, 24, 27, 30 en 31), gewijzigd op 9 november 2017, en het koninklijk besluit van 25 januari 2001. Geen specialist heeft deze lezing nagekeken.',
   'facilities.who': 'Wie zorgt waarvoor',
@@ -11280,6 +11458,7 @@ export const pagesNl: PageMessages = {
   'facilities.item.taps': 'Kranen',
   'facilities.item.showers': 'Douches',
   'facilities.item.canteen': 'Refter',
+  'facilities.item.changing': 'Kleedkamers',
   'facilities.item.firstAid': 'Eerste hulp',
   'facilities.by': 'Wie zorgt ervoor',
   'facilities.by.nobody': 'Nog niet afgesproken',
@@ -11302,7 +11481,6 @@ export const pagesNl: PageMessages = {
   'facilities.doc.cleaning': '(schoongemaakt door: {name})',
   'facilities.doc.terms':
     'Beide partijen mogen de voorzieningen gebruiken, houden ze proper en in goede staat, en verwittigen elkaar als iets ontbreekt of stuk is. Zorgt de onderaannemer niet voor wat is afgesproken, dan doet de aannemer het op kosten van de onderaannemer.',
-  'facilities.doc.changing': 'Kleedkamers',
   'facilities.doc.signMain': 'Datum, naam en handtekening voor de aannemer:',
   'facilities.doc.signSub': 'Datum, naam en handtekening voor de onderaannemer:',
   'ready.code.first-aid-open':
@@ -11336,4 +11514,204 @@ export const pagesNl: PageMessages = {
     'De melding, de pompen, waar het water naartoe gaat en de meterstanden. Er wordt geen heffing berekend.',
   'choices.pumpingLog.law':
     'VLAREM II vraagt in Vlaanderen meterstanden op de eerste vijf werkdagen en daarna wekelijks. De andere gewesten zijn niet gelezen.',
+  'extras.title': 'Meerwerk dat de klant goedkeurt',
+  'extras.intro':
+    'Markeer deze offerte als meerwerk om de klant de prijs te laten goedkeuren en die goedkeuring met dag en versie te bewaren.',
+  'extras.mark': 'Dit is meerwerk',
+  'extras.unmark': 'Dit is geen meerwerk',
+  'extras.customer': 'Klant die de prijs ziet en mag goedkeuren',
+  'extras.customerHint':
+    'Alleen klanten met toegang tot dit project. Een verstuurde versie verschijnt in hun eigen pagina, zonder je kosten. Kies wie het contract tekende.',
+  'extras.nobody': 'Niemand: goedkeuring op papier',
+  'extras.noAccess': 'Een klant zonder toegang tot dit project vandaag',
+  'extras.saved': 'Opgeslagen.',
+  'extras.notShown':
+    'Verstuurd, maar geen klant ziet het in Flie. Noteer de goedkeuring op papier hieronder.',
+  'extras.waiting': 'Wacht op antwoord van {name}.',
+  'extras.missing':
+    'Versie {version} is aanvaard, maar er is geen goedkeuring van de klant genoteerd.',
+  'extras.approved':
+    '{name} keurde versie {version} goed voor {amount} inclusief belasting, in de klantpagina op {day}.',
+  'extras.refused': '{name} weigerde versie {version} in de klantpagina op {day}.',
+  'extras.approvedOnPaper':
+    'Versie {version} is op papier goedgekeurd op {day}, voor {amount} inclusief belasting. Papier: {reference}.',
+  'extras.noReference': 'plaats niet genoteerd',
+  'extras.formerCustomer': 'Een vroegere klant',
+  'extras.paper': 'Goedkeuring van versie {version} op papier',
+  'extras.day': 'Dag waarop de klant tekende',
+  'extras.reference': 'Waar het getekende papier ligt',
+  'extras.record': 'Goedkeuring noteren',
+  'extras.correct': 'Goedkeuring verbeteren',
+  'extras.recorded': 'De goedkeuring is genoteerd en de versie is aanvaard.',
+  'extras.law':
+    'Voor een gebouw tegen een vaste prijs volgens een afgesproken plan vraagt de wet de schriftelijke goedkeuring van de eigenaar voor het meerwerk en de prijs (oud Burgerlijk Wetboek, art. 1793, voor contracten van vóór 1 september 2027). Flie zegt niet of een goedkeuring in de klantpagina als schriftelijk telt: vraag een getekend papier als het ertoe doet.',
+  'extras.error.changed': 'Dit is gewijzigd sinds het getoond werd. Lees het hieronder opnieuw.',
+  'extras.error.answered': 'De klant heeft al op deze versie geantwoord.',
+  'customerExtras.title': 'Meerwerk',
+  'customerExtras.name': '{title}, versie {version}',
+  'customerExtras.hint':
+    '{company} vraagt uw goedkeuring voor dit werk wordt uitgevoerd. Vragen? Neem eerst contact op met het kantoor.',
+  'customerExtras.approve': 'Goedkeuren…',
+  'customerExtras.refuse': 'Weigeren…',
+  'customerExtras.askApprove':
+    'U keurt dit meerwerk goed, versie {version}, voor {amount} inclusief belasting. U kunt uw antwoord hier achteraf niet wijzigen.',
+  'customerExtras.askRefuse':
+    'U weigert dit meerwerk, versie {version}. U kunt uw antwoord hier achteraf niet wijzigen.',
+  'customerExtras.confirmApprove': 'Ja, ik keur goed',
+  'customerExtras.confirmRefuse': 'Ja, ik weiger',
+  'customerExtras.sent': 'Uw antwoord is genoteerd.',
+  'customerExtras.approved': 'U keurde dit goed op {day}.',
+  'customerExtras.refused': 'U weigerde dit op {day}.',
+  'handoverShare.title': 'Delen met de klant',
+  'handoverShare.intro':
+    'Elke klant met toegang tot dit project leest de aangevinkte delen, zoals ze nu op deze pagina staan. Een latere wijziging ziet de klant pas als je een nieuwe versie deelt.',
+  'handoverShare.parts': 'Delen die je deelt',
+  'handoverShare.names':
+    'Kijk eerst titels en teksten na: iemand kan er een naam van een persoon in getypt hebben.',
+  'handoverShare.share': 'Deze versie delen',
+  'handoverShare.shared':
+    'Gedeeld. Laat de klant weten dat het klaarstaat: Flie stuurt geen bericht.',
+  'handoverShare.versions': 'Gedeelde versies',
+  'handoverShare.version': 'Versie {version}, gedeeld op {day}. Regels: {count}',
+  'handoverShare.notReceived': 'Nog geen klant bevestigde de ontvangst.',
+  'handoverShare.received': '{name} ontving het op {day}',
+  'handoverShare.withdrawn': 'Ingetrokken op {day}. De regels zijn verwijderd.',
+  'handoverShare.withdraw': 'Intrekken en verwijderen',
+  'handoverShare.withdrawOne': 'Intrekken en verwijderen: versie {version}',
+  'handoverShare.error.size':
+    'Dit is te veel voor één bestand. Vink een deel uit en probeer opnieuw.',
+  'customerHandover.title': 'Opleverdossier, versie {version} van {day}',
+  'customerHandover.intro':
+    'Wat {company} noteerde voor de oplevering van dit project. Een deel met “Niet vastgelegd” staat nog open of wordt elders bewaard.',
+  'customerHandover.changes': 'Gewijzigd sinds versie {version}: {count}',
+  'customerHandover.receive': 'Ik heb dit dossier ontvangen',
+  'customerHandover.received': 'U bevestigde op {day} dat u deze versie ontving.',
+  'customerHandover.receiveHint':
+    'Dit zegt alleen dat u het dossier ontving. U aanvaardt er de werken niet mee.',
+  'invoices.extra': 'meerwerk',
+  'invoices.extraApproved': 'Meerwerk: de klant keurde versie {version} goed op {day}.',
+  'invoices.extraMissing':
+    'Meerwerk: voor versie {version} is geen goedkeuring van de klant genoteerd. Je kunt het toch factureren.',
+  'invoices.addWhole': 'Alle {count} niet-gefactureerde regels van “{title}” toevoegen',
+  'sitePermits.file.add': 'Vergunning toevoegen als pdf (hoogstens 5 MB)',
+  'sitePermits.file.replace': 'Pdf vervangen',
+  'sitePermits.file.of': 'Pdf van “{name}”',
+  'sitePermits.file.open': 'Vergunning downloaden (pdf)',
+  'sitePermits.file.openOne': '“{name}” downloaden (pdf)',
+  'sitePermits.file.saved': 'Pdf versleuteld opgeslagen.',
+  'sitePermits.file.remove': 'Pdf verwijderen',
+  'sitePermits.file.removeOne': 'Pdf van “{name}” verwijderen',
+  'sitePermits.file.confirmRemove':
+    'De pdf van “{name}” verwijderen? De data en voorwaarden van de vergunning blijven.',
+  'sitePermits.file.removed': 'Pdf verwijderd.',
+  'sitePermits.file.noStorage':
+    'Deze installatie heeft geen bestandsopslag, dus de vergunning kan hier niet bewaard worden.',
+  'sitePermits.file.stale':
+    'Iemand heeft deze vergunning intussen gewijzigd. Laad de pagina opnieuw en probeer nog eens.',
+  'sitePermits.file.copy':
+    'De pdf is een kopie om te lezen. Voor een Brusselse uitvoeringsvergunning voor werken op de openbare weg volstaat op verzoek een digitale versie of een kopie op papier, samen met de wijzigingen, de bijzondere voorwaarden en het bericht van opstarting. Voor andere vergunningen vonden we geen regel dat een digitale versie volstaat: bewaar de vergunning zelf bij de werken. Voor een stedenbouwkundige vergunning in Brussel of Wallonië moet de vergunning met het dossier, of een gewaarmerkt afschrift, er liggen. Flie controleert niet of dit bestand volledig is. Een AI-lezing; geen jurist keek ze na.',
+  'guiding.open': 'Checklist voor wie het verkeer regelt',
+  'guiding.title.until': 'Verkeer regelen bij onze werken (werfopzichter)',
+  'guiding.title.from': 'Verkeer regelen bij onze werken (signaalgever)',
+  'guiding.law': 'regel',
+  'guiding.advice': 'advies',
+  'guiding.named':
+    'Alleen wie het bedrijf voor deze taak aanwees, regelt het verkeer. Niet zeker? Vraag het eerst aan het kantoor.',
+  'guiding.task':
+    'Je regelt het verkeer alleen hier, voor de veiligheid van wie aan deze werken werkt. Je bent geen politie en geen gemachtigd opzichter aan een school.',
+  'guiding.instructed': 'Begin pas als iemand je deze taak heeft uitgelegd.',
+  'guiding.age18': 'Je moet minstens 18 jaar zijn.',
+  'guiding.young': 'Jonger dan 18? Vraag het eerst aan het kantoor.',
+  'guiding.disc.until':
+    'Leg het verkeer stil met de schijf met het bord C3 op beide kanten: minstens 15 cm doorsnede, reflecterend of verlicht.',
+  'guiding.disc.from':
+    'Gebruik de schijf met het bord C3, of een rood licht dat je heen en weer zwaait. Vraag het kantoor welke schijf de nieuwe regels vragen.',
+  'guiding.vest.until':
+    'Draag je reflecterend veiligheidsvest. Ook wie op of naast de weg werkt, draagt er een.',
+  'guiding.vest.flanders':
+    'Draag een reflecterend veiligheidsvest met “signaalgever” op de voorkant en de achterkant.',
+  'guiding.vest.brussels':
+    'Draag een reflecterend veiligheidsvest met “signaalgever” of “signaleur” op de voorkant en de achterkant.',
+  'guiding.vest.wallonia':
+    'Draag een reflecterend veiligheidsvest met “signaleur” op de voorkant en de achterkant.',
+  'guiding.vest.unknown':
+    'Draag een reflecterend veiligheidsvest met “signaalgever” (Vlaanderen, Brussel) of “signaleur” (Wallonië, Brussel) op de voorkant en de achterkant.',
+  'guiding.powers.until':
+    'Je mag het verkeer stilleggen met de schijf en aanwijzingen geven voor de veiligheid van wie aan de werken werkt. Je controleert geen papieren en laat geen geparkeerde auto’s verplaatsen: bel daarvoor de politie.',
+  'guiding.powers.from':
+    'Je mag het verkeer stilleggen of omleiden. Je controleert geen papieren en laat geen geparkeerde auto’s verplaatsen: bel daarvoor de politie.',
+  'guiding.police': 'Bevelen van de politie gaan altijd voor.',
+  'guiding.lights':
+    'Regel geen verkeer waar verkeerslichten werken, en niet op een autosnelweg, een autoweg of hun op- en afritten.',
+  'guiding.stand':
+    'Ga niet op een rijstrook staan die open is voor het verkeer. Sta waar bestuurders je op tijd zien en waar je weg kunt.',
+  'guiding.bothSides':
+    'Hinderen machines of lasten de weggebruikers? Dan staan er signaalgevers aan beide kanten van elke gevaarlijke plek, tenzij de vergunning iets anders zegt.',
+  'guiding.signsFirst': 'Het werk begint pas als de signalisatie er staat.',
+  'guiding.permitKept':
+    'Is er een toelating nodig voor de signalisatie, dan ligt ze bij de werken.',
+  'guiding.permitShown': 'Toon die toelating als de politie of de wegbeheerder erom vraagt.',
+  'guiding.check':
+    'Kijk de signalisatie elke dag na, en na storm of sneeuw. Herstel wat omgevallen, vuil of weg is, of bel het kantoor.',
+  'guiding.endOfDay':
+    'Als je vertrekt: dek borden af die niet nodig zijn of neem ze weg. Zijn er lampen, zet ze aan voor het donker. Is er een bord met naam en telefoonnummer, laat het leesbaar staan.',
+  'guiding.footer':
+    'Een AI-lezing van de regels, geen juridisch advies; geen jurist keek ze na. Je vergunning kan meer vragen. Flie bewaart geen antwoorden.',
+  'choices.signalChecklist.title': 'Checklist voor verkeer regelen',
+  'choices.signalChecklist.question': 'Toon je ploegen een checklist voor wie het verkeer regelt?',
+  'choices.signalChecklist.on':
+    'Ja, bij een vergunning voor de straat, en om af te drukken op de werfpagina.',
+  'choices.signalChecklist.what':
+    'Niets. De checklist is tekst om te lezen; er valt niets aan te vinken.',
+  'choices.signalChecklist.law':
+    'De wegcode laat de werfopzichter het verkeer stilleggen met een schijf. Op 1 juni 2027 beginnen nieuwe regionale regels; de checklist volgt het gewest van de werf en de datum. Een AI-lezing; geen jurist keek ze na.',
+  'choices.recoveryYear.title': 'Jaar voor de inhaalrust',
+  'choices.recoveryYear.question': 'Wanneer begint jullie jaar om inhaalrust te geven?',
+  'choices.recoveryYear.off': 'Op 1 april',
+  'choices.recoveryYear.on':
+    'Op 1 juli: wij installeren verwarming, ventilatie, airconditioning of sanitair.',
+  'choices.recoveryYear.what': 'Alleen deze keuze. De pagina Uren per jaar telt vanaf die dag.',
+  'choices.recoveryYear.law':
+    'Cao van PC 124 van 12 juni 2014, art. 6. Ze zegt niet welk jaar geldt voor een bedrijf dat ook andere werken doet: vraag het aan je sociaal secretariaat. Een AI-lezing; geen jurist keek ze na.',
+  'overtime.loading': 'De inhaalperiode en de rustdagen worden gelezen…',
+  'overtime.voluntary': 'Vrijwillige overuren in {year}',
+  'overtime.estimate':
+    'Dit is een schatting op basis van de geregistreerde tijd: het echte aantal vrijwillige uren kan lager of hoger zijn. Het maximum is 360 uur per kalenderjaar (Arbeidswet, art. 25bis).',
+  'overtime.year2026':
+    'Voor 2026 tellen we vanaf 1 januari. De FOD Werkgelegenheid zegt dat relance-uren van januari tot maart meetellen voor de 360. Voor andere vrijwillige uren uit die maanden is dit onze lezing van “per kalenderjaar”.',
+  'overtime.voluntaryHours':
+    'Uren boven de grenzen terwijl een akkoord over vrijwillige overuren liep: {hours}',
+  'overtime.voluntaryCompanyWeek':
+    'Geteld vanaf de kortere normale week van je bedrijf: {hours}. Die telling geldt als een cao die week vastlegt.',
+  'overtime.above':
+    'Boven 360 in deze telling. Kijk na welke van deze uren vrijwillig waren: uren volgens koninklijk besluit nr. 213, een buitengewone vermeerdering van werk, een onvoorziene noodzaak of een wisselend rooster tellen niet mee.',
+  'overtime.older':
+    'Dit akkoord begon vóór 1 juni 2026. Is het gegeven vóór 1 april 2026, of voor zes maanden, dan stopte het op zijn einddatum en werd het niet vanzelf verlengd: er is een nieuw schriftelijk akkoord voor een jaar nodig (wet van 18 mei 2026, art. 8). Een akkoord voor een jaar dat vanaf 1 april 2026 getekend is, blijft geldig.',
+  'overtime.noneAgreed':
+    'Dit jaar geen geregistreerde tijd voor een werknemer met een akkoord over vrijwillige overuren.',
+  'overtime.without':
+    'Werknemers met uren boven de grenzen zonder ingevuld akkoord over vrijwillige overuren dit jaar: {n}. Zonder schriftelijk akkoord vooraf is geen enkel uur een vrijwillig overuur.',
+  'overtime.noArrangements':
+    'De ingevulde akkoorden konden niet gelezen worden, dus vrijwillige overuren zijn niet geteld.',
+  'overtime.recovery': 'Inhaalperiode {from} tot {to}',
+  'overtime.recoveryAbout':
+    'Voor arbeiders van PC 124 (cao van 12 juni 2014, art. 6). Een beheerder kiest bij Keuzes van het bedrijf of het jaar op 1 april of 1 juli begint.',
+  'overtime.due':
+    'Deze periode eindigt op {to}. Werknemers met 8 uur of meer boven de grenzen: {n}. Kijk na of ze nog rust moeten krijgen.',
+  'overtime.over': 'Uren boven de grenzen: {hours}',
+  'overtime.overAgreed':
+    'Uren boven de grenzen: {hours}, waarvan {agreed} terwijl een akkoord over vrijwillige overuren liep',
+  'overtime.rest': 'Inhaalrustdagen: {given} gegeven, {planned} gepland',
+  'overtime.construction': 'Bouwinhaalrust, apart: {n} dagen',
+  'overtime.internal':
+    'De gewerkte uren mogen op geen enkel moment in de periode meer dan 143 uur boven het gemiddelde liggen (Arbeidswet, art. 26bis § 1bis; 280 voor bepaalde wegenwerken). Flie berekent dit niet: kijk het na met je sociaal secretariaat.',
+  'overtime.recoveryNone': 'Geen uren boven de grenzen en geen inhaalrust in deze periode.',
+  'overtime.noSubtract':
+    'Flie trekt de twee niet van elkaar af. Vrijwillige overuren vragen geen rust. Voor sommige andere uren kan de werknemer kiezen om geen rust te nemen. Een rustdag hier kan gegeven zijn voor werk op zondag of een feestdag. Volgens de wet mag het gemiddelde over het jaar niet boven 40 uur per week liggen, of boven de kortere week van een cao; vrijwillige overuren tellen niet mee, en feestdagen en afwezigheden tellen als gewerkt.',
+  'overtime.restBy':
+    'In de regel moet de rust voor deze periode gegeven zijn tegen {to}. In sommige gevallen geeft de wet meer tijd (Arbeidswet, art. 26bis § 3). Rust gekozen volgens koninklijk besluit nr. 213 heeft een eigen termijn: twaalf maanden na de periode waarin de uren gewerkt zijn.',
+  'overtime.late':
+    'Voor een buitengewone vermeerdering van werk (art. 25) of dringend werk voor een derde (art. 26 § 2) mogen hoogstens 65 uren nog ingehaald worden tot {until}, maar niet met een flexibel rooster (art. 20bis).',
+  'overtime.source':
+    'Alleen advies. Geteld uit de geregistreerde tijd, goedgekeurd of niet; elk uur telt op zijn eigen datum, dus deze cijfers kunnen wat verschillen van de tellingen hierboven. Flie weet niet op welke wettelijke grond een uur boven de grenzen gewerkt is. Een AI-lezing van de officiële teksten; geen jurist keek ze na.',
 };

@@ -39,6 +39,8 @@ export interface SitePermit {
   readonly gipodReference: string | null;
   readonly gipodRequestedOn: string | null;
   readonly gipodEnteredOn: string | null;
+  /** Whether the permit itself is stored as a PDF (ADR 0167). */
+  readonly hasFile: boolean;
   readonly version: number;
 }
 
@@ -54,7 +56,12 @@ export type CrewSitePermit = Pick<
 export interface SitePermitAnswer {
   readonly permits: readonly SitePermit[];
   readonly reminderDays: number;
+  /** The company's choice to show the signal person's checklist; only when asked for one site. */
+  readonly signalChecklist?: boolean;
 }
+
+/** The largest permit file the server takes. */
+export const PERMIT_FILE_MAX_BYTES = 5 * 1024 * 1024;
 
 export type PermitState = 'not-yet' | 'valid' | 'ending' | 'ended';
 

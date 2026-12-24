@@ -1,7 +1,7 @@
 /**
  * Municipal and road-authority permits per site, recorded by hand (BC16, ADR 0036): the kind,
- * who issued it, the reference, the days it is valid and its conditions. Never a copy of the
- * document. Flie requests no permit and decides no permit duty: no rule reads these facts, and a
+ * who issued it, the reference, the days it is valid and its conditions, and since ADR 0167 the
+ * permit itself as a PDF. Flie requests no permit and decides no permit duty: no rule reads these facts, and a
  * site with no permit recorded says nothing. Pure functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
@@ -21,6 +21,10 @@ export type SitePermitKind = (typeof SITE_PERMIT_KINDS)[number];
 
 /** Permits recorded per site, ended ones included; enough for years of renewals. */
 export const PERMITS_PER_SITE = 50;
+/** The largest PDF of a permit (ADR 0167). */
+export const PERMIT_FILE_MAX_BYTES = 5 * 1024 * 1024;
+/** Years after its last day a permit's file is kept while ended records have no period. */
+export const PERMIT_FILE_YEARS = 5;
 /** The Overview reminds the office this many days before a permit's last day by default. */
 export const DEFAULT_REMINDER_DAYS = 14;
 export const REMINDER_DAYS_RANGE = [1, 90] as const;
@@ -53,6 +57,8 @@ export interface SitePermit {
   readonly gipodReference: string | null;
   readonly gipodRequestedOn: LocalDate | null;
   readonly gipodEnteredOn: LocalDate | null;
+  /** Whether the permit itself is kept as a PDF (ADR 0167). */
+  readonly hasFile: boolean;
   readonly version: number;
 }
 

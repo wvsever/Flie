@@ -53,6 +53,7 @@ export type RouteId =
   | 'project.publicAdvance.get'
   | 'project.publicAdvance.save'
   | 'project.publicAdvance.remove'
+  | 'worksite.worksDeclarations.get'
   | 'worksite.publicContract.get'
   | 'project.publicEvents.list'
   | 'publicEvent.save'
@@ -106,6 +107,7 @@ export type RouteId =
   | 'inspectionVisitPhoto.remove'
   | 'worksite.inspectionRepairs'
   | 'officeReminders.read'
+  | 'invoice.vat.confirm'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
   | 'invoice.premiumStatements.issue'
@@ -438,6 +440,9 @@ export type RouteId =
   | 'lowEmissionDayPasses.list'
   | 'lowEmissionDayPasses.create'
   | 'lowEmissionDayPass.withdraw'
+  | 'lowEmissionDerogations.list'
+  | 'lowEmissionDerogations.create'
+  | 'lowEmissionDerogation.withdraw'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
@@ -563,11 +568,19 @@ export type RouteId =
   | 'customer.project.photos'
   | 'customer.project.photo'
   | 'customer.visit.flag'
+  // Extra work to approve (ADR 0163) and the handover file (ADR 0164).
+  | 'customer.project.extras'
+  | 'customer.extra.answer'
+  | 'customer.project.handover'
+  | 'customer.handover.receive'
   // Site permits (BC16, ADR 0036).
   | 'sitePermits.list'
   | 'sitePermits.create'
   | 'sitePermit.update'
   | 'sitePermit.remove'
+  | 'sitePermit.file.get'
+  | 'sitePermit.file.put'
+  | 'sitePermit.file.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
   | 'sitePermitReminders.list'
@@ -592,6 +605,15 @@ export type RouteId =
   | 'quotation.tender.get'
   | 'quotation.tender.save'
   | 'quotation.tender.remove'
+  // Extra work the customer approves (BC10, BC18, ADR 0163).
+  | 'quotation.extra.get'
+  | 'quotation.extra.save'
+  | 'quotation.extra.remove'
+  | 'quotationRevision.approveOnPaper'
+  // The handover file shared with the customer (BC40, BC18, ADR 0164).
+  | 'project.handoverShares.list'
+  | 'project.handoverShares.create'
+  | 'handoverShare.withdraw'
   | 'quotation.renovationLoan.get'
   | 'quotation.renovationLoan.save'
   | 'quotation.renovationLoan.remove'
@@ -763,6 +785,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'customer.project.photo' },
   },
   { path: '/customer/visits/:id/flags', methods: { POST: 'customer.visit.flag' } },
+  { path: '/customer/projects/:id/extras', methods: { GET: 'customer.project.extras' } },
+  { path: '/customer/extras/:id/answer', methods: { POST: 'customer.extra.answer' } },
+  { path: '/customer/projects/:id/handover', methods: { GET: 'customer.project.handover' } },
+  { path: '/customer/handovers/:id/received', methods: { POST: 'customer.handover.receive' } },
   { path: '/demo/ci-sign-in', methods: { POST: 'demo.ciSignIn' } },
   { path: '/demo/personas', methods: { GET: 'demo.personas' } },
   { path: '/demo/persona', methods: { POST: 'demo.persona' } },
@@ -840,6 +866,7 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { POST: 'invoice.premiumStatements.issue' },
   },
   { path: '/invoices/:id/lines', methods: { POST: 'invoice.lines.add' } },
+  { path: '/invoices/:id/vat', methods: { PUT: 'invoice.vat.confirm' } },
   { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
   { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
   { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },
@@ -1245,6 +1272,7 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'project.publicAdvance.remove',
     },
   },
+  { path: '/worksites/:id/works-declarations', methods: { GET: 'worksite.worksDeclarations.get' } },
   { path: '/worksites/:id/public-contract', methods: { GET: 'worksite.publicContract.get' } },
   // Contractor recognitions (BC31, ADR 0083).
   { path: '/projects/:id/recognitions', methods: { GET: 'project.recognitions.list' } },
@@ -1426,6 +1454,23 @@ const ROUTES: readonly RouteDefinition[] = [
     },
   },
   {
+    path: '/quotations/:id/extra',
+    methods: {
+      GET: 'quotation.extra.get',
+      PUT: 'quotation.extra.save',
+      DELETE: 'quotation.extra.remove',
+    },
+  },
+  {
+    path: '/quotation-revisions/:id/approval',
+    methods: { PUT: 'quotationRevision.approveOnPaper' },
+  },
+  {
+    path: '/projects/:id/handover-shares',
+    methods: { GET: 'project.handoverShares.list', POST: 'project.handoverShares.create' },
+  },
+  { path: '/handover-shares/:id/withdraw', methods: { POST: 'handoverShare.withdraw' } },
+  {
     path: '/quotations/:id/renovation-loan',
     methods: {
       GET: 'quotation.renovationLoan.get',
@@ -1485,6 +1530,14 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   // A pass recorded by mistake is withdrawn, never deleted (ADR 0035 note of 5 December 2026).
   { path: '/low-emission-day-passes/:id', methods: { PATCH: 'lowEmissionDayPass.withdraw' } },
+  {
+    path: '/low-emission-derogations',
+    methods: { GET: 'lowEmissionDerogations.list', POST: 'lowEmissionDerogations.create' },
+  },
+  {
+    path: '/low-emission-derogations/:id',
+    methods: { PATCH: 'lowEmissionDerogation.withdraw' },
+  },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
@@ -1648,6 +1701,14 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PATCH: 'sitePermit.update', DELETE: 'sitePermit.remove' },
   },
   // The crew's view of today's sites' permits (ADR 0036 amendment of 5 December 2026).
+  {
+    path: '/site-permits/:id/file',
+    methods: {
+      GET: 'sitePermit.file.get',
+      PUT: 'sitePermit.file.put',
+      DELETE: 'sitePermit.file.remove',
+    },
+  },
   { path: '/me/site-permits', methods: { GET: 'me.sitePermits' } },
   {
     path: '/site-permit-settings',

@@ -382,6 +382,32 @@ describe('day passes on the plan', () => {
     expect(check?.passes).toEqual({ used: 1, limit: 12 });
   });
 
+  it('lets a derogation answer the warning from its first to its last day, for its vehicle and zone', () => {
+    const granted = (firstDay: string, lastDay: string, zoneId = 'zone', vehicleId = 'old') => ({
+      id: `${firstDay}/${lastDay}`,
+      vehicleId,
+      zoneId,
+      firstDay,
+      lastDay,
+      reference: null,
+      recordedAt: '2026-12-01T09:00:00.000Z',
+    });
+    const found = (...list: ReturnType<typeof granted>[]) =>
+      planChecks([shift()], [vehicle('old')], [ZONE], [], [], list)[0];
+    expect(found(granted('2026-12-08', '2026-12-08'))?.derogation).not.toBeNull();
+    // Still not allowed: the derogation answers the warning, it does not change the rule.
+    expect(found(granted('2026-12-08', '2026-12-08'))?.outcome.kind).toBe('not-allowed');
+    expect(found(granted('2026-11-01', '2026-12-07'))?.derogation).toBeNull();
+    expect(found(granted('2026-12-09', '2026-12-31'))?.derogation).toBeNull();
+    expect(found(granted('2026-12-01', '2026-12-31', 'elsewhere'))?.derogation).toBeNull();
+    expect(found(granted('2026-12-01', '2026-12-31', 'zone', 'new'))?.derogation).toBeNull();
+    // Of two that cover the day, the one that lasts longest.
+    expect(
+      found(granted('2026-12-01', '2026-12-10'), granted('2026-12-01', '2027-02-01'))?.derogation
+        ?.lastDay,
+    ).toBe('2027-02-01');
+  });
+
   it('shows no count for a vehicle that is let in', () => {
     const [check] = planChecks([shift()], [vehicle('new', { euroStandard: 'euro-6' })], [ZONE], []);
     expect(check?.passes).toBeNull();

@@ -5,7 +5,7 @@ import type {
   ReminderOutcome,
 } from '../../application/reminder-mail';
 import type { LocalDate } from '../../domain/dates';
-import type { OfficeCounts } from '../../domain/office-mail';
+import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
 import { OFFICE_DUE } from './d1-office-register-store';
 
 interface Row {
@@ -14,6 +14,35 @@ interface Row {
   state: ReminderMailState;
   updatedAt: string;
 }
+
+/**
+ * What else the e-mail counts, by the rules the pages show: a dossier document of an active worker
+ * or subcontractor that ended or ends within 30 days, 120 for a work permit (`validity` in
+ * `dossier-rules.ts`); the latest inspection of each piece of equipment whose next day comes within
+ * 30 days or passed, only while the company keeps that register; and a recognition that ended, or a
+ * provisional one a month before the last day to ask its extension, three months before it ends
+ * (`renewSoon`). ?1 is today.
+ */
+const PAPERS_DUE = `SELECT
+  (SELECT COUNT(*) FROM dossier_documents d
+   LEFT JOIN workers w ON w.id = d.worker_id
+   LEFT JOIN employers e ON e.id = d.employer_id
+   WHERE d.withdrawn_on IS NULL AND (w.active = 1 OR e.state = 'active')
+     AND d.valid_from <= ?1
+     AND d.valid_until <= date(?1, CASE d.kind WHEN 'work-permit' THEN '+120 days' ELSE '+30 days' END)
+  ) AS dossier,
+  (SELECT COUNT(*) FROM (
+     SELECT next_on, ROW_NUMBER() OVER (
+       PARTITION BY lower(equipment), lower(COALESCE(identifier, ''))
+       ORDER BY inspected_on DESC, created_at DESC) AS place
+     FROM equipment_inspections)
+   WHERE place = 1 AND next_on <= date(?1, '+30 days')
+     AND EXISTS (SELECT 1 FROM company_choices WHERE equipment_register = 1)
+  ) AS inspections,
+  (SELECT COUNT(*) FROM company_recognitions
+   WHERE valid_until < ?1
+     OR (provisional = 1 AND date(valid_until, '-3 months', '-30 days') <= ?1)
+  ) AS recognitions`;
 
 /** One row per week the office e-mail was sent or tried (BC67, ADR 0137). */
 export class D1OfficeMailLog implements OfficeMailLog {
@@ -36,17 +65,17 @@ export class D1OfficeMailLog implements OfficeMailLog {
     week: LocalDate,
     today: LocalDate,
   ): Promise<{ readonly before: LoggedReminder | null; readonly counts: OfficeCounts }> {
-    const [mail, due] = await this.db.batch([
+    const [mail, due, papers] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
+      this.db.prepare(PAPERS_DUE).bind(today),
     ]);
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
-      counts: (due?.results[0] as OfficeCounts | undefined) ?? {
-        papers: 0,
-        tasks: 0,
-        tools: 0,
-        damage: 0,
+      counts: {
+        ...NOTHING_DUE,
+        ...(due?.results[0] as Partial<OfficeCounts> | undefined),
+        ...(papers?.results[0] as Partial<OfficeCounts> | undefined),
       },
     };
   }

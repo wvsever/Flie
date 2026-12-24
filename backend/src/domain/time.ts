@@ -81,28 +81,52 @@ export interface Session {
   readonly breakMs: number;
 }
 
+/** A stretch of work between two events, breaks left out, in milliseconds since 1970. */
+export interface WorkedSpan {
+  readonly from: number;
+  readonly to: number;
+}
+
 /** Groups events into start-to-stop sessions and sums working and break time. */
 export function sessions(events: readonly TimeEvent[], now: string): Session[] {
+  return sessionsWithSpans(events, now).map(({ session }) => session);
+}
+
+/** The same sessions, each with its stretches of work, whose lengths add up to `workedMs`. */
+export function sessionsWithSpans(
+  events: readonly TimeEvent[],
+  now: string,
+): { readonly session: Session; readonly spans: readonly WorkedSpan[] }[] {
   interface Open {
+    readonly spans: WorkedSpan[];
     readonly start: TimeEvent;
     worked: number;
     breaks: number;
     segmentStart: number;
     onBreak: boolean;
   }
-  const result: Session[] = [];
+  const result: { session: Session; spans: readonly WorkedSpan[] }[] = [];
   let open: Open | null = null;
 
-  const finish = (session: Open, endMs: number, endedAt: string | null): Session => {
+  const finish = (
+    session: Open,
+    endMs: number,
+    endedAt: string | null,
+  ): { session: Session; spans: readonly WorkedSpan[] } => {
     // A device clock slightly ahead of the server must not produce negative time.
     const segment = Math.max(0, endMs - session.segmentStart);
+    if (!session.onBreak && segment > 0)
+      session.spans.push({ from: session.segmentStart, to: endMs });
     return {
-      startEventId: session.start.id,
-      startedAt: session.start.occurredAt,
-      endedAt,
-      worksiteId: session.start.worksiteId,
-      workedMs: session.worked + (session.onBreak ? 0 : segment),
-      breakMs: session.breaks + (session.onBreak ? segment : 0),
+      session: {
+        startEventId: session.start.id,
+        startedAt: session.start.occurredAt,
+        endedAt,
+        worksiteId: session.start.worksiteId,
+        workedMs: session.worked + (session.onBreak ? 0 : segment),
+        breakMs: session.breaks + (session.onBreak ? segment : 0),
+      },
+      spans: session.spans,
     };
   };
 
@@ -110,13 +134,16 @@ export function sessions(events: readonly TimeEvent[], now: string): Session[] {
     const at = Date.parse(event.occurredAt);
     if (open === null) {
       if (event.type === 'start')
-        open = { start: event, worked: 0, breaks: 0, segmentStart: at, onBreak: false };
+        open = { spans: [], start: event, worked: 0, breaks: 0, segmentStart: at, onBreak: false };
       continue;
     }
     if (event.type === 'break' || event.type === 'resume') {
       const segment = at - open.segmentStart;
       if (open.onBreak) open.breaks += segment;
-      else open.worked += segment;
+      else {
+        open.worked += segment;
+        if (segment > 0) open.spans.push({ from: open.segmentStart, to: at });
+      }
       open.segmentStart = at;
       open.onBreak = event.type === 'break';
     } else if (event.type === 'stop') {

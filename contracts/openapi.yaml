@@ -388,7 +388,8 @@ paths:
       summary: Everything Flie holds about one customer, as JSON, for an access request (administrators).
       description: >-
         The record (the email address is left out once erased), project access with project labels, invitations
-        without token hashes, session times, the customer's "I can't be there" notes with the visit's date, minutes
+        without token hashes, session times, the customer's "I can't be there" notes with the visit's date, the extra
+        work they answered or are shown (ADR 0163), the handover files they received (ADR 0164), minutes
         their requests hit a rate limit, and audit events about them. Each download is recorded in the audit trail.
       parameters: [{ $ref: '#/components/parameters/Id' }]
       responses:
@@ -675,6 +676,125 @@ paths:
             image/png: { schema: { type: string, format: binary } }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/extras:
+    get:
+      operationId: listCustomerExtras
+      summary: The extra work this customer may approve, or answered (BC10, BC18, ADR 0163).
+      description: >-
+        Only sent versions of quotations the office marked as extra work and shows to this customer, and versions they
+        answered; newest first, at most 50. Never the company's cost, a margin, a line's kind or a member's name. A
+        project the customer may not see today answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The extras.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [extras]
+                properties:
+                  extras:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerExtra' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/extras/{id}/answer:
+    post:
+      operationId: answerCustomerExtra
+      summary: Approve or refuse one sent version (BC10, BC18, ADR 0163).
+      description: >-
+        Bound to the version and to the digest the page was shown with; 409 changed-since-shown or stale-version for
+        anything else. The version becomes accepted or rejected in the same batch. The same answer again returns what is
+        stored; another answer is 409 answered.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answer, version, digest]
+              properties:
+                answer: { type: string, enum: [approved, refused] }
+                version: { type: integer, minimum: 1 }
+                digest: { type: string, minLength: 64, maxLength: 64 }
+      responses:
+        '200':
+          description: The extra as stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [extra]
+                properties:
+                  extra: { $ref: '#/components/schemas/CustomerExtra' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/handover:
+    get:
+      operationId: getCustomerHandover
+      summary: The handover file shared with the project's customers (BC40, BC18, ADR 0164).
+      description: >-
+        The newest version that is not withdrawn, with the lines of the one before it; both null when nothing is shared.
+        A project the customer may not see today answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The file.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [handover, previous]
+                properties:
+                  handover:
+                    oneOf:
+                      - allOf:
+                          - $ref: '#/components/schemas/HandoverContent'
+                          - type: object
+                            required: [id, number, sharedAt, receivedAt]
+                            properties:
+                              id: { type: string, format: uuid }
+                              number: { type: integer }
+                              sharedAt: { type: string, format: date-time }
+                              receivedAt: { type: [string, 'null'], format: date-time }
+                      - type: 'null'
+                  previous:
+                    oneOf:
+                      - type: object
+                        required: [number, lines]
+                        properties:
+                          number: { type: integer }
+                          lines:
+                            type: array
+                            items: { $ref: '#/components/schemas/HandoverLine' }
+                      - type: 'null'
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/handovers/{id}/received:
+    post:
+      operationId: receiveCustomerHandover
+      summary: The customer confirms having received the version shown now (BC40, ADR 0164).
+      description: >-
+        Accepts no works. Once per customer and version; a repeat returns the first moment. 409 changed-since-shown when a
+        newer version was shared, 404 when it was withdrawn.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: When they confirmed it.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [receivedAt]
+                properties:
+                  receivedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /customer/visits/{id}/flags:
     post:
       operationId: flagCustomerVisit
@@ -1283,6 +1403,37 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/works-declarations:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSiteWorksDeclarations
+      summary: The declarations of works whose copy lies on the site (BC2).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. The recorded declarations of the main
+        contractors in the project's chain, without contract values. Empty without a project or a declaration.
+      responses:
+        '200':
+          description: The declarations.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [declarations]
+                properties:
+                  declarations:
+                    type: array
+                    items:
+                      type: object
+                      required: [declaredBy, ownCompany, reference, declaredOn]
+                      properties:
+                        declaredBy: { type: string }
+                        ownCompany: { type: boolean }
+                        reference: { type: [string, 'null'] }
+                        declaredOn: { type: [string, 'null'], format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/public-contract:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -1313,6 +1464,8 @@ paths:
                         completedOn,
                         provisionalOn,
                         finalOn,
+                        verificationDays,
+                        decree,
                       ]
                     properties:
                       authority: { type: string }
@@ -1322,6 +1475,12 @@ paths:
                       completedOn: { type: [string, 'null'], format: date }
                       provisionalOn: { type: [string, 'null'], format: date }
                       finalOn: { type: [string, 'null'], format: date }
+                      verificationDays: { type: [integer, 'null'] }
+                      decree:
+                        type: string
+                        enum: ['yes', 'no', unknown]
+                        description: >-
+                          Whether the royal decree of 14 January 2013 applies by itself. The estimate behind it is left out.
                   claims:
                     type: array
                     items:
@@ -2816,6 +2975,47 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/vat:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: confirmInvoiceVat
+      summary: Records the VAT treatment the office confirms for lines of a draft invoice (BC10, ADR 0165).
+      description: >-
+        Against the draft's version (409 stale-version, issued). Each line gets its treatment and the tax code
+        chosen, all or none; the server applies no VAT rule and only refuses a code above 0% for reverse charge
+        (422 reverse-charge-rate) and a credit note (422 credit-note). The answers behind the suggestion are not
+        sent. The same request again answers 200 with the invoice as it is.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, rulesVersion, lines]
+              properties:
+                version: { type: integer, minimum: 1 }
+                rulesVersion: { type: integer, minimum: 1 }
+                lines:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items:
+                    type: object
+                    required: [lineId, treatment, taxCodeId]
+                    properties:
+                      lineId: { type: string, format: uuid }
+                      treatment: { $ref: '#/components/schemas/VatTreatment' }
+                      taxCodeId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: The draft as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Invoice' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /invoices/{id}/lines/{lineId}/remove:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -2856,8 +3056,9 @@ paths:
         quotationLines holds the lines of each quotation's current accepted version (id, quotationId,
         quotationTitle, quotationRevision, key, description, quantityThousandths, unit, unitPriceCents, taxCodeId),
         with billedThousandths, what lines not credited bill of it in the same unit over all its accepted versions,
-        drafts included, and billedInOtherUnit when an earlier version was billed in another unit. The company's
-        own cost is never part of it.
+        drafts included, and billedInOtherUnit when an earlier version was billed in another unit. extra is null, or
+        for extra work (ADR 0163) approvedOn, the day the customer approved that version, null without an approval. The
+        company's own cost is never part of it.
       responses:
         '200':
           description: OK
@@ -5895,6 +6096,111 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/DayPass' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-derogations:
+    get:
+      operationId: listLowEmissionDerogations
+      summary: Low-emission derogations and permits not withdrawn that cover a day in a period of at most 731 days (administrators).
+      parameters:
+        - {
+            name: from,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [derogations]
+                properties:
+                  derogations:
+                    { type: array, items: { $ref: '#/components/schemas/LowEmissionDerogation' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: recordLowEmissionDerogation
+      summary: Record a derogation or individual permit the authority granted for a vehicle in a zone (administrators).
+      description: >-
+        The days are the first and last one on the decision. Flie does not confirm it and never shows the vehicle as
+        allowed. An archived zone is 409 zone-archived. The client chooses the id: the same request again answers 200,
+        the same id with other content 409 mutation-reused, and the same request for one withdrawn since 409 withdrawn.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, zoneId, firstDay, lastDay]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                zoneId: { type: string, format: uuid }
+                firstDay: { $ref: '#/components/schemas/LocalDate' }
+                lastDay: { $ref: '#/components/schemas/LocalDate' }
+                reference: { type: [string, 'null'], maxLength: 100 }
+      responses:
+        '200':
+          description: A replay of a stored derogation.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [derogation, replayed]
+                properties:
+                  derogation: { $ref: '#/components/schemas/LowEmissionDerogation' }
+                  replayed: { type: boolean }
+        '201':
+          description: Recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [derogation, replayed]
+                properties:
+                  derogation: { $ref: '#/components/schemas/LowEmissionDerogation' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /low-emission-derogations/{id}:
+    patch:
+      operationId: withdrawLowEmissionDerogation
+      summary: Withdraw a derogation recorded by mistake, with an optional reason (administrators).
+      description: >-
+        It stays for the audit trail but no longer answers a warning. The same request again answers 200 with the stored
+        derogation; another reason after the withdrawal is 409 withdrawn. An unknown id is 404.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [withdrawn]
+              properties:
+                withdrawn: { type: boolean, enum: [true] }
+                reason: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: Withdrawn, or a replay of the withdrawal.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LowEmissionDerogation' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
@@ -14383,7 +14689,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -14464,6 +14770,8 @@ paths:
                 signRounds: { type: boolean }
                 signRoundYears: { type: integer, minimum: 1, maximum: 10 }
                 pumpingLog: { type: boolean }
+                signalChecklist: { type: boolean }
+                recoveryYearJuly: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -14782,7 +15090,7 @@ paths:
       description: >-
         Administrators read the permits of every active site; a supervisor those of the sites they supervise today;
         workers get 403 here and read their own sites' permits at /me/site-permits. With worksiteId, one site's permits; a site the member may not see answers 404 like an unknown
-        one. References and dates only, never a copy of the document. Flie requests no permit and decides no permit duty.
+        one. For one site also whether the company uses the signal person's checklist (ADR 0167). Flie requests no permit and decides no permit duty.
       parameters:
         - { name: worksiteId, in: query, required: false, schema: { type: string, format: uuid } }
       responses:
@@ -14796,6 +15104,11 @@ paths:
                 properties:
                   permits: { type: array, items: { $ref: '#/components/schemas/SitePermit' } }
                   reminderDays: { type: integer, minimum: 1, maximum: 90 }
+                  signalChecklist:
+                    {
+                      type: boolean,
+                      description: Only with worksiteId; the company choice of that name.,
+                    }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -14902,6 +15215,59 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /site-permits/{id}/file:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSitePermitFile
+      summary: The permit itself, as a download (ADR 0167).
+      description: >-
+        Administrators, and the supervisor of its site today; another site's permit answers 404 and a worker 403. Opened
+        with the installation's key and served as an attachment with no-store and nosniff. Without the key, or when the
+        stored file does not open, 503.
+      responses:
+        '200':
+          description: The PDF.
+          content:
+            application/pdf: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putSitePermitFile
+      summary: Store the permit itself, or replace the file there (administrators).
+      description: >-
+        The body is a PDF of at most 5 MiB (422 type or size; 413 when the declared length is too large). It is stored
+        encrypted (ADR 0153): without the installation's key 503 personal-data-key-missing. It shares the photo storage
+        budget (409 storage-budget). A demo installation answers 403 demo-disabled; one without file storage 503.
+      requestBody:
+        required: true
+        content:
+          application/pdf: { schema: { type: string, format: binary } }
+      responses:
+        '200':
+          description: The permit, now with a file.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSitePermitFile
+      summary: Remove the file and keep the permit (administrators); needs no key.
+      responses:
+        '200':
+          description: The permit, without a file.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /tax-codes:
     get:
       operationId: listTaxCodes
@@ -14938,7 +15304,7 @@ paths:
                 id: { type: string, format: uuid }
                 label: { type: string, minLength: 1, maxLength: 40 }
                 rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
-                invoiceNote: { type: [string, 'null'], maxLength: 300 }
+                invoiceNote: { type: [string, 'null'], maxLength: 2000 }
       responses:
         '200':
           description: A replay.
@@ -14974,7 +15340,7 @@ paths:
               properties:
                 version: { type: integer }
                 active: { type: boolean }
-                invoiceNote: { type: [string, 'null'], maxLength: 300 }
+                invoiceNote: { type: [string, 'null'], maxLength: 2000 }
       responses:
         '200':
           description: The code as stored.
@@ -15633,10 +15999,15 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [date, permits]
+                required: [date, permits, signalChecklist]
                 properties:
                   date: { type: string, format: date }
                   permits: { type: array, items: { $ref: '#/components/schemas/CrewSitePermit' } }
+                  signalChecklist:
+                    {
+                      type: boolean,
+                      description: Whether the company shows the signal person's checklist (ADR 0167).,
+                    }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -15816,6 +16187,192 @@ paths:
       summary: Remove the record (administrators); also while the company choice is off and without a key.
       responses:
         '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}/extra:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getQuotationExtra
+      summary: Whether a quotation is extra work, who may approve it and the answers per version (administrators, BC10, ADR 0163).
+      responses:
+        '200':
+          description: The mark, the customers who may see the project today, and the answers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [extra, customers, answers]
+                properties:
+                  extra:
+                    oneOf:
+                      - $ref: '#/components/schemas/QuotationExtra'
+                      - type: 'null'
+                  customers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, displayName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+                  answers:
+                    type: array
+                    items: { $ref: '#/components/schemas/ExtraAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveQuotationExtra
+      summary: Mark a quotation as extra work, or change which customer sees it (administrators).
+      description: >-
+        Version 0 marks it for the first time; 409 stale-version when somebody saved since. customerId null shows it to
+        nobody; a customer without access to the project today is 422 no-access.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/QuotationExtra' }
+      responses:
+        '200':
+          description: The mark as stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [extra]
+                properties:
+                  extra: { $ref: '#/components/schemas/QuotationExtra' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeQuotationExtra
+      summary: Make it an ordinary quotation again; 409 answered once a version has an answer (administrators).
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /quotation-revisions/{id}/approval:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: approveExtraOnPaper
+      summary: Record the customer's approval on paper of a sent or accepted version of an extra (administrators, ADR 0163).
+      description: >-
+        Accepts a sent version in the same batch. A paper approval can be corrected; an answer the customer gave in their
+        own area cannot (409 answered). 409 not-an-extra for an ordinary quotation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, answeredOn]
+              properties:
+                version: { type: integer, minimum: 1 }
+                answeredOn: { type: string, format: date, description: Not after today. }
+                reference:
+                  type: [string, 'null']
+                  maxLength: 120
+                  description: Where the signed paper is kept.
+      responses:
+        '200':
+          description: Every answer on the quotation.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [answers]
+                properties:
+                  answers:
+                    type: array
+                    items: { $ref: '#/components/schemas/ExtraAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/handover-shares:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listHandoverShares
+      summary: The versions of the handover file shared with the customers, and who received them (administrators, BC40, ADR 0164).
+      responses:
+        '200':
+          description: Newest first, without their lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [shares, receipts]
+                properties:
+                  shares:
+                    type: array
+                    items: { $ref: '#/components/schemas/HandoverShare' }
+                  receipts:
+                    type: array
+                    items:
+                      type: object
+                      required: [shareId, customerName, receivedAt]
+                      properties:
+                        shareId: { type: string, format: uuid }
+                        customerName: { type: string }
+                        receivedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: shareHandover
+      summary: Share a version of the handover file with the project's customers (administrators).
+      description: >-
+        The lines are kept as given, under the project's next number. The same id with the same content answers 200 with
+        what is stored; with other content 409 mutation-reused. At most 50 versions (409 too-many-records), 2,000 lines and
+        1,000,000 bytes; 409 project-archived for an archived project. No message is sent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/HandoverContent'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Shared before, as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HandoverShare' }
+        '201':
+          description: Shared.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HandoverShare' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /handover-shares/{id}/withdraw:
+    post:
+      operationId: withdrawHandover
+      summary: Stop showing a version to customers at once and delete its lines (administrators). A repeat changes nothing.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HandoverShare' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -17092,6 +17649,17 @@ components:
         creditsLineId: { type: [string, 'null'] }
         releasedByLineId: { type: [string, 'null'] }
         creditedBy: { type: [object, 'null'] }
+        vat:
+          description: The treatment the office confirmed, or null; a credit line shows the original's (ADR 0165).
+          type: [object, 'null']
+          required: [treatment, rulesVersion, confirmedAt]
+          properties:
+            treatment: { $ref: '#/components/schemas/VatTreatment' }
+            rulesVersion: { type: integer }
+            confirmedAt: { type: string, format: date-time }
+    VatTreatment:
+      type: string
+      enum: [normal, reverse-charge, renovation, rebuild, heat-pump]
     InvoiceLineAdded:
       type: object
       required: [line, invoice, replayed]
@@ -18393,6 +18961,7 @@ components:
             taps: { $ref: '#/components/schemas/FacilityAnswer' }
             showers: { $ref: '#/components/schemas/FacilityAnswer' }
             canteen: { $ref: '#/components/schemas/FacilityAnswer' }
+            changing: { $ref: '#/components/schemas/FacilityAnswer' }
             firstAid: { $ref: '#/components/schemas/FacilityAnswer' }
     SiteFacilities:
       allOf:
@@ -20920,6 +21489,8 @@ components:
           signRounds,
           signRoundYears,
           pumpingLog,
+          signalChecklist,
+          recoveryYearJuly,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -21139,6 +21710,12 @@ components:
         pumpingLog:
           type: boolean
           description: Whether pumping groundwater and its readings are recorded (BC88); off by default.
+        signalChecklist:
+          type: boolean
+          description: Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167); off by default.
+        recoveryYearJuly:
+          type: boolean
+          description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
         weatherListActivity:
           type: [string, 'null']
           enum: ['yes', 'no', null]
@@ -21386,6 +21963,8 @@ components:
               pollutionLog,
               signRounds,
               pumpingLog,
+              signalChecklist,
+              recoveryYear,
               weatherList,
               limosaSeen,
               chainCheck,
@@ -21473,6 +22052,8 @@ components:
             pollutionLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             signRounds: { $ref: '#/components/schemas/CompanyChoiceChange' }
             pumpingLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            signalChecklist: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
@@ -21608,6 +22189,110 @@ components:
               type: [string, 'null']
               format: date-time
               description: When the photo was shared with the project's customers; null when it is not.
+    QuotationExtra:
+      type: object
+      description: The mark that makes a quotation extra work (BC10, BC18, ADR 0163).
+      required: [customerId, version]
+      properties:
+        customerId:
+          type: [string, 'null']
+          format: uuid
+          description: The one customer who sees the price and may answer.
+        version: { type: integer, minimum: 0 }
+    ExtraAnswer:
+      type: object
+      required: [revisionId, answer, way, customerName, answeredOn, reference]
+      properties:
+        revisionId: { type: string, format: uuid }
+        answer: { type: string, enum: [approved, refused] }
+        way: { type: string, enum: [account, paper] }
+        customerName:
+          type: [string, 'null']
+          description: The customer's name now; null for paper, and once the customer is deleted.
+        answeredOn: { type: string, format: date }
+        reference: { type: [string, 'null'] }
+    CustomerExtra:
+      type: object
+      description: One version of extra work as its customer reads it, and nothing else (ADR 0163).
+      required: [id, number, title, state, version, sentAt, lines, totals, answer, digest]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: integer, description: The version the customer is asked about. }
+        title: { type: string }
+        state: { type: string, enum: [in-review, accepted, rejected] }
+        version: { type: integer }
+        sentAt: { type: string, format: date-time }
+        lines:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                description,
+                quantityThousandths,
+                unit,
+                unitPriceCents,
+                taxLabel,
+                taxRateBasisPoints,
+                netCents,
+              ]
+            properties:
+              description: { type: string }
+              quantityThousandths: { type: integer }
+              unit: { type: string }
+              unitPriceCents: { type: integer }
+              taxLabel: { type: string }
+              taxRateBasisPoints: { type: integer }
+              netCents: { type: integer }
+        totals:
+          type: object
+          required: [netCents, taxCents, grossCents, byRate]
+          properties:
+            netCents: { type: integer }
+            taxCents: { type: integer }
+            grossCents: { type: integer }
+            byRate: { type: array, items: { type: object } }
+        answer:
+          oneOf:
+            - type: object
+              required: [answer, answeredOn]
+              properties:
+                answer: { type: string, enum: [approved, refused] }
+                answeredOn: { type: string, format: date }
+            - type: 'null'
+        digest: { type: string, description: SHA-256 of what is shown; sent back with the answer. }
+    HandoverLine:
+      type: object
+      required: [section, key, name, state, detail]
+      properties:
+        section: { type: string, enum: [certificates, work, signatures, photos, materials, snags] }
+        key: { type: string, minLength: 1, maxLength: 260, description: Unique within its section. }
+        name: { type: string, minLength: 1, maxLength: 2300 }
+        state: { type: string, minLength: 1, maxLength: 40 }
+        detail: { type: string, maxLength: 600 }
+    HandoverContent:
+      type: object
+      description: The parts of the handover dossier that are shared, and their lines (BC40, ADR 0164).
+      required: [sections, lines]
+      properties:
+        sections:
+          type: array
+          minItems: 1
+          items: { type: string, enum: [certificates, work, signatures, photos, materials, snags] }
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 2000
+          items: { $ref: '#/components/schemas/HandoverLine' }
+    HandoverShare:
+      type: object
+      required: [id, number, sharedAt, withdrawnAt, lineCount]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: integer, minimum: 1, maximum: 50 }
+        sharedAt: { type: string, format: date-time }
+        withdrawnAt: { type: [string, 'null'], format: date-time }
+        lineCount: { type: integer }
     CustomerPhoto:
       type: object
       description: A shared progress photo as customers and the read-only link see it, and nothing else.
@@ -21840,6 +22525,17 @@ components:
         category:
           type: [string, 'null']
           description: The recognition category or subcategory the contract documents name, such as D or D13.
+        concludedOn:
+          type: [string, 'null']
+          format: date
+          description: The day the contract was concluded; the guarantee is due thirty days later.
+        guaranteePostedOn: { type: [string, 'null'], format: date }
+        verificationDays:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 30
+          description: >-
+            A separate checking period before the 60 days of payment, only with processingDays 60 (health care).
     PublicContract:
       allOf:
         - $ref: '#/components/schemas/PublicContractFields'
@@ -22671,6 +23367,7 @@ components:
                 approvedAt,
                 dailyMs,
                 totalMs,
+                night,
                 absences,
                 engagements,
                 pc124BlueCollar,
@@ -22687,6 +23384,16 @@ components:
                 items: { type: integer }
                 description: Worked milliseconds per day, Monday first, from the approval snapshot.
               totalMs: { type: [integer, 'null'] }
+              night:
+                type: [object, 'null']
+                required: [from20Ms, from22Ms]
+                description: >-
+                  Worked milliseconds per day, Monday first, between 20:00 and 22:00 and between
+                  22:00 and 06:00, from the approval snapshot; each session counts on the day it
+                  started. Null while not approved, and for weeks approved before Flie kept this.
+                properties:
+                  from20Ms: { type: array, items: { type: integer } }
+                  from22Ms: { type: array, items: { type: integer } }
               absences:
                 type: array
                 items:
@@ -23108,6 +23815,20 @@ components:
         vehicleId: { type: string, format: uuid }
         zoneId: { type: string, format: uuid }
         date: { $ref: '#/components/schemas/LocalDate' }
+        reference: { type: [string, 'null'], maxLength: 100 }
+        recordedAt: { type: string, format: date-time }
+        withdrawnAt: { type: [string, 'null'], format: date-time }
+        withdrawalReason: { type: [string, 'null'], maxLength: 200 }
+    LowEmissionDerogation:
+      type: object
+      description: A derogation or individual permit the authority granted, as recorded; Flie does not confirm it.
+      required: [id, vehicleId, zoneId, firstDay, lastDay, reference, recordedAt]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        zoneId: { type: string, format: uuid }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
+        lastDay: { $ref: '#/components/schemas/LocalDate' }
         reference: { type: [string, 'null'], maxLength: 100 }
         recordedAt: { type: string, format: date-time }
         withdrawnAt: { type: [string, 'null'], format: date-time }
@@ -24048,6 +24769,7 @@ components:
           gipodReference,
           gipodRequestedOn,
           gipodEnteredOn,
+          hasFile,
           version,
         ]
       properties:
@@ -24073,6 +24795,8 @@ components:
           description: The reference in GIPOD, typed by the office for a Flemish site; Flie asks GIPOD nothing.
         gipodRequestedOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         gipodEnteredOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
+        hasFile:
+          { type: boolean, description: Whether the permit itself is kept as a PDF (ADR 0167). }
         version: { type: integer }
     LendingReferenceKindOrNull:
       type: [string, 'null']
@@ -24124,10 +24848,22 @@ components:
                 type: object
                 additionalProperties: { type: string, maxLength: 80 }
         version: { type: integer, minimum: 0 }
+    PremiumLine:
+      type: object
+      required: [kind, values]
+      properties:
+        kind: { type: string }
+        values:
+          type: object
+          additionalProperties: { type: string, maxLength: 80 }
     PremiumSources:
       type: object
-      required: [sites, declarations, orders, photos]
+      required: [sites, declarations, orders, photos, quoted]
       properties:
+        quoted:
+          type: object
+          description: By invoice line id, the product facts typed on the quotation line it bills (ADR 0166).
+          additionalProperties: { $ref: '#/components/schemas/PremiumLine' }
         sites:
           type: array
           items:
@@ -24632,6 +25368,13 @@ components:
             type: boolean,
             description: A prevention measure of the customer's safety and health plan.,
           }
+        premium:
+          description: >-
+            Product facts for the customer's renovation premium (BC17, ADR 0166). Left out keeps what the line has;
+            null takes them off. No amounts, dates, photo or certificate numbers (422 not-on-a-quotation).
+          anyOf:
+            - $ref: '#/components/schemas/PremiumLine'
+            - { type: 'null' }
     QuotationLine:
       description: >-
         One line of one version; B3 links invoice lines to an accepted version's lines by id. netCents is quantity ×

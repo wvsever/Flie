@@ -185,6 +185,8 @@ describe('CompanyChoicesPage', () => {
       'Pollution on site',
       'Rounds along the road signs',
       'Pumping groundwater',
+      'Checklist for guiding traffic',
+      'Year for catch-up rest',
       'Waste removals per site',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
@@ -457,6 +459,8 @@ describe('CompanyChoicesPage', () => {
       signRounds: false,
       signRoundYears: 5,
       pumpingLog: false,
+      signalChecklist: false,
+      recoveryYearJuly: false,
       teamWork: false,
       version: 0,
     });

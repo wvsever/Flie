@@ -1026,6 +1026,12 @@ export const pagesFr: PageMessages = {
   'taxCodes.added': 'Code TVA {name} ajouté.',
   'taxCodes.archivedDone': 'Code TVA {name} archivé.',
   'taxCodes.restored': 'Code TVA {name} rétabli.',
+  'taxCodes.editNote': 'Modifier la mention',
+  'taxCodes.editNoteOne': 'Modifier la mention de {name}',
+  'taxCodes.noteOf': 'Mention sur les factures avec {name}',
+  'taxCodes.noteHint':
+    '2.000 caractères au maximum. Les lignes de facture ajoutées à partir de maintenant portent la nouvelle mention ; celles qui ont déjà l’ancienne la gardent.',
+  'taxCodes.noteSaved': 'Mention de {name} enregistrée.',
   'quotes.versionState': 'Version {number} : {state}',
   'quotes.state.draft': 'brouillon',
   'quotes.state.in-review': 'envoyée pour examen',
@@ -1120,6 +1126,9 @@ export const pagesFr: PageMessages = {
   'quotes.plan.tooLong':
     'Ensemble, les textes dépassent 4 000 caractères. Raccourcissez d’abord le vôtre.',
   'quotes.plan.prevention': 'Mesure de prévention du plan de sécurité',
+  'quotes.premium.title': 'Données pour une prime à la rénovation',
+  'quotes.premium.hint':
+    'Facultatif. La fiche de prime de la facture les reprend. Elles ne figurent pas sur l’exemplaire du client.',
   'quotes.plan.tag': 'prévention',
   'quotes.plan.total': 'Mesures de prévention : {amount} hors TVA, comprises dans le total',
   'quotes.plan.noLines':
@@ -1506,6 +1515,15 @@ export const pagesFr: PageMessages = {
   'certificates.kind.demolition': 'Attestation de démolition',
   'certificates.kind.warranty': 'Garantie',
   'certificates.kind.other': 'Autre document',
+  'worksCopy.title': 'Copie de la déclaration de travaux',
+  'worksCopy.own':
+    'Votre entreprise a déclaré les travaux. Gardez une copie sur le chantier, à un endroit facilement accessible au personnel et aux autres personnes intéressées, du premier au dernier jour.',
+  'worksCopy.other':
+    '{name} a déclaré les travaux. Si la déclaration mentionne votre entreprise comme première entreprise de construction (commission paritaire 124) à travailler ici, vous recevez une copie et la gardez sur le chantier, à un endroit facilement accessible au personnel et aux autres personnes intéressées.',
+  'worksCopy.reference': 'Référence : {reference}.',
+  'worksCopy.day': 'Déclaré le {day}.',
+  'worksCopy.source':
+    'Convention du 4 décembre 2014 de la commission paritaire 124, art. 4, obligatoire par arrêté royal du 2 juillet 2015. Pour les entreprises de cette commission. Une IA a lu ce texte ; aucun juriste ne l’a vérifié. Flie n’enregistre pas si la copie s’y trouve.',
   'claimStatement.open': 'État détaillé',
   'claimStatement.openOne': 'État détaillé : {name}',
   'claimStatement.back': 'Projets et chantiers',
@@ -1522,6 +1540,15 @@ export const pagesFr: PageMessages = {
   'claimStatement.quantity': 'Quantité dans cette déclaration ({unit})',
   'claimStatement.toDate': 'À ce jour : {quantity} · cette déclaration : {amount}',
   'claimStatement.above': 'Au-delà de la quantité présumée : {quantity}',
+  'claimStatement.recorded': 'Enregistré sur les bons de travail',
+  'claimStatement.recordedNone': 'Choisissez un matériau',
+  'claimStatement.recordedLeft':
+    'Enregistré à ce jour : {total}. Pas dans les déclarations précédentes : {left}.',
+  'claimStatement.recordedUse': 'Reprendre {quantity}',
+  'claimStatement.recordedHint':
+    'Vos équipes ont enregistré des matériaux sur les bons de travail de ce projet. Ce qu’elles ont utilisé n’est pas toujours ce qui a été exécuté : vérifiez une quantité avant de la reprendre.',
+  'claimStatement.recordedCut':
+    'Seuls les 500 enregistrements les plus récents comptent ici. Ajoutez vous-même les plus anciens.',
   'claimStatement.others': 'Autres lignes',
   'claimStatement.kind': 'Type de ligne',
   'claimStatement.kind.item': 'Poste du métré',
@@ -2183,7 +2210,24 @@ export const pagesFr: PageMessages = {
   'publicContract.processing.60':
     '60 jours, pour les soins de santé ou si les documents du marché le prévoient avec motivation',
   'publicContract.careTerm':
-    'Une autorité reconnue pour les soins de santé peut aussi prévoir dans les documents du marché 30 jours de vérification au plus, puis 60 jours de paiement (art. 9, § 3/1). Flie ne suit pas ce cas.',
+    'Si vos documents du marché prévoient un délai de vérification distinct, de 30 jours au plus, indiquez-le. Les 60 jours de paiement commencent alors après la vérification. Seule une autorité reconnue pour les soins de santé peut le faire, pour cette activité (art. 9, § 3/1).',
+  'publicContract.careTermSet':
+    'L’autorité a son propre délai pour vérifier une déclaration de créance, en jours : {count}. Ensuite, elle a 60 jours pour payer. Si la vérification dure plus longtemps, le délai de paiement est réduit d’autant de jours (art. 9, § 3/1).',
+  'publicContract.checkBy':
+    'L’autorité vérifie la déclaration de créance au plus tard le {day} ; ensuite commencent ses 60 jours de paiement.',
+  'publicContract.badCheck':
+    'Un délai de vérification distinct n’est possible qu’avec un délai de paiement de 60 jours.',
+  'publicContract.siteNoDecree':
+    'L’arrêté royal du 14 janvier 2013 ne s’applique pas d’office à ce marché. Les délais ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
+  'publicContract.postBy':
+    'Constituez le cautionnement au plus tard le {day}, trente jours après la conclusion du marché.',
+  'publicContract.postPassed':
+    'Les trente jours pour constituer le cautionnement ont pris fin le {day}. S’il est constitué, indiquez ce jour. Sinon, faites-le maintenant.',
+  'publicContract.guaranteePosted': 'Cautionnement constitué le {day}.',
+  'publicContract.field.verificationDays':
+    'Délai de vérification distinct, en jours (soins de santé uniquement, 30 au plus, facultatif)',
+  'publicContract.field.concludedOn': 'Marché conclu le (facultatif)',
+  'publicContract.field.guaranteePostedOn': 'Cautionnement constitué le (facultatif)',
   'publicContract.field.label': 'Numéro ou nom de la déclaration de créance',
   'publicContract.field.amount': 'Montant hors TVA (€)',
   'publicContract.field.receivedOn': 'Reçue par l’autorité, avec l’état détaillé',
@@ -3253,7 +3297,7 @@ export const pagesFr: PageMessages = {
     'Totaux différents des chiffres approuvés : {count}. Le fichier ne peut pas encore être téléchargé. Rechargez la page ; si un total diffère encore, ouvrez la semaine dans Heures et vérifiez les lignes en gras.',
   'payroll.download': 'Télécharger le fichier de paie',
   'payroll.downloadHint':
-    'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne. Pour les heures travaillées, les dernières colonnes donnent les minutes au-delà de 8 et de 9 heures par jour, les minutes après 40 heures dans la semaine, et si le jour est un samedi, un dimanche ou un jour férié de votre calendrier. Ce sont des faits : votre service de paie décide s’il s’agit d’heures supplémentaires.',
+    'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne. Pour les heures travaillées, les dernières colonnes donnent les minutes au-delà de 8 et de 9 heures par jour, les minutes après 40 heures dans la semaine, si le jour est un samedi, un dimanche ou un jour férié de votre calendrier, et les minutes travaillées entre 20 h et 22 h et entre 22 h et 6 h. Le travail après minuit compte le jour où il a commencé. Les minutes de nuit sont vides pour les semaines approuvées avant que Flie les conserve. Ce sont des faits : votre service de paie décide s’il s’agit d’heures supplémentaires ou si un supplément est dû.',
   'payroll.daysOffHint':
     'Un jour de vacances approuvées que le calendrier de l’entreprise indique comme jour férié reçoit une ligne jour férié, et un jour de repos collectif une ligne jour de repos pour un travailleur indiqué comme ouvrier d’un employeur de la CP 124, avec les mêmes minutes ; la colonne day_off nomme le jour. Un jour des congés du bâtiment reste une ligne de vacances. Les minutes sont le temps demandé, pas des jours de vacances comptés.',
   'payroll.restDaysKept':
@@ -3904,8 +3948,23 @@ export const pagesFr: PageMessages = {
   'planZones.withdrawReason': 'Raison (facultatif)',
   'planZones.withdrawSave': 'Retirer',
   'planZones.withdrawDone': 'Pass journalier retiré.',
-  'planZones.error.withdrawn': 'Ce pass journalier est déjà retiré.',
+  'planZones.error.withdrawn': 'C’est déjà retiré.',
   'planZones.error.withdrawReason': 'Limitez la raison à 200 caractères.',
+  'planZones.recordDerogation': 'Enregistrer une dérogation ou une autorisation',
+  'planZones.derogationHint':
+    'Enregistrez-la seulement quand l’autorité l’a accordée, avec le premier et le dernier jour de la décision. Une demande encore en cours ne compte pas. Flie ne vérifie pas la décision.',
+  'planZones.firstDay': 'Premier jour',
+  'planZones.lastDay': 'Dernier jour',
+  'planZones.derogationSave': 'Enregistrer',
+  'planZones.derogation': 'Dérogation ou autorisation enregistrée du {from} au {to} inclus.',
+  'planZones.derogationRef':
+    'Dérogation ou autorisation enregistrée du {from} au {to} inclus : {reference}',
+  'planZones.derogationDone': 'Dérogation ou autorisation enregistrée.',
+  'planZones.derogationWithdraw': 'Retirer la dérogation ou l’autorisation',
+  'planZones.derogationWithdrawHint':
+    'Retirez-la si elle a été enregistrée par erreur. L’avertissement réapparaît alors. Flie la garde dans l’historique d’audit.',
+  'planZones.derogationWithdrawn': 'Dérogation ou autorisation retirée.',
+  'planZones.error.lastDay': 'Le dernier jour ne peut pas précéder le premier jour.',
   'crewMessages.title': 'Messages pour l’équipe',
   'crewMessages.waiting': '{count} à confirmer',
   'crewMessages.offline': 'Pas de connexion : voici les messages de votre dernière visite.',
@@ -5311,7 +5370,7 @@ export const pagesFr: PageMessages = {
   // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Autorisations',
   'sitePermits.hint':
-    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, pas le document, et ne demande aucune autorisation.',
+    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, et l’autorisation en PDF si vous l’ajoutez. Il ne demande aucune autorisation.',
   'sitePermits.none': 'Aucune autorisation renseignée pour ce chantier.',
   'sitePermits.kind.container': 'Conteneur sur la voie publique',
   'sitePermits.kind.scaffold': 'Échafaudage sur la voie publique',
@@ -5347,7 +5406,7 @@ export const pagesFr: PageMessages = {
   'sitePermits.remove': 'Supprimer',
   'sitePermits.removeOne': 'Supprimer « {name} »',
   'sitePermits.confirmRemove':
-    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée.',
+    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée. Son PDF est supprimé aussi.',
   'sitePermits.removed': 'Autorisation supprimée.',
   'sitePermits.siteArchived':
     'Ce chantier est archivé : aucune autorisation ne peut y être renseignée.',
@@ -7478,6 +7537,9 @@ export const pagesFr: PageMessages = {
   'premium.namedHint': 'En Flandre, un adulte qui habite avec cette personne convient aussi.',
   'premium.done': 'Travaux réalisés le',
   'premium.useOrder': 'Reprendre le {date} du bon de travail « {title} »',
+  'premium.takeOver': 'Reprendre du devis',
+  'premium.takenOver':
+    'Les données des produits viennent du devis. Comparez-les à ce qui a été placé, puis enregistrez la fiche.',
   'premium.kind': 'Catégorie de prime',
   'premium.kind.none': 'Pas pour une prime',
   'premium.kind.roof-insulation': 'Isolation du toit ou du plancher des combles',
@@ -7761,8 +7823,124 @@ export const pagesFr: PageMessages = {
     'Travaux immobiliers en autoliquidation : ajoutez aussi ce texte à la facture si le client ne vous a pas signalé qu’il ne dépose pas de déclaration périodique à la TVA (arrêté royal n° 1, art. 20, § 3). S’il ne le conteste pas par écrit dans le mois, vous n’êtes pas responsable s’il ne devait finalement pas déposer de déclaration périodique, sauf collusion.',
   'invoices.statement.renovation':
     'Rénovation d’un logement à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXI, § 1er, 5°). Indiquez aussi pourquoi le taux s’applique. D’autres règles valent pour d’autres travaux à 6 %.',
+  'invoices.statement.heat-pump':
+    'Pompe à chaleur à 6 % dans un logement de moins de dix ans : ce texte sur la facture est une condition du taux (arrêté royal n° 20, art. 1quater/1, § 2, 5°). Indiquez aussi pourquoi le taux s’applique. Pour un logement encore jamais occupé, demandez à votre comptable quel texte utiliser.',
   'invoices.statement.copy':
     'Copiez le texte dans la remarque de la facture. En cas de doute, demandez à votre comptable.',
+  'invoiceVat.title': 'Régime de TVA par ligne',
+  'invoiceVat.intro':
+    'Répondez aux questions sur le client, le bâtiment et les travaux. Flie propose un régime par ligne ; vous le confirmez ou en choisissez un autre.',
+  'invoiceVat.choose': 'Choisir',
+  'invoiceVat.customer': 'Qui est le client ?',
+  'invoiceVat.customer.returns': 'Dépose des déclarations périodiques à la TVA en Belgique',
+  'invoiceVat.customer.end-user':
+    'Occupe, loue ou vend le logement et ne dépose pas de déclarations',
+  'invoiceVat.customer.other': 'Autre, par exemple une entreprise sans déclarations à la TVA',
+  'invoiceVat.customerHelp':
+    'Un indépendant qui ne fait faire des travaux que pour son propre logement privé relève du deuxième choix, même avec un numéro de TVA. Une association de copropriétaires aussi. Une petite entreprise sous le régime de la franchise ne dépose pas de déclarations périodiques. Un membre d’une unité TVA qui dépose des déclarations relève du premier choix. Celui qui y propose un hébergement hôtelier ou de vacances relève du troisième.',
+  'invoiceVat.job': 'Sur quoi portent les travaux ?',
+  'invoiceVat.job.existing-home': 'Un logement existant, ou un bâtiment qui en devient un',
+  'invoiceVat.job.rebuild': 'Un logement démoli et reconstruit, avec la déclaration du client',
+  'invoiceVat.job.rebuild-undeclared': 'Un logement démoli et reconstruit, sans cette déclaration',
+  'invoiceVat.job.new-home': 'Un logement neuf',
+  'invoiceVat.job.special':
+    'Une école, un internat, une maison de repos, un centre d’accueil, un logement social ou pour personnes handicapées',
+  'invoiceVat.job.other': 'Un autre bâtiment, comme un bureau ou un atelier',
+  'invoiceVat.existingHelp':
+    'Une extension ne compte comme logement existant que si l’ancienne partie reste supérieure à la moitié de la surface totale et si la nouvelle ne peut pas fonctionner seule. Reconstruire derrière une façade conservée, c’est un logement neuf. Lors d’une lourde transformation, les murs porteurs conservés doivent être ensemble nettement plus longs que les nouveaux ; sinon, c’est un logement neuf.',
+  'invoiceVat.rebuildHelp':
+    'Vérifiez votre copie : formulaire 111/1 (logement propre), 111/2 (location sociale) ou 111/5 (location), pas 111/3. Le client l’a envoyé avant que la TVA soit exigible, et celle-ci l’est au plus tard le 31 décembre de l’année de la première occupation. Le nouveau logement se trouve sur la même parcelle. Si l’un des maîtres d’ouvrage ne remplit pas les conditions, le montant est réparti. Indiquez les données de la déclaration sur la facture. La superficie habitable est de 200 m² au maximum (pas pour le 111/2). Avec le 111/1, c’est le seul logement propre du client.',
+  'invoiceVat.year': 'Année de la première occupation du logement',
+  'invoiceVat.yearHelp':
+    'Comparée à {year}, l’année de cette facture. La loi parle de la première facture des travaux ; les exemples de l’administration regardent chaque facture. Si cela fait une différence, demandez à votre comptable. Si un autre bâtiment devient un logement, prenez l’année de la première utilisation de ce bâtiment. Pour les parties communes d’un immeuble, c’est le premier appartement occupé qui compte.',
+  'invoiceVat.use': 'Comment le logement est-il utilisé après les travaux ?',
+  'invoiceVat.use.private': 'Uniquement ou surtout pour y habiter',
+  'invoiceVat.use.mixed':
+    'Pour la moitié ou plus à titre professionnel, ou avec une unité séparée à cet usage, comme un magasin ou un bureau',
+  'invoiceVat.workAll': 'Sur quel travail portent les lignes ?',
+  'invoiceVat.work': 'Travail de cette ligne',
+  'invoiceVat.asAbove': 'Comme choisi ci-dessus',
+  'invoiceVat.work.works': 'Travaux au bâtiment',
+  'invoiceVat.work.private-part': 'Travaux à la seule partie privée',
+  'invoiceVat.work.business-rooms': 'Travaux aux seuls locaux professionnels',
+  'invoiceVat.work.heat-pump': 'Pompe à chaleur, fournie et placée',
+  'invoiceVat.work.fossil-heating':
+    'Chauffage au gaz, au mazout ou au charbon, nouveau ou remplacé',
+  'invoiceVat.work.outside': 'Jardin, clôture, parking, ou piscine ou sauna (même à l’intérieur)',
+  'invoiceVat.work.cleaning': 'Nettoyage courant, comme laver les vitres',
+  'invoiceVat.work.not-works':
+    'Pas de travaux immobiliers : simple livraison, appareils de cuisine, lampes, contrôle ou autre service',
+  'invoiceVat.workHelp': 'Quel travail va où ?',
+  'invoiceVat.workHelp.fossil':
+    'Chauffage au gaz, au mazout ou au charbon : la chaudière avec sa régulation, sa pompe intégrée et son ballon d’eau chaude, le brûleur, le conduit de fumée, la conduite de combustible, la citerne ou le poêle. Remplacer l’un de ces éléments ou enlever l’ancienne chaudière en fait aussi partie. Réparations, entretien, radiateurs et conduites d’eau sont des travaux au bâtiment. Un prix unique pour le tout est à 21 %, donc séparez-le.',
+  'invoiceVat.workHelp.pump':
+    'Pompe à chaleur : vous la fournissez et la placez, elle ne partage pas son circuit d’eau avec un appareil qui utilise autre chose que l’électricité, elle ne sert pas seulement à chauffer une piscine ou à refroidir, et l’installateur confirme que son étiquette énergétique convient. Dans un logement de moins de dix ans, radiateurs, tuyaux et réparations sont des travaux au bâtiment.',
+  'invoiceVat.workHelp.outside':
+    'À l’extérieur : une terrasse contre le logement, l’allée de la rue à la porte et une véranda ou pergola fixée au logement peuvent compter comme travaux au bâtiment. Clôtures, portails, parkings et travaux de jardin, non. La façade, le toit, les fenêtres et la peinture extérieure sont des travaux au bâtiment ; un garage près du logement peut l’être aussi. Une pompe à chaleur ou des panneaux solaires destinés uniquement à une piscine vont avec la piscine.',
+  'invoiceVat.workHelp.mixed':
+    'Un logement avec une activité professionnelle : mettez la partie privée et les locaux professionnels sur des lignes séparées.',
+  'invoiceVat.workHelp.other':
+    'Mettre à disposition du personnel qui exécute des travaux compte comme travaux au bâtiment.',
+  'invoiceVat.suggested': 'Proposition : {treatment}.',
+  'invoiceVat.treatment': 'Régime de TVA',
+  'invoiceVat.treatment.normal': '21 %, le taux normal',
+  'invoiceVat.treatment.reverse-charge': 'Autoliquidation, le client doit la TVA',
+  'invoiceVat.treatment.renovation': '6 %, logement d’au moins dix ans',
+  'invoiceVat.treatment.rebuild': '6 %, démolition et reconstruction',
+  'invoiceVat.treatment.heat-pump': '6 %, pompe à chaleur',
+  'invoiceVat.reason.missing':
+    'Répondez aux questions ci-dessus pour une proposition. Le taux normal est de 21 %.',
+  'invoiceVat.reason.not-works':
+    'L’autoliquidation et les taux réduits pour travaux ne s’y appliquent pas.',
+  'invoiceVat.reason.reverse-charge':
+    'Travaux immobiliers pour un client qui dépose des déclarations périodiques (arrêté royal n° 1, art. 20).',
+  'invoiceVat.reason.fossil-heating':
+    'Les taux réduits excluent le chauffage au gaz, au mazout ou au charbon, nouveau ou remplacé.',
+  'invoiceVat.reason.outside':
+    'Les taux réduits excluent jardins, clôtures, parkings, piscines et saunas.',
+  'invoiceVat.reason.cleaning': 'Les taux réduits excluent le nettoyage courant.',
+  'invoiceVat.reason.business-rooms': 'Les taux réduits ne valent que pour le logement privé.',
+  'invoiceVat.reason.special':
+    'Un taux réduit peut s’appliquer selon des règles que Flie ne vérifie pas. Demandez à votre comptable.',
+  'invoiceVat.reason.rebuild':
+    'Démolition et reconstruction avec la déclaration du client (arrêté royal n° 20, tableau A, rubrique XXXVII).',
+  'invoiceVat.reason.customer-other':
+    'Les taux réduits pour un logement ne valent que pour le consommateur final.',
+  'invoiceVat.reason.job-other': 'Les taux réduits ne valent que pour un logement privé.',
+  'invoiceVat.reason.new-home':
+    'Un logement neuf n’a pas de taux réduit sans la déclaration de démolition et reconstruction.',
+  'invoiceVat.reason.heat-pump-new-home':
+    'Pour un logement neuf, cela repose sur une circulaire de l’administration (2026/C/19), pour un contrat d’entreprise et non une vente. Cela vaut jusqu’à fin 2030.',
+  'invoiceVat.reason.split':
+    'Seule la partie privée peut bénéficier d’un taux réduit. Séparez le prix : une ligne pour la partie privée, une pour les locaux professionnels.',
+  'invoiceVat.reason.renovation':
+    'Travaux à un logement privé occupé pour la première fois il y a au moins dix années civiles, pour le consommateur final (arrêté royal n° 20, tableau A, rubrique XXXI).',
+  'invoiceVat.reason.heat-pump':
+    'Une pompe à chaleur dans un logement de moins de dix ans, si la TVA est exigible de 2026 à 2030 (arrêté royal n° 20, art. 1quater/1).',
+  'invoiceVat.reason.young-home':
+    'Le logement a été occupé pour la première fois il y a moins de dix années civiles.',
+  'invoiceVat.noCode.normal': 'Vous n’avez pas de code TVA actif à 21 %.',
+  'invoiceVat.noCode.reverse-charge': 'Vous n’avez pas de code TVA actif à 0 %.',
+  'invoiceVat.noCode.reduced': 'Vous n’avez pas de code TVA actif à 6 %.',
+  'invoiceVat.addCode': 'Ajoutez-en un sur la page des factures',
+  'invoiceVat.confirmed': '{treatment}, confirmé le {date}',
+  'invoiceVat.confirm': 'Confirmer pour toutes les lignes',
+  'invoiceVat.notReady': 'Choisissez d’abord un régime et un code TVA pour chaque ligne.',
+  'invoiceVat.saved': 'Régime de TVA confirmé.',
+  'invoiceVat.notStored': 'Flie conserve le régime que vous confirmez, pas vos réponses.',
+  'invoiceVat.limits':
+    'Règles version {version}, lues par une IA et non vérifiées par un juriste. Elles valent pour un vendeur belge qui facture la TVA, pas pour le régime de la franchise ni pour un vendeur à l’étranger. En cas de doute, demandez à votre comptable. Elles ne valent que pour des travaux en Belgique.',
+  'invoiceVat.work.demolition': 'Démolition seule, sans transformation',
+  'invoiceVat.workHelp.appliances':
+    'Mettez les appareils de cuisine et les lampes sur une ligne séparée, même si vous les placez. Une lampe encastrée dans le plafond peut compter comme travail au bâtiment.',
+  'invoiceVat.workHelp.cleaning':
+    'Nettoyer une façade, ramoner une cheminée et déboucher des canalisations sont des travaux au bâtiment.',
+  'invoiceVat.reason.demolition':
+    'Le taux de 6 % pour la rénovation ne couvre pas la démolition seule.',
+  'invoiceVat.earlierYear':
+    'Confirmé une année précédente. Le taux peut dépendre de l’année de la facture : répondez aux questions et confirmez à nouveau.',
+  'invoiceVat.issueEarlierYear':
+    'Le régime de TVA a été confirmé une année précédente et a pu changer. Émettre quand même la facture ?',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',
@@ -9982,7 +10160,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -11370,7 +11548,7 @@ export const pagesFr: PageMessages = {
   'facilities.moving':
     'Exceptionnellement, sur des chantiers mobiles ou très étendus, une petite unité combinée avec vestiaire et réfectoire peut suffire, après avis du médecin du travail. Toilettes et douches restent obligatoires, à proximité ou à un endroit central (art. 30bis).',
   'facilities.changing':
-    'Des vestiaires sont obligatoires aussi, séparés pour hommes et femmes, avec des armoires (art. 2, 14 et 15). Flie n’enregistre pas qui s’en charge : écrivez-le sur l’accord.',
+    'Les vestiaires doivent être séparés pour hommes et femmes, avec des armoires (art. 2, 14 et 15).',
   'facilities.law':
     'Sources : CCT du 10 mars 2016 de la commission paritaire 124 (art. 2, 3, 14, 15, 17, 23, 24, 27, 30 et 31), modifiée le 9 novembre 2017, et arrêté royal du 25 janvier 2001. Aucun spécialiste n’a vérifié cette lecture.',
   'facilities.who': 'Qui fournit quoi',
@@ -11384,6 +11562,7 @@ export const pagesFr: PageMessages = {
   'facilities.item.taps': 'Robinets',
   'facilities.item.showers': 'Douches',
   'facilities.item.canteen': 'Réfectoire',
+  'facilities.item.changing': 'Vestiaires',
   'facilities.item.firstAid': 'Premiers secours',
   'facilities.by': 'Fourni par',
   'facilities.by.nobody': 'Pas encore convenu',
@@ -11406,7 +11585,6 @@ export const pagesFr: PageMessages = {
   'facilities.doc.cleaning': '(nettoyé par : {name})',
   'facilities.doc.terms':
     'Les deux parties peuvent utiliser les installations, les gardent propres et en bon état, et se préviennent si quelque chose manque ou est cassé. Si le sous-traitant ne fournit pas ce qui est convenu, l’entrepreneur le fait aux frais du sous-traitant.',
-  'facilities.doc.changing': 'Vestiaires',
   'facilities.doc.signMain': 'Date, nom et signature pour l’entrepreneur :',
   'facilities.doc.signSub': 'Date, nom et signature pour le sous-traitant :',
   'ready.code.first-aid-open':
@@ -11441,4 +11619,208 @@ export const pagesFr: PageMessages = {
     'La notification, les pompes, la destination de l’eau et les relevés. Aucune taxe n’est calculée.',
   'choices.pumpingLog.law':
     'VLAREM II demande en Flandre des relevés les cinq premiers jours ouvrables, puis chaque semaine. Les autres Régions n’ont pas été lues.',
+  'extras.title': 'Travaux supplémentaires à approuver par le client',
+  'extras.intro':
+    'Marquez ce devis comme travaux supplémentaires pour demander au client d’approuver le prix et garder cette approbation avec son jour et sa version.',
+  'extras.mark': 'Ce sont des travaux supplémentaires',
+  'extras.unmark': 'Ce ne sont pas des travaux supplémentaires',
+  'extras.customer': 'Client qui voit le prix et peut approuver',
+  'extras.customerHint':
+    'Uniquement les clients qui ont accès à ce projet. Une version envoyée apparaît dans leur espace, sans vos coûts. Choisissez la personne qui a signé le contrat.',
+  'extras.nobody': 'Personne : approbation sur papier',
+  'extras.noAccess': 'Un client sans accès à ce projet aujourd’hui',
+  'extras.saved': 'Enregistré.',
+  'extras.notShown':
+    'Envoyé, mais aucun client ne le voit dans Flie. Notez l’approbation sur papier ci-dessous.',
+  'extras.waiting': 'En attente de la réponse de {name}.',
+  'extras.missing':
+    'La version {version} est acceptée, mais aucune approbation du client n’est notée.',
+  'extras.approved':
+    '{name} a approuvé la version {version} pour {amount} taxes comprises, dans l’espace client le {day}.',
+  'extras.refused': '{name} a refusé la version {version} dans l’espace client le {day}.',
+  'extras.approvedOnPaper':
+    'La version {version} a été approuvée sur papier le {day}, pour {amount} taxes comprises. Papier : {reference}.',
+  'extras.noReference': 'emplacement non noté',
+  'extras.formerCustomer': 'Un ancien client',
+  'extras.paper': 'Approbation de la version {version} sur papier',
+  'extras.day': 'Jour où le client a signé',
+  'extras.reference': 'Où le papier signé est conservé',
+  'extras.record': 'Noter l’approbation',
+  'extras.correct': 'Corriger l’approbation',
+  'extras.recorded': 'L’approbation est notée et la version est acceptée.',
+  'extras.law':
+    'Pour un bâtiment à prix fixe selon un plan convenu, la loi demande l’approbation écrite du propriétaire pour les travaux supplémentaires et leur prix (ancien Code civil, art. 1793, pour les contrats d’avant le 1er septembre 2027). Flie ne dit pas si une approbation dans l’espace client vaut écrit : demandez un papier signé si c’est important.',
+  'extras.error.changed': 'Ceci a changé depuis l’affichage. Relisez ci-dessous.',
+  'extras.error.answered': 'Le client a déjà répondu à cette version.',
+  'customerExtras.title': 'Travaux supplémentaires',
+  'customerExtras.name': '{title}, version {version}',
+  'customerExtras.hint':
+    '{company} demande votre approbation avant de faire ces travaux. Des questions ? Contactez d’abord le bureau.',
+  'customerExtras.approve': 'Approuver…',
+  'customerExtras.refuse': 'Refuser…',
+  'customerExtras.askApprove':
+    'Vous approuvez ces travaux supplémentaires, version {version}, pour {amount} taxes comprises. Vous ne pourrez plus modifier votre réponse ici.',
+  'customerExtras.askRefuse':
+    'Vous refusez ces travaux supplémentaires, version {version}. Vous ne pourrez plus modifier votre réponse ici.',
+  'customerExtras.confirmApprove': 'Oui, j’approuve',
+  'customerExtras.confirmRefuse': 'Oui, je refuse',
+  'customerExtras.sent': 'Votre réponse est enregistrée.',
+  'customerExtras.approved': 'Vous avez approuvé ceci le {day}.',
+  'customerExtras.refused': 'Vous avez refusé ceci le {day}.',
+  'handoverShare.title': 'Partager avec le client',
+  'handoverShare.intro':
+    'Chaque client ayant accès à ce projet lit les parties cochées, telles qu’elles figurent maintenant sur cette page. Une modification ultérieure ne lui parvient que si vous partagez une nouvelle version.',
+  'handoverShare.parts': 'Parties à partager',
+  'handoverShare.names':
+    'Vérifiez d’abord les titres et les textes : quelqu’un peut y avoir tapé le nom d’une personne.',
+  'handoverShare.share': 'Partager cette version',
+  'handoverShare.shared':
+    'Partagé. Prévenez le client que c’est prêt : Flie n’envoie pas de message.',
+  'handoverShare.versions': 'Versions partagées',
+  'handoverShare.version': 'Version {version}, partagée le {day}. Lignes: {count}',
+  'handoverShare.notReceived': 'Aucun client n’a encore confirmé la réception.',
+  'handoverShare.received': '{name} l’a reçu le {day}',
+  'handoverShare.withdrawn': 'Retirée le {day}. Ses lignes sont supprimées.',
+  'handoverShare.withdraw': 'Retirer et supprimer',
+  'handoverShare.withdrawOne': 'Retirer et supprimer : version {version}',
+  'handoverShare.error.size': 'C’est trop pour un seul fichier. Décochez une partie et réessayez.',
+  'customerHandover.title': 'Dossier de réception, version {version} du {day}',
+  'customerHandover.intro':
+    'Ce que {company} a noté pour la réception de ce projet. Une partie marquée « Non enregistré » est encore ouverte ou conservée ailleurs.',
+  'customerHandover.changes': 'Modifié depuis la version {version} : {count}',
+  'customerHandover.receive': 'J’ai reçu ce dossier',
+  'customerHandover.received': 'Vous avez confirmé le {day} avoir reçu cette version.',
+  'customerHandover.receiveHint':
+    'Cela dit seulement que vous avez reçu le dossier. Vous n’acceptez pas les travaux par là.',
+  'invoices.extra': 'travaux supplémentaires',
+  'invoices.extraApproved':
+    'Travaux supplémentaires : le client a approuvé la version {version} le {day}.',
+  'invoices.extraMissing':
+    'Travaux supplémentaires : aucune approbation du client n’est notée pour la version {version}. Vous pouvez quand même facturer.',
+  'invoices.addWhole': 'Ajouter les {count} lignes non facturées de « {title} »',
+  'sitePermits.file.add': 'Ajouter l’autorisation en PDF (5 Mo maximum)',
+  'sitePermits.file.replace': 'Remplacer le PDF',
+  'sitePermits.file.of': 'PDF de « {name} »',
+  'sitePermits.file.open': 'Télécharger l’autorisation (PDF)',
+  'sitePermits.file.openOne': 'Télécharger « {name} » (PDF)',
+  'sitePermits.file.saved': 'PDF enregistré et chiffré.',
+  'sitePermits.file.remove': 'Supprimer le PDF',
+  'sitePermits.file.removeOne': 'Supprimer le PDF de « {name} »',
+  'sitePermits.file.confirmRemove':
+    'Supprimer le PDF de « {name} » ? Les dates et les conditions de l’autorisation restent.',
+  'sitePermits.file.removed': 'PDF supprimé.',
+  'sitePermits.file.noStorage':
+    'Cette installation n’a pas de stockage de fichiers : l’autorisation ne peut pas être conservée ici.',
+  'sitePermits.file.stale':
+    'Quelqu’un a modifié cette autorisation entre-temps. Rechargez la page et réessayez.',
+  'sitePermits.file.copy':
+    'Le PDF est une copie à lire. Pour une autorisation d’exécution bruxelloise de chantier en voirie, une version numérique ou une copie papier suffit sur demande, avec ses modifications, ses conditions particulières et l’avis de démarrage. Pour les autres autorisations, nous n’avons trouvé aucune règle disant qu’une version numérique suffit : gardez l’autorisation elle-même sur le lieu des travaux. Pour un permis d’urbanisme à Bruxelles ou en Wallonie, le permis avec son dossier, ou une copie certifiée conforme, doit s’y trouver. Flie ne vérifie pas si ce fichier est complet. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'guiding.open': 'Liste de contrôle pour la personne qui règle la circulation',
+  'guiding.title.until': 'Régler la circulation près de notre chantier (surveillant de chantier)',
+  'guiding.title.from': 'Régler la circulation près de notre chantier (signaleur)',
+  'guiding.law': 'règle',
+  'guiding.advice': 'conseil',
+  'guiding.named':
+    'Seule la personne désignée par l’entreprise pour cette tâche règle la circulation. Un doute ? Demandez d’abord au bureau.',
+  'guiding.task':
+    'Vous réglez la circulation uniquement ici, pour la sécurité des personnes qui travaillent sur ce chantier. Vous n’êtes ni la police ni un surveillant habilité près d’une école.',
+  'guiding.instructed': 'Commencez seulement quand quelqu’un vous a expliqué cette tâche.',
+  'guiding.age18': 'Vous devez avoir au moins 18 ans.',
+  'guiding.young': 'Moins de 18 ans ? Demandez d’abord au bureau.',
+  'guiding.disc.until':
+    'Arrêtez la circulation avec le disque portant le signal C3 sur les deux faces : au moins 15 cm de diamètre, réfléchissant ou éclairé.',
+  'guiding.disc.from':
+    'Utilisez le disque portant le signal C3, ou un feu rouge que vous balancez de gauche à droite. Demandez au bureau quel disque les nouvelles règles demandent.',
+  'guiding.vest.until':
+    'Portez votre veste de sécurité rétroréfléchissante. Toute personne qui travaille sur la route ou à côté en porte une aussi.',
+  'guiding.vest.flanders':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » à l’avant et au dos.',
+  'guiding.vest.brussels':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » ou « signaleur » à l’avant et au dos.',
+  'guiding.vest.wallonia':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaleur » à l’avant et au dos.',
+  'guiding.vest.unknown':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » (Flandre, Bruxelles) ou « signaleur » (Wallonie, Bruxelles) à l’avant et au dos.',
+  'guiding.powers.until':
+    'Vous pouvez arrêter la circulation avec le disque et donner des indications pour la sécurité des personnes qui travaillent sur le chantier. Vous ne contrôlez pas de papiers et ne faites pas déplacer de voitures garées : appelez la police pour cela.',
+  'guiding.powers.from':
+    'Vous pouvez arrêter ou dévier la circulation. Vous ne contrôlez pas de papiers et ne faites pas déplacer de voitures garées : appelez la police pour cela.',
+  'guiding.police': 'Les ordres de la police passent toujours en premier.',
+  'guiding.lights':
+    'Ne réglez pas la circulation là où des feux fonctionnent, ni sur une autoroute, une route pour automobiles ou leurs accès et sorties.',
+  'guiding.stand':
+    'Ne vous tenez pas sur une bande ouverte à la circulation. Placez-vous là où les conducteurs vous voient à temps et où vous pouvez vous écarter.',
+  'guiding.bothSides':
+    'Des engins ou des charges gênent les usagers ? Alors des signaleurs se tiennent de part et d’autre de chaque endroit dangereux, sauf si l’autorisation prévoit autre chose.',
+  'guiding.signsFirst': 'Le travail commence seulement quand la signalisation est en place.',
+  'guiding.permitKept':
+    'Si la signalisation demande une autorisation, celle-ci se trouve sur le lieu des travaux.',
+  'guiding.permitShown':
+    'Montrez cette autorisation quand la police ou le gestionnaire de la voirie la demande.',
+  'guiding.check':
+    'Vérifiez la signalisation chaque jour, et après une tempête ou de la neige. Réparez ce qui est tombé, sale ou manquant, ou appelez le bureau.',
+  'guiding.endOfDay':
+    'Quand vous partez : couvrez ou enlevez les panneaux inutiles. S’il y a des lampes, allumez-les pour la nuit. S’il y a un panneau avec un nom et un numéro de téléphone, laissez-le lisible.',
+  'guiding.footer':
+    'Une lecture des règles par IA, pas un avis juridique ; aucun juriste ne l’a vérifiée. Votre autorisation peut demander davantage. Flie ne garde aucune réponse.',
+  'choices.signalChecklist.title': 'Liste de contrôle pour régler la circulation',
+  'choices.signalChecklist.question':
+    'Montrez-vous aux équipes une liste de contrôle pour la personne qui règle la circulation ?',
+  'choices.signalChecklist.on':
+    'Oui, à côté d’une autorisation pour la rue, et à imprimer sur la page du chantier.',
+  'choices.signalChecklist.what': 'Rien. La liste est un texte à lire ; il n’y a rien à cocher.',
+  'choices.signalChecklist.law':
+    'Le code de la route permet au surveillant de chantier d’arrêter la circulation avec un disque. De nouvelles règles régionales commencent le 1er juin 2027 ; la liste suit la Région du chantier et la date. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.recoveryYear.title': 'Année pour le repos compensatoire',
+  'choices.recoveryYear.question':
+    'Quand commence votre année pour accorder le repos compensatoire ?',
+  'choices.recoveryYear.off': 'Le 1er avril',
+  'choices.recoveryYear.on':
+    'Le 1er juillet : nous installons du chauffage, de la ventilation, du conditionnement d’air ou du sanitaire.',
+  'choices.recoveryYear.what':
+    'Uniquement ce choix. La page Heures par an compte à partir de ce jour.',
+  'choices.recoveryYear.law':
+    'CCT de la CP 124 du 12 juin 2014, art. 6. Elle ne dit pas quelle année vaut pour une entreprise qui fait aussi d’autres travaux : demandez-le à votre secrétariat social. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'overtime.loading': 'Lecture de la période de récupération et des jours de repos…',
+  'overtime.voluntary': 'Heures supplémentaires volontaires en {year}',
+  'overtime.estimate':
+    'Ceci est une estimation à partir du temps enregistré : le nombre réel d’heures volontaires peut être plus bas ou plus élevé. Le maximum est de 360 heures par année civile (loi sur le travail, art. 25bis).',
+  'overtime.year2026':
+    'Pour 2026, nous comptons à partir du 1er janvier. Le SPF Emploi dit que les heures de relance de janvier à mars comptent dans les 360. Pour les autres heures volontaires de ces mois, c’est notre lecture de « par année civile ».',
+  'overtime.voluntaryHours':
+    'Heures au-delà des limites pendant qu’un accord sur les heures volontaires courait : {hours}',
+  'overtime.voluntaryCompanyWeek':
+    'Compté à partir de la semaine normale plus courte de votre entreprise : {hours}. Ce compte vaut si une CCT fixe cette semaine.',
+  'overtime.above':
+    'Au-delà de 360 dans ce compte. Vérifiez lesquelles de ces heures étaient volontaires : les heures selon l’arrêté royal n° 213, un surcroît extraordinaire de travail, une nécessité imprévue ou un horaire variable ne comptent pas.',
+  'overtime.older':
+    'Cet accord a commencé avant le 1er juin 2026. S’il a été donné avant le 1er avril 2026, ou pour six mois, il s’est arrêté à sa date de fin et n’a pas été reconduit de lui-même : un nouvel accord écrit d’un an est nécessaire (loi du 18 mai 2026, art. 8). Un accord d’un an signé à partir du 1er avril 2026 reste valable.',
+  'overtime.noneAgreed':
+    'Aucun temps enregistré cette année pour un travailleur ayant un accord sur les heures volontaires.',
+  'overtime.without':
+    'Travailleurs avec des heures au-delà des limites et sans accord sur les heures volontaires renseigné cette année : {n}. Sans accord écrit préalable, aucune heure n’est une heure supplémentaire volontaire.',
+  'overtime.noArrangements':
+    'Les accords renseignés n’ont pas pu être lus : les heures volontaires ne sont pas comptées.',
+  'overtime.recovery': 'Période de récupération du {from} au {to}',
+  'overtime.recoveryAbout':
+    'Pour les ouvriers de la CP 124 (CCT du 12 juin 2014, art. 6). Un administrateur choisit dans les Choix de l’entreprise si l’année commence le 1er avril ou le 1er juillet.',
+  'overtime.due':
+    'Cette période se termine le {to}. Travailleurs avec 8 heures ou plus au-delà des limites : {n}. Vérifiez s’ils doivent encore recevoir du repos.',
+  'overtime.over': 'Heures au-delà des limites : {hours}',
+  'overtime.overAgreed':
+    'Heures au-delà des limites : {hours}, dont {agreed} pendant qu’un accord sur les heures volontaires courait',
+  'overtime.rest': 'Jours de repos compensatoire : {given} accordés, {planned} prévus',
+  'overtime.construction': 'Repos compensatoire de la construction, à part : {n} jours',
+  'overtime.internal':
+    'Les heures prestées ne peuvent à aucun moment de la période dépasser la moyenne de plus de 143 heures (loi sur le travail, art. 26bis § 1bis ; 280 pour certains travaux routiers). Flie ne le calcule pas : vérifiez-le avec votre secrétariat social.',
+  'overtime.recoveryNone':
+    'Aucune heure au-delà des limites et aucun repos compensatoire dans cette période.',
+  'overtime.noSubtract':
+    'Flie ne soustrait pas l’un de l’autre. Les heures volontaires ne demandent pas de repos. Pour certaines autres heures, le travailleur peut choisir de ne pas prendre de repos. Un jour de repos ici peut avoir été accordé pour du travail un dimanche ou un jour férié. Selon la loi, la moyenne sur l’année ne peut pas dépasser 40 heures par semaine, ou la semaine plus courte d’une CCT ; les heures volontaires ne comptent pas, et les jours fériés et les absences comptent comme prestés.',
+  'overtime.restBy':
+    'En règle générale, le repos pour cette période doit être accordé au plus tard le {to}. Dans certains cas, la loi laisse plus de temps (loi sur le travail, art. 26bis § 3). Le repos choisi selon l’arrêté royal n° 213 a son propre délai : douze mois après la période où les heures ont été prestées.',
+  'overtime.late':
+    'Pour un surcroît extraordinaire de travail (art. 25) ou un travail urgent pour un tiers (art. 26 § 2), 65 heures au plus peuvent encore être récupérées jusqu’au {until}, mais pas avec un horaire flexible (art. 20bis).',
+  'overtime.source':
+    'Conseil uniquement. Compté à partir du temps enregistré, approuvé ou non ; chaque heure compte à sa propre date, ces chiffres peuvent donc différer un peu des comptes ci-dessus. Flie ne sait pas sur quelle base légale une heure au-delà des limites a été prestée. Lecture des textes officiels par IA ; aucun juriste ne l’a vérifiée.',
 };

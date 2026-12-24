@@ -377,6 +377,7 @@ export interface DemoText {
     readonly kept: string;
     /** The reference of an invented day pass (ADR 0035 amendment of 5 December 2026). */
     readonly passReference: string;
+    readonly derogationReference: string;
   };
   readonly tripTypo: string;
   readonly payrollFormat: string;
@@ -498,6 +499,10 @@ export interface DemoText {
     readonly excavator: string;
     readonly skip: string;
     readonly extraWall: string;
+    /** Extra work the customer approved on paper, and extra work waiting for an answer (ADR 0163). */
+    readonly extraApproved: string;
+    readonly extraWaiting: string;
+    readonly extraPaper: string;
     /** The company's invented ten-year liability insurer (BC24, ADR 0087). */
     readonly insurer: string;
     /** A quotation that answers a safety and health plan (BC59, ADR 0120). */
@@ -739,6 +744,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       source: 'Verzonnen regel voor de demo, niet de regel van een stad',
       kept: 'Dagpas aangevraagd voor de levering (demo).',
       passReference: 'DP-0001 (demo, verzonnen)',
+      derogationReference: 'LEZ-0001 (demo, verzonnen)',
     },
     tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
     payrollFormat: 'Voorbeeld loonbestand (demo)',
@@ -851,6 +857,9 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       excavator: 'Minigraver met bestuurder (demo)',
       skip: 'Container puin, forfait (demo)',
       extraWall: 'Extra wand betegelen (demo)',
+      extraApproved: 'Meerwerk: nis in de douche (demo)',
+      extraWaiting: 'Meerwerk: elektrische handdoekdroger (demo)',
+      extraPaper: 'Projectmap, tabblad 3 (demo)',
       insurer: 'Verzekeraar Voorbeeld (demo)',
       planTitle: 'Dakwerken, val van 9 m (demo)',
       planParts: 'Aanpak en afzonderlijke prijs voor de randbeveiliging',
@@ -1082,6 +1091,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       source: 'Règle inventée pour la démo, pas la règle d’une ville',
       kept: 'Pass journalier demandé pour la livraison (démo).',
       passReference: 'DP-0001 (démo, inventé)',
+      derogationReference: 'LEZ-0001 (démo, inventé)',
     },
     tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
     payrollFormat: 'Fichier de paie exemple (démo)',
@@ -1196,6 +1206,9 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       excavator: 'Mini-pelle avec conducteur (démo)',
       skip: 'Conteneur gravats, forfait (démo)',
       extraWall: 'Carreler un mur supplémentaire (démo)',
+      extraApproved: 'Supplément : niche dans la douche (démo)',
+      extraWaiting: 'Supplément : sèche-serviettes électrique (démo)',
+      extraPaper: 'Classeur du projet, onglet 3 (démo)',
       insurer: 'Assureur Exemple (démo)',
       planTitle: 'Travaux de toiture, chute de 9 m (démo)',
       planParts: 'Approche et prix séparé pour les garde-corps',

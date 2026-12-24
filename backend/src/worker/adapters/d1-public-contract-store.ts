@@ -19,6 +19,9 @@ interface ContractRow {
   provisional_on: string | null;
   final_on: string | null;
   category: string | null;
+  concluded_on: string | null;
+  guarantee_posted_on: string | null;
+  verification_days: number | null;
   version: number;
 }
 interface ClaimRow {
@@ -72,6 +75,9 @@ const toContract = (r: ContractRow): PublicContract => ({
   provisionalOn: r.provisional_on,
   finalOn: r.final_on,
   category: r.category,
+  concludedOn: r.concluded_on,
+  guaranteePostedOn: r.guarantee_posted_on,
+  verificationDays: r.verification_days,
   version: r.version,
 });
 const toClaim = (r: ClaimRow): PublicClaim => ({
@@ -151,15 +157,19 @@ export class D1PublicContractStore implements PublicContractStore {
       .prepare(
         `INSERT INTO public_contracts (project_id, authority, reference, guarantee_basis_points,
            warranty_months, processing_days, estimated_value_cents, ordered_on, completed_on,
-           provisional_on, final_on, version, updated_at, category)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14
+           provisional_on, final_on, version, updated_at, category,
+           concluded_on, guarantee_posted_on, verification_days)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17
          WHERE ?12 = 1 OR EXISTS (SELECT 1 FROM public_contracts WHERE project_id = ?1)
          ON CONFLICT (project_id) DO UPDATE SET authority = excluded.authority,
            reference = excluded.reference, guarantee_basis_points = excluded.guarantee_basis_points,
            warranty_months = excluded.warranty_months, processing_days = excluded.processing_days,
            estimated_value_cents = excluded.estimated_value_cents, ordered_on = excluded.ordered_on,
            completed_on = excluded.completed_on, provisional_on = excluded.provisional_on,
-           final_on = excluded.final_on, category = excluded.category, version = excluded.version, updated_at = excluded.updated_at
+           final_on = excluded.final_on, category = excluded.category,
+           concluded_on = excluded.concluded_on, guarantee_posted_on = excluded.guarantee_posted_on,
+           verification_days = excluded.verification_days, version = excluded.version,
+           updated_at = excluded.updated_at
          WHERE public_contracts.version = excluded.version - 1`,
       )
       .bind(
@@ -177,6 +187,9 @@ export class D1PublicContractStore implements PublicContractStore {
         value.version,
         at,
         value.category,
+        value.concludedOn,
+        value.guaranteePostedOn,
+        value.verificationDays,
       );
     const { projectId, version } = value;
     return this.write(

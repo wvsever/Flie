@@ -206,6 +206,7 @@ describe('ReadyCheckSection', () => {
       gipodReference: null,
       gipodRequestedOn: null,
       gipodEnteredOn: null,
+      hasFile: false,
       version: 1,
     };
     answer(TOMORROW, [a1], undefined, [container]);

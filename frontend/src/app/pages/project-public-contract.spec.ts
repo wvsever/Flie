@@ -36,6 +36,9 @@ const CONTRACT: PublicContract = {
   provisionalOn: null,
   finalOn: null,
   category: null,
+  concludedOn: null,
+  guaranteePostedOn: null,
+  verificationDays: null,
   version: 3,
 };
 const today = localToday('Europe/Brussels');
@@ -170,6 +173,9 @@ describe('ProjectPublicContract (BC25)', () => {
       provisionalOn: null,
       finalOn: null,
       category: null,
+      concludedOn: null,
+      guaranteePostedOn: null,
+      verificationDays: null,
     });
     put.flush({});
     await settle(fixture);
@@ -201,6 +207,46 @@ describe('ProjectPublicContract (BC25)', () => {
     await open({ ...CONTRACT, estimatedValueCents: null });
     expect(text('[data-terms]')).toContain('Fill in the estimated value: below €30,000');
     expect(text('[data-terms]')).toContain('within 30 days after the contract is concluded');
+  });
+
+  it('works out the day to post the guarantee until it was posted', async () => {
+    await open({ ...CONTRACT, concludedOn: shiftDays(today, -5) });
+    expect(text('[data-terms]')).toContain('Post the guarantee by ');
+    expect(text('[data-terms]')).toContain('(art. 27)');
+  });
+
+  it('says when those thirty days have passed, and stops once it was posted', async () => {
+    await open({ ...CONTRACT, concludedOn: '2026-02-02' });
+    expect(text('[data-terms]')).toContain('ended on 4 Mar 2026');
+    button('Change the terms').click();
+    await settle(fixture);
+    set('guaranteePostedOn', '2026-02-20');
+    set('verificationDays', '30');
+    await submit();
+    const put = http.expectOne({ method: 'PUT', url: PATH });
+    expect(put.request.body).toMatchObject({
+      concludedOn: '2026-02-02',
+      guaranteePostedOn: '2026-02-20',
+      verificationDays: 30,
+    });
+    put.flush(
+      { status: 422, field: 'verificationDays', reason: 'needs-60' },
+      { status: 422, statusText: 'Unprocessable' },
+    );
+    await settle(fixture);
+    await answer({ ...CONTRACT, guaranteePostedOn: '2026-02-20' }, []);
+    expect(text('[role="alert"]')).toContain('only goes with a payment period of 60 days');
+    expect(text('[data-terms]')).toContain('Guarantee posted on 20 Feb 2026.');
+    expect(text('[data-terms]')).not.toContain('(art. 27)');
+  });
+
+  it('follows a separate checking period of a health-care authority', async () => {
+    await open({ ...CONTRACT, processingDays: 60, verificationDays: 30 }, [
+      { ...PAID_LATE, recordOn: null, invoiceOn: null, paidOn: null },
+    ]);
+    expect(text('[data-terms]')).toContain('period to check a claim, in days: 30.');
+    expect(text('[data-claim]')).toContain('checks the claim by 1 Apr 2026');
+    expect(text('[data-claim]')).toContain('Payment due by 1 Jun 2026.');
   });
 
   it('shows which half of the guarantee is due back after the provisional acceptance', async () => {

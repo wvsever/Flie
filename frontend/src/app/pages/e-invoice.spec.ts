@@ -38,6 +38,7 @@ const LINE: InvoiceLine = {
   creditsLineId: null,
   releasedByLineId: null,
   creditedBy: null,
+  vat: null,
 };
 const line = (over: Partial<InvoiceLine>): InvoiceLine => ({ ...LINE, ...over });
 const DISCOUNT = line({

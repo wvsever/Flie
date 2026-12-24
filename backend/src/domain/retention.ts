@@ -200,6 +200,7 @@ export const AUDIT_RECORD_TYPES = [
   'trip',
   // Read-only project links (BC18): their events go once the link itself is deleted.
   'project-link',
+  'handover-share',
   // The company's agents (ADR 0071) are kept; their proposals go after the audit period.
   'agent',
   'agent-proposal',
@@ -213,6 +214,7 @@ export const AUDIT_RECORD_TYPES = [
   'low-emission-zone',
   'low-emission-exception',
   'low-emission-day-pass',
+  'low-emission-derogation',
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
   // Site diary entries (BC7, ADR 0051): their events go with the entry under plan retention.

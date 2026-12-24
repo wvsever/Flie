@@ -60,6 +60,16 @@ describe('CustomerHome', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
+  /** Extra work and the handover file (ADRs 0163, 0164) are read on their own; none here. */
+  const nothingShared = async (): Promise<void> => {
+    await settle(fixture);
+    http.expectOne('/api/v1/customer/projects/p1/extras').flush({ extras: [] });
+    http
+      .expectOne('/api/v1/customer/projects/p1/handover')
+      .flush({ handover: null, previous: null });
+    await settle(fixture);
+  };
+
   async function render(
     visits: CustomerVisit[] = [MOVED, DONE, PAST_CONFIRMED, FLAGGED],
     photos: CustomerPhoto[] = [],
@@ -81,7 +91,7 @@ describe('CustomerHome', () => {
     await settle(fixture);
     http.expectOne('/api/v1/customer/projects/p1/visits').flush({ visits });
     http.expectOne('/api/v1/customer/projects/p1/photos').flush({ photos });
-    await settle(fixture);
+    await nothingShared();
     root = fixture.nativeElement as HTMLElement;
   }
 

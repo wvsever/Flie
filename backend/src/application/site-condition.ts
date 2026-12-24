@@ -21,7 +21,8 @@ import {
   sniffPhotoType,
   type PhotoType,
 } from '../domain/photos';
-import { recordCutoff } from '../domain/retention';
+import { recordCutoff, yearsBefore } from '../domain/retention';
+import { PERMIT_FILE_YEARS } from '../domain/site-permits';
 import { hasPermission } from '../domain/roles';
 import {
   ACCESS_PER_SITE,
@@ -667,6 +668,7 @@ export async function siteConditionMaintenance(
   logPhotos: number;
   pollution: number;
   signs: number;
+  permitFiles: number;
 }> {
   const before = new Date(Date.parse(now) - RESERVATION_TTL_MS).toISOString();
   const { neighbourPhotoYears, signRoundYears } = await currentChoices(deps.choices);
@@ -676,11 +678,17 @@ export async function siteConditionMaintenance(
     before,
     checkCutoffDay(day, neighbourPhotoYears),
     CONDITION_ROUNDS_PER_NIGHT,
-    logSweepLimits(now, day, signRoundYears, recordCutoff(day, endedRecordYears)),
+    logSweepLimits(
+      now,
+      day,
+      signRoundYears,
+      recordCutoff(day, endedRecordYears),
+      yearsBefore(day, endedRecordYears ?? PERMIT_FILE_YEARS),
+    ),
   );
-  for (const { objectKey } of [...reservations, ...photos, ...logs.photos])
+  for (const { objectKey } of [...reservations, ...photos, ...logs.photos, ...logs.permitFiles])
     await deps.objects.delete(objectKey);
-  const swept = [reservations, rounds, logs.photos, logs.pollution, logs.signs];
+  const swept = [reservations, rounds, logs.photos, logs.pollution, logs.signs, logs.permitFiles];
   if (swept.some((found) => found.length > 0))
     await deps.condition.deleteSwept(
       reservations.map(({ id }) => id),
@@ -695,5 +703,6 @@ export async function siteConditionMaintenance(
     logPhotos: logs.photos.length,
     pollution: logs.pollution.length,
     signs: logs.signs.length,
+    permitFiles: logs.permitFiles.length,
   };
 }
