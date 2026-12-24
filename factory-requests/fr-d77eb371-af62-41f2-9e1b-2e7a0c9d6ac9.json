@@ -1,0 +1,979 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d77eb371-af62-41f2-9e1b-2e7a0c9d6ac9",
+  "sessionId": "claude-20261224-lr7-dates-74",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1593,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e168bba3eeaa834c89ba0957",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-74"
+      },
+      "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+      "startedAt": "2026-12-24T07:16:37Z",
+      "completedAt": "2026-12-24T07:23:43Z",
+      "assigned": [
+        "lk-03457308-3e95-4256-86b9-7162b3060927",
+        "lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3",
+        "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+        "lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb",
+        "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+        "lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1",
+        "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
+        "lk-5d4005b8-410b-4fc2-af63-613b833769fa",
+        "lk-6f73ce61-2eeb-4239-919c-ef18faea8cc9",
+        "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+        "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+        "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+        "lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6",
+        "lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7",
+        "lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73",
+        "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+        "lk-db446cc7-9391-4144-9873-c8fdbe55272a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-03457308-3e95-4256-86b9-7162b3060927",
+          "inputSha256": "1a0d16611a86ede231b1f870637dc20e53b168b0ae90abb5de99e94c041998fd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "INFO",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "The date is right, but the note names \"Art. 20bis\". The quoted provision and the cited insertion marker are those of art. 20bis/1, a separate article.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Write \"Art. 20bis/1\" in the note.",
+              "rootCause": "EXTRACTION",
+              "evidenceIds": [
+                "e8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ad623f544f59068205dde56b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3187d811727ce7eb439c21fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66070b577cdd04f21eae9bf8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3741880a08baa1469c4a2ee",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2022-11-20 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "1a0d16611a86ede231b1f870637dc20e53b168b0ae90abb5de99e94c041998fd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3",
+          "inputSha256": "32d34477c2e0cbfb1d190b75c3a08b46d91e30745e756d08a49f36bb5a236c9d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a6e78a280b8b4f7b594cffef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56896541c7333c44d793c993",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-30572a674f52503287340477",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a66554b15e01dd15b1e5db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba68551f3619e2bbedddbe16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f35053acdc31aa97756e2642",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 1971-04-09 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "32d34477c2e0cbfb1d190b75c3a08b46d91e30745e756d08a49f36bb5a236c9d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+          "inputSha256": "07e5f83330c5422e7cc530c27d472970b8fc91f7f7eb4f3dc2388d55f80a73b6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a6e78a280b8b4f7b594cffef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56896541c7333c44d793c993",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a66554b15e01dd15b1e5db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba68551f3619e2bbedddbe16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f35053acdc31aa97756e2642",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 1971-04-09 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive. Not blind: a limitation of the record contains earlier reviewer comments.",
+          "attestation": {
+            "propositionSha256": "07e5f83330c5422e7cc530c27d472970b8fc91f7f7eb4f3dc2388d55f80a73b6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb",
+          "inputSha256": "5e310791feec46271662308aec74d1f4cd797aab0810d6077ac3b644c9f4541c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "INFO",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "The date is right, but the note names \"Art. 20bis\". The quoted provision and the cited insertion marker are those of art. 20bis/1, a separate article.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Write \"Art. 20bis/1\" in the note.",
+              "rootCause": "EXTRACTION",
+              "evidenceIds": [
+                "e9"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ad623f544f59068205dde56b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3187d811727ce7eb439c21fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66070b577cdd04f21eae9bf8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3741880a08baa1469c4a2ee",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2022-11-20 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "5e310791feec46271662308aec74d1f4cd797aab0810d6077ac3b644c9f4541c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+          "inputSha256": "b8f2355f2ac697ef44f32e0570f40f02df532e8482a3ac805b6ad4443430fefc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9489352f5707f2246a382bf7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad623f544f59068205dde56b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3187d811727ce7eb439c21fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a66554b15e01dd15b1e5db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba68551f3619e2bbedddbe16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f35053acdc31aa97756e2642",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 1971-04-09 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "b8f2355f2ac697ef44f32e0570f40f02df532e8482a3ac805b6ad4443430fefc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1",
+          "inputSha256": "32ada9d10eb0bee008ee1abe78a6ba4dac195deb4a9b60aaaef5a3def6fd2f7d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/1",
+              "explanation": "Art. 66 of the same Act is not mentioned. As long as the King has not taken decrees under art. 13, it directly allows Sunday work in a listed set of undertakings and activities, for example undertakings whose work by its nature cannot be interrupted or postponed (11°) and loading and unloading in ports and stations (27°). The record presents art. 13 as depending on a decree only. The list names no general construction work, so the ban still holds for ordinary site work.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add art. 66 as a transitional exception next to art. 13, with the note that it does not list general construction work.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-436105e921b38c5a30d79880",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c7f7c64dcd1660ca97aed747",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb2041321b97f068b281ac6e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a78e32927b256e29166ba5f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a66554b15e01dd15b1e5db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba68551f3619e2bbedddbe16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f35053acdc31aa97756e2642",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f716fe177b57b6da229669f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be9ca3d85e5bfe313c317e59",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 1971-04-09 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive. Not blind: a limitation of the record contains earlier reviewer comments.",
+          "attestation": {
+            "propositionSha256": "32ada9d10eb0bee008ee1abe78a6ba4dac195deb4a9b60aaaef5a3def6fd2f7d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
+          "inputSha256": "117780272eb4edd731fccdcacb31620d4355358f606ad9abe9760cf69126bd99",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-0edf69d42f51f0d2803f1d5b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0e1bab590e7724cb8fa67aa9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dc7862084523992b76d447dc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 1993-02-01 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "117780272eb4edd731fccdcacb31620d4355358f606ad9abe9760cf69126bd99",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5d4005b8-410b-4fc2-af63-613b833769fa",
+          "inputSha256": "6725a883488b38b095da11bf6b13ed3eaef6fa5278e28bd060b7ec9336e46784",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-5c2fb5b5be282664ca75eeae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a91bc3fc6b273bd6d843e301",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fa421cbd0164e47cb298d7c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc78ab7e40943ef9b729fcf5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f79da04446e805b5521cbadf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d031fe6973dd84dd1c9c912",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a6634f1aa4fb02c991b4e3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d807ba2d8cb6bcddd5d22181",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-11a36fafd1f77dd5ebcd1f1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0913673003060d6c5d68ba5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ea3632910de7047a6b9c9be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4f9245b1260408373440ad2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc091d9cf916bf43a1c0d66e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Start date 2026-09-01 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive. Arts. 80 and 260 of the Act of 30 March 2026 read: the new penalty starts with the new Criminal Code, 1 September 2026. The duty to give the code itself runs from 1 January 2007. Not blind: a limitation of the record contains earlier reviewer comments.",
+          "attestation": {
+            "propositionSha256": "6725a883488b38b095da11bf6b13ed3eaef6fa5278e28bd060b7ec9336e46784",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction employer that pays wages into a current account is a payer under art. 1411bis.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-6f73ce61-2eeb-4239-919c-ef18faea8cc9",
+          "inputSha256": "a84e27adb656ef271f7a9deb6f2b88a646208b8c53c0d4851626fa9dab3e6846",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "The date is right, but the transitional rule of the Act of 5 March 2017 is missing. Flexible-hours schemes already applied before 1 February 2017 may depart from the legal framework of art. 20ter if they were formalised by 30 June 2017, in a collective agreement deposited or work rules amended by that date (archived FPS Employment guidance on working time). Whether this can also cover the time-tracking duty of § 5 was not verified in the Act itself.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation or exception for schemes that existed before 1 February 2017 and were formalised by 30 June 2017, and state that the text of the transitional article was not read.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-66070b577cdd04f21eae9bf8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3741880a08baa1469c4a2ee",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1e130b79a7a83599013f3b5a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee216fdfa4c29a5937de6588",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1aefb3af1dc3b0e27e323e72",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2017-02-01 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "a84e27adb656ef271f7a9deb6f2b88a646208b8c53c0d4851626fa9dab3e6846",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+          "inputSha256": "41f429a0e9bf23664bd235ed3812c92ad0a805b2163ff98ac542605417240889",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-ab82b7d3c741c795ad0fdce5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cd252bf94ee90b30bcd5f586",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c93f1bff823d20c04497c800",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2155914f90f631dbfe8fa142",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d256f3b52ab01cb9aee596a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7261c85e9c68e6560900f98c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amending royal decrees of 12 December 1991 and 8 January 1992; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 1992-01-31 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "41f429a0e9bf23664bd235ed3812c92ad0a805b2163ff98ac542605417240889",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The joint-committee borders matter to a Belgian construction company when its committee is determined.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+          "inputSha256": "07d67d312832385ace16e619773b1aadceb45a635bb0c7dc7e021c40bf5a0522",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8e206164221ad5974cb5c594",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1efa65323f79994d3c7b4805",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2fa0354bc9dbc31022e7df61",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-29618799dc83ee81b364ccd3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-10435762d4155c792932ce97",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22cbb9da7165a6ebeec5af82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5feda3ab75ad2fc7d05b295a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a54b64c1db6b19002c7c7766",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a995f59d0293ebe199f26c5b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c3989b4673993f901ad34be",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amending royal decrees; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2023-01-01 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "07d67d312832385ace16e619773b1aadceb45a635bb0c7dc7e021c40bf5a0522",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The joint-committee borders matter to a Belgian construction company when its committee is determined.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+          "inputSha256": "314d6929a3cc9d2e40267abd1dae8c4a83b56d8c0427e1ce72ce1da4afceb157",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22cbb9da7165a6ebeec5af82",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5feda3ab75ad2fc7d05b295a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amending royal decrees; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2007-06-10 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "314d6929a3cc9d2e40267abd1dae8c4a83b56d8c0427e1ce72ce1da4afceb157",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The joint-committee borders matter to a Belgian construction company when its committee is determined.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6",
+          "inputSha256": "8ffd56c611392c553161b57533457c358c8da2b062ddebdd2a5b131836f996dd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a6e78a280b8b4f7b594cffef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56896541c7333c44d793c993",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a66554b15e01dd15b1e5db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba68551f3619e2bbedddbe16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f35053acdc31aa97756e2642",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 1971-04-09 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive. Not blind: a limitation of the record contains earlier reviewer comments.",
+          "attestation": {
+            "propositionSha256": "8ffd56c611392c553161b57533457c358c8da2b062ddebdd2a5b131836f996dd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7",
+          "inputSha256": "6ace75845606150edfd75f238e9c27ec8c6fdc646701978e2880705de7747629",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-203d21970c6b22301ebedd20",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-749285490916bb6982d3e34d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6a2b66894f96f54910a726e9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2024-04-28 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "6ace75845606150edfd75f238e9c27ec8c6fdc646701978e2880705de7747629",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73",
+          "inputSha256": "90ca255628b46d911f264cae116b5ac2b20895fb780ae799292b0a09f9cec44a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-24b8107523ffe4cde0dd8232",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0465b9ea7747191e34329882",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-334bcb8a1bdca3ad7ce53505",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2022-11-10 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "90ca255628b46d911f264cae116b5ac2b20895fb780ae799292b0a09f9cec44a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+          "inputSha256": "82cccf2d87885127ed7d99c46ee5c707758b475f999d27455cfdfc44944271fe",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-29618799dc83ee81b364ccd3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-10435762d4155c792932ce97",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5feda3ab75ad2fc7d05b295a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a54b64c1db6b19002c7c7766",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a995f59d0293ebe199f26c5b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16d4ad7389f19fed11c98005",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5091a6aa3e0cc6d2116837ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8db58eaaf91773b388b60d71",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0c3989b4673993f901ad34be",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amending royal decrees; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2014-07-01 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "82cccf2d87885127ed7d99c46ee5c707758b475f999d27455cfdfc44944271fe",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The joint-committee borders matter to a Belgian construction company when its committee is determined.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+          "inputSha256": "027ca96eb55ac9c7a9baae9815248fd6acef6739062eef6b0a4630e6d95c243d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date follows arts. 8 and 10 as amended on 20 May 2010, but the record states only the ban of art. 9. Art. 9 shows no amendment, and the definition of young worker that the record uses (art. 2) runs from 1 February 1993. Arts. 8 and 10 are cited only as a scope limit and an open reference. The date is therefore later than this rule needs; it does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set 1993-02-01 (art. 2, e8) and leave e5 and e6 out of the date evidence.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e5",
+                "e6",
+                "e8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5b67f18852dfb00ca8b013dd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b2d06475906bdde298fe879",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c41018141022578d322ead46",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e91eee8a8c761096426c99ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4d828ee38eeebc38b66f114",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a456173ae86363327de67984",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-436105e921b38c5a30d79880",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a66554b15e01dd15b1e5db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba68551f3619e2bbedddbe16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f35053acdc31aa97756e2642",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the amending acts of the Labour Act where not archived (including Acts of 5 August 1992, 28 April 2010, 5 March 2017, 3 October 2022, 7 October 2022 (/08) and 24 March 2024) and the erratum of 12 October 1971; dates taken from the Justel markers."
+          ],
+          "notes": "Start date 2010-05-20 checked against the archived article, its amendment markers and the entry-into-force data. No end date or repeal found in the archive.",
+          "attestation": {
+            "propositionSha256": "027ca96eb55ac9c7a9baae9815248fd6acef6739062eef6b0a4630e6d95c243d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The Labour Act applies to private employers in construction, within the conditions stated in the record.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 12.7,
+          "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 6.4,
+          "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "fod-waso-working-time-and-reduction",
+          "sourceSha256": "eddfa79b54faea4a9516c07963ca3d22e8783297520f9d36f43a78baf940e624"
+        },
+        {
+          "sourceId": "joint-committee-pc124-royal-decree-1975",
+          "sourceSha256": "3ccff721dd38481338f07f792b676a5191e18ce266281d06ba66798c0b169aad"
+        },
+        {
+          "sourceId": "joint-committees-royal-decree-1971-02-09",
+          "sourceSha256": "eb40c7a21e24e3160f7034f2d23fe1d7718ffe31ee28a5757792312b48e63807"
+        },
+        {
+          "sourceId": "joint-committees-royal-decree-1978-07-05",
+          "sourceSha256": "5b27be55f2d34422023e2d82530df27ae19848c3276e13a3df193d235f13641a"
+        },
+        {
+          "sourceId": "judicial-code-part-5-seizure-1967",
+          "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9"
+        },
+        {
+          "sourceId": "labour-act-1971",
+          "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+        },
+        {
+          "sourceId": "protected-income-code-royal-decree-2006-07-04",
+          "sourceSha256": "978ffd9296770af88a9ca7eadce31cace0866d8114879037f1f42875fc7173e2"
+        }
+      ]
+    }
+  },
+  "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+  "createdAt": "2026-12-24T07:23:44Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
